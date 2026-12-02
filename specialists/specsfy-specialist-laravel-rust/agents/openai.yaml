@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Laravel Rust"
+  short_description: "Aplicação Laravel Rust e crates Cargo"
+  default_prompt: "Use $specsfy-specialist-laravel-rust para orientar esta tarefa com padrões e validação especializados."

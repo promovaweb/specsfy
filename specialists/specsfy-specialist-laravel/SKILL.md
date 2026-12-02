@@ -275,6 +275,8 @@ Não use para:
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` para aplicações Laravel Rust (`Cargo.toml`,
+  `laravel-rust`, Axum/Tokio, `#[model]`, `#[workflow]` e crates Cargo).
 - `$specsfy-specialist-mcp` para contrato Streamable HTTP, revisão do
   protocolo, descoberta OAuth e interoperabilidade entre stacks.
 - `$specsfy-specialist-interface` para telas e fluxos em projetos Laravel com

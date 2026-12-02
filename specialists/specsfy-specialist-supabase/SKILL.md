@@ -139,6 +139,8 @@ description: Projetar, implementar e revisar soluções Supabase — Postgres, A
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` quando a aplicação Laravel Rust consome o
+  Postgres gerenciado por Supabase com `database-postgres`.
 - `$specsfy-specialist-docker` cobre serviços locais e imagens auxiliares; esta
   skill governa os contratos gerenciados da plataforma Supabase.
 - `$specsfy-specialist-postgres` para modelagem de schema, índice, plano de

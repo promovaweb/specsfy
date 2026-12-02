@@ -205,6 +205,8 @@ Não use para:
   atributo de qualidade mensurável que este especialista mede.
 - `$specsfy-specialist-laravel` define o runtime Octane, as filas, o scheduler e
   o cache que produzem os sinais do modo app.
+- `$specsfy-specialist-laravel-rust` define o binário Tokio/Axum, tracing,
+  filas e workflows duráveis que produzem os sinais da aplicação.
 - `$specsfy-specialist-debugging` consome os sinais para isolar causa e pede
   instrumentação adicional quando a comprovação é insuficiente.
 - `$specsfy-specialist-docker` expõe runtime, service e node signals; esta

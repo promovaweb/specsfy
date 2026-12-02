@@ -244,6 +244,8 @@ No modo proxy:
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` define o binário `--release`, os
+  diretórios de runtime e os parâmetros de servidor empacotados na imagem.
 - `$specsfy-specialist-delivery` coordena release, SEMVER, Vault e a ordem da
   entrega; este especialista cuida da imagem, do Compose, do Swarm e do Traefik.
 - `$specsfy-specialist-server` define o estado Debian do host, incluindo o

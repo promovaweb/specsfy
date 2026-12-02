@@ -57,6 +57,7 @@ instalação.
 | Stack encontrada | Especialista |
 | --- | --- |
 | Laravel | Laravel |
+| Laravel Rust (`laravel-rust` em `Cargo.toml`) | Laravel Rust |
 | Supabase, PostgreSQL, MySQL, MongoDB ou Redis | banco ou plataforma correspondente |
 | React, Next.js ou TypeScript | especialista correspondente |
 | Tailwind CSS, shadcn/ui ou ReUI | Tailwind CSS ou componentes de interface |
@@ -167,7 +168,7 @@ team ativo, o módulo e o título atual. Em Laravel, o padrão reaproveita o
 
 | Domínio | Especialistas |
 | --- | --- |
-| backend e banco de dados | Laravel, Supabase, PostgreSQL, MySQL, MongoDB, Redis e MCP |
+| backend e banco de dados | Laravel, Laravel Rust, Supabase, PostgreSQL, MySQL, MongoDB, Redis e MCP |
 | frontend | React, Next.js, TypeScript e Tailwind CSS |
 | interface | interface e componentes de UI |
 | plataforma | Docker com Traefik, servidor, Cloudflare e entrega |
@@ -183,7 +184,7 @@ orientações de todo o catálogo.
 
 ## Guia de cada especialista
 
-Esta é a referência de entrada para os 27 especialistas distribuídos pelo
+Esta é a referência de entrada para os 28 especialistas distribuídos pelo
 Specsfy, com um guia do usuário para cada um. Use o nome de comando na
 instalação. O setup instala o núcleo e os especialistas detectados; os demais
 permanecem disponíveis para instalação manual quando a entrega pedir aquele
@@ -192,6 +193,7 @@ domínio.
 | Especialista | Modos e quando usar |
 | --- | --- |
 | [Laravel](specialists/laravel.md) | Modos `app`, `packages` e `mcp`: domínio PHP, HTTP, filas, autorização, persistência, testes, pacotes Composer recebidos por URL GitHub e servidor MCP com `laravel/mcp`. |
+| [Laravel Rust](specialists/laravel-rust.md) | Modos `app` e `packages`: handlers Axum/Tokio, models tipados, migrations compiladas, validação, autorização, concorrência, filas, workflows duráveis, testes paralelos e crates Cargo em `docs/packages/`. |
 | [MCP](specialists/mcp.md) | Modos `protocol`, `laravel` e `nextjs`: Streamable HTTP, capacidades, descoberta OAuth, servidores com `laravel/mcp` e Route Handlers do Next.js com o SDK oficial. |
 | [Supabase](specialists/supabase.md) | Sem modos: Postgres gerenciado, Auth, RLS, Storage, Realtime e Edge Functions. |
 | [PostgreSQL](specialists/postgres.md) | Sem modos: modelagem relacional, SQL, índices, concorrência, migrations e operação do banco. |
@@ -260,7 +262,7 @@ testes e das comprovações registradas na spec.
 
 ## Justificativa de tamanho
 
-Esta página reúne o índice, as regras de detecção e a tabela dos 27 guias de
+Esta página reúne o índice, as regras de detecção e a tabela dos 28 guias de
 especialista. A tabela precisa ficar no mesmo lugar que explica a instalação e
 o filtro de stack, porque a escolha de um especialista nasce da comparação
 entre domínios e modos. Repartir o índice em outras páginas obrigaria você a

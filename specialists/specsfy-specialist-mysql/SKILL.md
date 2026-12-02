@@ -207,6 +207,8 @@ Use `RefreshDatabase` ou `migrate:fresh` somente em banco descartável.
 - `$specsfy-specialist-laravel` trata domínio, Eloquent, migrations e
   transações da aplicação. Use MySQL para tipo, índice e plano se essa
   for a engine observada.
+- `$specsfy-specialist-laravel-rust` trata handlers, `#[model]`, migrations e
+  transações da aplicação Laravel Rust com `database-mysql`.
 - `$specsfy-specialist-redis` cuida do cache na frente da consulta; o MySQL
   permanece a fonte de verdade que o cache não substitui.
 - `$specsfy-specialist-docker` empacota e opera o servidor MySQL em container,

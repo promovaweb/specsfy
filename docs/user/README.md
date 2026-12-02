@@ -152,7 +152,7 @@ Os próximos guias são opcionais. Consulte-os quando a entrega exigir uma
 integração ou tecnologia específica:
 
 - [Especialistas](specialists.md), para conhecimento técnico adicional, com
-  um guia para cada um dos 27 especialistas do catálogo:
+  um guia para cada um dos 28 especialistas do catálogo:
   - [Arquitetura](specialists/architecture.md)
   - [Cloudflare](specialists/cloudflare.md)
   - [Code Review](specialists/code-review.md)
@@ -163,6 +163,7 @@ integração ou tecnologia específica:
   - [Git](specialists/git.md)
   - [Interface](specialists/interface.md)
   - [Laravel](specialists/laravel.md)
+  - [Laravel Rust](specialists/laravel-rust.md)
   - [MCP](specialists/mcp.md)
   - [Modelagem](specialists/modeling.md)
   - [MongoDB](specialists/mongodb.md)

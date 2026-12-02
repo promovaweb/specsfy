@@ -197,6 +197,8 @@ Não use para:
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` consome a conclusão da pesquisa ao
+  comparar versões `0.x`, crates Cargo e documentação primária do framework.
 - `$specsfy-specialist-modeling` usa fontes externas para alinhar conceitos e
   recebe o aprendizado do protótipo como modelo, não como código descartável.
 - `$specsfy-specialist-architecture` registra em ADR a escolha estrutural
