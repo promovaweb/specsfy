@@ -242,6 +242,8 @@ contraste e uso do shell. A composição deve informar e orientar a tarefa.
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` para o backend Laravel Rust que entrega
+  páginas, props e props `.live()` via Inertia.
 - `$specsfy-specialist-ui-components` adapta assets, composições ReUI e
   primitives shadcn/ui depois das decisões de interface.
 - `$specsfy-specialist-react` e `$specsfy-specialist-nextjs` implementam na

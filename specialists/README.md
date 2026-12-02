@@ -49,7 +49,7 @@ telas e o nome da equipe ativa visível. Primitives shadcn/ui e
 blocos gratuitos ReUI podem acelerar a composição; o registro local de
 componentes e telas continua em `INTERFACE.md`.
 
-O catálogo reúne 27 especialistas: Laravel, MCP, Supabase, PostgreSQL, MySQL,
+O catálogo reúne 28 especialistas: Laravel, Laravel Rust, MCP, Supabase, PostgreSQL, MySQL,
 MongoDB, Redis, Modelagem, Arquitetura, Interface, Componentes de UI, React,
 Tailwind CSS, Next.js, TypeScript, Docker, Servidor, Cloudflare, Entrega, n8n,
 Git, Observabilidade, Testes, Segurança de Aplicações, Code Review, Debugging e

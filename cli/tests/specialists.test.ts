@@ -49,6 +49,24 @@ afterAll(() => {
   for (const dir of [root, home]) rmSync(dir, { recursive: true, force: true });
 });
 
+test("detects Cargo.toml dependencies such as laravel-rust without matching plain Rust crates", async () => {
+  const rustApp = temporary("specsfy-laravel-rust-");
+  const plainRust = temporary("specsfy-plain-rust-");
+  try {
+    put(rustApp, "Cargo.toml", '[package]\nname = "demo"\n\n[dependencies]\nlaravel-rust = { version = "0.1", features = ["database-postgres"] }\n');
+    put(plainRust, "Cargo.toml", '[package]\nname = "plain"\n\n[dependencies]\nserde = "1"\n');
+    const source = Catalog.fromPayload({
+      schema_version: 1,
+      skills: [{ ...entry("laravel-rust"), detect: { files: [], dependencies: ["laravel-rust"] } }],
+    });
+    expect((await source.detect(rustApp)).map((item) => item.name)).toEqual(["specsfy-specialist-laravel-rust"]);
+    expect(await source.detect(plainRust)).toEqual([]);
+  } finally {
+    rmSync(rustApp, { recursive: true, force: true });
+    rmSync(plainRust, { recursive: true, force: true });
+  }
+});
+
 test("reads unique specialist names from the metadata, plan and task annotations", () => {
   expect(readSpecSpecialists(fixture.replaceAll("\n", "\r\n"))).toEqual([
     "specsfy-specialist-interface", "specsfy-specialist-laravel",

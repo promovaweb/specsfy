@@ -157,6 +157,8 @@ description: Projetar, implementar e revisar interfaces React com composição, 
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` para handlers, props tipadas, `defer`/`lazy`
+  e props `.live()` servidos via Inertia no backend Laravel Rust.
 - `$specsfy-specialist-ui-components` mantém o catálogo de composições React e
   Tailwind, identifica a base de primitives instalada e governa os componentes
   visuais; esta skill governa o comportamento React dentro deles.

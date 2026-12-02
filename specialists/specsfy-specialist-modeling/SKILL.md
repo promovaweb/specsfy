@@ -192,6 +192,8 @@ precisa guardar quando o sistema atual não responder.
   conceito e testa suposições com protótipo descartável.
 - `$specsfy-specialist-laravel` escreve migrations, models e testes com o modelo
   já validado.
+- `$specsfy-specialist-laravel-rust` materializa o modelo em `#[model]`,
+  migrations compiladas e testes `#[laravel::test]`.
 - `$specsfy-specialist-postgres` escolhe schema físico, índice e plano de query.
 - `$specsfy-specialist-interface` valida o vocabulário na jornada e nos rótulos
   da tela.

@@ -200,6 +200,9 @@ especialista da engine observada, como PostgreSQL ou MySQL.
 
 - `$specsfy-specialist-laravel` define aplicação, Eloquent, fila e regra de
   negócio e migrations do framework; aqui se implementa o teste designado.
+- `$specsfy-specialist-laravel-rust` define testes HTTP paralelos com
+  `#[laravel::test]` e `.refresh_database()`; aqui entram testes E2E e
+  componentes frontend do projeto.
 - `$specsfy-specialist-react` define componente, hook e estado; aqui se testa o
   comportamento visível com Testing Library.
 - `$specsfy-specialist-nextjs` define rota, cache e fronteira server/client; aqui

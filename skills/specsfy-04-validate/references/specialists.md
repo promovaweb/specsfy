@@ -46,6 +46,8 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Domínio, HTTP, Eloquent, filas ou testes Laravel | `laravel` | `app` |
 | Novo pacote Composer para Laravel ou pacote recebido por URL GitHub | `laravel` | `packages` |
 | Servidor MCP com o pacote laravel/mcp | `laravel` | `mcp` |
+| Rotas, handlers, models tipados, filas, workflows duráveis ou testes em Laravel Rust | `laravel-rust` | `app` |
+| Novo crate Cargo ou pacote Laravel Rust com ServiceProvider em src/app.rs | `laravel-rust` | `packages` |
 | Dockerfile, imagem, Compose ou ambiente Docker local | `docker` | `compose` |
 | Stack Docker Swarm | `docker` | `swarm` |
 | Reverse proxy, Traefik, roteamento por domínio ou certificado TLS automático | `docker` | `proxy` |

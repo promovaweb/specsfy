@@ -132,6 +132,8 @@ description: Modelar, consultar, migrar e operar PostgreSQL com integridade, ín
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` consome o schema, índices e planos de query
+  definidos aqui em `#[model]` e migrations compiladas com `database-postgres`.
 - `$specsfy-specialist-modeling` para entidades, relações e ciclo de vida
   antes dos detalhes específicos do Postgres.
 - `$specsfy-specialist-application-security` define ameaça, autorização e

@@ -139,8 +139,8 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
 - `$specsfy-specialist-server` e `$specsfy-specialist-docker` implementam
   hardening de host, container e runtime; esta skill define ameaça, privilégio
   e controle que a configuração precisa provar.
-- `$specsfy-specialist-laravel`, `$specsfy-specialist-nextjs` e
-  `$specsfy-specialist-ui-components` implementam superfícies de aplicação;
+- `$specsfy-specialist-laravel`, `$specsfy-specialist-laravel-rust`,
+  `$specsfy-specialist-nextjs` e `$specsfy-specialist-ui-components` implementam superfícies de aplicação;
   autorização, validação server-side e exposição de dados permanecem aqui.
 - `$specsfy-specialist-code-review` aplica a revisão ampla e
   `$specsfy-specialist-observability` registra sinais de abuso sem vazar dados

@@ -61,7 +61,7 @@ test('referências entre especialistas possuem correspondência recíproca', () 
 });
 test('metadados permitem descobrir e instalar as dependências', () => {
   const stackNames = [
-    'cloudflare', 'docker', 'laravel', 'mcp', 'mongodb', 'mysql', 'n8n', 'nextjs',
+    'cloudflare', 'docker', 'laravel', 'laravel-rust', 'mcp', 'mongodb', 'mysql', 'n8n', 'nextjs',
     'postgres', 'react', 'redis', 'supabase', 'tailwind-css', 'testing', 'typescript',
     'ui-components',
   ].map(name => `specsfy-specialist-${name}`);
@@ -122,6 +122,16 @@ test('laravel publica o contrato de contexto dos pacotes', () => {
   assert.ok(entry(name).detect.dependencies.includes('laravel/framework'));
   includes(folder(name), ['URL do GitHub', 'composer.json', 'composer.lock', 'composer require', 'docs/packages/README.md', 'docs/packages/', '.specsfy/PACKAGES.md', 'pacotes já instalados']);
   for (const path of ['specsfy-03-specify/SKILL.md', 'specsfy-06-implement/references/implement.md']) includes(read(`skills/${path}`), [name]);
+});
+test('laravel-rust publica o contrato de runtime, workflows e crates Cargo', () => {
+  const name = 'specsfy-specialist-laravel-rust';
+  assert.deepEqual(entry(name).detect.files, []);
+  assert.ok(entry(name).detect.dependencies.includes('laravel-rust'));
+  includes(folder(name), [
+    'Cargo.toml', 'Cargo.lock', 'cargo add', 'docs-path.sh',
+    '#[model]', '#[workflow]', '#[laravel::test]', '.refresh_database()',
+    '.env.testing', 'docs/packages/README.md', '.specsfy/PACKAGES.md',
+  ]);
 });
 
 /** Percorre arquivos reais sem seguir links para bibliotecas externas. */

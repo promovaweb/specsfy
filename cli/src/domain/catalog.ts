@@ -310,6 +310,23 @@ async function readDependencies(project: string): Promise<string[]> {
       if (isRecord(value)) dependencies.push(...Object.keys(value));
     }
   }
+  const cargoPath = join(project, "Cargo.toml");
+  if (await isFile(cargoPath)) {
+    try {
+      const payload = Bun.TOML.parse(await readFile(cargoPath, "utf8"));
+      if (isRecord(payload)) {
+        for (const key of ["dependencies", "dev-dependencies", "build-dependencies"]) {
+          const value = payload[key];
+          if (isRecord(value)) dependencies.push(...Object.keys(value));
+        }
+        if (isRecord(payload.workspace) && isRecord(payload.workspace.dependencies)) {
+          dependencies.push(...Object.keys(payload.workspace.dependencies));
+        }
+      }
+    } catch {
+      // Ignore malformed Cargo.toml during best-effort detection.
+    }
+  }
   return dependencies;
 }
 
@@ -335,7 +352,7 @@ async function readImages(path: string): Promise<string[]> {
 async function detectionSources(project: string, includeCompose: boolean) {
   const roots: string[] = [project];
   const composeFiles: string[] = [];
-  const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "dist", "build", "coverage", "__pycache__"]);
+  const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "target", "dist", "build", "coverage", "__pycache__"]);
   const visit = async (directory: string): Promise<void> => {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
       if (includeCompose && entry.isFile() && /^(?:docker-)?compose.*\.ya?ml$/u.test(entry.name)) {

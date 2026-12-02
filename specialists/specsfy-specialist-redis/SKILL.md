@@ -140,6 +140,8 @@ description: Projetar e operar Redis para cache, filas, sessões, rate limiting,
 
 ## Skills relacionadas
 
+- `$specsfy-specialist-laravel-rust` quando a aplicação Laravel Rust usa Redis
+  ou Valkey para cache, filas, broadcasting ou locks (`redis`).
 - `$specsfy-specialist-observability` mede se Redis reduz o gargalo, verifica
   custo, cauda de latência e regressão sob carga e entrega as métricas e os
   alertas de cache em produção.
