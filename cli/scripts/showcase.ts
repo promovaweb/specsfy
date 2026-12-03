@@ -108,7 +108,7 @@ function normalize(frame: string): string {
     .replace(/v\d+\.\d+\.\d+(-[\w.]+)?/g, "vX.Y.Z")
     .replace(/Bun \d+\.\d+\.\d+/g, "Bun X.Y.Z")
     // The About prerequisites line prints the local runtime in lowercase.
-    .replace(/bun \d+\.\d+\.\d+; minimum/g, "bun X.Y.Z; minimum")
+    .replace(/(bun\s+)\d+\.\d+\.\d+(; minimum)/g, "$1X.Y.Z$2")
     .replace(/(linux|darwin|windows)-(x64|arm64)/g, "os-arch")
     .split("\n")
     .map((line) => line.replace(/\s+/g, " ").trimEnd())

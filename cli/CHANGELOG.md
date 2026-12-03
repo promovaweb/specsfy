@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
 
+## [0.42.2] - 2026-12-03
+
+### Corrigido
+
+- A máscara da versão do Bun na conferência dos quadros aceita as colunas
+  de espaço da tela About. A 0.42.1 ainda reprovava no CI por isso e ficou
+  sem binários. Esta versão entrega o conteúdo da 0.42.0.
+
 ## [0.42.1] - 2026-12-03
 
 ### Corrigido
