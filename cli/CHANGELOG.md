@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
 
+## [0.42.1] - 2026-12-03
+
+### Corrigido
+
+- A conferência dos quadros da TUI ignora a versão do Bun da máquina na
+  linha de pré-requisitos da tela About. A diferença entre o Bun local e o
+  do CI reprovou o workflow da 0.42.0, que ficou sem binários e sem
+  publicação no npm. Esta versão entrega o conteúdo da 0.42.0.
+
 ## [0.42.0] - 2026-12-03
 
 ### Adicionado
