@@ -232,6 +232,11 @@ skills base, a pasta `.specsfy/` e os blocos gerenciados de `AGENTS.md` e
 correspondem aos arquivos e às dependências do projeto. Use
 `--specialist <name>` para indicar um especialista e `--force` para
 substituir arquivos gerenciados com alterações locais.
+`install` e `update` também reconciliam o Designfy. O instalador baixa a
+release compatível de `promovaweb/designfy` e verifica o `SHA256SUMS` quando
+não encontra um executável compatível. As skills ficam no projeto, e o
+binário baixado fica no cache de usuário do Specsfy. O primeiro acesso
+exige credenciais com permissão no repositório do Designfy.
 `update` preserva arquivos alterados. Com `--force`, atualiza também esses
 arquivos.
 `upgrade` troca o binário em uso pela última release; `--check` apenas

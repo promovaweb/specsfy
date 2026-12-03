@@ -28,7 +28,8 @@ test('documentação publica rotas técnicas e de usuário',()=>{
 test('guia canônico de instalação cobre CLI e framework',()=>{
  for(const path of [skill+'/SKILL.md',skill+'/references/documentation-standard.md'])includes(read(path),['docs/user/installation.md']);
  const installation=read('docs/user/installation.md');includes(installation,['Node.js 22.20','npm install --global @promovaweb/specsfy','get.specsfy.dev','curl -fL get.specsfy.dev','specsfy --version','specsfy install --project .','specsfy skills list','specsfy progress --project .','## Corrija falhas comuns','.agents/skills/specsfy-01-inbox','.specsfy/Spec.md']);
- for(const term of ['## Papel','### Pré-requisitos','gh auth login','uv tool install','git+https://github.com/promovaweb/specsfy','## Atualize quando','## Não use para','## Fonte da verdade e precedência','.specsfy/templates/Inbox.md'])assert.ok(!installation.includes(term),term);
+ includes(installation,['promovaweb/designfy','gh auth login','aba **Skills**','specsfy update --check']);
+ for(const term of ['## Papel','### Pré-requisitos','uv tool install','git+https://github.com/promovaweb/specsfy','## Atualize quando','## Não use para','## Fonte da verdade e precedência','.specsfy/templates/Inbox.md'])assert.ok(!installation.includes(term),term);
  includes(read('docs/user/README.md'),['[Instalação](installation.md)']);includes(read('docs/user/cli.md'),['[guia de instalação](installation.md)']);
 });
 test('entrada pública e guias cobrem a jornada na ordem do fluxo',()=>{

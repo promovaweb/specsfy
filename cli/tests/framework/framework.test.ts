@@ -16,6 +16,7 @@ import { HOME_VARIABLE, MASTER_KEY_VARIABLE } from "../../src/config/paths.ts";
 import { ExitCode } from "../../src/app/exit-codes.ts";
 import { AppError } from "../../src/app/errors.ts";
 import { manifest } from "../../src/app/manifest.ts";
+import { prepareDesignfyFixture } from "../designfy-fixture.ts";
 import { FRAMEWORK_SKILLS, skillDigest } from "../../src/domain/installer.ts";
 import { frameworkTopLevelCommands, skillsCommands } from "../../src/cli/commands/framework.ts";
 import { registerFrameworkTools } from "../../src/mcp/tools/framework.ts";
@@ -29,6 +30,7 @@ let home: string;
 let repository: string;
 let catalogFile: string;
 let log: string;
+let designfyEnv: Record<string, string>;
 
 function git(cwd: string, ...args: string[]) {
   const r = Bun.spawnSync(["git", "-c", "user.email=test@example.com", "-c", "user.name=test", ...args], { cwd });
@@ -41,6 +43,7 @@ beforeAll(() => {
   repository = join(root, "repository");
   log = join(root, "skills.jsonl");
   mkdirSync(home, { recursive: true });
+  designfyEnv = prepareDesignfyFixture(root, home);
   cpSync(join(FRAMEWORK, "skills"), join(repository, "skills"), { recursive: true, filter: (path) => !path.includes(`${join("skills", "tests")}`) });
   mkdirSync(join(repository, "specialists", "specsfy-specialist-x"), { recursive: true });
   writeFileSync(join(repository, "specialists", "specsfy-specialist-x", "SKILL.md"), "---\nname: specsfy-specialist-x\ndescription: X\n---\n");
@@ -71,7 +74,7 @@ fs.writeFileSync(lp, JSON.stringify(l));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
 async function run(args: string[], extra: Record<string, string> = {}) {
-  const env: Record<string, string> = { ...(process.env as Record<string, string>), [HOME_VARIABLE]: home, NO_COLOR: "1", SPECSFY_SKILLS_CLI: process.env.SPECSFY_TEST_STUB!, SPECSFY_SKILLS_LOG: log, ...extra };
+  const env: Record<string, string> = { ...(process.env as Record<string, string>), [HOME_VARIABLE]: home, NO_COLOR: "1", SPECSFY_SKILLS_CLI: process.env.SPECSFY_TEST_STUB!, SPECSFY_SKILLS_LOG: log, ...designfyEnv, ...extra };
   delete env.SPECSFY_NPX_COMMAND;
   delete env[MASTER_KEY_VARIABLE];
   const proc = Bun.spawn(["bun", "run", "src/main.ts", ...args, "--json"], { cwd: CLI, env, stdout: "pipe", stderr: "pipe" });
@@ -109,7 +112,7 @@ describe("install and update", () => {
     expect(r.json?.ok).toBe(true);
     const data = r.json!.data;
     expect(data.project).toBe(project);
-    expect(data.installed).toEqual(expect.arrayContaining([".specsfy/Spec.md", "AGENTS.md", "CLAUDE.md", ".agents/skills/specsfy-setup"]));
+    expect(data.installed).toEqual(expect.arrayContaining([".specsfy/Spec.md", "AGENTS.md", "CLAUDE.md", ".agents/skills/specsfy-setup", ".agents/skills/designfy-viewspec"]));
     expect(data.skipped).toEqual([]);
     expect(data.specialists).toEqual([]);
     for (const path of [".specsfy/Spec.md", ".specsfy/templates/custom", "skills-lock.json", ".specsfy/skills-lock.json"]) expect(existsSync(join(project, path))).toBe(true);
@@ -133,6 +136,20 @@ describe("install and update", () => {
     expect(r.json!.data).toMatchObject({ project, check: false, in_sync: true, updated: [] });
     expect(r.json!.data.plan).toMatchObject({ framework: true, install: [], update: [], rename: [], retire: [], kept: [], files: [] });
     expect(r.json!.data.plan.current).toEqual([...FRAMEWORK_SKILLS]);
+  }, 60_000);
+
+  test("update --check reports a missing Designfy skill and update restores it", async () => {
+    const skill = join(".agents", "skills", "designfy-viewspec");
+    rmSync(join(project, skill), { recursive: true, force: true });
+    const before = snapshot(project);
+    const check = await run(["update", "--check", "--project", project]);
+    expect(check.code).toBe(ExitCode.GATE_FAILED);
+    expect(check.json?.data.plan.files).toContain(skill);
+    expect(snapshot(project)).toEqual(before);
+    const update = await run(["update", "--project", project]);
+    expect(update.code).toBe(0);
+    expect(update.json?.data.updated).toContain(skill);
+    expect(existsSync(join(project, skill, "SKILL.md"))).toBe(true);
   }, 60_000);
 
   test("skills remove of a skill outside Specsfy exits with 2", async () => {

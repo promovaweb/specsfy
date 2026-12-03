@@ -23,6 +23,7 @@ import { renderVerifyWarnings, runVerify } from "../cli/commands/gates.ts";
 import { runProjectTests, type TestRun } from "../domain/project-testing.ts";
 import { Catalog } from "../domain/catalog.ts";
 import { FRAMEWORK_SKILLS, releaseRef, SkillInstaller } from "../domain/installer.ts";
+import { frameworkSettings } from "../cli/commands/framework.ts";
 import { readSkillsLock, skillsLockFingerprint } from "../domain/skill-lock.ts";
 import { installedSpecSpecialists } from "../domain/spec-specialists.ts";
 import { specsFingerprint } from "../domain/progress.ts";
@@ -130,7 +131,7 @@ async function installSkills(project: string, names: string[], catalog?: Catalog
   const framework = new Set<string>(FRAMEWORK_SKILLS);
   const base = names.filter((name) => framework.has(name));
   const specialists = names.filter((name) => name.startsWith("specsfy-specialist-"));
-  const installer = await SkillInstaller.create(project, false, { ref: releaseRef() });
+  const installer = await SkillInstaller.create(project, false, { ...frameworkSettings(), ref: releaseRef() });
   const changed: string[] = [];
   if (base.length) changed.push(...(await installer.installBaseSelection(base)));
   if (specialists.length) {
@@ -164,7 +165,7 @@ export function defaultServices(): TuiServices {
     loadCatalog: () => Catalog.fetch(),
     installSkills,
     removeSkills: async (project, names) => (await SkillInstaller.create(project)).remove(names),
-    updateSkills: async (project) => (await SkillInstaller.create(project, false, { ref: releaseRef() })).updateAll(),
+    updateSkills: async (project) => (await SkillInstaller.create(project, false, { ...frameworkSettings(), ref: releaseRef() })).updateAll(),
     transitionSpec: (project, spec, to) => lifecycleActions.transition(project, spec, to),
     checkNextItem,
     createSpec: (project, title) => runWrite(specCreateDef, { title }, project),

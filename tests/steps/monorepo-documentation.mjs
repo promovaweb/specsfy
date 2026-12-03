@@ -27,7 +27,7 @@ export const monorepoDocumentationSteps = [
   ['a skill exige um guia temático de instalação em specsfy docs', ctx => { for (const source of [ctx.skill, ctx.standard]) includes(source, ['docs/user/installation.md']); assert.ok(existsSync(join(ROOT, 'docs/user/installation.md'))); }],
   ['o guia instala o CLI e o framework no projeto consumidor', ctx => {
     includes(ctx.installation, ['Node.js 22.20', 'npm install --global @promovaweb/specsfy', '`get.specsfy.dev`', 'curl -fL get.specsfy.dev', 'specsfy install --project .', 'specsfy --version', 'specsfy skills list', 'specsfy progress --project .', '## Corrija falhas comuns', '.agents/skills/specsfy-01-inbox', '.specsfy/Spec.md']);
-    for (const term of ['https://get.specsfy.dev', '## Papel', '### Pré-requisitos', 'gh auth login', 'uv tool install', 'git+https://github.com/promovaweb/specsfy', '## Atualize quando', '## Não use para', '## Fonte da verdade e precedência', '.specsfy/templates/Inbox.md']) assert.ok(!ctx.installation.includes(term), term);
+    for (const term of ['https://get.specsfy.dev', '## Papel', '### Pré-requisitos', 'uv tool install', 'git+https://github.com/promovaweb/specsfy', '## Atualize quando', '## Não use para', '## Fonte da verdade e precedência', '.specsfy/templates/Inbox.md']) assert.ok(!ctx.installation.includes(term), term);
   }],
   ['o portal e o guia operacional do CLI apontam para a instalação', ctx => { includes(ctx.router, ['[Instalação](installation.md)']); includes(ctx.cli, ['[guia de instalação](installation.md)']); }],
   ['a porta pública ensina instalação atualização e primeiro uso', ctx => includes(ctx.entrypoint, expected.public_basics)],

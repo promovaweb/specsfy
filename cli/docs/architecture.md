@@ -23,6 +23,7 @@ src/
     backlog.ts            itens de specs/backlog/
     inbox.ts              capturas de specs/inbox/
     installer.ts          instalação das skills, .specsfy/ e blocos gerenciados
+    designfy.ts           resolução, verificação e cache do binário Designfy
     catalog.ts            catálogo de especialistas
     spec-specialists.ts   declarações, sinais e instalação de especialistas
     skill-lock.ts         skills-lock.json

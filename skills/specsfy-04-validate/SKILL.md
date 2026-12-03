@@ -93,6 +93,11 @@ sequenciais.
    No planejamento, `$specsfy-05-tasks` materializa cada ID reservado como
    tarefa `[CODE]` na seção 14 e confere se ela implementa o controle e a
    operação. Com tarefas presentes, o validador também resolve os vínculos.
+   Para cada tela web criada ou alterada no escopo em revisão, abra o ViewSpec
+   vinculado e confirme a rota e a coerência com os critérios de aceite. Rode
+   `designfy viewspec validate <id> --json` na raiz do projeto e exija guia
+   válido e resultado sem erro. Cobre os vínculos ao revisar a definição ou
+   reabri-la por mudança de tela.
    Se faltar uma decisão sobre a interface, registre `BLOCKER` e volte para
    `$specsfy-02-backlog`.
 7. Compare research, requisitos, BDD, plano técnico, modelo de dados,

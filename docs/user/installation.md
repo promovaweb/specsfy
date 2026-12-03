@@ -84,6 +84,20 @@ O instalador publica as etapas numeradas a partir de
 orientações gerais de interface. Ele também insere blocos gerenciados em `AGENTS.md` e
 `CLAUDE.md`, preservando o conteúdo que já existe fora desses blocos.
 
+O Designfy acompanha a instalação pelo CLI e pela aba **Skills** da TUI.
+O Specsfy instala as skills internas no projeto e usa um executável compatível
+no PATH. Quando precisa baixá-lo, confere o SHA-256 e grava o binário em
+`~/.specsfy/bin/v0.1.4/` ou em `SPECSFY_HOME/bin/v0.1.4/` quando
+`SPECSFY_HOME` está definido. Nesse caso, use o caminho do executável ou
+acrescente esse diretório ao PATH da sessão.
+
+Para instalar a dependência, autentique-se no GitHub com uma conta que tenha
+acesso a `promovaweb/designfy`. O Specsfy usa `github.token` do seu cofre,
+`GH_TOKEN`, `GITHUB_TOKEN` ou a sessão de `gh auth login`, nessa ordem.
+Projetos existentes recebem o Designfy com `specsfy update` ou com a tecla
+`u` na aba **Skills**. Use `specsfy update --check` para conferir a
+pendência antes de aplicar.
+
 Ao executar `$specsfy-setup`, o template também gera `DESIGNSYSTEM.MD` na raiz
 do projeto quando o arquivo ainda não existe. O setup preserva um arquivo local
 existente e deixa a aplicação pronta para registrar seus padrões de CRUD,

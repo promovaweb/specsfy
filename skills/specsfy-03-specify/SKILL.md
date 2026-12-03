@@ -197,6 +197,25 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
 
 ### Interface
 
+- Quando a entrega criar ou alterar uma tela web, carregue as skills instaladas
+  `$designfy` e `$designfy-viewspec`. Use o Designfy para ler ou preparar o
+  guia `VIEWSPEC.md` e criar ou atualizar o ViewSpec de cada tela com os modos
+  guia e criação. Encerre essa etapa com os ViewSpecs novos em `draft`.
+- Se as skills estiverem ausentes em um projeto já instalado, execute
+  `specsfy update --project <raiz>` e recarregue-as antes da definição visual.
+- Em `Telas e responsabilidades`, vincule cada tela e rota ao seu arquivo
+  `viewspec/<id>-<slug>/VIEWSPEC.md` por link relativo ao `spec.md`. Nas notas
+  do ViewSpec, registre o ID ou slug da spec, que pode ser localizado com
+  `specsfy specs show <id> --json` mesmo após uma mudança de estado.
+- Rode `designfy viewspec validate <id> --json` na raiz do projeto e confirme
+  `data.guide: "valid"` para cada tela afetada. Se o executável instalado pelo
+  Specsfy estiver fora do PATH, use seu caminho absoluto ou acrescente o
+  diretório dele ao PATH da sessão. O cache fica em `~/.specsfy/bin/`, ou
+  `SPECSFY_HOME/bin/` quando configurado, com uma pasta por versão.
+- O `spec.md` mantém os requisitos, a navegação funcional, o BDD e o aceite.
+  O ViewSpec detalha composição, componentes, tokens, movimento, estados,
+  responsividade e acessibilidade visual. Resolva divergências pela fonte do
+  requisito antes do Definition Gate. A execução visual fica para o Ato III.
 - Quando o cabeçalho declarar `Interface para pessoas: Sim`, preencha na seção
   10 as nove partes do template: stack e convenções locais, telas, fluxo de
   informação, menus e navegação principal, formulários e ações, composição,

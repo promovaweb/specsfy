@@ -43,6 +43,12 @@ Uma direção visual explícita pode alterar um default. Registre a exceção co
 alcance na fonte do consumidor. O catálogo de assets não substitui a fonte
 macro.
 
+Para tela web no escopo da spec, o Designfy detalha o desenho no ViewSpec
+ligado à seção 10. Leia o guia `VIEWSPEC.md` junto das regras do projeto.
+Quando as fontes divergirem, confirme a regra vigente e registre a decisão
+antes de fechar a definição. O plano liga tarefas e itens da checklist
+visual, e a entrega reúne testes de comportamento e capturas.
+
 ## Padrões CRUD
 
 - Lista, detalhe, criação e edição reutilizam o mesmo `PageHeader`, configurado

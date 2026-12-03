@@ -46,9 +46,10 @@ test('navegação direta pode justificar a ausência de menu principal', t => {
 test('skills base exigem descoberta e entrega da interface', () => {
   const contracts = {
     'specsfy-02-backlog': ['telas, fluxo de informação', 'menus e navegação principal', 'stack e as telas existentes'],
-    'specsfy-03-specify': ['Interface para pessoas: Sim', 'menus e navegação principal'],
-    'specsfy-04-validate': ['menus e navegação principal'],
-    'specsfy-05-tasks': ['telas, menus e navegação principal', 'menus e navegação principal'],
+    'specsfy-03-specify': ['Interface para pessoas: Sim', 'menus e navegação principal', '$designfy-viewspec', 'viewspec/<id>-<slug>/VIEWSPEC.md'],
+    'specsfy-04-validate': ['menus e navegação principal', 'designfy viewspec validate <id> --json'],
+    'specsfy-05-tasks': ['telas, menus e navegação principal', 'menus e navegação principal', 'IDs de sua checklist'],
+    'specsfy-06-implement': ['$designfy-review', 'capturas de celular e desktop'],
   };
   for (const [name, terms] of Object.entries(contracts)) includes(skill(name), terms);
   includes(read('skills/specsfy-06-implement/references/implement.md'), ['menus e navegação principal', 'CRUD somente como API']);

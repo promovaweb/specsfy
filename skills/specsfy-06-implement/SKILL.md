@@ -128,6 +128,11 @@ Use o script somente quando o binário `specsfy` não estiver instalado.
   e com RED registrado na spec.
 - Não crie `tasks.md`, `plan.md`, `research.md` ou `data-model.md`; a spec é a
   fonte única.
+- Para uma tarefa de tela com ViewSpec, carregue `$designfy` e execute os
+  itens vinculados com as especialistas do ViewSpec durante GREEN e REFACTOR.
+  Antes de fechar a entrega visual, rode as capturas de celular e desktop,
+  passe por `$designfy-review` e siga o fechamento de `$designfy-viewspec`.
+  Registre na spec os resultados dos testes e o caminho das capturas.
 - Não declare `Delivery Gate: Passed` com tarefa aberta, lacuna de
   rastreabilidade ou comprovação ausente.
 - Os limites completos de cada modo estão na referência correspondente.

@@ -11,7 +11,7 @@
  * - `mcp --list` lists the tools;
  * - `doctor --json` answers with the checks (exit 0 or 3);
  * - `install` materializes the framework in a temporary project from this
- *   repository (a local clone) through the embedded `skills` CLI;
+ *   repository and the Designfy test fixture through the embedded `skills` CLI;
  * - `update --check` then reports the project in sync with the inventory.
  *
  * Usage: bun run smoke (after bun run build).
@@ -20,6 +20,8 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { manifest } from "../src/app/manifest.ts";
+import { DESIGNFY_SKILLS } from "../src/domain/designfy.ts";
+import { prepareDesignfyFixture } from "../tests/designfy-fixture.ts";
 
 const CLI = resolve(import.meta.dir, "..");
 const REPOSITORY = resolve(CLI, "..");
@@ -33,6 +35,7 @@ if (!existsSync(binary)) {
 const root = mkdtempSync(join(tmpdir(), "specsfy-smoke-"));
 const home = join(root, "home");
 const project = join(root, "project");
+let designfyEnv: Record<string, string>;
 mkdirSync(home);
 mkdirSync(project);
 writeFileSync(join(home, "settings.json"), JSON.stringify({ catalog: { repository: REPOSITORY }, update: { check: false } }));
@@ -41,7 +44,12 @@ writeFileSync(join(home, "settings.json"), JSON.stringify({ catalog: { repositor
 function run(args: string[]): { code: number; stdout: string; stderr: string } {
   const result = Bun.spawnSync([binary, ...args], {
     cwd: root,
-    env: { ...process.env, [`${manifest.envPrefix}_HOME`]: home, NO_COLOR: "1" },
+    env: {
+      ...process.env,
+      [`${manifest.envPrefix}_HOME`]: home,
+      ...designfyEnv,
+      NO_COLOR: "1",
+    },
     stdout: "pipe",
     stderr: "pipe",
   });
@@ -59,6 +67,7 @@ function check(name: string, ok: boolean, detail: () => string): void {
 }
 
 try {
+  designfyEnv = prepareDesignfyFixture(root, home);
   const version = run(["--version"]);
   check("--version", version.code === 0 && version.stdout.includes(manifest.version), () => version.stdout + version.stderr);
 
@@ -72,7 +81,9 @@ try {
   check("doctor --json", [0, 3].includes(doctor.code) && doctor.stdout.includes('"checks"'), () => doctor.stdout + doctor.stderr);
 
   const install = run(["install", "--latest", "--project", project, "--json"]);
-  check("install from this repository", install.code === 0 && existsSync(join(project, ".agents", "skills", "specsfy-setup", "SKILL.md")), () => install.stdout + install.stderr);
+  check("install Specsfy and Designfy together", install.code === 0 &&
+    ["specsfy-setup", ...DESIGNFY_SKILLS].every((name) => existsSync(join(project, ".agents", "skills", name, "SKILL.md"))),
+  () => install.stdout + install.stderr);
 
   const update = run(["update", "--check", "--latest", "--project", project, "--json"]);
   check("update --check after install", update.code === 0 && update.stdout.includes('"in_sync": true'), () => update.stdout + update.stderr);

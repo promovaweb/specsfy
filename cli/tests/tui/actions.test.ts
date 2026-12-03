@@ -3,11 +3,14 @@
  * services, plus one real gate run through `executeScriptCommand`.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ScriptCommandDef } from "../../src/engine/script-command.ts";
 import type { TestRun } from "../../src/domain/project-testing.ts";
+import { HOME_VARIABLE } from "../../src/config/paths.ts";
 import { defaultServices } from "../../src/tui/services.ts";
-import { EXAMPLE, fakeServices, isolateHome, mount } from "./helpers.ts";
+import { prepareDesignfyFixture } from "../designfy-fixture.ts";
+import { emptyProject, EXAMPLE, fakeServices, isolateHome, mount } from "./helpers.ts";
 
 let restoreHome: () => void;
 beforeAll(() => { restoreHome = isolateHome(); });
@@ -130,6 +133,39 @@ describe("tests", () => {
 });
 
 describe("skills", () => {
+  test("a confirmed framework skill installs Designfy in the selected project", async () => {
+    const project = emptyProject();
+    const resetHome = isolateHome();
+    const home = process.env[HOME_VARIABLE]!;
+    const environment = prepareDesignfyFixture(home, home);
+    const previous = Object.fromEntries(Object.keys(environment).map((key) => [key, process.env[key]]));
+    Object.assign(process.env, environment);
+    writeFileSync(join(home, "settings.json"), JSON.stringify({
+      catalog: { repository: join(EXAMPLE, "..") },
+      update: { check: false },
+    }));
+    const services = fakeServices({ installSkills: defaultServices().installSkills });
+    const tui = await mount({ project: project.path, initialTab: "skills", services, height: 40 });
+    try {
+      await tui.waitFor(/> ○ available {2}specsfy-01-inbox/);
+      await tui.press("i");
+      await tui.waitFor("Press y to confirm");
+      expect(existsSync(join(project.path, ".agents", "skills", "designfy-viewspec", "SKILL.md"))).toBe(false);
+      await tui.press("y");
+      await tui.waitFor("✓ Installed:", 30_000);
+      expect(existsSync(join(project.path, ".agents", "skills", "specsfy-01-inbox", "SKILL.md"))).toBe(true);
+      expect(existsSync(join(project.path, ".agents", "skills", "designfy-viewspec", "SKILL.md"))).toBe(true);
+    } finally {
+      await tui.close();
+      for (const [key, value] of Object.entries(previous)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+      resetHome();
+      project.cleanup();
+    }
+  }, 40_000);
+
   test("install asks for confirmation; n cancels and y runs once", async () => {
     const installs: string[][] = [];
     const services = fakeServices({ installSkills: async (_project, names) => { installs.push(names); return names; } });

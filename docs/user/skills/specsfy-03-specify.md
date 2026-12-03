@@ -63,6 +63,12 @@ Para uma interface de recursos, liste as operações incluídas no
 `Contrato CRUD`. Por exemplo, `Operações: listar, criar` pede uma listagem e
 uma ação de criação. Uma spec antiga sem a linha segue o contrato completo.
 
+Ao especificar uma tela web, a skill usa o Designfy para detalhar a composição
+dentro dos padrões do projeto. Você pode revisar a rota e o comportamento
+na seção 10 da spec e abrir o ViewSpec vinculado para conferir os componentes,
+os estados e a adaptação a celular e desktop. A implementação vem depois da
+aprovação e do planejamento.
+
 ## O que esperar
 
 - formato `Specsfy/2.0`.

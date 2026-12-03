@@ -48,6 +48,8 @@ import {
 import { AppError, error as appError } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 import { manifest } from "../app/manifest.ts";
+import { DESIGNFY_REPOSITORY, DESIGNFY_SKILLS, DESIGNFY_TAG, designfyBinaryPath, ensureDesignfyBinary, hasDesignfyBinary } from "./designfy.ts";
+import { githubToken } from "./github.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -217,7 +219,7 @@ export class SkillInstaller {
     return withRepositoryCheckout(
       this.repository,
       BASE_DIRECTORY,
-      (checkout) => this.installBaseFromCheckout(checkout, names),
+      (checkout) => this.installBaseFromCheckout(checkout, names, true),
       this.ref,
     );
   }
@@ -226,6 +228,7 @@ export class SkillInstaller {
   async installBaseFromCheckout(
     checkout: string,
     names: readonly string[] = BASE_SKILLS,
+    withDesignfy = false,
   ): Promise<string[]> {
     await this.validateSkillInstallation(checkout, names);
     const legacy = await this.legacyBaseTargets();
@@ -235,6 +238,7 @@ export class SkillInstaller {
       join(this.project, "CLAUDE.md"),
       join(this.project, "skills-lock.json"),
       ...names.map((name) => join(this.project, ".agents", "skills", name)),
+      ...(withDesignfy ? DESIGNFY_SKILLS.map((name) => this.designfySkillPath(name)) : []),
       ...legacy.map(([, target]) => target),
     ], async () => {
       const changed = await this.installFrameworkFromCheckout(checkout);
@@ -242,6 +246,7 @@ export class SkillInstaller {
         ...(await this.installFromCheckout(checkout, names, "base")),
         ...(await this.removeLegacyBase(legacy)),
       );
+      if (withDesignfy) changed.push(...await this.installDesignfy(await this.pendingDesignfy()));
       return changed;
     });
   }
@@ -393,15 +398,18 @@ export class SkillInstaller {
    * with force. With `check` nothing is written and only the plan returns.
    */
   async reconcile(check = false): Promise<{ plan: UpdatePlan; changed: string[] }> {
-    return withRepositoryCheckout(this.repository, undefined, (root) => this.reconcileFromCheckout(root, check), this.ref);
+    return withRepositoryCheckout(this.repository, undefined, (root) => this.reconcileFromCheckout(root, check, true), this.ref);
   }
 
   /** Same as `reconcile`, from a local copy of the framework repository. */
-  async reconcileFromCheckout(root: string, check = false): Promise<{ plan: UpdatePlan; changed: string[] }> {
+  async reconcileFromCheckout(root: string, check = false, withDesignfy = false): Promise<{ plan: UpdatePlan; changed: string[] }> {
     const skillsDirectory = join(root, BASE_DIRECTORY);
     const specialistsDirectory = join(root, SPECIALISTS_DIRECTORY);
     const inventory = await readInventory(skillsDirectory);
     const plan = await this.planUpdate(inventory, skillsDirectory, specialistsDirectory);
+    const frameworkFiles = [...plan.files];
+    const designfy = withDesignfy && plan.framework ? await this.pendingDesignfy() : [];
+    plan.files.push(...designfy);
     if (check || planInSync(plan)) return { plan, changed: [] };
     const isSpecialist = (name: string) => name.startsWith("specsfy-specialist-");
     const write = [...plan.install, ...plan.update];
@@ -415,15 +423,53 @@ export class SkillInstaller {
       join(this.project, "CLAUDE.md"),
       join(this.project, "skills-lock.json"),
       ...[...write, ...remove].map(skillPath),
+      ...designfy.filter((path) => path !== designfyBinaryPath()),
     ], async () => {
       const paths: string[] = [];
-      if (plan.framework && plan.files.length) paths.push(...(await this.installFrameworkFromCheckout(skillsDirectory)));
+      if (plan.framework && frameworkFiles.length) paths.push(...(await this.installFrameworkFromCheckout(skillsDirectory)));
       if (base.length) paths.push(...(await this.installFromCheckout(skillsDirectory, base, "base")));
       if (specialists.length) paths.push(...(await this.installFromCheckout(specialistsDirectory, specialists, "specialists")));
       if (remove.length) paths.push(...(await this.removeLegacyBase(remove.map((name) => [name, skillPath(name)]))));
+      paths.push(...await this.installDesignfy(designfy));
       return paths;
     });
     return { plan, changed };
+  }
+
+  private designfySkillPath(name: string): string {
+    return join(this.project, ".agents", "skills", name);
+  }
+
+  /** Plans only missing or unreconciled dependency artifacts. */
+  private async pendingDesignfy(): Promise<string[]> {
+    const lock = await this.readLock();
+    const source = `designfy@${DESIGNFY_TAG}`;
+    const pending: string[] = [];
+    for (const name of DESIGNFY_SKILLS) {
+      const path = this.designfySkillPath(name);
+      if (lock.skills[name]?.source !== source || !(await isFile(join(path, "SKILL.md")))) pending.push(path);
+    }
+    if (!(await hasDesignfyBinary())) pending.push(designfyBinaryPath());
+    return pending;
+  }
+
+  /** Materializes the pinned skills without changing the project's visual stack. */
+  private async installDesignfy(pending: string[]): Promise<string[]> {
+    if (!pending.length) return [];
+    const path = designfyBinaryPath();
+    const names = pending.filter((entry) => entry !== path).map((entry) => basename(entry));
+    const installed = names.length ? await withRepositoryCheckout(
+      DESIGNFY_REPOSITORY,
+      "skills",
+      (checkout) => this.installFromCheckout(checkout, names, `designfy@${DESIGNFY_TAG}`),
+      DESIGNFY_TAG,
+      await designfyGitEnvironment(),
+    ) : [];
+    if (pending.includes(path)) {
+      await ensureDesignfyBinary();
+      installed.push(path);
+    }
+    return installed;
   }
 
   /** Compares the project with an inventory and its source, without writing. */
@@ -739,6 +785,7 @@ async function withRepositoryCheckout<T>(
   directory: string | undefined,
   action: (checkout: string) => Promise<T>,
   ref?: string,
+  privateEnv?: NodeJS.ProcessEnv,
 ): Promise<T> {
   const temporary = await mkdtemp(join(tmpdir(), "specsfy-install-"));
   const checkout = join(temporary, "checkout");
@@ -747,9 +794,12 @@ async function withRepositoryCheckout<T>(
       let pinned = false;
       if (ref) {
         try {
-          await execFileAsync("git", ["clone", "--depth", "1", "--branch", ref, repository, checkout]);
+          await execFileAsync("git", ["clone", "--depth", "1", "--branch", ref, repository, checkout], { env: privateEnv });
           pinned = true;
         } catch {
+          if (privateEnv) {
+            throw appError.network(`could not clone Designfy ${ref}; authenticate to GitHub with access to promovaweb/designfy (specsfy github.token or gh auth login)`);
+          }
           // The repository has no such tag or branch (a custom repository or
           // an unreleased build): fall back to the default branch.
           await rm(checkout, { recursive: true, force: true });
@@ -757,6 +807,7 @@ async function withRepositoryCheckout<T>(
       }
       if (!pinned) await execFileAsync("git", ["clone", "--depth", "1", repository, checkout]);
     } catch (error) {
+      if (error instanceof AppError) throw error;
       const detail =
         error && typeof error === "object" && "stderr" in error
           ? String((error as { stderr?: unknown }).stderr ?? "").trim()
@@ -771,6 +822,20 @@ async function withRepositoryCheckout<T>(
   } finally {
     await rm(temporary, { recursive: true });
   }
+}
+
+/** Supplies credentials only to Git, scoped to the private repository. */
+async function designfyGitEnvironment(): Promise<NodeJS.ProcessEnv> {
+  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
+  const token = await githubToken();
+  if (!token) return env;
+  const index = Number(process.env.GIT_CONFIG_COUNT ?? "0");
+  return {
+    ...env,
+    GIT_CONFIG_COUNT: String(index + 1),
+    [`GIT_CONFIG_KEY_${index}`]: `http.${DESIGNFY_REPOSITORY}.extraHeader`,
+    [`GIT_CONFIG_VALUE_${index}`]: `Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString("base64")}`,
+  };
 }
 
 async function extractSourceBlock(path: string): Promise<string> {

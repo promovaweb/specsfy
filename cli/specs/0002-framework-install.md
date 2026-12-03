@@ -57,3 +57,21 @@ Commands em `src/cli/commands/framework.ts` sobre `src/domain/installer.ts`,
 - [x] `skills remove` de skill externa ao Specsfy sai com 2
 
 ## Notes
+
+### Dependência Designfy
+
+- Dado um projeto sem Designfy, ao confirmar a instalação do framework
+  pelo CLI ou pela TUI, o instalador disponibiliza o binário compatível
+  e as skills internas do Designfy no projeto.
+- Dado um projeto já instalado, a atualização detecta e instala a
+  dependência ausente. A consulta com `update --check` informa a
+  pendência sem instalar a dependência.
+- Dado que o GitHub recusou acesso ou que a soma do binário diverge, a
+  instalação informa o erro e permite nova tentativa.
+- Dada uma spec de interface web, a etapa de definição vincula os
+  ViewSpecs das telas afetadas à seção de interface da spec.
+
+O instalador compartilhado fixa a release do Designfy, verifica seu
+`SHA256SUMS` e reaproveita um executável compatível encontrado no PATH ou
+no cache do Specsfy. As skills são materializadas pelo mesmo gestor das
+skills base e preservam alterações locais.

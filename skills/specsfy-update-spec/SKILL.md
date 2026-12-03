@@ -76,6 +76,10 @@ pedido puder alterar comportamento, plano ou fronteira entre specs.
 | esclarecimento editorial sem mudança de significado | preserve os gates e altere somente a redação necessária |
 | mudança de comportamento, aceite, escopo, dados, segurança ou interface | reabra desde o Ato I |
 | mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato II |
+
+Quando uma mudança reabrir a definição de uma tela web, leve o ViewSpec já
+vinculado para `$specsfy-03-specify`. Revise a rota, a checklist e os critérios
+afetados e preserve o identificador enquanto a tela for a mesma.
 | capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue `$specsfy-02-backlog` ou `$specsfy-03-specify` conforme a maturidade do pedido |
 
 Quando opções plausíveis mudarem materialmente o resultado, faça handoff para
