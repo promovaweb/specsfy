@@ -200,11 +200,11 @@ npx skills add https://github.com/promovaweb/specsfy \
   --skill specsfy-specialist-<nome> --agent universal --copy --full-depth
 ```
 
-O catálogo reúne 27 especialistas: Laravel, MCP, Supabase, PostgreSQL, MySQL,
-MongoDB, Redis, Modelagem, Arquitetura, Interface, Componentes de UI, React,
-Tailwind CSS, Next.js, TypeScript, Docker, Servidor, Cloudflare, Entrega, n8n,
-Git, Observabilidade, Testes, Segurança de Aplicações, Code Review, Debugging e
-Pesquisa. O guia de cada um está em
+O catálogo reúne 29 especialistas: Laravel, Laravel for Go, Laravel for Rust,
+MCP, Supabase, PostgreSQL, MySQL, MongoDB, Redis, Modelagem, Arquitetura,
+Interface, Componentes de UI, React, Tailwind CSS, Next.js, TypeScript, Docker,
+Servidor, Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de
+Aplicações, Code Review, Debugging e Pesquisa. O guia de cada um está em
 [docs/user/specialists.md](../docs/user/specialists.md).
 
 As bases informam o nome, a finalidade e as dependências do especialista. Se
@@ -277,7 +277,9 @@ Testes e fixtures das skills permanecem neste módulo e criam specs somente
 em diretórios temporários.
 
 Nos projetos consumidores, o runner dos testes derivados do BDD é selecionado
-pela stack. Projetos PHP, inclusive Laravel com frontend Node, usam Pest. Em
+pela stack. Projetos PHP, inclusive Laravel com frontend Node, usam Pest.
+Projetos Laravel for Go usam `go test` e projetos Laravel for Rust usam
+`cargo test`. Em
 projetos exclusivamente Node, o agente pergunta qual runner adotar antes de
 criar ou executar testes e sugere Vitest como padrão. O Gherkin permanece
 somente na `spec.md` como referência: agentes derivam testes executáveis dele,

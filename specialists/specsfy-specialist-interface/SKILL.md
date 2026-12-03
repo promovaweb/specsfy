@@ -253,3 +253,6 @@ contraste e uso do shell. A composição deve informar e orientar a tarefa.
 - `$specsfy-specialist-code-review` amplia a revisão além de acessibilidade.
 - `$specsfy-specialist-testing` executa o teste de navegação, formulário e
   teclado que comprova os estados e a semântica definidos aqui.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust`
+  implementam as páginas Inertia em Laravel for Go e Laravel for Rust e
+  definem as props que o servidor entrega.

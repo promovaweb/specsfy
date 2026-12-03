@@ -204,7 +204,9 @@ Não use para:
 - `$specsfy-specialist-architecture` define o boundary, o contrato HTTP e o
   atributo de qualidade mensurável que este especialista mede.
 - `$specsfy-specialist-laravel` define o runtime Octane, as filas, o scheduler e
-  o cache que produzem os sinais do modo app.
+  o cache que produzem os sinais do modo app. Em Laravel for Go e Laravel
+  for Rust, quem define o binário, o worker e o agendador é
+  `$specsfy-specialist-laravel-go` ou `$specsfy-specialist-laravel-rust`.
 - `$specsfy-specialist-debugging` consome os sinais para isolar causa e pede
   instrumentação adicional quando a comprovação é insuficiente.
 - `$specsfy-specialist-docker` expõe runtime, service e node signals; esta

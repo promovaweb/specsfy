@@ -109,9 +109,13 @@ node .agents/skills/specsfy-specialist-delivery/scripts/scaffold.mjs \
   --image registry.example/org/aplicacao
 ```
 
-O comando lê `SEMVER` na raiz e cria o `Dockerfile` com Open Swoole, o
-`compose.yaml` para desenvolvimento, o `stack.yaml` para produção e a pasta
-`ansible/`. Aplicações Laravel executam Octane com `--server=swoole`. O
+O comando lê `SEMVER` na raiz e cria o `Dockerfile`, o `compose.yaml` para
+desenvolvimento, o `stack.yaml` para produção e a pasta `ansible/`. Em
+Laravel em PHP, a imagem usa Open Swoole e a aplicação executa Octane com
+`--server=swoole`. Em Laravel for Go e Laravel for Rust, a imagem leva o
+binário compilado e a stack ganha os serviços `worker` (`queue:work`) e
+`scheduler` (`schedule:work`). O gerador detecta a stack pelo projeto e aceita
+`--stack php|go|rust`. O
 playbook cria o usuário `deploy`, instala o Docker Engine, ativa o Docker
 Swarm e publica a stack pelo manager. Se algum desses arquivos já existir, o gerador
 encerra sem sobrescrever o conteúdo.

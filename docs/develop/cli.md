@@ -142,11 +142,25 @@ testes do módulo.
 
 ## Testes do consumidor
 
-`src/domain/project-testing.ts` detecta hoje Laravel com Pest. Antes de criar
-o processo, o módulo exige um banco de teste separado em `.env.testing`; sem
-essa prova, a execução para com `GATE_FAILED` e o PHP não inicia. Projeto sem
-runner conhecido recebe `NOT_FOUND`. O command `test`, a tool MCP
+`src/domain/project-testing.ts` detecta três runners. Laravel em PHP com
+Pest usa `php artisan test`, Laravel for Go usa `go test ./...` e Laravel
+for Rust usa `cargo test`. O comando `test`, a ferramenta MCP
 `project_test` e a aba Tests usam o mesmo caminho.
+
+O CLI verifica o banco antes de iniciar o runner, com a mesma regra de
+`specsfy gate database`. Em PHP, exige `.env.testing` com `APP_ENV=testing` e
+um banco diferente do destino de `.env`, e recusa o trait `RefreshDatabase`.
+Em Go e Rust, o projeto tem banco quando há `DATABASE_URL` (no processo, em
+`.env.testing` ou em `.env`), migrations em `database/migrations/` ou uma
+feature `database-*` do `laravel-rust`. Com banco, o gate exige
+`laraveltest.RefreshDatabase` em `tests/tests.go` ou `.refresh_database()` em
+`src/testing.rs`, que isolam cada teste numa cópia `<banco>_test_N`. Sem a
+proteção, o gate retorna `PENDING` e a execução para com `GATE_FAILED` antes
+de criar o processo. Sem runner na raiz, `detectProjectTestCommand` procura
+projetos Go e Rust em até dois níveis e nos membros do workspace Cargo, e
+recusa a execução quando acha mais de um. Projeto sem runner conhecido
+recebe `NOT_FOUND`. `migrate:fresh` e `db:wipe` são recusados em qualquer
+stack.
 
 ## Atualização
 

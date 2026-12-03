@@ -181,7 +181,12 @@ input → inbox → backlog → spec → validate → tasks → implement (tests
 
 ## Contrato de runtime Laravel
 
-Toda aplicação Laravel usa Laravel Octane como servidor de aplicação. O pacote
+Este contrato vale para Laravel em PHP, reconhecido por `artisan` e
+`laravel/framework`. Laravel for Go (`go.laravel.com` no `go.mod`) e Laravel
+for Rust (`laravel-rust` no `Cargo.toml`) compilam a aplicação num binário e
+seguem o parágrafo final desta seção.
+
+Toda aplicação Laravel em PHP usa Laravel Octane como servidor de aplicação. O pacote
 `laravel/octane` é obrigatório com Open Swoole. O Octane usa o identificador
 `swoole` para esse servidor. Código executado por workers persistentes não pode
 manter
@@ -190,6 +195,14 @@ devem exercitar o processo Octane que atende o tráfego real. No setup, registre
 ausência de runtime ou de um dos seus componentes como pendência de stack.
 O setup pode fechar com a pendência registrada. Planeje a instalação e
 configuração como pré-condição do deploy.
+
+Em Laravel for Go e Laravel for Rust, o runtime é o binário compilado
+(`go build` ou `cargo build --release`), sem Octane nem Composer. Build,
+healthcheck e deploy exercitam esse binário e os três processos que ele
+atende: o servidor HTTP, o worker `queue:work` e o agendador `schedule:run`.
+A versão do framework vem do `go.mod` ou do `Cargo.lock`, e a API vem da
+documentação que o módulo instalado carrega. Use
+`$specsfy-specialist-laravel-go` ou `$specsfy-specialist-laravel-rust`.
 
 ## Contrato de experiência de interface
 
@@ -208,6 +221,12 @@ definição, a conversa deve esclarecer, somente nas lacunas reais:
 6. como conteúdo, ações e dados se distribuem na tela em desktop e mobile;
 7. como aparecem loading, vazio, erro, sucesso, permissão insuficiente e
    acessibilidade por teclado.
+
+Para uma tela web criada ou alterada, leia o guia `VIEWSPEC.md` com
+`$designfy` e `$designfy-viewspec` e vincule o ViewSpec da tela à seção 10.
+O `spec.md` mantém o comportamento e o aceite. O ViewSpec detalha as
+decisões visuais que as tarefas de interface executarão depois do Plan Gate.
+Na entrega, registre a revisão visual junto da evidência dos testes.
 
 ### Contrato CRUD
 
@@ -441,7 +460,8 @@ sem mudança observável, pare o ciclo e relate o impasse.
 
 ### Proteção do banco de desenvolvimento
 
-Nenhuma etapa executa testes usando o banco de desenvolvimento. Em Laravel, o
+Nenhuma etapa executa testes usando o banco de desenvolvimento. Em Laravel em
+PHP, o
 setup e cada skill que roda testes exigem `.env.testing`, `APP_ENV=testing` e
 um destino de banco explicitamente diferente do `.env`. Enquanto essa
 separação não estiver comprovada, nenhum teste focal, suíte ou regressão pode
@@ -452,8 +472,19 @@ recusa inclui `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
 `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
 `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE`,
 `RefreshDatabase`, `DatabaseMigrations` e equivalentes. Autorização da pessoa
-não remove essa proteção. Em Laravel, use `DatabaseTransactions` e factories
-restritas aos registros do caso.
+não remove essa proteção. Em Laravel em PHP, use `DatabaseTransactions` e
+factories restritas aos registros do caso.
+
+Em Laravel for Go e Laravel for Rust a proteção é do próprio framework e o
+nome engana: `laraveltest.RefreshDatabase` em `tests/tests.go` e
+`.refresh_database()` em `src/testing.rs` fazem cada teste usar uma cópia
+numerada do banco (`<banco>_test_N`) e desfazer a transação. Sem essa opção,
+o teste grava no banco de `DATABASE_URL`. Nessas duas stacks a opção é
+obrigatória sempre que o projeto tem banco (`DATABASE_URL` definido,
+migrations em `database/migrations/` ou feature `database-*` do
+`laravel-rust`), e
+`specsfy gate database` devolve `PENDING` quando ela falta. `migrate:fresh`
+e `db:wipe` continuam recusados.
 
 ## Três atos e estado
 

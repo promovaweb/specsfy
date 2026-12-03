@@ -3,7 +3,7 @@
   "opencli": "0.1",
   "info": {
     "title": "Specsfy",
-    "version": "0.41.4",
+    "version": "0.42.0",
     "summary": "Install the Specsfy framework, run the spec lifecycle and its gates, and serve them to agents over MCP.",
     "description": "Install the Specsfy framework, run the spec lifecycle and its gates, and serve them to agents over MCP. Without arguments it opens the TUI; \"specsfy mcp\" starts the MCP server over stdio; any other command runs as a CLI with text or --json output.",
     "contact": {
@@ -2038,7 +2038,7 @@
           },
           {
             "name": "database",
-            "description": "Check that tests use a separate database and that a command cannot wipe data.",
+            "description": "Check Laravel Pest, Laravel for Go and Laravel for Rust DBs.",
             "options": [
               {
                 "name": "--command",
@@ -2245,7 +2245,7 @@
         "options": [
           {
             "name": "--project",
-            "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+            "description": "Directory to test. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
             "arguments": [
               {
                 "name": "dir",

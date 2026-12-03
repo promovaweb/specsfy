@@ -202,6 +202,9 @@ precisa guardar quando o sistema atual não responder.
 - `$specsfy-specialist-mysql` e `$specsfy-specialist-mongodb` materializam o
   mesmo modelo em tabela relacional ou em documento, sem mudar entidades,
   relações e invariantes decididos aqui.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` escrevem
+  migrations só de avanço e models em Laravel for Go e Laravel for Rust com o
+  modelo já definido aqui.
 
 Leia [references/standards.md](references/standards.md) para o padrão comum, o
 índice dos modos e as fontes primárias. Leia

@@ -12,7 +12,7 @@
 import { execFile, spawnSync } from "node:child_process";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import embeddedCatalog from "../../../specialists/catalog.json";
 import { AppError, error as appError } from "../app/errors.ts";
@@ -287,8 +287,10 @@ export class Catalog {
   }
 }
 
+/** Collects dependency names from the manifests at one project root. */
 async function readDependencies(project: string): Promise<string[]> {
-  const dependencies: string[] = [];
+  const nativeDependencies = await Promise.all([readGoDependencies(project), readCargoDependencies(project)]);
+  const dependencies = nativeDependencies.flat();
   for (const filename of ["package.json", "composer.json"]) {
     const path = join(project, filename);
     if (!(await isFile(path))) continue;
@@ -311,6 +313,78 @@ async function readDependencies(project: string): Promise<string[]> {
     }
   }
   return dependencies;
+}
+
+/** Reads Go module paths from single-line and grouped require directives. */
+export async function readGoDependencies(project: string): Promise<string[]> {
+  const source = await readFile(join(project, "go.mod"), "utf8").catch(() => "");
+  const dependencies: string[] = [];
+  let grouped = false;
+  for (const raw of source.split(/\r?\n/u)) {
+    const line = raw.replace(/\/\/.*$/u, "").trim();
+    if (line === ")") {
+      grouped = false;
+      continue;
+    }
+    if (/^require\s+\($/u.test(line)) {
+      grouped = true;
+      continue;
+    }
+    const directive = grouped ? line : /^require\s+(.+)$/u.exec(line)?.[1];
+    const dependency = directive && /^("[^"]+"|\S+)\s+\S+$/u.exec(directive)?.[1];
+    if (dependency) dependencies.push(dependency.replace(/^"|"$/gu, ""));
+  }
+  return dependencies;
+}
+
+async function readCargoManifest(project: string): Promise<Record<string, unknown>> {
+  try {
+    const payload: unknown = Bun.TOML.parse(await readFile(join(project, "Cargo.toml"), "utf8"));
+    return isRecord(payload) ? payload : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Reads Cargo dependency keys, optionally including shared workspace declarations. */
+export async function readCargoDependencies(project: string, includeWorkspace = true): Promise<string[]> {
+  const payload = await readCargoManifest(project);
+  const workspace = includeWorkspace && isRecord(payload.workspace) ? payload.workspace.dependencies : undefined;
+  return [payload.dependencies, payload["dev-dependencies"], payload["build-dependencies"], workspace]
+    .flatMap((section) => isRecord(section) ? Object.keys(section) : []);
+}
+
+/** Reads the explicit Cargo workspace member paths and patterns at this root. */
+export async function readCargoWorkspaceMembers(project: string): Promise<string[]> {
+  const { workspace } = await readCargoManifest(project);
+  if (!isRecord(workspace) || !Array.isArray(workspace.members)) return [];
+  return workspace.members.filter((member): member is string => typeof member === "string");
+}
+
+function hasDatabaseFeature(dependency: unknown): boolean {
+  return isRecord(dependency) && Array.isArray(dependency.features) &&
+    dependency.features.some((feature) => typeof feature === "string" && feature.startsWith("database-"));
+}
+
+/** Checks features on the Laravel runtime dependency and on its inherited declaration. */
+export async function cargoEnablesLaravelDatabase(project: string): Promise<boolean> {
+  const manifest = await readCargoManifest(project);
+  const dependency = isRecord(manifest.dependencies) ? manifest.dependencies["laravel-rust"] : undefined;
+  if (hasDatabaseFeature(dependency)) return true;
+  if (!isRecord(dependency) || dependency.workspace !== true) return false;
+
+  const explicit = isRecord(manifest.package) && typeof manifest.package.workspace === "string"
+    ? resolve(project, manifest.package.workspace)
+    : undefined;
+  for (let directory = explicit ?? project;;) {
+    const { workspace } = await readCargoManifest(directory);
+    if (isRecord(workspace)) {
+      return isRecord(workspace.dependencies) && hasDatabaseFeature(workspace.dependencies["laravel-rust"]);
+    }
+    const parent = dirname(directory);
+    if (explicit || directory === parent) return false;
+    directory = parent;
+  }
 }
 
 function imageRepository(image: string): string {

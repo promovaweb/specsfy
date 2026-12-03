@@ -156,6 +156,8 @@ description: Modelar, consultar, migrar e operar PostgreSQL com integridade, ín
   relacional não serve; aqui permanece a integridade referencial do schema.
 - `$specsfy-specialist-n8n` quando o Postgres guarda workflow, execução e
   credencial da instância n8n: o schema, o índice e a poda continuam aqui.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` quando o
+  ponto de entrada for um model de Laravel for Go ou de Laravel for Rust.
 
 Leia [references/standards.md](references/standards.md) para tipos, índices,
 concorrência, segurança, migrations, operação e fontes oficiais.

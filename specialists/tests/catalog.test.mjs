@@ -61,7 +61,7 @@ test('referências entre especialistas possuem correspondência recíproca', () 
 });
 test('metadados permitem descobrir e instalar as dependências', () => {
   const stackNames = [
-    'cloudflare', 'docker', 'laravel', 'mcp', 'mongodb', 'mysql', 'n8n', 'nextjs',
+    'cloudflare', 'docker', 'laravel', 'laravel-go', 'laravel-rust', 'mcp', 'mongodb', 'mysql', 'n8n', 'nextjs',
     'postgres', 'react', 'redis', 'supabase', 'tailwind-css', 'testing', 'typescript',
     'ui-components',
   ].map(name => `specsfy-specialist-${name}`);

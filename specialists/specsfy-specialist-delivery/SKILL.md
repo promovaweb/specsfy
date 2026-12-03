@@ -210,9 +210,16 @@ No modo deploy:
 - Manter `SEMVER` na raiz governando imagem, manifesto, tag Git e release, com
   `compose.yaml` para desenvolvimento e `stack.yaml` para produção em Docker
   Swarm.
-- No template do Specsfy para Laravel, exigir `laravel/octane` com Open
+- No template do Specsfy para Laravel em PHP, exigir `laravel/octane` com Open
   Swoole: a imagem instala `openswoole` e Compose e stack executam
   `--server=swoole`. (regra da casa)
+- Em Laravel for Go e Laravel for Rust, gerar o template do binário
+  compilado. O scaffold detecta a stack por `artisan`, por `go.laravel.com`
+  no `go.mod` ou por `laravel-rust` no `Cargo.toml`, e aceita
+  `--stack php|go|rust`. A stack tem três serviços com a mesma imagem: `app`
+  executa o binário, `worker` executa `queue:work` e `scheduler` executa
+  `schedule:work`. A migration roda com `migrate --force` num container
+  descartável, depois dos secrets e antes do rollout. Octane não se aplica.
 - Usar Cloudflare Tunnel como entrada pública padrão, com `cloudflared` na mesma
   rede overlay e sem porta pública no Laravel; o hostname aponta para
   `http://app:8000`. Trocar só a pedido, sem gerar serviço e secret do token.
@@ -319,6 +326,8 @@ No modo pipeline:
   automação com escrita e produz o relatório somente leitura.
 - `$specsfy-specialist-docker` prepara imagem, Compose e Swarm, incluindo
   `update_config`, secrets e o rollout dentro do cluster.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` definem
+  o binário, as features e os processos que o template de Go e Rust publica.
 - `$specsfy-specialist-git` entrega a branch e a tag corretas no Gitflow e
   resolve conflito já aberto.
 - `$specsfy-specialist-observability` fornece os sinais objetivos que continuam,

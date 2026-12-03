@@ -149,8 +149,8 @@ export const gateDefinitions: ScriptCommandDef[] = [
   {
     name: "database",
     tool: "gate_database",
-    description: "Check that tests use a separate database and that a command cannot wipe data.",
-    longDescription: "Inspects .env and .env.testing (and migrate:status in Laravel) and, with --command, refuses commands or package scripts that drop structures or records. The script status \"ignored\" (exit 3) also fails the gate.",
+    description: "Check Laravel Pest, Laravel for Go and Laravel for Rust DBs.",
+    longDescription: "Pest requires a separate database in .env.testing. Go and Rust require their database refresh option when DATABASE_URL is set in the test environment or shell, migrations exist, or laravel-rust enables a database-* feature. Without a runner at the root, the gate checks Cargo workspace members and subdirectories up to two levels deep. With --command, the gate refuses commands or package scripts that drop structures or records. The script status \"ignored\" (exit 3) also fails the gate.",
     script: "specsfy-setup/scripts/check_database_safety.mjs",
     project: "project-flag",
     params: [{ name: "command", kind: "option", placeholder: "command", description: "Command line to check before running it, e.g. \"php artisan test\"." }],

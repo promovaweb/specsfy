@@ -51,7 +51,7 @@ Use quando outra skill carrega o setup ou quando há handoff automático.
    No script, use `--paths <caminho1> <caminho2>`. Use `--paths '[]'` no CLI
    ou no script quando souber que nenhum caminho mudou.
 
-3. Em Laravel, execute também `specsfy gate database --project <raiz>`
+3. Em Laravel (PHP, Go ou Rust), execute também `specsfy gate database --project <raiz>`
    (seção `Proteção do banco durante o setup`).
 4. Se tudo estiver atual, devolva o controle à skill chamadora. Se houver
    `PENDING`, resolva pela tabela de handoffs da seção `Monitorar e resolver
@@ -94,7 +94,7 @@ em paralelo; as etapas dependem do resultado da anterior.
    `context_setup`. Sem o binário instalado, rode
    `node .agents/skills/specsfy-setup/scripts/setup_context.mjs --project <raiz>`.
    Detalhes na seção `Arquivos de contexto`.
-6. **Proteger o banco.** Em Laravel, rode a conferência da seção
+6. **Proteger o banco.** Em Laravel (PHP, Go ou Rust), rode a conferência da seção
    `Proteção do banco durante o setup`.
 7. **Inspecionar o resultado.** Abra os arquivos gerados, incluindo
    `.specsfy/USER-PROFILE.md` e `.specsfy/PACKAGES.md` quando existir, e a
@@ -109,8 +109,8 @@ em paralelo; as etapas dependem do resultado da anterior.
 8. **Conversar sobre lacunas.** Siga as seções `Perfil de conhecimento e
    memória de respostas` e `Roteiro adaptativo do setup`.
 9. **Instalar especialistas e diagnosticar stack.** Siga a seção `Stack e
-   especialistas instalados pelo setup` e, em Laravel, registre as ausências
-   conforme `Diagnóstico de stack para Laravel`.
+   especialistas instalados pelo setup` e, em Laravel em PHP, registre as
+   ausências conforme `Diagnóstico de stack para Laravel`.
 10. **Completar stack, regras e dados.** Anuncie o handoff e carregue
     o modo `stack`, `rules` ou `database` desta skill, conforme a lacuna,
     lendo a referência do modo antes de continuar.
@@ -128,7 +128,7 @@ em paralelo; as etapas dependem do resultado da anterior.
 
 - A raiz está confirmada e todos os comandos usaram essa raiz.
 - `specsfy context monitor --check` não retorna `PENDING`.
-- Em Laravel, `specsfy gate database` retornou `SAFE`. As ausências de
+- Em Laravel (PHP, Go ou Rust), `specsfy gate database` retornou `SAFE`. As ausências de
   runtime ou de composição da UI foram registradas no diagnóstico de stack.
 - Os arquivos de contexto existem, nenhum arquivo existente foi substituído e
   os blocos reservados estão atualizados sem duplicação.
@@ -367,7 +367,9 @@ Depois de ler a stack:
 
 | Stack observada | Especialista instalado |
 | --- | --- |
-| Laravel, inclusive pacote recebido por URL GitHub | `specsfy-specialist-laravel` |
+| Laravel em PHP, inclusive pacote recebido por URL GitHub | `specsfy-specialist-laravel` |
+| Laravel for Go (`go.laravel.com` no `go.mod`) | `specsfy-specialist-laravel-go` |
+| Laravel for Rust (`laravel-rust` no `Cargo.toml`) | `specsfy-specialist-laravel-rust` |
 | Supabase | `specsfy-specialist-supabase` |
 | PostgreSQL | `specsfy-specialist-postgres` |
 | Redis | `specsfy-specialist-redis` |
@@ -391,11 +393,17 @@ Depois de ler a stack:
 
 ### Diagnóstico de stack para Laravel
 
-Para toda aplicação Laravel, Laravel Octane com Open Swoole é obrigatório.
+Este diagnóstico vale para Laravel em PHP. Em Laravel for Go e Laravel for
+Rust não há Octane nem Composer: registre em `.specsfy/STACK.md` a versão de
+`go.laravel.com` ou de `laravel-rust`, as features do crate em Rust e o
+banco indicado por `DATABASE_URL`, sem pendência de runtime.
+
+Para toda aplicação Laravel em PHP, Laravel Octane com Open Swoole é obrigatório.
 Confira `laravel/octane` em `composer.json` e `composer.lock`, a extensão
 `openswoole` na imagem e `--server=swoole` no runtime.
 
-Em Laravel com React, shadcn/ui e ReUI são obrigatórios. Confira a base
+Em Laravel com React, inclusive Laravel for Go e Laravel for Rust com
+Inertia, shadcn/ui e ReUI são obrigatórios. Confira a base
 shadcn/ui e as composições ReUI usadas no projeto. Depois da instalação,
 registre em `INTERFACE.md` os componentes próprios, primitives shadcn/ui e
 composições ReUI com arquivos e consumidores reais.

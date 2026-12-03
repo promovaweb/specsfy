@@ -1,0 +1,29 @@
+- name: Executar migrations da nova imagem no manager principal
+  ansible.builtin.command:
+    argv:
+      - docker
+      - run
+      - --rm
+      - --name
+      - "{{ app_stack_name }}-migrate"
+      - --env
+      - APP_ENV
+      - --env
+      - APP_DEBUG
+      - --env
+      - APP_URL
+      - --env
+      - APP_KEY
+      - --env
+      - DATABASE_URL
+      - "{{ app_image_ref | default(app_image ~ ':' ~ app_version) }}"
+      - "./@binary@"
+      - migrate
+      - --force
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_URL: "{{ app_url | mandatory }}"
+    APP_KEY: "{{ vault_app_key }}"
+    DATABASE_URL: "{{ vault_database_url }}"
+  no_log: true

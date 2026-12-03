@@ -49,8 +49,10 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
 | `PENDING` | não execute teste algum; corrija o ambiente e confira de novo |
 | `IGNORED` | ignore o comando: não execute, não vire tarefa, não peça autorização |
 
-Em Laravel, exija `.env.testing`, `APP_ENV=testing` e um banco explicitamente
-diferente do banco de desenvolvimento definido no `.env`.
+Em Laravel em PHP, exija `.env.testing`, `APP_ENV=testing` e um banco
+explicitamente diferente do banco de desenvolvimento definido no `.env`. Em
+Laravel for Go e Laravel for Rust, exija `laraveltest.RefreshDatabase` em
+`tests/tests.go` ou `.refresh_database()` em `src/testing.rs`.
 
 Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados,
 mesmo com autorização: `migrate:fresh`, `migrate:refresh`, `migrate:reset`,

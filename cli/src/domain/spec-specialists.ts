@@ -182,7 +182,8 @@ function stackDeclarations(markdown: string): Array<{ technology: string; line: 
   return declarations;
 }
 
-function declaresAlias(declarations: ReturnType<typeof stackDeclarations>, alias: string): boolean {
+/** Checks for an affirmative alias in the technology column or a prose line. */
+function declaresAlias(row: ReturnType<typeof stackDeclarations>[number], alias: string): boolean {
   const pattern = keywordPattern(alias);
   if (!pattern) return false;
   const technology = new RegExp(pattern, "u");
@@ -191,7 +192,7 @@ function declaresAlias(declarations: ReturnType<typeof stackDeclarations>, alias
     `${pattern}\\s*[:|(–-]\\s*(?:pendente|ausente|a confirmar|a instalar|nao (?:usad[ao]|adotad[ao]|instalad[ao]))\\b`,
     "u",
   );
-  return declarations.some((row) => technology.test(row.technology) && !negative.test(row.line));
+  return technology.test(row.technology) && !negative.test(row.line);
 }
 
 /** A matched catalog signal with its first affirmative occurrence. */
@@ -220,7 +221,8 @@ export function formatSpecialistSignals(signals: readonly SpecialistSignal[]): s
 
 /**
  * Specialists the project's stack confirms: detected by the catalog markers
- * or declared in .specsfy/STACK.md. A failed scan leaves declarations available.
+ * or declared in .specsfy/STACK.md. More specific aliases take precedence on
+ * each line. A failed scan leaves declarations available.
  */
 export async function projectStackSpecialists(project: string, catalog: Catalog): Promise<{
   stack: Set<string>;
@@ -234,9 +236,17 @@ export async function projectStackSpecialists(project: string, catalog: Catalog)
     stackWarning = "Could not detect the project stack. Using declarations in .specsfy/STACK.md when available.";
   }
   const markdown = await readFile(join(project, ".specsfy", "STACK.md"), "utf8").catch(() => "");
-  const declarations = stackDeclarations(markdown);
-  for (const entry of catalog.entries) {
-    if (entry.stack && entry.aliases.some((alias) => declaresAlias(declarations, alias))) stack.add(entry.name);
+  const aliases = catalog.entries.filter((entry) => entry.stack).flatMap((entry) =>
+    entry.aliases.map((alias) => ({ name: entry.name, alias: fold(alias) })),
+  );
+  for (const row of stackDeclarations(markdown)) {
+    const matches = aliases.filter(({ alias }) => declaresAlias(row, alias));
+    for (const match of matches) {
+      const moreSpecific = matches.some(({ name, alias }) =>
+        name !== match.name && alias.length > match.alias.length && alias.includes(match.alias),
+      );
+      if (!moreSpecific) stack.add(match.name);
+    }
   }
   return { stack, stackWarning };
 }

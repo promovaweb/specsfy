@@ -170,6 +170,8 @@ description: Projetar, implementar e revisar interfaces React com composição, 
   discriminada de forma exaustiva.
 - `$specsfy-specialist-testing` testa o comportamento visível com Testing
   Library, sem substituir a definição de estado e composição daqui.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` definem
+  as props e as rotas das páginas Inertia em Laravel for Go e Laravel for Rust.
 
 Leia [references/standards.md](references/standards.md) para modelagem de
 estado, effects, composição, listas, context, testes e performance, com

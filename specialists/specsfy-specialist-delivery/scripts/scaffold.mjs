@@ -8,18 +8,24 @@ import process from "node:process";
 
 const STABLE_SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const SUPPORTED_PROXIES = new Set(["cloudflare-tunnel", "external"]);
+const SUPPORTED_STACKS = new Set(["php", "go", "rust"]);
 
 /** Analisa os argumentos obrigatórios do gerador. */
 function parseArguments(values) {
   let project;
   let image;
   let proxy = "cloudflare-tunnel";
+  let stack;
   let pipeline = false;
   let force = false;
   for (let index = 0; index < values.length; index += 1) {
     if (values[index] === "--project") project = values[index + 1];
     if (values[index] === "--image") image = values[index + 1];
     if (values[index] === "--proxy") proxy = values[index + 1];
+    if (values[index] === "--stack") {
+      stack = values[++index];
+      if (!SUPPORTED_STACKS.has(stack)) throw new Error("Informe --stack php, go ou rust.");
+    }
     if (values[index] === "--pipeline") pipeline = true;
     if (values[index] === "--force") force = true;
   }
@@ -30,7 +36,7 @@ function parseArguments(values) {
   if (!SUPPORTED_PROXIES.has(proxy)) {
     throw new Error("Informe --proxy cloudflare-tunnel ou --proxy external.");
   }
-  return { image, project: resolve(project), proxy, pipeline, force };
+  return { image, project: resolve(project), proxy, stack, pipeline, force };
 }
 
 /** Consulta o destino sem seguir links simbólicos. */
@@ -41,6 +47,79 @@ async function destinationInfo(path) {
     if (error.code === "ENOENT") return undefined;
     throw error;
   }
+}
+
+/** Lê um manifesto opcional sem ocultar falhas de leitura. */
+async function readManifest(project, name) {
+  try {
+    return await readFile(resolve(project, name), "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") return "";
+    throw error;
+  }
+}
+
+/** Identifica a dependência nos blocos require do go.mod. */
+function requiresLaravelGo(manifest) {
+  const source = manifest.replace(/\/\/[^\r\n]*/g, "");
+  const laravelModule = /^[ \t]*(?:"go\.laravel\.com"|go\.laravel\.com)[ \t]+v\S+/m;
+  return [...source.matchAll(/^[ \t]*require[ \t]+(\([^)]*\)|[^\r\n]+)/gm)]
+    .some(([, block]) => laravelModule.test(block.replace(/^\(|\)$/g, "")));
+}
+
+/** Lê as tabelas de pacote e dependências necessárias do Cargo.toml. */
+function readCargoManifest(manifest) {
+  let packageFields = "";
+  let requiresLaravel = false;
+  const tables = manifest.split(/^[ \t]*\[([^\]\r\n]+)\][ \t]*(?:#[^\r\n]*)?\r?$/m);
+  for (let index = 1; index < tables.length; index += 2) {
+    const table = tables[index].trim();
+    const fields = tables[index + 1];
+    if (table === "package") packageFields = fields;
+    const dependency = table.match(/^(?:(?:workspace|target\..+)\.)?(?:dependencies|dev-dependencies|build-dependencies)(?:\.(.+))?$/);
+    if (!dependency) continue;
+    const [, name] = dependency;
+    const alias = /(?:^|[{,])[ \t]*package[ \t]*=[ \t]*(?:"laravel-rust"|'laravel-rust')/m;
+    if (name) {
+      requiresLaravel ||= /^["']?laravel-rust["']?$/.test(name) || alias.test(fields);
+    } else {
+      const inline = fields.matchAll(/^[ \t]*[^#[\r\n=]+=[ \t]*(\{[^}\r\n]*\})/gm);
+      requiresLaravel ||= /^[ \t]*["']?laravel-rust["']?[ \t]*=/m.test(fields)
+        || [...inline].some(([, value]) => alias.test(value));
+    }
+  }
+  const name = packageFields.match(/^[ \t]*name[ \t]*=[ \t]*["']([A-Za-z0-9_-]+)["'][ \t]*(?:#.*)?$/m)?.[1];
+  const version = packageFields.match(/^[ \t]*rust-version[ \t]*=[ \t]*["'](\d+\.\d+(?:\.\d+)?)["'][ \t]*(?:#.*)?$/m)?.[1];
+  return { name, version, requiresLaravel };
+}
+
+/** Seleciona o runtime dando precedência à opção explícita e ao artisan. */
+async function selectRuntime(project, stack) {
+  if (stack === "php" || (!stack && (await destinationInfo(resolve(project, "artisan"))))) return undefined;
+  if (stack !== "rust") {
+    const manifest = await readManifest(project, "go.mod");
+    if (stack === "go" || requiresLaravelGo(manifest)) {
+      const version = manifest.match(/^[ \t]*go[ \t]+(\d+\.\d+(?:\.\d+)?)(?=[ \t\r\n]|$)/m)?.[1] ?? "1.27";
+      return {
+        compilerImage: "golang:" + version + "-bookworm",
+        build: "RUN go build -o app .",
+        binary: "app",
+        binaryPath: "app",
+        resources: "",
+      };
+    }
+  }
+
+  const cargo = readCargoManifest(await readManifest(project, "Cargo.toml"));
+  if (stack !== "rust" && !cargo.requiresLaravel) return undefined;
+  if (!cargo.name) throw new Error('Informe name em [package] no Cargo.toml para gerar o deploy Rust.');
+  return {
+    compilerImage: cargo.version ? "rust:" + cargo.version + "-bookworm" : "rust:bookworm",
+    build: "ENV CARGO_TARGET_DIR=/app/target\nRUN cargo build --release",
+    binary: cargo.name,
+    binaryPath: "target/release/" + cargo.name,
+    resources: "COPY --from=compiler --chown=app:app /app/resources ./resources\n",
+  };
 }
 
 /** Valida todos os destinos antes de escrever o primeiro arquivo. */
@@ -113,8 +192,71 @@ async function writeScaffold(project, files, force) {
   }
 }
 
+/** Renderiza o Compose local ou a stack Swarm para o binário compilado. */
+function compiledServices(image, binary, appUrl) {
+  const production = appUrl !== undefined;
+  const healthcheck = `    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "--noproxy", "*", "http://127.0.0.1:8000/up"]
+      interval: ${production ? "10s" : "30s"}
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+`;
+  const services = [
+    { name: "app", args: [], replicas: 2, order: "start-first" },
+    { name: "worker", args: ["queue:work"], replicas: 1, order: "stop-first" },
+    { name: "scheduler", args: ["schedule:work"], replicas: 1, order: "stop-first" },
+  ];
+  return "services:\n" + services.map(({ name, args, replicas, order }) => {
+    const web = name === "app";
+    const command = JSON.stringify(["./" + binary, ...args]);
+    const service = `  ${name}:
+    image: "${image}"
+    command: ${command}
+`;
+    if (!production) {
+      const local = web ? `    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: "8000"
+` : `    depends_on:
+      - app
+    restart: on-failure
+`;
+      return service + local + "    env_file:\n      - .env\n" + (web ? healthcheck : "");
+    }
+    return service + `    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: ${appUrl}
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: "8000"
+    networks:
+      - app
+    secrets:
+      - app_key
+      - database_url
+${web ? healthcheck : ""}    stop_grace_period: 30s
+    deploy:
+      replicas: ${replicas}
+      update_config:
+        order: ${order}
+        failure_action: rollback
+        monitor: 45s
+      rollback_config:
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+`;
+  }).join("\n");
+}
+
 /** Monta os arquivos com a versão lida da raiz confirmada. */
-function buildFiles(image, version, checkHosts, proxy) {
+function buildFiles(image, version, checkHosts, proxy, runtime) {
   const taggedImage = `${image}:${version}`;
   const usesCloudflare = proxy === "cloudflare-tunnel";
   const cloudflareService = usesCloudflare
@@ -125,7 +267,7 @@ function buildFiles(image, version, checkHosts, proxy) {
     : "";
   const cloudflareVaultField = usesCloudflare ? "vault_cloudflare_tunnel_token\n" : "";
   const cloudflareSecretName = usesCloudflare ? "  - cloudflare_tunnel_token\n" : "";
-  return {
+  const files = {
     "Dockerfile": `FROM composer:2 AS vendor\nWORKDIR /app\nCOPY composer.json composer.lock ./\nRUN composer install --no-dev --prefer-dist --no-interaction --no-scripts\n\nFROM php:8.4-cli-bookworm AS runtime\nRUN pecl install openswoole \\\n    && docker-php-ext-enable openswoole\nWORKDIR /app\nRUN groupadd --gid 1000 app \\\n    && useradd --uid 1000 --gid app --create-home --shell /usr/sbin/nologin app\nCOPY --chown=app:app . .\nCOPY --from=vendor --chown=app:app /app/vendor ./vendor\nRUN chmod 0755 docker/entrypoint.sh\nUSER app\nEXPOSE 8000\nENTRYPOINT ["docker/entrypoint.sh"]\nCMD ["php", "artisan", "octane:start", "--server=swoole", "--host=0.0.0.0", "--port=8000"]\n`,
     ".dockerignore": `.git\n.github\nansible\n.env\nnode_modules\nstorage/logs/*\ntests\n`,
     "docker/entrypoint.sh": `#!/bin/sh\nset -eu\n\nfor secret_file in /run/secrets/*; do\n  [ -f "$secret_file" ] || continue\n  secret_name=$(basename "$secret_file" | tr '[:lower:]' '[:upper:]')\n  secret_value=$(cat "$secret_file")\n  export "$secret_name=$secret_value"\ndone\n\nexec "$@"\n`,
@@ -141,22 +283,80 @@ function buildFiles(image, version, checkHosts, proxy) {
     "ansible/group_vars/all.yml": `deploy_user: deploy\napp_root: /opt/apps/app\napp_stack_name: app\napp_image: "${image}"\napp_version: "${version}"\nswarm_advertise_addr: "{{ ansible_default_ipv4.address }}"\nlocal_ssh_public_key_pattern: "{{ lookup('ansible.builtin.env', 'HOME') }}/.ssh/*.pub"\napp_secret_names:\n  - app_key\n  - db_password\n${cloudflareSecretName}`,
     "ansible/templates/stack.yaml.j2": `services:\n  app:\n    image: "{{ app_image_ref | default(app_image ~ ':' ~ app_version) }}"\n    command: ["php", "artisan", "octane:start", "--server=swoole", "--host=0.0.0.0", "--port=8000"]\n    networks:\n      - app\n    secrets:\n      - app_key\n      - db_password\n    healthcheck:\n      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]\n      interval: 10s\n      timeout: 5s\n      retries: 3\n      start_period: 15s\n    deploy:\n      replicas: 2\n      update_config:\n        order: start-first\n        failure_action: rollback\n        monitor: 45s\n      rollback_config:\n        order: stop-first\n      restart_policy:\n        condition: on-failure\n${cloudflareService}\nnetworks:\n  app:\n    driver: overlay\nsecrets:\n  app_key:\n    external: true\n  db_password:\n    external: true\n${cloudflareSecret}`,
   };
+  if (!runtime) return files;
+
+  const swarm = `${cloudflareService}
+networks:
+  app:
+    driver: overlay
+
+secrets:
+  app_key:
+    external: true
+  database_url:
+    external: true
+${cloudflareSecret}`;
+  files["compose.yaml"] = compiledServices(taggedImage, runtime.binary);
+  files["stack.yaml"] = compiledServices(taggedImage, runtime.binary, '"${APP_URL:?Informe APP_URL para a stack}"') + swarm;
+  files["ansible/templates/stack.yaml.j2"] = compiledServices(
+    "{{ app_image_ref | default(app_image ~ ':' ~ app_version) }}",
+    runtime.binary,
+    '"{{ app_url | mandatory }}"',
+  ) + swarm;
+  files["ansible/group_vars/all.yml"] = files["ansible/group_vars/all.yml"]
+    .replace("app_secret_names:", "# Defina app_url no inventário do ambiente.\napp_secret_names:")
+    .replace("  - db_password\n", "  - database_url\n");
+  files["ansible/vault-fields.txt"] = files["ansible/vault-fields.txt"]
+    .replace("vault_db_password\n", "vault_database_url\n");
+  files[".dockerignore"] += ".env.*\npublic/hot\ntarget\n";
+  return files;
+}
+
+/** Carrega um asset instalado junto ao scaffold. */
+function readAsset(name) {
+  return readFile(new URL("../assets/" + name, import.meta.url), "utf8");
+}
+
+/** Insere a compilação e os comandos de migration sem alterar os assets do PHP. */
+async function addCompiledBuild(files, runtime) {
+  const [dockerfile, migration] = await Promise.all([
+    readAsset("Dockerfile.compiled"),
+    readAsset("migrate-compiled.yml"),
+  ]);
+  files.Dockerfile = dockerfile.replace(/@(\w+)@/g, (_, key) => runtime[key]);
+
+  const manual = files["ansible/deploy.yml"];
+  const migrationTask = migration.trimEnd().replace("@binary@", runtime.binary);
+  files["ansible/deploy.yml"] = manual.replace(
+    "    - name: Publicar stack Docker Swarm",
+    migrationTask.replace(/^/gm, "    ") + "\n\n$&",
+  );
+  if (!files[".github/workflows/deploy.yml"]) return;
+
+  const verifyBuild = `      - name: Verificar o build da imagem
+        if: github.event_name == 'pull_request'
+        run: docker build .
+`;
+  files[".github/workflows/deploy.yml"] = files[".github/workflows/deploy.yml"].replace(
+    /      - uses: shivammathur\/setup-php@[\s\S]*?(?=      - name: Resolver versão e commit)/,
+    verifyBuild,
+  );
+  const pipelineMigration = migrationTask + "\n  when: pipeline_migration_tasks is not defined";
+  files["ansible/stack-deploy.yml"] = files["ansible/stack-deploy.yml"].replace(
+    "        - name: Aplicar e conferir migrations compatíveis antes do rollout",
+    pipelineMigration.replace(/^/gm, "        ") + "\n\n$&",
+  );
 }
 
 /** Executa o gerador. */
 async function main() {
-  const { image, project, proxy, pipeline, force } = parseArguments(process.argv.slice(2));
+  const { image, project, proxy, stack, pipeline, force } = parseArguments(process.argv.slice(2));
   const version = (await readFile(resolve(project, "SEMVER"), "utf8")).trim();
   if (!STABLE_SEMVER.test(version)) throw new Error(`SEMVER inválido: ${version}`);
-  const checkHosts = await readFile(
-    new URL("../assets/check-hosts.mjs", import.meta.url),
-    "utf8",
-  );
-  const files = buildFiles(image, version, checkHosts, proxy);
-  files["ansible/deploy.yml"] = await readFile(
-    new URL("../assets/deploy.yml", import.meta.url),
-    "utf8",
-  );
+  const runtime = await selectRuntime(project, stack);
+  const checkHosts = await readAsset("check-hosts.mjs");
+  const files = buildFiles(image, version, checkHosts, proxy, runtime);
+  files["ansible/deploy.yml"] = await readAsset("deploy.yml");
   // Os utilitários são copiados integralmente para permitir revisão e ShellCheck.
   const assets = {
     deploy: "deploy.sh",
@@ -171,8 +371,9 @@ async function main() {
     });
   }
   for (const [destination, source] of Object.entries(assets)) {
-    files[destination] = await readFile(new URL(`../assets/${source}`, import.meta.url), "utf8");
+    files[destination] = await readAsset(source);
   }
+  if (runtime) await addCompiledBuild(files, runtime);
   await writeScaffold(project, files, force);
   process.stdout.write(`${Object.keys(files).length} arquivos gerados para ${image}:${version}.\n`);
 }

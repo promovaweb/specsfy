@@ -44,8 +44,13 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
   --project <raiz> --command "<comando-de-teste>"
 ```
 
-Em Laravel, a conferência exige `.env.testing`, `APP_ENV=testing` e um banco
-explicitamente diferente do banco de desenvolvimento registrado no `.env`.
+Em Laravel em PHP, a conferência exige `.env.testing`, `APP_ENV=testing` e um
+banco explicitamente diferente do banco de desenvolvimento registrado no `.env`.
+Em Laravel for Go e Laravel for Rust, ela exige `laraveltest.RefreshDatabase`
+em `tests/tests.go` ou `.refresh_database()` em `src/testing.rs` sempre que
+o projeto tem banco: `DATABASE_URL` definido, migrations em
+`database/migrations/` ou feature `database-*` do `laravel-rust`. Com essa opção, o framework roda
+cada teste numa cópia numerada do banco.
 
 - `PENDING`: não execute teste algum. Corrija o ambiente de testes, repita a
   conferência e prossiga somente depois de `SAFE`.
@@ -56,9 +61,11 @@ A lista de comandos destrutivos está em `Proteção do banco de desenvolvimento
 de `.specsfy/Spec.md` e inclui `migrate:fresh`, `migrate:refresh`,
 `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`,
 `prisma migrate reset`, `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE` e
-`TRUNCATE`. Não use `RefreshDatabase` nem `DatabaseMigrations`; em Laravel,
-prefira `DatabaseTransactions` e factories que criem somente os registros
-usados pelo caso.
+`TRUNCATE`. Em Laravel em PHP, não use `RefreshDatabase` nem
+`DatabaseMigrations`; prefira `DatabaseTransactions` e factories que criem
+somente os registros usados pelo caso. Em Laravel for Go e Laravel for Rust,
+mantenha a opção de mesmo nome do framework, que isola o teste, e crie os
+registros com factories dentro do caso.
 
 ## Escolher o passo
 
@@ -92,6 +99,10 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
 3. Resolva o runner de testes pela stack antes de escrever testes:
    - projeto PHP (`composer.json` ou `artisan`), inclusive PHP + Node: use
      Pest. Em Laravel, aplique `testing/pest + laravel/app`;
+   - projeto Laravel for Go (`go.laravel.com` no `go.mod`): use `go test`
+     com `tests.New(t)` e aplique `laravel-go`;
+   - projeto Laravel for Rust (`laravel-rust` no `Cargo.toml`): use
+     `cargo test` com `#[laravel::test]` e aplique `laravel-rust`;
    - projeto Node sem PHP: pergunte ao usuário qual runner adotar antes de
      instalar ou configurar e recomende Vitest por padrão. Considere a decisão
      materializada quando `package.json` expuser o script `test:tdd`; não

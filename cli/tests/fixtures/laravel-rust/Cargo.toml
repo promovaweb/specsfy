@@ -1,0 +1,11 @@
+[package]
+name = "specsfy-laravel-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "app"
+
+[dependencies]
+laravel-rust = { version = "0.1", features = ["database-sqlite"] }

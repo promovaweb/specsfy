@@ -38,7 +38,7 @@ desta skill é qual runner de testes adotar em projeto Node sem PHP.
 
 ## Proteção do banco no plano
 
-Em projeto Laravel, execute `specsfy gate database --project <raiz>` antes de
+Em projeto Laravel (PHP, Go ou Rust), execute `specsfy gate database --project <raiz>` antes de
 planejar ou liberar qualquer tarefa `[TEST]`. Pelo MCP, use a tool
 `gate_database`. Sem o binário instalado, rode
 `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project
@@ -179,6 +179,9 @@ Quando `Interface para pessoas` for `Sim`:
 
 - crie tarefas explícitas para as telas, menus e navegação principal,
   formulário e ações descritos na seção 10, além da camada de dados ou API;
+- nas tarefas de tela web, cite o ViewSpec vinculado, os IDs de sua checklist
+  e as skills Designfy que executam os itens. Use os critérios de aceite da
+  spec para o TDD e planeje revisão visual com capturas em celular e desktop;
 - quando houver `Contrato CRUD`, nomeie nas tarefas `[CODE]` as operações
   incluídas em `Operações` e seus controles de interface, resolvendo cada ID
   reservado no Definition Gate em uma tarefa da seção 14;

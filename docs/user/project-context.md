@@ -161,8 +161,9 @@ persistente, campo, relação, índice ou migration. Use `$specsfy-setup` no mod
 ## Pendências de stack em Laravel
 
 O setup registra em `Pendências de stack` de `.specsfy/STACK.md` o que
-falta comprovar ou instalar para Laravel Octane com Open Swoole ou, quando
-houver React, para shadcn/ui com ReUI. Com a pendência registrada e as demais
+falta comprovar ou instalar. Em Laravel em PHP, a exigência de runtime é
+Laravel Octane com Open Swoole. Quando houver React, o setup confere
+shadcn/ui com ReUI. Com a pendência registrada e as demais
 verificações aprovadas, o setup pode terminar. O plano inclui a instalação ou
 configuração como pré-condição do deploy.
 

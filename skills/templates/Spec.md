@@ -237,6 +237,8 @@ tests/
 #### Telas e responsabilidades
 
 - [Tela, pessoa que a usa, tarefa principal, entrada e saída, ou “Não aplicável”.]
+- [Para cada tela web criada ou alterada, indique a rota e vincule seu
+  `viewspec/<id>-<slug>/VIEWSPEC.md` com link relativo a este arquivo.]
 
 #### Fluxo de informação e navegação
 
@@ -256,7 +258,10 @@ tests/
 
 - [Hierarquia, navegação, `Breadcrumb` no shell, regiões da tela, densidade,
   responsividade e componentes existentes.]
-- [Em aplicação Laravel, Laravel Octane com Open Swoole e `laravel/octane` são
+- [Em aplicação Laravel for Go ou Laravel for Rust, registre o binário
+  compilado, o healthcheck e os processos `queue:work` e `schedule:run`.
+  Octane não se aplica.]
+- [Em aplicação Laravel em PHP, Laravel Octane com Open Swoole e `laravel/octane` são
   obrigatórios. Registre `--server=swoole`, o healthcheck e o reload dos
   workers persistentes. Se houver pendência de stack no setup, planeje
   instalação e configuração como pré-condição do deploy.]

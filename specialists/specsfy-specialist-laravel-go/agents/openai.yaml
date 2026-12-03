@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Laravel for Go"
+  short_description: "Aplicação Laravel for Go"
+  default_prompt: "Use $specsfy-specialist-laravel-go para orientar esta tarefa com padrões e validação especializados."

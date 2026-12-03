@@ -160,6 +160,9 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
   servidores MCP; a ameaça e o controle continuam decididos aqui.
 - `$specsfy-specialist-cloudflare` para WAF, rate limiting, Access e Tunnel: a
   política de borda materializa o controle de acesso decidido aqui.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` aplicam os
+  controles nas abilities, policies e structs de entrada de Laravel for Go e
+  Laravel for Rust.
 
 Leia [references/standards.md](references/standards.md) para checklist de
 threat modeling por boundary, ASVS, segurança de API e supply chain, com

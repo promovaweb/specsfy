@@ -1,0 +1,28 @@
+FROM node:24-bookworm-slim AS frontend
+WORKDIR /app
+COPY . .
+RUN npm ci
+RUN npm run build
+
+FROM @compilerImage@ AS compiler
+WORKDIR /app
+COPY . .
+COPY --from=frontend /app/public ./public
+@build@
+
+FROM debian:bookworm-slim AS runtime
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 1000 app \
+    && useradd --uid 1000 --gid app --create-home --shell /usr/sbin/nologin app
+WORKDIR /app
+COPY --from=compiler --chown=app:app /app/@binaryPath@ ./@binary@
+COPY --from=frontend --chown=app:app /app/public ./public
+@resources@COPY --from=compiler --chown=app:app /app/storage ./storage
+COPY --chmod=0755 docker/entrypoint.sh ./docker/entrypoint.sh
+USER app
+ENV SERVER_HOST=0.0.0.0 SERVER_PORT=8000
+EXPOSE 8000
+ENTRYPOINT ["./docker/entrypoint.sh"]
+CMD ["./@binary@"]

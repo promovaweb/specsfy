@@ -283,12 +283,34 @@ Opções e exemplos completos saem em `specsfy <comando> --help`.
 
 ## `specsfy test`
 
-Detecta o runner da stack, executa os testes e preserva o código de saída. Em
-Laravel com Pest, chama `php artisan test`. O comando não aceita uma string
-arbitrária de shell. Antes de iniciar o processo PHP, exige `.env.testing`,
-`APP_ENV=testing` e um banco de teste separado do banco de desenvolvimento; sem
-essa prova sai com `10`. Sem runner conhecido sai com `6`, e uma suíte
-reprovada sai com `1`, com o código do runner em `data.exitCode`.
+Detecta o runner da stack, executa os testes e preserva o código de saída.
+Para Laravel em PHP com Pest, chama `php artisan test`. O comando não aceita
+uma string arbitrária de shell. Antes de iniciar o processo PHP, exige
+`.env.testing`, `APP_ENV=testing` e um banco de teste separado do banco de
+desenvolvimento. Em PHP, o Specsfy recusa o trait `RefreshDatabase`.
+
+Para Laravel for Go, chama `go test ./...`. Para Laravel for Rust, chama
+`cargo test`. O gate entende que o projeto tem banco quando acha `DATABASE_URL` no
+ambiente do processo ou no arquivo de ambiente dos testes (`.env.testing`,
+ou `.env` na falta dele), quando há migrations em `database/migrations/` ou,
+em Rust, quando o `laravel-rust` habilita uma feature `database-*`. Com
+banco, exige `laraveltest.RefreshDatabase` em `tests/tests.go` para Go e
+`.refresh_database()` em `src/testing.rs` para Rust. A falta da proteção
+retorna `PENDING`.
+
+Num monorepo ou workspace Cargo sem runner na raiz, o comando procura
+projetos Laravel for Go e Laravel for Rust em até dois níveis de subpasta e
+nos membros do workspace. Com um projeto, roda nele. Com mais de um, lista
+os caminhos e pede `--project <caminho>`.
+
+A proteção em Go e Rust usa cópias numeradas do banco (`<banco>_test_N`)
+e desfaz a transação ao fim de cada teste. Sem ela, testes com banco
+gravam no destino de `DATABASE_URL`. O Specsfy recusa `migrate:fresh` e
+`db:wipe` em qualquer stack.
+
+Se a verificação do banco bloquear o runner, o comando sai com `10`.
+Sem runner conhecido sai com `6`, e uma suíte reprovada sai com `1`,
+com o código do runner em `data.exitCode`.
 
 ```bash
 specsfy test

@@ -1,6 +1,7 @@
 /** Verifica os assets Node do deploy sem executar Ansible ou acessar servidores. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, statSync, chmodSync, mkdirSync, symlinkSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync, spawn } from 'node:child_process';
@@ -13,6 +14,29 @@ const scaffold = join(ROOT, 'specialists/specsfy-specialist-delivery/scripts/sca
 const successful = result => assert.equal(result.status, 0, result.stdout + result.stderr);
 const includes = (text, terms) => terms.forEach(term => assert.ok(text.includes(term), term));
 const text = (root, path) => readFileSync(join(root, path), 'utf8');
+
+test('scaffold PHP conserva os bytes de todos os arquivos com ambos os proxies e modos de pipeline', t => {
+  const baselines = [
+    [[], 'f580ea4ad459bd069182ac173701947f9d27fdcdeaddfcdc4f950a128013ca06'],
+    [['--proxy', 'external'], 'a90541304140aee31f8d1e3f867664b41fef127096b4f2f5f1fa5e6d431ae858'],
+    [['--pipeline'], 'e0063b5c90db8ac2353c9c13f53e075451638abd0c1b874c729d7ea3edeff9f7'],
+    [['--proxy', 'external', '--pipeline'], '88769191d08da9ad72344cc7e3601c15812a11cbc4e583a1e996d36fd95d7640'],
+  ];
+  for (const [options, expected] of baselines) {
+    const project = temporary(t);
+    put(project, 'SEMVER', '1.2.3\n');
+    const result = node(scaffold, ['--project', project, '--image', 'example/app', ...options]);
+    successful(result);
+    const paths = readdirSync(project, { recursive: true, withFileTypes: true })
+      .filter(entry => entry.isFile() && entry.name !== 'SEMVER')
+      .map(entry => join(entry.parentPath, entry.name).slice(project.length + 1))
+      .sort();
+    const digest = createHash('sha256');
+    for (const path of paths) digest.update(path).update('\0').update(readFileSync(join(project, path))).update('\0');
+    assert.equal(digest.digest('hex'), expected, options.join(' '));
+    assert.equal(result.stdout, `${paths.length} arquivos gerados para example/app:1.2.3.\n`);
+  }
+});
 
 /** Simula somente a interface dos comandos externos; não implementa o Ansible Vault. */
 const adapter = `#!/usr/bin/env node

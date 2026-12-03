@@ -1,20 +1,20 @@
 /**
  * Detection and safe execution of the consumer project's test suite.
  *
- * Only Laravel with Pest is detected today. Before the runner starts, the
- * project must prove a separate test database (`.env.testing`); otherwise
- * the run stops with GATE_FAILED and PHP never starts. A project without a
- * known runner raises NOT_FOUND. Errors are `AppError`s so the CLI and the
- * MCP tool map them to exit codes directly.
+ * Detects Laravel Pest, Laravel for Go and Laravel for Rust. Each runner's
+ * database guard runs before the test command. Errors are AppErrors so the
+ * CLI and MCP tool map them to exit codes directly.
  */
 
 import { spawn } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { createInterface } from "node:readline";
 import { performance } from "node:perf_hooks";
+import { parseEnv } from "node:util";
 import { AppError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
+import { cargoEnablesLaravelDatabase, readCargoDependencies, readCargoWorkspaceMembers, readGoDependencies } from "./catalog.ts";
 import { isFile, pathExists, resolvePath } from "./filesystem.ts";
 import { assertConsumerProject } from "./skill-lock.ts";
 
@@ -36,7 +36,7 @@ export interface TestRun {
   output: string[];
 }
 
-/** Detects Laravel with Pest without running project code. Raises NOT_FOUND without a known runner. */
+/** Detects Laravel Pest, Go or Rust without running project code. Raises NOT_FOUND without a known runner. */
 export async function detectProjectTestCommand(
   project: string,
 ): Promise<TestCommand> {
@@ -46,18 +46,82 @@ export async function detectProjectTestCommand(
   }
   await assertConsumerProject(root);
   if ((await isFile(join(root, "artisan"))) && (await usesPest(root))) {
-    const argv = ["php", "artisan", "test"] as const;
-    return {
-      label: "Laravel Pest",
-      argv,
-      cwd: root,
-      display: argv.join(" "),
-    };
+    return testCommand(root, "Laravel Pest", ["php", "artisan", "test"]);
+  }
+  const local = await detectNativeTestCommand(root);
+  if (local) return local;
+
+  const directories = await nestedProjects(root);
+  const matches = (await Promise.all(directories.map((directory) => detectNativeTestCommand(directory, root))))
+    .filter((command): command is TestCommand => command !== undefined);
+  if (matches.length === 1) return matches[0]!;
+  if (matches.length > 1) {
+    const paths = matches.map(({ cwd }) => relative(root, cwd).split(sep).join("/"));
+    throw gateFailed(`Multiple Laravel test projects found: ${paths.join(", ")}. Select one with --project <path>.`);
   }
   throw error.notFound(
     "No known test runner found in the project. " +
-      "Expected a Laravel project with artisan and pestphp/pest.",
+      "Expected Laravel with Pest, Laravel for Go (go.laravel.com), or Laravel for Rust (laravel-rust).",
   );
+}
+
+async function detectNativeTestCommand(directory: string, root = directory): Promise<TestCommand | undefined> {
+  if ((await readGoDependencies(directory)).includes("go.laravel.com")) {
+    return testCommand(directory, "Laravel for Go", ["go", "test", "./..."], root);
+  }
+  if ((await readCargoDependencies(directory, false)).includes("laravel-rust")) {
+    return testCommand(directory, "Laravel for Rust", ["cargo", "test"], root);
+  }
+  return undefined;
+}
+
+const ignoredProjectDirectories = new Set(["node_modules", "target", "vendor", "dist"]);
+
+async function projectDirectories(root: string) {
+  return (await directoryEntries(root))
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith(".") && !ignoredProjectDirectories.has(entry.name))
+    .map((entry) => join(root, entry.name));
+}
+
+async function directoryEntries(directory: string) {
+  try {
+    return await readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    const { code } = error as NodeJS.ErrnoException;
+    if (code === "ENOENT" || code === "ENOTDIR") return [];
+    throw error;
+  }
+}
+
+/** Finds directories two levels down and adds explicit Cargo workspace members. */
+async function nestedProjects(root: string): Promise<string[]> {
+  const children = await projectDirectories(root);
+  const nested = new Set([...children, ...(await Promise.all(children.map(projectDirectories))).flat()]);
+  for (const member of await readCargoWorkspaceMembers(root)) {
+    const wildcard = member.endsWith("/*");
+    const path = wildcard ? member.slice(0, -2) : member;
+    if (isAbsolute(path) || /[*?\[\]]/u.test(path)) continue;
+    const segments = relative(root, resolve(root, path)).split(sep).filter(Boolean);
+    let directory = root;
+    for (const segment of segments) {
+      const child = join(directory, segment);
+      if (!(await projectDirectories(directory)).includes(child)) break;
+      directory = child;
+    }
+    if (directory !== resolve(root, path)) continue;
+    if (wildcard) {
+      for (const child of await projectDirectories(directory)) nested.add(child);
+    } else if (directory !== root) {
+      nested.add(directory);
+    }
+  }
+  return [...nested].sort();
+}
+
+/** Builds the execution metadata shared by the supported runners. */
+function testCommand(cwd: string, label: string, argv: readonly string[], root = cwd): TestCommand {
+  const location = cwd === root ? "" : ` (${relative(root, cwd).split(sep).join("/")})`;
+  return { cwd, label: label + location, argv, display: argv.join(" ") + location };
 }
 
 /** Runs the detected runner, streams the lines and keeps the exit code. */
@@ -67,7 +131,7 @@ export async function runProjectTests(
   signal?: AbortSignal,
 ): Promise<TestRun> {
   const command = await detectProjectTestCommand(project);
-  await assertSafeLaravelTestDatabase(command.cwd);
+  await assertSafeProjectTestDatabase(command, resolvePath(project));
   const startedAt = performance.now();
   const lines: string[] = [];
   let structuredSummary: string[] = [];
@@ -79,9 +143,12 @@ export async function runProjectTests(
     stdio: ["ignore", "pipe", "pipe"],
     signal,
   });
-  if (!child.stdout) throw new Error("could not capture the Pest output");
+  if (!child.stdout) throw new Error("could not capture the test runner output");
+  /** Stores and streams one line from the runner. */
   const consume = (line: string): void => {
-    const presented = presentOutputLine(line);
+    const presented = executable === "php"
+      ? presentOutputLine(line)
+      : { lines: [line], summary: [] };
     lines.push(...presented.lines);
     if (presented.summary.length) structuredSummary = presented.summary;
     for (const item of presented.lines) emit(item);
@@ -103,9 +170,83 @@ export async function runProjectTests(
     duration_seconds: (performance.now() - startedAt) / 1000,
     summary_lines: structuredSummary.length
       ? structuredSummary
-      : summaryLines(lines),
+      : summaryLines(lines, executable),
     output: lines,
   };
+}
+
+const isolatedDatabase = {
+  go: {
+    file: "tests/tests.go",
+    option: "laraveltest.RefreshDatabase",
+    pattern: /\blaraveltest\s*\.\s*RefreshDatabase\b/u,
+  },
+  cargo: {
+    file: "src/testing.rs",
+    option: ".refresh_database()",
+    pattern: /\.\s*refresh_database\s*\(\s*\)/u,
+  },
+};
+
+/** Applies the database guard for the detected runner before it starts. */
+async function assertSafeProjectTestDatabase(command: TestCommand, root: string): Promise<void> {
+  const runner = command.argv[0];
+  if (runner !== "go" && runner !== "cargo") {
+    await assertSafeLaravelTestDatabase(command.cwd);
+    return;
+  }
+
+  const testingPath = join(command.cwd, ".env.testing");
+  const envPath = await isFile(testingPath) ? testingPath : join(command.cwd, ".env");
+  if (!(await hasTestDatabase(command.cwd, runner, envPath))) return;
+
+  const { file, option, pattern } = isolatedDatabase[runner];
+  const sourcePath = join(command.cwd, file);
+  const source = await isFile(sourcePath) ? await readFile(sourcePath, "utf8") : "";
+  const code = testSourceCode(source, runner === "cargo");
+  if (!pattern.test(code)) {
+    const location = relative(root, sourcePath).split(sep).join("/");
+    throw gateFailed(`tests suspended: ${location} must enable ${option} to isolate the test database`);
+  }
+}
+
+/** Discards string literals and comments before looking for an isolation option. */
+function testSourceCode(source: string, nestedComments: boolean): string {
+  const tokens = /r(#+)"[^]*?"\1|"(?:\\[^]|[^"\\])*"|'(?:\\.|[^'\\\r\n])'|`[^`]*`|\/\*|\/\/[^\r\n]*/gu;
+  const comment = /\/\*|\*\//gu;
+  let code = "";
+  let cursor = 0;
+  for (let token = tokens.exec(source); token; token = tokens.exec(source)) {
+    code += source.slice(cursor, token.index) + " ";
+    if (token[0] === "/*") {
+      let depth = 1;
+      comment.lastIndex = tokens.lastIndex;
+      while (depth > 0) {
+        const marker = comment.exec(source);
+        if (!marker) {
+          tokens.lastIndex = source.length;
+          break;
+        }
+        tokens.lastIndex = comment.lastIndex;
+        if (marker[0] === "*/") depth--;
+        else if (nestedComments) depth++;
+      }
+    }
+    cursor = tokens.lastIndex;
+  }
+  return code + source.slice(cursor);
+}
+
+async function hasTestDatabase(root: string, runner: "go" | "cargo", envPath: string): Promise<boolean> {
+  if (process.env.DATABASE_URL?.trim()) return true;
+  if (await isFile(envPath)) {
+    if (parseEnv(await readFile(envPath, "utf8")).DATABASE_URL?.trim()) return true;
+  }
+  const extension = runner === "go" ? ".go" : ".rs";
+  const migrations = await directoryEntries(join(root, "database", "migrations"));
+  return migrations.some((entry) => entry.isFile() && entry.name.endsWith(extension) &&
+    (runner !== "go" || entry.name !== "migrations.go")) ||
+    (runner === "cargo" && await cargoEnablesLaravelDatabase(root));
 }
 
 /**
@@ -280,15 +421,17 @@ function unquote(input: string): string {
   return input;
 }
 
-function summaryLines(lines: string[]): string[] {
+/** Extracts the final status lines using the runner's output format. */
+function summaryLines(lines: string[], runner: string): string[] {
   const markers = ["tests:", "duration:", "passed", "failed", "skipped", "todo"];
+  const patterns: Record<string, RegExp> = {
+    go: /^(?:ok|FAIL|--- FAIL)(?:[\s:]|$)/u,
+    cargo: /^test result:/u,
+  };
+  const pattern = patterns[runner];
   return lines
     .map((line) => line.trim())
-    .filter(
-      (line) =>
-        line.length > 0 &&
-        markers.some((marker) => line.toLowerCase().includes(marker)),
-    )
+    .filter((line) => pattern?.test(line) ?? markers.some((marker) => line.toLowerCase().includes(marker)))
     .slice(-3);
 }
 

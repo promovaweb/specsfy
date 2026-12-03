@@ -2,16 +2,20 @@
  * Project test commands (spec 0006): top-level `test`.
  *
  * Runs the consumer project's suite through `src/domain/project-testing.ts`:
- * detects the runner (Pest in Laravel), requires a separate test database in
- * `.env.testing` and only then spawns PHP. Without that proof the command
- * exits with GATE_FAILED (10) before PHP starts; without a known runner,
- * NOT_FOUND (6). Otherwise the runner exit code maps to SUCCESS or
+ * detects Laravel Pest, Laravel for Go or Laravel for Rust and applies the
+ * runner's database guard. A failed guard exits with GATE_FAILED (10)
+ * before the runner starts. Without a known runner, the command exits with
+ * NOT_FOUND (6). Multiple nested projects also exit with GATE_FAILED.
+ * Otherwise the runner exit code maps to SUCCESS or
  * GENERIC_ERROR and the real code stays in `data.exitCode`.
  *
  * In text mode the output streams live; with `--json` it is collected and
  * returned under `data.output`. The MCP tool `project_test` calls the same
  * `runProjectTestSuite`.
  */
+import { stat } from "node:fs/promises";
+import { resolve } from "node:path";
+import { error } from "../../app/errors.ts";
 import { manifest } from "../../app/manifest.ts";
 import { ExitCode } from "../../app/exit-codes.ts";
 import { resolveProject } from "../../core/project.ts";
@@ -42,7 +46,11 @@ export interface ProjectTestData {
  * output line as it arrives. Throws `AppError` NOT_FOUND or GATE_FAILED.
  */
 export async function runProjectTestSuite(projectOptionValue: string | boolean | undefined, emit: (line: string) => void = () => {}): Promise<{ data: ProjectTestData; code: ExitCode }> {
-  const project = resolveProject(projectOptionValue);
+  const explicit = typeof projectOptionValue === "string" && projectOptionValue.trim() !== "";
+  const project = explicit ? resolve(projectOptionValue) : resolveProject();
+  if (explicit && !(await stat(project).catch(() => undefined))?.isDirectory()) {
+    throw error.notFound(`Project directory not found: ${project}`);
+  }
   const run = await runProjectTests(project, emit);
   const data: ProjectTestData = {
     project,
@@ -60,9 +68,11 @@ const testCommand: Command = {
   name: "test",
   description: "Run the project test suite.",
   longDescription:
-    "Detects the runner (Pest in Laravel), requires .env.testing with APP_ENV=testing and a database separate from .env, and streams the output. " +
-    "Without that proof it exits with 10 before PHP starts; without a known runner it exits with 6. A failing suite exits with 1 and keeps the runner code in data.exitCode.",
-  options: [projectOption],
+    "Detects Laravel Pest, Laravel for Go (go test) or Laravel for Rust (cargo test) and streams the output. " +
+    "If the root has no runner, searches Cargo workspace members and subdirectories up to two levels deep for Go and Rust projects. Use --project <path> to select one when several match. " +
+    "Pest requires a separate database in .env.testing with APP_ENV=testing. Go and Rust require their database refresh option when DATABASE_URL is set in the test environment or shell, migrations exist, or laravel-rust enables a database-* feature. " +
+    "A failed database guard or multiple nested projects exits with 10 before the runner starts. No known runner exits with 6. A failing suite exits with 1 and keeps the runner code in data.exitCode.",
+  options: [{ ...projectOption, description: "Directory to test. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json." }],
   exitCodes: [ExitCode.GATE_FAILED, ExitCode.NOT_FOUND],
   examples: [`${bin} test`, `${bin} test --json`, `${bin} test --project ../app`],
   run: async (ctx) => {

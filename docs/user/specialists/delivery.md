@@ -101,8 +101,11 @@ Padrões do modo Deploy:
 - O `SEMVER` na raiz governa imagem, manifesto, tag Git e release.
 - O `compose.yaml` serve ao desenvolvimento e o `stack.yaml` à produção, que
   roda pelo Docker Swarm.
-- No template do Specsfy para Laravel, a imagem usa `laravel/octane` com
-  Open Swoole (`--server=swoole`).
+- No template do Specsfy para Laravel em PHP, a imagem usa `laravel/octane`
+  com Open Swoole (`--server=swoole`).
+- Em Laravel for Go e Laravel for Rust, o template compila o binário e cria
+  os serviços `app`, `worker` e `scheduler`. A migration roda com
+  `migrate --force` antes do rollout.
 - O `cloudflared` roda como serviço da stack na mesma rede overlay da
   aplicação, com o serviço Laravel sem porta pública. A opção `--token-file`
   exige `cloudflared` 2025.4.0 ou posterior e um túnel gerenciado remotamente.

@@ -17,10 +17,12 @@ export function registerTestingTools({ server, catalog }: Registrar): void {
     {
       title: "Run the project test suite",
       description:
-        "Runs the project test suite (Pest in Laravel) after checking that .env.testing points to a separate database. " +
-        "Returns { runner, command, exitCode, durationMs, summary, output }. Without the database proof it returns error code 10 before PHP starts; without a known runner, code 6.",
+        "Runs Laravel Pest, Laravel for Go (go test) or Laravel for Rust (cargo test) after checking test database isolation. " +
+        "If the root has no runner, searches Cargo workspace members and subdirectories up to two levels deep for Go and Rust projects. Set project to one of the paths if several match. " +
+        "Pest requires a separate database in .env.testing. Go and Rust require their database refresh option when DATABASE_URL is set in the test environment or shell, migrations exist, or laravel-rust enables a database-* feature. " +
+        "Returns { runner, command, exitCode, durationMs, summary, output }. A failed database guard or multiple nested projects returns error code 10 before the runner starts. No known runner returns code 6.",
       inputSchema: {
-        project: z.string().optional().describe("Project root. Defaults to the nearest directory with specs/, .specsfy/ or skills-lock.json."),
+        project: z.string().optional().describe("Directory to test. Defaults to the nearest directory with specs/, .specsfy/ or skills-lock.json."),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },

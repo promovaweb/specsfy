@@ -28,6 +28,10 @@ Não use para:
   manualmente. Use `$specsfy-specialist-interface` no modo `accessibility`.
 - Corrigir a lógica de Eloquent, React, Next.js ou TypeScript. Use o especialista
   do framework; o teste apenas revela o comportamento.
+- Testar aplicação Laravel for Go ou Laravel for Rust. O runner é `go test`
+  ou `cargo test`, com o cliente de teste do próprio framework. Use
+  `$specsfy-specialist-laravel-go` ou `$specsfy-specialist-laravel-rust`; os
+  modos deste especialista cobrem Pest, Playwright e Vitest.
 - Montar pipeline, promoção e rollback de entrega. Use
   `$specsfy-specialist-delivery` e traga só o comando de teste que o pipeline
   executa.

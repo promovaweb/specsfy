@@ -242,9 +242,15 @@ código de saída:
 specsfy test --project .
 ```
 
-Em Laravel com Pest, ele chama `php artisan test`. Antes de iniciar o processo,
-confere `.env.testing`, `APP_ENV=testing` e um banco de teste diferente do banco
-de desenvolvimento. Comandos capazes de apagar estruturas são recusados.
+Laravel em PHP com Pest usa `php artisan test` e exige `.env.testing` com
+`APP_ENV=testing` e um banco diferente do banco de desenvolvimento.
+
+Laravel for Go usa `go test ./...`. Laravel for Rust usa `cargo test`.
+Se o projeto tem banco (`DATABASE_URL`, migrations ou feature `database-*`),
+`specsfy gate database` exige `laraveltest.RefreshDatabase` em
+`tests/tests.go` para Go e `.refresh_database()` em `src/testing.rs` para Rust.
+Sem a proteção exigida, retorna `PENDING`. O Specsfy recusa comandos
+destrutivos como `migrate:fresh` e `db:wipe` em qualquer stack.
 
 ## TUI
 

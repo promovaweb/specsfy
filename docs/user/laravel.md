@@ -4,6 +4,10 @@
 fluxo do Specsfy, enquanto a spec continua governando a mudança. O especialista
 segue as convenções e a versão comprovadas pelo projeto.
 
+Este guia trata de Laravel em PHP. Se você usa Go ou Rust, consulte o guia
+do framework do seu projeto. [Laravel for Go](specialists/laravel-go.md) e
+[Laravel for Rust](specialists/laravel-rust.md) têm especialistas próprios.
+
 ## Confirmar a detecção
 
 O catálogo detecta Laravel por `artisan`, `composer.json` ou pela dependência

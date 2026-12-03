@@ -6,9 +6,43 @@ O playbook separa roles para host Debian, Docker Engine, Docker Swarm e
 aplicação. A automação configura repositório de pacotes, daemon, rotação de
 logs, firewall, diretórios, registry e redes antes de publicar a stack.
 
-O template do Specsfy para Laravel exige Laravel Octane com Open Swoole.
+O scaffold escolhe o template pela stack do projeto: `artisan` indica Laravel
+em PHP, `go.laravel.com` no `go.mod` indica Laravel for Go e `laravel-rust` no
+`Cargo.toml` indica Laravel for Rust. A opção `--stack php|go|rust` vence a
+detecção. Sem nenhum sinal, o padrão é PHP.
+
+O template do Specsfy para Laravel em PHP exige Laravel Octane com Open Swoole.
 A imagem instala a extensão `openswoole`, enquanto o Compose e a stack executam
 `octane:start --server=swoole`. O Octane também oferece outros servidores.
+
+### Laravel for Go e Laravel for Rust
+
+A aplicação é um binário. O `Dockerfile` tem três estágios: o frontend roda
+`npm ci` e `npm run build`, o compilador roda `go build -o app .` ou
+`cargo build --release`, e a imagem final `debian:bookworm-slim` recebe o
+binário, `public/` e `storage/` (em Rust, também `resources/`), com o usuário
+`app` sem privilégios. A versão do compilador vem do `go.mod` ou do
+`Cargo.toml`. Em Rust, o nome do binário é o `name` de `[package]`.
+
+| Serviço | Comando | Réplicas na stack |
+| --- | --- | --- |
+| `app` | binário sem argumentos, em `SERVER_HOST=0.0.0.0` e `SERVER_PORT=8000` | 2, com healthcheck em `/up` |
+| `worker` | `queue:work` | 1 |
+| `scheduler` | `schedule:work`, que dispara no início de cada minuto | 1, com a réplica anterior encerrada antes da nova |
+
+Os Docker Secrets são `app_key` e `database_url`, exportados pelo entrypoint
+como `APP_KEY` e `DATABASE_URL`. O Vault guarda `vault_app_key` e
+`vault_database_url`. A stack define `APP_ENV=production`, `APP_DEBUG=false`,
+`CACHE_STORE=database` e `QUEUE_CONNECTION=database`, e exige `APP_URL` (ou
+`app_url` no inventário do Ansible).
+
+A migration roda no primeiro manager com `migrate --force`, num container
+descartável da imagem que será publicada, depois da preparação dos secrets e
+antes do rollout. As migrations desses frameworks só avançam: não há rollback
+de schema, então uma mudança incompatível segue expandir, migrar e contrair em
+releases separadas. O template não provisiona o banco, e `DATABASE_URL`
+precisa ser alcançável pelos serviços e pelo container da migration. SSR do
+Inertia (`npm run build:ssr`) fica fora do template padrão.
 
 O ingresso público padrão usa Cloudflare Tunnel. A stack executa `cloudflared`
 como serviço na mesma rede overlay do Laravel, e o hostname configurado no
@@ -18,8 +52,10 @@ proxy, gere a base com `--proxy external` e configure essa alternativa fora do
 template do Cloudflare.
 
 Antes de cada release, releia o `Dockerfile` contra os manifests e o código da
-aplicação. Confira PHP, extensões, bibliotecas do sistema, dependências
-Composer, assets, entrypoint, usuário interno, porta e healthcheck. Preserve
+aplicação. Em PHP, confira PHP, extensões, bibliotecas do sistema, dependências
+Composer, assets, entrypoint, usuário interno, porta e healthcheck. Em Go e
+Rust, confira a versão do compilador, as features do `laravel-rust`, o build
+dos assets, as pastas copiadas para a imagem final, a porta e o healthcheck. Preserve
 customizações do projeto e mostre o diff antes de substituir um arquivo sem
 marcadores gerenciados. Use `app` somente como usuário interno do container.
 

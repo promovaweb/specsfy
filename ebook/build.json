@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.41.4",
-  "edition": "v0.41.4",
-  "generated_at": "2026-11-23T01:56:14Z",
-  "source_sha256": "6bbb23e59669ef0a661644a17eaebfee6c088f2f126db26b941c70166805928c",
+  "version": "0.42.0",
+  "edition": "v0.42.0",
+  "generated_at": "2026-12-03T19:27:05Z",
+  "source_sha256": "a115471abe99ee2b569c73176b53cbe3fa123058ec6febb1095de28c35173a15",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -88,6 +88,8 @@
     "docs/user/specialists/docker.md",
     "docs/user/specialists/git.md",
     "docs/user/specialists/interface.md",
+    "docs/user/specialists/laravel-go.md",
+    "docs/user/specialists/laravel-rust.md",
     "docs/user/specialists/laravel.md",
     "docs/user/specialists/mcp.md",
     "docs/user/specialists/modeling.md",
@@ -144,12 +146,12 @@
   },
   "artifacts": {
     "pdf": {
-      "file": "Specsfy-Guia-do-Usuario-v0.41.4.pdf",
-      "sha256": "e6a554abbc7c60b07f0d0947c1e528687c508f9124492ae4c091587610af3919"
+      "file": "Specsfy-Guia-do-Usuario-v0.42.0.pdf",
+      "sha256": "8facc96bde3945b9b84d0f76927322d2cea090f6a515a86613c4e2ed29a36759"
     },
     "epub": {
-      "file": "Specsfy-Guia-do-Usuario-v0.41.4.epub",
-      "sha256": "eb900fe430e3699df26dc3f386d850ba5449a4ba974983e3f2c5948a8886a40f"
+      "file": "Specsfy-Guia-do-Usuario-v0.42.0.epub",
+      "sha256": "ee58406b79f0b94dbaa5f9335af6df5a7c59a4a820ab32b2facb459e76ea5b82"
     }
   }
 }

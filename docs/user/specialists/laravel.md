@@ -22,6 +22,8 @@ A escolha de schema, índice e plano de query fica com o especialista
 [PostgreSQL](postgres.md). O resultado dessa análise volta para o Eloquent na
 implementação. PHP sem Laravel, pacotes npm e publicação de bibliotecas no
 Packagist ficam fora deste especialista.
+Para aplicações em Go ou Rust, consulte
+[Laravel for Go](laravel-go.md) e [Laravel for Rust](laravel-rust.md).
 
 ## Como ele trabalha
 

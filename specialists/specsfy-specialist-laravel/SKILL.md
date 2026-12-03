@@ -297,6 +297,9 @@ Não use para:
   teste Pest que comprova o comportamento implementado aqui.
 - `$specsfy-specialist-research` para comparar documentação, versões e fontes
   primárias quando o repositório não esclarecer uma dúvida.
+- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` para
+  aplicações Laravel for Go e Laravel for Rust, que não usam Octane, Composer
+  nem Pest.
 
 Leia [references/standards.md](references/standards.md) para o checklist por
 superfície (HTTP, domínio, Eloquent, filas, dados, segurança, operação),

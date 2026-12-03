@@ -28,6 +28,8 @@
   "docs/user/specialists.md",
   "docs/user/specialists/server.md",
   "docs/user/specialists/laravel.md",
+  "docs/user/specialists/laravel-go.md",
+  "docs/user/specialists/laravel-rust.md",
   "docs/user/specialists/supabase.md",
   "docs/user/specialists/postgres.md",
   "docs/user/specialists/tailwind-css.md",

@@ -2,10 +2,10 @@
  * Tests tab: runs the project test suite and shows the summary and output.
  *
  * Enter runs `runProjectTests` from `src/domain/project-testing.ts`, the
- * same function behind `specsfy test`, including the test database
- * protection: when `.env.testing` is missing or points to the development
- * database, the run stops before spawning PHP and the tab shows why. The
- * output streams into a scrollable view that follows the end until the
+ * same function behind `specsfy test`, including the database guard for
+ * Laravel Pest, Laravel for Go and Laravel for Rust. The tab shows why
+ * a run was blocked before it started. The output streams into a scrollable
+ * view that follows the end until the
  * person scrolls up, keeping at most `MAX_LINES` lines. The run is
  * asynchronous and survives tab changes; quitting the TUI aborts it.
  */
@@ -71,7 +71,7 @@ export function createTestsScreen(store: ProjectStore): Screen {
           case "idle":
             replaceChildren(summary, [
               new TextRenderable(renderer, { content: `${glyphs.pending} Not run in this session.`, fg: theme.textDim }),
-              dim(renderer, theme, "Enter runs the suite (Laravel with Pest). The run stops first when .env.testing does not declare a separate database."),
+              dim(renderer, theme, "Enter runs Laravel Pest, Laravel for Go or Laravel for Rust after checking test database isolation."),
             ]);
             break;
           case "running":

@@ -58,7 +58,10 @@ existe. Nas chamadas seguintes, a IA não executa o gerador sobre os mesmos
 arquivos. Ela lê a aplicação outra vez, compara a infraestrutura atual com as
 necessidades do código e modifica somente o que precisa acompanhar a entrega.
 
-O `Dockerfile` recebe uma revisão própria. Em Laravel, a skill confere a versão
+O `Dockerfile` recebe uma revisão própria. Em Laravel for Go e Laravel for
+Rust, a skill confere a versão do compilador, o build dos assets, as pastas
+copiadas para a imagem final, a porta e o healthcheck em `/up`. Em Laravel em
+PHP, a skill confere a versão
 do PHP, as extensões exigidas pelo Composer, o pacote `laravel/octane`, a
 extensão `openswoole`, o build dos assets, o entrypoint, as permissões, a porta,
 o healthcheck e o comando `octane:start --server=swoole`. Uma dependência nova

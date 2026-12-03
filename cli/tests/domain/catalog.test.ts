@@ -1,5 +1,5 @@
 /** Regressions of the specialist catalog. */
-import { mkdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import { Catalog } from "../../src/domain/catalog.ts";
@@ -22,6 +22,53 @@ const catalog = Catalog.fromPayload({
       detect: { dependencies: ["react"] },
     },
   ],
+});
+
+const manifestCatalog = Catalog.fromPayload({
+  schema_version: 1,
+  skills: [
+    { name: "specsfy-specialist-laravel-go", description: "Go", category: "backend", detect: { dependencies: ["go.laravel.com"] } },
+    { name: "specsfy-specialist-laravel-rust", description: "Rust", category: "backend", detect: { dependencies: ["laravel-rust"] } },
+  ],
+});
+
+test("detects both framework fixtures in a monorepo", async () => {
+  const project = await temporaryDirectory();
+  for (const framework of ["laravel-go", "laravel-rust"]) {
+    await cp(join(import.meta.dir, "../fixtures", framework), join(project, "apps", framework), { recursive: true });
+  }
+  expect((await manifestCatalog.detect(project)).map(({ name }) => name).sort()).toEqual([
+    "specsfy-specialist-laravel-go", "specsfy-specialist-laravel-rust",
+  ]);
+});
+
+test.each([
+  "module app\nrequire go.laravel.com v0.1.0 // indirect\n",
+  "module app\nrequire (\n\tgo.laravel.com v0.1.0\n)\n",
+])("detects Laravel for Go from go.mod (%#)", async (manifest) => {
+  const project = await temporaryDirectory();
+  await writeFile(join(project, "go.mod"), manifest);
+  expect((await manifestCatalog.detect(project)).map(({ name }) => name)).toEqual(["specsfy-specialist-laravel-go"]);
+});
+
+test.each([
+  '[dependencies]\nlaravel-rust = "0.1"\n',
+  '[dev-dependencies]\nlaravel-rust = { version = "0.1" }\n',
+  '[build-dependencies]\nlaravel-rust = "0.1"\n',
+  '[workspace.dependencies]\nlaravel-rust = { version = "0.1" }\n',
+])("detects Laravel for Rust from Cargo.toml (%#)", async (manifest) => {
+  const project = await temporaryDirectory();
+  await writeFile(join(project, "Cargo.toml"), manifest);
+  expect((await manifestCatalog.detect(project)).map(({ name }) => name)).toEqual(["specsfy-specialist-laravel-rust"]);
+});
+
+test("ignores Go comments and module declarations, malformed TOML, and Cargo package names", async () => {
+  const project = await temporaryDirectory();
+  await mkdir(join(project, "invalid"));
+  await writeFile(join(project, "go.mod"), "module go.laravel.com\n// require go.laravel.com v0.1.0\n");
+  await writeFile(join(project, "Cargo.toml"), '[package]\nname = "laravel-rust"\n');
+  await writeFile(join(project, "invalid", "Cargo.toml"), "[dependencies]\nlaravel-rust = {\n");
+  expect(await manifestCatalog.detect(project)).toEqual([]);
 });
 
 describe("catálogo", () => {

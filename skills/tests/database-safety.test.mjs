@@ -1,6 +1,7 @@
 /** Preserva os cenários de isolamento e recusa de operações destrutivas do banco. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { cpSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, read, temporary, put, node } from '../../tests/helpers.mjs';
 
@@ -11,8 +12,11 @@ function fixture(t, testing) {
   if (testing !== undefined) put(root, '.env.testing', testing);
   return root;
 }
-function check(root, command) {
-  const result = node(join(ROOT, 'skills/specsfy-setup/scripts/check_database_safety.mjs'), ['--project', root, '--json', ...(command ? ['--command', command] : [])]);
+function check(root, command, databaseUrl) {
+  const env = { ...process.env };
+  if (databaseUrl === undefined) delete env.DATABASE_URL;
+  else env.DATABASE_URL = databaseUrl;
+  const result = node(join(ROOT, 'skills/specsfy-setup/scripts/check_database_safety.mjs'), ['--project', root, '--json', ...(command ? ['--command', command] : [])], { env });
   return { ...result, payload: JSON.parse(result.stdout) };
 }
 const separate = 'APP_ENV=testing\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=produto_test\n';
@@ -110,4 +114,121 @@ test('skills centrais aplicam a proteção de banco', () => {
   const specialist = read('specialists/specsfy-specialist-laravel/SKILL.md');
   for (const term of ['.env.testing', 'DatabaseTransactions']) assert.ok(specialist.includes(term));
   assert.ok(!specialist.includes('RefreshDatabase'));
+});
+
+for (const runner of [
+  {
+    label: 'Go', fixture: 'laravel-go',
+    command: 'go test ./...', file: 'tests/tests.go', option: 'laraveltest.RefreshDatabase', source: 'laraveltest.RefreshDatabase,',
+  },
+  {
+    label: 'Rust', fixture: 'laravel-rust',
+    command: 'cargo test', file: 'src/testing.rs', option: '.refresh_database()', source: 'builder.refresh_database()',
+  },
+]) {
+  test('Laravel for ' + runner.label + ' exige isolamento quando o ambiente de teste configura banco', t => {
+    const root = temporary(t);
+    const app = join(root, 'apps', runner.fixture);
+    cpSync(join(ROOT, 'cli/tests/fixtures', runner.fixture), app, { recursive: true });
+    const bootstrap = readFileSync(join(app, runner.file), 'utf8');
+    assert.equal(check(root, runner.command).payload.status, 'safe');
+    rmSync(join(app, runner.file));
+    const missing = check(root, runner.command);
+    assert.equal(missing.payload.status, 'pending');
+    assert.ok(missing.payload.errors.some(message => message.includes('apps/' + runner.fixture + '/' + runner.file)));
+    if (runner.label === 'Rust') {
+      rmSync(join(app, 'database'), { recursive: true });
+      assert.equal(check(root, runner.command).payload.status, 'pending');
+      put(app, 'Cargo.toml', '[dependencies]\nlaravel-rust = "0.1"\n');
+    } else {
+      rmSync(join(app, 'database/migrations/0001_01_01_000000_create_widgets_table.go'));
+    }
+    assert.equal(check(root, runner.command).payload.status, 'safe');
+    assert.equal(check(root, runner.command, 'sqlite::memory:').payload.status, 'pending');
+    put(app, '.env', 'DATABASE_URL=postgres://dev:segredo@localhost/dev\n');
+    let result = check(root, runner.command);
+    assert.equal(result.status, 1, result.stdout);
+    assert.equal(result.payload.status, 'pending');
+    assert.ok(result.payload.errors.some(message => message.includes(runner.file) && message.includes(runner.option)));
+    assert.ok(!result.stdout.includes('segredo'));
+    assert.equal(check(root).payload.status, 'pending');
+
+    put(app, runner.file, '   // ' + runner.source);
+    assert.equal(check(root, runner.command).payload.status, 'pending');
+    put(app, runner.file, '   /* ' + runner.source + ' */');
+    assert.equal(check(root, runner.command).payload.status, 'pending');
+    put(app, runner.file, JSON.stringify(runner.source));
+    assert.equal(check(root, runner.command).payload.status, 'pending');
+    if (runner.label === 'Rust') {
+      put(app, runner.file, `/* /* comentário aninhado */ ${runner.source} */`);
+      assert.equal(check(root, runner.command).payload.status, 'pending');
+      put(app, runner.file, `r#"texto com " e ${runner.source}"#`);
+      assert.equal(check(root, runner.command).payload.status, 'pending');
+    }
+    put(app, runner.file, bootstrap);
+    assert.equal(check(root, runner.command).payload.status, 'safe');
+
+    put(app, runner.file, '');
+    put(app, '.env.testing', 'DATABASE_URL="" # sem banco\n');
+    assert.equal(check(root, runner.command).payload.status, 'safe');
+    put(app, '.env.testing', 'DATABASE_URL=postgres://localhost/test\n');
+    assert.equal(check(root, runner.command).payload.status, 'pending');
+    if (runner.label === 'Rust') assert.equal(check(root, 'cargo nextest run').payload.status, 'pending');
+  });
+}
+
+test('o gate do Rust reconhece a migration mesmo sem feature de banco ou URL', t => {
+  const root = temporary(t);
+  cpSync(join(ROOT, 'cli/tests/fixtures/laravel-rust'), root, { recursive: true });
+  put(root, 'Cargo.toml', '[dependencies]\nlaravel-rust = "0.1"\n');
+  rmSync(join(root, 'src/testing.rs'));
+  assert.equal(check(root, 'cargo test').payload.status, 'pending');
+});
+
+for (const member of ['platform/apps/api', 'platform/apps/*']) {
+  test('o gate verifica a feature de banco herdada do workspace: ' + member, t => {
+    const root = temporary(t);
+    const app = join(root, 'platform/apps/api');
+    cpSync(join(ROOT, 'cli/tests/fixtures/laravel-rust'), app, { recursive: true });
+    rmSync(join(app, 'database'), { recursive: true });
+    rmSync(join(app, 'src/testing.rs'));
+    put(root, 'Cargo.toml', `[workspace]\nmembers = [\n  '${member}', # API\n]\n[workspace.dependencies]\nlaravel-rust = { version = "0.1", features = ["database-sqlite"] }\n`);
+    put(app, 'Cargo.toml', '[package]\nname = "app"\nversion = "0.1.0"\n[dependencies]\nlaravel-rust = { workspace = true }\n');
+    for (const directory of [root, app]) {
+      const result = check(directory, 'cargo test');
+      assert.equal(result.payload.status, 'pending');
+      assert.ok(result.payload.errors.some(message => message.includes('src/testing.rs') && message.includes('.refresh_database()')));
+    }
+    put(app, 'Cargo.toml', '[dependencies]\nlaravel-rust = "0.1"\n');
+    assert.equal(check(root, 'cargo test').payload.status, 'safe');
+  });
+}
+
+test('Laravel for Go recusa laravel migrate:fresh e permite migrate sem inspecionar migrations Go', t => {
+  const root = temporary(t);
+  cpSync(join(ROOT, 'cli/tests/fixtures/laravel-go'), root, { recursive: true });
+  put(root, 'database/migrations/drop.go', 'DROP TABLE posts');
+  for (const command of ['laravel migrate', 'go run . migrate']) {
+    assert.equal(check(root, command).payload.status, 'safe');
+  }
+  const result = check(root, 'laravel migrate:fresh');
+  assert.equal(result.status, 3);
+  assert.equal(result.payload.status, 'ignored');
+});
+
+test('o gate verifica o runner solicitado quando a raiz tem Laravel Go e Rust', t => {
+  const root = temporary(t);
+  put(root, 'go.mod', 'require go.laravel.com v0.1.0\n');
+  put(root, 'Cargo.toml', '[dependencies]\nlaravel-rust = "0.1"\n');
+  put(root, '.env', 'DATABASE_URL=postgres://localhost/dev\n');
+  put(root, 'tests/tests.go', 'laraveltest.RefreshDatabase,');
+
+  for (const command of ['go test ./...', 'go run . migrate']) {
+    assert.equal(check(root, command).payload.status, 'safe');
+  }
+  for (const command of ['cargo test', 'cargo nextest run', 'cargo run -- migrate', 'laravel migrate']) {
+    const result = check(root, command);
+    assert.equal(result.payload.status, 'pending');
+    assert.match(result.payload.errors.join(' '), /src\/testing\.rs/u);
+  }
 });
