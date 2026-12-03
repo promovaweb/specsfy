@@ -2,6 +2,43 @@
 
 Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
 
+## [0.42.0] - 2026-12-03
+
+### Adicionado
+
+- Suporte a Laravel for Go e Laravel for Rust, os frameworks oficiais da
+  Laravel em Go (`go.laravel.com`) e em Rust (`laravel-rust`).
+  - Dois especialistas novos, `specsfy-specialist-laravel-go` e
+    `specsfy-specialist-laravel-rust`. O catálogo passa a ter 29.
+  - O catálogo lê `go.mod` e `Cargo.toml` na detecção. O setup grava
+    `Laravel for Go` ou `Laravel for Rust` no `STACK.md` e instala o
+    especialista da stack.
+  - `specsfy test` roda `go test ./...` e `cargo test`. Em monorepo ou
+    workspace Cargo sem runner na raiz, encontra o projeto em subpastas e
+    pede `--project` quando há mais de um.
+  - O scaffold de deploy gera a imagem do binário compilado e a stack com
+    os serviços `app`, `worker` e `scheduler`, com migration antes do
+    rollout. A stack é detectada pelo projeto ou escolhida com
+    `--stack php|go|rust`.
+  - Guias `docs/user/specialists/laravel-go.md` e `laravel-rust.md`.
+- O instalador do framework entrega o Designfy junto com o Specsfy: baixa o
+  binário compatível com conferência do SHA-256 e instala as skills internas
+  no projeto. `specsfy update` instala a dependência em projeto existente e
+  `update --check` só informa a pendência.
+- A etapa de definição vincula os ViewSpecs do Designfy às telas da spec.
+
+### Alterado
+
+- `specsfy gate database` trata Laravel for Go e Laravel for Rust pelo
+  isolamento do próprio framework. Quando o projeto tem banco
+  (`DATABASE_URL`, migrations ou feature `database-*`), exige
+  `laraveltest.RefreshDatabase` em `tests/tests.go` ou
+  `.refresh_database()` em `src/testing.rs`.
+- Octane com Open Swoole, Pest e `.env.testing` ficam restritos a Laravel
+  em PHP no método, no setup e no deploy.
+- No `STACK.md`, o nome mais específico vence: `Laravel for Go` deixa de
+  ativar o especialista de Laravel em PHP.
+
 ## [0.41.4] - 2026-11-22
 
 - Atualiza a identidade visual do projeto e sua apresentação no README.
