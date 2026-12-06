@@ -31,6 +31,7 @@ import { runScript, skillsRuntimeDir, type ScriptRun } from "../../engine/runner
 import { projectOption, toCommand, type ScriptCommandDef, type ScriptParam, projectFile } from "../../engine/script-command.ts";
 import type { Command } from "../registry.ts";
 import { loadSpecCatalog } from "./specialists.ts";
+import { definitionCommentsPolicy, deliveryReviewPolicy, mockupPhasePolicy } from "../../domain/v2/policies.ts";
 
 const bin = manifest.bin;
 
@@ -50,7 +51,7 @@ export const gateDefinitions: ScriptCommandDef[] = [
     name: "spec",
     tool: "gate_spec",
     description: "Validate the structure of a spec (Specsfy/2.0 contract).",
-    longDescription: "Checks the header, the mandatory sections, US/FR/NFR/AC identifiers, the minimum of three BDD scenarios per item, unresolved markers and the interface contract. Without --allow-draft the Definition Gate must be Passed.",
+    longDescription: "Checks the header, the mandatory sections, US/FR/NFR/AC identifiers, the minimum of three BDD scenarios per item, unresolved markers and the interface contract. Without --allow-draft the Definition Gate must be Passed. Open or planned comments (spec 0039) fail in the mockup-first flow and are a warning in classic.",
     script: "specsfy-04-validate/scripts/validate_spec.mjs",
     project: "cwd",
     params: [specParam, allowDraftParam],
@@ -58,12 +59,13 @@ export const gateDefinitions: ScriptCommandDef[] = [
     effect: "read",
     gate: true,
     examples: [`${bin} gate spec 0001`, `${bin} gate spec recover-password --allow-draft --json`],
+    augment: (project, values) => definitionCommentsPolicy(project, values),
   },
   {
     name: "tasks",
     tool: "gate_tasks",
     description: "Validate the tasks in section 14 of a spec.",
-    longDescription: "Checks the task contract (Refs, Depends, tags, canonical checklist), TDD predecessors, coverage of every spec ID and migrations for schema changes. Without --allow-draft the Plan Gate must be Passed. With Evidence Contract 1 it also runs verify_evidence, adding --delivery by itself for specs in Reviewing or Complete.",
+    longDescription: "Checks the task contract (Refs, Depends, tags, canonical checklist), TDD predecessors, coverage of every spec ID and migrations for schema changes. Without --allow-draft the Plan Gate must be Passed. With Evidence Contract 1 it also runs verify_evidence, adding --delivery by itself for specs in Reviewing or Complete. In the mockup phase of the mockup-first flow, open tasks that create migrations, models, controllers, server routes or queues fail.",
     script: "specsfy-05-tasks/scripts/validate_tasks.mjs",
     project: "cwd",
     params: [specParam, allowDraftParam],
@@ -71,6 +73,7 @@ export const gateDefinitions: ScriptCommandDef[] = [
     effect: "execute",
     gate: true,
     examples: [`${bin} gate tasks 0001`, `${bin} gate tasks 0001 --allow-draft --json`],
+    augment: (project, values) => mockupPhasePolicy(project, values),
   },
   {
     name: "interface",
@@ -132,6 +135,7 @@ export const gateDefinitions: ScriptCommandDef[] = [
     effect: "execute",
     gate: true,
     examples: [`${bin} gate evidence 0001`, `${bin} gate evidence 0001 --delivery --json`, `${bin} gate evidence 0001 --task T003`],
+    augment: (project, values) => deliveryReviewPolicy(project, values, values.delivery === true || values.delivery === "true"),
   },
   {
     name: "findings",

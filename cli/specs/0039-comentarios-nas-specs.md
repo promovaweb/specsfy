@@ -117,8 +117,8 @@ Eventos `comment.created` e `comment.changed`.
 
 ## Tasks
 
-- [ ] Módulo de comentários com âncora por citação e reancoragem.
-- [ ] Tarefa de revisão `R` criada e sincronizada com o comentário e com a
+- [x] Módulo de comentários com âncora por citação e reancoragem.
+- [x] Tarefa de revisão `R` criada e sincronizada com o comentário e com a
   sugestão, na seção `15. Comentários e revisão`.
 - [ ] Commands, tools, rotas e eventos.
 - [ ] Margem de comentários, seleção de trecho e conversa no painel.
@@ -127,11 +127,11 @@ Eventos `comment.created` e `comment.changed`.
 
 ## Tests
 
-- [ ] Comentário de seleção reencontrado depois de editar outro parágrafo.
-- [ ] Trecho apagado marca `detached` e preserva a citação.
+- [x] Comentário de seleção reencontrado depois de editar outro parágrafo.
+- [x] Trecho apagado marca `detached` e preserva a citação.
 - [ ] Resposta criada pelo MCP chega ao painel por evento.
-- [ ] Gate de definição com comentário aberto nos dois fluxos.
-- [ ] Comentário criado gera a linha `R`; marcar a linha como fechada muda o
+- [x] Gate de definição com comentário aberto nos dois fluxos.
+- [x] Comentário criado gera a linha `R`; marcar a linha como fechada muda o
   comentário para `applied`; total `review` separado no progresso.
 
 ## Notes

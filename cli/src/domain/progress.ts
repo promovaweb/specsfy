@@ -4,11 +4,19 @@
  * Also owns the checkbox edit used by `tasks check`: it walks the spec with
  * the same task and checklist expressions used to count progress, so a task
  * the counters see is exactly a task the command can mark.
+ *
+ * Spec 0027: the task line accepts four markers, `[ ]` open, `[~]` in
+ * progress, `[x]` done and `[!]` error; checklist items keep `[ ]` and
+ * `[x]`. When a `spec.json` sits next to the spec, an open marker whose JSON
+ * status is `in_progress` or `error` counts with the JSON status. Spec 0039:
+ * review tasks (`R<n>`) live in `15. Comentários e revisão` and count in a
+ * separate `review` total, outside the checklist and the delivery percentage.
  */
 
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { basename, dirname, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { error } from "../app/errors.ts";
 import { resolvePath } from "./filesystem.ts";
 import { scanSpecPaths } from "./spec-paths.ts";
@@ -16,9 +24,63 @@ import { scanSpecPaths } from "./spec-paths.ts";
 const FIELD = /^\*\*([^*]+)\*\*:\s*(.+?)\s*$/;
 const TABLE_FIELD = /^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/;
 const CHECKLIST_ITEM = /^\s*[-*+]\s*\[([ xX])\]\s+(.+?)\s*$/;
+/** A checklist line with any of the four task markers; `~` and `!` only count on task lines. */
+const TASK_LINE = /^\s*[-*+]\s*\[([ xX~!])\]\s+(.+?)\s*$/;
+const REVIEW_ID = /^(?:\*\*|`)?R(\d+)\b/i;
+/** Heading of the review section (spec 0039), with or without the number. */
+export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:15\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
 const TASK_ID = /^(?:\*\*|`)?T\d+\b/i;
 const CYCLE_ITEM = /^\*\*(PREP|EXECUTE|VERIFY|VISUAL|EVIDENCE|IMPROVE)\*\*:/;
 const GATE_NAMES = ["definition gate", "plan gate", "delivery gate"] as const;
+
+/** Status of a task line (spec 0027). */
+export type TaskStatus = "open" | "in_progress" | "done" | "error";
+/** Accepted task statuses, in display order. */
+export const TASK_STATUSES = ["open", "in_progress", "done", "error"] as const;
+const STATUS_BY_MARK: Record<string, TaskStatus> = { " ": "open", x: "done", X: "done", "~": "in_progress", "!": "error" };
+const MARK_BY_STATUS: Record<TaskStatus, string> = { open: " ", done: "x", in_progress: "~", error: "!" };
+
+/** Status of a marker character. */
+export function statusOfMark(mark: string): TaskStatus {
+  return STATUS_BY_MARK[mark] ?? "open";
+}
+
+/** Marker character of a status. */
+export function markOfStatus(status: TaskStatus): string {
+  return MARK_BY_STATUS[status];
+}
+
+/**
+ * Effective status of a task: the Markdown wins for `open` and `done`, the
+ * JSON distinguishes `in_progress` and `error` when the Markdown says open.
+ */
+export function effectiveStatus(markdown: TaskStatus, json: unknown): TaskStatus {
+  if (markdown === "open" && (json === "in_progress" || json === "error")) return json;
+  return markdown;
+}
+
+/** Four-way counter of task statuses. */
+export interface StatusTotals {
+  total: number;
+  open: number;
+  in_progress: number;
+  done: number;
+  error: number;
+}
+
+function emptyTotals(): StatusTotals {
+  return { total: 0, open: 0, in_progress: 0, done: 0, error: 0 };
+}
+
+/** Task statuses recorded in the `spec.json` next to a spec, or an empty map. */
+function jsonStatuses(specPath: string): Record<string, unknown> {
+  try {
+    const data = JSON.parse(readFileSync(join(dirname(specPath), "spec.json"), "utf8")) as { tasks?: Record<string, { status?: unknown }> };
+    return Object.fromEntries(Object.entries(data.tasks ?? {}).map(([id, task]) => [id.toUpperCase(), task?.status]));
+  } catch {
+    return {};
+  }
+}
 
 /** Metrics and content of a spec. */
 export interface SpecProgress {
@@ -48,6 +110,10 @@ export interface SpecProgress {
   total_other_items: number;
   orphan_checklist_lines: number[];
   percent: number;
+  /** Totals of the `T` tasks by status (spec 0027). */
+  task_status: StatusTotals;
+  /** Totals of the `R` review tasks by status (spec 0039). */
+  review: StatusTotals;
 }
 
 /** Consolidated totals of a collection of specs. */
@@ -70,6 +136,8 @@ export interface ProgressSummary {
   passed_gates: number;
   total_gates: number;
   percent: number;
+  task_status: StatusTotals;
+  review: StatusTotals;
 }
 
 /** Reads specs in the canonical and the legacy layout. */
@@ -111,7 +179,15 @@ export function summarizeSpecs(specs: SpecProgress[]): ProgressSummary {
       totalTaskItems ? completedTaskItems : passedGates,
       totalTaskItems ? totalTaskItems : totalGates,
     ),
+    task_status: addTotals(specs.map((spec) => spec.task_status)),
+    review: addTotals(specs.map((spec) => spec.review)),
   };
+}
+
+function addTotals(list: StatusTotals[]): StatusTotals {
+  const out = emptyTotals();
+  for (const item of list) for (const key of Object.keys(out) as (keyof StatusTotals)[]) out[key] += item?.[key] ?? 0;
+  return out;
 }
 
 /** Fingerprint of the spec paths and contents. */
@@ -125,6 +201,11 @@ export async function specsFingerprint(project: string): Promise<string> {
       digest.update(await readFile(path));
     } catch {
       continue;
+    }
+    try {
+      digest.update(await readFile(join(dirname(path), "spec.json")));
+    } catch {
+      // No spec.json: only the Markdown counts.
     }
     digest.update("\0");
   }
@@ -149,6 +230,10 @@ async function parseSpec(path: string): Promise<SpecProgress> {
   let totalTaskItems = 0;
   let activeIndent: number | null = null;
   const orphanChecklistLines: number[] = [];
+  const statuses = jsonStatuses(path);
+  const taskStatus = emptyTotals();
+  const review = emptyTotals();
+  let inReview = false;
   const hasTaskSection = /^#{1,6}\s+14\.\s+Tarefas\s*$/mu.test(content);
   let inTasks = !hasTaskSection;
   let fence: { marker: string; length: number } | null = null;
@@ -164,14 +249,34 @@ async function parseSpec(path: string): Promise<SpecProgress> {
     if (/^#{1,6}\s/u.test(line)) {
       activeIndent = null;
       if (hasTaskSection && /^#{1,6}\s+\d+\./u.test(line)) inTasks = /^#{1,6}\s+14\.\s+Tarefas\s*$/u.test(line);
+      if (REVIEW_SECTION.test(line.trimEnd())) {
+        inReview = true;
+        inTasks = false;
+      } else if (/^#{1,6}\s+\d+\./u.test(line)) inReview = false;
     }
     if (line.startsWith("# ") && title === slug) title = line.slice(2).trim();
     const field = FIELD.exec(line) ?? TABLE_FIELD.exec(line);
     if (field?.[1] && field[2]) {
       fields.set(field[1].trim().toLowerCase(), field[2].trim());
     }
-    const item = CHECKLIST_ITEM.exec(line);
-    if (!item) continue;
+    const marked = TASK_LINE.exec(line);
+    if (!marked) continue;
+    if (inReview && REVIEW_ID.test(marked[2] ?? "")) {
+      const id = `R${Number(REVIEW_ID.exec(marked[2]!)![1])}`;
+      const status = effectiveStatus(statusOfMark(marked[1]!), statusFor(statuses, id));
+      review.total += 1;
+      review[status] += 1;
+      continue;
+    }
+    const isTaskLine = inTasks && TASK_ID.test(marked[2] ?? "");
+    if (!isTaskLine && (marked[1] === "~" || marked[1] === "!")) continue;
+    const item = marked;
+    if (isTaskLine) {
+      const id = `T${Number(/T(\d+)/iu.exec(marked[2]!)![1])}`;
+      const status = effectiveStatus(statusOfMark(marked[1]!), statusFor(statuses, id));
+      taskStatus.total += 1;
+      taskStatus[status] += 1;
+    }
     const done = item[1]?.toLowerCase() === "x";
     totalItems += 1;
     completedItems += Number(done);
@@ -225,7 +330,25 @@ async function parseSpec(path: string): Promise<SpecProgress> {
       totalTaskItems ? completedTaskItems : passedGates,
       totalTaskItems ? totalTaskItems : totalGates,
     ),
+    task_status: taskStatus,
+    review,
   };
+}
+
+/** JSON status of a task, matching `T3`, `T003` and `t003`. */
+function statusFor(statuses: Record<string, unknown>, id: string): unknown {
+  const number = Number(id.slice(1));
+  for (const [key, value] of Object.entries(statuses)) {
+    const match = /^([TR])(\d+)$/u.exec(key);
+    if (match && match[1] === id[0] && Number(match[2]) === number) return value;
+  }
+  return undefined;
+}
+
+/** Normalized task key (`T003`, `R001`) used in `spec.json`. */
+export function taskKey(id: string): string {
+  const match = /^([TR])(\d+)$/iu.exec(id.trim());
+  return match ? `${match[1]!.toUpperCase()}${match[2]!.padStart(3, "0")}` : id;
 }
 
 function parsedEffort(value: string | undefined): number | null {
@@ -280,7 +403,10 @@ export interface TaskChecklistItem {
 /** A task line of section 14 and its nested checklist. */
 export interface TaskEntry {
   id: string;
+  /** `status === "done"`, kept for v1 consumers. */
   checked: boolean;
+  /** Status read from the task marker (spec 0027). */
+  status: TaskStatus;
   text: string;
   line_number: number;
   items: TaskChecklistItem[];
@@ -338,17 +464,20 @@ export function parseTasks(content: string, sectionOnly = false): TaskEntry[] {
       continue;
     }
     if (!inTasks) continue;
-    const item = CHECKLIST_ITEM.exec(line);
-    if (!item) continue;
-    const checked = item[1]?.toLowerCase() === "x";
-    const text = item[2] ?? "";
+    const marked = TASK_LINE.exec(line);
+    if (!marked) continue;
+    const text = marked[2] ?? "";
     const indent = line.length - line.trimStart().length;
     const task = TASK_CAPTURE.exec(text);
     if (task && (!active || indent <= active.indent)) {
-      active = { entry: { id: `T${task[1]}`, checked, text, line_number: index + 1, items: [] }, indent };
+      const status = statusOfMark(marked[1]!);
+      active = { entry: { id: `T${task[1]}`, checked: status === "done", status, text, line_number: index + 1, items: [] }, indent };
       tasks.push(active.entry);
       continue;
     }
+    const item = CHECKLIST_ITEM.exec(line);
+    if (!item) continue;
+    const checked = item[1]?.toLowerCase() === "x";
     if (active && indent > active.indent) {
       const key = CYCLE_ITEM.exec(text)?.[1] ?? null;
       active.entry.items.push({ key, checked, text, line_number: index + 1 });
@@ -396,7 +525,7 @@ export function setTaskCheck(content: string, task: string, item: string | undef
   }
   const lines = content.split("\n");
   const current = lines[lineNumber - 1]!;
-  const next = current.replace(/\[([ xX])\]/u, checked ? "[x]" : "[ ]");
+  const next = current.replace(/\[([ xX~!])\]/u, checked ? "[x]" : "[ ]");
   lines[lineNumber - 1] = next;
   const updated = lines.join("\n");
   const after = parseTasks(updated).find((candidate) => candidate.line_number === entry.line_number)!;
@@ -410,4 +539,144 @@ export function setTaskCheck(content: string, task: string, item: string | undef
     line: next.trim(),
     task_entry: after,
   };
+}
+
+/** Origin of a review task line (spec 0039). */
+export interface ReviewTaskRef {
+  type: "comment" | "suggestion";
+  id: string;
+}
+
+/** A review task of `15. Comentários e revisão`. */
+export interface ReviewTaskEntry {
+  id: string;
+  checked: boolean;
+  status: TaskStatus;
+  text: string;
+  line_number: number;
+  ref: ReviewTaskRef | null;
+  /** Reason recorded as `(descartado: …)` at the end of the line. */
+  dismissed: string | null;
+}
+
+const REVIEW_REF = /\[(comentário|comentario|sugestão|sugestao) ([cf]-[\w-]+)\]/u;
+const DISMISSED = /\(descartado: (.*)\)\s*$/u;
+
+/** Lists the review tasks (`R<n>`) of the review section, outside fenced blocks. */
+export function parseReviewTasks(content: string): ReviewTaskEntry[] {
+  const tasks: ReviewTaskEntry[] = [];
+  let inReview = false;
+  let level = 0;
+  let fence: { marker: string; length: number } | null = null;
+  for (const [index, line] of content.split("\n").entries()) {
+    const delimiter = /^\s{0,3}(`{3,}|~{3,})/u.exec(line)?.[1];
+    if (delimiter) {
+      if (!fence) fence = { marker: delimiter[0]!, length: delimiter.length };
+      else if (delimiter[0] === fence.marker && delimiter.length >= fence.length && line.trim() === delimiter) fence = null;
+      continue;
+    }
+    if (fence) continue;
+    const heading = /^(#{1,6})[ \t]/u.exec(line);
+    if (heading) {
+      const opening = REVIEW_SECTION.exec(line.trimEnd());
+      if (opening) {
+        inReview = true;
+        level = opening[1]!.length;
+      } else if (inReview && heading[1]!.length <= level) inReview = false;
+      continue;
+    }
+    if (!inReview) continue;
+    const marked = TASK_LINE.exec(line);
+    const id = marked ? REVIEW_ID.exec(marked[2] ?? "") : null;
+    if (!marked || !id || line.length - line.trimStart().length > 1) continue;
+    const status = statusOfMark(marked[1]!);
+    const ref = REVIEW_REF.exec(marked[2]!);
+    tasks.push({
+      id: `R${id[1]}`,
+      checked: status === "done",
+      status,
+      text: marked[2]!,
+      line_number: index + 1,
+      ref: ref ? { type: ref[1]!.startsWith("c") ? "comment" : "suggestion", id: ref[2]! } : null,
+      dismissed: DISMISSED.exec(marked[2]!)?.[1] ?? null,
+    });
+  }
+  return tasks;
+}
+
+/** Result of `setTaskStatus`. */
+export interface TaskStatusEdit {
+  content: string;
+  task: string;
+  kind: "task" | "review";
+  previous: TaskStatus;
+  status: TaskStatus;
+  changed: boolean;
+  line_number: number;
+  line: string;
+}
+
+/**
+ * Sets the marker of a task (`T001`) or review task (`R001`) line. A review
+ * line may carry a dismissal reason: `dismissed` adds or replaces
+ * `(descartado: …)`, `null` removes it, `undefined` keeps the line text.
+ * Throws NOT_FOUND when the line does not exist and USAGE on a bad ID.
+ */
+export function setTaskStatus(content: string, task: string, status: TaskStatus, dismissed?: string | null): TaskStatusEdit {
+  const match = /^([TtRr])?(\d+)$/u.exec(task.trim());
+  if (!match) throw error.usage(`Invalid task identifier: ${task}. Use the task ID, such as T001 or R001.`);
+  const review = match[1]?.toUpperCase() === "R";
+  const wanted = Number(match[2]);
+  const entries = review ? parseReviewTasks(content) : parseTasks(content);
+  const entry = entries.find((candidate) => Number(candidate.id.slice(1)) === wanted);
+  if (!entry) throw error.notFound(`Task not found: ${task}`, { tasks: entries.map((candidate) => candidate.id) });
+  const lines = content.split("\n");
+  const current = lines[entry.line_number - 1]!;
+  let next = current.replace(/\[([ xX~!])\]/u, `[${markOfStatus(status)}]`);
+  if (review && dismissed !== undefined) {
+    next = next.replace(/\s*\(descartado: .*\)\s*$/u, "");
+    if (dismissed) next = `${next} (descartado: ${dismissed.replace(/\s+/gu, " ").trim()})`;
+  }
+  lines[entry.line_number - 1] = next;
+  return {
+    content: lines.join("\n"),
+    task: entry.id,
+    kind: review ? "review" : "task",
+    previous: entry.status,
+    status,
+    changed: next !== current,
+    line_number: entry.line_number,
+    line: next.trim(),
+  };
+}
+
+/**
+ * Appends a review task line to `15. Comentários e revisão`, creating the
+ * section at the end of the spec when it is missing. Returns the new content
+ * and the task ID (`R001`, `R002`...).
+ */
+export function appendReviewTask(content: string, label: string, text: string): { content: string; task: string; line: string } {
+  const existing = parseReviewTasks(content);
+  const number = existing.reduce((max, task) => Math.max(max, Number(task.id.slice(1))), 0) + 1;
+  const id = `R${String(number).padStart(3, "0")}`;
+  const line = `- [ ] ${id} [${label}] ${text.replace(/\s+/gu, " ").trim()}`;
+  const lines = content.replace(/\s+$/u, "").split("\n");
+  const sectionIndex = lines.findIndex((candidate) => REVIEW_SECTION.test(candidate.trimEnd()));
+  if (sectionIndex < 0) {
+    const level = /^(#{1,6})\s+14\.\s+Tarefas/mu.exec(content)?.[1] ?? "##";
+    return { content: `${lines.join("\n")}\n\n${level} 15. Comentários e revisão\n\n${line}\n`, task: id, line };
+  }
+  const level = REVIEW_SECTION.exec(lines[sectionIndex]!.trimEnd())![1]!.length;
+  let end = lines.length;
+  for (let index = sectionIndex + 1; index < lines.length; index += 1) {
+    const heading = /^(#{1,6})[ \t]/u.exec(lines[index]!);
+    if (heading && heading[1]!.length <= level) { end = index; break; }
+  }
+  let insert = end;
+  while (insert > sectionIndex + 1 && lines[insert - 1]!.trim() === "") insert -= 1;
+  const before = lines.slice(0, insert);
+  if (insert === sectionIndex + 1) before.push("");
+  const after = lines.slice(insert);
+  const tail = after.length ? ["", ...after.filter((_, index) => index > 0 || after[0]!.trim() !== "")] : [];
+  return { content: `${[...before, line, ...tail].join("\n")}\n`, task: id, line };
 }

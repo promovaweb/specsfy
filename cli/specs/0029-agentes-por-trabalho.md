@@ -68,16 +68,16 @@ e no MCP.
 
 ## Tasks
 
-- [ ] Leitura, validação e gravação do `agents.json`.
-- [ ] Resolução por papel, com exceção de spec e de tarefa.
-- [ ] Commands, tools e resource.
+- [x] Leitura, validação e gravação do `agents.json`.
+- [x] Resolução por papel, com exceção de spec e de tarefa.
+- [x] Commands, tools e resource.
 - [ ] Skills base consultam a resolução antes de executar (spec 0036).
 
 ## Tests
 
-- [ ] Projeto sem `agents.json` resolve para o agente atual.
-- [ ] Exceção de tarefa vence a de spec, que vence o papel.
-- [ ] Papel desconhecido é recusado com a lista dos aceitos.
+- [x] Projeto sem `agents.json` resolve para o agente atual.
+- [x] Exceção de tarefa vence a de spec, que vence o papel.
+- [x] Papel desconhecido é recusado com a lista dos aceitos.
 
 ## Notes
 

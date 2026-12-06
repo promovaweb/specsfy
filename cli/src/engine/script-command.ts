@@ -86,6 +86,23 @@ export interface ScriptCommandDef extends ProjectCommandDef {
   json?: boolean;
   /** A gate maps any failure to GATE_FAILED. */
   gate?: boolean;
+  /** Exit codes besides 0, 1 and 2, replacing the default list. */
+  exitCodes?: readonly ExitCode[];
+  /**
+   * Native policy checked after the script (v2 rules such as the mockup
+   * phase or open comments). Its result goes to `data.policy`; `fail`
+   * turns the exit code into GATE_FAILED and `messages` reach the text.
+   */
+  augment?: (project: string, values: Record<string, unknown>, data: ScriptCommandData) => Promise<PolicyResult | null>;
+}
+
+/** Result of a native policy added to a script command. */
+export interface PolicyResult {
+  /** Rule identifier, such as `mockup-phase`. */
+  rule: string;
+  fail: boolean;
+  messages: string[];
+  details?: Record<string, unknown>;
 }
 
 /** Definition of a native project command shared by CLI and MCP. */
@@ -178,6 +195,8 @@ export interface ScriptCommandData {
   ok: boolean;
   result: unknown;
   stderr: string;
+  /** Native v2 policies checked after the script, when any applies. */
+  policy?: PolicyResult[];
 }
 
 /** Runs a definition with already collected values. Shared by CLI and MCP. */
@@ -185,7 +204,7 @@ export async function executeScriptCommand(def: ScriptCommandDef, values: Record
   const project = resolveProject(projectOptionValue);
   const argv = await buildArgv(def, project, values);
   const run = await runScript(def.script, argv, { cwd: project });
-  const code = mapCode(def, run);
+  let code = mapCode(def, run);
   const data: ScriptCommandData = {
     project,
     script: def.script,
@@ -194,6 +213,14 @@ export async function executeScriptCommand(def: ScriptCommandDef, values: Record
     result: run.json ?? run.stdout.trim(),
     stderr: run.stderr.trim(),
   };
+  const policy = def.augment ? await def.augment(project, values, data) : null;
+  if (policy) {
+    data.policy = [policy];
+    if (policy.fail) {
+      data.ok = false;
+      code = ExitCode.GATE_FAILED;
+    }
+  }
   return { data, run, code };
 }
 
@@ -202,12 +229,14 @@ export async function executeScriptCommand(def: ScriptCommandDef, values: Record
  * print a document; the text mode shows a status line and that document
  * indented, so people never read a single compact JSON line.
  */
-export function renderScriptText(def: ScriptCommandDef, run: ScriptRun): string {
+export function renderScriptText(def: ScriptCommandDef, run: ScriptRun, policy: readonly PolicyResult[] = []): string {
   const parts: string[] = [];
-  if (def.gate) parts.push(run.code === 0 ? "✓ passed" : `✗ failed (script exit ${run.code})`);
+  const failed = policy.some((item) => item.fail);
+  if (def.gate) parts.push(run.code === 0 && !failed ? "✓ passed" : run.code === 0 ? "✗ failed (policy)" : `✗ failed (script exit ${run.code})`);
   if (run.json !== undefined) parts.push(JSON.stringify(run.json, null, 2));
   else if (run.stdout.trim()) parts.push(run.stdout.trimEnd());
   if (run.stderr.trim()) parts.push(run.stderr.trimEnd());
+  for (const item of policy) for (const message of item.messages) parts.push(`${item.fail ? "✗" : "!"} ${item.rule}: ${message}`);
   return parts.join("\n");
 }
 
@@ -237,7 +266,7 @@ export function toCommand(def: CommandDef): Command {
     options,
     examples: def.examples,
     exitCodes: "script" in def
-      ? (def.gate ? [ExitCode.GATE_FAILED, ExitCode.NOT_FOUND] : [ExitCode.NOT_FOUND])
+      ? (def.exitCodes ?? (def.gate ? [ExitCode.GATE_FAILED, ExitCode.NOT_FOUND] : [ExitCode.NOT_FOUND]))
       : def.exitCodes,
     run: async (ctx: Context): Promise<Result> => {
       const values: Record<string, unknown> = {};
@@ -256,7 +285,7 @@ export function toCommand(def: CommandDef): Command {
         return result;
       }
       const { data, run, code } = await executeScriptCommand(def, values, ctx.options.project);
-      const text = () => renderScriptText(def, run);
+      const text = () => renderScriptText(def, run, data.policy);
       return { data, text, code };
     },
   };

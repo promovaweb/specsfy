@@ -84,6 +84,30 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
     description: "Time limit for each check run by verify.",
   },
   {
+    key: "time.timezone",
+    type: "string",
+    default: "",
+    description: "IANA timezone used to split the timesheet into days (spec 0028). Empty uses the timezone of the machine.",
+  },
+  {
+    key: "time.maxEntryHours",
+    type: "number",
+    default: 8,
+    description: "Upper limit, in hours after the start, of the end suggested by time gaps for an open entry.",
+  },
+  {
+    key: "time.autoTrack",
+    type: "boolean",
+    default: true,
+    description: "tasks status opens a time entry on in_progress and closes it on done or error, unless --no-time is given.",
+  },
+  {
+    key: "comments.author",
+    type: "string",
+    default: "",
+    description: "Author name of comments made by a person (spec 0039). Empty uses the system user; agents sign with their own name.",
+  },
+  {
     key: "telemetry.enabled",
     type: "boolean",
     default: false,

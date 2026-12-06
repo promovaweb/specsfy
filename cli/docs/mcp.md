@@ -126,11 +126,41 @@ grava apenas quando uma option pede.
 | `skills_install` | Instala um ou mais especialistas do catálogo. | altera |
 | `skills_remove` | Remove skills do namespace Specsfy, incluindo as da base e os especialistas. Preserva skills externas. Com `force`, remove também skills do Specsfy com alterações locais. | altera |
 | `update_check` | Consulta a última versão publicada do binário, sem trocar o executável. | só lê |
+| `project_show` | Fluxo, fase e stack do projeto e as condições da próxima fase (spec 0026). | só lê |
+| `project_phase` | Muda a fase quando as condições passam; `force` com `reason` registra a exceção. Condição que falha devolve `isError`. | altera |
+| `project_init` | Cria `.specsfy/project.json` com fluxo, origem, stack e etapa de MVP. | altera |
+| `tasks_status` | Troca o status de uma tarefa `T` ou de revisão `R` (`open`, `in_progress`, `done`, `error`), com flag, tempo automático e sincronização do comentário ou da sugestão. | altera |
+| `tasks_flag` | Grava ou remove (`clear`) a flag de uma tarefa, até 160 caracteres. | altera |
+| `spec_reviews` | Revisões registradas no `spec.json`. | só lê |
+| `spec_review_add` | Registra uma revisão: `kind`, `result`, `summary`, `task` e `by`. | altera |
+| `time_start` | Abre uma entrada de tempo numa tarefa, etapa ou escopo; fecha a entrada aberta do mesmo agente em outro alvo. | altera |
+| `time_stop` | Fecha a entrada aberta de um alvo. | altera |
+| `time_add` | Lança uma entrada retroativa com `start` e `end`. | altera |
+| `time_fix` | Grava o fim de uma entrada (`source` `suggested` ou `manual`). | altera |
+| `time_gaps` | Entradas sem término com o fim sugerido pelo Git, pelos arquivos e pela entrada seguinte. | só lê |
+| `timesheet` | Folha de ponto agrupada por dia, semana, spec, tarefa, agente ou papel, com a repartição por agente. | só lê |
+| `agents_show` | Papéis com agente, modelo, esforço e comando de lançamento, e as exceções. | só lê |
+| `agents_set` | Atribui agente, modelo e esforço a um papel; aceita os quatro agentes em qualquer papel. | altera |
+| `agents_override` | Grava ou remove (`remove`) a exceção de uma spec ou tarefa. | altera |
+| `agents_resolve` | Quem deve executar uma spec ou tarefa: papel, agente, modelo, comando e a regra que decidiu. | só lê |
+| `comments_list` | Comentários do projeto, de uma spec (`spec`) ou de um documento (`file`), com filtro por `status` e `detached`. | só lê |
+| `comments_add` | Cria um comentário com âncora; na spec, cria também a tarefa de revisão `R`. | altera |
+| `comments_reply` | Responde a um comentário. | altera |
+| `comments_set` | Muda estado, texto ou resolução; a tarefa de revisão acompanha. | altera |
 
 As tools `framework_install`, `framework_update`, `skills_list`,
 `skills_detect`, `skills_install`, `skills_remove` e `update_check` pertencem
 às specs 0002 e 0011. Quando uma versão ainda não as registrar, `mcp --list`
 continua sendo a lista efetiva daquela versão.
+
+As tools da v2 (specs 0026 a 0029 e 0039) nascem da mesma definição dos
+commands `project`, `tasks status`, `tasks flag`, `specs review`, `time`,
+`timesheet`, `agents` e `comments`: recebem os mesmos parâmetros, com
+`project` opcional, e devolvem o mesmo `data` do `--json`. Funcionam igual
+no Claude Code, no Codex, no Antigravity CLI e no OpenCode; passe `agent`
+quando o processo pai não identificar o agente. Os gates `gate_spec`,
+`gate_tasks` e `gate_evidence` e a tool `delivery_render` devolvem as regras
+nativas da v2 em `policy`, quando alguma se aplica.
 
 `specialists_suggest` recebe `spec` (número, slug, nome da pasta ou caminho)
 e `project` opcional. Retorna os dados de `specialists suggest --json`. Só
@@ -144,6 +174,7 @@ tecnologia, pela detecção do catálogo ou pelo `.specsfy/STACK.md`; uma declar
 | `{{bin}}://about` | identidade e runtime do binário em JSON |
 | `{{bin}}://exit-codes` | tabela de exit codes em JSON |
 | `{{bin}}://skill` | documentação completa em Markdown |
+| `{{bin}}://agents` | papéis do projeto encontrado a partir do diretório do servidor, com agente, modelo, esforço, comando de lançamento e exceções, em JSON |
 | `{{bin}}://skill/{topic}` | uma seção; os topics são `cli`, `tui`, `mcp`, `config`, `exit-codes` e `reference` |
 
 ## Prompts

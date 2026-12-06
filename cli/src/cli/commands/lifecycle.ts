@@ -14,6 +14,11 @@
  * the MCP tools. A transition outside the method order exits with USAGE (2)
  * and lists the accepted destinations; an unknown task or item exits with
  * NOT_FOUND (6).
+ *
+ * v2 (specs 0027 and 0039): `tasks status`, `tasks flag`, `specs repair`
+ * and `specs review add|list` are native definitions shared with the MCP
+ * tools `tasks_status`, `tasks_flag`, `spec_review_add` and
+ * `spec_reviews`, over `src/domain/v2/`.
  */
 import { readFile } from "node:fs/promises";
 import { basename, dirname, relative } from "node:path";
@@ -29,6 +34,11 @@ import { clickUpfyHandoff, type ClickUpfyHandoff } from "../../domain/clickupfy.
 import { writeTextAtomic } from "../../domain/filesystem.ts";
 import { executeScriptCommand, projectOption, renderScriptText, toCommand, type NativeProjectCommandDef, type ScriptCommandDef } from "../../engine/script-command.ts";
 import type { Command, Context } from "../registry.ts";
+import { TASK_STATUSES } from "../../domain/progress.ts";
+import { deliveryReviewPolicy } from "../../domain/v2/policies.ts";
+import { addReview, listReviews, REVIEW_KINDS, REVIEW_RESULTS, repairSpec, setTaskFlag } from "../../domain/v2/spec-file.ts";
+import { afterTaskCheck, setStatus } from "../../domain/v2/task-status.ts";
+import { currentAgent } from "../../domain/v2/agents-file.ts";
 
 const bin = manifest.bin;
 const SPEC_ARG = "Spec number, folder name, slug or path.";
@@ -186,7 +196,7 @@ export const deliveryRenderDef: ScriptCommandDef = {
   tool: "delivery_render",
   description: "Render the delivery summary of a spec: gates, delivered IDs, tasks, evidence and rollback.",
   longDescription:
-    "Without --preview the summary requires Delivery Gate Passed and no open task. With --json and no --format, the CLI asks the script for JSON. " +
+    "Without --preview the summary requires Delivery Gate Passed, no open task and no open review task (R), which exits with code 10. With --json and no --format, the CLI asks the script for JSON. " +
     "Over MCP, pass format json for structured data.",
   script: "specsfy-06-implement/scripts/render_delivery.mjs",
   project: "cwd",
@@ -197,6 +207,8 @@ export const deliveryRenderDef: ScriptCommandDef = {
     { name: "preview", kind: "flag", description: "Render even with open tasks or Delivery Gate not passed." },
   ],
   examples: [`${bin} tasks delivery 0001`, `${bin} tasks delivery 0001 --preview --json`],
+  exitCodes: [ExitCode.NOT_FOUND, ExitCode.GATE_FAILED],
+  augment: (project, values) => deliveryReviewPolicy(project, values, !(values.preview === true || values.preview === "true")),
 };
 
 /** Definitions shared with MCP, in tool registration order. */
@@ -256,6 +268,7 @@ export const lifecycleActions = {
     const content = await readFile(path, "utf8");
     const result = setTaskCheck(content, task, item, !undo);
     if (result.changed) await writeTextAtomic(path, result.content);
+    if (result.item === null) await afterTaskCheck(project, path, result.task, !undo);
     const { content: _content, ...data } = result;
     return { spec: basename(dirname(path)), path: relative(project, path), ...data };
   },
@@ -394,3 +407,132 @@ export const specsWriteCommands: Command[] = [
 export const inboxWriteCommands: Command[] = [toCommand(inboxCaptureDef), inboxProcess];
 export const backlogWriteCommands: Command[] = [toCommand(backlogStartDef)];
 export const tasksCommands: Command[] = [toCommand(taskNextCommandDef), tasksCheck, deliveryCommand()];
+
+const flagValue = (value: unknown) => value === true || value === "true";
+
+/** `tasks status`: four-way status of a task or review task (spec 0027). */
+export const tasksStatusDef: NativeProjectCommandDef = {
+  name: "status",
+  tool: "tasks_status",
+  description: "Set the status of a task or review task: open, in_progress, done or error.",
+  longDescription:
+    "Writes the marker in spec.md ([ ], [~], [x], [!]) and the status in spec.json. error requires a flag. One task in_progress per spec and agent; --parallel allows more. " +
+    "With time.autoTrack, in_progress opens a time entry and done or error closes it, unless --no-time. On a review task (R) the comment or mockup suggestion follows.",
+  effect: "write",
+  exitCodes: [ExitCode.NOT_FOUND],
+  params: [
+    { name: "spec", kind: "spec", required: true, description: SPEC_ARG },
+    { name: "task", kind: "positional", required: true, description: "Task ID (T003) or review task ID (R001)." },
+    { name: "status", kind: "positional", required: true, values: TASK_STATUSES, description: "open, in_progress, done or error." },
+    { name: "flag", kind: "option", placeholder: "text", description: "Short note (up to 160 characters) shown next to the task. Required for error unless one is already set." },
+    { name: "parallel", kind: "flag", description: "Allow another task in_progress for the same agent in this spec." },
+    { name: "no-time", kind: "flag", description: "Do not open or close a time entry." },
+    { name: "dismiss", kind: "option", placeholder: "reason", description: "Close a review task as dismissed, with the reason." },
+    { name: "agent", kind: "option", placeholder: "agent", description: "Agent name. Defaults to SPECSFY_AGENT, the parent process or human." },
+    { name: "model", kind: "option", placeholder: "model", description: "Model recorded in the time entry. Defaults to SPECSFY_MODEL." },
+  ],
+  examples: [`${bin} tasks status 0007 T003 in_progress`, `${bin} tasks status 0007 T003 error --flag "Waiting for the DataTable story"`, `${bin} tasks status 0007 R001 done --json`],
+  async execute(project, values) {
+    const path = await resolveSpecPath(project, String(values.spec));
+    const data = await setStatus(project, path, String(values.task), String(values.status), {
+      flag: values.flag as string | undefined,
+      parallel: flagValue(values.parallel),
+      noTime: flagValue(values["no-time"]),
+      dismiss: values.dismiss as string | undefined,
+      agent: values.agent as string | undefined,
+      model: values.model as string | undefined,
+    });
+    const warning = data.time.closed.length ? `Closed the open entry of ${data.time.closed.map((item) => item.key).join(", ")}.` : undefined;
+    return { data: { ...data }, warning, text: `${data.spec}\t${data.task}\t${data.previous} → ${data.status}${data.flag ? `\t${data.flag}` : ""}\tline ${data.line_number}` };
+  },
+};
+
+/** `tasks flag`: short note next to a task (spec 0027). */
+export const tasksFlagDef: NativeProjectCommandDef = {
+  name: "flag",
+  tool: "tasks_flag",
+  description: "Record (or with --clear remove) the flag of a task: a short note on what is happening in it.",
+  effect: "write",
+  exitCodes: [ExitCode.NOT_FOUND],
+  params: [
+    { name: "spec", kind: "spec", required: true, description: SPEC_ARG },
+    { name: "task", kind: "positional", required: true, description: "Task ID (T003) or review task ID (R001)." },
+    { name: "text", kind: "option", placeholder: "text", description: "Flag text, up to 160 characters." },
+    { name: "clear", kind: "flag", description: "Remove the flag. Refused while the task is in error." },
+  ],
+  examples: [`${bin} tasks flag 0007 T003 --text "Waiting for the DataTable story"`, `${bin} tasks flag 0007 T003 --clear`],
+  async execute(project, values) {
+    const clear = flagValue(values.clear);
+    if (clear === (typeof values.text === "string")) throw error.usage("Give either --text or --clear.");
+    const path = await resolveSpecPath(project, String(values.spec));
+    const data = await setTaskFlag(path, String(values.task), clear ? null : String(values.text));
+    return { data: { spec: basename(dirname(path)), ...data }, text: `${data.task}\t${data.flag ?? "(no flag)"}` };
+  },
+};
+
+/** `specs repair`: aligns markers and spec.json (spec 0027). */
+export const specsRepairDef: NativeProjectCommandDef = {
+  name: "repair",
+  tool: "spec_repair",
+  description: "Align the task markers of spec.md with the statuses of spec.json.",
+  longDescription: "The Markdown wins for open and done; spec.json distinguishes in_progress and error when the marker is open. Each change is listed.",
+  effect: "write",
+  exitCodes: [ExitCode.NOT_FOUND],
+  params: [{ name: "spec", kind: "spec", required: true, description: SPEC_ARG }],
+  examples: [`${bin} specs repair 0007`, `${bin} specs repair 0007 --json`],
+  async execute(project, values) {
+    const path = await resolveSpecPath(project, String(values.spec));
+    const data = await repairSpec(path);
+    return {
+      data: { spec: basename(dirname(path)), ...data },
+      text: () => (data.changes.length ? data.changes.map((change) => `${change.task}\tmarkdown ${change.markdown}\tjson ${change.json ?? "none"}\t→ ${change.status}`).join("\n") : "Markdown and spec.json already agree."),
+    };
+  },
+};
+
+/** `specs review add`: records a review in spec.json (spec 0027). */
+export const specsReviewAddDef: NativeProjectCommandDef = {
+  name: "add",
+  tool: "spec_review_add",
+  description: "Record a review of a spec: who, kind, result, summary and optional task.",
+  effect: "write",
+  exitCodes: [ExitCode.NOT_FOUND],
+  params: [
+    { name: "spec", kind: "spec", required: true, description: SPEC_ARG },
+    { name: "kind", kind: "option", required: true, values: REVIEW_KINDS, placeholder: "kind", description: `Review kind: ${REVIEW_KINDS.join(", ")}.` },
+    { name: "result", kind: "option", required: true, values: REVIEW_RESULTS, placeholder: "result", description: `Result: ${REVIEW_RESULTS.join(", ")}.` },
+    { name: "summary", kind: "option", required: true, placeholder: "text", description: "One-line summary of the review." },
+    { name: "task", kind: "option", placeholder: "id", description: "Task the review is about." },
+    { name: "by", kind: "option", placeholder: "agent", description: "Reviewer. Defaults to the running agent." },
+  ],
+  examples: [`${bin} specs review add 0007 --kind code --result changes --summary "Missing empty state" --task T003`],
+  async execute(project, values) {
+    const path = await resolveSpecPath(project, String(values.spec));
+    const review = await addReview(path, { by: currentAgent(values.by), kind: String(values.kind), result: String(values.result), summary: String(values.summary), task: values.task as string | undefined });
+    return { data: { spec: basename(dirname(path)), review }, text: `${review.at}\t${review.by}\t${review.kind}\t${review.result}\t${review.summary}` };
+  },
+};
+
+/** `specs review list`: reviews recorded in spec.json. */
+export const specsReviewListDef: NativeProjectCommandDef = {
+  name: "list",
+  tool: "spec_reviews",
+  description: "List the reviews recorded in spec.json, oldest first.",
+  effect: "read",
+  exitCodes: [ExitCode.NOT_FOUND],
+  params: [{ name: "spec", kind: "spec", required: true, description: SPEC_ARG }],
+  examples: [`${bin} specs review list 0007 --json`],
+  async execute(project, values) {
+    const path = await resolveSpecPath(project, String(values.spec));
+    const reviews = await listReviews(path);
+    return { data: { spec: basename(dirname(path)), count: reviews.length, reviews }, text: () => (reviews.length ? reviews.map((review) => `${review.at}\t${review.by}\t${review.kind}\t${review.result}\t${review.summary}`).join("\n") : "No reviews.") };
+  },
+};
+
+/** v2 lifecycle definitions exposed as MCP tools. */
+export const lifecycleV2ToolDefs: readonly NativeProjectCommandDef[] = [tasksStatusDef, tasksFlagDef, specsReviewListDef, specsReviewAddDef];
+export const tasksV2Commands: Command[] = [toCommand(tasksStatusDef), toCommand(tasksFlagDef)];
+export const specsV2Commands: Command[] = [
+  toCommand(specsRepairDef),
+  { name: "review", description: "Reviews recorded in spec.json: list and add.", subcommands: [toCommand(specsReviewListDef), toCommand(specsReviewAddDef)] },
+];

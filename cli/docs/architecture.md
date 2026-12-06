@@ -33,6 +33,15 @@ src/
     project-testing.ts    runner da suíte do projeto
     milestones.ts         milestones e índice de specs.md
     clickupfy.ts          ponte com o ClickUpfy
+    v2/                   dados da v2: project.json, spec.json, tempo, agentes e comentários
+      json-file.ts        leitura e gravação atômica dos JSON com schema versionado
+      project-file.ts     fluxo, fases e regra da fase mockup (spec 0026)
+      spec-file.ts        spec.json: status, flag, revisões e reparo (spec 0027)
+      task-status.ts      troca de status com tempo automático e tarefas R (specs 0027, 0028, 0039)
+      time.ts             entradas de tempo, sugestão de fim e folha de ponto (spec 0028)
+      agents-file.ts      agents.json, detecção do agente e resolução (spec 0029)
+      comments.ts         comentários, âncoras, tarefas R e sugestões do mockup (spec 0039)
+      policies.ts         regras da v2 somadas aos gates
   engine/
     script-command.ts     ScriptCommandDef, toCommand e registerScriptTools
     runner.ts             materializa skills/ e executa os scripts .mjs
@@ -132,6 +141,17 @@ os números das linhas do Markdown e agrupa as ocorrências pelo par nome e modo
 `--spec`, o CLI resolve a spec antes de executar os scripts de validação
 aplicáveis ao seu estado. A seleção por estado é coberta pelos testes de
 política, e cada script recebe a mesma raiz e os mesmos argumentos de gate.
+
+## Dados da v2
+
+`src/domain/v2/` guarda os arquivos opcionais da v2. Cada módulo lê e grava
+um JSON com `schema` versionado, por arquivo temporário e `rename`, e
+preserva as chaves desconhecidas. Projeto sem esses arquivos segue o fluxo
+da v1. CLI, MCP, TUI e o futuro painel web usam as mesmas funções, sem
+dependência de servidor. As regras da v2 que tocam os gates entram pelo
+campo `augment` de `ScriptCommandDef`: a função roda depois do script e
+grava o resultado em `data.policy`; quando reprova, o exit code vira
+`GATE_FAILED`.
 
 ## Fluxo de execução
 

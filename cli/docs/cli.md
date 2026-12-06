@@ -150,12 +150,166 @@ tarefas RED bloqueadas e retorna 1 se nenhuma tarefa aberta estiver pronta.
 `tasks check` aceita como `[item]` uma key de checklist (`PREP`, `EXECUTE`,
 `VERIFY`, `VISUAL`, `EVIDENCE`, `IMPROVE`) ou a posição do item, contando a
 partir de 1. Sem `[item]`, a própria linha da tarefa muda. `tasks delivery` sem
-`--preview` exige Delivery Gate aprovado e nenhuma tarefa aberta.
+`--preview` exige Delivery Gate aprovado, nenhuma tarefa aberta e nenhuma
+tarefa de revisão `R` aberta (esta última sai com 10).
+
+### Programa v2: fases, status, tempo, agentes e comentários
+
+O que a v2 acrescenta é opcional por projeto e entra por arquivo novo. Um
+projeto sem `.specsfy/project.json`, sem `spec.json` e sem
+`.specsfy/agents.json` se comporta exatamente como na v1: fluxo `classic`,
+nenhuma etapa nova cobrada e nenhum gate novo reprovando. Todo JSON da v2
+leva `schema` com nome e versão (`specsfy.project/1`, `specsfy.spec/1`,
+`specsfy.time/1`, `specsfy.agents/1`, `specsfy.comments/1`), é gravado de
+forma atômica (arquivo temporário e `rename`) com indentação de dois
+espaços e preserva as chaves que o binário não conhece. Um arquivo com
+versão de schema maior que a conhecida é lido, mas não é regravado.
+
+Tudo vale igual no Claude Code, no Codex, no Antigravity CLI (`agy`) e no
+OpenCode. O agente que executa o binário vem de `--agent`, de
+`SPECSFY_AGENT` ou do processo pai (`claude` → `claude-code`, `codex`,
+`agy` → `antigravity-cli`, `opencode`); sem nenhum deles, `human`. O modelo
+vem de `--model` ou de `SPECSFY_MODEL`.
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `project init` | Cria `.specsfy/project.json` com fluxo, origem e stack. O `mockup-first` começa em `mvp` (ou `specification` com `--mvp skipped`). | `--flow classic\|mockup-first`, `--backend laravel-php\|laravel-go\|laravel-rust`, `--origin new\|existing`, `--mvp interview\|code\|skipped`, `--project <dir>` |
+| `project show` | Mostra fluxo, fase, stack e as condições da próxima fase. | `--project <dir>` |
+| `project phase` | Muda a fase quando as condições passam; `--force` registra a exceção com o motivo no `history`. | `<phase>`, `--force`, `--reason <text>`, `--project <dir>` |
+| `tasks status` | Troca o status da tarefa (`T`) ou da tarefa de revisão (`R`): `open`, `in_progress`, `done`, `error`. | `<spec>`, `<task>`, `<status>`, `--flag <text>`, `--parallel`, `--no-time`, `--dismiss <reason>`, `--agent <agent>`, `--model <model>`, `--project <dir>` |
+| `tasks flag` | Grava (ou com `--clear` remove) a flag da tarefa, de até 160 caracteres. | `<spec>`, `<task>`, `--text <text>`, `--clear`, `--project <dir>` |
+| `specs repair` | Alinha os marcadores do `spec.md` com os status do `spec.json`. | `<spec>`, `--project <dir>` |
+| `specs review list` | Lista as revisões registradas no `spec.json`. | `<spec>`, `--project <dir>` |
+| `specs review add` | Registra uma revisão: quem, tipo, resultado, resumo e tarefa. | `<spec>`, `--kind spec\|code\|interface\|mockup\|storybook`, `--result approved\|changes\|rejected`, `--summary <text>`, `--task <id>`, `--by <agent>`, `--project <dir>` |
+| `time start` | Abre uma entrada de tempo numa tarefa, numa etapa da spec ou num escopo fora de spec. | `[spec]`, `[task]`, `--stage <stage>`, `--scope mvp\|setup\|mockup\|project`, `--agent`, `--model`, `--note`, `--project <dir>` |
+| `time stop` | Fecha a entrada aberta do alvo. | `[spec]`, `[task]`, `--stage`, `--scope`, `--agent`, `--note`, `--project <dir>` |
+| `time add` | Lança uma entrada retroativa com início e fim (`source: "manual"`). | `[spec]`, `[task]`, `--start <iso>`, `--end <iso>`, `--stage`, `--scope`, `--project <dir>` |
+| `time fix` | Grava o fim de uma entrada, sugerido pelo `time gaps` ou digitado. | `<spec>`, `<task>`, `<entry>`, `--end <iso>`, `--source suggested\|manual`, `--project <dir>` |
+| `time gaps` | Lista as entradas sem término e sugere um fim para cada uma. | `--project <dir>` |
+| `time list` | Lista as entradas do projeto ou de uma spec. | `[spec]`, `--open`, `--project <dir>` |
+| `timesheet` | Folha de ponto por dia, semana, spec, tarefa, agente ou papel, com a repartição por agente. | `--from <date>`, `--to <date>`, `--group day\|week\|spec\|task\|agent\|role`, `--timezone <zone>`, `--project <dir>` |
+| `agents show` | Lista cada papel com agente, modelo, esforço e comando de lançamento, mais as exceções. | `--project <dir>` |
+| `agents set` | Atribui agente, modelo e esforço a um papel. | `<role>`, `--agent <agent>`, `--model <model>`, `--effort <effort>`, `--command <text>`, `--project <dir>` |
+| `agents unset` | Remove a atribuição de um papel, que volta a resolver para o agente em execução. | `<role>`, `--project <dir>` |
+| `agents override` | Grava (ou com `--remove` apaga) a exceção de uma spec ou tarefa. | `<spec>`, `[task]`, `--role <role>`, `--agent`, `--model`, `--effort`, `--command`, `--remove`, `--project <dir>` |
+| `agents resolve` | Diz quem deve executar uma spec ou tarefa: papel, agente, modelo e comando. | `<spec>`, `[task]`, `--role <role>`, `--project <dir>` |
+| `agents init` | Cria `.specsfy/agents.json` com todos os papéis num agente (padrão: o agente em execução). | `--agent`, `--model`, `--effort`, `--force`, `--project <dir>` |
+| `comments list` | Lista os comentários do projeto, de uma spec ou de um documento. | `[spec]`, `--file <path>`, `--status open\|planned\|applied\|dismissed`, `--project <dir>` |
+| `comments show` | Mostra um comentário com âncora, tarefa de revisão, resolução e conversa. | `<id>`, `--project <dir>` |
+| `comments add` | Comenta a spec ou um documento inteiro, uma seção, uma tarefa ou um trecho citado. | `[spec]`, `--file <path>`, `--text <text>`, `--heading`, `--task`, `--quote`, `--prefix`, `--suffix`, `--author`, `--project <dir>` |
+| `comments reply` | Responde a um comentário. | `<id>`, `--text <text>`, `--author`, `--project <dir>` |
+| `comments set` | Muda estado, texto ou resolução; a tarefa de revisão acompanha. | `<id>`, `--status`, `--text`, `--resolution`, `--project <dir>` |
+
+#### Fluxo e fase do projeto
+
+`.specsfy/project.json` guarda `flow` (`classic` ou `mockup-first`),
+`phase`, `origin`, `stack`, `mvp`, `mockup` e `history`. No `mockup-first`
+as fases andam `mvp` → `specification` → `mockup` → `backend` →
+`delivered`. `project phase` aceita um passo à frente quando as condições
+passam: MVP concluído (`mvp.completedAt`) ou dispensado; ao menos uma spec
+com Definition Gate aprovado; mockup aprovado (`mockup.approvedAt`); todas
+as specs completas. Qualquer outro movimento, ou condição que falha, sai com
+10 (`GATE_FAILED`); com `--force --reason` a mudança é gravada e o `history`
+registra `forced: true`, o motivo, o agente e a data.
+
+Na fase `mockup` o `gate tasks` reprova tarefa aberta que cria migration,
+model, controller, rota de servidor ou fila: ela fica para a fase
+`backend`. A regra só vale no fluxo `mockup-first`.
+
+#### Status, flag e `spec.json`
+
+Cada spec pode ter um `spec.json` ao lado do `spec.md`, com `tasks`
+(status, flag, papel, agente e entradas de tempo), `stages`, `reviews` e
+`comments`. O arquivo nasce na primeira gravação e acompanha a pasta nas
+transições. A linha da tarefa aceita quatro marcadores: `[ ]` aberta, `[~]`
+em desenvolvimento, `[x]` fechada e `[!]` com erro; os itens da checklist
+seguem só com `[ ]` e `[x]`. Quando marcador e JSON divergem, o Markdown
+vale para `open` e `done` e o JSON distingue `in_progress` e `error`;
+`specs repair` grava o status efetivo nos dois.
+
+`tasks status ... error` exige flag. Só uma tarefa por spec fica
+`in_progress` por agente; outra pede o fechamento da anterior ou
+`--parallel`. `tasks check` continua valendo `done` (e `--undo`, `open`) e,
+quando o `spec.json` existe, grava o mesmo status nele. `progress`,
+`status` e `specs show` devolvem `task_status` e `review` com os totais
+`open`, `in_progress`, `done` e `error`; `specs show` lista as tarefas com
+`status`, `flag`, `role` e `agent`. Um binário 0.x que lê uma spec da v2
+não reconhece `[~]` e `[!]`.
+
+#### Registro de tempo e folha de ponto
+
+Uma entrada é `{ id, start, end, agent, model, role, source, note }`, com
+`end: null` enquanto aberta e `source` em `recorded`, `suggested` ou
+`manual`. As entradas de tarefa e de etapa ficam no `spec.json`; o trabalho
+fora de spec fica em `.specsfy/time.json` com `scope`. Abrir uma entrada
+fecha a entrada aberta do mesmo agente em outro alvo, com aviso. Com
+`time.autoTrack`, `tasks status ... in_progress` abre a entrada e `done` ou
+`error` fecha, salvo com `--no-time`.
+
+`time gaps` sugere o fim de cada entrada aberta, nesta ordem: o próximo
+commit do Git que toca a pasta da spec ou cita a tarefa, a última
+modificação dos arquivos da spec e do worktree depois do início, o início da
+entrada seguinte do mesmo agente. A sugestão nunca passa de
+`time.maxEntryHours` depois do início. `time fix <spec> <task> <entry>`
+grava o valor aceito; `<task>` aceita também o nome da etapa, e `-` nos dois
+primeiros argumentos aponta para `.specsfy/time.json`.
+
+`timesheet` devolve `{ range, timezone, group, totals, groups[], entries[], open[] }`.
+Os dias seguem `time.timezone` (ou `--timezone`); entrada que atravessa a
+meia-noite é repartida entre os dias. `groups[].seconds` soma as entradas;
+`agents` conta uma vez os intervalos sobrepostos do mesmo agente, e
+`totals.overlap_seconds` mostra a diferença. Entradas sobrepostas saem com
+`overlap: true`.
+
+#### Agentes por tipo de trabalho
+
+`.specsfy/agents.json` guarda um papel por tipo de trabalho
+(`orchestrator`, `specification`, `code`, `interface`, `documentation`,
+`tests`, `review`) e exceções por spec ou tarefa. Os quatro agentes
+(`claude-code`, `codex`, `antigravity-cli`, `opencode`) valem em qualquer
+papel; outro nome exige `--command`. Sem o arquivo, todo papel resolve para
+o agente em execução. `agents resolve` usa, nesta ordem, a exceção da
+tarefa, a exceção da spec para o papel e o papel. O papel da tarefa vem de
+`tasks.<id>.role` no `spec.json` ou é deduzido: fase de interface ou `[UI]`
+→ `interface`, `[TEST]` → `tests`, `[DOC]` → `documentation`, tarefa `R` →
+`review`, as demais `code`. O binário só informa o comando de lançamento,
+sem flags de permissão; quem lança é a skill ou a pessoa.
+
+#### Comentários e tarefas de revisão
+
+Um comentário de spec fica na chave `comments` do `spec.json`; de outro
+documento (backlog, inbox, `MVP.md`, `PROJECT.md`), em
+`.specsfy/comments/<caminho-com-traços>.json`. A âncora é `document`,
+`section`, `task` ou `selection`; a seleção é reencontrada pela citação com
+o prefixo e o sufixo, dentro da seção do `heading`, sem número de linha.
+Quando o trecho muda ou some, o comentário continua, com `detached: true` e
+a citação original. Estados: `open`, `planned`, `applied` e `dismissed`;
+`applied` e `dismissed` exigem `--resolution`.
+
+Todo comentário de spec cria, no mesmo momento, uma tarefa de revisão na
+seção `15. Comentários e revisão` (criada no fim do `spec.md` quando falta):
+`- [ ] R001 [comentário c-…] texto`. A tarefa segue o comentário (`open` é
+`[ ]`, `planned` é `[~]`, `applied` é `[x]`, `dismissed` é `[x]` com
+`(descartado: motivo)`) e o contrário também: `tasks status` numa tarefa
+`R` muda o comentário, e `--dismiss <motivo>` fecha como descartado. As
+sugestões do mockup (`feedback.json`, spec 0033) ganham a mesma tarefa,
+`[sugestão f-…]`, com a rota e a resolução da tela. As tarefas `R` contam no
+total `review`, separado das tarefas `T`.
+
+`gate spec` reprova spec com comentário `open` ou `planned` no fluxo
+`mockup-first`; no `classic`, a mesma regra vira aviso em `data.policy`.
+`tasks delivery` sem `--preview` e `gate evidence --delivery` reprovam com
+tarefa de revisão aberta. O autor de um comentário feito pelo CLI ou pelo
+MCP é o agente em execução; uma pessoa assina com `comments.author` ou com
+o usuário do sistema.
 
 ### Gates
 
 Cada gate sai com 0 quando aprova e com 10 quando encontra problemas. O
-`--json` traz a lista em `data.result`.
+`--json` traz a lista em `data.result`. As regras nativas da v2 (fase
+`mockup`, comentários abertos e tarefas de revisão) aparecem em
+`data.policy`, cada uma com `rule`, `fail`, `messages` e `details`; só
+aparecem quando o projeto usa os arquivos da v2.
 
 | Command | Função | Options principais |
 | --- | --- | --- |

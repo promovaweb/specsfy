@@ -26,6 +26,8 @@ import { registerProjectDocsTools } from "./tools/project-docs.ts";
 import { registerFrameworkTools } from "./tools/framework.ts";
 import { specialistSuggestDef } from "../cli/commands/specialists.ts";
 import { registerCommandTools } from "../engine/script-command.ts";
+import { registerV2Tools } from "./tools/v2.ts";
+import { registerV2Resources } from "./resources/v2.ts";
 
 /** Metadata collected during registration, for `mcp --list`. */
 export interface Catalog {
@@ -71,7 +73,9 @@ function registerAll(r: Registrar): void {
   registerProjectDocsTools(r);
   registerFrameworkTools(r);
   registerCommandTools(r, [specialistSuggestDef]);
+  registerV2Tools(r);
   registerResources(r);
+  registerV2Resources(r);
   registerPrompts(r);
 }
 

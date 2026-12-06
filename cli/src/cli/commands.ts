@@ -24,7 +24,11 @@ import {
   specsReadCommands,
   statusCommand,
 } from "./commands/project.ts";
-import { backlogWriteCommands, inboxWriteCommands, specsWriteCommands, tasksCommands } from "./commands/lifecycle.ts";
+import { backlogWriteCommands, inboxWriteCommands, specsV2Commands, specsWriteCommands, tasksCommands, tasksV2Commands } from "./commands/lifecycle.ts";
+import { projectV2Commands } from "./commands/project-v2.ts";
+import { timeCommands, timesheetCommand } from "./commands/time.ts";
+import { agentsCommands } from "./commands/agents.ts";
+import { commentsCommands } from "./commands/comments.ts";
 import { gateCommands, gateTopLevelCommands } from "./commands/gates.ts";
 import { contextCommands } from "./commands/context.ts";
 import { testingTopLevelCommands } from "./commands/testing.ts";
@@ -56,11 +60,16 @@ export const root: Command = {
   subcommands: [
     tuiCommand,
     statusCommand,
-    ...group("specs", "Read and change specs: list, show, create, transition, effort.", [...specsReadCommands, ...specsWriteCommands]),
-    ...group("tasks", "Next task and checklist items of a spec.", tasksCommands),
+    ...group("specs", "Read and change specs: list, show, create, transition, effort, repair, review.", [...specsReadCommands, ...specsWriteCommands, ...specsV2Commands]),
+    ...group("tasks", "Next task, checklist items, status and flag of the tasks of a spec.", [...tasksCommands, ...tasksV2Commands]),
+    ...group("comments", "Comments on specs and documents, with review tasks R in the spec.", commentsCommands),
     ...group("inbox", "Captures in specs/inbox/: list, capture and process.", [...inboxReadCommands, ...inboxWriteCommands]),
     ...group("backlog", "Backlog items in specs/backlog/.", [...backlogReadCommands, ...backlogWriteCommands]),
     progressCommand,
+    ...group("project", "Flow, phase and stack of a v2 project (.specsfy/project.json).", projectV2Commands),
+    ...group("time", "Time entries of tasks, stages and scopes.", timeCommands),
+    timesheetCommand,
+    ...group("agents", "Agent, model and effort by kind of work (.specsfy/agents.json).", agentsCommands),
     ...legacyAliases(),
     ...group("gate", "Run one Specsfy gate on a spec. Exit code 10 means the gate found problems.", gateCommands),
     ...gateTopLevelCommands,

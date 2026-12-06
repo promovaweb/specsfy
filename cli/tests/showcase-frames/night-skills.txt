@@ -4,7 +4,7 @@
  ╭─ Skills ─────────────────────────────────────────────╮╭─ Status ───────────────────────────────────────────────────────────────────────╮ 
  │ Framework · 9                                       █││ Project    ~/projects/loja-online                                              │ 
  │ > ✓ installed  specsfy-01-inbox                     █││ Installed  26 Specsfy skill(s) in skills-lock.json                             │ 
- │   ✓ installed  specsfy-02-backlog                   █││ Catalog    29 specialist(s)                                                    │ 
+ │   ✓ installed  specsfy-02-backlog                   █││ Catalog    32 specialist(s)                                                    │ 
  │   ✓ installed  specsfy-03-specify                   █││ Inventory  ✓ in sync                                                           │ 
  │   ✓ installed  specsfy-04-validate                  █│╰────────────────────────────────────────────────────────────────────────────────╯ 
  │   ✓ installed  specsfy-05-tasks                     █│╭─ Detail ───────────────────────────────────────────────────────────────────────╮ 
@@ -22,8 +22,8 @@
  │   ✓ installed  specsfy-specialist-laravel           █││                                                                                │ 
  │   ○ available  specsfy-specialist-laravel-go        █││                                                                                │ 
  │   ○ available  specsfy-specialist-laravel-rust      █││                                                                                │ 
- │   ○ available  specsfy-specialist-mcp               █││                                                                                │ 
- │   ○ available  specsfy-specialist-supabase          ▀││                                                                                │ 
+ │   ○ available  specsfy-specialist-mcp               ▀││                                                                                │ 
+ │   ○ available  specsfy-specialist-supabase           ││                                                                                │ 
  │ Data · 4                                             ││                                                                                │ 
  │   ○ available  specsfy-specialist-mongodb            ││                                                                                │ 
  │   ○ available  specsfy-specialist-mysql              ││                                                                                │ 

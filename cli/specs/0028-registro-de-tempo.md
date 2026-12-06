@@ -1,6 +1,6 @@
 # 0028 Registro de tempo e folha de ponto
 
-Status: draft
+Status: done
 
 ## Goal
 
@@ -75,17 +75,17 @@ mesmo cálculo serve ao CLI, ao MCP, à TUI e ao painel web
 
 ## Tasks
 
-- [ ] Entradas no `spec.json` e em `.specsfy/time.json`.
-- [ ] Início e fim automáticos pela troca de status.
-- [ ] Sugestão de fim pelas fontes do Git e dos arquivos.
-- [ ] Folha de ponto com os agrupamentos e a repartição por dia.
+- [x] Entradas no `spec.json` e em `.specsfy/time.json`.
+- [x] Início e fim automáticos pela troca de status.
+- [x] Sugestão de fim pelas fontes do Git e dos arquivos.
+- [x] Folha de ponto com os agrupamentos e a repartição por dia.
 
 ## Tests
 
-- [ ] Duas sessões na mesma tarefa somam e ficam como duas entradas.
-- [ ] Entrada que cruza a meia-noite aparece em dois dias.
-- [ ] Sugestão de fim em repositório de teste com commits datados.
-- [ ] Sobreposição do mesmo agente contada uma vez.
+- [x] Duas sessões na mesma tarefa somam e ficam como duas entradas.
+- [x] Entrada que cruza a meia-noite aparece em dois dias.
+- [x] Sugestão de fim em repositório de teste com commits datados.
+- [x] Sobreposição do mesmo agente contada uma vez.
 
 ## Notes
 

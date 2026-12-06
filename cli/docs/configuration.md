@@ -26,6 +26,10 @@ Keys em notação de ponto. O schema do Specsfy:
 | `skills.agents` | string | `claude-code,codex,antigravity-cli,opencode` | agentes passados ao `npx skills add`, separados por vírgula; `universal` entra sempre |
 | `update.check` | boolean | `true` | checa uma vez por dia se existe versão nova |
 | `gate.timeoutSeconds` | number | `300` | tempo máximo de cada checagem do `verify` |
+| `time.timezone` | string | vazio | fuso IANA da folha de ponto; vazio usa o fuso da máquina |
+| `time.maxEntryHours` | number | `8` | limite, em horas depois do início, do fim sugerido pelo `time gaps` |
+| `time.autoTrack` | boolean | `true` | `tasks status` abre a entrada de tempo em `in_progress` e fecha em `done` ou `error` |
+| `comments.author` | string | vazio | nome de quem comenta como pessoa; vazio usa o usuário do sistema; agentes assinam com o próprio nome |
 | `telemetry.enabled` | boolean | `false` | reservado; nada é enviado |
 
 Commands:
@@ -103,6 +107,8 @@ resposta de tool MCP.
 | `{{BIN}}_HOME` | troca `~/.{{bin}}/` por outra pasta |
 | `{{BIN}}_MASTER_KEY` | master key em hex; dispensa `master.key` |
 | `NO_COLOR` | desliga cores na saída de texto |
+| `SPECSFY_AGENT` | nome do agente em execução (`claude-code`, `codex`, `antigravity-cli`, `opencode`), usado nas entradas de tempo, no histórico de fase, nos comentários e no `agents resolve` |
+| `SPECSFY_MODEL` | modelo do agente em execução, gravado nas entradas de tempo |
 
 ## Rotação da master key
 

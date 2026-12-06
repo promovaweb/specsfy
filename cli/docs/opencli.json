@@ -192,7 +192,7 @@
       },
       {
         "name": "specs",
-        "description": "Read and change specs: list, show, create, transition, effort.",
+        "description": "Read and change specs: list, show, create, transition, effort, repair, review.",
         "commands": [
           {
             "name": "list",
@@ -691,6 +691,253 @@
                 "description": "NOT_FOUND: Requested resource does not exist."
               }
             ]
+          },
+          {
+            "name": "repair",
+            "description": "Align the task markers of spec.md with the statuses of spec.json.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy specs repair 0007",
+              "specsfy specs repair 0007 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "review",
+            "description": "Reviews recorded in spec.json: list and add.",
+            "commands": [
+              {
+                "name": "list",
+                "description": "List the reviews recorded in spec.json, oldest first.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "description": "Spec number, folder name, slug or path.",
+                    "required": true
+                  }
+                ],
+                "options": [
+                  {
+                    "name": "--project",
+                    "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                    "arguments": [
+                      {
+                        "name": "dir",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "examples": [
+                  "specsfy specs review list 0007 --json"
+                ],
+                "exitCodes": [
+                  {
+                    "code": 0,
+                    "description": "SUCCESS: Operation completed."
+                  },
+                  {
+                    "code": 1,
+                    "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+                  },
+                  {
+                    "code": 2,
+                    "description": "USAGE: Invalid arguments, options or subcommand."
+                  },
+                  {
+                    "code": 6,
+                    "description": "NOT_FOUND: Requested resource does not exist."
+                  }
+                ]
+              },
+              {
+                "name": "add",
+                "description": "Record a review of a spec: who, kind, result, summary and optional task.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "description": "Spec number, folder name, slug or path.",
+                    "required": true
+                  }
+                ],
+                "options": [
+                  {
+                    "name": "--kind",
+                    "description": "Review kind: spec, code, interface, mockup, storybook.",
+                    "arguments": [
+                      {
+                        "name": "kind",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        },
+                        "acceptedValues": [
+                          "spec",
+                          "code",
+                          "interface",
+                          "mockup",
+                          "storybook"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "--result",
+                    "description": "Result: approved, changes, rejected.",
+                    "arguments": [
+                      {
+                        "name": "result",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        },
+                        "acceptedValues": [
+                          "approved",
+                          "changes",
+                          "rejected"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "name": "--summary",
+                    "description": "One-line summary of the review.",
+                    "arguments": [
+                      {
+                        "name": "text",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "--task",
+                    "description": "Task the review is about.",
+                    "arguments": [
+                      {
+                        "name": "id",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "--by",
+                    "description": "Reviewer. Defaults to the running agent.",
+                    "arguments": [
+                      {
+                        "name": "agent",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "name": "--project",
+                    "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                    "arguments": [
+                      {
+                        "name": "dir",
+                        "required": true,
+                        "arity": {
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "examples": [
+                  "specsfy specs review add 0007 --kind code --result changes --summary \"Missing empty state\" --task T003"
+                ],
+                "exitCodes": [
+                  {
+                    "code": 0,
+                    "description": "SUCCESS: Operation completed."
+                  },
+                  {
+                    "code": 1,
+                    "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+                  },
+                  {
+                    "code": 2,
+                    "description": "USAGE: Invalid arguments, options or subcommand."
+                  },
+                  {
+                    "code": 6,
+                    "description": "NOT_FOUND: Requested resource does not exist."
+                  }
+                ]
+              }
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
           }
         ],
         "exitCodes": [
@@ -710,7 +957,7 @@
       },
       {
         "name": "tasks",
-        "description": "Next task and checklist items of a spec.",
+        "description": "Next task, checklist items, status and flag of the tasks of a spec.",
         "commands": [
           {
             "name": "next",
@@ -898,6 +1145,696 @@
             "examples": [
               "specsfy tasks delivery 0001",
               "specsfy tasks delivery 0001 --preview --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "description": "Set the status of a task or review task: open, in_progress, done or error.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              },
+              {
+                "name": "task",
+                "description": "Task ID (T003) or review task ID (R001).",
+                "required": true
+              },
+              {
+                "name": "status",
+                "description": "open, in_progress, done or error.",
+                "required": true,
+                "acceptedValues": [
+                  "open",
+                  "in_progress",
+                  "done",
+                  "error"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--flag",
+                "description": "Short note (up to 160 characters) shown next to the task. Required for error unless one is already set.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--parallel",
+                "description": "Allow another task in_progress for the same agent in this spec."
+              },
+              {
+                "name": "--no-time",
+                "description": "Do not open or close a time entry."
+              },
+              {
+                "name": "--dismiss",
+                "description": "Close a review task as dismissed, with the reason.",
+                "arguments": [
+                  {
+                    "name": "reason",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--agent",
+                "description": "Agent name. Defaults to SPECSFY_AGENT, the parent process or human.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--model",
+                "description": "Model recorded in the time entry. Defaults to SPECSFY_MODEL.",
+                "arguments": [
+                  {
+                    "name": "model",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy tasks status 0007 T003 in_progress",
+              "specsfy tasks status 0007 T003 error --flag \"Waiting for the DataTable story\"",
+              "specsfy tasks status 0007 R001 done --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "flag",
+            "description": "Record (or with --clear remove) the flag of a task: a short note on what is happening in it.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              },
+              {
+                "name": "task",
+                "description": "Task ID (T003) or review task ID (R001).",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--text",
+                "description": "Flag text, up to 160 characters.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--clear",
+                "description": "Remove the flag. Refused while the task is in error."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy tasks flag 0007 T003 --text \"Waiting for the DataTable story\"",
+              "specsfy tasks flag 0007 T003 --clear"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "description": "Comments on specs and documents, with review tasks R in the spec.",
+        "commands": [
+          {
+            "name": "list",
+            "description": "List the comments of the project, of a spec or of a document, with an optional status filter.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Only the comments of this spec.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--file",
+                "description": "Only the comments of this document (MVP.md, PROJECT.md, backlog, inbox).",
+                "arguments": [
+                  {
+                    "name": "path",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--status",
+                "description": "Only comments in this state.",
+                "arguments": [
+                  {
+                    "name": "status",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "open",
+                      "planned",
+                      "applied",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy comments list",
+              "specsfy comments list 0007 --status open --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "show",
+            "description": "Show one comment with its anchor, review task, resolution and conversation.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Comment ID, such as c-20261206-150200-p9.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy comments show c-20261206-150200-p9"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "add",
+            "description": "Comment a spec or a document: whole, a section, a task or a quoted passage.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path. Omit with --file.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--file",
+                "description": "Document outside the specs, relative to the project.",
+                "arguments": [
+                  {
+                    "name": "path",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--text",
+                "description": "Comment text.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--heading",
+                "description": "Section heading, such as \"5. Regras de negócio\".",
+                "arguments": [
+                  {
+                    "name": "heading",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--task",
+                "description": "Task ID, such as T003.",
+                "arguments": [
+                  {
+                    "name": "id",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--quote",
+                "description": "Exact passage being commented.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--prefix",
+                "description": "Text right before the quote, to tell repeated quotes apart.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--suffix",
+                "description": "Text right after the quote.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--author",
+                "description": "Author name. Defaults to the running agent or comments.author.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy comments add 0007 --quote \"até 24 horas antes\" --text \"No plano básico o prazo é de 48 horas.\"",
+              "specsfy comments add --file MVP.md --heading \"Público\" --text \"Falta o público B2B.\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "reply",
+            "description": "Reply to a comment; the reply joins its conversation.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Comment ID.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--text",
+                "description": "Reply text.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--author",
+                "description": "Author name. Defaults to the running agent or comments.author.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy comments reply c-20261206-150200-p9 --text \"Ajustei a regra RN-04.\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "set",
+            "description": "Change the state, text or resolution of a comment; its review task follows.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Comment ID.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--status",
+                "description": "New state.",
+                "arguments": [
+                  {
+                    "name": "status",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "open",
+                      "planned",
+                      "applied",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--text",
+                "description": "New comment text.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--resolution",
+                "description": "Summary of the change (applied) or the reason (dismissed).",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy comments set c-20261206-150200-p9 --status applied --resolution \"RN-04 e AC-07 ajustados\""
             ],
             "exitCodes": [
               {
@@ -1572,6 +2509,1496 @@
           {
             "code": 130,
             "description": "INTERRUPTED: Input cancelled or process interrupted."
+          }
+        ]
+      },
+      {
+        "name": "project",
+        "description": "Flow, phase and stack of a v2 project (.specsfy/project.json).",
+        "commands": [
+          {
+            "name": "show",
+            "description": "Show the flow, phase and stack of the project and what is missing for the next phase.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy project show",
+              "specsfy project show --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "phase",
+            "description": "Move the project to a phase when its conditions pass; --force --reason records an exception.",
+            "arguments": [
+              {
+                "name": "phase",
+                "description": "Destination phase.",
+                "required": true,
+                "acceptedValues": [
+                  "mvp",
+                  "specification",
+                  "mockup",
+                  "backend",
+                  "delivered"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--force",
+                "description": "Record the change even when the conditions fail. Requires --reason."
+              },
+              {
+                "name": "--reason",
+                "description": "Motive of a forced change, written to the history.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy project phase specification",
+              "specsfy project phase backend --force --reason \"Approved in the meeting\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          },
+          {
+            "name": "init",
+            "description": "Create .specsfy/project.json with the flow, origin and stack of the project.",
+            "options": [
+              {
+                "name": "--flow",
+                "description": "classic or mockup-first (default mockup-first).",
+                "arguments": [
+                  {
+                    "name": "flow",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "classic",
+                      "mockup-first"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--backend",
+                "description": "Backend stack: laravel-php (default for mockup-first), laravel-go or laravel-rust.",
+                "arguments": [
+                  {
+                    "name": "stack",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "laravel-php",
+                      "laravel-go",
+                      "laravel-rust"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--origin",
+                "description": "new (default) or existing, for a system that already has code.",
+                "arguments": [
+                  {
+                    "name": "origin",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "new",
+                      "existing"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--mvp",
+                "description": "MVP stage: interview, code (from the existing code) or skipped.",
+                "arguments": [
+                  {
+                    "name": "mode",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "interview",
+                      "code",
+                      "skipped"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy project init --flow mockup-first --backend laravel-php",
+              "specsfy project init --origin existing --mvp code --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "time",
+        "description": "Time entries of tasks, stages and scopes.",
+        "commands": [
+          {
+            "name": "start",
+            "description": "Open a time entry on a task, a spec stage or a scope; closes the agent's open entry elsewhere.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path. Omit with --scope.",
+                "required": false
+              },
+              {
+                "name": "task",
+                "description": "Task ID (T003) or review task ID (R001).",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--stage",
+                "description": "Spec stage instead of a task.",
+                "arguments": [
+                  {
+                    "name": "stage",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "specify",
+                      "validate",
+                      "tasks",
+                      "implement",
+                      "review",
+                      "delivery"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--scope",
+                "description": "Work outside a spec, kept in .specsfy/time.json.",
+                "arguments": [
+                  {
+                    "name": "scope",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "mvp",
+                      "setup",
+                      "mockup",
+                      "project"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--agent",
+                "description": "Agent name. Defaults to SPECSFY_AGENT, the parent process or human.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--model",
+                "description": "Model name. Defaults to SPECSFY_MODEL.",
+                "arguments": [
+                  {
+                    "name": "model",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--note",
+                "description": "Note stored with the entry.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy time start 0007 T003",
+              "specsfy time start 0007 --stage specify",
+              "specsfy time start --scope mvp --agent codex"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "stop",
+            "description": "Close the open time entry of a task, a spec stage or a scope.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path. Omit with --scope.",
+                "required": false
+              },
+              {
+                "name": "task",
+                "description": "Task ID (T003) or review task ID (R001).",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--stage",
+                "description": "Spec stage instead of a task.",
+                "arguments": [
+                  {
+                    "name": "stage",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "specify",
+                      "validate",
+                      "tasks",
+                      "implement",
+                      "review",
+                      "delivery"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--scope",
+                "description": "Work outside a spec, kept in .specsfy/time.json.",
+                "arguments": [
+                  {
+                    "name": "scope",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "mvp",
+                      "setup",
+                      "mockup",
+                      "project"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--agent",
+                "description": "Agent name. Defaults to SPECSFY_AGENT, the parent process or human.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--note",
+                "description": "Note stored with the entry.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy time stop 0007 T003",
+              "specsfy time stop --scope mvp"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "add",
+            "description": "Record a retroactive time entry with start and end (source manual).",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path. Omit with --scope.",
+                "required": false
+              },
+              {
+                "name": "task",
+                "description": "Task ID (T003) or review task ID (R001).",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--stage",
+                "description": "Spec stage instead of a task.",
+                "arguments": [
+                  {
+                    "name": "stage",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "specify",
+                      "validate",
+                      "tasks",
+                      "implement",
+                      "review",
+                      "delivery"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--scope",
+                "description": "Work outside a spec, kept in .specsfy/time.json.",
+                "arguments": [
+                  {
+                    "name": "scope",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "mvp",
+                      "setup",
+                      "mockup",
+                      "project"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--start",
+                "description": "Start, ISO 8601 date-time.",
+                "arguments": [
+                  {
+                    "name": "iso",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--end",
+                "description": "End, ISO 8601 date-time after the start.",
+                "arguments": [
+                  {
+                    "name": "iso",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--agent",
+                "description": "Agent name. Defaults to SPECSFY_AGENT, the parent process or human.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--model",
+                "description": "Model name. Defaults to SPECSFY_MODEL.",
+                "arguments": [
+                  {
+                    "name": "model",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--note",
+                "description": "Note stored with the entry.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy time add 0007 T003 --start 2026-12-06T12:40:00Z --end 2026-12-06T13:25:00Z"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "fix",
+            "description": "Record the end of an entry, as suggested by time gaps or typed by hand.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path; - for .specsfy/time.json.",
+                "required": true
+              },
+              {
+                "name": "task",
+                "description": "Task ID or stage name; - for .specsfy/time.json.",
+                "required": true
+              },
+              {
+                "name": "entry",
+                "description": "Entry ID, such as t-20261206-124000-a1.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--end",
+                "description": "End, ISO 8601 date-time.",
+                "arguments": [
+                  {
+                    "name": "iso",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--source",
+                "description": "suggested (accepted from time gaps) or manual (default).",
+                "arguments": [
+                  {
+                    "name": "source",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "suggested",
+                      "manual"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy time fix 0007 T003 t-20261206-124000-a1 --end 2026-12-06T13:25:10Z --source suggested"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "gaps",
+            "description": "List open entries and suggest an end for each from Git commits, file changes and the next entry.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy time gaps",
+              "specsfy time gaps --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "list",
+            "description": "List time entries of the project or of one spec; --open shows only open entries.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Only this spec.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--open",
+                "description": "Only entries without an end."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy time list",
+              "specsfy time list 0007 --open --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "timesheet",
+        "description": "Timesheet of the project: time by day, week, spec, task, agent or role, with the split by agent.",
+        "options": [
+          {
+            "name": "--from",
+            "description": "First local day, YYYY-MM-DD, inclusive.",
+            "arguments": [
+              {
+                "name": "date",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--to",
+            "description": "Last local day, YYYY-MM-DD, inclusive.",
+            "arguments": [
+              {
+                "name": "date",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--group",
+            "description": "Grouping: day (default), week, spec, task, agent or role.",
+            "arguments": [
+              {
+                "name": "group",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "day",
+                  "week",
+                  "spec",
+                  "task",
+                  "agent",
+                  "role"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "--timezone",
+            "description": "IANA timezone for this report, overriding time.timezone.",
+            "arguments": [
+              {
+                "name": "zone",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--project",
+            "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+            "arguments": [
+              {
+                "name": "dir",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          }
+        ],
+        "examples": [
+          "specsfy timesheet",
+          "specsfy timesheet --from 2026-12-01 --to 2026-12-07 --group agent --json"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "agents",
+        "description": "Agent, model and effort by kind of work (.specsfy/agents.json).",
+        "commands": [
+          {
+            "name": "show",
+            "description": "List each role with agent, model, effort and launch command, plus the exceptions.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy agents show",
+              "specsfy agents show --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "set",
+            "description": "Assign an agent, model and effort to a role in .specsfy/agents.json.",
+            "arguments": [
+              {
+                "name": "role",
+                "description": "Role: orchestrator, specification, code, interface, documentation, tests, review.",
+                "required": true,
+                "acceptedValues": [
+                  "orchestrator",
+                  "specification",
+                  "code",
+                  "interface",
+                  "documentation",
+                  "tests",
+                  "review"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--agent",
+                "description": "Agent: claude-code, codex, antigravity-cli, opencode, or any name with --command.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--model",
+                "description": "Model name, free text (not validated).",
+                "arguments": [
+                  {
+                    "name": "model",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--effort",
+                "description": "Reasoning effort, such as low, medium or high.",
+                "arguments": [
+                  {
+                    "name": "effort",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--command",
+                "description": "Launch command, required for an agent outside the known list.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy agents set code --agent claude-code --model claude-opus-5-5 --effort medium",
+              "specsfy agents set documentation --agent codex --model gpt-6-sol"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "unset",
+            "description": "Remove the assignment of a role, which then resolves to the running agent.",
+            "arguments": [
+              {
+                "name": "role",
+                "description": "Role: orchestrator, specification, code, interface, documentation, tests, review.",
+                "required": true,
+                "acceptedValues": [
+                  "orchestrator",
+                  "specification",
+                  "code",
+                  "interface",
+                  "documentation",
+                  "tests",
+                  "review"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy agents unset review"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "override",
+            "description": "Record (or with --remove delete) the exception of a spec or task: role, agent and model.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name or slug.",
+                "required": true
+              },
+              {
+                "name": "task",
+                "description": "Task ID, such as T003. Omit for a spec exception.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--role",
+                "description": "Role of the work. Required unless --remove.",
+                "arguments": [
+                  {
+                    "name": "role",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "orchestrator",
+                      "specification",
+                      "code",
+                      "interface",
+                      "documentation",
+                      "tests",
+                      "review"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--agent",
+                "description": "Agent: claude-code, codex, antigravity-cli, opencode, or any name with --command.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--model",
+                "description": "Model name, free text (not validated).",
+                "arguments": [
+                  {
+                    "name": "model",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--effort",
+                "description": "Reasoning effort, such as low, medium or high.",
+                "arguments": [
+                  {
+                    "name": "effort",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--command",
+                "description": "Launch command, required for an agent outside the known list.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--remove",
+                "description": "Delete the exception of this spec or task."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy agents override 0007 T003 --role interface --agent antigravity-cli --model gemini-4-neon-high",
+              "specsfy agents override 0007 T003 --remove"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "resolve",
+            "description": "Tell who should execute a spec or task: role, agent, model and launch command.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              },
+              {
+                "name": "task",
+                "description": "Task ID, such as T003.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--role",
+                "description": "Force the role instead of reading or deducing it.",
+                "arguments": [
+                  {
+                    "name": "role",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "orchestrator",
+                      "specification",
+                      "code",
+                      "interface",
+                      "documentation",
+                      "tests",
+                      "review"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy agents resolve 0007 T003",
+              "specsfy agents resolve 0007 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "init",
+            "description": "Create .specsfy/agents.json with every role assigned to one agent (default: the running agent).",
+            "options": [
+              {
+                "name": "--agent",
+                "description": "Agent: claude-code, codex, antigravity-cli, opencode, or any name with --command.",
+                "arguments": [
+                  {
+                    "name": "agent",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--model",
+                "description": "Model name, free text (not validated).",
+                "arguments": [
+                  {
+                    "name": "model",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--effort",
+                "description": "Reasoning effort, such as low, medium or high.",
+                "arguments": [
+                  {
+                    "name": "effort",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--force",
+                "description": "Overwrite roles already set."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy agents init",
+              "specsfy agents init --agent claude-code --model claude-opus-5-5 --effort medium"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
           }
         ]
       },

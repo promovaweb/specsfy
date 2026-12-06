@@ -121,18 +121,18 @@ A regra vale para cada spec do programa:
 
 ## Tasks
 
-- [ ] Ler, validar e gravar `.specsfy/project.json`.
-- [ ] Commands e tools de projeto, com as condições de cada passagem de fase.
-- [ ] Regra da fase `mockup` no gate de tarefas (só quando o fluxo é
+- [x] Ler, validar e gravar `.specsfy/project.json`.
+- [x] Commands e tools de projeto, com as condições de cada passagem de fase.
+- [x] Regra da fase `mockup` no gate de tarefas (só quando o fluxo é
   `mockup-first`).
 - [ ] `specsfy-setup` pergunta a origem e grava o fluxo.
 
 ## Tests
 
-- [ ] Projeto sem `project.json` passa em todos os testes da v1 sem mudança.
-- [ ] Passagem de fase recusada sem as condições e aceita com `--force`,
+- [x] Projeto sem `project.json` passa em todos os testes da v1 sem mudança.
+- [x] Passagem de fase recusada sem as condições e aceita com `--force`,
   com o motivo no `history`.
-- [ ] Gate de tarefas reprova tarefa de servidor na fase `mockup`.
+- [x] Gate de tarefas reprova tarefa de servidor na fase `mockup`.
 
 ## Notes
 

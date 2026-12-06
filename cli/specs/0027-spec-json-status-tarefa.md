@@ -1,6 +1,6 @@
 # 0027 JSON de apoio da spec, status de tarefa e flag
 
-Status: draft
+Status: done
 
 ## Goal
 
@@ -79,17 +79,17 @@ status visíveis no Markdown e uma flag curta que explica o que acontece nela.
 
 ## Tasks
 
-- [ ] Parser e gravação dos quatro marcadores, com `checked` preservado.
-- [ ] `spec.json`: leitura, gravação atômica, reparo e transição junto da
+- [x] Parser e gravação dos quatro marcadores, com `checked` preservado.
+- [x] `spec.json`: leitura, gravação atômica, reparo e transição junto da
   pasta.
-- [ ] Commands e tools de status, flag e revisões.
-- [ ] Totais novos no resumo de progresso.
+- [x] Commands e tools de status, flag e revisões.
+- [x] Totais novos no resumo de progresso.
 
 ## Tests
 
-- [ ] Specs da v1 (só `[ ]` e `[x]`) dão os mesmos contadores de antes.
-- [ ] Cada troca de status reflete no Markdown e no JSON.
-- [ ] Status `error` sem flag é recusado; reparo alinha divergência.
+- [x] Specs da v1 (só `[ ]` e `[x]`) dão os mesmos contadores de antes.
+- [x] Cada troca de status reflete no Markdown e no JSON.
+- [x] Status `error` sem flag é recusado; reparo alinha divergência.
 
 ## Notes
 
