@@ -33,6 +33,8 @@ Keys em notação de ponto. O schema do Specsfy:
 | `release.versionFile` | string | vazio | arquivo de versão gravado pelo `release cut`, relativo ao projeto; vazio detecta `composer.json`, `package.json`, `Cargo.toml` ou `VERSION`, e o `versionFile` do `.specsfy/changelog.json` vence ([releases.md](releases.md)) |
 | `release.tagPrefix` | string | `v` | prefixo da tag local criada por `release cut --tag` |
 | `serve.host` | string | vazio | endereço de escuta do `serve`; vazio usa o `host` do `.specsfy/servers.json`, depois `0.0.0.0` ([serve.md](serve.md)) |
+| `serve.allowedHosts` | string | vazio | nomes de host extras aceitos pelos servidores de desenvolvimento do mockup e do Storybook (`allowedHosts` do Vite), separados por vírgula, como `.ts.net`; o nome da máquina entra sempre e `0.0.0.0` aceita qualquer nome ([serve.md](serve.md)) |
+| `mcp.command` | string | vazio | command gravado na entrada do MCP nos quatro agentes; vazio mantém o de cada arquivo, senão usa o nome com que o binário foi chamado ([mcp.md](mcp.md)) |
 | `serve.openBrowser` | boolean | `false` | o `serve` abre o painel no navegador depois de subir |
 | `telemetry.enabled` | boolean | `false` | reservado; nada é enviado |
 
@@ -46,6 +48,23 @@ Commands:
 {{bin}} config path
 {{bin}} config schema
 ```
+
+### Settings do projeto
+
+`config list`, `get`, `set` e `unset` aceitam `--project <dir>`: a key vai
+para `<dir>/.specsfy/settings.json`, com as mesmas keys e a mesma notação
+de ponto. Nos commands que rodam nesse projeto, a key do projeto vence a do
+usuário. É assim que o fuso da folha de ponto fica no projeto, igual para
+toda a equipe:
+
+```bash
+{{bin}} config set time.timezone America/Sao_Paulo --project .
+{{bin}} config get time.timezone --project .
+```
+
+As keys lidas por projeto são `time.timezone`, `time.maxEntryHours`,
+`time.autoTrack`, `mcp.command`, `serve.host` e `serve.allowedHosts`. O
+arquivo é versionado com o projeto; segredo nunca vai nele.
 
 Keys fora do schema são aceitas como texto. Para que uma key nova ganhe tipo,
 padrão e documentação, acrescente-a a `SETTINGS_SCHEMA` em

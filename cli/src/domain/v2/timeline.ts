@@ -16,6 +16,11 @@ import { assertSemver, compareSemver, releasedOf, unreleasedOf, type ChangelogRe
 import { suggestVersion } from "./releases.ts";
 import { collectSources, compareMilestone, gitDates, milestoneTitle, modifiedAt, specsByMvp, specsByRelease, type SpecFacts, type TraceSources } from "./trace-map.ts";
 
+/** Title of a task event: the parsed text already starts with the task ID, so it is not repeated. */
+function taskTitle(task: { id: string; text: string }): string {
+  return task.text.startsWith(`${task.id} `) || task.text === task.id ? task.text : `${task.id} ${task.text}`;
+}
+
 /** Zones of the timeline, in display order. */
 export const ZONES = ["done", "now", "next"] as const;
 /** Event types of the timeline. */
@@ -162,14 +167,14 @@ export async function buildTimeline(root: string, filter: TimelineFilter = {}, s
         return Number.isFinite(start) && Number.isFinite(end) && end > start ? sum + Math.round((end - start) / 1000) : sum;
       }, 0);
       if (task.kind === "task" && task.status === "done" && typeof record?.updatedAt === "string") {
-        done.push(event({ ...base, zone: "done", type: "task.done", title: `${task.id} ${task.text}`, at: record.updatedAt, seconds, ref: task.id }));
+        done.push(event({ ...base, zone: "done", type: "task.done", title: taskTitle(task), at: record.updatedAt, seconds, ref: task.id }));
       }
       if (task.kind === "task" && task.status === "in_progress") {
         const open = [...time].reverse().find((entry) => !entry.end);
-        now.push(event({ ...base, zone: "now", type: "task.active", title: `${task.id} ${task.text}`, at: open?.start ?? (typeof record?.updatedAt === "string" ? record.updatedAt : null), seconds, ref: task.id, running: Boolean(open) }));
+        now.push(event({ ...base, zone: "now", type: "task.active", title: taskTitle(task), at: open?.start ?? (typeof record?.updatedAt === "string" ? record.updatedAt : null), seconds, ref: task.id, running: Boolean(open) }));
       }
       if (task.kind === "review" && task.status !== "done") {
-        now.push(event({ ...base, zone: "now", type: "review.open", title: `${task.id} ${task.text}`, at: typeof record?.updatedAt === "string" ? record.updatedAt : null, ref: task.id }));
+        now.push(event({ ...base, zone: "now", type: "review.open", title: taskTitle(task), at: typeof record?.updatedAt === "string" ? record.updatedAt : null, ref: task.id }));
       }
     }
     if (spec.folder === "in-progress" || spec.folder === "review") {

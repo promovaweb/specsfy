@@ -104,7 +104,7 @@ function openBrowser(url: string): void {
 /** Foreground `specsfy serve`; resolves only when the process is stopped. */
 export async function runServe(root: string, options: ServeOptions): Promise<never> {
   const file = (await readServersFile(root)).data;
-  const host = serveHost(file, options.host);
+  const host = serveHost(file, options.host, root);
   const preferred = options.port ?? preference(file, "panel").port;
   const port = await findFreePort(preferred, host);
   if (port !== preferred) options.stderr(`Port ${preferred} is busy; the panel uses ${port}.`);

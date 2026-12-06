@@ -67,7 +67,8 @@ O `serve` em primeiro plano não é tool: um agente sobe o painel com
 
 | Key | Tipo | Padrão | Função |
 | --- | --- | --- | --- |
-| `serve.host` | string | `""` | Endereço de escuta; vazio usa o `host` do `servers.json`, depois `0.0.0.0`. |
+| `serve.host` | string | `""` | Endereço de escuta; vazio usa o `host` do `servers.json`, depois `0.0.0.0`. A key do projeto (`config set --project`) vence a do usuário. |
+| `serve.allowedHosts` | string | `""` | Nomes de host extras aceitos pelo Vite do mockup e do Storybook, separados por vírgula (`.ts.net`). O nome da máquina entra sempre; com host `0.0.0.0` ou `::`, qualquer nome é aceito. |
 | `serve.openBrowser` | boolean | `false` | O `serve` abre o painel no navegador depois de subir. |
 
 ## Exit codes
@@ -98,11 +99,15 @@ O `serve` em primeiro plano não é tool: um agente sobe o painel com
   `SPECSFY_BIN` (o caminho do binário compilado, para a barra do mockup
   gravar sugestões pelo mesmo executável).
 - Sem `command`, cada servidor usa o comando padrão quando está ativo:
-  o mockup roda `npx vite --config .specsfy/run/mockup/vite.config.ts --port {port} --strictPort`
+  o mockup roda `npx vite --config .specsfy/run/mockup/vite.config.ts --host {host} --port {port} --strictPort`
   quando existe `mockup/routes.json`, e o kit de `.specsfy/run/mockup/` é
   regravado antes de cada partida, para acompanhar a versão do binário; o
-  Storybook roda `npx storybook dev -p {port} --no-open --ci` quando existe
-  `.storybook/`; o `app` usa `php artisan serve --host={host} --port={port}`
+  Storybook roda `npx storybook dev -p {port} --host {host} --no-open --ci` quando existe
+  `.storybook/`; os dois recebem `SPECSFY_ALLOWED_HOSTS` (nome da máquina
+  mais `serve.allowedHosts`) e, com host `0.0.0.0`, aceitam qualquer nome,
+  então o endereço da tailnet não recebe 403 (o `.storybook/main.ts` gerado
+  antes desta versão não tem esse trecho: rode `storybook init` de novo ou
+  copie o `allowedHosts` do kit); o `app` usa `php artisan serve --host={host} --port={port}`
   quando o projeto tem `artisan`. Sem comando e sem os arquivos, mockup e
   Storybook não sobem.
 - `app.url` aponta uma aplicação servida fora do Specsfy; ela aparece com o
@@ -136,7 +141,7 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 
 | Método e rota | Função |
 | --- | --- |
-| `GET /project` | Projeto, fluxo, fase, requisitos da próxima fase, progresso, tarefas ativas, tempo do dia e da semana, contadores de comentários e sugestões. |
+| `GET /project` | Projeto (`name` do `project.json` ou o nome da pasta), fluxo, fase, requisitos da próxima fase, progresso, tarefas ativas, tempo do dia e da semana, contadores de comentários e sugestões. |
 | `POST /project/phase` | Muda a fase (`phase`, `force`, `reason`), com a regra de `project phase`. |
 | `GET /specs` | Specs com estado, gates, totais por status, tempo e comentários abertos. |
 | `GET /specs/:id` | Spec com Markdown, `etag`, tarefas, tarefas de revisão, etapas, revisões e próximos estados. |
@@ -148,7 +153,7 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 | `GET /files?path=` | Lê um Markdown ou JSON editável, com `etag`. |
 | `PUT /files?path=` | Grava com o `etag` lido; arquivo novo usa `etag` vazio. |
 | `GET /tree` | Árvore dos arquivos editáveis. |
-| `GET /timesheet?from=&to=&group=` | Folha de ponto (spec 0028). |
+| `GET /timesheet?from=&to=&group=` | Folha de ponto (spec 0028). As chaves cruas (`0001/stage:specify`, `scope:mockup`) são traduzidas no painel: `0001 <título curto> · Etapa: especificar` e `Projeto: mockup` (etapas especificar, validar, tarefas, implementar, revisão, entrega; projeto MVP, setup, mockup, geral). |
 | `GET /time/gaps`, `POST /time/fix`, `POST /time/add` | Lacunas, correção e entrada retroativa. |
 | `GET /agents`, `PUT /agents` | Agentes por papel e exceções (spec 0029). |
 | `GET /comments?spec=&file=&status=` | Comentários; `status=detached` filtra os soltos (spec 0039). |
@@ -168,7 +173,7 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 | `GET /backend/contract?spec=` | Contrato de servidor das rotas (spec 0035): props deduzidas e ações de escrita, o mesmo `data` do `backend contract`. |
 | `GET /compare` | Último resultado do `compare` de cada rota (`.specsfy/compare.json`), com as contagens. |
 | `POST /compare` | Roda a comparação (`route`, `spec`, `url` opcionais) e devolve rotas e contagens; sem endereço da aplicação responde `503` com `server_unavailable`. |
-| `GET /migration` | Plano do `migrate v2 --check` (spec 0043): `needed`, `command`, `totals`, arquivos, specs, skills ausentes e avisos. O painel mostra o aviso na Visão geral e nunca aplica a migração. |
+| `GET /migration` | Plano do `migrate v2 --check` (spec 0043): `needed`, `v1` (só projeto sem `project.json` e com spec sem `spec.json`; o painel só fala em "versão 1" com ele), `command`, `totals`, arquivos, specs, skills ausentes e avisos. O painel mostra o aviso na Visão geral e nunca aplica a migração. |
 | `GET /events` | Server-Sent Events. |
 
 As rotas de `/findings` e `/hermes` (spec 0042) estão em

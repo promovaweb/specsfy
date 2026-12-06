@@ -8,7 +8,7 @@
  * the section of its heading. When the anchored text changes or disappears
  * the comment stays, marked `detached`, with the original quote.
  *
- * Every spec comment becomes a review task `R<n>` in `15. Comentários e
+ * Every spec comment becomes a review task `R<n>` in `Comentários e
  * revisão`, created when the comment is born and kept in step with it:
  * `open` is `[ ]`, `planned` is `[~]`, `applied` is `[x]` and `dismissed` is
  * `[x]` with `(descartado: motivo)`. A mockup suggestion (spec 0033,
@@ -300,6 +300,13 @@ async function syncReviewLine(specPath: string, spec: SpecFile, task: string, st
   record.status = status;
   record.role ??= "review";
   record.updatedAt = nowIso();
+  // A closed review task leaves no open time entry behind (feedback set and
+  // comments set close it here, as tasks status does).
+  if (status === "done" || status === "error") {
+    for (const entry of Array.isArray(record.time) ? record.time : []) {
+      if (entry.end === null) entry.end = record.updatedAt < entry.start ? entry.start : record.updatedAt;
+    }
+  }
 }
 
 // --- Operations --------------------------------------------------------------
@@ -372,7 +379,7 @@ export interface CommentInput extends AnchorInput {
 
 /**
  * Creates a comment. A spec comment also creates its review task `R<n>` in
- * `15. Comentários e revisão` and records it in `spec.json`.
+ * `Comentários e revisão` and records it in `spec.json`.
  */
 export async function addComment(root: string, target: CommentTarget, input: CommentInput): Promise<LocatedComment & { review_task: string | null }> {
   if (!input.text?.trim()) throw error.usage("Missing required option: --text");

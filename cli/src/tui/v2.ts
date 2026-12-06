@@ -90,7 +90,7 @@ export interface V2Snapshot {
   servers: ServerStatus[] | null;
   feedback: { open: number; planned: number };
   /** Storybook approvals, or `null` when the project has no Storybook. */
-  storybook: { approved: number; pending: number; stale: number; missing: number; total: number } | null;
+  storybook: { approved: number; pending: number; stale: number; revoked: number; missing: number; total: number } | null;
   /** Timeline digest, or `null` in a project without `.specsfy/project.json` (classic flow). */
   timeline: TimelineDigest | null;
   /** Notice of a v1 project to migrate (spec 0043), or `null`. */
@@ -123,9 +123,9 @@ function openEntry(entries: readonly TimeEntry[] | undefined): TimeEntry | undef
   return (entries ?? []).find((entry) => entry.end === null);
 }
 
-function zone(): string {
+function zone(root: string): string {
   try {
-    return assertTimezone(timeSettings().timezone);
+    return assertTimezone(timeSettings(root).timezone);
   } catch {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   }
@@ -185,7 +185,7 @@ export async function loadV2(root: string, now: number = Date.now(), options: { 
     }
   }
 
-  const tz = zone();
+  const tz = zone(root);
   const today = localDay(now, tz);
   const week = isoWeek(today);
   for (const { entry } of await safe(() => collectEntries(root), [])) {
@@ -215,7 +215,7 @@ export async function loadV2(root: string, now: number = Date.now(), options: { 
   if (hasStorybook(root)) {
     const components = await safe(() => scanStorybook(root), []);
     const count = (state: string) => components.filter((item) => item.approval === state).length;
-    out.storybook = { approved: count("approved"), pending: count("pending"), stale: count("stale"), missing: count("no-story"), total: components.length };
+    out.storybook = { approved: count("approved"), pending: count("pending"), stale: count("stale"), revoked: count("revoked"), missing: count("no-story"), total: components.length };
   }
   return out;
 }

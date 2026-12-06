@@ -905,9 +905,9 @@ async function withRepositoryCheckout<T>(
 ): Promise<T> {
   const temporary = await mkdtemp(join(tmpdir(), "specsfy-install-"));
   const checkout = join(temporary, "checkout");
+  let pinned = false;
   try {
     try {
-      let pinned = false;
       if (ref) {
         try {
           await execFileAsync("git", ["clone", "--depth", "1", "--branch", ref, repository, checkout], { env: privateEnv });
@@ -934,10 +934,35 @@ async function withRepositoryCheckout<T>(
     if (!(await pathExists(source))) {
       throw fail(`directory missing in the repository: ${directory}`);
     }
-    return await action(source);
+    try {
+      return await action(source);
+    } catch (failure) {
+      throw explainMissingSkill(failure, repository, ref, pinned);
+    }
   } finally {
     await rm(temporary, { recursive: true });
   }
+}
+
+/**
+ * A skill of this binary's inventory missing in the cloned source. The tag
+ * of the binary version may not exist in the source yet (a build ahead of
+ * the published release, so the default branch was cloned) or may point to
+ * an older line of the framework: either way the source lacks a skill this
+ * binary expects, and `--latest` installs from the default branch.
+ */
+export function explainMissingSkill(failure: unknown, repository: string, ref: string | undefined, pinned: boolean): unknown {
+  if (!(failure instanceof AppError) || !failure.message.startsWith("invalid or missing skill in the source:")) return failure;
+  const name = failure.message.slice("invalid or missing skill in the source:".length).trim();
+  const where = ref
+    ? pinned
+      ? `the tag ${ref} of ${repository} does not have ${name}: the tag may come from an older line of the framework than this binary`
+      : `the tag ${ref} of this binary does not exist in ${repository} yet, so its default branch was used, and it does not have ${name}`
+    : `the default branch of ${repository} does not have ${name}`;
+  const hint = ref
+    ? "Run again with --latest to install from the default branch, or set catalog.repository to a source that has this version."
+    : "Set catalog.repository to a source with this version of the framework, or upgrade the binary.";
+  return new AppError(failure.code, `${failure.message}. ${where[0]!.toUpperCase()}${where.slice(1)}. ${hint}`);
 }
 
 /** Supplies credentials only to Git, scoped to the private repository. */

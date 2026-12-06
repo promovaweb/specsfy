@@ -45,3 +45,19 @@ test('delivery recusa migration aberta, aceita seu planejamento', t => {
   const delivery = node(evidence, [spec, root, '--json', '--delivery']);
   assert.ok(JSON.parse(delivery.stdout).errors.some(error => error.includes('migration planejada ainda não foi concluída')));
 });
+
+test('conclusão aceita os comandos de migration do Laravel for Go e do Laravel for Rust', t => {
+  for (const pair of [
+    ['go run . migrate', 'go run . migrate:status'],
+    ['laravel migrate', 'laravel migrate:status'],
+    ['cargo run -- migrate', 'cargo run -- migrate:status'],
+    ['cargo run --release -- migrate', 'cargo run --release -- migrate:status'],
+  ]) {
+    const root = temporary(t);
+    put(root, 'database/migrations/2026_create_clients.go', 'package migrations\n');
+    const record = { task: 'T004', refs: ['US-001', 'FR-001', 'AC-001'], files: ['database/migrations/2026_create_clients.go'], commands: pair.map(run => ({ run, exit: 0 })) };
+    const spec = put(root, 'specs/completed/0001-clientes/spec.md', completed.replace('2026_create_clients.php', '2026_create_clients.go') + `  <!-- specsfy:evidence ${JSON.stringify(record)} -->\n`);
+    const result = node(evidence, [spec, root, '--json']);
+    assert.equal(result.status, 0, pair.join(' / ') + ': ' + result.stdout + result.stderr);
+  }
+});

@@ -16,7 +16,8 @@ const bin = manifest.bin;
 
 function componentLine(view: ComponentView): string {
   const stories = view.hasStory ? view.stories.join(",") || "(no stories)" : "(no story file)";
-  return `${view.component}\t${view.approval}\t${stories}${view.missing.length ? `\tmissing: ${view.missing.join(",")}` : ""}`;
+  const revoked = view.approval === "revoked" ? `\trevoked by ${view.revokedBy} at ${view.revokedAt}` : "";
+  return `${view.component}\t${view.approval}\t${stories}${view.missing.length ? `\tmissing: ${view.missing.join(",")}` : ""}${revoked}`;
 }
 
 export const storybookInitDef: NativeProjectCommandDef = {
@@ -99,13 +100,17 @@ export const storybookApproveDef: NativeProjectCommandDef = {
 export const storybookRevokeDef: NativeProjectCommandDef = {
   name: "revoke",
   tool: "storybook_revoke",
-  description: "Remove the approval of a component, asking for a new review.",
+  description: "Revoke the approval of a component, asking for a new review; the state becomes revoked, with who and when.",
+  longDescription: "storybook.json records revokedAt and revokedBy until a new approval; the API, the panel and the TUI show the revoked state and gate storybook fails on it.",
   effect: "write",
   exitCodes: [ExitCode.NOT_FOUND],
-  params: [{ name: "component", kind: "positional", required: true, description: "Component path, file name or name." }],
-  examples: [`${bin} storybook revoke customer-card`],
+  params: [
+    { name: "component", kind: "positional", required: true, description: "Component path, file name or name." },
+    { name: "by", kind: "option", placeholder: "name", description: "Who revokes. Defaults to the running agent." },
+  ],
+  examples: [`${bin} storybook revoke customer-card`, `${bin} storybook revoke customer-card --by luiz`],
   async execute(project, values) {
-    const view = await revokeComponent(project, String(values.component));
+    const view = await revokeComponent(project, String(values.component), { by: values.by as string | undefined });
     return { data: { ...view }, text: () => componentLine(view) };
   },
 };

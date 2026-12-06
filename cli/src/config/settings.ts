@@ -87,7 +87,7 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
     key: "time.timezone",
     type: "string",
     default: "",
-    description: "IANA timezone used to split the timesheet into days (spec 0028). Empty uses the timezone of the machine.",
+    description: "IANA timezone used to split the timesheet into days (spec 0028). Empty uses the timezone of the machine. A value in the project (config set --project) wins over the user one.",
   },
   {
     key: "time.maxEntryHours",
@@ -124,6 +124,18 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
     type: "string",
     default: "",
     description: "Address specsfy serve listens on (spec 0030). Empty uses servers.json host, then 0.0.0.0 (local network and tailnet, no authentication).",
+  },
+  {
+    key: "serve.allowedHosts",
+    type: "string",
+    default: "",
+    description: "Comma-separated extra host names the mockup and Storybook dev servers accept (Vite allowedHosts), e.g. .ts.net. The machine host name is always accepted; a host of 0.0.0.0 accepts every name.",
+  },
+  {
+    key: "mcp.command",
+    type: "string",
+    default: "",
+    description: "Command written in the Specsfy MCP entry of the four agents. Empty keeps the command already in each file, else the name the binary was called with (e.g. specsfy2).",
   },
   {
     key: "serve.openBrowser",

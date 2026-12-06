@@ -2,9 +2,11 @@
  * Tab layout of the project in Herdr (spec 0042): `herdr layout|sync|show`.
  * Native definitions shared with the MCP tools `herdr_layout` (show only;
  * opening tabs stays a CLI action) and `herdr_state` (the same as
- * `herdr sync`: reads Herdr, records and returns the state). Outside Herdr every
- * command explains it and exits with zero.
+ * `herdr sync`: reads Herdr, records and returns the state). Outside Herdr
+ * the commands explain it and exit with zero, except `herdr layout --apply`,
+ * which records the layout file, warns and exits with SERVER_UNAVAILABLE.
  */
+import { ExitCode } from "../../app/exit-codes.ts";
 import { manifest } from "../../app/manifest.ts";
 import { layoutCommand, showState, syncState, type HerdrState } from "../../domain/v2/herdr-layout.ts";
 import { toCommand, type NativeProjectCommandDef } from "../../engine/script-command.ts";
@@ -17,29 +19,30 @@ function stateText(state: HerdrState): string {
     const who = tab.terminals.map((item) => `${item.id}${item.agent ? ` ${item.agent}` : ""}${item.status ? ` (${item.status})` : ""}`).join(", ");
     return `${tab.name}\t${mark}\t${who || "-"}`;
   });
-  return [`Surface\t${state.surface}`, `Space\t${state.space}`, `Synced\t${state.syncedAt}`, ...(state.message ? [state.message] : []), "", ...rows].join("\n");
+  return [`Surface\t${state.surface}`, `Space\t${state.space}`, ...(state.syncedAt ? [`Synced\t${state.syncedAt}`] : []), ...(state.message ? [state.message] : []), "", ...rows].join("\n");
 }
 
 export const herdrLayoutDef: NativeProjectCommandDef = {
   name: "layout",
   tool: "herdr_layout",
   description: "Show the suggested Herdr tabs of the project; --apply opens the missing ones without closing or moving yours.",
-  longDescription: "The layout lives in .specsfy/herdr.json (default: orquestrador, codigo, interface, specs, servidores, hermes). --apply records the file when missing. Outside Herdr it explains and exits with zero.",
+  longDescription: "The layout lives in .specsfy/herdr.json (default: orquestrador, codigo, interface, specs, servidores, hermes). --apply records the file when missing. Without --apply, outside Herdr it explains and exits with zero; --apply outside Herdr, or when hc/herdr does not answer, still records the file, warns and exits with 11 (SERVER_UNAVAILABLE).",
   effect: "read",
-  exitCodes: [],
+  exitCodes: [ExitCode.SERVER_UNAVAILABLE],
   params: [{ name: "apply", kind: "flag", description: "Open the tabs that are missing in the current space." }],
   examples: [`${bin} herdr layout`, `${bin} herdr layout --apply`],
   async execute(project, values) {
     const data = await layoutCommand(project, { apply: values.apply === true });
     return {
       data: { ...data },
+      ...(data.unavailable ? { code: ExitCode.SERVER_UNAVAILABLE, warning: `! ${data.message}` } : {}),
       text: () => [
         `Layout\t${data.file}${data.exists ? "" : " (default, not written)"}`,
         `Space\t${data.layout.space}`,
         `Surface\t${data.surface}`,
         ...data.layout.tabs.map((tab) => `  ${tab.name}\t${tab.role ?? "-"}\t${tab.purpose}`),
         ...(data.applied ? ["", data.opened.length ? data.opened.map((item) => `${item.ok ? "✓" : "✗"} ${item.name}${item.ok ? "" : `: ${item.message}`}`).join("\n") : "Every tab is already open."] : []),
-        ...(data.message ? ["", data.message] : []),
+        ...(data.message && !data.unavailable ? ["", data.message] : []),
       ].join("\n"),
     };
   },
@@ -70,7 +73,7 @@ export const herdrShowDef: NativeProjectCommandDef = {
   examples: [`${bin} herdr show --json`],
   async execute(project) {
     const data = await showState(project);
-    return { data: { ...data }, text: () => `${data.exists ? data.file : "No state recorded yet: run herdr sync."}\n${stateText(data.state)}` };
+    return { data: { ...data }, text: () => `${data.exists ? data.file : "No state recorded yet: run herdr sync from a Herdr terminal."}\n${stateText(data.state)}` };
   },
 };
 

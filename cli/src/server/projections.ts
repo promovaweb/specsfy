@@ -337,7 +337,7 @@ export async function mockupRoutesView(root: string): Promise<MockupRoutes> {
 
 // ---------------------------------------------------------------- Storybook
 
-const APPROVAL: Record<ComponentView["approval"], ApprovalState> = { approved: "approved", stale: "stale", pending: "pending", "no-story": "missing-story" };
+const APPROVAL: Record<ComponentView["approval"], ApprovalState> = { approved: "approved", stale: "stale", pending: "pending", revoked: "revoked", "no-story": "missing-story" };
 
 function sanitize(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/gu, "-").replace(/^-+|-+$/gu, "");
@@ -364,6 +364,8 @@ export async function storybookComponentView(root: string, view: ComponentView):
     hash: view.hash,
     approvedAt: view.approvedAt,
     approvedBy: view.approvedBy,
+    revokedAt: view.revokedAt,
+    revokedBy: view.revokedBy,
     spec: view.spec,
     state: APPROVAL[view.approval],
     storyId: storyIdOf(view, content),
@@ -373,7 +375,7 @@ export async function storybookComponentView(root: string, view: ComponentView):
 /** `GET /storybook`: every component with its stories, approval and the totals per state. */
 export async function storybookView(root: string): Promise<StorybookView> {
   const components = await Promise.all((await scanStorybook(root)).map((view) => storybookComponentView(root, view)));
-  const totals: Record<ApprovalState, number> = { approved: 0, pending: 0, stale: 0, "missing-story": 0 };
+  const totals: Record<ApprovalState, number> = { approved: 0, pending: 0, stale: 0, revoked: 0, "missing-story": 0 };
   for (const component of components) totals[component.state] += 1;
   return { components, totals };
 }
@@ -383,6 +385,7 @@ export async function migrationView(root: string): Promise<MigrationView> {
   const plan = await planMigration(root);
   return {
     needed: plan.needed,
+    v1: plan.v1,
     flow: plan.flow,
     command: `${manifest.bin} migrate v2 --check`,
     totals: plan.totals,

@@ -16,7 +16,7 @@
  * - 0034 `.specsfy/storybook.json`;
  * - 0035 the server contract deduced from the mockup and `.specsfy/compare.json`;
  * - 0039 comments (`spec.json` `comments` or `.specsfy/comments/`) and the
- *   review tasks `R<n>` of section "15. Comentários e revisão";
+ *   review tasks `R<n>` of section "Comentários e revisão";
  * - 0040 `.specsfy/changelog.json` and releases;
  * - 0041 timeline and trace map (computed on every read, no file);
  * - 0042 `.specsfy/findings.json`, `.specsfy/hermes.json` and the Hermes agents;
@@ -102,6 +102,8 @@ export interface PhaseChange {
 /** `.specsfy/project.json` as stored on disk. */
 export interface ProjectFile {
   schema: "specsfy.project/1";
+  /** Display name set by `project init --name`; the folder name is used when absent. */
+  name?: string | null;
   flow: Flow;
   phase: Phase;
   origin: Origin;
@@ -136,6 +138,7 @@ export interface PhaseRequirement {
 
 /** `GET /project`. */
 export interface ProjectSummary {
+  /** `name` of `project.json`, else the folder name. */
   name: string;
   root: string;
   /** Specsfy version serving the project. */
@@ -299,7 +302,7 @@ export interface SpecDetail extends SpecSummary {
   markdown: string;
   etag: string;
   taskList: Task[];
-  /** Review tasks of section "15. Comentários e revisão" (spec 0039). */
+  /** Review tasks of section "Comentários e revisão" (spec 0039). */
   reviewTasks: ReviewTask[];
   stages: Record<Stage, { time: TimeEntry[]; seconds: number }>;
   reviews: Review[];
@@ -747,7 +750,7 @@ export interface CommentPatchRequest {
 /* Storybook (spec 0034)                                                      */
 /* -------------------------------------------------------------------------- */
 
-export type ApprovalState = "approved" | "pending" | "stale" | "missing-story";
+export type ApprovalState = "approved" | "pending" | "stale" | "revoked" | "missing-story";
 
 /** One component of the Storybook scan. */
 export interface StorybookComponent {
@@ -760,6 +763,9 @@ export interface StorybookComponent {
   hash: string | null;
   approvedAt: IsoDate | null;
   approvedBy: string | null;
+  /** When and by whom the approval was revoked (`state: "revoked"`), until a new approval. */
+  revokedAt: IsoDate | null;
+  revokedBy: string | null;
   spec: string | null;
   state: ApprovalState;
   /** Storybook story id, for the frame (`?path=/story/<id>`). */
@@ -1201,6 +1207,12 @@ export interface MigrationSpecEntry extends MigrationEntry {
  */
 export interface MigrationView {
   needed: boolean;
+  /**
+   * `true` only for a v1 project (no `.specsfy/project.json` and specs
+   * without `spec.json`). A native v2 project with something to complete has
+   * `needed` without `v1` and the panel does not call it "version 1".
+   */
+  v1: boolean;
   flow: Flow;
   /** Command to review the plan, such as `specsfy migrate v2 --check`. */
   command: string;

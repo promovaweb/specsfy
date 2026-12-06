@@ -322,7 +322,7 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
    `--paths` quando a cópia não tiver Git;
 7. `specsfy-documentator` com `specsfy docs build --project <raiz> --check`
    aprovado;
-8. nenhuma tarefa de revisão `R` aberta na seção `15. Comentários e
+8. nenhuma tarefa de revisão `R` aberta na seção `Comentários e
    revisão`: `specsfy tasks delivery <spec>` sem `--preview` e
    `specsfy gate evidence <spec> --delivery` reprovam enquanto houver uma.
    Trate-as com a skill `specsfy-update-spec` ou, no mockup, com a

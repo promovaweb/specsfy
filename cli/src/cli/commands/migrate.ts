@@ -63,11 +63,11 @@ export const migrateV2Def: NativeProjectCommandDef = {
   tool: "migrate_v2",
   description: "Migrate a v1 project to v2: project.json, agents.json, spec.json of every spec, changelog, versions and the MCP of the four agents.",
   longDescription:
-    "Shows the plan and asks for confirmation; --yes skips it. --check only shows the plan and exits with 10 when something would change, 0 when the project is migrated. " +
+    "Shows the plan and asks for confirmation; --yes skips it. Without a terminal and without --yes it prints the plan and exits with 2, asking for --yes or --check. --check only shows the plan and exits with 10 when something would change, 0 when the project is migrated. " +
     "It runs as many times as needed: a second run changes nothing. Nothing is deleted and spec.md is not rewritten, except for the phases block of open specs in the mockup-first flow. " +
     "A failure restores every file the run wrote. The MCP tool writes only with yes: true; with check: true it only reads.",
   effect: "write",
-  exitCodes: [ExitCode.GATE_FAILED, ExitCode.NOT_FOUND, ExitCode.INTERRUPTED],
+  exitCodes: [ExitCode.GATE_FAILED, ExitCode.NOT_FOUND, ExitCode.USAGE, ExitCode.INTERRUPTED],
   params: [
     { name: "flow", kind: "option", values: FLOWS, placeholder: "flow", description: "Flow of the new .specsfy/project.json (default classic). A project.json already present keeps its flow." },
     { name: "time-from-git", kind: "flag", description: "Suggest one time entry per completed task from the Git commits (source suggested)." },
@@ -105,6 +105,9 @@ export const migrateV2Command: Command = {
     const plan = await planMigration(project, { flow: ctx.options.flow, timeFromGit: ctx.options["time-from-git"] === true });
     if (!plan.needed) return { data: { ...publicPlan(plan), applied: false, written: [] }, text: () => migrationPlanText(plan) };
     ctx.stderr(migrationPlanText(plan));
+    if (!process.stdin.isTTY) {
+      throw error.usage(`No terminal to confirm the migration. Pass --yes to apply it ("${bin} migrate v2 --yes") or --check to only see the plan.`, { needed: true, totals: plan.totals });
+    }
     if (!(await confirm("Apply the migration?", false))) throw error.interrupted("Migration cancelled. Pass --yes to confirm without a terminal, or --check to only see the plan.");
     return base.run!({ ...ctx, options: { ...ctx.options, yes: true } });
   },

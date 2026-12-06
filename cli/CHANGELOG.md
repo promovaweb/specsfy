@@ -236,6 +236,85 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   pendente no `install`, no `update` (o `--check` sai com 10) e no
   `doctor --project` (check `claude-skills`), para as skills base, os
   especialistas instalados, o Designfy e o MVPfy.
+- `migrate v2` num projeto nativo da v2: o `spec.json` gravado por
+  `specs new`, `transition` e `tasks status` deixa de aparecer como
+  `update`; registro ausente segue o `spec.md` e papéis, etapas, links e
+  versão contam como iguais. O plano ganha `v1`, critério único da rota
+  `/migration` (campo `v1` no contrato), do painel, da TUI e do `doctor`.
+  Sem terminal e sem `--yes`, sai com 2 e pede `--yes` ou `--check`, em vez
+  do 130 sem mensagem.
+- Nome do comando no MCP: a entrada dos quatro agentes usa a key nova
+  `mcp.command`, senão o command que cada arquivo já tem, senão o nome com
+  que o binário foi chamado (`specsfy2`); `install`, `update` e
+  `migrate v2` não trocam mais um nome ajustado, e o conselho `agy-mcp` usa
+  o mesmo nome.
+- `install --specialist` sem `--latest`: skill do inventário ausente na
+  fonte explica a tag e sugere `--latest`; especialista que entra como
+  requisito de outro sai em `data.required` e num aviso no stderr.
+- Settings do projeto: `config list|get|set|unset --project <dir>` usam
+  `.specsfy/settings.json`, que vence o arquivo do usuário; o
+  `time.timezone` do projeto vale para a folha de ponto, o painel e a TUI.
+- Tempo da tarefa `R`: `comments set` e `feedback set` fecham a entrada
+  aberta da tarefa de revisão, e `tasks status ... done` numa tarefa já
+  `done` com entrada aberta também fecha.
+- Seção de revisão: `comments add` e `feedback add` criam
+  `Comentários e revisão` com o número livre seguinte (19 no template), no
+  fim da spec, sem repetir o 15 de `Ordem de execução`; a leitura aceita
+  qualquer número, inclusive o `15.` das specs antigas.
+- Mockup e Storybook pela rede: os comandos padrão passam `--host {host}`
+  (`serve.host`, que agora também é lido do projeto), o kit do mockup e o
+  `.storybook/main.ts` gerado aceitam o nome da máquina e a key nova
+  `serve.allowedHosts`, e com `0.0.0.0` aceitam qualquer nome, então a
+  tailnet não recebe mais 403.
+- `storybook revoke` grava o estado `revoked`, com `revokedAt` e
+  `revokedBy` (option `--by`), até nova aprovação; `GET /storybook`
+  (estado e totais `revoked`), o painel (filtro Revogados), a TUI e o
+  `gate storybook` mostram.
+- `mockup approve --spec 0001,0002` aprova uma rodada do mockup sem
+  depender das tarefas de interface de specs fora dela, grava
+  `mockup.rounds` e `mockup.specs` e, na fase `mockup`, move o projeto para
+  `backend`.
+- `gate tasks` na fase `mockup` aceita tarefa de servidor sob
+  `#### Fase de servidor` e só reprova a que está misturada na fase de
+  interface; o `gate interface` só exige a anotação do especialista de
+  componentes em tarefa que cria ou altera tela ou componente.
+- `gate spec` numa spec Draft com o Definition Gate em Passed diz que o
+  Status precisa sair de Draft e cita `specs transition <spec> defined`.
+- `verify` aceita na coluna Evidência os equivalentes em português
+  (`Aprovado`, `Aprovada`, `Passou`) e explica o formato esperado quando
+  falta; o especialista sugerido segue a stack do projeto
+  (`laravel-go` em Go, `laravel-rust` em Rust), e um caminho de módulo como
+  `go.laravel.com/db/sqlite` no STACK.md não declara mais o Laravel PHP.
+- `release plan` não sugere mais major para item `removed` sem
+  `--breaking` (pede minor), e `release cut --tag` faz o commit
+  `release: <versão>` só com o arquivo de versão, o changelog e os
+  `spec.json` antes de criar a tag, então a tag carrega a versão e o
+  changelog.
+- `timeline` (CLI, painel e TUI) não repete mais o ID da tarefa nos eventos
+  `task.done`, `task.active` e `review.open`.
+- `herdr layout --apply` fora do Herdr, ou com o `hc`/`herdr` sem resposta,
+  avisa, sai com 11 (`SERVER_UNAVAILABLE`) e grava `.specsfy/herdr.json`
+  mesmo assim; `herdr show` sem estado gravado não mostra mais a hora de
+  sincronização inventada.
+- `doctor` cita o modo encontrado e o esperado da pasta de dados, com o
+  `chmod 700` que resolve, em vez de "Unreadable, invalid or incorrectly
+  configured".
+- `context stack` detecta Inertia, Tailwind CSS, Vite, Vite Plus,
+  Storybook, Faker e, no Laravel for Go, o driver do banco; `context
+  database` lê as migrations Go (`schema.Create`/`schema.Table`) e o banco de
+  `DATABASE_URL`; o Evidence Contract reconhece `go run . migrate`,
+  `laravel migrate` e `cargo run -- migrate`, com os `migrate:status`
+  correspondentes.
+- Títulos de spec aparecem sem o prefixo do template
+  `Especificação integrada: ` no painel (listas, quadro, linha do tempo,
+  comentários e cabeçalho), na TUI e na CLI; o arquivo não muda.
+- A Folha de ponto do painel mostra rótulos em português em vez das chaves
+  cruas: `0001 <título> · Etapa: especificar` e `Projeto: mockup` (etapas
+  especificar, validar, tarefas, implementar, revisão e entrega; projeto MVP,
+  setup, mockup e geral).
+- `project init --name` grava o nome do projeto em `project.json`; `project
+  show`, a Visão geral e o menu do painel usam esse nome, com a pasta como
+  padrão.
 
 ## [0.42.2] - 2026-12-03
 

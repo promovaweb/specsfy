@@ -96,18 +96,20 @@ export const mockupCheckDef: NativeProjectCommandDef = {
 export const mockupApproveDef: NativeProjectCommandDef = {
   name: "approve",
   tool: "mockup_approve",
-  description: "Record the approval of the mockup in .specsfy/project.json (mockup.approvedAt).",
-  longDescription: "Refused (exit 10) while a suggestion is open or planned, an interface task is open or a component lacks an approved story. The approval is a condition of the move from the mockup phase to backend.",
+  description: "Record the approval of the mockup, or of one round with --spec, in .specsfy/project.json (mockup.approvedAt, rounds and specs).",
+  longDescription: "Refused (exit 10) while a suggestion is open or planned, an interface task is open or a component lacks an approved story. With --spec only the suggestions, interface tasks and components of those specs count, so a later round does not block this one; the approved specs go to mockup.specs and the round to mockup.rounds. In the mockup phase the approval moves the project to backend.",
   effect: "write",
   exitCodes: [ExitCode.GATE_FAILED],
   params: [
     { name: "by", kind: "option", placeholder: "name", description: "Who approves. Defaults to the running agent." },
     { name: "note", kind: "option", placeholder: "text", description: "Note recorded with the approval." },
+    { name: "spec", kind: "option", placeholder: "specs", description: "Specs of the round, separated by commas (0001,0002). Without it the whole mockup is checked." },
   ],
-  examples: [`${bin} mockup approve --by luiz --note "Aprovado na reunião"`],
+  examples: [`${bin} mockup approve --by luiz --note "Aprovado na reunião"`, `${bin} mockup approve --spec 0001,0002,0003 --by luiz --note "Rodada 1"`],
   async execute(project, values) {
-    const data = await approveMockup(project, { by: values.by as string | undefined, note: values.note as string | undefined });
-    return { data: { ...data }, text: () => `Mockup approved at ${data.approvedAt} by ${data.approvedBy}.` };
+    const specs = typeof values.spec === "string" ? [values.spec] : Array.isArray(values.spec) ? values.spec.map(String) : [];
+    const data = await approveMockup(project, { by: values.by as string | undefined, note: values.note as string | undefined, specs });
+    return { data: { ...data }, text: () => `Mockup approved at ${data.approvedAt} by ${data.approvedBy}${data.specs.length ? ` (specs ${data.specs.join(", ")})` : ""}.${data.phase === "backend" ? " Phase: backend." : ""}` };
   },
 };
 
@@ -177,7 +179,7 @@ export const feedbackAddDef: NativeProjectCommandDef = {
   tool: "feedback_add",
   description: "Record a mockup suggestion; the floating bar calls it, and so can a person or agent.",
   longDescription:
-    "The spec comes from --spec or from the route in mockup/routes.json. With a spec the suggestion goes to its feedback.json and gets the review task R<n> in 15. Comentários e revisão; without one it goes to .specsfy/feedback.json. " +
+    "The spec comes from --spec or from the route in mockup/routes.json. With a spec the suggestion goes to its feedback.json and gets the review task R<n> in Comentários e revisão; without one it goes to .specsfy/feedback.json. " +
     "--payload takes the JSON sent by the bar (variant, viewport, target, url); the explicit options win.",
   effect: "write",
   exitCodes: [ExitCode.NOT_FOUND],

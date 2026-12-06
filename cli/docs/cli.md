@@ -173,8 +173,8 @@ vem de `--model` ou de `SPECSFY_MODEL`.
 
 | Command | Função | Options principais |
 | --- | --- | --- |
-| `project init` | Cria `.specsfy/project.json` com fluxo, origem e stack. O `mockup-first` começa em `mvp` (ou `specification` com `--mvp skipped`). | `--flow classic\|mockup-first`, `--backend laravel-php\|laravel-go\|laravel-rust`, `--origin new\|existing`, `--mvp interview\|code\|skipped`, `--project <dir>` |
-| `project show` | Mostra fluxo, fase, stack e as condições da próxima fase. | `--project <dir>` |
+| `project init` | Cria `.specsfy/project.json` com fluxo, origem e stack. O `mockup-first` começa em `mvp` (ou `specification` com `--mvp skipped`). | `--flow classic\|mockup-first`, `--backend laravel-php\|laravel-go\|laravel-rust`, `--origin new\|existing`, `--mvp interview\|code\|skipped`, `--name <name>`, `--project <dir>` |
+| `project show` | Mostra nome, fluxo, fase, stack e as condições da próxima fase. O nome vem do campo `name` do `project.json` (gravado por `project init --name`) ou, sem ele, da pasta; `nameSource` diz qual. | `--project <dir>` |
 | `project phase` | Muda a fase quando as condições passam; `--force` registra a exceção com o motivo no `history`. | `<phase>`, `--force`, `--reason <text>`, `--project <dir>` |
 | `tasks status` | Troca o status da tarefa (`T`) ou da tarefa de revisão (`R`): `open`, `in_progress`, `done`, `error`. | `<spec>`, `<task>`, `<status>`, `--flag <text>`, `--parallel`, `--no-time`, `--dismiss <reason>`, `--agent <agent>`, `--model <model>`, `--project <dir>` |
 | `tasks flag` | Grava (ou com `--clear` remove) a flag da tarefa, de até 160 caracteres. | `<spec>`, `<task>`, `--text <text>`, `--clear`, `--project <dir>` |
@@ -262,7 +262,9 @@ Uma entrada é `{ id, start, end, agent, model, role, source, note }`, com
 fora de spec fica em `.specsfy/time.json` com `scope`. Abrir uma entrada
 fecha a entrada aberta do mesmo agente em outro alvo, com aviso. Com
 `time.autoTrack`, `tasks status ... in_progress` abre a entrada e `done` ou
-`error` fecha, salvo com `--no-time`.
+`error` fecha, salvo com `--no-time`; `done` numa tarefa que já estava
+`done` também fecha a entrada que ficou aberta. Fechar a tarefa de revisão
+`R` por `comments set` ou `feedback set` fecha a entrada aberta dela.
 
 `time gaps` sugere o fim de cada entrada aberta, nesta ordem: o próximo
 commit do Git que toca a pasta da spec ou cita a tarefa, a última
@@ -305,7 +307,9 @@ a citação original. Estados: `open`, `planned`, `applied` e `dismissed`;
 `applied` e `dismissed` exigem `--resolution`.
 
 Todo comentário de spec cria, no mesmo momento, uma tarefa de revisão na
-seção `15. Comentários e revisão` (criada no fim do `spec.md` quando falta):
+seção `Comentários e revisão` (criada no fim do `spec.md` quando falta, com o
+número livre seguinte ao da última seção, `19.` no template; specs antigas com
+`15. Comentários e revisão` continuam lidas):
 `- [ ] R001 [comentário c-…] texto`. A tarefa segue o comentário (`open` é
 `[ ]`, `planned` é `[~]`, `applied` é `[x]`, `dismissed` é `[x]` com
 `(descartado: motivo)`) e o contrário também: `tasks status` numa tarefa
@@ -379,8 +383,10 @@ futuro. A página de conceito é [releases.md](releases.md) (specs 0040 e
 | `timeline` | Linha do tempo em `done`, `now` e `next`, com o resumo "você está aqui". | `--zone <zone>`, `--milestone <id>`, `--release <version>`, `--project <dir>` |
 | `trace map` | Cadeia MVP → backlog → spec → tarefas → versão e os elos soltos; `--check` sai com 10 quando há elo solto. | `--check`, `--project <dir>` |
 
-A versão sugerida é major com item `removed`, item `breaking` ou spec com
-`breaking: true`; minor com item `added`; patch nos demais. O arquivo de
+A versão sugerida é major com item `breaking` ou spec com
+`breaking: true`; minor com item `added` ou `removed`; patch nos demais. Com
+`--tag`, o `release cut` faz o commit `release: <versão>` com os arquivos do
+corte antes de criar a tag. O arquivo de
 versão vem do `versionFile` do `changelog.json`, da setting
 `release.versionFile` ou do primeiro que existir entre `composer.json`,
 `package.json`, `Cargo.toml` e `VERSION`.
@@ -401,7 +407,7 @@ componente e da story. A página de conceito é [mockup.md](mockup.md) (specs
 | `mockup init` | Grava o kit em `.specsfy/run/mockup/`, cria `mockup/` e o que falta em `resources/js/` e acrescenta as dependências ao `package.json`. Não instala nada. | `--dry-run`, `--project <dir>` |
 | `mockup routes` | Lista as rotas com página, dados, variações, spec e ações. | `[spec]`, `--project <dir>` |
 | `mockup check` | Valida `mockup/routes.json` (sai com 10 quando reprova). | `--project <dir>` |
-| `mockup approve` | Registra a aprovação do mockup no `project.json`; recusa com sugestão aberta, tarefa de interface aberta ou componente sem aprovação. | `--by <name>`, `--note <text>`, `--project <dir>` |
+| `mockup approve` | Registra a aprovação do mockup no `project.json`; recusa com sugestão aberta, tarefa de interface aberta ou componente sem aprovação. Com `--spec`, aprova uma rodada só com as specs citadas e grava `mockup.rounds` e `mockup.specs`; na fase `mockup`, move o projeto para `backend`. | `--spec <specs>`, `--by <name>`, `--note <text>`, `--project <dir>` |
 | `feedback list` | Lista as sugestões. | `[spec]`, `--status open\|planned\|applied\|dismissed`, `--route <path>`, `--project <dir>` |
 | `feedback show` | Mostra uma sugestão. | `<id>`, `--project <dir>` |
 | `feedback add` | Grava uma sugestão e a tarefa `R`; a barra do mockup usa este command. | `--route <path>`, `--text <text>`, `--kind <kind>`, `--spec <spec>`, `--variant <name>`, `--viewport <name>`, `--payload <json>`, `--author <name>`, `--project <dir>` |
@@ -466,7 +472,7 @@ arquivos se comporta como antes. A página de conceito é
 | `findings dismiss` | Descarta com o motivo. | `<id>`, `--resolution <motivo>`, `--project <dir>` |
 | `findings resolve` | Marca como resolvido. | `<id>`, `--resolution`, `--project <dir>` |
 | `herdr` | Grupo do padrão de abas do projeto no Herdr. | — |
-| `herdr layout` | Mostra o padrão de abas; `--apply` abre só as que faltam no espaço atual. | `--apply`, `--project <dir>` |
+| `herdr layout` | Mostra o padrão de abas; `--apply` abre só as que faltam no espaço atual e, fora do Herdr ou sem resposta do `hc`/`herdr`, grava o arquivo de layout, avisa e sai com 11. | `--apply`, `--project <dir>` |
 | `herdr sync` | Lê as abas no Herdr e grava `.specsfy/run/herdr.json`. | `--project <dir>` |
 | `herdr show` | Mostra o estado gravado, sem chamar o Herdr. | `--project <dir>` |
 
@@ -538,8 +544,16 @@ migrado, o plano só tem `current` e nada é gravado.
 
 `--check` só mostra o plano e sai com 10 quando há algo a criar ou
 atualizar, e com 0 quando o projeto já está migrado. Sem terminal
-interativo, passe `--yes`; sem ele a operação é cancelada com exit code
-130. Pasta sem `specs/` nem `.specsfy/` sai com 6. Em `--json`, `data`
+interativo e sem `--yes`, o command imprime o plano no stderr e sai com 2,
+com a mensagem que pede `--yes` ou `--check`; recusar a confirmação num
+terminal sai com 130. Num projeto nativo da v2 (com `project.json`), o
+`spec.json` gravado pelos próprios commands (`specs new`, `transition`,
+`tasks status`) conta como `current`: registro de tarefa ausente segue o
+marcador do `spec.md`, e papéis, etapas, links e versão são lidos do
+`spec.md`, então só um registro que contradiz o marcador pede `update`. O
+`data.v1` vale `true` só sem `project.json` e com spec sem `spec.json`; é
+esse o critério da rota `/migration`, do painel, da TUI e do `doctor`.
+Pasta sem `specs/` nem `.specsfy/` sai com 6. Em `--json`, `data`
 traz `project`, `agents`, `specs`, `changelog`, `releases`, `mcp`,
 `skills`, `warnings`, `totals` e `needed`; depois de aplicar, também
 `applied`, `written` e `remaining`.
@@ -564,7 +578,7 @@ aparecem quando o projeto usa os arquivos da v2.
 | `gate tasks` | Valida as tarefas da seção 14: contrato, dependências, cobertura dos IDs e migrations. | `<spec>`, `--allow-draft`, `--project <dir>` |
 | `gate interface` | Valida a fase de interface das tarefas de uma spec com interface para pessoas. | `<spec>`, `--project <dir>` |
 | `gate trace` | Confere a rastreabilidade entre os IDs da spec e os marcadores dos testes. | `<spec>`, `--kinds <kinds>`, `--full-chain`, `--minimum-tests <n>`, `--project <dir>` |
-| `gate acceptance` | Confere se cada item de aceite (AC) tem um resultado aprovado. | `<spec>`, `--attestation <file>`, `--project <dir>` |
+| `gate acceptance` | Confere se cada item de aceite (AC) tem um resultado aprovado: a coluna Evidência da seção 12 traz `Passed` ou começa por `Aprovado`, `Aprovada` ou `Passou`; quando falta, `hints` explica o formato. | `<spec>`, `--attestation <file>`, `--project <dir>` |
 | `gate evidence` | Confere as provas materiais das tarefas no Evidence Contract 1. | `<spec>`, `--delivery`, `--task <id>`, `--attestation <file>`, `--project <dir>` |
 | `gate findings` | Valida os achados de produto, arquitetura e segurança registrados na spec. | `<spec>`, `--project <dir>` |
 | `gate database` | Confere que os testes usam um banco separado e que um comando não apaga dados. | `--command <command>`, `--project <dir>` |
@@ -593,8 +607,12 @@ avisos vão para stderr. Com `--json`, aparecem em `data.warnings` com
 `severity: "warning"`, `kind`, `message` e, para avisos de uma spec, `spec`,
 `name`, o modo quando houver e `signals` com as evidências. A stack é calculada uma vez por
 execução. Se a detecção falhar, o aviso `stack-detection-failed` informa que a
-análise continua com as declarações disponíveis em `.specsfy/STACK.md`. O
-resultado dos gates, o código de saída e o arquivo de atestação seguem a
+análise continua com as declarações disponíveis em `.specsfy/STACK.md`. Um
+sinal do especialista `laravel` num projeto Laravel for Go ou Laravel for
+Rust aparece como `specsfy-specialist-laravel-go` ou
+`specsfy-specialist-laravel-rust`, o especialista que a stack usa; um caminho
+de módulo como `go.laravel.com/db/sqlite` no STACK.md não declara o Laravel
+PHP. O resultado dos gates, o código de saída e o arquivo de atestação seguem a
 política de verificação.
 
 ### Contexto
@@ -605,9 +623,9 @@ política de verificação.
 | `context inspect` | Resume as fontes relevantes por grupo: instruções, manifests, rotas, persistência e testes. | `--project <dir>` |
 | `context interface` | Resume a stack de interface e as rotas e componentes atuais. | `--project <dir>` |
 | `context monitor` | Aponta os documentos de contexto que precisam de revisão para os arquivos alterados. | `--check`, `--paths <paths>`, `--acknowledge-project-no-change`, `--acknowledge-rules-no-change`, `--project <dir>` |
-| `context stack` | Atualiza o bloco de stack detectada em `.specsfy/STACK.md`, preservando linhas e notas humanas. | `--project <dir>` |
+| `context stack` | Atualiza o bloco de stack detectada em `.specsfy/STACK.md`, preservando linhas e notas humanas. Detecta também Inertia, Tailwind CSS, Vite, Vite Plus, Storybook e Faker no `package.json` e, no Laravel for Go, o driver do banco importado (`go.laravel.com/db/<driver>`). | `--project <dir>` |
 | `context rule` | Acrescenta uma regra confirmada a uma seção de `.specsfy/RULES.md`. | `--section <title>`, `--rule <text>`, `--project <dir>` |
-| `context database` | Atualiza o bloco de estruturas detectadas em `.specsfy/DATABASE.md` a partir de migrations, SQL e schemas Prisma. | `--project <dir>` |
+| `context database` | Atualiza o bloco de estruturas detectadas em `.specsfy/DATABASE.md` a partir de migrations (Laravel PHP e Laravel for Go), SQL e schemas Prisma; o banco principal vem de `DB_CONNECTION` ou do esquema de `DATABASE_URL` no `.env.example`. | `--project <dir>` |
 | `context data` | Registra no mapa de dados uma informação confirmada em conversa, uma linha por nome. | `--name <text>`, `--purpose`, `--store`, `--format`, `--links`, `--access`, `--lifecycle`, `--sources`, `--project <dir>` |
 | `context usage` | Estima o tamanho do contexto de uma spec por seção ou ingere o uso de tokens medido em JSON. | `<spec>`, `--usage-json <file>`, `--compare <file>`, `--project <dir>` |
 
@@ -648,7 +666,9 @@ agente: `.mcp.json` (Claude Code), `.codex/config.toml` (Codex),
 `opencode.json` (OpenCode) e `.agents/plugins/specsfy/mcp_config.json` com
 `plugin.json` (Antigravity CLI). Só a entrada `specsfy` é escrita; os
 outros servidores e chaves ficam como estavam, e um JSON que não abre é
-deixado intacto. O `update --check` lista em `plan.files` os
+deixado intacto. O command da entrada segue `mcp.command`, depois o que o
+arquivo já tem, depois o nome com que o binário foi chamado ([mcp.md](mcp.md)).
+O `update --check` lista em `plan.files` os
 arquivos de agente que faltam ou divergem. As skills vão para
 `.agents/skills/` e `.claude/skills/`, para os quatro agentes
 (`skills.agents`, padrão `claude-code,codex,antigravity-cli,opencode`).
@@ -663,6 +683,11 @@ com o trecho pronto para colar ([mcp.md](mcp.md)).
 `upgrade` troca o binário em uso pela última release; `--check` apenas
 consulta a versão publicada. O grupo `skills` consulta o catálogo, detecta
 e instala especialistas, remove skills do Specsfy e atualiza o framework.
+Um especialista que entra só como requisito de outro aparece em
+`data.required` (`name` e `by`) e num aviso no stderr. Quando uma skill do
+inventário deste binário falta na fonte (a tag `v<versão>` ainda não existe
+no repositório e o ramo padrão foi usado, ou a tag é de uma linha mais
+antiga), o erro diz isso e sugere `--latest`.
 
 | Command | Função | Options principais |
 | --- | --- | --- |
@@ -759,7 +784,9 @@ verificação com `fail` sai com 3.
 dados com 0700, leitura de settings.json, origem da master key, decifragem do
 cofre, versão e plataforma. Cada linha usa ✓, ! ou ✗. Em JSON, `data` contém
 `{ checks, ok }`; cada check tem `name`, `status` e `detail`. Ausência de TTY
-ou de arquivos ainda não criados gera `warn`. Uma verificação com `fail`
+ou de arquivos ainda não criados gera `warn`. Com a pasta de dados noutro
+modo, o detalhe cita o modo encontrado, o esperado e o comando
+(`Mode 0775 found, 0700 expected: run chmod 700 <pasta>`). Uma verificação com `fail`
 produz exit code 3; as demais retornam 0. O diagnóstico não cria arquivos nem
 mostra segredos. Com `--project`, o check `inventory` compara os nomes do
 `skills-lock.json` com o inventário de skills do binário e avisa quando falta

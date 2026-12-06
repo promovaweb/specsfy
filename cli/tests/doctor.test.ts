@@ -30,8 +30,12 @@ test("fresh installation only warns; old Bun and loose permissions fail", () => 
   expect(data.ok).toBe(true);
   expect(data.checks.find((c) => c.name === "master-key")?.detail).toBe("none");
   expect(collectDoctorChecks({ version: "1.4.3", stdin: true, stdout: true }).ok).toBe(false);
-  chmodSync(dir, 0o755);
-  expect(collectDoctorChecks().checks.find((c) => c.name === "directory")?.status).toBe("fail");
+  chmodSync(dir, 0o775);
+  const directory = collectDoctorChecks().checks.find((c) => c.name === "directory");
+  expect(directory?.status).toBe("fail");
+  // The detail names the mode found, the mode expected and the fix.
+  expect(directory?.detail).toContain("Mode 0775 found, 0700 expected");
+  expect(directory?.detail).toContain("chmod 700");
 });
 test("corrupt settings and undecryptable vault fail without exposing content", async () => {
   setCredential("test.token", "private-token-value");

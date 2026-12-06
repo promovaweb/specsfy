@@ -50,6 +50,9 @@ export interface StorybookRecord {
   approvedAt: string | null;
   approvedBy: string | null;
   spec: string | null;
+  /** When and by whom the last approval was revoked; cleared by a new approval. */
+  revokedAt?: string | null;
+  revokedBy?: string | null;
   [key: string]: unknown;
 }
 
@@ -60,7 +63,7 @@ interface StorybookFile {
 }
 
 /** Approval state of a component. */
-export type ApprovalState = "approved" | "stale" | "pending" | "no-story";
+export type ApprovalState = "approved" | "stale" | "pending" | "revoked" | "no-story";
 
 /** One component as `scan` sees it. */
 export interface ComponentView {
@@ -76,6 +79,9 @@ export interface ComponentView {
   approval: ApprovalState;
   approvedAt: string | null;
   approvedBy: string | null;
+  /** Set when the approval was revoked (`storybook revoke`) and not given again. */
+  revokedAt: string | null;
+  revokedBy: string | null;
   spec: string | null;
 }
 
@@ -174,7 +180,7 @@ async function viewOf(root: string, component: string, records: Record<string, S
   const missing = storyContent ? (ui ? (stories.length ? [] : ["one story"]) : required.filter((name) => !stories.includes(name))) : [];
   const hash = storyContent ? componentHash(source, storyContent) : null;
   const record = records[component];
-  const approval: ApprovalState = !storyContent ? "no-story" : !record?.approvedAt ? "pending" : record.hash === hash ? "approved" : "stale";
+  const approval: ApprovalState = !storyContent ? "no-story" : !record?.approvedAt ? (record?.revokedAt ? "revoked" : "pending") : record.hash === hash ? "approved" : "stale";
   return {
     component,
     name: componentName(component),
@@ -188,6 +194,8 @@ async function viewOf(root: string, component: string, records: Record<string, S
     approval,
     approvedAt: record?.approvedAt ?? null,
     approvedBy: record?.approvedBy ?? null,
+    revokedAt: record?.approvedAt ? null : record?.revokedAt ?? null,
+    revokedBy: record?.approvedAt ? null : record?.revokedBy ?? null,
     spec: record?.spec ?? null,
   };
 }
@@ -227,20 +235,27 @@ export async function approveComponent(root: string, value: string, input: { by?
     hash: view.hash!,
     approvedAt: nowIso(),
     approvedBy: input.by?.trim() || currentAgent(),
+    revokedAt: null,
+    revokedBy: null,
     spec,
   };
   await writeJsonFile(loaded);
   return viewOf(root, component, loaded.data.components);
 }
 
-/** Removes the approval of a component (keeps the record of the spec link). */
-export async function revokeComponent(root: string, value: string): Promise<ComponentView> {
+/**
+ * Revokes the approval of a component: the state becomes `revoked`, with
+ * who revoked and when, until a new approval (keeps the spec link).
+ */
+export async function revokeComponent(root: string, value: string, input: { by?: string } = {}): Promise<ComponentView> {
   const component = await resolveComponent(root, value);
   const loaded = await readStorybookFile(root);
   const record = loaded.data.components[component];
   if (!record?.approvedAt) throw error.usage(`${component} has no approval to revoke.`);
   record.approvedAt = null;
   record.approvedBy = null;
+  record.revokedAt = nowIso();
+  record.revokedBy = input.by?.trim() || currentAgent();
   await writeJsonFile(loaded);
   return viewOf(root, component, loaded.data.components);
 }
@@ -333,7 +348,7 @@ export async function specComponents(root: string, specPath: string, views?: Com
 /** One failing reason of the Storybook gate. */
 export interface StorybookProblem {
   component: string;
-  reason: "no-story" | "missing-stories" | "not-approved" | "stale-approval";
+  reason: "no-story" | "missing-stories" | "not-approved" | "stale-approval" | "revoked";
   message: string;
 }
 
@@ -355,6 +370,7 @@ export function storybookProblems(components: readonly ComponentView[]): Storybo
     if (!view.hasStory) out.push({ component: view.component, reason: "no-story", message: `${view.component} has no story (${view.story}).` });
     else if (view.missing.length) out.push({ component: view.component, reason: "missing-stories", message: `${view.story} lacks ${view.missing.join(", ")}.` });
     if (view.hasStory && view.approval === "pending") out.push({ component: view.component, reason: "not-approved", message: `${view.component} has no approval.` });
+    if (view.hasStory && view.approval === "revoked") out.push({ component: view.component, reason: "revoked", message: `${view.component}: approval revoked by ${view.revokedBy} at ${view.revokedAt}; approve it again.` });
     if (view.approval === "stale") out.push({ component: view.component, reason: "stale-approval", message: `${view.component} changed after the approval of ${view.approvedAt}; approve it again.` });
   }
   return out;

@@ -11,10 +11,10 @@ export function statusOfMark(mark) {
 }
 
 /** Título da seção das tarefas de revisão (spec 0039), com ou sem o número. */
-export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:15\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
+export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:\d+\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
 
 /**
- * Lê as tarefas de revisão `R<n>` da seção `15. Comentários e revisão`,
+ * Lê as tarefas de revisão `R<n>` da seção `Comentários e revisão`,
  * fora de blocos cercados. Cada uma traz o status, a origem (comentário ou
  * sugestão) e o motivo do descarte quando a linha termina em
  * `(descartado: motivo)`. Spec sem a seção devolve lista vazia.

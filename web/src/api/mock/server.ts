@@ -541,7 +541,8 @@ export function createMockServer(options: MockServerOptions = {}) {
     const order = ["mvp", "specification", "mockup", "backend", "delivered"] as const;
     const nextPhase = order[order.indexOf(phase) + 1] ?? null;
     return {
-      name: state.name,
+      // `name` of project.json wins; the folder name is the fallback, as in the CLI.
+      name: state.project.name?.trim() || "agenda-clara",
       root: "/home/luiz/projetos/agenda-clara",
       version: "2.0.0-dev.3",
       file: state.project,
@@ -841,7 +842,7 @@ export function createMockServer(options: MockServerOptions = {}) {
     if (!unreleased?.items.length) return null;
     const [major, minor, patch] = (currentVersion() ?? "0.0.0").split(".").map(Number) as [number, number, number];
     const removed = unreleased.items.find((item) => item.type === "removed");
-    if (removed) return { version: `${major + 1}.0.0`, bump: "major", reason: `removed item (${removed.id})`, cause: "removed", item: removed.id };
+    if (removed) return { version: `${major}.${minor + 1}.0`, bump: "minor", reason: `removed item (${removed.id}); mark it --breaking for major`, cause: "removed", item: removed.id };
     const added = unreleased.items.find((item) => item.type === "added");
     if (added) return { version: `${major}.${minor + 1}.0`, bump: "minor", reason: `added item (${added.id})`, cause: "added", item: added.id };
     return { version: `${major}.${minor}.${patch + 1}`, bump: "patch", reason: "only changed, fixed or security items", cause: "patch", item: null };
@@ -1249,13 +1250,13 @@ export function createMockServer(options: MockServerOptions = {}) {
   });
   route("GET", "/storybook", () => ({
     components: state.storybook,
-    totals: { approved: 0, pending: 0, stale: 0, "missing-story": 0, ...Object.fromEntries(["approved", "pending", "stale", "missing-story"].map((key) => [key, state.storybook.filter((item) => item.state === key).length])) },
+    totals: { approved: 0, pending: 0, stale: 0, revoked: 0, "missing-story": 0, ...Object.fromEntries(["approved", "pending", "stale", "revoked", "missing-story"].map((key) => [key, state.storybook.filter((item) => item.state === key).length])) },
   }));
   route("POST", "/storybook/approve", (_, __, body) => {
     const component = state.storybook.find((item) => item.file === body?.file) ?? fail(404, "not_found", `Componente ${body?.file} não encontrado.`);
     if (!component.story) fail(412, "precondition_failed", `${component.name} ainda não tem story: rode specsfy storybook scaffold ${component.name}.`);
-    if (body.revoke) Object.assign(component, { state: "pending", approvedAt: null, approvedBy: null });
-    else Object.assign(component, { state: "approved", approvedAt: iso(), approvedBy: body.by ?? "luiz" });
+    if (body.revoke) Object.assign(component, { state: "revoked", approvedAt: null, approvedBy: null, revokedAt: iso(), revokedBy: body.by ?? "luiz" });
+    else Object.assign(component, { state: "approved", approvedAt: iso(), approvedBy: body.by ?? "luiz", revokedAt: null, revokedBy: null });
     state.files[".specsfy/storybook.json"] = { content: JSON.stringify({ schema: "specsfy.storybook/1", components: Object.fromEntries(state.storybook.filter((item) => item.approvedAt).map((item) => [item.file, { story: item.story, stories: item.stories, hash: item.hash, approvedAt: item.approvedAt, approvedBy: item.approvedBy, spec: item.spec }])) }, null, 2) + "\n", modifiedAt: iso() };
     emit("files.changed", { paths: [".specsfy/storybook.json"] });
     return component;
@@ -1343,7 +1344,7 @@ export function createMockServer(options: MockServerOptions = {}) {
       { path: ".specsfy/project.json", action, reason: state.v1 ? "classic flow, origin existing, backend laravel-php" : "already present (mockup-first flow); the flow is kept" },
       { path: ".specsfy/agents.json", action, reason: state.v1 ? "every role with claude-code, as agents init" : "already present" },
       { path: ".specsfy/changelog.json", action: "current", reason: "already present" },
-      { path: ".mcp.json", action: "current", reason: "specsfy MCP entry present" },
+      { path: ".mcp.json", action: state.migrationPending ? "update" : "current", reason: state.migrationPending ? "specsfy MCP entry" : "specsfy MCP entry present" },
     ];
     const specs: MigrationSpecEntry[] = state.specs.map((spec) => ({
       path: `specs/${spec.state}/${spec.slug}/spec.json`,
@@ -1356,7 +1357,7 @@ export function createMockServer(options: MockServerOptions = {}) {
     }));
     const totals = { create: 0, update: 0, current: 0, skip: 0 };
     for (const entry of [...files, ...specs]) totals[entry.action] += 1;
-    return { needed: state.v1, flow: state.project.flow, command: "specsfy migrate v2 --check", totals, files, specs, skills: [], warnings: [] };
+    return { needed: state.v1 || Boolean(state.migrationPending), v1: state.v1, flow: state.project.flow, command: "specsfy migrate v2 --check", totals, files, specs, skills: [], warnings: [] };
   };
   route("GET", "/migration", () => migrationView());
 

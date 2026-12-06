@@ -65,7 +65,7 @@ export async function setStatus(root: string, specPath: string, task: string, st
   await writeSpecFile(loaded);
 
   const time: { started: unknown; stopped: unknown; closed: ReturnType<typeof describeEntry>[] } = { started: null, stopped: null, closed: [] };
-  if (!options.noTime && timeSettings().autoTrack && next !== previous) {
+  if (!options.noTime && timeSettings(root).autoTrack && (next !== previous || next === "done" || next === "error")) {
     const target = await buildTarget(root, { specPath, task: entry.id });
     if (next === "in_progress") {
       const started = await startEntry(root, target, { agent, model: options.model });
@@ -119,7 +119,7 @@ export async function afterTaskCheck(root: string, specPath: string, task: strin
   record.status = status;
   record.updatedAt = nowIso();
   await writeSpecFile(loaded);
-  if (checked && was === "in_progress" && timeSettings().autoTrack) {
+  if (checked && was === "in_progress" && timeSettings(root).autoTrack) {
     await stopIfOpen(root, await buildTarget(root, { specPath, task }), currentAgent());
   }
 }

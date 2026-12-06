@@ -112,7 +112,12 @@ aba, com que agente, se a aba está ocupada e as abas extras do espaço.
 
 A superfície vem do ambiente: `HC_TERMINAL_ID` é o herdr-core (Herdr
 Desktop, comando `hc`) e `HERDR_ENV=1` é o Herdr TUI (`herdr`). Fora do Herdr,
-`layout --apply` e `sync` explicam isso, saem com zero e não gravam nada.
+`sync` explica isso, sai com zero e não grava nada. `layout --apply` fora do
+Herdr, ou quando `hc`/`herdr` não responde, grava `.specsfy/herdr.json` mesmo
+assim (para a próxima execução no Herdr usar), avisa em stderr e sai com 11
+(`SERVER_UNAVAILABLE`), com `unavailable: true` no JSON. `herdr show` antes do
+primeiro `sync` diz que não há estado gravado e não mostra hora de
+sincronização (`state.syncedAt` é `null`).
 
 `herdr layout --apply` abre só as abas que faltam no espaço atual: no
 Desktop, `hc run --bg --name <espaço>-<aba> --cwd <projeto>` com

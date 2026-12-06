@@ -66,7 +66,8 @@ export interface HerdrState {
   schema: string;
   surface: HerdrSurface;
   space: string;
-  syncedAt: string;
+  /** Time of the last `herdr sync`; `null` in `herdr show` before the first one. */
+  syncedAt: string | null;
   tabs: TabState[];
   /** Tabs of the space that are not in the layout. */
   extra: TabState[];
@@ -232,21 +233,29 @@ export interface LayoutResult {
   applied: boolean;
   opened: Array<{ name: string; ok: boolean; argv: string[]; message: string }>;
   message: string | null;
+  /** `--apply` could not reach Herdr (outside it, or `hc`/`herdr` failed): the CLI exits with SERVER_UNAVAILABLE. */
+  unavailable: boolean;
 }
 
 /**
  * Shows the layout; with `apply`, opens the tabs that are missing in the
  * current space and records `.specsfy/herdr.json` when it did not exist.
- * Outside Herdr it explains and writes nothing.
+ * When `apply` cannot reach Herdr (outside it, or `hc`/`herdr` failed) the
+ * layout file is still recorded, so the next run in Herdr uses it, and the
+ * result is marked `unavailable` with the reason in `message`.
  */
 export async function layoutCommand(root: string, options: { apply?: boolean } = {}): Promise<LayoutResult> {
   const loaded = await readLayout(root);
   const surface = detectSurface();
-  const base = { file: loaded.path, exists: loaded.exists, layout: loaded.data, surface, applied: false, opened: [] as LayoutResult["opened"] };
+  const base = { file: loaded.path, exists: loaded.exists, layout: loaded.data, surface, applied: false, opened: [] as LayoutResult["opened"], unavailable: false };
   if (!options.apply) return { ...base, message: surface === "none" ? OUTSIDE_MESSAGE : null };
-  if (surface === "none") return { ...base, message: OUTSIDE_MESSAGE };
+  const unavailable = async (reason: string): Promise<LayoutResult> => {
+    if (!loaded.exists) await writeJsonFile(loaded);
+    return { ...base, exists: true, unavailable: true, message: `${reason} The layout was recorded in ${loaded.path}; no tab was opened.` };
+  };
+  if (surface === "none") return unavailable(OUTSIDE_MESSAGE);
   const raw = await readRaw(surface, loaded.data.space);
-  if (raw.error) return { ...base, message: raw.error };
+  if (raw.error) return unavailable(`Herdr did not answer (${raw.error}).`);
   const opened: LayoutResult["opened"] = [];
   let desktopSpace: string | null = null;
   if (surface === "desktop") {
@@ -283,5 +292,7 @@ export async function showState(root: string): Promise<{ file: string; exists: b
   const layout = (await readLayout(root)).data;
   const surface = detectSurface();
   const loaded = await readJsonFile<HerdrState>(stateFilePath(root), HERDR_STATE_SCHEMA, () => stateFrom(layout, surface, { space: null, tabs: new Map(), error: null }));
-  return { file: loaded.path, exists: loaded.exists, surface, state: loaded.data };
+  // Without a recorded state nothing was synced: no sync time is made up.
+  const state = loaded.exists ? loaded.data : { ...loaded.data, syncedAt: null };
+  return { file: loaded.path, exists: loaded.exists, surface, state };
 }

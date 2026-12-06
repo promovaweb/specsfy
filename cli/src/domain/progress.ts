@@ -9,7 +9,7 @@
  * progress, `[x]` done and `[!]` error; checklist items keep `[ ]` and
  * `[x]`. When a `spec.json` sits next to the spec, an open marker whose JSON
  * status is `in_progress` or `error` counts with the JSON status. Spec 0039:
- * review tasks (`R<n>`) live in `15. Comentários e revisão` and count in a
+ * review tasks (`R<n>`) live in `Comentários e revisão` and count in a
  * separate `review` total, outside the checklist and the delivery percentage.
  */
 
@@ -28,7 +28,16 @@ const CHECKLIST_ITEM = /^\s*[-*+]\s*\[([ xX])\]\s+(.+?)\s*$/;
 const TASK_LINE = /^\s*[-*+]\s*\[([ xX~!])\]\s+(.+?)\s*$/;
 const REVIEW_ID = /^(?:\*\*|`)?R(\d+)\b/i;
 /** Heading of the review section (spec 0039), with or without the number. */
-export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:15\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
+/**
+ * Title of a spec for display: the H1 without the template prefix
+ * `Especificação integrada: ` (and the legacy `Spec:`), so lists, board,
+ * timeline, comments and headers show only the name. The file keeps its H1.
+ */
+export function shortSpecTitle(heading: string): string {
+  return heading.trim().replace(/^(?:Especifica[cç][aã]o integrada|Spec)\s*:\s*/iu, "").trim();
+}
+
+export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:\d+\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
 const TASK_ID = /^(?:\*\*|`)?T\d+\b/i;
 const CYCLE_ITEM = /^\*\*(PREP|EXECUTE|VERIFY|VISUAL|EVIDENCE|IMPROVE)\*\*:/;
 const GATE_NAMES = ["definition gate", "plan gate", "delivery gate"] as const;
@@ -254,7 +263,7 @@ async function parseSpec(path: string): Promise<SpecProgress> {
         inTasks = false;
       } else if (/^#{1,6}\s+\d+\./u.test(line)) inReview = false;
     }
-    if (line.startsWith("# ") && title === slug) title = line.slice(2).trim();
+    if (line.startsWith("# ") && title === slug) title = shortSpecTitle(line.slice(2)) || slug;
     const field = FIELD.exec(line) ?? TABLE_FIELD.exec(line);
     if (field?.[1] && field[2]) {
       fields.set(field[1].trim().toLowerCase(), field[2].trim());
@@ -547,7 +556,7 @@ export interface ReviewTaskRef {
   id: string;
 }
 
-/** A review task of `15. Comentários e revisão`. */
+/** A review task of the `Comentários e revisão` section (any number; `19.` in new specs, `15.` in older ones). */
 export interface ReviewTaskEntry {
   id: string;
   checked: boolean;
@@ -651,9 +660,30 @@ export function setTaskStatus(content: string, task: string, status: TaskStatus,
 }
 
 /**
- * Appends a review task line to `15. Comentários e revisão`, creating the
- * section at the end of the spec when it is missing. Returns the new content
- * and the task ID (`R001`, `R002`...).
+ * Number of a new review section: the next free number after the highest
+ * numbered heading of `level` outside fenced blocks. The template ends at
+ * `18. Definition of Done`, so a new section is `19. Comentários e revisão`,
+ * appended at the end where it keeps the order (`15. Ordem de execução`
+ * stays the only 15). Older specs with `15. Comentários e revisão` are read
+ * as before: the reader accepts any number.
+ */
+export function reviewSectionNumber(content: string, level: string): number {
+  let max = 0;
+  let fence = false;
+  for (const line of content.split("\n")) {
+    if (/^\s{0,3}(`{3,}|~{3,})/u.test(line)) { fence = !fence; continue; }
+    if (fence) continue;
+    const match = /^(#{1,6})[ \t]+(\d+)\./u.exec(line);
+    if (match && match[1] === level) max = Math.max(max, Number(match[2]));
+  }
+  return max + 1;
+}
+
+/**
+ * Appends a review task line to the `Comentários e revisão` section,
+ * creating it at the end of the spec when it is missing, numbered with
+ * `reviewSectionNumber`. Returns the new content and the task ID (`R001`,
+ * `R002`...).
  */
 export function appendReviewTask(content: string, label: string, text: string): { content: string; task: string; line: string } {
   const existing = parseReviewTasks(content);
@@ -664,7 +694,7 @@ export function appendReviewTask(content: string, label: string, text: string): 
   const sectionIndex = lines.findIndex((candidate) => REVIEW_SECTION.test(candidate.trimEnd()));
   if (sectionIndex < 0) {
     const level = /^(#{1,6})\s+14\.\s+Tarefas/mu.exec(content)?.[1] ?? "##";
-    return { content: `${lines.join("\n")}\n\n${level} 15. Comentários e revisão\n\n${line}\n`, task: id, line };
+    return { content: `${lines.join("\n")}\n\n${level} ${reviewSectionNumber(content, level)}. Comentários e revisão\n\n${line}\n`, task: id, line };
   }
   const level = REVIEW_SECTION.exec(lines[sectionIndex]!.trimEnd())![1]!.length;
   let end = lines.length;

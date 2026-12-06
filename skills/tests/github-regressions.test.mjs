@@ -356,3 +356,35 @@ test('monitor distingue baseline sem Git de lista explicitamente vazia', t => {
   assert.deepEqual(pending.changed_paths, ['composer.json']);
   assert.equal(pending.status, 'pending');
 });
+
+test('spec Draft com Definition Gate em Passed: a mensagem cita o Status e o command da transição', (t) => {
+  const root = temporary(t);
+  const source = readFileSync(join(skills,'examples/Spec.md'),'utf8').replace(/^\| Definition Gate \| \w+ \|$/m,'| Definition Gate | Passed |').replace(/^\| Status \| \w+ \|$/m,'| Status | Draft |');
+  const spec = put(root,'spec.md',source);
+  const result = run(script('specsfy-04-validate','validate_spec'),[spec,'--json'],root);
+  const errors = JSON.parse(result.stdout).errors;
+  assert.ok(errors.some(message=>message.includes('Status Draft') && message.includes('specs transition')),result.stdout);
+  assert.ok(!errors.includes('Definition Gate precisa estar Passed para validação estrita.'),result.stdout);
+});
+
+test('aceitação aceita os equivalentes em português e explica o formato quando falta', (t) => {
+  const root = temporary(t);
+  const table = (evidence) => put(root, 'specs/completed/0001-pt/spec.md', [
+    '#### AC-001 Cadastra', '', '#### AC-002 Lista', '',
+    '### 12. Plano de testes e rastreabilidade', '',
+    '| Requisito | Cenário BDD | Nível | Arquivo/comando esperado | Evidência |',
+    '| --- | --- | --- | --- | --- |',
+    `| FR-001 | AC-001 | Integração | \`go test ./...\` | ${evidence[0]} |`,
+    `| FR-001 | AC-002 | Integração | \`go test ./...\` | ${evidence[1]} |`, '',
+    '### 13. Validações', '',
+  ].join('\n'));
+  let spec = table(['Aprovado — `go test ./...` verde em 2026-12-06', '✓ Passou: `go test ./...`']);
+  let result = run(script('specsfy-06-implement', 'verify_acceptance'), [spec, root, '--json'], root);
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  spec = table(['Pending', 'Não passou']);
+  result = run(script('specsfy-06-implement', 'verify_acceptance'), [spec, root, '--json'], root);
+  assert.equal(result.status, 1);
+  const payload = JSON.parse(result.stdout);
+  assert.deepEqual(payload.missing, ['AC-001', 'AC-002']);
+  assert.ok(payload.hints.some((hint) => hint.includes('AC-001') && hint.includes('Passed')), result.stdout);
+});

@@ -6,12 +6,20 @@ import { parseGateTasks } from "./parse_tasks.mjs";
 
 const components = "specsfy-specialist-ui-components (components)";
 
+/**
+ * A tarefa cria ou altera componente: cita arquivo `.tsx`/`.jsx` ou, na fase
+ * de interface de uma stack React, fala de tela, página, componente,
+ * formulário, navegação, menu ou layout na linha ou no passo EXECUTE. Tarefa de dados da fase de interface
+ * (`mockup/data/*.ts`, fábricas do Faker) não cria componente e não exige a
+ * anotação de `ui-components`.
+ */
 function materializesReact(task, reactStack) {
   if (!task.tags.has("CODE") || task.tags.has("TEST") || task.tags.has("MIGRATION")) return false;
   const execute = task.checklist.find(({ key }) => key === "EXECUTE")?.text ?? "";
   const work = `${task.description} ${execute}`;
-  return /\.(?:jsx|tsx)\b|\b(?:telas?|páginas?|componentes?|formulários?) React\b/iu.test(work) ||
-    (reactStack && /^Fase de interface$/iu.test(task.subsection));
+  if (/\.(?:jsx|tsx)\b|\b(?:telas?|páginas?|componentes?|formulários?) React\b/iu.test(work)) return true;
+  return reactStack && /^Fase de interface$/iu.test(task.subsection) &&
+    /(?<![\p{L}])(?:telas?|páginas?|componentes?|formulários?|navegação|menus?|layouts?)(?![\p{L}])/iu.test(work);
 }
 
 const input = process.argv.slice(2).find((argument) => !argument.startsWith("--"));

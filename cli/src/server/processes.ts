@@ -20,7 +20,8 @@ import { appendFile, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { AppError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
-import { getPath, readSettings } from "../config/settings.ts";
+import { hostname } from "node:os";
+import { listSetting, settingFor } from "../config/project-settings.ts";
 import { readJsonFile, writeJsonFile, nowIso } from "../domain/v2/json-file.ts";
 import { mockupServerCommand, storybookServerCommand, writeMockupKit } from "../domain/v2/mockup.ts";
 import { readProjectFile } from "../domain/v2/project-file.ts";
@@ -108,10 +109,13 @@ export function preference(file: ServersFile, name: ServerName): ServerPreferenc
   return { ...found, port: Number.isInteger(port) && port > 0 ? port : DEFAULT_PORTS[name] };
 }
 
-/** Host of the servers: option, setting `serve.host`, `servers.json` `host`, then `0.0.0.0`. */
-export function serveHost(file: ServersFile, option?: unknown): string {
+/**
+ * Host of the servers: option, setting `serve.host` (the project one first
+ * when `root` is given), `servers.json` `host`, then `0.0.0.0`.
+ */
+export function serveHost(file: ServersFile, option?: unknown, root?: string): string {
   if (typeof option === "string" && option.trim()) return option.trim();
-  const setting = getPath(readSettings(), "serve.host");
+  const setting = settingFor("serve.host", root);
   if (typeof setting === "string" && setting.trim()) return setting.trim();
   return typeof file.host === "string" && file.host.trim() ? file.host.trim() : "0.0.0.0";
 }
@@ -171,8 +175,8 @@ export function isAlive(pid: number | null | undefined): boolean {
  * catalog (spec 0035).
  */
 export function defaultCommand(root: string, name: ServerName): string | null {
-  if (name === "mockup" && existsSync(join(root, "mockup", "routes.json"))) return mockupServerCommand("{port}").join(" ");
-  if (name === "storybook" && existsSync(join(root, ".storybook"))) return storybookServerCommand("{port}").join(" ");
+  if (name === "mockup" && existsSync(join(root, "mockup", "routes.json"))) return mockupServerCommand("{port}", "{host}").join(" ");
+  if (name === "storybook" && existsSync(join(root, ".storybook"))) return storybookServerCommand("{port}", "{host}").join(" ");
   if (name === "app") {
     const backend = projectBackend(root);
     return backend ? stackInfo(backend)?.command ?? null : null;
@@ -235,7 +239,7 @@ export interface ServersStatusOptions {
 export async function serversStatus(root: string, hostOption?: unknown, options: ServersStatusOptions = {}): Promise<ServersView> {
   const file = (await readServersFile(root)).data;
   const run = (await readRunFile(root)).data;
-  const host = serveHost(file, hostOption);
+  const host = serveHost(file, hostOption, root);
   const servers: ServerStatus[] = [];
   for (const name of SERVER_NAMES) servers.push(await statusOf(root, file, run, name, host, options.probe !== false));
   return { host, servers };
@@ -244,6 +248,18 @@ export async function serversStatus(root: string, hostOption?: unknown, options:
 /** Status of one server. */
 export async function serverStatus(root: string, name: ServerName, hostOption?: unknown): Promise<ServerStatus> {
   return (await serversStatus(root, hostOption)).servers.find((item) => item.name === name)!;
+}
+
+/**
+ * Host names the mockup and Storybook dev servers accept (Vite
+ * `allowedHosts`), passed to them in `SPECSFY_ALLOWED_HOSTS`: the machine
+ * name (short and full) plus `serve.allowedHosts`. With a wildcard host
+ * (`0.0.0.0`, `::`) the kit accepts every name, so a tailnet address never
+ * gets 403.
+ */
+export function allowedHosts(root: string): string[] {
+  const name = hostname();
+  return [...new Set([name, name.split(".")[0]!, ...listSetting(settingFor("serve.allowedHosts", root))].filter(Boolean))];
 }
 
 function substitute(command: string, port: number, host: string): string {
@@ -276,7 +292,7 @@ export interface StartOptions {
 export async function startServer(root: string, nameValue: unknown, options: StartOptions = {}): Promise<ServerStatus> {
   const name = assertServerName(nameValue);
   const file = (await readServersFile(root)).data;
-  const host = serveHost(file, options.host);
+  const host = serveHost(file, options.host, root);
   const current = await serverStatus(root, name, host);
   if (current.managed && (current.state === "running" || current.state === "starting")) return current;
   const pref = preference(file, name);
@@ -304,7 +320,7 @@ export async function startServer(root: string, nameValue: unknown, options: Sta
     cwd: root,
     detached: true,
     stdio: ["ignore", fd, fd],
-    env: { ...process.env, PORT: String(port), HOST: host, SPECSFY_SERVER: name, ...(bin ? { SPECSFY_BIN: bin } : {}) },
+    env: { ...process.env, PORT: String(port), HOST: host, SPECSFY_SERVER: name, SPECSFY_ALLOWED_HOSTS: allowedHosts(root).join(","), ...(bin ? { SPECSFY_BIN: bin } : {}) },
   });
   closeSync(fd);
   let exited = false;

@@ -192,7 +192,10 @@ function declaresAlias(row: ReturnType<typeof stackDeclarations>[number], alias:
     `${pattern}\\s*[:|(–-]\\s*(?:pendente|ausente|a confirmar|a instalar|nao (?:usad[ao]|adotad[ao]|instalad[ao]))\\b`,
     "u",
   );
-  return technology.test(row.technology) && !negative.test(row.line);
+  // Module paths and domains (go.laravel.com/db/sqlite) name a package, not
+  // the technology: "Laravel" inside one does not declare Laravel for PHP.
+  const named = row.technology.replace(/[\w-]+(?:\.[\w-]+)+\/[\w./-]*|[\w-]+(?:\.[\w-]+){2,}/gu, " ");
+  return technology.test(named) && !negative.test(row.line);
 }
 
 /** A matched catalog signal with its first affirmative occurrence. */
@@ -250,6 +253,15 @@ export async function projectStackSpecialists(project: string, catalog: Catalog)
   }
   return { stack, stackWarning };
 }
+
+/**
+ * Stack variants of a specialist: a signal of `laravel` in a Go project is
+ * reported as `laravel-go` (and `laravel-rust` in Rust), the specialist the
+ * stack actually uses.
+ */
+export const STACK_VARIANTS: Readonly<Record<string, readonly string[]>> = {
+  [`${SPECIALIST_PREFIX}laravel`]: [`${SPECIALIST_PREFIX}laravel-go`, `${SPECIALIST_PREFIX}laravel-rust`],
+};
 
 function affirmativeClauses(text: string): string[] {
   return fold(text.replace(/[`*]/gu, ""))
@@ -321,8 +333,10 @@ export function analyzeSpecSpecialists(markdown: string, catalog: Catalog, insta
     const modes = new Map<string, SpecialistSuggestion>();
     for (const trigger of entry.triggers) {
       const mode = modeKey(trigger.mode);
-      const declared = pairs.has(`${entry.name}/${mode}`);
-      if (stack && entry.stack && !stack.has(entry.name) && !declared) continue;
+      const variant = stack && entry.stack && !stack.has(entry.name) ? (STACK_VARIANTS[entry.name] ?? []).find((name) => stack.has(name)) : undefined;
+      const reported = variant ?? entry.name;
+      const declared = pairs.has(`${entry.name}/${mode}`) || (variant !== undefined && [...pairs].some((pair) => pair.startsWith(`${variant}/`)));
+      if (stack && entry.stack && !stack.has(entry.name) && !declared && !variant) continue;
       const patterns = trigger.keywords.flatMap((keyword) => {
         const pattern = keywordPattern(keyword);
         return pattern ? [new RegExp(pattern, "u")] : [];
@@ -335,16 +349,25 @@ export function analyzeSpecSpecialists(markdown: string, catalog: Catalog, insta
         if (!existing.signals.some(({ signal }) => signal === trigger.signal)) existing.signals.push(match);
       } else {
         modes.set(mode, {
-          name: entry.name,
-          ...(trigger.mode ? { mode: trigger.mode } : {}),
+          name: reported,
+          ...(trigger.mode && !variant ? { mode: trigger.mode } : {}),
           signal: trigger.signal,
           signals: [match],
           declared,
-          installed: installed.has(entry.name),
+          installed: installed.has(reported),
         });
       }
     }
     suggestions.push(...modes.values());
   }
-  return { names, suggestions };
+  // A signal reported under a stack variant gives way to a suggestion of the
+  // variant itself; two signals of the same variant become one.
+  const seen = new Set<string>();
+  const unique = suggestions.filter((item) => {
+    const key = `${item.name}/${item.mode ?? ""}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return { names, suggestions: unique.filter((item) => item.mode !== undefined || !unique.some((other) => other !== item && other.name === item.name)) };
 }

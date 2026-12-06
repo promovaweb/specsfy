@@ -21,7 +21,8 @@ com `--file`.
 ## A tarefa de revisão
 
 No mesmo momento, o Specsfy acrescenta ao fim da spec a seção
-`15. Comentários e revisão`, com uma linha por comentário:
+`Comentários e revisão`, com o número livre seguinte ao da última seção
+(`19.` no template), e uma linha por comentário:
 
 ```text
 - [ ] R001 [comentário c-20261206-150200-p9] O prazo de cancelamento é de 48 horas, não 24.
