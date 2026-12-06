@@ -141,7 +141,7 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 
 | Método e rota | Função |
 | --- | --- |
-| `GET /project` | Projeto, fluxo, fase, requisitos da próxima fase, progresso, tarefas ativas, tempo do dia e da semana, contadores de comentários e sugestões. |
+| `GET /project` | Projeto (`name` do `project.json` ou o nome da pasta), fluxo, fase, requisitos da próxima fase, progresso, tarefas ativas, tempo do dia e da semana, contadores de comentários e sugestões. |
 | `POST /project/phase` | Muda a fase (`phase`, `force`, `reason`), com a regra de `project phase`. |
 | `GET /specs` | Specs com estado, gates, totais por status, tempo e comentários abertos. |
 | `GET /specs/:id` | Spec com Markdown, `etag`, tarefas, tarefas de revisão, etapas, revisões e próximos estados. |
@@ -153,7 +153,7 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 | `GET /files?path=` | Lê um Markdown ou JSON editável, com `etag`. |
 | `PUT /files?path=` | Grava com o `etag` lido; arquivo novo usa `etag` vazio. |
 | `GET /tree` | Árvore dos arquivos editáveis. |
-| `GET /timesheet?from=&to=&group=` | Folha de ponto (spec 0028). |
+| `GET /timesheet?from=&to=&group=` | Folha de ponto (spec 0028). As chaves cruas (`0001/stage:specify`, `scope:mockup`) são traduzidas no painel: `0001 <título curto> · Etapa: especificar` e `Projeto: mockup` (etapas especificar, validar, tarefas, implementar, revisão, entrega; projeto MVP, setup, mockup, geral). |
 | `GET /time/gaps`, `POST /time/fix`, `POST /time/add` | Lacunas, correção e entrada retroativa. |
 | `GET /agents`, `PUT /agents` | Agentes por papel e exceções (spec 0029). |
 | `GET /comments?spec=&file=&status=` | Comentários; `status=detached` filtra os soltos (spec 0039). |

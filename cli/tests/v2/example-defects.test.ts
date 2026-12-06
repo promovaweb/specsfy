@@ -5,10 +5,11 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { hostname } from "node:os";
-import { dirname, join } from "node:path";
-import { appendReviewTask, parseReviewTasks } from "../../src/domain/progress.ts";
+import { basename, dirname, join } from "node:path";
+import { appendReviewTask, parseReviewTasks, scanSpecs, shortSpecTitle } from "../../src/domain/progress.ts";
 import { equivalentSpecJson, planMigration } from "../../src/domain/v2/migrate-v1.ts";
-import { initProject, serverTaskViolations } from "../../src/domain/v2/project-file.ts";
+import { initProject, serverTaskViolations, showProject } from "../../src/domain/v2/project-file.ts";
+import { projectSummary } from "../../src/server/views.ts";
 import { approveMockup } from "../../src/domain/v2/mockup.ts";
 import { setStatus } from "../../src/domain/v2/task-status.ts";
 import { timeSettings, timesheet } from "../../src/domain/v2/time.ts";
@@ -263,5 +264,25 @@ describe("mockup rounds and gates of the mockup phase (items 8, 9, 10)", () => {
       "### 15. Ordem de execução", "",
     ].join("\n");
     expect(serverTaskViolations(content).map((item) => item.task)).toEqual(["T002"]);
+  });
+});
+
+describe("panel additions: short spec title and project name", () => {
+  test("spec titles drop the template prefix for display; the file keeps its H1", async () => {
+    const path = join(project.root, "specs", "planned", "0009-agenda", "spec.md");
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, SPEC.replace("# 0007 Pedidos", "# Especificação integrada: Agenda do dia"));
+    const spec = (await scanSpecs(project.root)).find((item) => item.path === path);
+    expect(spec?.title).toBe("Agenda do dia");
+    expect(text(path)).toContain("# Especificação integrada: Agenda do dia");
+    expect(shortSpecTitle("Especificacao integrada:  Ficha")).toBe("Ficha");
+  });
+
+  test("project init --name records the name; project show and the panel use it, the folder is the default", async () => {
+    expect((await showProject(project.root)).name).toBe(basename(project.root));
+    await initProject(project.root, { flow: "mockup-first", mvp: "skipped", name: "  Clínica Bem-Estar " });
+    expect(json(join(project.root, ".specsfy", "project.json")).name).toBe("Clínica Bem-Estar");
+    expect(await showProject(project.root)).toMatchObject({ name: "Clínica Bem-Estar", nameSource: "project" });
+    expect((await projectSummary(project.root)).name).toBe("Clínica Bem-Estar");
   });
 });

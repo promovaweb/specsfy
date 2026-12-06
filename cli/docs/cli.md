@@ -173,8 +173,8 @@ vem de `--model` ou de `SPECSFY_MODEL`.
 
 | Command | Função | Options principais |
 | --- | --- | --- |
-| `project init` | Cria `.specsfy/project.json` com fluxo, origem e stack. O `mockup-first` começa em `mvp` (ou `specification` com `--mvp skipped`). | `--flow classic\|mockup-first`, `--backend laravel-php\|laravel-go\|laravel-rust`, `--origin new\|existing`, `--mvp interview\|code\|skipped`, `--project <dir>` |
-| `project show` | Mostra fluxo, fase, stack e as condições da próxima fase. | `--project <dir>` |
+| `project init` | Cria `.specsfy/project.json` com fluxo, origem e stack. O `mockup-first` começa em `mvp` (ou `specification` com `--mvp skipped`). | `--flow classic\|mockup-first`, `--backend laravel-php\|laravel-go\|laravel-rust`, `--origin new\|existing`, `--mvp interview\|code\|skipped`, `--name <name>`, `--project <dir>` |
+| `project show` | Mostra nome, fluxo, fase, stack e as condições da próxima fase. O nome vem do campo `name` do `project.json` (gravado por `project init --name`) ou, sem ele, da pasta; `nameSource` diz qual. | `--project <dir>` |
 | `project phase` | Muda a fase quando as condições passam; `--force` registra a exceção com o motivo no `history`. | `<phase>`, `--force`, `--reason <text>`, `--project <dir>` |
 | `tasks status` | Troca o status da tarefa (`T`) ou da tarefa de revisão (`R`): `open`, `in_progress`, `done`, `error`. | `<spec>`, `<task>`, `<status>`, `--flag <text>`, `--parallel`, `--no-time`, `--dismiss <reason>`, `--agent <agent>`, `--model <model>`, `--project <dir>` |
 | `tasks flag` | Grava (ou com `--clear` remove) a flag da tarefa, de até 160 caracteres. | `<spec>`, `<task>`, `--text <text>`, `--clear`, `--project <dir>` |

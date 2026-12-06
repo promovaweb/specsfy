@@ -17,6 +17,7 @@ const bin = manifest.bin;
 /** Text rendering of `project show`. */
 export function renderProject(view: ProjectView): string {
   const rows: Array<[string, string]> = [
+    ["Name", view.name + (view.nameSource === "folder" ? " (folder name)" : "")],
     ["Flow", view.flow + (view.exists ? "" : " (no .specsfy/project.json)")],
     ["Phase", view.phase ?? "none"],
   ];
@@ -48,11 +49,12 @@ export const projectInitDef: NativeProjectCommandDef = {
     { name: "backend", kind: "option", values: BACKENDS, placeholder: "stack", description: "Backend stack: laravel-php (default for mockup-first), laravel-go or laravel-rust." },
     { name: "origin", kind: "option", values: ORIGINS, placeholder: "origin", description: "new (default) or existing, for a system that already has code." },
     { name: "mvp", kind: "option", values: MVP_MODES, placeholder: "mode", description: "MVP stage: interview, code (from the existing code) or skipped." },
+    { name: "name", kind: "option", placeholder: "name", description: "Display name of the project in the panel and in project show. Defaults to the folder name." },
   ],
-  examples: [`${bin} project init --flow mockup-first --backend laravel-php`, `${bin} project init --origin existing --mvp code --json`],
+  examples: [`${bin} project init --flow mockup-first --backend laravel-php`, `${bin} project init --origin existing --mvp code --json`, `${bin} project init --name "Clínica Bem-Estar"`],
   async execute(project, values) {
     const data = await initProject(project, values);
-    return { data: { ...data }, text: `Created ${data.path}\tflow ${data.flow}\tphase ${data.phase ?? "none"}` };
+    return { data: { ...data }, text: `Created ${data.path}\tflow ${data.flow}\tphase ${data.phase ?? "none"}${data.name ? `\tname ${data.name}` : ""}` };
   },
 };
 

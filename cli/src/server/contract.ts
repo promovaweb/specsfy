@@ -102,6 +102,8 @@ export interface PhaseChange {
 /** `.specsfy/project.json` as stored on disk. */
 export interface ProjectFile {
   schema: "specsfy.project/1";
+  /** Display name set by `project init --name`; the folder name is used when absent. */
+  name?: string | null;
   flow: Flow;
   phase: Phase;
   origin: Origin;
@@ -136,6 +138,7 @@ export interface PhaseRequirement {
 
 /** `GET /project`. */
 export interface ProjectSummary {
+  /** `name` of `project.json`, else the folder name. */
   name: string;
   root: string;
   /** Specsfy version serving the project. */

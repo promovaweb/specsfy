@@ -250,8 +250,34 @@ export function gapReason(suggestion: { source: keyof typeof GAP_SOURCE; capped:
   return GAP_SOURCE[suggestion.source] + (suggestion.capped && suggestion.source !== "max-hours" ? ", limitada ao teto de horas" : "");
 }
 
-/** Pt-BR label of a timesheet group key (day, week, spec, task, agent or role). */
-export function timesheetGroupLabel(group: string, key: string): string {
+/** Pt-BR names of the stages of a spec, as recorded in `stage:<stage>` time keys. */
+export const TIME_STAGE: Record<string, string> = {
+  specify: "especificar",
+  validate: "validar",
+  tasks: "tarefas",
+  implement: "implementar",
+  review: "revisão",
+  delivery: "entrega",
+};
+
+/** Pt-BR names of the project scopes, as recorded in `scope:<scope>` time keys. */
+export const TIME_SCOPE: Record<string, string> = { mvp: "MVP", setup: "setup", mockup: "mockup", project: "geral" };
+
+/** Spec by number and short title, or only the number when the title is unknown. */
+function specLabel(spec: string, titles: Readonly<Record<string, string>>): string {
+  const title = titles[spec]?.replace(/^Especifica[cç][aã]o integrada:\s*/iu, "").trim();
+  return title ? `${spec} ${title}` : spec;
+}
+
+/**
+ * Pt-BR label of a timesheet group key (day, week, spec, task, agent or
+ * role). Raw keys such as `0001/stage:specify` or `scope:mockup` become
+ * `0001 Cadastro · Etapa: especificar` and `Projeto: mockup`; `titles` maps
+ * spec numbers to their short titles.
+ */
+export function timesheetGroupLabel(group: string, key: string, titles: Readonly<Record<string, string>> = {}): string {
+  const scope = /^scope:(.+)$/u.exec(key);
+  if (scope) return `Projeto: ${TIME_SCOPE[scope[1]!] ?? scope[1]}`;
   if (group === "agent") return agentLabel(key);
   if (group === "role") return key === "none" ? "Sem papel" : ROLE[key as Role]?.label ?? key;
   if (group === "day" && /^\d{4}-\d{2}-\d{2}$/u.test(key)) {
@@ -262,7 +288,13 @@ export function timesheetGroupLabel(group: string, key: string): string {
     const match = key.match(/^(\d{4})-W(\d{2})$/u);
     if (match) return `Semana ${Number(match[2])} de ${match[1]}`;
   }
-  if (group === "task") return key.replace("/", " · ");
+  if (group === "task" || group === "spec") {
+    const [spec, rest] = key.split("/", 2) as [string, string | undefined];
+    if (!/^\d{3,}$/u.test(spec)) return key.replace("/", " · ");
+    if (!rest) return specLabel(spec, titles);
+    const stage = /^stage:(.+)$/u.exec(rest);
+    return `${specLabel(spec, titles)} · ${stage ? `Etapa: ${TIME_STAGE[stage[1]!] ?? stage[1]}` : rest}`;
+  }
   return key;
 }
 

@@ -38,4 +38,16 @@ describe("codes of the API translated in the panel", () => {
     expect(timesheetGroupLabel("task", "0004/T002")).toBe("0004 · T002");
     expect(timesheetGroupLabel("spec", "0004")).toBe("0004");
   });
+
+  it("stage and scope keys of the timesheet become Portuguese labels with the spec title", () => {
+    const titles = { "0001": "Especificação integrada: Cadastro e busca de pacientes" };
+    expect(timesheetGroupLabel("task", "0001/stage:specify", titles)).toBe("0001 Cadastro e busca de pacientes · Etapa: especificar");
+    expect(timesheetGroupLabel("task", "0001/stage:delivery", titles)).toBe("0001 Cadastro e busca de pacientes · Etapa: entrega");
+    expect(timesheetGroupLabel("task", "0001/T003", titles)).toBe("0001 Cadastro e busca de pacientes · T003");
+    expect(timesheetGroupLabel("spec", "0001", titles)).toBe("0001 Cadastro e busca de pacientes");
+    for (const [scope, label] of [["mvp", "MVP"], ["setup", "setup"], ["mockup", "mockup"], ["project", "geral"]]) {
+      expect(timesheetGroupLabel("task", `scope:${scope}`)).toBe(`Projeto: ${label}`);
+      expect(timesheetGroupLabel("spec", `scope:${scope}`)).toBe(`Projeto: ${label}`);
+    }
+  });
 });

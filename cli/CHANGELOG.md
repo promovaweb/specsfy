@@ -271,6 +271,16 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   `DATABASE_URL`; o Evidence Contract reconhece `go run . migrate`,
   `laravel migrate` e `cargo run -- migrate`, com os `migrate:status`
   correspondentes.
+- Títulos de spec aparecem sem o prefixo do template
+  `Especificação integrada: ` no painel (listas, quadro, linha do tempo,
+  comentários e cabeçalho), na TUI e na CLI; o arquivo não muda.
+- A Folha de ponto do painel mostra rótulos em português em vez das chaves
+  cruas: `0001 <título> · Etapa: especificar` e `Projeto: mockup` (etapas
+  especificar, validar, tarefas, implementar, revisão e entrega; projeto MVP,
+  setup, mockup e geral).
+- `project init --name` grava o nome do projeto em `project.json`; `project
+  show`, a Visão geral e o menu do painel usam esse nome, com a pasta como
+  padrão.
 
 ## [0.42.2] - 2026-12-03
 

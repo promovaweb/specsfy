@@ -28,6 +28,15 @@ const CHECKLIST_ITEM = /^\s*[-*+]\s*\[([ xX])\]\s+(.+?)\s*$/;
 const TASK_LINE = /^\s*[-*+]\s*\[([ xX~!])\]\s+(.+?)\s*$/;
 const REVIEW_ID = /^(?:\*\*|`)?R(\d+)\b/i;
 /** Heading of the review section (spec 0039), with or without the number. */
+/**
+ * Title of a spec for display: the H1 without the template prefix
+ * `Especificação integrada: ` (and the legacy `Spec:`), so lists, board,
+ * timeline, comments and headers show only the name. The file keeps its H1.
+ */
+export function shortSpecTitle(heading: string): string {
+  return heading.trim().replace(/^(?:Especifica[cç][aã]o integrada|Spec)\s*:\s*/iu, "").trim();
+}
+
 export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:\d+\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
 const TASK_ID = /^(?:\*\*|`)?T\d+\b/i;
 const CYCLE_ITEM = /^\*\*(PREP|EXECUTE|VERIFY|VISUAL|EVIDENCE|IMPROVE)\*\*:/;
@@ -254,7 +263,7 @@ async function parseSpec(path: string): Promise<SpecProgress> {
         inTasks = false;
       } else if (/^#{1,6}\s+\d+\./u.test(line)) inReview = false;
     }
-    if (line.startsWith("# ") && title === slug) title = line.slice(2).trim();
+    if (line.startsWith("# ") && title === slug) title = shortSpecTitle(line.slice(2)) || slug;
     const field = FIELD.exec(line) ?? TABLE_FIELD.exec(line);
     if (field?.[1] && field[2]) {
       fields.set(field[1].trim().toLowerCase(), field[2].trim());

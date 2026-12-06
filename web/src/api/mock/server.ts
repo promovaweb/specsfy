@@ -541,7 +541,8 @@ export function createMockServer(options: MockServerOptions = {}) {
     const order = ["mvp", "specification", "mockup", "backend", "delivered"] as const;
     const nextPhase = order[order.indexOf(phase) + 1] ?? null;
     return {
-      name: state.name,
+      // `name` of project.json wins; the folder name is the fallback, as in the CLI.
+      name: state.project.name?.trim() || "agenda-clara",
       root: "/home/luiz/projetos/agenda-clara",
       version: "2.0.0-dev.3",
       file: state.project,

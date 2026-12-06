@@ -12,7 +12,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { scanBacklogs } from "../backlog.ts";
-import { scanSpecs, type SpecProgress } from "../progress.ts";
+import { scanSpecs, shortSpecTitle, type SpecProgress } from "../progress.ts";
 import { SPEC_FOLDERS, type SpecFolder } from "../spec-paths.ts";
 import { readChangelog, specMilestones, type ChangelogFile } from "./changelog.ts";
 import { backlogMvpIds, readMvpItems, type MvpItem } from "./mvp-items.ts";
@@ -139,7 +139,7 @@ export async function collectSources(root: string): Promise<TraceSources> {
     specs.push({
       spec: number,
       slug: basename(dirname(spec.path)),
-      title: spec.title.replace(/^Especifica[cç][aã]o integrada:\s*/iu, "").replace(/^\d{3,}\s+/u, "").trim() || spec.slug,
+      title: shortSpecTitle(spec.title).replace(/^\d{3,}\s+/u, "").trim() || spec.slug,
       path: portable(root, spec.path),
       absolutePath: spec.path,
       folder: folderOf(root, spec),

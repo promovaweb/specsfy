@@ -390,6 +390,7 @@ export function createState(now: number = Date.now()): MockState {
 
   const project: ProjectFile = {
     schema: "specsfy.project/1",
+    name: "Agenda Clara",
     flow: "mockup-first",
     phase: "mockup",
     origin: "new",

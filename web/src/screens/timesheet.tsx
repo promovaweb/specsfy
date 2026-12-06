@@ -157,6 +157,8 @@ export default function TimesheetScreen() {
   const days = useQuery({ queryKey: keys.timesheet({ from, group: "day" }), queryFn: () => api.timesheet({ from, group: "day" }) });
   const grouped = useQuery({ queryKey: keys.timesheet({ from, group }), queryFn: () => api.timesheet({ from, group }) });
   const gaps = useQuery({ queryKey: keys.gaps, queryFn: api.gaps });
+  const specList = useQuery({ queryKey: keys.specs, queryFn: api.specs });
+  const titles = Object.fromEntries((specList.data?.specs ?? []).map((spec) => [spec.id, spec.title]));
 
   return (
     <Page>
@@ -226,7 +228,7 @@ export default function TimesheetScreen() {
                   <tbody className="divide-y divide-border">
                     {(grouped.data?.groups ?? []).map((row) => (
                       <tr key={row.key} className="hover:bg-surface-2/50">
-                        <td className="px-5 py-2.5 font-medium">{timesheetGroupLabel(group, row.key)}</td>
+                        <td className="px-5 py-2.5 font-medium">{timesheetGroupLabel(group, row.key, titles)}</td>
                         <td className="px-3 py-2.5">
                           <div className="flex h-2 w-40 overflow-hidden rounded-full bg-surface-3">
                             {Object.entries(row.byAgent).map(([agent, seconds]) => <span key={agent} title={`${agentLabel(agent)}: ${formatDuration(seconds)}`} style={{ width: `${(seconds / row.seconds) * 100}%`, background: agentColor(agent) }} />)}

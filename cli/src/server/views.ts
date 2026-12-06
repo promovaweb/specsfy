@@ -17,7 +17,7 @@ import { scanBacklogs } from "../domain/backlog.ts";
 import { scanInboxCaptures } from "../domain/inbox.ts";
 import { pathExists } from "../domain/filesystem.ts";
 import { readSpecFile, specNumber, taskViews, type SpecFile, type TimeEntry as DomainEntry } from "../domain/v2/spec-file.ts";
-import { readProjectFile, showProject } from "../domain/v2/project-file.ts";
+import { projectDisplayName, readProjectFile, showProject } from "../domain/v2/project-file.ts";
 import { collectEntries, localDay, isoWeek, timeSettings, assertTimezone } from "../domain/v2/time.ts";
 import { listComments, type LocatedComment } from "../domain/v2/comments.ts";
 import { launchCommand, readAgentsFile, ROLES, showAgents } from "../domain/v2/agents-file.ts";
@@ -253,7 +253,7 @@ export async function projectSummary(root: string): Promise<ProjectSummary> {
   }
   const feedback = await feedbackCounts(root);
   return {
-    name: basename(root),
+    name: projectDisplayName(root, project.exists ? (await readProjectFile(root)).data : null),
     root,
     version: manifest.version,
     file: project.exists ? ((await readProjectFile(root)).data as unknown as ProjectSummary["file"]) : null,

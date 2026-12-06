@@ -12,7 +12,7 @@
  * create migrations, models, controllers, server routes or queues belong to
  * the `backend` phase.
  */
-import { join, relative } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 import { error } from "../../app/errors.ts";
 import { ExitCode } from "../../app/exit-codes.ts";
 import { AppError } from "../../app/errors.ts";
@@ -45,6 +45,8 @@ export interface PhaseChange {
 /** Content of `.specsfy/project.json`. */
 export interface ProjectFile {
   schema: string;
+  /** Display name of the project (panel and `project show`); the folder name when absent. */
+  name?: string | null;
   flow: Flow;
   phase: Phase | null;
   origin: (typeof ORIGINS)[number] | null;
@@ -53,6 +55,12 @@ export interface ProjectFile {
   mockup: { approvedAt: string | null; approvedBy: string | null; note: string | null; [key: string]: unknown };
   history: PhaseChange[];
   [key: string]: unknown;
+}
+
+/** Display name: `name` of `project.json` when set, else the folder name. */
+export function projectDisplayName(root: string, data: Pick<ProjectFile, "name"> | null | undefined): string {
+  const name = typeof data?.name === "string" ? data.name.trim() : "";
+  return name || basename(resolve(root));
 }
 
 /** Path of `.specsfy/project.json`. */
@@ -97,11 +105,16 @@ function pick<T extends string>(value: unknown, accepted: readonly T[], name: st
 }
 
 /** Creates `.specsfy/project.json`; refuses when it already exists. */
-export async function initProject(root: string, input: { flow?: unknown; backend?: unknown; origin?: unknown; mvp?: unknown }): Promise<ProjectFile & { path: string }> {
+export async function initProject(root: string, input: { flow?: unknown; backend?: unknown; origin?: unknown; mvp?: unknown; name?: unknown }): Promise<ProjectFile & { path: string }> {
   const loaded = await readProjectFile(root);
   if (loaded.exists) throw error.usage(`${relative(root, loaded.path)} already exists. Use project phase to move between phases.`, { path: loaded.path });
   const flow = pick(input.flow, FLOWS, "flow", "mockup-first")!;
   const data = loaded.data;
+  if (input.name !== undefined && input.name !== null) {
+    const name = String(input.name).trim();
+    if (!name) throw error.usage("--name needs a non-empty name.");
+    data.name = name;
+  }
   data.flow = flow;
   data.origin = pick(input.origin, ORIGINS, "origin", "new");
   data.stack.backend = pick(input.backend, BACKENDS, "backend", flow === "mockup-first" ? "laravel-php" : null);
@@ -174,6 +187,10 @@ export async function phaseConditions(root: string, file: ProjectFile, from: Pha
 
 /** Overview returned by `project show`. */
 export interface ProjectView {
+  /** Display name: `name` of `project.json`, else the folder name. */
+  name: string;
+  /** `project` when `name` comes from `project.json`, `folder` otherwise. */
+  nameSource: "project" | "folder";
   path: string;
   exists: boolean;
   readOnly: boolean;
@@ -194,6 +211,8 @@ export async function showProject(root: string): Promise<ProjectView> {
   const target = data.flow === "mockup-first" ? nextPhase(data.phase) : null;
   const conditions = target ? await phaseConditions(root, data, data.phase) : [];
   return {
+    name: projectDisplayName(root, data),
+    nameSource: typeof data.name === "string" && data.name.trim() ? "project" : "folder",
     path: loaded.path,
     exists: loaded.exists,
     readOnly: loaded.readOnly,
