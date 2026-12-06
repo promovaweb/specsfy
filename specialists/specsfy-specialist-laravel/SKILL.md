@@ -300,6 +300,11 @@ Não use para:
 - `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` para
   aplicações Laravel for Go e Laravel for Rust, que não usam Octane, Composer
   nem Pest.
+- `specsfy-specialist-inertia` para o protocolo, as páginas em
+  `resources/js/pages/` e o controller que devolve `Inertia::render` com as
+  mesmas props do mockup.
+- `specsfy-specialist-mockup-data` para o contrato de props fixado pelos dados
+  falsos do mockup, que o servidor passa a entregar na fase `backend`.
 
 Leia [references/standards.md](references/standards.md) para o checklist por
 superfície (HTTP, domínio, Eloquent, filas, dados, segurança, operação),

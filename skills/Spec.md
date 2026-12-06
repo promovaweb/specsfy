@@ -178,6 +178,73 @@ input → inbox → backlog → spec → validate → tasks → implement (tests
     guardar. A conversa usa
     linguagem cotidiana e registra respostas confirmadas em
     `.specsfy/DATABASE.md`.
+13. No fluxo `mockup-first`, use `specsfy-00-mvp` para abrir o projeto
+    com o MVP, `specsfy-mockup-review` para tratar sugestões e comentários
+    e registrar a aprovação do mockup, e `specsfy-changelog` para manter o
+    `CHANGELOG.md` e as versões. A `specsfy-06-implement` chama a
+    `specsfy-changelog` no fim de cada entrega no `mockup-first` e, no
+    `classic`, só quando o projeto já tem `.specsfy/changelog.json`.
+
+## Programa v2: fluxo, tempo, status e agentes
+
+O fluxo do projeto fica em `.specsfy/project.json`. Consulte-o com
+`specsfy project show --project <raiz>` (tool `project_show`). Sem esse
+arquivo, o projeto segue o fluxo `classic`, igual ao da v1: nenhuma etapa
+nova é cobrada e nenhum gate novo reprova.
+
+No fluxo `mockup-first`, as fases andam nesta ordem e cada uma tem suas
+skills:
+
+<!-- markdownlint-disable MD013 -->
+| Fase | O que acontece | Skills |
+| --- | --- | --- |
+| `mvp` | conversa ou leitura do código, `MVP.md`, mapas e importação da `M01` | `specsfy-00-mvp` |
+| `specification` | backlog, spec com interface e servidor separados, validação | `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate` |
+| `mockup` | tarefas de interface, mockup com dados falsos, Storybook, sugestões e aprovação | `specsfy-05-tasks`, `specsfy-06-implement` no modo `mockup`, `specsfy-mockup-review` |
+| `backend` | servidor construído pelo contrato do mockup aprovado | `specsfy-05-tasks`, `specsfy-06-implement` no modo `servidor` |
+| `delivered` | entrega, changelog e versões | `specsfy-changelog` |
+<!-- markdownlint-enable MD013 -->
+
+A fase muda só por `specsfy project phase <fase>` (tool `project_phase`),
+que confere as condições. `--force --reason "<motivo>"` só entra a pedido
+da pessoa.
+
+### Registro de trabalho
+
+Toda skill que executa trabalho numa spec segue estes passos, nos dois
+fluxos. No `classic`, eles são o único acréscimo à v1.
+
+1. **Quem executa.** Antes de executar uma tarefa, rode
+   `specsfy agents resolve <spec> <tarefa>` (tool `agents_resolve`). Quando
+   o papel aponta outro agente e o ambiente permite lançá-lo, entregue a
+   tarefa pelo comando de lançamento informado. Sem como lançar, execute e
+   registre o desvio na nota da entrada de tempo.
+2. **Abrir.** `specsfy tasks status <spec> <tarefa> in_progress` (tool
+   `tasks_status`). Com `time.autoTrack`, ligado por padrão, a entrada de
+   tempo abre junto. Sem ele, abra com `specsfy time start <spec> <tarefa>`
+   (tool `time_start`). Trabalho de etapa sem tarefa usa
+   `specsfy time start <spec> --stage <etapa>`, com a etapa entre
+   `specify`, `validate`, `tasks`, `implement`, `review` e `delivery`.
+   Trabalho fora de spec usa `--scope mvp|setup|mockup|project`.
+3. **Fechar.** `specsfy tasks status <spec> <tarefa> done` fecha a tarefa e
+   a entrada. Etapa e escopo fecham com `specsfy time stop` e o mesmo alvo
+   (tool `time_stop`).
+4. **Parar sem terminar.** Grave onde parou na flag, com até 160
+   caracteres: `specsfy tasks status <spec> <tarefa> error --flag "<o que
+   impediu>"` quando houver impedimento, ou
+   `specsfy tasks flag <spec> <tarefa> --text "<onde parou>"` (tool
+   `tasks_flag`) quando a tarefa só ficou pela metade.
+
+A linha da tarefa aceita quatro marcadores: `[ ]` aberta, `[~]` em
+desenvolvimento, `[x]` fechada e `[!]` com erro. As tarefas de revisão
+`R001`, `R002`... ficam na seção `15. Comentários e revisão`, nascem de um
+comentário da spec ou de uma sugestão do mockup e seguem o estado da origem.
+
+Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,
+`time.json`, `feedback.json`, `changelog.json` ou outro JSON de
+`.specsfy/` à mão: tudo passa pelo CLI ou pelo MCP. Quando o binário não
+estiver instalado, os passos acima ficam de fora e a skill avisa isso na
+entrega.
 
 ## Contrato de runtime Laravel
 

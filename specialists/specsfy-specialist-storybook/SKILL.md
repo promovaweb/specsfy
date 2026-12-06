@@ -162,15 +162,15 @@ Combine com `specsfy-specialist-react` ao definir os estados do componente e com
 - `specsfy-specialist-mockup-data` gera os conjuntos de dados deterministas
   usados nas rotas de mockup, que compartilham os mesmos tipos de domínio das
   props das stories.
-- O especialista de React governa composição interna, estado e hooks dos
+- `specsfy-specialist-react` governa composição interna, estado e hooks dos
   componentes renderizados nas stories.
-- O especialista de Componentes de UI governa o catálogo copiável em
+- `specsfy-specialist-ui-components` governa o catálogo copiável em
   `resources/js/components/ui/` (shadcn/ui, ReUI, Kokonut UI).
-- O especialista de Interface define tokens, estados visuais e critérios
+- `specsfy-specialist-interface` define tokens, estados visuais e critérios
   WCAG verificados nas stories.
-- O especialista de Tailwind CSS governa os tokens e variantes carregados em
+- `specsfy-specialist-tailwind-css` governa os tokens e variantes carregados em
   `.storybook/preview.tsx`.
-- O especialista de Testes cobre testes unitários com Vitest e E2E com
+- `specsfy-specialist-testing` cobre testes unitários com Vitest e E2E com
   Playwright fora do catálogo visual do Storybook.
 
 Leia [references/standards.md](references/standards.md) como índice das

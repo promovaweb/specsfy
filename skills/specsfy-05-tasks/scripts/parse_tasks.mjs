@@ -1,7 +1,76 @@
+/**
+ * Marcadores de tarefa da v2 (spec 0027): `[ ]` aberta, `[~]` em
+ * desenvolvimento, `[x]` fechada e `[!]` com erro. Só `[x]` conta como
+ * concluída; os itens de checklist seguem só com `[ ]` e `[x]`.
+ */
+const STATUS_BY_MARK = { " ": "open", "~": "in_progress", x: "done", X: "done", "!": "error" };
+
+/** Converte o marcador da linha no status da tarefa. */
+export function statusOfMark(mark) {
+  return STATUS_BY_MARK[mark] ?? "open";
+}
+
+/** Título da seção das tarefas de revisão (spec 0039), com ou sem o número. */
+export const REVIEW_SECTION = /^(#{1,6})[ \t]+(?:15\.[ \t]+)?Coment[aá]rios e revis[aã]o[ \t]*$/u;
+
+/**
+ * Lê as tarefas de revisão `R<n>` da seção `15. Comentários e revisão`,
+ * fora de blocos cercados. Cada uma traz o status, a origem (comentário ou
+ * sugestão) e o motivo do descarte quando a linha termina em
+ * `(descartado: motivo)`. Spec sem a seção devolve lista vazia.
+ */
+export function parseReviewTasks(text) {
+  const reviews = [];
+  let inReview = false, level = 0, fence = null;
+  for (const [index, line] of text.split(/\r?\n/u).entries()) {
+    const delimiter = /^\s{0,3}(`{3,}|~{3,})/u.exec(line)?.[1];
+    if (delimiter) {
+      if (!fence) fence = delimiter;
+      else if (delimiter[0] === fence[0] && delimiter.length >= fence.length && line.trim() === delimiter) fence = null;
+      continue;
+    }
+    if (fence) continue;
+    const heading = /^(#{1,6})[ \t]/u.exec(line);
+    if (heading) {
+      const opening = REVIEW_SECTION.exec(line.trimEnd());
+      if (opening) { inReview = true; level = opening[1].length; }
+      else if (inReview && heading[1].length <= level) inReview = false;
+      continue;
+    }
+    if (!inReview) continue;
+    const task = /^\s?[-*+]\s*\[([ xX~!])\]\s+(?:\*\*|`)?R(\d+)\b(.*?)\s*$/u.exec(line);
+    if (!task) continue;
+    const ref = /\[(comentário|comentario|sugestão|sugestao) ([cf]-[\w-]+)\]/u.exec(task[3]);
+    const status = statusOfMark(task[1]);
+    reviews.push({
+      id: `R${task[2]}`,
+      complete: status === "done",
+      status,
+      text: task[3].trim(),
+      line: index + 1,
+      ref: ref ? { type: ref[1].startsWith("c") ? "comment" : "suggestion", id: ref[2] } : null,
+      dismissed: /\(descartado: (.*)\)\s*$/u.exec(task[3])?.[1] ?? null,
+    });
+  }
+  return reviews;
+}
+
+/** Soma as tarefas por status: `open`, `in_progress`, `done` e `error`. */
+export function countStatuses(items) {
+  const totals = { open: 0, in_progress: 0, done: 0, error: 0 };
+  for (const item of items) totals[item.status] += 1;
+  return totals;
+}
+
+/** Diz se alguma linha de tarefa usa os marcadores da v2 (`[~]` ou `[!]`). */
+export function usesV2Markers(items) {
+  return items.some((item) => item.status === "in_progress" || item.status === "error");
+}
+
 /** Projeta tarefas e checklists, separando anotações sem alterar a spec. */
 export function parseTasks(text) {
   const tasks = [], orphans = [], others = [];
-  let active = null, fence = null;
+  let active = null, fence = null, inReview = false, reviewLevel = 0;
   const hasSection = /^#{1,6}\s+14\.\s+Tarefas\s*$/mu.test(text);
   let inTasks = !hasSection;
   for (const [index, line] of text.split(/\r?\n/u).entries()) {
@@ -14,17 +83,21 @@ export function parseTasks(text) {
     if (fence) continue;
     if (/^#{1,6}\s/u.test(line)) {
       active = null;
+      const opening = REVIEW_SECTION.exec(line.trimEnd());
+      if (opening) { inReview = true; reviewLevel = opening[1].length; }
+      else if (inReview && line.match(/^#+/u)[0].length <= reviewLevel) inReview = false;
       if (hasSection && /^#{1,6}\s+\d+\./u.test(line)) inTasks = /^#{1,6}\s+14\.\s+Tarefas\s*$/u.test(line);
     }
-    const task = inTasks && /^\s*- \[([ xX])\] (T\d{3,})\s+(.+?)[—-] Refs:\s*(.+?)\s+[—-] Depends:\s*(.+?)\s*$/u.exec(line);
+    const task = inTasks && /^\s*- \[([ xX~!])\] (T\d{3,})\s+(.+?)[—-] Refs:\s*(.+?)\s+[—-] Depends:\s*(.+?)\s*$/u.exec(line);
     const indent = line.length - line.trimStart().length;
     if (task) {
-      active = { complete: task[1].toLowerCase() === 'x', id: task[2], depends: task[5].toLowerCase() === 'none' ? [] : [...task[5].matchAll(/\bT\d{3,}\b/g)].map(item => item[0]), checklist: [], indent };
+      active = { complete: task[1].toLowerCase() === 'x', status: statusOfMark(task[1]), id: task[2], depends: task[5].toLowerCase() === 'none' ? [] : [...task[5].matchAll(/\bT\d{3,}\b/g)].map(item => item[0]), checklist: [], indent };
       tasks.push(active);
       continue;
     }
-    const item = /^\s*[-*+]\s*\[([ xX])\]\s+(.+?)\s*$/u.exec(line);
+    const item = /^\s*[-*+]\s*\[([ xX~!])\]\s+(.+?)\s*$/u.exec(line);
     if (!item) continue;
+    if (inReview && /^(?:\*\*|`)?R\d+\b/u.test(item[2])) continue;
     const cycle = /^\*\*(PREP|EXECUTE|VERIFY|VISUAL|EVIDENCE|IMPROVE)\*\*:\s*(.*)$/u.exec(item[2]);
     const complete = item[1].toLowerCase() === 'x';
     if (cycle && inTasks && active && indent > active.indent) active.checklist.push({ name: cycle[1], description: cycle[2], complete });
@@ -93,7 +166,7 @@ export function parseGateTasks(text, errors = []) {
     const line = section.start + offset + 2;
     const heading = /^ {0,3}#{1,6}[ \t]+(.+?)\s*$/u.exec(raw);
     if (heading) subsection = heading[1];
-    const task = raw.match(/^\s*-\s+\[([ xX])\]\s+(T\d{3,})\s+(.+)$/);
+    const task = raw.match(/^\s*-\s+\[([ xX~!])\]\s+(T\d{3,})\s+(.+)$/);
     if (task) {
       const [, checked, id, content] = task;
       const contract = content.match(/\s+[—-]\s+Refs:\s*(.*?)\s+[—-]\s+Depends:\s*(.+?)\s*$/);
@@ -102,6 +175,7 @@ export function parseGateTasks(text, errors = []) {
       active = {
         id,
         complete: checked.toLowerCase() === "x",
+        status: statusOfMark(checked),
         raw,
         description: content.slice(prefix.length, contract?.index),
         tags: new Set([...prefix.matchAll(/\[([^\]]+)\]/g)].map((match) => match[1])),

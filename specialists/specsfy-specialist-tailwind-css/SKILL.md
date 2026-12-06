@@ -158,6 +158,11 @@ description: Implementar e revisar Tailwind CSS com tokens, variantes, responsiv
   decide estrutura de componente nem fronteira server/client.
 - `specsfy-specialist-typescript` tipa variantes `cva` quando o projeto
   expõe props de estilo fortemente tipadas.
+- `specsfy-specialist-storybook` carrega os tokens e os temas em
+  `.storybook/preview.tsx` para as stories mostrarem as mesmas classes da
+  aplicação.
+- `specsfy-specialist-inertia` compõe as páginas Inertia onde estas classes
+  são aplicadas, nas mesmas telas servidas pelo mockup.
 
 Leia [references/standards.md](references/standards.md) para camadas de
 tokens, variantes, `@container`, detecção de classes e migração entre

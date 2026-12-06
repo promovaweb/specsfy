@@ -9,6 +9,7 @@ docs/user/inbox.md
 docs/user/backlog.md
 docs/user/milestones.md
 docs/user/skills/README.md
+docs/user/skills/specsfy-00-mvp.md
 docs/user/skills/specsfy-01-inbox.md
 docs/user/skills/specsfy-02-backlog.md
 docs/user/skills/specsfy-03-specify.md
@@ -18,8 +19,16 @@ docs/user/skills/specsfy-06-implement.md
 docs/user/skills/specsfy-update-spec.md
 docs/user/skills/specsfy-interviewer.md
 docs/user/skills/specsfy-milestones.md
+docs/user/skills/specsfy-mockup-review.md
+docs/user/skills/specsfy-changelog.md
 docs/user/cli.md
 docs/user/cli-reference.md
+docs/user/v2-journey.md
+docs/user/panel.md
+docs/user/timesheet.md
+docs/user/agents.md
+docs/user/comments.md
+docs/user/releases.md
 docs/user/project-context.md
 docs/user/design-system.md
 docs/user/system-documentation.md

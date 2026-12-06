@@ -239,3 +239,7 @@ a interação. (regra da casa)
   usados na adaptação.
 - `specsfy-specialist-nextjs` governa roteamento, hidratação e a fronteira
   server/client dos componentes usados no framework.
+- `specsfy-specialist-storybook` documenta e aprova cada componente de
+  `resources/js/components/` e de `resources/js/components/ui/` em stories.
+- `specsfy-specialist-inertia` compõe os componentes nas páginas Inertia de
+  `resources/js/pages/`.

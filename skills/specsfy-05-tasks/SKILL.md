@@ -1,6 +1,6 @@
 ---
 name: specsfy-05-tasks
-description: "Decompõe uma spec aprovada em tarefas pequenas, ordenadas e rastreáveis nas seções 14 e 15 da própria spec.md e conduz o Plan Gate. Use quando o usuário quiser quebrar a especificação em tarefas, preencher ou atualizar a seção 14. Tarefas, ordenar dependências, planejar fatias verticais ou preparar a execução, e quando uma transição automática pedir planejamento, replanejamento ou retomada após RED. Edita somente o plano dentro da fonte única: não cria tasks.md, não escreve código e não marca trabalho como concluído. Testes, RED e a execução ficam com specsfy-06-implement, nos modos tests e implement."
+description: "Decompõe uma spec aprovada em tarefas pequenas, ordenadas e rastreáveis nas seções 14 e 15 da própria spec.md e conduz o Plan Gate. Use quando o usuário quiser quebrar a especificação em tarefas, preencher ou atualizar a seção 14. Tarefas, ordenar dependências, planejar fatias verticais ou preparar a execução, e quando uma transição automática pedir planejamento, replanejamento ou retomada após RED. No fluxo mockup-first, planeja a fase de interface (página, componente, story e dados falsos) antes do mockup aprovado e o servidor na fase backend. Edita somente o plano dentro da fonte única: não cria tasks.md, não escreve código e não marca trabalho como concluído. Testes, RED e a execução ficam com specsfy-06-implement, nos modos tests e implement."
 ---
 
 # Quebrar a especificação em tarefas
@@ -201,6 +201,16 @@ Quando `Interface para pessoas` for `Sim`:
 - agrupe essas tarefas na subseção obrigatória `#### Fase de interface` da
   seção 14. Cada tela registrada recebe ao menos uma tarefa própria, em vez de
   ficar escondida dentro de uma tarefa genérica de backend.
+
+### Fluxo mockup-first
+
+Rode `specsfy project show --project <raiz>` (tool `project_show`). No
+fluxo `mockup-first`, leia e siga [references/mockup-first.md](references/mockup-first.md):
+antes da aprovação do mockup, a fase de interface traz tarefas de página,
+componente, story e dados falsos; na fase `backend`, o plano ganha o
+servidor pelo contrato do mockup. No fluxo `classic`, siga só este arquivo.
+Em qualquer fluxo, abra e feche a entrada de tempo da etapa `tasks`
+conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
 
 ### Migrations
 

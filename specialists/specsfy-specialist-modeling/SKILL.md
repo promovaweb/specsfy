@@ -205,6 +205,8 @@ precisa guardar quando o sistema atual não responder.
 - `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` escrevem
   migrations só de avanço e models em Laravel for Go e Laravel for Rust com o
   modelo já definido aqui.
+- `specsfy-specialist-mockup-data` gera os registros falsos do mockup a partir
+  das entidades, invariantes e estados definidos aqui.
 
 Leia [references/standards.md](references/standards.md) para o padrão comum, o
 índice dos modos e as fontes primárias. Leia

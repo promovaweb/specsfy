@@ -160,6 +160,10 @@ description: Modelar e revisar TypeScript seguro com strictness, narrowing, gene
   Pages: tipo e configuração ficam aqui, runtime e binding lá.
 - `specsfy-specialist-testing` usa o mesmo contrato de tipo ao escrever o
   teste que comprova o comportamento.
+- `specsfy-specialist-inertia` usa estes tipos nas props das páginas e nas
+  props compartilhadas.
+- `specsfy-specialist-mockup-data` gera dados falsos que respeitam os mesmos
+  tipos de `resources/js/types/`.
 
 Leia [references/standards.md](references/standards.md) para modelagem de
 estado com tipos, configuração strict, módulos, bibliotecas e validação

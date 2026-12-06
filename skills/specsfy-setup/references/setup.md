@@ -107,7 +107,8 @@ em paralelo; as etapas dependem do resultado da anterior.
    `node .agents/skills/specsfy-setup/scripts/inspect_interface.mjs --project <raiz>`.
    A saída orienta a leitura; não substitui as fontes.
 8. **Conversar sobre lacunas.** Siga as seções `Perfil de conhecimento e
-   memória de respostas` e `Roteiro adaptativo do setup`.
+   memória de respostas` e `Roteiro adaptativo do setup`. Em seguida, siga
+   a seção `Fluxo e agentes do projeto`.
 9. **Instalar especialistas e diagnosticar stack.** Siga a seção `Stack e
    especialistas instalados pelo setup` e, em Laravel em PHP, registre as
    ausências conforme `Diagnóstico de stack para Laravel`.
@@ -123,6 +124,47 @@ em paralelo; as etapas dependem do resultado da anterior.
     convenção de branches confirmada em `RULES.md` pelo modo `rules`.
     Uma branch `develop` ou outro sinal implícito no repositório não é pedido.
 13. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
+14. **Encaminhar.** Em projeto no fluxo `mockup-first` com a fase `mvp`,
+    anuncie a transição automática e carregue a skill `specsfy-00-mvp`.
+    Nos demais casos, devolva o controle à skill chamadora ou indique a
+    próxima skill pelo estado observado.
+
+## Fluxo e agentes do projeto
+
+Esta seção vale quando o binário `specsfy` está instalado. Ela grava o
+fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
+
+1. Rode `specsfy project show --project <raiz>` (tool `project_show`).
+   Quando `.specsfy/project.json` já existe, preserve fluxo, fase e stack e
+   siga para o passo 4.
+2. Sem o arquivo, pergunte, pelo `Contrato de perguntas numeradas`, se o
+   sistema começa do zero ou já tem código, e se a pessoa quer o fluxo
+   `mockup-first` (MVP, especificação, mockup navegável, servidor e
+   entrega) ou prefere seguir no fluxo `classic`. Pule a pergunta cuja
+   resposta já está em `.specsfy/USER-PROFILE.md` ou na conversa.
+   Projeto com specs da v1 e sem pedido de mudança fica no `classic`.
+3. Grave a resposta:
+
+   ```bash
+   specsfy project init --flow mockup-first --origin new --project <raiz>
+   specsfy project init --flow mockup-first --origin existing --project <raiz>
+   specsfy project init --flow classic --project <raiz>
+   ```
+
+   Pelo MCP, use a tool `project_init`. Acrescente
+   `--backend laravel-php|laravel-go|laravel-rust` quando o stack
+   detectado for Laravel. A pessoa que dispensa a conversa do MVP recebe
+   `--mvp skipped`, e o projeto começa na fase `specification`.
+4. Rode `specsfy agents show --project <raiz>` (tool `agents_show`). Sem
+   `.specsfy/agents.json`, crie o arquivo com todos os papéis no agente em
+   execução: `specsfy agents init --project <raiz>`. Quando a pessoa
+   quiser outro agente num papel, use
+   `specsfy agents set <papel> --agent <agente>` (tool `agents_set`). Os
+   papéis são `orchestrator`, `specification`, `code`, `interface`,
+   `documentation`, `tests` e `review`, e os agentes `claude-code`,
+   `codex`, `antigravity-cli` e `opencode`.
+5. Registre a resposta da origem e do fluxo em `.specsfy/USER-PROFILE.md`.
+   Não edite `project.json` nem `agents.json` à mão.
 
 ## Pronto quando
 

@@ -13,12 +13,12 @@ As skills base dividem o método por responsabilidade. Você pode chamar uma
 delas pelo nome ou explicar o resultado esperado. O agente lê o estado da spec,
 seleciona a etapa responsável e anuncia cada transição necessária.
 
-O framework reúne nove skills base e duas de apoio.
+O framework reúne doze skills base e duas de apoio.
 
-- **Base** inclui `specsfy-01-inbox`, `specsfy-02-backlog`,
+- **Base** inclui `specsfy-00-mvp`, `specsfy-01-inbox`, `specsfy-02-backlog`,
   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`,
-  `specsfy-06-implement`, `specsfy-update-spec`, `specsfy-interviewer` e
-  `specsfy-milestones`.
+  `specsfy-06-implement`, `specsfy-update-spec`, `specsfy-interviewer`,
+  `specsfy-milestones`, `specsfy-mockup-review` e `specsfy-changelog`.
 - **Apoio** inclui `specsfy-setup`, que prepara e mantém o contexto, e
   `specsfy-documentator`, que reconstrói a documentação do projeto.
 
@@ -57,6 +57,7 @@ Para consultar o andamento da spec, use o comando `specsfy progress` do CLI.
 
 | Etapa | Skill | Resultado principal |
 | --- | --- | --- |
+| abrir o projeto `mockup-first` com o MVP | [`specsfy-00-mvp`](specsfy-00-mvp.md) | `MVP.md`, mapas de telas e entidades e a milestone `M01` |
 | capturar sem perguntas | [`specsfy-01-inbox`](specsfy-01-inbox.md) | arquivo em `specs/inbox/` |
 | refinar uma entrada e aprofundar definições | [`specsfy-02-backlog`](specsfy-02-backlog.md) | item em `specs/backlog/` e brief na conversa |
 | criar a fonte única | [`specsfy-03-specify`](specsfy-03-specify.md) | `spec.md` |
@@ -66,6 +67,8 @@ Para consultar o andamento da spec, use o comando `specsfy progress` do CLI.
 | incorporar mudança posterior | [`specsfy-update-spec`](specsfy-update-spec.md) | spec atualizada e gates reabertos |
 | conversar conforme a fase | [`specsfy-interviewer`](specsfy-interviewer.md) | respostas confirmadas e Effort recalibrado |
 | definir o MVP, planejar a evolução e manter a projeção | [`specsfy-milestones`](specsfy-milestones.md) | milestones do MVP e pós-MVP, `specs.md` e progresso derivado |
+| tratar sugestões e aprovar o mockup | [`specsfy-mockup-review`](specsfy-mockup-review.md) | sugestões resolvidas e mockup aprovado |
+| registrar mudanças e fechar versões | [`specsfy-changelog`](specsfy-changelog.md) | `CHANGELOG.md`, `.specsfy/changelog.json` e versões |
 | descobrir o que o sistema precisa guardar | [`specsfy-setup` (modo `data-discovery`)](../project-context.md#conversar-sobre-os-dados) | respostas confirmadas em `DATABASE.md` |
 
 ## Encontre a skill pelo estado do trabalho
@@ -96,6 +99,11 @@ Para planejar um produto inteiro, comece pelo modo `mvp` de
 `specsfy-milestones` e, depois do aceite do MVP, use o modo `roadmap`. O modo
 `sync` mantém o painel derivado de specs e backlog, detalhado no guia
 [Milestones](../milestones.md) com arquivos, relações e sincronização.
+
+No fluxo `mockup-first`, a `specsfy-00-mvp` abre o projeto, a
+`specsfy-mockup-review` cuida das sugestões deixadas no mockup e da
+aprovação, e a `specsfy-changelog` registra o que cada entrega mudou. O
+percurso completo está na [jornada mockup-first](../v2-journey.md).
 
 Quando uma conversa revelar informações que o sistema precisa guardar, use
 a `specsfy-setup` no modo `data-discovery`. Ela pergunta em linguagem simples

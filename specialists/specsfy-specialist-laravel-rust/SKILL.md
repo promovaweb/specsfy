@@ -228,6 +228,10 @@ Não use para:
   `app`, `worker` e `scheduler` e a migration no deploy.
 - `specsfy-specialist-observability` para logs, métricas e traces dos três
   processos.
+- `specsfy-specialist-inertia` para o protocolo, as páginas e as props que o
+  handler entrega às páginas Inertia.
+- `specsfy-specialist-mockup-data` para o contrato de props fixado pelos dados
+  falsos do mockup, que o servidor passa a entregar na fase `backend`.
 
 Leia [references/standards.md](references/standards.md) para a estrutura do
 projeto, os comandos, o banco de testes, o checklist por superfície e as

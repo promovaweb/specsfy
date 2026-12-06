@@ -218,6 +218,10 @@ especialista da engine observada, como PostgreSQL ou MySQL.
   que não é do próprio teste.
 - `specsfy-specialist-mcp` define o contrato Streamable HTTP e as primitivas;
   aqui se testa a chamada, a saída estruturada e a recusa de acesso.
+- `specsfy-specialist-storybook` cobre a interação e a acessibilidade de cada
+  componente nas stories; aqui ficam os testes unitários e E2E.
+- `specsfy-specialist-inertia` define a página e as props; aqui se escreve o
+  teste de página Inertia que confere componente e props.
 
 O método que decide o que testar é `specsfy-06-implement` no modo `tests`, com o
 Gherkin da spec e a tabela de níveis. Este especialista não substitui essa

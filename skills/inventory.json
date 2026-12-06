@@ -3,6 +3,7 @@
   "skills": {
     "specsfy-setup": "auxiliary",
     "specsfy-documentator": "documentation",
+    "specsfy-00-mvp": "base",
     "specsfy-01-inbox": "base",
     "specsfy-02-backlog": "base",
     "specsfy-03-specify": "base",
@@ -11,7 +12,9 @@
     "specsfy-06-implement": "base",
     "specsfy-update-spec": "base",
     "specsfy-interviewer": "base",
-    "specsfy-milestones": "base"
+    "specsfy-milestones": "base",
+    "specsfy-mockup-review": "base",
+    "specsfy-changelog": "base"
   },
   "renamed": {
     "specsfy-base-idea": "specsfy-01-inbox",

@@ -5,7 +5,7 @@ import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, read } from '../../tests/helpers.mjs';
 
-const questioning = ['specsfy-02-backlog','specsfy-03-specify','specsfy-04-validate','specsfy-05-tasks','specsfy-06-implement','specsfy-interviewer','specsfy-milestones','specsfy-setup','specsfy-update-spec'];
+const questioning = ['specsfy-02-backlog','specsfy-00-mvp','specsfy-mockup-review','specsfy-changelog','specsfy-03-specify','specsfy-04-validate','specsfy-05-tasks','specsfy-06-implement','specsfy-interviewer','specsfy-milestones','specsfy-setup','specsfy-update-spec'];
 const silent = ['specsfy-01-inbox','specsfy-documentator'];
 const questioningModes = ['setup','rules','data-discovery'], silentModes = ['stack','database'];
 const names = readdirSync(join(ROOT, 'skills')).filter(name => existsSync(join(ROOT, 'skills', name, 'SKILL.md')));

@@ -119,7 +119,7 @@ Para personalizar um template sem impedir atualizações, copie-o para
 `.specsfy/templates/custom/` com o mesmo nome. Essa versão tem precedência e
 não é sobrescrita pelo instalador, inclusive com `--force`.
 
-A instalação inclui as 11 skills do framework: as nove base, a
+A instalação inclui as 14 skills do framework: as doze base, a
 `specsfy-setup` e a `specsfy-documentator`. Ela prepara os arquivos usados pelo
 agente, mas não cria uma spec de produto nem altera o código da aplicação.
 

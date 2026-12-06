@@ -167,6 +167,13 @@ são sequenciais.
 
 Atualize cada item no momento em que ele acontece, não em lote no final.
 
+0. **Registro.** Quando o binário estiver instalado, siga o `Registro de
+   trabalho` de `.specsfy/Spec.md`: rode
+   `specsfy agents resolve <spec> TNNN` (tool `agents_resolve`) para saber
+   quem executa e abra a tarefa com
+   `specsfy tasks status <spec> TNNN in_progress` (tool `tasks_status`),
+   que marca `[~]` e abre a entrada de tempo. Só uma tarefa por spec fica
+   em desenvolvimento por agente.
 1. **PREP.** Confirme ID, tipo, referências, dependências, arquivos e
    resultado verificável. Marque `PREP`.
 2. **Teste (`[TEST]`).** Troque para o modo `tests`, leia
@@ -251,7 +258,15 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
     registre “nenhuma melhoria necessária” com justificativa.
 12. **Fechar.** Marque o pai `- [x]` somente com os seis itens concluídos,
     rode `specsfy gate tasks <spec>` e recalcule a próxima tarefa com
-    `specsfy tasks next <spec>`.
+    `specsfy tasks next <spec>`. Com o binário instalado, feche por
+    `specsfy tasks status <spec> TNNN done`, que marca `[x]` e fecha a
+    entrada de tempo.
+
+Ao parar uma tarefa sem terminar, grave a flag antes de sair:
+`specsfy tasks status <spec> TNNN error --flag "<o que impediu>"` quando
+houver impedimento, que marca `[!]`, ou
+`specsfy tasks flag <spec> TNNN --text "<onde parou>"` quando ela só ficou
+pela metade.
 
 Uma tarefa `[MIGRATION]` não fecha só porque o model, a query ou o teste
 existe. `specsfy gate evidence <spec>` exige o arquivo da migration, o comando
@@ -306,13 +321,25 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
 6. `specsfy context monitor --project <raiz> --check` em `CURRENT`, com
    `--paths` quando a cópia não tiver Git;
 7. `specsfy-documentator` com `specsfy docs build --project <raiz> --check`
-   aprovado.
+   aprovado;
+8. nenhuma tarefa de revisão `R` aberta na seção `15. Comentários e
+   revisão`: `specsfy tasks delivery <spec>` sem `--preview` e
+   `specsfy gate evidence <spec> --delivery` reprovam enquanto houver uma.
+   Trate-as com a skill `specsfy-update-spec` ou, no mockup, com a
+   `specsfy-mockup-review`.
 
 Com tudo comprovado, altere `Delivery Gate` para `Passed`, defina
 `Status: Reviewing` e execute `specsfy specs transition <id> review`, equivalente a
 `specsfy specs transition <id> review`. O aceite final e a mudança para
 `completed` pertencem à skill `specsfy-04-validate`. Se alguma comprovação faltar,
 não declare conclusão.
+
+Depois da transição para `review`, registre a entrega no changelog: no
+fluxo `mockup-first`, e no `classic` quando `.specsfy/changelog.json`
+existir, anuncie `Transição automática: specsfy-06-implement →
+specsfy-changelog — motivo: spec entregue — resultado esperado: itens em
+Não lançado` e carregue a skill `specsfy-changelog` no modo `registrar`,
+que grava os itens sem perguntar. Retome para o relato.
 
 Com `ClickUp Task` e ClickUpfy presentes, mova a tarefa remota para `revisar`
 (`In Review`) na entrega. `pronto` e `concluido` só mediante ordem humana.

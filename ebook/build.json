@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-06T11:23:31Z",
-  "source_sha256": "2fc0761d749e06c030dff4308474ad7172bdab2aa228270051466936c5cc203f",
+  "generated_at": "2026-12-06T12:30:35Z",
+  "source_sha256": "2b47342d33e6b84f51b3e3996fa763313f0bbd05f9ee423dc163d00422cf9bed",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -24,6 +24,7 @@
     "brand/style-guide.html",
     "docs/user/README.md",
     "docs/user/advanced-usage.md",
+    "docs/user/agents.md",
     "docs/user/assets/cli/cli-backlogs.png",
     "docs/user/assets/cli/cli-dash.png",
     "docs/user/assets/cli/cli-skills.png",
@@ -51,6 +52,7 @@
     "docs/user/backlog.md",
     "docs/user/cli-reference.md",
     "docs/user/cli.md",
+    "docs/user/comments.md",
     "docs/user/credits.md",
     "docs/user/deploy-operations.md",
     "docs/user/deploy-vault.md",
@@ -65,18 +67,23 @@
     "docs/user/method.md",
     "docs/user/milestones.md",
     "docs/user/nextjs.md",
+    "docs/user/panel.md",
     "docs/user/project-context.md",
     "docs/user/reading-order.txt",
     "docs/user/reference.md",
+    "docs/user/releases.md",
     "docs/user/skills/README.md",
+    "docs/user/skills/specsfy-00-mvp.md",
     "docs/user/skills/specsfy-01-inbox.md",
     "docs/user/skills/specsfy-02-backlog.md",
     "docs/user/skills/specsfy-03-specify.md",
     "docs/user/skills/specsfy-04-validate.md",
     "docs/user/skills/specsfy-05-tasks.md",
     "docs/user/skills/specsfy-06-implement.md",
+    "docs/user/skills/specsfy-changelog.md",
     "docs/user/skills/specsfy-interviewer.md",
     "docs/user/skills/specsfy-milestones.md",
+    "docs/user/skills/specsfy-mockup-review.md",
     "docs/user/skills/specsfy-update-spec.md",
     "docs/user/specialists.md",
     "docs/user/specialists/application-security.md",
@@ -112,8 +119,10 @@
     "docs/user/specialists/typescript.md",
     "docs/user/specialists/ui-components.md",
     "docs/user/system-documentation.md",
+    "docs/user/timesheet.md",
     "docs/user/update-spec.md",
-    "docs/user/use-cases.md"
+    "docs/user/use-cases.md",
+    "docs/user/v2-journey.md"
   ],
   "document_metadata": {
     "docs/user/examples.md": {
@@ -150,11 +159,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "33b9fb3ced18206f984a5b393e5a7808fbde42d5f650b9231c6db8da98dff67d"
+      "sha256": "153de79652b710cbbaa351bf8bf0581c5975ff65eb370ee1ed68a6b9a2f72629"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "dd0dc9cfed83207efb7802dffb8a9557b1f8d9f9135f86d4aeff4e80149ebfae"
+      "sha256": "a5dd30474a446d0a8d0599fc9e2be4e9b4bd12fac061d8d2834db1c40fed1d65"
     }
   }
 }

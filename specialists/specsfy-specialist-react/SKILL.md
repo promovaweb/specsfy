@@ -172,6 +172,13 @@ description: Projetar, implementar e revisar interfaces React com composição, 
   Library, sem substituir a definição de estado e composição daqui.
 - `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` definem
   as props e as rotas das páginas Inertia em Laravel for Go e Laravel for Rust.
+- `specsfy-specialist-inertia` define as páginas Inertia em
+  `resources/js/pages/`, os layouts persistentes e as props que chegam do
+  servidor ou do mockup; esta skill cuida do comportamento React dentro delas.
+- `specsfy-specialist-storybook` documenta cada componente em stories por
+  variação e estado, com a aprovação registrada pelo Specsfy.
+- `specsfy-specialist-mockup-data` gera com Faker e semente fixa as props
+  falsas que os componentes recebem no mockup.
 
 Leia [references/standards.md](references/standards.md) para modelagem de
 estado, effects, composição, listas, context, testes e performance, com

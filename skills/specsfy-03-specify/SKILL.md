@@ -1,6 +1,6 @@
 ---
 name: specsfy-03-specify
-description: "Cria, inicia ou consolida uma especificação nova ou ainda em Draft em `spec.md`, promovendo uma entrada ou um backlog já refinado. Use também quando uma transição automática exigir criar ou completar a fonte normativa inicial. Inicializa specs em `specs/draft/` e aplica o MCR-10. Para mudar spec aprovada use specsfy-update-spec; para captura sem perguntas use specsfy-01-inbox; para refinamento use specsfy-02-backlog; para revisão sem edição use specsfy-04-validate."
+description: "Cria, inicia ou consolida uma especificação nova ou ainda em Draft em `spec.md`, promovendo uma entrada ou um backlog já refinado. Use também quando uma transição automática exigir criar ou completar a fonte normativa inicial. Inicializa specs em `specs/draft/` e aplica o MCR-10. No fluxo mockup-first, separa interface e servidor e descreve cada tela com rota, dados, variações e componentes. Para mudar spec aprovada use specsfy-update-spec; para captura sem perguntas use specsfy-01-inbox; para refinamento use specsfy-02-backlog; para revisão sem edição use specsfy-04-validate."
 ---
 
 # Montar a especificação única
@@ -234,6 +234,21 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
   origem e regra de reuso. A página apenas compõe esses blocos.
 - Quando não houver interface, declare `Interface para pessoas: Não` e explique
   por que a entrega não será usada por uma pessoa em uma tela.
+
+### Fluxo mockup-first
+
+Rode `specsfy project show --project <raiz>` (tool `project_show`). No
+fluxo `mockup-first`, leia e siga [references/mockup-first.md](references/mockup-first.md):
+a spec separa a interface (fase `mockup`) do servidor (fase `backend`) e
+descreve cada tela com rota, página, dados, variações, componentes e ações.
+No fluxo `classic`, ou sem `.specsfy/project.json`, siga só o template.
+
+### Tempo da etapa
+
+Quando o binário estiver instalado, abra a entrada de tempo da etapa ao
+começar, `specsfy time start <spec> --stage specify` (tool `time_start`), e
+feche ao relatar, `specsfy time stop <spec> --stage specify` (tool
+`time_stop`), conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
 
 ## Respeitar specs já aprovadas
 

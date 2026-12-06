@@ -166,12 +166,15 @@ Combine com `specsfy-specialist-inertia` ao ligar novas páginas em `mockup/rout
 - `specsfy-specialist-storybook` documenta e valida isoladamente os componentes
   que renderizam os mesmos modelos de dados e estados (`default`, `empty`,
   `loading`, `error`).
-- O especialista de TypeScript orienta a definição estrita dos tipos em
+- `specsfy-specialist-typescript` orienta a definição estrita dos tipos em
   `resources/js/types/` compartilhados entre página, mockup e back-end.
-- Os especialistas de Laravel (PHP, Go e Rust) implementam o servidor real que
+- `specsfy-specialist-laravel`, `specsfy-specialist-laravel-go` e
+  `specsfy-specialist-laravel-rust` implementam o servidor real que
   substituirá `mockup/data/` mantendo o mesmo contrato de props.
-- O especialista de Modelagem define entidades, invariantes e estados de
+- `specsfy-specialist-modeling` define entidades, invariantes e estados de
   negócio refletidos nos registros falsos do mockup.
+- `specsfy-specialist-react` define os componentes que recebem estas props e
+  os estados vazio, carregando e erro que as variações exercitam.
 
 Leia [references/standards.md](references/standards.md) como índice das
 referências por assunto, estrutura da pasta `mockup/` e fontes oficiais do

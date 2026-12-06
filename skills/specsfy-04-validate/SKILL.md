@@ -123,6 +123,20 @@ sequenciais.
 
 Antes de classificar os achados, execute a conferência da seção Especialistas.
 
+### Fluxo, comentários e tempo
+
+- Com o binário instalado, abra a entrada de tempo da etapa ao começar,
+  `specsfy time start <spec> --stage validate` (tool `time_start`), e feche
+  ao registrar o gate, `specsfy time stop <spec> --stage validate`, conforme
+  o `Registro de trabalho` de `.specsfy/Spec.md`.
+- Rode `specsfy comments list <spec> --status open` (tool `comments_list`).
+  No fluxo `mockup-first`, comentário `open` ou `planned` reprova o
+  `gate spec`: carregue a skill `specsfy-update-spec` para tratá-lo antes de
+  aprovar a definição. No `classic`, relate o aviso.
+- No fluxo `mockup-first`, confira que a spec separa interface e servidor e
+  descreve cada tela com rota, página, dados, variações, componentes e ações;
+  a falta é achado de definição.
+
 ## Classificar achados
 
 | Nível | Quando usar |
@@ -228,7 +242,7 @@ node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . \
   de arquivos; o digest cobre comandos, limites e os arquivos da política.
 - `--self-test` executa canários em diretório temporário e não produz binding
   probatório.
-- O contrato do catálogo exige as nove skills base, `specsfy-setup` e
+- O contrato do catálogo exige as doze skills base, `specsfy-setup` e
   `specsfy-documentator`, e recusa pastas com os nomes anteriores
   `specsfy-aux-*`. Ele também valida cada
   `specsfy-specialist-*` instalada, sem impor um total máximo de especialistas.

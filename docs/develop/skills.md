@@ -212,7 +212,7 @@ conversacional.
 <!-- markdownlint-disable MD013 -->
 | Modo | Skills |
 | --- | --- |
-| perguntas | `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`, `specsfy-06-implement`, `specsfy-interviewer`, `specsfy-milestones`, `specsfy-setup`, `specsfy-update-spec` |
+| perguntas | `specsfy-00-mvp`, `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`, `specsfy-06-implement`, `specsfy-interviewer`, `specsfy-milestones`, `specsfy-setup`, `specsfy-update-spec`, `specsfy-mockup-review`, `specsfy-changelog` |
 | sem perguntas | `specsfy-01-inbox`, `specsfy-documentator` |
 
 A `specsfy-setup` pergunta nos modos `setup`, `rules` e `data-discovery` e não

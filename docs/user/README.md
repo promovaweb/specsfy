@@ -94,27 +94,30 @@ original:
 
 ### 4. Aprofunde o fluxo base
 
-O índice de [Skills base](skills/README.md) reúne as 11 skills do framework.
+O índice de [Skills base](skills/README.md) reúne as 14 skills do framework.
 Leia cada etapa do fluxo nesta ordem:
 
-1. [Capturar uma entrada](skills/specsfy-01-inbox.md).
-2. [Refinar no backlog](skills/specsfy-02-backlog.md).
-3. [Criar a especificação](skills/specsfy-03-specify.md).
-4. [Validar a definição](skills/specsfy-04-validate.md).
-5. [Preparar as tarefas](skills/specsfy-05-tasks.md).
-6. [Preparar os testes e implementar](skills/specsfy-06-implement.md), nos
-   modos `tests` e `implement`.
-7. [Atualizar a especificação](skills/specsfy-update-spec.md).
-8. [Conversar com a spec](skills/specsfy-interviewer.md).
-9. [Cuidar dos milestones](skills/specsfy-milestones.md).
-10. [Descobrir informações a guardar](project-context.md#conversar-sobre-os-dados).
+1. [Definir o MVP](skills/specsfy-00-mvp.md), no fluxo `mockup-first`.
+2. [Capturar uma entrada](skills/specsfy-01-inbox.md).
+3. [Refinar no backlog](skills/specsfy-02-backlog.md).
+4. [Criar a especificação](skills/specsfy-03-specify.md).
+5. [Validar a definição](skills/specsfy-04-validate.md).
+6. [Preparar as tarefas](skills/specsfy-05-tasks.md).
+7. [Preparar os testes e implementar](skills/specsfy-06-implement.md), nos
+   modos `tests`, `implement`, `mockup` e `servidor`.
+8. [Atualizar a especificação](skills/specsfy-update-spec.md).
+9. [Conversar com a spec](skills/specsfy-interviewer.md).
+10. [Cuidar dos milestones](skills/specsfy-milestones.md).
+11. [Revisar o mockup](skills/specsfy-mockup-review.md).
+12. [Manter o changelog](skills/specsfy-changelog.md).
+13. [Descobrir informações a guardar](project-context.md#conversar-sobre-os-dados).
 
 Para consultar o progresso sem alterar nada, leia
 [Ver o progresso](reference.md#ver-o-progresso).
 
 Essas páginas explicam quando usar cada skill, como descrever a tarefa em
 linguagem natural, o resultado esperado, os erros comuns e o próximo passo.
-O item 10 leva ao modo `data-discovery` da `specsfy-setup`, que conversa sobre
+O item 13 leva ao modo `data-discovery` da `specsfy-setup`, que conversa sobre
 os dados que o sistema precisa guardar.
 Quando uma delas precisar perguntar, você recebe uma pergunta numerada por
 rodada. Ela traz três ou mais opções numeradas,
@@ -136,6 +139,15 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina:
 - [CLI e TUI](cli.md): interface visual e acompanhamento.
 - [Referência dos comandos](cli-reference.md): parâmetros, efeitos, saídas e
   exemplos do CLI.
+- [Jornada mockup-first](v2-journey.md): as fases do fluxo da versão 2, do
+  MVP à entrega.
+- [Painel web](panel.md): o projeto no navegador com `specsfy serve`.
+- [Folha de ponto](timesheet.md): o tempo de cada tarefa, etapa e agente.
+- [Agentes por papel](agents.md): qual agente faz cada tipo de trabalho.
+- [Comentários e revisão](comments.md): comentários nas specs e tarefas de
+  revisão.
+- [Versões e linha do tempo](releases.md): changelog, versões e a história
+  do projeto.
 - [Informações permanentes do projeto](project-context.md): stack, banco e
   convenções confirmadas.
 - [Design system de interface](design-system.md): orientações gerais, padrões

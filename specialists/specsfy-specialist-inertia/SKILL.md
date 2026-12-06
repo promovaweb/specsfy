@@ -167,15 +167,19 @@ Combine com `specsfy-specialist-mockup-data` ao criar rotas no modo `mockup-firs
 - `specsfy-specialist-storybook` documenta e valida isoladamente os componentes
   reutilizáveis compostos pelas páginas Inertia, com stories por variação e
   aprovação por hash.
-- O especialista de React cobre composição interna de componentes, hooks
+- `specsfy-specialist-react` cobre composição interna de componentes, hooks
   locais, acessibilidade básica e estado fora do ciclo de página Inertia.
-- O especialista de TypeScript define tipos estritos e unions discriminadas
+- `specsfy-specialist-typescript` define tipos estritos e unions discriminadas
   para as props compartilhadas com o mockup e o back-end.
-- Os especialistas de Laravel (PHP, Go e Rust) definem os controllers/handlers,
+- `specsfy-specialist-laravel`, `specsfy-specialist-laravel-go` e
+  `specsfy-specialist-laravel-rust` definem os controllers/handlers,
   Form Requests e testes de servidor que devolvem `Inertia::render` /
   `inertia.Render` para estas mesmas páginas.
-- Os especialistas de Interface, Componentes de UI e Tailwind CSS definem a
+- `specsfy-specialist-interface`, `specsfy-specialist-ui-components` e
+  `specsfy-specialist-tailwind-css` definem a
   composição visual, o design system e os tokens aplicados nas páginas.
+- `specsfy-specialist-testing` escreve o teste de página Inertia que confere o
+  componente e o formato das props.
 
 Leia [references/standards.md](references/standards.md) como índice das
 referências por assunto, regras comuns e fontes oficiais do protocolo Inertia.

@@ -1,6 +1,6 @@
 ---
 name: specsfy-setup
-description: Cuida do contexto persistente de um projeto Specsfy em cinco modos. Modo setup, prepara, reconcilia e monitora PROJECT.md, DESIGNSYSTEM.MD, INTERFACE.md, STACK, RULES, DATABASE, PACKAGES e USER-PROFILE, confere a proteção do banco de testes, instala os especialistas detectados e preserva projetos com GitHub Spec Kit. Modo stack, atualiza .specsfy/STACK.md pelos manifests. Modo rules, formula e registra regras duráveis em .specsfy/RULES.md. Modo database, mantém .specsfy/DATABASE.md como mapa da persistência conferido contra o código. Modo data-discovery, conversa em linguagem cotidiana sobre as informações que o produto precisa guardar. Use no início de qualquer skill Specsfy, para configurar o projeto, quando o monitor apontar PENDING, quando framework, pacote estrutural, banco, tabela ou migration mudar, quando a pessoa quiser adicionar uma regra ou quando backlog, MVP ou spec dependerem de dados ambíguos. Não use para registrar ideias (specsfy-01-inbox) nem refinar backlog (specsfy-02-backlog).
+description: Cuida do contexto persistente de um projeto Specsfy em cinco modos. Modo setup, prepara, reconcilia e monitora PROJECT.md, DESIGNSYSTEM.MD, INTERFACE.md, STACK, RULES, DATABASE, PACKAGES e USER-PROFILE, confere a proteção do banco de testes, instala os especialistas, grava o fluxo e os agentes por papel, leva projeto mockup-first a specsfy-00-mvp e preserva o GitHub Spec Kit. Modo stack, atualiza .specsfy/STACK.md pelos manifests. Modo rules, formula e registra regras duráveis em .specsfy/RULES.md. Modo database, mantém .specsfy/DATABASE.md conferido contra o código. Modo data-discovery, conversa em linguagem cotidiana sobre o que o produto guarda. Use no início de qualquer skill Specsfy, para configurar o projeto, quando o monitor apontar PENDING, quando framework, pacote estrutural, banco, tabela ou migration mudar, quando a pessoa quiser adicionar uma regra ou quando backlog, MVP ou spec dependerem de dados ambíguos. Não use para registrar ideias (specsfy-01-inbox) nem refinar backlog (specsfy-02-backlog).
 ---
 
 # Contexto do projeto
@@ -62,6 +62,10 @@ sinalizam o campo pendente para a etapa conversacional responsável.
 | registrar uma regra | `rules` | `specsfy context rule --project <raiz> --section "<tema>" --rule "<regra>"` | `context_rule` | `add_rule.mjs` |
 | atualizar o mapa de dados | `database` | `specsfy context database --project <raiz>` | `context_database` | `update_database.mjs` |
 | registrar dados confirmados | `data-discovery` | `specsfy context data --project <raiz> --name "<informação>"` | `context_data` | `registrar_dados_conversados.mjs` |
+| ver o fluxo e a fase | `setup` | `specsfy project show --project <raiz>` | `project_show` | nenhum |
+| gravar o fluxo e a origem | `setup` | `specsfy project init --flow mockup-first\|classic --origin new\|existing --project <raiz>` | `project_init` | nenhum |
+| criar os agentes por papel | `setup` | `specsfy agents init --project <raiz>` | só CLI | nenhum |
+| trocar o agente de um papel | `setup` | `specsfy agents set <papel> --agent <agente> --project <raiz>` | `agents_set` | nenhum |
 
 Os scripts ficam em `.agents/skills/specsfy-setup/scripts/`. Use um script
 somente quando o binário `specsfy` não estiver instalado. A sincronização com
@@ -90,4 +94,11 @@ GitHub Spec Kit (`sync_speckit_context.mjs`) roda dentro do
   Laravel com React, ausência de shadcn/ui ou ReUI em `Pendências de stack`.
   Aprove o setup quando os demais critérios passarem e encaminhe a instalação
   ao planejamento como pré-condição do deploy.
+- No modo `setup`, pergunte se o sistema começa do zero ou tem código,
+  grave o fluxo com `specsfy project init`, crie `.specsfy/agents.json` com
+  `specsfy agents init` e, no fluxo `mockup-first` com a fase `mvp`,
+  encaminhe para a skill `specsfy-00-mvp`. O passo a passo está em
+  [Fluxo e agentes do projeto](references/setup.md#fluxo-e-agentes-do-projeto).
+  Nunca edite `project.json`, `agents.json` ou outro arquivo de `.specsfy/`
+  mantido pelo binário.
 - Os limites completos de cada modo estão na referência correspondente.

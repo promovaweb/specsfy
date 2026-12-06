@@ -256,3 +256,7 @@ contraste e uso do shell. A composição deve informar e orientar a tarefa.
 - `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust`
   implementam as páginas Inertia em Laravel for Go e Laravel for Rust e
   definem as props que o servidor entrega.
+- `specsfy-specialist-inertia` materializa as telas como páginas Inertia, com
+  layouts persistentes e navegação parcial.
+- `specsfy-specialist-storybook` mostra cada estado visual definido aqui numa
+  story, revisada pela pessoa antes da aprovação.
