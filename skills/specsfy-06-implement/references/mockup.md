@@ -17,7 +17,10 @@ Laravel, sem reescrita.
 2. Sem `mockup/routes.json`, rode `specsfy mockup init --dry-run`, mostre o
    plano à pessoa e, com o aceite, `specsfy mockup init`. O command
    acrescenta as dependências ao `package.json` e não instala nada; a
-   instalação pelo gerenciador do projeto também pede o aceite.
+   instalação pelo gerenciador do projeto também pede o aceite. Com
+   `mockup/routes.json` já criado por um binário anterior, o mesmo
+   `specsfy mockup init` reescreve o kit em `.specsfy/run/mockup/` (servidor,
+   barra flutuante e quadros) sem tocar nas rotas, nas páginas e nos dados.
 3. Sem `.storybook/`, faça o mesmo com `specsfy storybook init`.
 4. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents resolve`
    (as tarefas de interface resolvem para o papel `interface`) e
@@ -44,7 +47,8 @@ Laravel, sem reescrita.
 
 Suba o mockup com `specsfy serve` (ou `specsfy servers start mockup`) e
 percorra cada rota da tarefa nas variações declaradas e em pelo menos três
-resoluções da barra: Full HD, tablet e celular. Registre no item `VISUAL`
+resoluções do menu da prévia, na tela Mockup do painel: Full HD, Tablet e
+Celular. Registre no item `VISUAL`
 as rotas, as variações e as resoluções vistas.
 
 ## Fechar a fase de interface

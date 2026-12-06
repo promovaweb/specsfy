@@ -42,8 +42,9 @@ Revisei tudo. Use a skill specsfy-mockup-review para aprovar o mockup.
 
 1. Você abre o painel com `specsfy serve`, entra na tela Mockup e navega
    pelo sistema.
-2. Na barra flutuante, liga o modo de sugestão, clica nos cartões da lista
-   de clientes e escreve: "Os cartões estão colados na borda no celular."
+2. Na barra flutuante, clica em **Selecionar**, clica nos cartões da lista
+   de clientes, escolhe o veredito **Revisar**, o tipo **Espaçamento** e
+   escreve: "Os cartões estão colados na borda no celular."
 3. O Specsfy grava a sugestão e cria na spec uma tarefa de revisão:
 
    ```text
@@ -59,6 +60,21 @@ Revisei tudo. Use a skill specsfy-mockup-review para aprovar o mockup.
    `specsfy gate storybook` de cada spec, mostra a lista de rotas para o
    passeio final e, quando você aprova, roda `specsfy mockup approve` e
    `specsfy project phase backend`.
+
+## Vereditos da barra
+
+Cada marcação da barra leva um veredito, gravado no campo `verdict` do
+`feedback.json`:
+
+| Veredito | O que a skill faz |
+| --- | --- |
+| Aprovado (`approved`) | nada a tratar: a sugestão já nasce `applied`, sem tarefa `R`, e serve de registro do que está certo |
+| Reprovado (`rejected`) | trata como pedido para refazer o elemento, com o motivo escrito no comentário |
+| Revisar (`review`) | trata como ajuste do elemento; é o veredito das sugestões antigas, gravadas antes dos vereditos |
+
+Um agente também marca pelo terminal com
+`specsfy feedback add --route <rota> --verdict <veredito> --text <texto>`.
+Os detalhes da barra estão no [painel](../panel.md#a-barra-flutuante-do-mockup).
 
 ## O que esperar
 

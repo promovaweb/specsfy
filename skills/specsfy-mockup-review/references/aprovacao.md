@@ -32,6 +32,10 @@ specsfy gate storybook <spec> --project <raiz>
 | todo componente da spec com story e aprovação válida | `gate storybook` passa |
 | tarefas de interface da fase fechadas | `specsfy tasks status` em cada uma |
 
+Marcações com `verdict: approved` já estão `applied` e não contam como
+sugestão aberta; liste-as com `specsfy feedback list --status applied` para
+mostrar à pessoa o que ela já aprovou tela a tela.
+
 Comentário aberto em spec não impede a aprovação do mockup quando trata de
 servidor; mostre a lista e deixe a pessoa escolher.
 
@@ -40,7 +44,9 @@ servidor; mostre a lista e deixe a pessoa escolher.
 Antes de pedir a aprovação, entregue à pessoa o roteiro do passeio: a lista
 das rotas (`specsfy mockup routes`), na ordem do caminho principal do
 produto, com o endereço do mockup e a sugestão de olhar cada tela em três
-resoluções da barra: Full HD, tablet e celular.
+resoluções do menu da prévia do painel: Full HD, Tablet e Celular. A
+pessoa aprova cada tela no botão **Aprovar** da barra flutuante, em frente
+à página, ou diz que aprova e a skill registra.
 
 ## Registrar
 

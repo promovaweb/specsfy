@@ -29,7 +29,9 @@ No mesmo momento, o Specsfy acrescenta ao fim da spec a seção
 ```
 
 As sugestões deixadas na barra do mockup entram na mesma seção, com
-`[sugestão f-…]`, a rota e o tamanho da tela.
+`[sugestão f-…]`, a rota e o tamanho da tela. Só as marcações com veredito
+Reprovado ou Revisar viram tarefa; a marcada como Aprovado fica registrada
+como `applied`, sem tarefa (veja [a barra flutuante do mockup](panel.md#a-barra-flutuante-do-mockup)).
 
 A tarefa acompanha o comentário: `[ ]` aberto, `[~]` planejado, `[x]`
 aplicado e `[x]` com `(descartado: motivo)` quando recusado.

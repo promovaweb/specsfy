@@ -279,6 +279,11 @@ specsfy storybook init --dry-run
 specsfy storybook init
 ```
 
+O `specsfy mockup init` também serve para atualizar um projeto que já tem
+mockup: ele reescreve o kit em `.specsfy/run/mockup/`, com a barra
+flutuante da versão instalada do binário, e não mexe nas rotas, nas páginas
+nem nos dados falsos. Veja [a barra flutuante do mockup](panel.md#a-barra-flutuante-do-mockup).
+
 A partir daí, as regras do fluxo passam a valer:
 
 - na fase `mockup`, as specs só aceitam tarefas de interface; tarefa que cria

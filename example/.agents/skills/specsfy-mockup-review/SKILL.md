@@ -43,6 +43,7 @@ sem item aberto e com `R` pendente, `aplicar`; sem nenhum dos dois,
 | --- | --- | --- |
 | listar sugestões | `specsfy feedback list [<spec>] [--status <estado>] [--route <rota>]` | `feedback_list` |
 | ver uma sugestão | `specsfy feedback show <id>` | só CLI |
+| registrar uma marcação | `specsfy feedback add --route <rota> --text <texto> [--verdict approved\|rejected\|review] [--kind <tipo>]` | `feedback_add` |
 | mudar o estado de uma sugestão | `specsfy feedback set <id> --status <estado> --resolution <texto>` | `feedback_set` |
 | listar comentários | `specsfy comments list [<spec>] [--status <estado>]` | `comments_list` |
 | responder um comentário | `specsfy comments reply <id> --text <texto>` | `comments_reply` |
@@ -57,6 +58,24 @@ sem item aberto e com `R` pendente, `aplicar`; sem nenhum dos dois,
 
 Estados de sugestão e de comentário: `open`, `planned`, `applied`,
 `dismissed`. Comentário cujo trecho sumiu da spec aparece como `detached`.
+
+## Veredito da marcação
+
+Cada sugestão da barra traz o campo `verdict` no `feedback.json`, escolhido
+pela pessoa ao marcar o elemento:
+
+| `verdict` | Nasce como | Tarefa `R` | Leitura |
+| --- | --- | --- | --- |
+| `approved` | `applied`, resolução "Approved in the mockup preview" | não | o elemento está certo; não há o que tratar |
+| `rejected` | `open` | sim | o elemento deve ser refeito; o texto diz por quê |
+| `review` | `open` | sim | o elemento precisa de ajuste; o texto diz o quê |
+
+Item sem `verdict`, gravado antes do campo, vale como `review`. O
+`approved` não aparece em `feedback list --status open` e não segura a
+aprovação do mockup. Use-o como registro do que a pessoa já aceitou: não
+altere um elemento aprovado ao aplicar outra sugestão da mesma tela sem
+avisar. Ao registrar em nome da pessoa, passe `--verdict` com o que ela
+disse; sem a opção, o padrão é `review`.
 
 ## Limites
 

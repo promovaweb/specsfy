@@ -41,3 +41,22 @@ continua no `CHANGELOG.md` daquele repositório.
   pasta do CLI, a conferência avisa e sai com 0.
 - Fixtures `laravel-go` e `laravel-rust` em `skills/tests/fixtures/`, usadas
   pelos testes de segurança de banco e de stack.
+- Guia do painel (`docs/user/panel.md`) com os recursos do painel v2 do
+  [`specsfy-cli`](https://github.com/promovaweb/specsfy-cli): Inbox com item
+  de menu e tela própria, Backlog em duas colunas, Specs no modo Lista, barra
+  de progresso acima das abas da spec, ordem do menu (Visão geral, Inbox,
+  Backlog, Specs), tela Mockup com as abas Prévia e Sugestões, prévia em tela
+  cheia em `/mockup/preview` na prancha blueprint, com tela, spec de destino,
+  resolução, girar, dados, tema, ferramentas no topo ou ao lado e barra do
+  topo recolhível.
+- Barra flutuante do mockup documentada: Selecionar, Marcações, Aprovar a
+  tela e recolher, seleção com fumê, janela com veredito, tipo da mudança em
+  chips e comentário, e os parâmetros `__variant`, `__theme` e `__spec`.
+- Veredito por elemento (`approved`, `rejected`, `review`) no guia, no
+  contexto técnico (`docs/develop/context/v2.md`, seção `feedback.json`) e na
+  skill `specsfy-mockup-review`: `specsfy feedback add --verdict`, o campo
+  `verdict` do `feedback.json` e a regra de que o aprovado nasce `applied`,
+  sem tarefa `R`.
+- Atualização de projetos existentes: `specsfy mockup init` reescreve o kit
+  do mockup com a barra nova, citado no guia do painel, na migração para a
+  v2 e na referência de mockup da `specsfy-06-implement`.
