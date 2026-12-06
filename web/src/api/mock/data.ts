@@ -531,6 +531,7 @@ export function createState(now: number = Date.now()): MockState {
     sb("block-drawer", "BlockDrawer", ["Default", "Empty", "Loading", "Error"], "approved", "0002", now - 11 * DAY),
     sb("plan-switch", "PlanSwitch", [], "missing-story", "0006", null),
     sb("empty-state", "EmptyState", ["Default"], "pending", null, null),
+    sb("schedule-summary", "ScheduleSummary", ["Default", "Empty", "Loading", "Error"], "revoked", "0004", null),
     { ...sb("ui/button", "Button", ["Default"], "approved", null, now - 15 * DAY), missing: [] },
   ];
 
@@ -707,6 +708,8 @@ export function createState(now: number = Date.now()): MockState {
       hash: stories.length ? `sha256:${Math.floor(random() * 1e12).toString(16)}` : null,
       approvedAt: approvedAt ? iso(approvedAt) : null,
       approvedBy: approvedAt ? "luiz" : null,
+      revokedAt: state === "revoked" ? iso(now - DAY) : null,
+      revokedBy: state === "revoked" ? "luiz" : null,
       spec,
       state,
       storyId: stories.length ? `components-${name.toLowerCase()}--${stories[0]!.toLowerCase()}` : null,

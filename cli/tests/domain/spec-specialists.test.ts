@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { Catalog } from "../../src/domain/catalog.ts";
-import { projectStackSpecialists } from "../../src/domain/spec-specialists.ts";
+import { analyzeSpecSpecialists, projectStackSpecialists } from "../../src/domain/spec-specialists.ts";
 import { temporaryDirectory } from "./helpers.ts";
 
 const catalog = Catalog.fromPayload({
@@ -33,4 +33,21 @@ test("prefers the specific alias per stack line and retains independent PHP evid
   await writeFile(stackFile, stack);
   await writeFile(join(project, "artisan"), "");
   expect((await projectStackSpecialists(project, catalog)).stack).toEqual(all);
+});
+
+test("a module path with laravel does not declare the PHP specialist, and a Laravel signal follows the Go stack", async () => {
+  const project = await temporaryDirectory();
+  await mkdir(join(project, ".specsfy"));
+  await writeFile(join(project, ".specsfy", "STACK.md"), "| Camada | Tecnologia | Evidência |\n| --- | --- | --- |\n| Framework | Laravel for Go | go.mod |\n| Banco | SQLite (go.laravel.com/db/sqlite) | bootstrap/app.go |\n");
+  const { stack } = await projectStackSpecialists(project, catalog);
+  expect(stack).toEqual(new Set(["specsfy-specialist-laravel-go"]));
+  const triggered = Catalog.fromPayload({
+    schema_version: 1,
+    skills: [
+      { name: "specsfy-specialist-laravel", description: "PHP", category: "backend", stack: true, aliases: ["Laravel"], triggers: [{ mode: "app", signal: "Laravel", keywords: ["Eloquent"] }] },
+      { name: "specsfy-specialist-laravel-go", description: "Go", category: "backend", stack: true, aliases: ["Laravel for Go"] },
+    ],
+  });
+  const { suggestions } = analyzeSpecSpecialists("# 0001 X\n\n## 8. Plano técnico\n\nConsulta com Eloquent e paginação.\n", triggered, new Set(), stack);
+  expect(suggestions.map((item) => item.name)).toEqual(["specsfy-specialist-laravel-go"]);
 });

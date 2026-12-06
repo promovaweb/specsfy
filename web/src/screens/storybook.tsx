@@ -43,6 +43,7 @@ function ComponentRow({ component, selected, onSelect }: { component: StorybookC
       <div className="mt-2.5 flex items-center gap-2 text-[12px] text-subtle">
         {component.spec ? <Link to={`/specs/${component.spec}`} className="font-semibold text-primary">Spec {component.spec}</Link> : <span>sem spec</span>}
         {component.approvedAt ? <span>aprovado {formatRelative(component.approvedAt)} por {component.approvedBy}</span> : null}
+        {component.state === "revoked" && component.revokedAt ? <span>revogado {formatRelative(component.revokedAt)} por {component.revokedBy}</span> : null}
         <span className="ml-auto">
           {component.state === "approved" ? (
             <Button size="sm" variant="ghost" onClick={() => approve.mutate(true)} disabled={approve.isPending}><RotateCcw /> Revogar</Button>
@@ -74,7 +75,7 @@ export default function StorybookScreen() {
       <PageHeader
         title="Storybook"
         description="Todo componente com story e aprovação. Mudança no componente ou na story reabre a aprovação, e o gate do Storybook não deixa a spec avançar sem ela."
-        meta={(["approved", "pending", "stale", "missing-story"] as const).map((state) => <Badge key={state} tone={APPROVAL[state].tone}>{APPROVAL[state].label}: {storybook.data.totals[state]}</Badge>)}
+        meta={(["approved", "pending", "stale", "revoked", "missing-story"] as const).map((state) => <Badge key={state} tone={APPROVAL[state].tone}>{APPROVAL[state].label}: {storybook.data.totals[state]}</Badge>)}
         actions={src ? <Button asChild variant="outline"><a href={src} target="_blank" rel="noreferrer"><ExternalLink /> Abrir o Storybook</a></Button> : null}
       />
       {!components.length ? (
@@ -92,7 +93,7 @@ export default function StorybookScreen() {
           </Reveal>
           <div>
             <div className="mb-3 overflow-x-auto scrollbar-thin">
-              <Segmented size="sm" label="Filtrar componentes" value={filter} onChange={setFilter} options={[{ value: "all", label: `Todos ${components.length}` }, { value: "pending", label: "Aguardando" }, { value: "stale", label: "Vencidos" }, { value: "missing-story", label: "Sem story" }, { value: "approved", label: "Aprovados" }]} />
+              <Segmented size="sm" label="Filtrar componentes" value={filter} onChange={setFilter} options={[{ value: "all", label: `Todos ${components.length}` }, { value: "pending", label: "Aguardando" }, { value: "stale", label: "Vencidos" }, { value: "revoked", label: "Revogados" }, { value: "missing-story", label: "Sem story" }, { value: "approved", label: "Aprovados" }]} />
             </div>
             <ul className="space-y-2.5 lg:max-h-[74dvh] lg:overflow-y-auto lg:pr-1 scrollbar-thin">
               {visible.map((component) => <ComponentRow key={component.file} component={component} selected={component.file === current?.file} onSelect={() => setSelected(component.file)} />)}

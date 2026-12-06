@@ -67,7 +67,8 @@ O `serve` em primeiro plano não é tool: um agente sobe o painel com
 
 | Key | Tipo | Padrão | Função |
 | --- | --- | --- | --- |
-| `serve.host` | string | `""` | Endereço de escuta; vazio usa o `host` do `servers.json`, depois `0.0.0.0`. |
+| `serve.host` | string | `""` | Endereço de escuta; vazio usa o `host` do `servers.json`, depois `0.0.0.0`. A key do projeto (`config set --project`) vence a do usuário. |
+| `serve.allowedHosts` | string | `""` | Nomes de host extras aceitos pelo Vite do mockup e do Storybook, separados por vírgula (`.ts.net`). O nome da máquina entra sempre; com host `0.0.0.0` ou `::`, qualquer nome é aceito. |
 | `serve.openBrowser` | boolean | `false` | O `serve` abre o painel no navegador depois de subir. |
 
 ## Exit codes
@@ -98,11 +99,15 @@ O `serve` em primeiro plano não é tool: um agente sobe o painel com
   `SPECSFY_BIN` (o caminho do binário compilado, para a barra do mockup
   gravar sugestões pelo mesmo executável).
 - Sem `command`, cada servidor usa o comando padrão quando está ativo:
-  o mockup roda `npx vite --config .specsfy/run/mockup/vite.config.ts --port {port} --strictPort`
+  o mockup roda `npx vite --config .specsfy/run/mockup/vite.config.ts --host {host} --port {port} --strictPort`
   quando existe `mockup/routes.json`, e o kit de `.specsfy/run/mockup/` é
   regravado antes de cada partida, para acompanhar a versão do binário; o
-  Storybook roda `npx storybook dev -p {port} --no-open --ci` quando existe
-  `.storybook/`; o `app` usa `php artisan serve --host={host} --port={port}`
+  Storybook roda `npx storybook dev -p {port} --host {host} --no-open --ci` quando existe
+  `.storybook/`; os dois recebem `SPECSFY_ALLOWED_HOSTS` (nome da máquina
+  mais `serve.allowedHosts`) e, com host `0.0.0.0`, aceitam qualquer nome,
+  então o endereço da tailnet não recebe 403 (o `.storybook/main.ts` gerado
+  antes desta versão não tem esse trecho: rode `storybook init` de novo ou
+  copie o `allowedHosts` do kit); o `app` usa `php artisan serve --host={host} --port={port}`
   quando o projeto tem `artisan`. Sem comando e sem os arquivos, mockup e
   Storybook não sobem.
 - `app.url` aponta uma aplicação servida fora do Specsfy; ela aparece com o

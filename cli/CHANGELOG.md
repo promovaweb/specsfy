@@ -227,6 +227,30 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   `Comentários e revisão` com o número livre seguinte (19 no template), no
   fim da spec, sem repetir o 15 de `Ordem de execução`; a leitura aceita
   qualquer número, inclusive o `15.` das specs antigas.
+- Mockup e Storybook pela rede: os comandos padrão passam `--host {host}`
+  (`serve.host`, que agora também é lido do projeto), o kit do mockup e o
+  `.storybook/main.ts` gerado aceitam o nome da máquina e a key nova
+  `serve.allowedHosts`, e com `0.0.0.0` aceitam qualquer nome, então a
+  tailnet não recebe mais 403.
+- `storybook revoke` grava o estado `revoked`, com `revokedAt` e
+  `revokedBy` (option `--by`), até nova aprovação; `GET /storybook`
+  (estado e totais `revoked`), o painel (filtro Revogados), a TUI e o
+  `gate storybook` mostram.
+- `mockup approve --spec 0001,0002` aprova uma rodada do mockup sem
+  depender das tarefas de interface de specs fora dela, grava
+  `mockup.rounds` e `mockup.specs` e, na fase `mockup`, move o projeto para
+  `backend`.
+- `gate tasks` na fase `mockup` aceita tarefa de servidor sob
+  `#### Fase de servidor` e só reprova a que está misturada na fase de
+  interface; o `gate interface` só exige a anotação do especialista de
+  componentes em tarefa que cria ou altera tela ou componente.
+- `gate spec` numa spec Draft com o Definition Gate em Passed diz que o
+  Status precisa sair de Draft e cita `specs transition <spec> defined`.
+- `verify` aceita na coluna Evidência os equivalentes em português
+  (`Aprovado`, `Aprovada`, `Passou`) e explica o formato esperado quando
+  falta; o especialista sugerido segue a stack do projeto
+  (`laravel-go` em Go, `laravel-rust` em Rust), e um caminho de módulo como
+  `go.laravel.com/db/sqlite` no STACK.md não declara mais o Laravel PHP.
 
 ## [0.42.2] - 2026-12-03
 

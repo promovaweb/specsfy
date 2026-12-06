@@ -1249,13 +1249,13 @@ export function createMockServer(options: MockServerOptions = {}) {
   });
   route("GET", "/storybook", () => ({
     components: state.storybook,
-    totals: { approved: 0, pending: 0, stale: 0, "missing-story": 0, ...Object.fromEntries(["approved", "pending", "stale", "missing-story"].map((key) => [key, state.storybook.filter((item) => item.state === key).length])) },
+    totals: { approved: 0, pending: 0, stale: 0, revoked: 0, "missing-story": 0, ...Object.fromEntries(["approved", "pending", "stale", "revoked", "missing-story"].map((key) => [key, state.storybook.filter((item) => item.state === key).length])) },
   }));
   route("POST", "/storybook/approve", (_, __, body) => {
     const component = state.storybook.find((item) => item.file === body?.file) ?? fail(404, "not_found", `Componente ${body?.file} não encontrado.`);
     if (!component.story) fail(412, "precondition_failed", `${component.name} ainda não tem story: rode specsfy storybook scaffold ${component.name}.`);
-    if (body.revoke) Object.assign(component, { state: "pending", approvedAt: null, approvedBy: null });
-    else Object.assign(component, { state: "approved", approvedAt: iso(), approvedBy: body.by ?? "luiz" });
+    if (body.revoke) Object.assign(component, { state: "revoked", approvedAt: null, approvedBy: null, revokedAt: iso(), revokedBy: body.by ?? "luiz" });
+    else Object.assign(component, { state: "approved", approvedAt: iso(), approvedBy: body.by ?? "luiz", revokedAt: null, revokedBy: null });
     state.files[".specsfy/storybook.json"] = { content: JSON.stringify({ schema: "specsfy.storybook/1", components: Object.fromEntries(state.storybook.filter((item) => item.approvedAt).map((item) => [item.file, { story: item.story, stories: item.stories, hash: item.hash, approvedAt: item.approvedAt, approvedBy: item.approvedBy, spec: item.spec }])) }, null, 2) + "\n", modifiedAt: iso() };
     emit("files.changed", { paths: [".specsfy/storybook.json"] });
     return component;

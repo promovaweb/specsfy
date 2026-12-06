@@ -102,8 +102,13 @@ describe("approval", () => {
     writeFileSync(join(components(), "customer-card.tsx"), `${CARD}// changed\n`);
     expect((await scanStorybook(project.root))[0]!.approval).toBe("stale");
     await approveComponent(project.root, "customer-card");
-    await revokeComponent(project.root, "customer-card");
-    expect((await scanStorybook(project.root))[0]!.approval).toBe("pending");
+    await revokeComponent(project.root, "customer-card", { by: "luiz" });
+    const revoked = (await scanStorybook(project.root))[0]!;
+    expect(revoked).toMatchObject({ approval: "revoked", revokedBy: "luiz", approvedAt: null });
+    expect(revoked.revokedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/u);
+    expect(json(join(project.root, ".specsfy", "storybook.json")).components["resources/js/components/customer-card.tsx"]).toMatchObject({ revokedBy: "luiz", approvedAt: null });
+    const again = await approveComponent(project.root, "customer-card");
+    expect(again).toMatchObject({ approval: "approved", revokedAt: null, revokedBy: null });
   });
 });
 

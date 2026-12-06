@@ -6,11 +6,16 @@
  * the components of `resources/js/components/` are served as they are.
  * Start it with:
  *
- *   npx vite --config .specsfy/run/mockup/vite.config.ts --port <port> --strictPort
+ *   npx vite --config .specsfy/run/mockup/vite.config.ts --host <host> --port <port> --strictPort
  *
- * `specsfy serve` (spec 0030) runs this command with the mockup port.
+ * `specsfy serve` (spec 0030) runs this command with the mockup port and
+ * `serve.host`, and passes the accepted host names in
+ * `SPECSFY_ALLOWED_HOSTS` (the machine name plus `serve.allowedHosts`).
+ * With a wildcard host (0.0.0.0) every name is accepted, so a tailnet
+ * address does not get 403.
  */
 import { existsSync } from 'node:fs';
+import { hostname } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
@@ -23,6 +28,12 @@ const root = resolve(kit, '..', '..', '..');
 const kitUrl = '/' + kit.slice(root.length + 1).split('\\').join('/');
 const appCss = existsSync(join(root, 'resources', 'css', 'app.css')) ? ['/resources/css/app.css'] : [];
 const appEntry = ['resources/js/app.tsx', 'resources/js/app.jsx'].find((file) => existsSync(join(root, file)));
+
+const host = process.env.HOST?.trim() || '127.0.0.1';
+/** Host names Vite accepts: every one with a wildcard host, else the machine name and SPECSFY_ALLOWED_HOSTS. */
+const allowedHosts: true | string[] = host === '0.0.0.0' || host === '::'
+  ? true
+  : [...new Set([hostname(), ...(process.env.SPECSFY_ALLOWED_HOSTS ?? '').split(',').map((item) => item.trim()).filter(Boolean)])];
 
 /** Optional plugin of the project (Tailwind, Inertia), loaded when installed. */
 async function optional(name: string, options?: unknown): Promise<PluginOption[]> {
@@ -39,7 +50,7 @@ export default defineConfig(async () => ({
   appType: 'custom' as const,
   clearScreen: false,
   resolve: { alias: { '@': join(root, 'resources', 'js') } },
-  server: { host: '127.0.0.1', fs: { allow: [root] } },
+  server: { host, allowedHosts, fs: { allow: [root] } },
   plugins: [
     specsfySource(root),
     react(),

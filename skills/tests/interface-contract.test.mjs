@@ -105,6 +105,29 @@ test('cada tarefa de tela React exige seu próprio especialista de componentes',
   includes(incomplete.stderr, ['T001', annotation.trim().slice(2)]);
   assert.doesNotMatch(incomplete.stderr, /T002|T003/);
 });
+test('tarefa de dados da fase de interface não exige o especialista de componentes', t => {
+  const root = temporary(t), script = join(ROOT, 'skills/specsfy-05-tasks/scripts/validate_interface_tasks.mjs');
+  const annotation = '  - Especialista: specsfy-specialist-ui-components (components)';
+  const tasks = [
+    '- [ ] T001 [CODE] Criar a lista em src/clients/List.tsx e atualizar INTERFACE.md — Refs: FR-001 — Depends: none',
+    annotation,
+    '- [ ] T002 [CODE] Criar os dados falsos da lista com Faker em mockup/data/clients.ts — Refs: FR-001 — Depends: none',
+  ].join('\n');
+  const markdown = [
+    '| Interface para pessoas | Sim |',
+    '#### Stack e convenções de interface',
+    'Inertia com React e Tailwind.',
+    fixtures.phase.slice(fixtures.phase.indexOf('### 10.')).replace(/^- \[ \] T001.*$/m, tasks),
+  ].join('\n\n');
+  const spec = put(root, 'spec.md', markdown);
+  const result = node(script, [spec]);
+  assert.equal(result.status, 0, result.stderr);
+  put(root, 'spec.md', markdown.replace(`${annotation}\n`, ''));
+  const missing = node(script, [spec]);
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /T001/);
+  assert.doesNotMatch(missing.stderr, /T002/);
+});
 test('inspeção identifica stack, rotas e componentes já existentes', t => {
   const root = temporary(t);
   put(root, 'package.json', JSON.stringify({ dependencies: { next: '1', react: '1', tailwindcss: '1', 'react-hook-form': '1' } }));

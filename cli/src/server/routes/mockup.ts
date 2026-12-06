@@ -72,7 +72,7 @@ export const mockupRoutes: Route[] = [
     handler: async ({ root, request }) => {
       const body = await readBody(request);
       const file = requiredString(body, "file");
-      const view = body.revoke === true ? await revokeComponent(root, file) : await approveComponent(root, file, { by: optionalString(body, "by") || panelAuthor() });
+      const view = body.revoke === true ? await revokeComponent(root, file, { by: optionalString(body, "by") || panelAuthor() }) : await approveComponent(root, file, { by: optionalString(body, "by") || panelAuthor() });
       return storybookComponentView(root, view);
     },
   },

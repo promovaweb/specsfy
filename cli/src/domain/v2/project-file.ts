@@ -147,7 +147,10 @@ export async function phaseConditions(root: string, file: ProjectFile, from: Pha
       return [{ id: "specs-defined", ok: defined > 0, count: defined, message: defined ? `${defined} spec(s) with the Definition Gate passed.` : "No spec has the Definition Gate passed yet." }];
     }
     case "mockup": {
-      const open = await openFeedback(root);
+      // With rounds, only the suggestions of the approved specs count: a
+      // later round already planned does not hold the phase back.
+      const approved = Array.isArray(file.mockup.specs) ? (file.mockup.specs as unknown[]).map(String) : [];
+      const open = (await openFeedback(root)).filter((item) => !file.mockup.approvedAt || !approved.length || (item.spec !== null && approved.includes(item.spec)));
       return [{
         id: "mockup-approved",
         ok: Boolean(file.mockup.approvedAt),
@@ -246,9 +249,33 @@ const SERVER_TASK = new RegExp([
   String.raw`database/migrations`, String.raw`app/Models`, String.raw`app/Http/Controllers`, String.raw`app/Jobs`,
 ].join("|"), "iu");
 
-/** Open tasks of a spec that create server code, refused in the `mockup` phase. */
+const SERVER_PHASE_HEADING = /^#{3,6}\s+Fase de servidor\b/iu;
+const INTERFACE_PHASE_HEADING = /^#{3,6}\s+Fase de interface\b/iu;
+
+/** Phase heading (`interface`, `server` or `other`) each line of the spec sits under. */
+function phaseOfLines(content: string): Array<"interface" | "server" | "other"> {
+  let current: "interface" | "server" | "other" = "other";
+  return content.split("\n").map((line) => {
+    if (/^#{1,6}\s/u.test(line)) current = SERVER_PHASE_HEADING.test(line) ? "server" : INTERFACE_PHASE_HEADING.test(line) ? "interface" : "other";
+    return current;
+  });
+}
+
+/**
+ * Open tasks of a spec that create server code, refused in the `mockup`
+ * phase. A task under `#### Fase de servidor` is planned for the backend
+ * phase, as the template asks, and never fails; a server task mixed in
+ * `#### Fase de interface` fails. In a spec without the server phase
+ * heading, every other open server task fails as before.
+ */
 export function serverTaskViolations(content: string): Array<{ task: string; text: string; line_number: number }> {
+  const phases = phaseOfLines(content);
+  const hasServerPhase = phases.includes("server");
   return parseTasks(content)
-    .filter((task) => task.status !== "done" && SERVER_TASK.test(task.text))
+    .filter((task) => {
+      if (task.status === "done" || !SERVER_TASK.test(task.text)) return false;
+      const phase = phases[task.line_number - 1] ?? "other";
+      return phase === "interface" || (phase === "other" && !hasServerPhase);
+    })
     .map((task) => ({ task: task.id, text: task.text, line_number: task.line_number }));
 }

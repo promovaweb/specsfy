@@ -387,7 +387,7 @@ componente e da story. A página de conceito é [mockup.md](mockup.md) (specs
 | `mockup init` | Grava o kit em `.specsfy/run/mockup/`, cria `mockup/` e o que falta em `resources/js/` e acrescenta as dependências ao `package.json`. Não instala nada. | `--dry-run`, `--project <dir>` |
 | `mockup routes` | Lista as rotas com página, dados, variações, spec e ações. | `[spec]`, `--project <dir>` |
 | `mockup check` | Valida `mockup/routes.json` (sai com 10 quando reprova). | `--project <dir>` |
-| `mockup approve` | Registra a aprovação do mockup no `project.json`; recusa com sugestão aberta, tarefa de interface aberta ou componente sem aprovação. | `--by <name>`, `--note <text>`, `--project <dir>` |
+| `mockup approve` | Registra a aprovação do mockup no `project.json`; recusa com sugestão aberta, tarefa de interface aberta ou componente sem aprovação. Com `--spec`, aprova uma rodada só com as specs citadas e grava `mockup.rounds` e `mockup.specs`; na fase `mockup`, move o projeto para `backend`. | `--spec <specs>`, `--by <name>`, `--note <text>`, `--project <dir>` |
 | `feedback list` | Lista as sugestões. | `[spec]`, `--status open\|planned\|applied\|dismissed`, `--route <path>`, `--project <dir>` |
 | `feedback show` | Mostra uma sugestão. | `<id>`, `--project <dir>` |
 | `feedback add` | Grava uma sugestão e a tarefa `R`; a barra do mockup usa este command. | `--route <path>`, `--text <text>`, `--kind <kind>`, `--spec <spec>`, `--variant <name>`, `--viewport <name>`, `--payload <json>`, `--author <name>`, `--project <dir>` |
@@ -558,7 +558,7 @@ aparecem quando o projeto usa os arquivos da v2.
 | `gate tasks` | Valida as tarefas da seção 14: contrato, dependências, cobertura dos IDs e migrations. | `<spec>`, `--allow-draft`, `--project <dir>` |
 | `gate interface` | Valida a fase de interface das tarefas de uma spec com interface para pessoas. | `<spec>`, `--project <dir>` |
 | `gate trace` | Confere a rastreabilidade entre os IDs da spec e os marcadores dos testes. | `<spec>`, `--kinds <kinds>`, `--full-chain`, `--minimum-tests <n>`, `--project <dir>` |
-| `gate acceptance` | Confere se cada item de aceite (AC) tem um resultado aprovado. | `<spec>`, `--attestation <file>`, `--project <dir>` |
+| `gate acceptance` | Confere se cada item de aceite (AC) tem um resultado aprovado: a coluna Evidência da seção 12 traz `Passed` ou começa por `Aprovado`, `Aprovada` ou `Passou`; quando falta, `hints` explica o formato. | `<spec>`, `--attestation <file>`, `--project <dir>` |
 | `gate evidence` | Confere as provas materiais das tarefas no Evidence Contract 1. | `<spec>`, `--delivery`, `--task <id>`, `--attestation <file>`, `--project <dir>` |
 | `gate findings` | Valida os achados de produto, arquitetura e segurança registrados na spec. | `<spec>`, `--project <dir>` |
 | `gate database` | Confere que os testes usam um banco separado e que um comando não apaga dados. | `--command <command>`, `--project <dir>` |
@@ -587,8 +587,12 @@ avisos vão para stderr. Com `--json`, aparecem em `data.warnings` com
 `severity: "warning"`, `kind`, `message` e, para avisos de uma spec, `spec`,
 `name`, o modo quando houver e `signals` com as evidências. A stack é calculada uma vez por
 execução. Se a detecção falhar, o aviso `stack-detection-failed` informa que a
-análise continua com as declarações disponíveis em `.specsfy/STACK.md`. O
-resultado dos gates, o código de saída e o arquivo de atestação seguem a
+análise continua com as declarações disponíveis em `.specsfy/STACK.md`. Um
+sinal do especialista `laravel` num projeto Laravel for Go ou Laravel for
+Rust aparece como `specsfy-specialist-laravel-go` ou
+`specsfy-specialist-laravel-rust`, o especialista que a stack usa; um caminho
+de módulo como `go.laravel.com/db/sqlite` no STACK.md não declara o Laravel
+PHP. O resultado dos gates, o código de saída e o arquivo de atestação seguem a
 política de verificação.
 
 ### Contexto

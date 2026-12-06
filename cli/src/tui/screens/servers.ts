@@ -80,9 +80,9 @@ function countersLine(renderer: CliRenderer, theme: Theme, store: ProjectStore):
   parts.push(["    Storybook ", theme.textDim]);
   if (!v2.storybook) parts.push([`${glyphs.pending} not set up`, theme.textDim]);
   else {
-    const waiting = v2.storybook.pending + v2.storybook.stale;
+    const waiting = v2.storybook.pending + v2.storybook.stale + v2.storybook.revoked;
     parts.push(waiting
-      ? [`${glyphs.warn} ${v2.storybook.pending} pending ${glyphs.bullet} ${v2.storybook.stale} stale`, theme.warn]
+      ? [`${glyphs.warn} ${v2.storybook.pending} pending ${glyphs.bullet} ${v2.storybook.stale} stale${v2.storybook.revoked ? ` ${glyphs.bullet} ${v2.storybook.revoked} revoked` : ""}`, theme.warn]
       : [`${glyphs.ok} ${v2.storybook.approved}/${v2.storybook.total} approved`, theme.ok]);
   }
   return segments(renderer, parts);

@@ -3,11 +3,13 @@
  * one case reported in the example run and checks the fix.
  */
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { hostname } from "node:os";
 import { dirname, join } from "node:path";
 import { appendReviewTask, parseReviewTasks } from "../../src/domain/progress.ts";
 import { equivalentSpecJson, planMigration } from "../../src/domain/v2/migrate-v1.ts";
-import { initProject } from "../../src/domain/v2/project-file.ts";
+import { initProject, serverTaskViolations } from "../../src/domain/v2/project-file.ts";
+import { approveMockup } from "../../src/domain/v2/mockup.ts";
 import { setStatus } from "../../src/domain/v2/task-status.ts";
 import { timeSettings, timesheet } from "../../src/domain/v2/time.ts";
 import { addComment, setComment, specTarget } from "../../src/domain/v2/comments.ts";
@@ -17,8 +19,11 @@ import { explainMissingSkill } from "../../src/domain/installer.ts";
 import { requiredOnly } from "../../src/cli/commands/framework.ts";
 import { AppError } from "../../src/app/errors.ts";
 import { ExitCode } from "../../src/app/exit-codes.ts";
+import { allowedHosts, defaultCommand, serveHost } from "../../src/server/processes.ts";
+import viteTemplate from "../../src/domain/v2/mockup-kit/runtime/vite.config.ts.tpl" with { type: "text" };
+import storybookTemplate from "../../src/domain/v2/mockup-kit/storybook/main.ts.tpl" with { type: "text" };
 import { runCli } from "../lifecycle/helpers.ts";
-import { isolate, json, makeProject, text, writeSettings } from "./helpers.ts";
+import { isolate, json, makeProject, SPEC, text, writeSettings } from "./helpers.ts";
 
 let project: ReturnType<typeof makeProject>;
 let restore: () => void;
@@ -191,5 +196,72 @@ describe("install --specialist (item 6)", () => {
       { name: "specsfy-specialist-docker", by: ["specsfy-specialist-server", "specsfy-specialist-delivery"] },
       { name: "specsfy-specialist-server", by: ["specsfy-specialist-delivery"] },
     ]);
+  });
+});
+
+describe("mockup and Storybook over the network (item 18)", () => {
+  test("the default commands pass {host}, and serve.host of the project wins", async () => {
+    mkdirSync(join(project.root, "mockup"), { recursive: true });
+    writeFileSync(join(project.root, "mockup", "routes.json"), "{}");
+    mkdirSync(join(project.root, ".storybook"), { recursive: true });
+    expect(defaultCommand(project.root, "mockup")).toContain("--host {host}");
+    expect(defaultCommand(project.root, "storybook")).toContain("--host {host}");
+    const file = { schema: "specsfy.servers/1", host: "0.0.0.0", servers: {} };
+    expect(serveHost(file, undefined, project.root)).toBe("0.0.0.0");
+    writeProjectSettings(project.root, { serve: { host: "100.64.0.1", allowedHosts: ".ts.net, example.test" } });
+    expect(serveHost(file, undefined, project.root)).toBe("100.64.0.1");
+    expect(allowedHosts(project.root)).toEqual(expect.arrayContaining([hostname(), ".ts.net", "example.test"]));
+  });
+
+  test("the kit accepts every host name with 0.0.0.0 and the machine name otherwise", () => {
+    expect(viteTemplate).toContain("server: { host, allowedHosts, fs: { allow: [root] } }");
+    expect(viteTemplate).toContain("host === '0.0.0.0' || host === '::'");
+    expect(viteTemplate).toContain("SPECSFY_ALLOWED_HOSTS");
+    expect(viteTemplate).not.toContain("host: '127.0.0.1'");
+    expect(storybookTemplate).toContain("server: { ...viteConfig.server, allowedHosts }");
+  });
+});
+
+describe("mockup rounds and gates of the mockup phase (items 8, 9, 10)", () => {
+  function secondSpec(): string {
+    const directory = join(project.root, "specs", "planned", "0009-agenda");
+    mkdirSync(directory, { recursive: true });
+    const path = join(directory, "spec.md");
+    writeFileSync(path, SPEC.replace("# 0007 Pedidos", "# 0009 Agenda").replace("- [ ] T001 [UI]", "- [x] T001 [UI]"));
+    return path;
+  }
+
+  async function mockupPhase(): Promise<void> {
+    await initProject(project.root, { flow: "mockup-first", mvp: "skipped" });
+    const path = join(project.root, ".specsfy", "project.json");
+    const data = json(path);
+    data.phase = "mockup";
+    writeFileSync(path, JSON.stringify(data));
+  }
+
+  test("mockup approve --spec approves one round while another spec still has interface tasks, and the phase moves to backend", async () => {
+    secondSpec();
+    await mockupPhase();
+    let failure: unknown;
+    try { await approveMockup(project.root, { by: "luiz" }); } catch (caught) { failure = caught; }
+    expect((failure as AppError).code).toBe(ExitCode.GATE_FAILED);
+    const approved = await approveMockup(project.root, { by: "luiz", note: "Rodada 1", specs: ["0009"] });
+    expect(approved).toMatchObject({ specs: ["0009"], phase: "backend" });
+    const file = json(join(project.root, ".specsfy", "project.json"));
+    expect(file.mockup).toMatchObject({ approvedBy: "luiz", specs: ["0009"], rounds: [{ by: "luiz", note: "Rodada 1", specs: ["0009"] }] });
+    expect(file.phase).toBe("backend");
+    expect(file.history.at(-1)).toMatchObject({ from: "mockup", to: "backend", reason: "mockup approve" });
+  });
+
+  test("gate tasks in the mockup phase accepts server tasks under Fase de servidor and refuses them in Fase de interface", () => {
+    const content = [
+      "### 14. Tarefas", "", "#### Fase de interface", "",
+      "- [ ] T001 [UI] Criar a página em resources/js/pages/patients/index.tsx — Depends: none",
+      "- [ ] T002 [CODE] Criar o model Patient em app/Models/Patient.php — Depends: none", "",
+      "#### Fase de servidor", "",
+      "- [ ] T003 [CODE] [MIGRATION] Criar a migration em database/migrations/create_patients.go — Depends: T001", "",
+      "### 15. Ordem de execução", "",
+    ].join("\n");
+    expect(serverTaskViolations(content).map((item) => item.task)).toEqual(["T002"]);
   });
 });

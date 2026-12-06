@@ -118,6 +118,7 @@ export const APPROVAL: Record<ApprovalState, { label: string; tone: Tone }> = {
   approved: { label: "Aprovado", tone: "success" },
   pending: { label: "Aguardando aprovação", tone: "warning" },
   stale: { label: "Aprovação vencida", tone: "danger" },
+  revoked: { label: "Aprovação revogada", tone: "danger" },
   "missing-story": { label: "Sem story", tone: "danger" },
 };
 

@@ -63,8 +63,12 @@ no próprio projeto. O processo é filho do `specsfy serve` (spec 0030), que o
 inicia na porta do mockup com:
 
 ```bash
-npx vite --config .specsfy/run/mockup/vite.config.ts --port <porta> --strictPort
+npx vite --config .specsfy/run/mockup/vite.config.ts --host <host> --port <porta> --strictPort
 ```
+
+O host é o `serve.host`. O kit aceita o nome da máquina e os de
+`serve.allowedHosts`; com `0.0.0.0` aceita qualquer nome, para que a
+tailnet e a rede local não recebam 403.
 
 | Arquivo gerado | Papel |
 | --- | --- |
@@ -140,7 +144,29 @@ Trocar o status da tarefa `R` pelo `tasks status` muda a sugestão, e o
 | houver componente sem story, sem as stories mínimas ou sem aprovação válida | `stories-approved` |
 
 A passagem da fase `mockup` para `backend` (`project phase backend`) exige a
-aprovação e nenhuma sugestão `open` ou `planned`.
+aprovação e nenhuma sugestão `open` ou `planned`. Quando a aprovação acontece
+na fase `mockup` do fluxo `mockup-first`, o próprio `mockup approve` move o
+projeto para `backend` e grava a mudança no histórico com o motivo
+`mockup approve`.
+
+### Rodadas
+
+`mockup approve --spec 0001,0002,0003` aprova uma rodada: só contam as
+sugestões, as tarefas de interface e os componentes do Storybook dessas
+specs, então outra rodada já planejada em specs seguintes não bloqueia esta.
+A aprovação grava a rodada em `mockup.rounds` (`at`, `by`, `note`, `specs`) e
+acumula as specs aprovadas em `mockup.specs`. Depois de uma rodada, a condição
+`no-open-suggestions` da fase olha só as sugestões das specs aprovadas. Sem
+`--spec`, o mockup inteiro é conferido, como antes, e a rodada fica com
+`specs` vazio.
+
+### Tarefas de servidor na fase mockup
+
+Na fase `mockup`, o `gate tasks` reprova tarefa aberta que cria migration,
+model, controller, rota de servidor ou fila quando ela está sob
+`#### Fase de interface`. Sob `#### Fase de servidor` ela está planejada para
+a fase `backend`, como o template pede, e passa. Numa spec sem o título da
+fase de servidor, toda tarefa de servidor aberta continua reprovada.
 
 ## Storybook
 
@@ -151,7 +177,7 @@ pacotes `storybook`, `@storybook/react-vite`, `@storybook/addon-a11y` e
 Storybook com:
 
 ```bash
-npx storybook dev -p <porta> --no-open --ci
+npx storybook dev -p <porta> --host <host> --no-open --ci
 ```
 
 O `storybook scan` lê `resources/js/components/` e, por análise de texto, as
@@ -185,7 +211,7 @@ JSX (`<CustomerCard`) e as aprovações registradas para a spec. No fluxo
 | `mockup init [--dry-run]` | grava o kit em `.specsfy/run/mockup/`, cria `mockup/` e o que falta em `resources/js/` e acrescenta as dependências ao `package.json` | 0, 2, 6 |
 | `mockup routes [<spec>]` | lista as rotas com página, dados, variações, spec e ações | 0, 6 |
 | `mockup check` | valida `mockup/routes.json` | 0, 6, 10 |
-| `mockup approve [--by <nome>] [--note <texto>]` | registra a aprovação do mockup | 0, 2, 10 |
+| `mockup approve [--spec <specs>] [--by <nome>] [--note <texto>]` | registra a aprovação do mockup ou de uma rodada | 0, 2, 10 |
 | `feedback list [<spec>] [--status <estado>] [--route <caminho>]` | lista as sugestões | 0, 2, 6 |
 | `feedback show <id>` | mostra uma sugestão | 0, 6 |
 | `feedback add --route <caminho> --text <texto> [--kind] [--spec] [--variant] [--viewport] [--payload <json>] [--author]` | grava uma sugestão; a barra usa este command | 0, 2, 6 |
@@ -194,7 +220,7 @@ JSX (`<CustomerCard`) e as aprovações registradas para a spec. No fluxo
 | `storybook scan` | lista componentes, stories, faltas e aprovação | 0 |
 | `storybook scaffold <componente>` | cria a story inicial ao lado do componente | 0, 2, 6 |
 | `storybook approve <componente> [--spec] [--by]` | aprova com o hash atual | 0, 2, 6 |
-| `storybook revoke <componente>` | remove a aprovação | 0, 2, 6 |
+| `storybook revoke <componente> [--by]` | revoga a aprovação: estado `revoked`, com `revokedAt` e `revokedBy` no `storybook.json` até nova aprovação; API, painel e TUI mostram, e o `gate storybook` reprova | 0, 2, 6 |
 | `gate mockup <spec>` | rota, dados e variações `default`, `empty` e `error` para cada tela da spec | 0, 6, 10 |
 | `gate storybook <spec>` | story, stories mínimas e aprovação válida para cada componente da spec | 0, 6, 10 |
 

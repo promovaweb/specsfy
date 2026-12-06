@@ -747,7 +747,7 @@ export interface CommentPatchRequest {
 /* Storybook (spec 0034)                                                      */
 /* -------------------------------------------------------------------------- */
 
-export type ApprovalState = "approved" | "pending" | "stale" | "missing-story";
+export type ApprovalState = "approved" | "pending" | "stale" | "revoked" | "missing-story";
 
 /** One component of the Storybook scan. */
 export interface StorybookComponent {
@@ -760,6 +760,9 @@ export interface StorybookComponent {
   hash: string | null;
   approvedAt: IsoDate | null;
   approvedBy: string | null;
+  /** When and by whom the approval was revoked (`state: "revoked"`), until a new approval. */
+  revokedAt: IsoDate | null;
+  revokedBy: string | null;
   spec: string | null;
   state: ApprovalState;
   /** Storybook story id, for the frame (`?path=/story/<id>`). */

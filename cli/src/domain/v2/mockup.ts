@@ -31,7 +31,7 @@ import { currentAgent } from "./agents-file.ts";
 import { readProjectFile } from "./project-file.ts";
 import { specNumber } from "./spec-file.ts";
 import { openFeedback } from "./feedback.ts";
-import { scanStorybook, storybookProblems } from "./storybook.ts";
+import { scanStorybook, storybookGate, storybookProblems, type StorybookProblem } from "./storybook.ts";
 import { APP_ENTRY, MOCKUP_RUNTIME_DIR, PROJECT_FILES, RUNTIME_FILES } from "./mockup-kit/index.ts";
 
 /** Schema of `mockup/routes.json`. */
@@ -247,13 +247,13 @@ export interface MockupInitResult {
 }
 
 /** Command that starts the mockup server, run by the supervisor of `specsfy serve`. */
-export function mockupServerCommand(port: number | string = "<port>"): string[] {
-  return ["npx", "vite", "--config", `${MOCKUP_RUNTIME_DIR}/vite.config.ts`, "--port", String(port), "--strictPort"];
+export function mockupServerCommand(port: number | string = "<port>", host?: string): string[] {
+  return ["npx", "vite", "--config", `${MOCKUP_RUNTIME_DIR}/vite.config.ts`, ...(host ? ["--host", host] : []), "--port", String(port), "--strictPort"];
 }
 
 /** Command that starts Storybook, run by the supervisor of `specsfy serve` (spec 0034). */
-export function storybookServerCommand(port: number | string = "<port>"): string[] {
-  return ["npx", "storybook", "dev", "-p", String(port), "--no-open", "--ci"];
+export function storybookServerCommand(port: number | string = "<port>", host?: string): string[] {
+  return ["npx", "storybook", "dev", "-p", String(port), ...(host ? ["--host", host] : []), "--no-open", "--ci"];
 }
 
 /** Writes (or rewrites) the server kit in `.specsfy/run/mockup/`. Returns the written paths. */
@@ -334,14 +334,27 @@ export interface ApprovalCondition {
   details?: unknown;
 }
 
-/** Conditions of `mockup approve`: suggestions, interface tasks and Storybook approvals. */
-export async function approvalConditions(root: string): Promise<ApprovalCondition[]> {
-  const feedback = await openFeedback(root);
+/**
+ * Conditions of `mockup approve`: suggestions, interface tasks and Storybook
+ * approvals. With `specs` (one round of the mockup) only the suggestions,
+ * interface tasks and components of those specs count, so a later round
+ * already planned in other specs does not block this one.
+ */
+export async function approvalConditions(root: string, specs: readonly string[] = []): Promise<ApprovalCondition[]> {
+  const round = new Set(specs);
+  const feedback = (await openFeedback(root)).filter((item) => !round.size || (item.spec !== null && round.has(item.spec)));
   const tasks: Array<{ spec: string; task: string; text: string }> = [];
   for (const specPath of await scanSpecPaths(root)) {
+    if (round.size && !round.has(specNumber(specPath))) continue;
     for (const task of openInterfaceTasks(await readFile(specPath, "utf8"))) tasks.push({ spec: specNumber(specPath), ...task });
   }
-  const problems = storybookProblems(await scanStorybook(root));
+  let problems: StorybookProblem[];
+  if (round.size) {
+    problems = [];
+    for (const spec of round) problems.push(...(await storybookGate(root, spec)).problems);
+  } else {
+    problems = storybookProblems(await scanStorybook(root));
+  }
   return [
     { id: "no-open-suggestions", ok: !feedback.length, message: feedback.length ? `${feedback.length} suggestion(s) open or planned: ${feedback.map((item) => `${item.id} (${item.status})`).join(", ")}.` : "No suggestion open or planned.", details: feedback.map((item) => ({ id: item.id, status: item.status, spec: item.spec, task: item.reviewTask ?? null })) },
     { id: "interface-tasks-done", ok: !tasks.length, message: tasks.length ? `${tasks.length} interface task(s) open: ${tasks.map((item) => `${item.spec} ${item.task}`).join(", ")}.` : "No interface task open.", details: tasks },
@@ -349,21 +362,51 @@ export async function approvalConditions(root: string): Promise<ApprovalConditio
   ];
 }
 
+/** One approved round of the mockup, in `mockup.rounds` of `project.json`. */
+export interface MockupRound {
+  at: string;
+  by: string;
+  note: string | null;
+  /** Specs of the round; empty for an approval of the whole mockup. */
+  specs: string[];
+}
+
 /**
  * `mockup approve`: records `mockup.approvedAt`, `approvedBy` and `note` in
- * `.specsfy/project.json`. GATE_FAILED with the conditions when any fails;
- * USAGE without `project.json`.
+ * `.specsfy/project.json`, plus the round in `mockup.rounds` and its specs
+ * in `mockup.specs`. With `specs`, only those specs are checked. In the
+ * `mockup` phase of the `mockup-first` flow the project moves to `backend`
+ * with the approval (history reason `mockup approve`). GATE_FAILED with the
+ * conditions when any fails; USAGE without `project.json`.
  */
-export async function approveMockup(root: string, input: { by?: string; note?: string } = {}): Promise<{ approvedAt: string; approvedBy: string; note: string | null; conditions: ApprovalCondition[] }> {
+export async function approveMockup(root: string, input: { by?: string; note?: string; specs?: readonly string[] } = {}): Promise<{ approvedAt: string; approvedBy: string; note: string | null; specs: string[]; phase: string | null; conditions: ApprovalCondition[] }> {
   const loaded = await readProjectFile(root);
   if (!loaded.exists) throw error.usage("The mockup approval lives in .specsfy/project.json. Run project init --flow mockup-first first.");
-  const conditions = await approvalConditions(root);
+  const specs: string[] = [];
+  for (const value of input.specs ?? []) {
+    for (const part of String(value).split(",").map((item) => item.trim()).filter(Boolean)) specs.push(specNumber(await resolveSpecPath(root, part)));
+  }
+  const round = [...new Set(specs)].sort();
+  const conditions = await approvalConditions(root, round);
   const failing = conditions.filter((item) => !item.ok);
   if (failing.length) throw new AppError(ExitCode.GATE_FAILED, `The mockup cannot be approved: ${failing.map((item) => item.message).join(" ")}`, { conditions });
   const approvedAt = nowIso();
   const approvedBy = input.by?.trim() || currentAgent();
   const note = input.note?.trim() || null;
-  loaded.data.mockup = { ...loaded.data.mockup, approvedAt, approvedBy, note };
+  const rounds = (Array.isArray(loaded.data.mockup.rounds) ? loaded.data.mockup.rounds : []) as MockupRound[];
+  const approvedSpecs = Array.isArray(loaded.data.mockup.specs) ? (loaded.data.mockup.specs as unknown[]).map(String) : [];
+  loaded.data.mockup = {
+    ...loaded.data.mockup,
+    approvedAt,
+    approvedBy,
+    note,
+    rounds: [...rounds, { at: approvedAt, by: approvedBy, note, specs: round }],
+    specs: [...new Set([...approvedSpecs, ...round])].sort(),
+  };
+  if (loaded.data.flow === "mockup-first" && loaded.data.phase === "mockup") {
+    loaded.data.history.push({ at: approvedAt, from: "mockup", to: "backend", by: approvedBy, forced: false, reason: "mockup approve" });
+    loaded.data.phase = "backend";
+  }
   await writeJsonFile(loaded);
-  return { approvedAt, approvedBy, note, conditions };
+  return { approvedAt, approvedBy, note, specs: round, phase: loaded.data.phase, conditions };
 }

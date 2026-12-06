@@ -101,7 +101,7 @@ describe("serve: mockup and Storybook", () => {
   });
 
   test("Storybook scan, approve and revoke", async () => {
-    expect((await call("GET", "/storybook")).json.data).toEqual({ components: [], totals: { approved: 0, pending: 0, stale: 0, "missing-story": 0 } });
+    expect((await call("GET", "/storybook")).json.data).toEqual({ components: [], totals: { approved: 0, pending: 0, stale: 0, revoked: 0, "missing-story": 0 } });
     const dir = join(project.root, "resources", "js", "components");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "order-card.tsx"), "export function OrderCard() { return <div />; }\n");
@@ -113,7 +113,7 @@ describe("serve: mockup and Storybook", () => {
     const approved = await call("POST", "/storybook/approve", { file: "resources/js/components/order-card.tsx", by: "luiz" });
     expect(approved.json.data).toMatchObject({ state: "approved", approvedBy: "luiz" });
     const revoked = await call("POST", "/storybook/approve", { file: "resources/js/components/order-card.tsx", revoke: true });
-    expect(revoked.json.data.state).toBe("pending");
+    expect(revoked.json.data).toMatchObject({ state: "revoked", approvedAt: null, revokedBy: expect.any(String) });
   });
 });
 
@@ -210,8 +210,8 @@ describe("supervisor defaults", () => {
       mkdirSync(join(other.root, "mockup"), { recursive: true });
       writeFileSync(join(other.root, "mockup", "routes.json"), "{}");
       mkdirSync(join(other.root, ".storybook"), { recursive: true });
-      expect(defaultCommand(other.root, "mockup")).toBe("npx vite --config .specsfy/run/mockup/vite.config.ts --port {port} --strictPort");
-      expect(defaultCommand(other.root, "storybook")).toBe("npx storybook dev -p {port} --no-open --ci");
+      expect(defaultCommand(other.root, "mockup")).toBe("npx vite --config .specsfy/run/mockup/vite.config.ts --host {host} --port {port} --strictPort");
+      expect(defaultCommand(other.root, "storybook")).toBe("npx storybook dev -p {port} --host {host} --no-open --ci");
     } finally {
       other.cleanup();
     }
