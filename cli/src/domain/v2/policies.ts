@@ -7,7 +7,9 @@
  *   fail in the `mockup-first` flow and become a warning in `classic`.
  * - `deliveryReviewPolicy` (`tasks delivery`, `gate evidence --delivery`):
  *   an open review task (`R`) fails; in the `mockup-first` flow the
- *   Storybook rule of spec 0034 (`storybookDeliveryPolicy`) is added.
+ *   Storybook rule of spec 0034 (`storybookDeliveryPolicy`) is added, and
+ *   in the `backend` or `delivered` phase the comparison of spec 0035
+ *   (`compareDeliveryPolicy`): every route of the spec without difference.
  *
  * A project without `.specsfy/project.json`, comments or review tasks gets
  * `null`: the gate behaves exactly as in v1.
@@ -20,6 +22,7 @@ import { blockingComments } from "./comments.ts";
 import { readProjectFile, serverTaskViolations } from "./project-file.ts";
 import { readSpecFile, taskViews } from "./spec-file.ts";
 import { storybookGate } from "./storybook.ts";
+import { compareDeliveryPolicy } from "./compare.ts";
 
 async function specPathOf(project: string, values: Record<string, unknown>): Promise<string | null> {
   if (!values.spec) return null;
@@ -67,14 +70,18 @@ export async function definitionCommentsPolicy(project: string, values: Record<s
  * command runs in delivery mode.
  */
 export async function deliveryReviewPolicy(project: string, values: Record<string, unknown>, active: boolean): Promise<PolicyResult | null> {
-  const review = await reviewTasksPolicy(project, values, active);
-  const storybook = await storybookDeliveryPolicy(project, values, active);
-  if (!review || !storybook) return review ?? storybook;
+  const found = [
+    await reviewTasksPolicy(project, values, active),
+    await storybookDeliveryPolicy(project, values, active),
+    // Spec 0035: routes of the spec compared with the application, in the backend phase.
+    await compareDeliveryPolicy(project, values, active),
+  ].filter((item): item is PolicyResult => Boolean(item) && (item!.fail || item!.rule !== "compare"));
+  if (found.length < 2) return found[0] ?? null;
   return {
-    rule: `${review.rule}+${storybook.rule}`,
-    fail: review.fail || storybook.fail,
-    messages: [...review.messages, ...storybook.messages],
-    details: { [review.rule]: review.details, [storybook.rule]: storybook.details },
+    rule: found.map((item) => item.rule).join("+"),
+    fail: found.some((item) => item.fail),
+    messages: found.flatMap((item) => item.messages),
+    details: Object.fromEntries(found.map((item) => [item.rule, item.details])),
   };
 }
 

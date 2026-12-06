@@ -8,11 +8,30 @@
  * change and its kind) and sees the suggestions of the page with their
  * state. It only exists in the mockup server; the real application never
  * loads this file.
+ *
+ * What the person reads is in Brazilian Portuguese (labels, titles,
+ * messages); values sent to the server (kinds, variants, statuses) stay in
+ * English and are only translated for display.
  */
 import { VIEWPORTS, viewportOf } from './viewports.ts';
 
 /** Kinds of suggestion. */
 export const SUGGESTION_KINDS = ['color', 'layout', 'component', 'style', 'typography', 'spacing', 'text', 'other'] as const;
+
+/** Portuguese labels shown for values that stay in English in the data. */
+export const LABELS: Readonly<Record<string, string>> = {
+  color: 'cor', layout: 'disposição', component: 'componente', style: 'estilo', typography: 'tipografia',
+  spacing: 'espaçamento', text: 'texto', other: 'outro',
+  open: 'aberta', planned: 'planejada', applied: 'aplicada', dismissed: 'descartada',
+  default: 'padrão', empty: 'vazia', error: 'erro', many: 'muitos', loading: 'carregando',
+  'full-hd': 'Full HD', notebook: 'Notebook', tablet: 'Tablet', 'foldable-open': 'Dobrável aberto',
+  'foldable-closed': 'Dobrável fechado', phone: 'Celular',
+};
+
+/** Label of a value for display, falling back to the value itself. */
+export function label(value: string): string {
+  return LABELS[value] ?? value;
+}
 
 interface MockupState {
   route: string | null;
@@ -118,32 +137,32 @@ export function mountBar(): void {
   const framed = window.parent !== window;
   const outline = element('div', { class: 'outline' });
   const tip = element('div', { class: 'tip' });
-  const bar = element('div', { class: 'bar', role: 'toolbar', 'aria-label': 'Specsfy mockup' });
+  const bar = element('div', { class: 'bar', role: 'toolbar', 'aria-label': 'Mockup do Specsfy' });
   shadow.append(outline, tip, bar);
 
   const head = element('div', { class: 'row' });
   const title = element('span', { class: 'title' }, 'Specsfy');
   const where = element('span', { class: 'muted' });
-  const collapse = element('button', { title: 'Collapse' }, '–');
+  const collapse = element('button', { title: 'Recolher' }, '–');
   head.append(title, where, collapse);
 
   const controls = element('div', { class: 'row' });
-  const viewport = element('select', { title: 'Resolution' });
-  for (const item of VIEWPORTS) viewport.appendChild(element('option', { value: item.name }, `${item.label} ${item.width}`));
-  const variant = element('select', { title: 'Data variant' });
-  const theme = element('button', { title: 'Light or dark theme' }, 'Theme');
-  const suggest = element('button', { 'aria-pressed': 'false', title: 'Suggestion mode' }, 'Suggest');
-  const listToggle = element('button', { title: 'Suggestions of this page' }, 'List');
+  const viewport = element('select', { title: 'Resolução' });
+  for (const item of VIEWPORTS) viewport.appendChild(element('option', { value: item.name }, `${label(item.name)} ${item.width}`));
+  const variant = element('select', { title: 'Variação dos dados' });
+  const theme = element('button', { title: 'Tema claro ou escuro' }, 'Tema');
+  const suggest = element('button', { 'aria-pressed': 'false', title: 'Modo de sugestão' }, 'Sugerir');
+  const listToggle = element('button', { title: 'Sugestões desta página' }, 'Lista');
   controls.append(viewport, variant, theme, suggest, listToggle);
 
   const form = element('form', { class: 'hidden' });
   const formTarget = element('div', { class: 'muted' });
-  const kind = element('select', { title: 'Kind' });
-  for (const item of SUGGESTION_KINDS) kind.appendChild(element('option', { value: item }, item));
-  const textArea = element('textarea', { placeholder: 'What should change?', required: 'true' });
+  const kind = element('select', { title: 'Tipo' });
+  for (const item of SUGGESTION_KINDS) kind.appendChild(element('option', { value: item }, label(item)));
+  const textArea = element('textarea', { placeholder: 'O que deve mudar?', required: 'true' });
   const actions = element('div', { class: 'row' });
-  const save = element('button', { type: 'submit' }, 'Send');
-  const cancel = element('button', { type: 'button' }, 'Cancel');
+  const save = element('button', { type: 'submit' }, 'Enviar');
+  const cancel = element('button', { type: 'button' }, 'Cancelar');
   actions.append(kind, save, cancel);
   form.append(formTarget, textArea, actions);
 
@@ -157,13 +176,13 @@ export function mountBar(): void {
 
   const current = viewportOf(window.innerWidth, window.innerHeight);
   viewport.value = current.name;
-  if (!framed) viewport.title = 'Resolution: opens the page inside a frame';
+  if (!framed) viewport.title = 'Resolução: abre a página dentro de um quadro';
 
   async function refresh(): Promise<void> {
     const response = await fetch(`/__specsfy/state?path=${encodeURIComponent(location.pathname + location.search)}`);
     state = (await response.json()) as MockupState;
     where.textContent = `${state.route ?? location.pathname}${state.spec ? ` · spec ${state.spec}` : ''}`;
-    variant.replaceChildren(...state.variants.map((name) => element('option', { value: name }, name)));
+    variant.replaceChildren(...state.variants.map((name) => element('option', { value: name }, label(name))));
     variant.value = state.variant;
     if (!list.classList.contains('hidden')) await loadList();
   }
@@ -174,11 +193,11 @@ export function mountBar(): void {
     const items = payload.data?.items ?? [];
     list.replaceChildren(...(items.length ? items : []).map((item) => {
       const row = element('li');
-      row.append(element('span', { class: `badge ${item.status}` }, item.status), element('span', {}, `${item.kind}: ${item.text}`));
+      row.append(element('span', { class: `badge ${item.status}` }, label(item.status)), element('span', {}, `${label(item.kind)}: ${item.text}`));
       if (item.target?.component) row.append(element('div', { class: 'muted' }, item.target.component));
       return row;
     }));
-    if (!items.length) list.append(element('li', { class: 'muted' }, 'No suggestions on this page.'));
+    if (!items.length) list.append(element('li', { class: 'muted' }, 'Nenhuma sugestão nesta página.'));
   }
 
   function stopPicking(): void {
@@ -278,7 +297,7 @@ export function mountBar(): void {
       }),
     });
     const payload = (await response.json()) as { ok?: boolean; data?: { id?: string; review_task?: string | null }; error?: { message?: string } };
-    message.textContent = payload.ok ? `Saved ${payload.data?.id ?? ''}${payload.data?.review_task ? ` · task ${payload.data.review_task}` : ''}` : `Not saved: ${payload.error?.message ?? response.status}`;
+    message.textContent = payload.ok ? `Salva ${payload.data?.id ?? ''}${payload.data?.review_task ? ` · tarefa ${payload.data.review_task}` : ''}` : `Não foi salva: ${payload.error?.message ?? response.status}`;
     if (payload.ok) {
       textArea.value = '';
       form.classList.add('hidden');

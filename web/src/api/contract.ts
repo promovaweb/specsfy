@@ -17,7 +17,8 @@
  * - 0039 comments (`spec.json` `comments` or `.specsfy/comments/`) and the
  *   review tasks `R<n>` of section "15. Comentários e revisão";
  * - 0040 `.specsfy/changelog.json` and releases;
- * - 0041 timeline and trace map (computed on every read, no file).
+ * - 0041 timeline and trace map (computed on every read, no file);
+ * - 0042 `.specsfy/findings.json`, `.specsfy/hermes.json` and the Hermes agents.
  *
  * Conventions: keys in English, dates as ISO 8601 strings in UTC, durations
  * in seconds, spec ids as four-digit strings ("0007"), task ids as "T003".
@@ -977,6 +978,106 @@ export interface ServersView {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Hermes agents and findings (spec 0042)                                     */
+/* -------------------------------------------------------------------------- */
+
+/** The Hermes agents the framework ships. */
+export const HERMES_AGENTS = ["coder", "specs", "produto", "dados", "interface", "arquitetura", "seguranca"] as const;
+export type HermesAgentName = (typeof HERMES_AGENTS)[number];
+
+export const FINDING_STATUSES = ["open", "approved", "dismissed", "resolved"] as const;
+export type FindingStatus = (typeof FINDING_STATUSES)[number];
+
+export const FINDING_SEVERITIES = ["low", "medium", "high", "critical"] as const;
+export type FindingSeverity = (typeof FINDING_SEVERITIES)[number];
+
+/** One checklist execution (`runs` of `.specsfy/findings.json`). */
+export interface FindingRun {
+  id: string;
+  agent: string;
+  /** `daily` or `weekly`. */
+  checklist: string;
+  at: IsoDate;
+  checked: number;
+  findings: number;
+  summary?: string | null;
+}
+
+/** What an approval produced: an inbox capture or a comment on the spec. */
+export interface FindingOutcome {
+  kind: "inbox" | "comment";
+  /** Capture path relative to the project, or the comment id. */
+  ref: string;
+  spec: string | null;
+}
+
+/** One finding (`items` of `.specsfy/findings.json`). */
+export interface Finding {
+  id: string;
+  run: string | null;
+  agent: string;
+  area: string;
+  severity: FindingSeverity;
+  title: string;
+  detail: string;
+  evidence: string[];
+  status: FindingStatus;
+  spec: string | null;
+  resolution: string | null;
+  createdAt: IsoDate;
+  updatedAt?: IsoDate;
+  outcome?: FindingOutcome | null;
+}
+
+/** `GET /findings`. */
+export interface FindingsView {
+  items: Finding[];
+  runs: FindingRun[];
+  /** Open findings of the whole project, whatever the filter. */
+  open: number;
+}
+
+/** `PATCH /findings/:id`. `dismissed` requires `resolution`. */
+export interface FindingPatchRequest {
+  status: FindingStatus;
+  resolution?: string | null;
+  /** Spec to comment on when approving, overriding the finding's spec. */
+  spec?: string | null;
+}
+
+/** One checklist of an agent with its latest run. */
+export interface HermesChecklistStatus {
+  id: string;
+  name: string;
+  schedule: string;
+  lastRun: FindingRun | null;
+}
+
+/** One Hermes agent of the project. */
+export interface HermesAgentStatus {
+  name: HermesAgentName;
+  title: string;
+  description: string;
+  /** Profile name `<project>-<agent>`. */
+  profile: string;
+  installed: boolean;
+  version: string | null;
+  /** Installed version behind the framework version. */
+  outdated: boolean;
+  checklists: HermesChecklistStatus[];
+  openFindings: number;
+}
+
+/** `GET /hermes`. */
+export interface HermesView {
+  project: string;
+  frameworkVersion: string;
+  hermes: { available: boolean; version: string | null };
+  file: string;
+  agents: HermesAgentStatus[];
+}
+
+/* -------------------------------------------------------------------------- */
 /* Events (`GET /events`, Server-Sent Events)                                 */
 /* -------------------------------------------------------------------------- */
 
@@ -992,6 +1093,7 @@ export const EVENT_TYPES = [
   "comment.created",
   "comment.changed",
   "release.changed",
+  "finding.created",
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
@@ -1008,6 +1110,7 @@ export interface EventPayloads {
   "comment.created": { id: string; spec: string | null; file: string | null; reviewTask: string | null };
   "comment.changed": { id: string; spec: string | null; file: string | null; status: CommentStatus; replies: number };
   "release.changed": { version: string | null; status: ReleaseStatus };
+  "finding.created": { id: string; agent: string; severity: FindingSeverity; title: string; spec: string | null };
 }
 
 /** One SSE message body (`data:` line, JSON). The SSE `event:` field repeats `type`. */
@@ -1063,6 +1166,9 @@ export interface Routes {
   "GET /servers": { body: never; data: ServersView };
   "POST /servers/:name/start": { body: never; data: ServerStatus };
   "POST /servers/:name/stop": { body: never; data: ServerStatus };
+  "GET /findings": { body: never; data: FindingsView };
+  "PATCH /findings/:id": { body: FindingPatchRequest; data: Finding };
+  "GET /hermes": { body: never; data: HermesView };
 }
 
 export type RouteKey = keyof Routes;
@@ -1075,6 +1181,7 @@ export interface RouteQueries {
   "GET /feedback": { status?: FeedbackStatus; route?: string; spec?: string };
   "GET /comments": { spec?: string; file?: string; status?: CommentFilter };
   "GET /timeline": { zone?: TimelineZone; milestone?: string; release?: string; spec?: string; type?: TimelineEventType };
+  "GET /findings": { status?: FindingStatus; agent?: string; severity?: FindingSeverity };
 }
 
 /**
@@ -1094,4 +1201,5 @@ export const EVENT_INVALIDATES: Record<EventType, readonly string[]> = {
   "comment.created": ["comments", "spec", "specs", "project"],
   "comment.changed": ["comments", "spec", "specs", "project"],
   "release.changed": ["releases", "release", "changelog", "timeline", "trace", "project"],
+  "finding.created": ["findings", "hermes"],
 };

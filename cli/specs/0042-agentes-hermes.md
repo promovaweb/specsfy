@@ -162,22 +162,22 @@ de cada um e as checklists ligadas.
 
 ## Tasks
 
-- [ ] Pasta `hermes/` com os sete agentes: manifesto, `SOUL.md`, cron e
+- [x] Pasta `hermes/` com os sete agentes: manifesto, `SOUL.md`, cron e
   skills de checklist.
-- [ ] `hermes install|status|update|remove` com detecção do Hermes e plano.
-- [ ] Achados: arquivo, commands, tools, rotas, aprovação que vira inbox ou
+- [x] `hermes install|status|update|remove` com detecção do Hermes e plano.
+- [x] Achados: arquivo, commands, tools, rotas, aprovação que vira inbox ou
   comentário.
-- [ ] Padrão de abas: `herdr.json`, `layout`, `sync` e leitura pelos
+- [x] Padrão de abas: `herdr.json`, `layout`, `sync` e leitura pelos
   agentes.
-- [ ] Telas no painel e documentação.
+- [x] Telas no painel e documentação.
 
 ## Tests
 
-- [ ] Distribuição montada com o nome do projeto, sem marcador sobrando.
-- [ ] `hermes install` sem o Hermes na máquina informa e não altera nada.
-- [ ] Execução sem achado grava a linha em `runs`.
-- [ ] Achado aprovado cria a captura no inbox com a referência.
-- [ ] `herdr layout --apply` fora do Herdr sai com zero e explica.
+- [x] Distribuição montada com o nome do projeto, sem marcador sobrando.
+- [x] `hermes install` sem o Hermes na máquina informa e não altera nada.
+- [x] Execução sem achado grava a linha em `runs`.
+- [x] Achado aprovado cria a captura no inbox com a referência.
+- [x] `herdr layout --apply` fora do Herdr sai com zero e explica.
 - [ ] Ensaio real: instalar o perfil `seguranca` num projeto de teste,
   rodar a checklist pelo `hermes cron run` e ler o achado no painel.
 

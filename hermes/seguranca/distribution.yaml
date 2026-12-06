@@ -1,0 +1,9 @@
+# Perfil Hermes do agente seguranca do Specsfy para o projeto {{PROJECT_NAME}}.
+# Gerado pelo specsfy hermes install a partir de hermes/ do monorepo.
+name: {{PROJECT_NAME}}-seguranca
+version: {{SPECSFY_VERSION}}
+description: "Roda as rotinas de segurança da aplicação: dependências vulneráveis, segredos versionados, rotas sem autorização e configuração de produção."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

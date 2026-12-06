@@ -13,7 +13,8 @@ encerra com exit code 8.
 
 `--tab <tab>` escolhe a aba inicial e tem prioridade sobre `tui.initialTab`
 em settings.json. Os valores são `overview`, `specs`, `backlog`, `milestones`,
-`context`, `gates`, `tests`, `skills` e `about`. `--project <dir>` fixa a raiz
+`context`, `gates`, `tests`, `skills`, `about`, `time`, `agents`, `servers` e
+`home`. `--project <dir>` fixa a raiz
 do projeto; sem ele, a TUI sobe a partir da pasta atual até encontrar
 `specs/`, `.specsfy/` ou `skills-lock.json`. Em terminais estreitos, a barra
 de abas rola até a aba selecionada.
@@ -23,7 +24,7 @@ de abas rola até a aba selecionada.
 | Screen | Função | Teclas da screen |
 | --- | --- | --- |
 | `overview` | Painel das specs: barra de progresso geral, medidores de specs, gates, tarefas e checklist, gráfico de specs por estado, gates aprovados por tipo e por spec, lista das specs com gates e barra própria, backlog, inbox e próximos passos. | `↑/↓` spec, `Enter` open, `r` recarrega |
-| `specs` | Specs agrupadas por estado, com gates, tarefas, especialistas declarados e o Markdown da selecionada. `(!)` identifica um especialista sem instalação em `.agents/skills/`. | `↑/↓` muda a spec, `t` muda o estado, `Espaço` marca o próximo item de checklist, `u` desfaz a última marcação, `e` registra o esforço, `n` cria uma spec, `g` abre os gates, `r` recarrega |
+| `specs` | Specs agrupadas por estado, com gates, tarefas, especialistas declarados e o Markdown da selecionada. `(!)` identifica um especialista sem instalação em `.agents/skills/`. O painel `Tasks`, abaixo da lista, mostra as tarefas da spec com o status em símbolo, cor e palavra (`○ open`, `… in progress`, `✓ done`, `✗ error`), a flag `⚑` e o relógio `◷` da tarefa em andamento. | `↑/↓` muda a spec, `,` e `.` mudam a tarefa, `s` muda o status, `f` edita a flag, `t` muda o estado, `Espaço` marca o próximo item de checklist, `u` desfaz a última marcação, `e` registra o esforço, `n` cria uma spec, `g` abre os gates, `r` recarrega |
 | `backlog` | Itens de `specs/backlog/` e capturas de `specs/inbox/`, com preview do Markdown. | `↑/↓` muda o item, `PgUp/PgDn` rola, `c` captura uma ideia, `p` processa a captura, `b` cria um item de backlog, `r` recarrega |
 | `milestones` | Milestones de `specs/milestones/`, com o título, a porcentagem do progresso derivado e a prévia do Markdown. | `↑/↓` muda o milestone, `PgUp/PgDn` rola, `s` sincroniza, `/` filtra |
 | `context` | Documentos de contexto do projeto, com `✓` quando existem e `○` quando faltam, e a prévia do selecionado. | `↑/↓` muda o documento, `PgUp/PgDn` rola, `/` filtra |
@@ -31,9 +32,65 @@ de abas rola até a aba selecionada.
 | `tests` | Executa a suíte do projeto pelo mesmo caminho do command `test`. | `Enter` roda os testes, `PgUp/PgDn` rola |
 | `skills` | Skills instaladas e disponíveis no catálogo, com detalhe, estado e a linha `Inventory`, que avisa quando as skills do projeto diferem do inventário do binário. | `↑/↓` muda a skill, `i` instala, `x` remove, `u` atualiza todas, `c` baixa o catálogo de novo; toda ação pede `y` para confirmar, `n` ou `Esc` cancela e o resultado aparece no rodapé |
 | `about` | Identidade e runtime do binário, projeto, licença, créditos e o painel Doctor, com as checagens locais de `specsfy doctor`. | nenhuma própria |
+| `time` | Folha de ponto: totais de hoje, da semana e do projeto, horas por agente, os últimos sete dias com registro empilhados por agente e as entradas abertas com o fim sugerido. | `↑/↓` muda a entrada, `Enter` aceita o fim sugerido, `e` digita o fim (`HH:MM` ou ISO), `r` recarrega |
+| `agents` | Os sete papéis de `.specsfy/agents.json` com agente, modelo e esforço, o comando de lançamento e as exceções por spec ou tarefa. `●` marca papel gravado no arquivo e `○` papel que segue o agente em execução. | `↑/↓` muda o papel, `Enter` edita, `x` remove, `/` filtra, `r` recarrega |
+| `servers` | Painel, mockup, Storybook e aplicação com estado, porta, PID, endereços (localhost, rede local e tailnet), comando e log, mais os contadores de sugestões do mockup e de componentes do Storybook aguardando aprovação. | `↑/↓` muda o servidor, `Enter` inicia ou para, `o` abre no navegador, `c` copia o endereço da tailnet, `r` atualiza |
+| `home` | Menu da TUI: um cartão por módulo com o resumo vivo e uma faixa com o próximo passo. | setas e `hjkl` andam pelos cartões, `Enter` abre, `Espaço` abre o módulo do próximo passo |
 
 Cada screen declara o campo `keys`, que monta a barra inferior. As teclas
-globais aparecem depois das teclas da screen.
+globais aparecem depois das teclas da screen, separadas por `│`.
+
+As nove primeiras screens ficam na barra de abas, com os números `1` a `9`.
+`time`, `agents`, `servers` e `home` abrem fora dela, pela Home, por `0`
+(Time), por `--tab` ou por `tui.initialTab`. Nessas screens, uma faixa abaixo
+do cabeçalho mostra o chip `⌫ Home`, o título e a descrição do módulo, e o
+cabeçalho mostra a trilha (`› Time`).
+
+## Cabeçalho e fase do projeto
+
+O cabeçalho mostra a marca, a versão, a trilha da screen atual e, quando
+`.specsfy/project.json` segue o fluxo `mockup-first`, a fase do projeto e a
+seguinte (`◉ mockup → backend`). Projetos no fluxo `classic`, ou sem esse
+arquivo, mostram o cabeçalho de antes. Um clique na marca abre a Home.
+
+## Home
+
+A Home é o menu dos módulos, em cartões numerados com a tecla que os abre
+(`1` a `9` e `0`) e um resumo vivo: progresso e fase, specs com tarefas em
+andamento e flags, backlog e inbox, gates aprovados, skills instaladas, horas
+de hoje, da semana e do projeto, papéis definidos e servidores rodando com as
+sugestões abertas. A grade tem 2 colunas abaixo de 100 colunas de terminal, 3
+até 129 e 4 a partir de 130; os cartões crescem até seis linhas quando há
+espaço e encolhem para uma linha de resumo em terminais baixos.
+
+A faixa `→ Next:` mostra o próximo passo, nesta ordem: a condição que falta
+para a próxima fase, as entradas de tempo abertas, as sugestões do mockup e,
+por fim, o próximo passo do ciclo das specs. `Espaço` abre o módulo onde ele se
+resolve.
+
+## Time, Agents e Servers
+
+As três screens leem os mesmos arquivos do CLI e do painel web e gravam pelas
+mesmas funções: `time fix`, `agents set` e `agents unset`, e `serve` para os
+servidores.
+
+- **Time**: `Enter` fecha a entrada aberta selecionada com o fim sugerido
+  pelo histórico do Git, pelos arquivos alterados e pela próxima entrada do
+  agente, nunca além de `time.maxEntryHours`, gravado com `source:
+  suggested`. `e` pede o fim na barra de teclas, gravado com `source:
+  manual`. As duas ações mostram o plano e pedem `y`.
+- **Agents**: `Enter` escolhe o agente numa lista numerada (Claude Code,
+  Codex, Antigravity CLI e OpenCode), depois pede o modelo e o esforço (`-`
+  deixa o padrão do agente) e mostra o plano antes de gravar. `x` remove o
+  papel do arquivo depois da confirmação.
+- **Servers**: `Enter` inicia um servidor parado com o comando de
+  `.specsfy/servers.json` ou para um servidor aberto pelo Specsfy, sempre
+  depois de mostrar o plano (comando, porta e log, ou o PID que recebe o
+  SIGTERM). Um servidor `external`, aberto por outro processo na porta, não é
+  parado. `o` abre o primeiro endereço no navegador e `c` copia o endereço da
+  tailnet por OSC 52; o terminal sem OSC 52 recebe o endereço no rodapé. A
+  screen relê os estados a cada dois segundos enquanto está visível, então um
+  `serve` aberto em outro terminal também aparece.
 
 ## Ações
 
@@ -52,6 +109,8 @@ em vermelho quando falha. A cada resultado a TUI recarrega o projeto.
 | `p` | Backlog | Processa a captura selecionada de `specs/inbox/`, pedindo as specs que a cobrem (por exemplo, `0004,0005`), igual a `specsfy inbox process --spec`. |
 | `b` | Backlog | Cria um item de backlog pedindo o título e a ideia; os outros campos ficam `A esclarecer` para refinar com a skill `specsfy-02-backlog`, igual a `specsfy backlog start`. |
 | `v` | Gates | Roda o `specsfy verify` do projeto inteiro e mostra o relatório e os avisos de especialistas no painel Output. Use `Enter` para rodar os gates da spec selecionada. |
+| `s` | Specs | Muda o status da tarefa selecionada no painel `Tasks`: escolhe entre `open`, `in progress`, `done` e `error` pelo número, pede a flag quando o status é `error` e a tarefa ainda não tem uma, e mostra o plano antes de gravar, igual a `specsfy tasks status`. `in progress` abre o relógio e `done` ou `error` o fecham. |
+| `f` | Specs | Pede a flag da tarefa selecionada na barra de teclas (`-` limpa) e grava depois da confirmação, igual a `specsfy tasks flag`. |
 
 `PgUp/PgDn` continuam rolando o Markdown; na aba Specs, `Espaço` deixou de
 rolar.
@@ -63,6 +122,8 @@ rolar.
 | `←` `→` `[` `]` | aba anterior ou seguinte |
 | `Tab` | próxima aba |
 | `1` … `9` | ir para a aba de mesmo número |
+| `0` | abrir Time |
+| `Backspace` | voltar para a Home |
 | `/` | filtrar a lista da tela |
 | `?` | mostrar ou esconder o help de teclas |
 | `q` `Esc` `Ctrl+C` | sair |
@@ -70,12 +131,16 @@ rolar.
 Quando a barra de teclas não cabe na largura do terminal, as teclas globais
 encolhem para `?` help e `q` quit e, se ainda faltar espaço, as dicas da
 própria tela são cortadas a partir do fim. `?` continua mostrando todas.
+Nas screens fora da barra de abas a barra inclui `⌫ home`; na Home, que usa as
+setas para andar pelos cartões, `←/→ tab` sai da barra.
 
 ## Mouse
 
 Um clique num item de lista o seleciona, e um clique numa aba a abre, quando
 todas as abas cabem na barra. Com a barra rolando, as teclas e os números
-continuam alcançando cada aba. A roda rola as listas e as prévias.
+continuam alcançando cada aba. A roda rola as listas e as prévias. Um clique
+num cartão da Home abre o módulo, um clique no chip `⌫ Home` ou na marca volta
+para a Home e um clique numa linha do painel `Tasks` seleciona a tarefa.
 
 ## Filtro
 
@@ -106,9 +171,18 @@ A Overview é o painel de estatísticas do projeto:
 | Gates | Gates aprovados por tipo, total de aprovados, pendentes e reprovados e o gráfico de quantas specs têm 3, 2, 1 ou 0 gates aprovados. |
 | Backlog and inbox, Guide | Itens do backlog, capturas pendentes, os dois primeiros próximos passos e uma linha com o bloco MCP (`{"command": "{{bin}}", "args": ["mcp"]}`). |
 
+| Project phase | Só em projetos `mockup-first`: a trilha das fases com `✓` nas concluídas, `◉` na atual e `○` nas seguintes, a linha `You are here` com a próxima fase (`✓ ready` ou `! missing`) e as condições que faltam, cada uma com `✓` ou `✗`. |
+| In development | As tarefas `in_progress` de todas as specs, com o agente, o relógio `◷` da entrada de tempo aberta (`clock off` quando não há entrada), os comentários abertos e as tarefas de revisão da spec, e a flag. |
+
 As barras acompanham a largura do terminal. Em terminais com menos de 38
 linhas, a linha de backlog e guia sai da Overview (a aba Backlog mostra o
 mesmo) e o primeiro próximo passo aparece em `Progress`, como `→ Next:`.
+
+A linha `Project phase` e `In development` aparece abaixo de `Progress`
+quando o projeto tem fase ou alguma tarefa em andamento; projetos no fluxo
+`classic` sem tarefa em andamento mantêm a Overview de antes. Com essa linha
+visível e menos de 50 linhas de terminal, a linha de backlog e guia sai da
+Overview. Os relógios avançam a cada segundo só enquanto a aba está visível.
 
 ## Gráficos e medidores
 
@@ -131,7 +205,10 @@ vale para `progress --watch`.
 
 O store do projeto é compartilhado pelas screens, então uma mudança detectada
 em `overview` também aparece em `specs`, `backlog`, `milestones`, `context`,
-`gates`, `tests` e `skills` na próxima leitura.
+`gates`, `tests` e `skills` na próxima leitura. O fingerprint inclui os
+arquivos da versão 2 (`.specsfy/project.json`, `agents.json`,
+`servers.json`, `feedback.json`, `run/servers.json` e o `spec.json` de cada
+spec), então tempo, papéis, servidores e sugestões também atualizam a TUI.
 
 ## Versão nova instalada
 

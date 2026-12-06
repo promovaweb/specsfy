@@ -1,0 +1,25 @@
+{
+  "schema": "specsfy.spec/1",
+  "spec": "0004",
+  "tasks": {
+    "T001": { "status": "done", "role": "tests", "agent": "opencode", "updatedAt": "2026-11-17T11:30:00Z", "time": [
+      { "id": "t-20261117-090000-a1", "start": "2026-11-17T09:00:00Z", "end": "2026-11-17T11:30:00Z", "agent": "opencode", "model": null, "role": "tests", "source": "recorded", "note": null }
+    ] },
+    "T002": { "status": "done", "role": "tests", "agent": "codex", "updatedAt": "2026-11-18T12:00:00Z", "time": [
+      { "id": "t-20261118-093000-b2", "start": "2026-11-18T09:30:00Z", "end": "2026-11-18T12:00:00Z", "agent": "codex", "model": "gpt-6-astra", "role": "tests", "source": "recorded", "note": null }
+    ] },
+    "T003": { "status": "done", "role": "code", "agent": "codex", "updatedAt": "2026-11-19T17:45:00Z", "time": [
+      { "id": "t-20261119-130000-c3", "start": "2026-11-19T13:00:00Z", "end": "2026-11-19T17:45:00Z", "agent": "codex", "model": "gpt-6-astra", "role": "code", "source": "suggested", "note": null }
+    ] },
+    "T004": { "status": "in_progress", "flag": "aguardando a regra de arredondamento", "role": "tests", "agent": "claude-code", "updatedAt": "2026-11-20T10:00:00Z" }
+  },
+  "stages": {
+    "specify": { "time": [
+      { "id": "t-20261116-100000-d4", "start": "2026-11-16T10:00:00Z", "end": "2026-11-16T12:15:00Z", "agent": "claude-code", "model": "claude-opus-5-5", "role": "specification", "source": "recorded", "note": null }
+    ] }
+  },
+  "reviews": [],
+  "comments": [
+    { "id": "C001", "createdAt": "2026-11-19T18:00:00Z", "author": "Luiz", "anchor": { "type": "task", "task": "T004" }, "text": "Cupom acumulativo entra nesta versão?", "status": "open", "detached": false, "replies": [], "resolution": null }
+  ]
+}

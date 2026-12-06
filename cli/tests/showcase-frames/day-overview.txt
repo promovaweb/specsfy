@@ -1,4 +1,4 @@
- ▌ Specsfy v0.42.2  │  ~/projects/loja-online                                                                         linux-x64 • Bun 1.4.5 
+ ▌ Specsfy v0.42.2  › Overview  ◉ mockup → backend  │  ~/projects/loja-online                                         linux-x64 • Bun 1.4.5 
  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
    Overview         Specs         Backlog      Milestones       Context         Gates          Tests         Skills          About          
  ╭─ Progress ───────────────────────────────────────────────────────────────────────────────╮╭─ Specs by state ───────────────────────────╮ 
@@ -11,6 +11,12 @@
  │                                                                                          ││                                            │ 
  │ 8 specs • 16 pending tasks • 0 orphans • 3 backlog • 1 inbox                             ││                                            │ 
  ╰──────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────╯ 
+ ╭─ Project phase ─────────────────────────────────────────────────╮╭─ In development · 1 ────────────────────────────────────────────────╮ 
+ │ ✓ mvp › ✓ specification › ◉ mockup › ○ backend › ○ delivered    ││ … 0004 T004 claude-code  ◷ clock off  1 comment • 0 reviews  ⚑ …    │ 
+ │ ◉ You are here: mockup  → next: backend ! missing               ││                                                                     │ 
+ │ ✗ The mockup has no recorded approval (mockup.approvedAt).      ││                                                                     │ 
+ │ ✗ 3 mockup suggestion(s) open or planned: S001, S002, S003.     ││                                                                     │ 
+ ╰─────────────────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────────────────╯ 
  ╭─ Specs ──────────────────────────────────────────────────────────────────────────────────╮╭─ Gates ────────────────────────────────────╮ 
  │ > 0003-checkout-com-pix          ✓✓!  ████████████████████ 100%  4/4 tasks   Review      ││ Definition ████████████░░      7/8  87%    │ 
  │   0004-cupons-de-desconto        ✓✓!  ███████████████░░░░░  75%  3/4 tasks   In progress ││ Plan       ███████████░░░      6/8  75%    │ 
@@ -26,15 +32,9 @@
  │                                                                                          ││                                            │ 
  │                                                                                          ││                                            │ 
  │                                                                                          ││                                            │ 
+ │                                                                                          ││                                            │ 
+ │                                                                                          ││                                            │ 
+ │                                                                                          ││                                            │ 
+ │                                                                                          ││                                            │ 
  ╰──────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────╯ 
- ╭─ Backlog and inbox ──────────────────────────────────────────────────────────────────────╮╭─ Guide ────────────────────────────────────╮ 
- │ Backlog · 3                                                                              ││ Next steps                                 │ 
- │ • BACKLOG-0001  Emissão de notas fiscais  [Ready]                                        ││ → Process 1 inbox capture(s) with the      │ 
- │ • BACKLOG-0002  Frete calculado por região  [Refining]                                   ││   specsfy-02-backlog skill                 │ 
- │ • BACKLOG-0003  Painel de vendas para o lojista  [Promoted]                              ││ → Turn 2 backlog item(s) into specs with   │ 
- │                                                                                          ││   the specsfy-03-specify skill             │ 
- │ Inbox · 1 pending of 1                                                                   ││                                            │ 
- │ • 2026-11-19-assinatura-mensal.md  [Capturada]                                           ││ For agents (MCP)                           │ 
- │                                                                                          ││ { "command": "specsfy", "args": ["mcp"] }  │ 
- ╰──────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────╯ 
-  ↑/↓  spec   Enter  open   r  reload   ←/→  tab   1-9  go   ?  help   q  quit
+  ↑/↓  spec   Enter  open   r  reload  │   ←/→  tab   1-9  go   ?  help   q  quit

@@ -1,0 +1,128 @@
+/**
+ * Spec 0035: `compare` against a test server that answers the Inertia page
+ * with equal props, with a missing key, with a changed type and with a
+ * redirect to the login; the result in `.specsfy/compare.json` and the
+ * delivery gate of the `mockup-first` flow in the backend phase.
+ */
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import { compareDeliveryPolicy, compareRoutes, compareShapes, concretePath, pageFromHtml } from "../../src/domain/v2/compare.ts";
+import { deliveryReviewPolicy } from "../../src/domain/v2/policies.ts";
+import { compareDef } from "../../src/cli/commands/compare.ts";
+import { ExitCode } from "../../src/app/exit-codes.ts";
+import { isolate, makeProject } from "./helpers.ts";
+import { writeMockup } from "./backend-fixture.ts";
+
+let mode: "equal" | "missing" | "type" | "login" | "html" = "equal";
+let server: ReturnType<typeof Bun.serve>;
+
+function props(): Record<string, unknown> {
+  const base: Record<string, unknown> = { customers: [{ id: "c9", name: "Bia", active: false, seed: 3 }], total: 1, error: null, auth: { user: { id: "u1", name: "Rita" } }, flash: {}, navigation: [], errors: {} };
+  if (mode === "missing") delete base.total;
+  if (mode === "type") base.total = "1";
+  return base;
+}
+
+beforeAll(() => {
+  server = Bun.serve({
+    port: 0,
+    hostname: "127.0.0.1",
+    fetch(request) {
+      if (mode === "login") return new Response(null, { status: 302, headers: { Location: "/login" } });
+      const page = { component: "Customers/Index", props: props(), url: new URL(request.url).pathname, version: "1" };
+      if (mode === "html") {
+        const encoded = JSON.stringify(page).replaceAll("&", "&amp;").replaceAll("\"", "&quot;");
+        return new Response(`<html><body><div id="app" data-page="${encoded}"></div></body></html>`, { headers: { "Content-Type": "text/html" } });
+      }
+      if (request.headers.get("X-Inertia") !== "true") return new Response("<html></html>", { headers: { "Content-Type": "text/html" } });
+      return Response.json(page, { headers: { "X-Inertia": "true" } });
+    },
+  });
+});
+afterAll(() => server.stop(true));
+
+describe("compare (spec 0035)", () => {
+  let project: ReturnType<typeof makeProject>;
+  let restore: () => void;
+  let base: string;
+  beforeEach(() => {
+    project = makeProject();
+    restore = isolate(project.home);
+    writeMockup(project.root);
+    base = `http://127.0.0.1:${server.port}`;
+    mode = "equal";
+  });
+  afterEach(() => {
+    restore();
+    project.cleanup();
+  });
+
+  test("equal props match and the result is recorded in .specsfy/compare.json", async () => {
+    const result = await compareRoutes(project.root, { url: base });
+    expect(result.ok).toBe(true);
+    expect(result.routes[0]).toMatchObject({ path: "/customers", status: "match", page: { expected: "Customers/Index", actual: "Customers/Index" }, differences: [] });
+    const file = JSON.parse(readFileSync(join(project.root, ".specsfy", "compare.json"), "utf8"));
+    expect(file.schema).toBe("specsfy.compare/1");
+    expect(file.routes["/customers"].status).toBe("match");
+  });
+
+  test("a missing key is listed by route", async () => {
+    mode = "missing";
+    const result = await compareRoutes(project.root, { url: base, route: "/customers" });
+    expect(result.ok).toBe(false);
+    expect(result.routes[0]!.status).toBe("different");
+    expect(result.routes[0]!.differences).toEqual([{ key: "total", kind: "missing", expected: ["number"], actual: [] }]);
+  });
+
+  test("a changed type is listed and the command exits with GATE_FAILED", async () => {
+    mode = "type";
+    const run = await compareDef.execute(project.root, { url: base });
+    expect(run.code).toBe(ExitCode.GATE_FAILED);
+    const data = run.data as { routes: Array<{ differences: unknown[] }> };
+    expect(data.routes[0]!.differences).toEqual([{ key: "total", kind: "type", expected: ["number"], actual: ["string"] }]);
+  });
+
+  test("the page object is read from data-page when the answer is HTML", async () => {
+    mode = "html";
+    expect((await compareRoutes(project.root, { url: base })).routes[0]!.status).toBe("match");
+  });
+
+  test("a protected route without session is skipped with the reason", async () => {
+    mode = "login";
+    const route = (await compareRoutes(project.root, { url: base })).routes[0]!;
+    expect(route.status).toBe("skipped");
+    expect(route.reason).toContain("servers.app.login");
+  });
+
+  test("without any application address compare exits with SERVER_UNAVAILABLE", async () => {
+    await expect(compareRoutes(project.root, {})).rejects.toMatchObject({ code: ExitCode.SERVER_UNAVAILABLE });
+  });
+
+  test("helpers: shapes with empty lists, concrete paths and data-page", () => {
+    expect(compareShapes({ items: ["array"], "items[].id": ["string"] }, { items: ["array"] })).toEqual([]);
+    expect(compareShapes({ a: ["string"] }, { a: ["string"], b: ["number"] })).toEqual([{ key: "b", kind: "extra", expected: [], actual: ["number"] }]);
+    expect(concretePath({ path: "/customers/:id/edit" })).toBe("/customers/1/edit");
+    expect(concretePath({ path: "/booking/{clinic}", example: { params: { clinic: "acme" } } })).toBe("/booking/acme");
+    expect(pageFromHtml(`<div data-page="{&quot;component&quot;:&quot;X&quot;}"></div>`)?.component).toBe("X");
+  });
+
+  test("delivery gate requires the comparison without difference in the backend phase", async () => {
+    const values = { spec: "0007", delivery: true };
+    expect(await compareDeliveryPolicy(project.root, values, true)).toBeNull();
+    writeFileSync(join(project.root, ".specsfy", "project.json"), JSON.stringify({ schema: "specsfy.project/1", flow: "mockup-first", phase: "backend", mockup: { approvedAt: "2026-12-06T12:00:00Z" } }));
+    const before = await compareDeliveryPolicy(project.root, values, true);
+    expect(before?.fail).toBe(true);
+    expect(before?.messages[0]).toContain("never compared");
+    mode = "missing";
+    await compareRoutes(project.root, { url: base });
+    expect((await compareDeliveryPolicy(project.root, values, true))?.messages[0]).toContain("last comparison is different");
+    mode = "equal";
+    await compareRoutes(project.root, { url: base });
+    expect((await compareDeliveryPolicy(project.root, values, true))?.fail).toBe(false);
+    expect(await compareDeliveryPolicy(project.root, values, false)).toBeNull();
+    const combined = await deliveryReviewPolicy(project.root, values, true);
+    expect(combined === null || !combined.rule.includes("compare")).toBe(true);
+    expect(existsSync(join(project.root, ".specsfy", "compare.json"))).toBe(true);
+  });
+});

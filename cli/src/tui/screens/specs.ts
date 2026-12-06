@@ -8,10 +8,22 @@
  * the Markdown, `g` opens the Gates tab on the selected spec and `r`
  * reloads. The selection survives automatic reloads because it is kept by
  * spec path.
+ *
+ * Under the list, the Tasks panel (spec 0037) shows the tasks and review
+ * tasks of the selected spec with the four statuses as symbol, color and
+ * word (`○ open`, `… in progress`, `✓ done`, `✗ error`), the flag and, for
+ * the task in progress, the clock of its open time entry, ticking every
+ * second while the tab is visible. `,` and `.` move the task cursor, `s`
+ * changes its status (as `tasks status`; `error` asks for the flag) and `f`
+ * records or clears (`-`) its flag (as `tasks flag`), both confirmed first.
  */
 import { BoxRenderable, type CliRenderer, type Renderable } from "@opentui/core";
 import type { SpecSummary } from "../../core/overview.ts";
-import { actionBar, selectList, markdownView, markdownStyle, panel, keyValueTable, progressBar, fit, dim, type SelectItem, listWidth } from "../components.ts";
+import { actionBar, selectList, markdownView, markdownStyle, panel, keyValueTable, progressBar, fit, dim, segments, type SelectItem, listWidth } from "../components.ts";
+import { glyphs } from "../theme.ts";
+import type { TaskRow } from "../services.ts";
+import { formatClock } from "../v2.ts";
+import { taskSymbol, taskTone } from "./shared.ts";
 import { nextFolders } from "../../domain/lifecycle.ts";
 import { readSpecSpecialists, SPECIALIST_PREFIX } from "../../domain/spec-specialists.ts";
 import type { Theme } from "../theme.ts";
@@ -43,6 +55,17 @@ export function specItems(theme: Theme, specs: SpecSummary[]): SelectItem[] {
   return items;
 }
 
+/** Statuses offered by `s`, in the order of the numbered choice. */
+export const STATUS_CHOICES = ["open", "in_progress", "done", "error"] as const;
+
+/** Text of one task row: cursor, status, ID, clock or flag or text, cut to `width`. */
+export function taskLine(task: TaskRow, selected: boolean, width: number, now: number = Date.now()): string {
+  const tone = taskSymbol(task.status);
+  const clock = task.status === "in_progress" && task.since ? `${glyphs.clock} ${formatClock(task.since, now)} ` : "";
+  const tail = task.flag ? `${glyphs.flag} ${task.flag}` : task.text.replace(/^[TR]\d+\s*/u, "");
+  return fit(`${selected ? ">" : " "} ${tone.glyph} ${task.id} ${tone.word.padEnd(11)} ${clock}${tail}`, width);
+}
+
 function detailRows(renderer: CliRenderer, theme: Theme, spec: SpecSummary, specialists = "…"): Renderable[] {
   const gate = (value: string) => gateTone(theme, value);
   const definition = gate(spec.definition_gate);
@@ -71,6 +94,18 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
   let reader: ReturnType<typeof markdownView> | undefined;
   let actions: ReturnType<typeof actionBar> | undefined;
   let current: () => SpecSummary | undefined = () => undefined;
+  // Tasks of the selected spec (spec 0037), the task cursor and the clock.
+  let tasks: TaskRow[] = [];
+  let taskIndex = 0;
+  let tasksOf: string | undefined;
+  let drawTasks: () => void = () => {};
+  let clock: ReturnType<typeof setInterval> | undefined;
+  const selectedTask = () => tasks[taskIndex];
+  const moveTask = (delta: number) => {
+    if (!tasks.length) return;
+    taskIndex = Math.max(0, Math.min(tasks.length - 1, taskIndex + delta));
+    drawTasks();
+  };
 
   /** Runs a write, shows its outcome and reloads the project. */
   const run = (label: string, work: () => Promise<string>) => {
@@ -146,6 +181,38 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
         return `Spec "${title}" created in specs/draft/`;
       }));
   };
+  const status = (ctx: ScreenContext) => {
+    const spec = current();
+    const task = selectedTask();
+    if (!spec || !task) { actions?.message("No task selected: this spec has no tasks yet."); return; }
+    const labels = STATUS_CHOICES.map((value) => taskSymbol(value).word);
+    actions?.choose(`Status of ${task.id}`, labels, (index) => {
+      const next = STATUS_CHOICES[index]!;
+      const apply = (flag?: string) => {
+        const clockNote = next === "in_progress" ? ", starts the clock" : next === "done" || next === "error" ? ", stops the clock" : "";
+        actions?.ask(`Set ${task.id} of ${spec.slug} to ${taskSymbol(next).word} (spec.md and spec.json${clockNote})`, () =>
+          run("Saving", async () => {
+            const result = await store.services.setTaskStatus(store.project, spec.path, task.id, next, flag);
+            return `${spec.slug} ${task.id}: ${taskSymbol(result.previous).word} → ${taskSymbol(result.status).word}`;
+          }));
+      };
+      if (next === "error" && !task.flag) ctx.prompt(`What went wrong in ${task.id} (flag)`, (flag) => apply(flag));
+      else apply();
+    });
+  };
+  const flag = (ctx: ScreenContext) => {
+    const spec = current();
+    const task = selectedTask();
+    if (!spec || !task) { actions?.message("No task selected: this spec has no tasks yet."); return; }
+    ctx.prompt(`Flag of ${task.id} (- clears)`, (text) => {
+      const value = text === "-" ? null : text;
+      actions?.ask(value === null ? `Clear the flag of ${task.id} in spec.json` : `Flag ${task.id} with "${value}" in spec.json`, () =>
+        run("Saving", async () => {
+          await store.services.setTaskFlag(store.project, spec.path, task.id, value);
+          return `${spec.slug} ${task.id}: ${value === null ? "flag cleared" : `${glyphs.flag} ${value}`}`;
+        }));
+    });
+  };
   return {
     id: "specs",
     title: "Specs",
@@ -154,6 +221,7 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
       { key: "↑/↓", action: "spec" },
       { key: "PgUp/PgDn", action: "scroll" },
       { key: "t", action: "move" },
+      { key: ",. s f", action: "task" },
       { key: "Space", action: "check" },
       { key: "u", action: "undo" },
       { key: "e", action: "effort" },
@@ -188,6 +256,19 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
         focus.spec = spec.path;
         replaceChildren(detail, detailRows(renderer, theme, spec));
         reader?.setTitle(spec.relativePath);
+        store.services.specTasks(store.project, spec.path).then(
+          (rows) => {
+            if (mine !== generation) return;
+            tasks = rows;
+            // A new spec puts the cursor on its task in progress; a reload keeps it.
+            const changed = tasksOf !== spec.path;
+            tasksOf = spec.path;
+            if (changed) taskIndex = Math.max(0, rows.findIndex((row) => row.status === "in_progress"));
+            taskIndex = Math.max(0, Math.min(taskIndex, rows.length - 1));
+            drawTasks();
+          },
+          () => { if (mine === generation) { tasks = []; drawTasks(); } },
+        );
         Promise.all([store.services.readText(spec.path), store.services.installedSpecialists(store.project)]).then(
           ([content, installed]) => {
             if (mine !== generation) return;
@@ -204,8 +285,38 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
         );
       };
 
-      list = selectList(renderer, theme, { title: "Specs", emptyText: "No specs found", active: true, width: listWidth(renderer, 46), onChange: showSpec });
-      rootBox.add(list.box);
+      const left = new BoxRenderable(renderer, { flexDirection: "column", width: listWidth(renderer, 46), flexShrink: 0, minHeight: 0 });
+      list = selectList(renderer, theme, { title: "Specs", emptyText: "No specs found", active: true, flexGrow: 1, onChange: showSpec });
+      const tasksPanel = panel(renderer, theme, { title: "Tasks" });
+      tasksPanel.flexShrink = 0;
+      tasksPanel.overflow = "hidden";
+      left.add(list.box);
+      left.add(tasksPanel);
+      rootBox.add(left);
+      drawTasks = () => {
+        const rows = renderer.height >= 40 ? 8 : 4;
+        const inner = Math.max(10, listWidth(renderer, 46) - 4);
+        const done = tasks.filter((task) => task.status === "done").length;
+        tasksPanel.title = tasks.length ? ` Tasks · ${done}/${tasks.length} done ` : " Tasks ";
+        if (!tasks.length) {
+          tasksPanel.height = 3;
+          replaceChildren(tasksPanel, [dim(renderer, theme, current() ? "No tasks yet: plan them with specsfy-05-tasks." : "Select a spec.")]);
+          return;
+        }
+        const start = Math.max(0, Math.min(taskIndex - Math.floor(rows / 2), tasks.length - rows));
+        const shown = tasks.slice(start, start + rows);
+        tasksPanel.height = shown.length + 2;
+        const now = Date.now();
+        replaceChildren(tasksPanel, shown.map((task, offset) => {
+          const selected = start + offset === taskIndex;
+          const tone = taskTone(theme, task.status);
+          const line = segments(renderer, [[taskLine(task, selected, inner, now), selected ? theme.selectionText : tone.color]]);
+          if (selected) line.backgroundColor = theme.selection;
+          line.onMouseDown = () => { taskIndex = start + offset; drawTasks(); };
+          return line;
+        }));
+      };
+      drawTasks();
       right.add(detail);
       right.add(reader.box);
       rootBox.add(right);
@@ -224,11 +335,26 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
       };
       draw(store.state());
       const unsubscribe = store.subscribe(draw);
-      renderer.once("destroy", () => { unsubscribe(); generation += 1; style.destroy(); list = undefined; reader = undefined; actions = undefined; });
+      renderer.once("destroy", () => {
+        unsubscribe();
+        generation += 1;
+        style.destroy();
+        if (clock) clearInterval(clock);
+        clock = undefined;
+        list = undefined;
+        reader = undefined;
+        actions = undefined;
+      });
       return screenBox;
     },
     onEnter: () => {
       if (focus.spec) list?.selectId(focus.spec);
+      // The clock of the task in progress ticks only while the tab is visible.
+      if (!clock) clock = setInterval(() => { if (tasks.some((task) => task.status === "in_progress" && task.since)) drawTasks(); }, 1000);
+    },
+    onLeave: () => {
+      if (clock) clearInterval(clock);
+      clock = undefined;
     },
     filter: (query) => list?.setFilter(query),
     onKey: (name, ctx) => {
@@ -239,6 +365,10 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
         case "u": undo(); return true;
         case "e": effort(ctx); return true;
         case "n": create(ctx); return true;
+        case ",": moveTask(-1); return true;
+        case ".": moveTask(1); return true;
+        case "s": status(ctx); return true;
+        case "f": flag(ctx); return true;
         case "up": case "k": list?.move(-1); return true;
         case "down": case "j": list?.move(1); return true;
         case "pageup": reader?.scroll(-10); return true;

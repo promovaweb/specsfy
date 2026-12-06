@@ -13,6 +13,8 @@ import type {
   ChangelogFile,
   Comment,
   Feedback,
+  Finding,
+  FindingRun,
   InboxCapture,
   MockupRoutes,
   ProjectFile,
@@ -104,6 +106,9 @@ export interface MockState {
   servers: ServerStatus[];
   changelog: ChangelogFile;
   routes: MockupRoutes;
+  /** Hermes agents installed in the sample project and their findings (spec 0042). */
+  hermes: { project: string; frameworkVersion: string; hermesVersion: string | null; installed: Record<string, string> };
+  findings: { runs: FindingRun[]; items: Finding[] };
   /** Extra editable files (path → content), besides each spec.md. */
   files: Record<string, { content: string; modifiedAt: string }>;
   counter: number;
@@ -626,9 +631,27 @@ export function createState(now: number = Date.now()): MockState {
   for (const item of backlog) files[item.path] = { content: item.content, modifiedAt: iso(dayStart(4)) };
   for (const capture of inbox) files[capture.path] = { content: `# ${capture.name.replace(/\.md$/, "")}\n\n| Campo | Valor |\n| --- | --- |\n| Status | ${capture.status} |\n\n${capture.content}\n`, modifiedAt: capture.capturedAt };
 
+  const at = (daysAgo: number, hour: number) => iso(dayStart(daysAgo) + hour * HOUR);
+  const findingRuns: FindingRun[] = [
+    { id: "r-seguranca-1", agent: "seguranca", checklist: "daily", at: at(0, 12), checked: 4, findings: 2, summary: null },
+    { id: "r-seguranca-0", agent: "seguranca", checklist: "daily", at: at(1, 12), checked: 4, findings: 0, summary: "Nada encontrado: tudo em ordem." },
+    { id: "r-specs-1", agent: "specs", checklist: "daily", at: at(0, 12), checked: 4, findings: 1, summary: null },
+    { id: "r-dados-1", agent: "dados", checklist: "weekly", at: at(3, 12), checked: 3, findings: 1, summary: null },
+    { id: "r-interface-1", agent: "interface", checklist: "weekly", at: at(3, 12), checked: 3, findings: 0, summary: "Nada encontrado: tudo em ordem." },
+  ];
+  const finding = (id: string, run: string, agent: string, area: string, severity: Finding["severity"], title: string, detail: string, evidence: string[], spec: string | null, createdAt: string, status: Finding["status"] = "open"): Finding => ({ id, run, agent, area, severity, title, detail, evidence, status, spec, resolution: status === "dismissed" ? "Falso positivo: a rota é pública por desenho." : null, createdAt, outcome: null });
+  const findingItems: Finding[] = [
+    finding("a-0003", "r-seguranca-1", "seguranca", "security", "high", "Rota /admin/exports sem policy", "A rota de exportação responde sem conferir o papel do usuário.", ["routes/web.php:88"], "0004", at(0, 12)),
+    finding("a-0002", "r-seguranca-1", "seguranca", "security", "medium", "Cookie de sessão sem secure no exemplo de produção", "SESSION_SECURE_COOKIE=false no .env.example.", [".env.example:31"], null, at(0, 12)),
+    finding("a-0001", "r-specs-1", "specs", "specification", "low", "Item MVP-007 sem backlog", "O item de lembretes por WhatsApp não tem backlog nem spec.", ["MVP.md#MVP-007"], null, at(0, 12)),
+    finding("a-0000", "r-dados-1", "dados", "database", "medium", "Migration de agendamentos sem down", "A migration cria a tabela sem rollback declarado.", ["database/migrations/2026_11_02_create_appointments_table.php"], "0002", at(3, 12), "dismissed"),
+  ];
+
   return {
     now, project, name: "Agenda Clara", specs, backlog, inbox, milestones, mvpItems, projectTime, agents, agentsExists: true,
     feedback, comments, storybook, servers, changelog, routes, files, counter: 0,
+    hermes: { project: "agenda-clara", frameworkVersion: "0.42.2", hermesVersion: "0.23.6", installed: { coder: "0.42.2", specs: "0.42.2", dados: "0.41.0", interface: "0.42.2", seguranca: "0.42.2" } },
+    findings: { runs: findingRuns, items: findingItems },
   };
 
   function sb(file: string, name: string, stories: string[], state: StorybookComponent["state"], spec: string | null, approvedAt: number | null): StorybookComponent {

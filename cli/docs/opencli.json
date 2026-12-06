@@ -80,7 +80,7 @@
     "commands": [
       {
         "name": "tui",
-        "description": "Open the terminal interface (Overview, Specs, Backlog, Milestones, Context, Gates, Tests, Skills and About). Requires a TTY.",
+        "description": "Open the terminal interface (Overview, Specs, Backlog, Milestones, Context, Gates, Tests, Skills, About, Time, Agents, Servers and Home). Requires a TTY.",
         "options": [
           {
             "name": "--tab",
@@ -102,7 +102,11 @@
                   "gates",
                   "tests",
                   "skills",
-                  "about"
+                  "about",
+                  "time",
+                  "agents",
+                  "servers",
+                  "home"
                 ]
               }
             ]
@@ -4837,6 +4841,1041 @@
         ]
       },
       {
+        "name": "hermes",
+        "description": "Hermes agents of the project: list, status, install, update and remove (spec 0042).",
+        "commands": [
+          {
+            "name": "list",
+            "description": "List the Hermes agents the framework ships, with their purpose, checklist and skills.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy hermes list"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "description": "Show the Hermes profiles of the project: installed version, outdated flag, last run of each checklist and open findings.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy hermes status",
+              "specsfy hermes status --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "install",
+            "description": "Install the Hermes agents of the project as profiles <project>-<agent>, after showing the plan.",
+            "options": [
+              {
+                "name": "--agents",
+                "description": "Agents to install, comma-separated. Default: all seven (coder, specs, produto, dados, interface, arquitetura, seguranca).",
+                "arguments": [
+                  {
+                    "name": "list",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--yes",
+                "description": "Skip the confirmation.",
+                "aliases": [
+                  "-y"
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy hermes install",
+              "specsfy hermes install --agents seguranca,specs --yes"
+            ],
+            "interactive": true,
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 130,
+                "description": "INTERRUPTED: Input cancelled or process interrupted."
+              }
+            ]
+          },
+          {
+            "name": "update",
+            "description": "Bring the installed Hermes profiles to the framework version, keeping memory and user data.",
+            "options": [
+              {
+                "name": "--agents",
+                "description": "Agents to update, comma-separated. Default: the installed ones (coder, specs, produto, dados, interface, arquitetura, seguranca).",
+                "arguments": [
+                  {
+                    "name": "list",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--yes",
+                "description": "Skip the confirmation.",
+                "aliases": [
+                  "-y"
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy hermes update",
+              "specsfy hermes update --agents seguranca,specs --yes"
+            ],
+            "interactive": true,
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 130,
+                "description": "INTERRUPTED: Input cancelled or process interrupted."
+              }
+            ]
+          },
+          {
+            "name": "remove",
+            "description": "Remove Hermes profiles of the project with hermes profile delete, after confirmation.",
+            "options": [
+              {
+                "name": "--agents",
+                "description": "Agents to remove, comma-separated. Default: the installed ones (coder, specs, produto, dados, interface, arquitetura, seguranca).",
+                "arguments": [
+                  {
+                    "name": "list",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--yes",
+                "description": "Skip the confirmation.",
+                "aliases": [
+                  "-y"
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy hermes remove",
+              "specsfy hermes remove --agents seguranca,specs --yes"
+            ],
+            "interactive": true,
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 130,
+                "description": "INTERRUPTED: Input cancelled or process interrupted."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "findings",
+        "description": "Findings of the Hermes agents: list, show, add, run, approve, dismiss and resolve.",
+        "commands": [
+          {
+            "name": "list",
+            "description": "List the findings of the Hermes agents and their latest checklist runs, newest first.",
+            "options": [
+              {
+                "name": "--status",
+                "description": "Only findings in this state.",
+                "arguments": [
+                  {
+                    "name": "status",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "open",
+                      "approved",
+                      "dismissed",
+                      "resolved"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--agent",
+                "description": "Only findings and runs of this agent, such as seguranca.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--severity",
+                "description": "Only findings of this severity.",
+                "arguments": [
+                  {
+                    "name": "level",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "low",
+                      "medium",
+                      "high",
+                      "critical"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings list --status open",
+              "specsfy findings list --agent seguranca --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "show",
+            "description": "Show one finding with its detail, evidence, run, outcome and resolution.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Finding ID, such as a-20261206-01.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings show a-20261206-01"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "add",
+            "description": "Record a finding of a Hermes agent; it stays open until a person approves or dismisses it.",
+            "options": [
+              {
+                "name": "--agent",
+                "description": "Agent that found it, such as seguranca.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--title",
+                "description": "Short title of the finding.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--run",
+                "description": "Run the finding belongs to, from findings run.",
+                "arguments": [
+                  {
+                    "name": "id",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--area",
+                "description": "Area, such as security, database, interface, code or product.",
+                "arguments": [
+                  {
+                    "name": "area",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--severity",
+                "description": "Severity; defaults to medium.",
+                "arguments": [
+                  {
+                    "name": "level",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "low",
+                      "medium",
+                      "high",
+                      "critical"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--detail",
+                "description": "What was seen, in plain words.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--evidence",
+                "description": "Places checked: file:line, route or command. Comma-separated list.",
+                "arguments": [
+                  {
+                    "name": "items",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--spec",
+                "description": "Related spec number, such as 0007.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings add --agent seguranca --severity high --area security --title \"Rota /admin/exports sem policy\" --evidence routes/web.php:88"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "run",
+            "description": "Record one checklist execution of a Hermes agent, also when it finds nothing.",
+            "options": [
+              {
+                "name": "--agent",
+                "description": "Agent that ran the checklist, such as seguranca.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--checklist",
+                "description": "Checklist id: daily or weekly.",
+                "arguments": [
+                  {
+                    "name": "id",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--checked",
+                "description": "How many items were checked.",
+                "arguments": [
+                  {
+                    "name": "n",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--summary",
+                "description": "One-line summary of the run.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings run --agent seguranca --checklist daily --checked 4"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "approve",
+            "description": "Approve a finding: it becomes a capture in specs/inbox/ or a comment on its spec.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Finding ID.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--resolution",
+                "description": "Optional note.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--spec",
+                "description": "Spec to comment on instead of the finding's spec.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings approve a-20261206-01"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "dismiss",
+            "description": "Dismiss a finding with the reason.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Finding ID.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--resolution",
+                "description": "Reason for dismissing.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings dismiss a-20261206-01 --resolution \"não se aplica\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "resolve",
+            "description": "Mark a finding as resolved.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Finding ID.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--resolution",
+                "description": "Optional note.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy findings resolve a-20261206-01"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "herdr",
+        "description": "Herdr tabs of the project: layout, sync and show.",
+        "commands": [
+          {
+            "name": "layout",
+            "description": "Show the suggested Herdr tabs of the project; --apply opens the missing ones without closing or moving yours.",
+            "options": [
+              {
+                "name": "--apply",
+                "description": "Open the tabs that are missing in the current space."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy herdr layout",
+              "specsfy herdr layout --apply"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "sync",
+            "description": "Read the tabs of the project space from Herdr and record them in .specsfy/run/herdr.json.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy herdr sync --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "show",
+            "description": "Show the recorded state of the Herdr tabs (.specsfy/run/herdr.json): who is in each tab and whether it is busy.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy herdr show --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
         "name": "serve",
         "description": "Run the local panel, the /api/v1 API and live events of the project on 0.0.0.0, without authentication.",
         "options": [
@@ -6243,6 +7282,168 @@
           {
             "code": 2,
             "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "backend",
+        "description": "Backend phase: the server contract fixed by the mockup (spec 0035).",
+        "commands": [
+          {
+            "name": "contract",
+            "description": "Show the server contract the mockup fixed: route, page, props shape (from the fake data and the page types) and write actions.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path. Omit for every route.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy backend contract 0004",
+              "specsfy backend contract --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "compare",
+        "description": "Compare the mockup with the running application by data: same Inertia page and props with the same keys and types, per route.",
+        "options": [
+          {
+            "name": "--route",
+            "description": "Only this route of mockup/routes.json (path or concrete URL path).",
+            "arguments": [
+              {
+                "name": "path",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--spec",
+            "description": "Only the routes of this spec.",
+            "arguments": [
+              {
+                "name": "spec",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--url",
+            "description": "Base address of the application, such as http://127.0.0.1:8000. Defaults to servers.app.",
+            "arguments": [
+              {
+                "name": "base",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--project",
+            "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+            "arguments": [
+              {
+                "name": "dir",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          }
+        ],
+        "examples": [
+          "specsfy compare",
+          "specsfy compare --route /customers --json",
+          "specsfy compare --spec 0004 --url http://127.0.0.1:8000"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          },
+          {
+            "code": 6,
+            "description": "NOT_FOUND: Requested resource does not exist."
+          },
+          {
+            "code": 10,
+            "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+          },
+          {
+            "code": 11,
+            "description": "SERVER_UNAVAILABLE: A port or a project server is unavailable."
           }
         ]
       },
@@ -7860,6 +9061,10 @@
             "description": "Replace managed files and skills that have local changes."
           },
           {
+            "name": "--no-mvpfy",
+            "description": "Do not install or update the pinned MVPfy skills that come with the framework (spec 0032)."
+          },
+          {
             "name": "--project",
             "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
             "arguments": [
@@ -7925,6 +9130,10 @@
           {
             "name": "--force",
             "description": "Replace managed files and skills that have local changes."
+          },
+          {
+            "name": "--no-mvpfy",
+            "description": "Do not install or update the pinned MVPfy skills that come with the framework (spec 0032)."
           },
           {
             "name": "--project",
@@ -9169,7 +10378,7 @@
         "options": [
           {
             "name": "--project",
-            "description": "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, GitHub token and the daily release check.",
+            "description": "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, GitHub token and the daily release check.",
             "arguments": [
               {
                 "name": "dir",

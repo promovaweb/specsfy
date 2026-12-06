@@ -20,6 +20,7 @@ import { LOCK_FILENAME, readSkillsLock } from "../../domain/skill-lock.ts";
 import { resolveGithubToken } from "../../domain/github.ts";
 import { dailyUpdateCheck } from "../../domain/updater.ts";
 import { projectOption } from "../../engine/script-command.ts";
+import { mvpfyStatus } from "../../domain/mvpfy.ts";
 import { frameworkProject } from "./framework.ts";
 import { inSync, inventoryDrift } from "../../domain/inventory.ts";
 import type { Command } from "../registry.ts";
@@ -98,6 +99,13 @@ export async function collectProjectChecks(project: string, options: ProjectChec
         if (inSync(drift)) add("inventory", "ok", `skills match the inventory of ${manifest.bin} ${manifest.version}`);
         else add("inventory", "warn", `${parts.join(", ")}; run "${manifest.bin} update"`);
       }
+      if (drift.framework) {
+        // Spec 0032: the MVPfy skills come with the framework unless --no-mvpfy was used.
+        const mvpfy = await mvpfyStatus(project);
+        if (!mvpfy.missing.length && !mvpfy.outdated.length) add("mvpfy", "ok", `${mvpfy.installed.length} MVPfy skills at ${mvpfy.tag}`);
+        else if (!mvpfy.installed.length && !mvpfy.outdated.length) add("mvpfy", "warn", `MVPfy skills not installed; run "${manifest.bin} update" (skipped with --no-mvpfy)`);
+        else add("mvpfy", "warn", `MVPfy ${mvpfy.tag}: ${mvpfy.installed.length} current, ${mvpfy.missing.length} missing, ${mvpfy.outdated.length} outdated; run "${manifest.bin} update"`);
+      }
     } catch (e) {
       add("lock", "fail", e instanceof Error ? e.message : String(e));
     }
@@ -122,7 +130,7 @@ export async function collectProjectChecks(project: string, options: ProjectChec
 export const doctorCommand: Command = {
   name: "doctor",
   description: "Check runtime, terminal, settings, key source and vault readability without changing files; --project adds the project checks.",
-  options: [{ ...projectOption, description: "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, GitHub token and the daily release check." }],
+  options: [{ ...projectOption, description: "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, GitHub token and the daily release check." }],
   exitCodes: [ExitCode.CONFIG, ExitCode.NOT_FOUND],
   run: async (ctx) => {
     const data = collectDoctorChecks();

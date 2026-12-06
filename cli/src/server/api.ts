@@ -6,6 +6,7 @@
 import { agentsRoutes } from "./routes/agents.ts";
 import { commentsRoutes } from "./routes/comments.ts";
 import { filesRoutes } from "./routes/files.ts";
+import { findingsRoutes } from "./routes/findings.ts";
 import { listsRoutes } from "./routes/lists.ts";
 import { mockupRoutes } from "./routes/mockup.ts";
 import { pendingRoutes } from "./routes/pending.ts";
@@ -30,6 +31,7 @@ export const apiRoutes: readonly Route[] = [
   ...serversRoutes,
   ...releasesRoutes,
   ...mockupRoutes,
+  ...findingsRoutes,
   eventsRoute,
   ...pendingRoutes,
 ];

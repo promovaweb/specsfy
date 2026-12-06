@@ -7,10 +7,14 @@
  * fingerprint changes, so an idle project costs a few `stat` and hash calls
  * per tick. Checks never overlap, and a reload started after `stop` never
  * notifies anyone. Screens subscribe and redraw only the parts that change.
+ * The snapshot also carries the v2 data of `src/tui/v2.ts` (spec 0037), and
+ * the fingerprint covers the v2 files, so a status, time entry or server
+ * changed by another terminal or by the web panel reaches every screen.
  */
 import { getPath, readSettings } from "../config/settings.ts";
 import type { ProjectOverview } from "../core/overview.ts";
 import type { TuiServices } from "./services.ts";
+import type { V2Snapshot } from "./v2.ts";
 
 /** One loaded picture of the project. */
 export interface ProjectSnapshot {
@@ -18,6 +22,8 @@ export interface ProjectSnapshot {
   installed: Set<string>;
   /** Message when `skills-lock.json` could not be read. */
   lockError?: string;
+  /** v2 data (phase, tasks in progress, time, agents, servers); absent when the services do not read it. */
+  v2?: V2Snapshot;
   loadedAt: Date;
 }
 
@@ -87,9 +93,11 @@ export function createProjectStore(project: string, services: TuiServices, inter
       } catch (error) {
         lockError = errorMessage(error);
       }
+      // A broken v2 file never hides the specs: the snapshot just lacks v2.
+      const v2 = services.v2 ? await services.v2(project).catch(() => undefined) : undefined;
       if (mine !== generation || !running) return;
       fingerprint = nextFingerprint;
-      publish({ status: "ready", snapshot: { overview, installed, lockError, loadedAt: new Date() } });
+      publish({ status: "ready", snapshot: { overview, installed, lockError, v2, loadedAt: new Date() } });
     } catch (error) {
       if (mine !== generation || !running) return;
       const snapshot = current.status === "loading" ? undefined : current.snapshot;

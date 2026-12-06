@@ -57,6 +57,10 @@ export function fakeServices(overrides: Partial<TuiServices> = {}): TuiServices 
     installSkills: async () => [],
     removeSkills: async () => [],
     updateSkills: async () => [],
+    // Spec 0037: no test starts a real server or opens a real browser.
+    startServer: async () => { throw new Error("servers disabled in this suite"); },
+    stopServer: async () => { throw new Error("servers disabled in this suite"); },
+    openUrl: async () => { throw new Error("browser disabled in this suite"); },
     ...overrides,
   };
 }

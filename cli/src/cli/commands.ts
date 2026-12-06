@@ -41,6 +41,10 @@ import { frameworkTopLevelCommands, skillsCommands } from "./commands/framework.
 import { specialistSuggestCommand } from "./commands/specialists.ts";
 import { changelogCommands, releaseCommands } from "./commands/changelog.ts";
 import { timelineCommand, traceCommands } from "./commands/timeline.ts";
+import { findingsCommands } from "./commands/findings.ts";
+import { herdrCommands } from "./commands/herdr.ts";
+import { hermesCommands } from "./commands/hermes.ts";
+import { backendCommands, compareCommand } from "./commands/compare.ts";
 import type { Command } from "./registry.ts";
 
 /**
@@ -79,12 +83,17 @@ export const root: Command = {
     ...group("release", "Versions of the project: plan, cut, list, show and target. Never pushes or publishes.", releaseCommands),
     timelineCommand,
     ...group("trace", "Chain of links MVP → backlog → spec → tasks → version.", traceCommands),
+    ...group("hermes", "Hermes agents of the project: list, status, install, update and remove (spec 0042).", hermesCommands),
+    ...group("findings", "Findings of the Hermes agents: list, show, add, run, approve, dismiss and resolve.", findingsCommands),
+    ...group("herdr", "Herdr tabs of the project: layout, sync and show.", herdrCommands),
     serveCommand,
     ...group("servers", "Project servers (panel, mockup, storybook, app): list, start, stop, restart, logs.", serversCommands),
     ...legacyAliases(),
     ...group("mockup", "Mockup of the application: kit, routes, validation and approval (spec 0033).", mockupCommands),
     ...group("feedback", "Suggestions collected by the mockup bar, with review tasks R in the spec.", feedbackCommands),
     ...group("storybook", "Storybook of the components: setup, scan, scaffold and approval (spec 0034).", storybookCommands),
+    ...group("backend", "Backend phase: the server contract fixed by the mockup (spec 0035).", backendCommands),
+    compareCommand,
     ...group("gate", "Run one Specsfy gate on a spec. Exit code 10 means the gate found problems.", [...gateCommands, ...gateV2Commands]),
     ...gateTopLevelCommands,
     ...testingTopLevelCommands,

@@ -1,0 +1,40 @@
+ ▌ Specsfy v0.42.2  › Servers  ◉ mockup → backend  │  ~/projects/loja-online                                          linux-x64 • Bun 1.4.5 
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  ⌫ Home   Servers  Panel, mockup, Storybook and application: start, stop and open                                                          
+ ╭─ Reviews waiting ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+ │ Mockup suggestions ! 2 open • 1 planned    Storybook ○ not set up                                                                      │ 
+ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+ ╭─ Servers · 0/4 running ──────────────────────────────╮╭─ Server ───────────────────────────────────────────────────────────────────────╮ 
+ │ > ○ Panel        stopped   :47310  -                 ││ Server   Panel                                                                 │ 
+ │   ○ Mockup       stopped   :47311  -                 ││ State    ○ stopped                                                             │ 
+ │   ○ Storybook    stopped   :47312  -                 ││ Port     47310 (preferred)                                                     │ 
+ │   ○ Application  stopped   :47313  -                 ││ PID      -                                                                     │ 
+ │                                                      ││ Started  -                                                                     │ 
+ │                                                      ││ Command  this binary: serve --only panel                                       │ 
+ │                                                      ││ Log      .specsfy/run/logs/panel.log                                           │ 
+ │                                                      ││ No address: the server is not running.                                         │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ ╰──────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────╯ 
+  ↑/↓  server   Enter  start/stop   o  open   c  copy tailnet   r  refresh  │   ←/→  tab   ⌫  home   1-9  go   ?  help   q  quit

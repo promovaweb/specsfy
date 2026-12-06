@@ -11,7 +11,7 @@ const ok = <T,>(response: { status: number; body: unknown }) => {
 describe("mock server", () => {
   it("serves every GET route of the contract with an envelope", () => {
     const server = make();
-    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers"]) {
+    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers", "/findings", "/hermes"]) {
       const response = server.handle("GET", `/api/v1${path}`);
       expect(response.status, path).toBe(200);
       expect((response.body as { ok: boolean }).ok, path).toBe(true);
@@ -99,5 +99,32 @@ describe("mock server", () => {
     expect(sheet.groups.length).toBeGreaterThan(3);
     const gaps = ok<Array<{ spec: string; task: string }>>(server.handle("GET", "/api/v1/time/gaps"));
     expect(gaps.map((gap) => `${gap.spec} ${gap.task}`)).toEqual(expect.arrayContaining(["0003 T004", "0005 T002"]));
+  });
+});
+
+describe("mock server: Hermes agents and findings (spec 0042)", () => {
+  it("lists findings with filters and the Hermes agents with their last run", () => {
+    const server = make();
+    const open = ok<{ items: Array<{ id: string; status: string }>; runs: unknown[]; open: number }>(server.handle("GET", "/api/v1/findings?status=open"));
+    expect(open.open).toBe(3);
+    expect(open.items.every((item) => item.status === "open")).toBe(true);
+    const seguranca = ok<{ items: Array<{ agent: string }> }>(server.handle("GET", "/api/v1/findings?agent=seguranca"));
+    expect(seguranca.items.every((item) => item.agent === "seguranca")).toBe(true);
+    const hermes = ok<{ agents: Array<{ name: string; installed: boolean; outdated: boolean; checklists: Array<{ lastRun: { findings: number } | null }> }> }>(server.handle("GET", "/api/v1/hermes"));
+    expect(hermes.agents.map((agent) => agent.name)).toEqual(["coder", "specs", "produto", "dados", "interface", "arquitetura", "seguranca"]);
+    expect(hermes.agents.find((agent) => agent.name === "dados")).toMatchObject({ installed: true, outdated: true });
+    expect(hermes.agents.find((agent) => agent.name === "seguranca")!.checklists[0]!.lastRun!.findings).toBe(2);
+  });
+
+  it("approves into an inbox capture or a spec comment and asks the reason to dismiss", () => {
+    const server = make();
+    const inbox = ok<{ status: string; outcome: { kind: string; ref: string } }>(server.handle("PATCH", "/api/v1/findings/a-0002", { status: "approved" }));
+    expect(inbox).toMatchObject({ status: "approved", outcome: { kind: "inbox" } });
+    expect(ok<Array<{ path: string }>>(server.handle("GET", "/api/v1/inbox")).map((item) => item.path)).toContain(inbox.outcome.ref);
+    const comment = ok<{ outcome: { kind: string; ref: string; spec: string } }>(server.handle("PATCH", "/api/v1/findings/a-0003", { status: "approved" }));
+    expect(comment.outcome).toMatchObject({ kind: "comment", spec: "0004" });
+    expect(ok<Array<{ id: string; author: string }>>(server.handle("GET", "/api/v1/comments?spec=0004")).find((item) => item.id === comment.outcome.ref)?.author).toBe("hermes:seguranca");
+    expect(server.handle("PATCH", "/api/v1/findings/a-0001", { status: "dismissed" }).status).toBe(400);
+    expect(ok<{ resolution: string }>(server.handle("PATCH", "/api/v1/findings/a-0001", { status: "dismissed", resolution: "Já existe" })).resolution).toBe("Já existe");
   });
 });

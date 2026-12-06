@@ -147,3 +147,40 @@ describe("Agentes, Mockup, Storybook e Servidores", () => {
     expect(screen.getAllByRole("button", { name: /Iniciar|Parar/ }).length).toBeGreaterThan(0);
   });
 });
+
+describe("Agentes Hermes e Achados (spec 0042)", () => {
+  it("shows the Hermes agents with the last run of each checklist", async () => {
+    renderRoute("/agents");
+    const card = await screen.findByTestId("hermes-agents");
+    expect(within(card).getByText("Agentes Hermes")).toBeInTheDocument();
+    expect(within(card).getByText("Segurança")).toBeInTheDocument();
+    expect(within(card).getByText("0.41.0 · desatualizado")).toBeInTheDocument();
+    expect(within(card).getAllByText("nunca rodou").length).toBeGreaterThan(0);
+    expect(within(card).getAllByText(/última .* tudo em ordem|última .* achados/).length).toBeGreaterThan(0);
+  });
+
+  it("lists open findings and approves one into the inbox", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    renderRoute("/findings");
+    const card = await screen.findByTestId("finding-a-0002");
+    expect(within(card).getByText("Cookie de sessão sem secure no exemplo de produção")).toBeInTheDocument();
+    expect(within(card).getByText("Aberto")).toBeInTheDocument();
+    expect(screen.getByText("Últimas execuções")).toBeInTheDocument();
+    await user.click(within(card).getByRole("button", { name: /Aprovar/ }));
+    await waitFor(() => expect(screen.queryByTestId("finding-a-0002")).not.toBeInTheDocument());
+  });
+
+  it("asks for the reason before dismissing", async () => {
+    vi.useRealTimers();
+    const user = userEvent.setup();
+    renderRoute("/findings");
+    const card = await screen.findByTestId("finding-a-0001");
+    await user.click(within(card).getByRole("button", { name: /Descartar/ }));
+    const confirm = within(card).getByRole("button", { name: "Confirmar descarte" });
+    expect(confirm).toBeDisabled();
+    await user.type(within(card).getByLabelText("Motivo do descarte de a-0001"), "Já existe no backlog");
+    await user.click(confirm);
+    await waitFor(() => expect(screen.queryByTestId("finding-a-0001")).not.toBeInTheDocument());
+  });
+});

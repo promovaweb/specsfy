@@ -1,0 +1,180 @@
+{
+  "schema": "specsfy.hermes-catalog/1",
+  "hermes_requires": ">=0.23.0",
+  "shared_skills": [
+    "specsfy-achados",
+    "specsfy-herdr"
+  ],
+  "agents": [
+    {
+      "name": "coder",
+      "title": "Coder",
+      "description": "Desenvolve o projeto: pega a próxima tarefa da spec, aciona o agente de código pelo Herdr, revisa o resultado e registra tempo e status.",
+      "writes": true,
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-coder-daily",
+          "name": "Checklist diária (coder)",
+          "schedule": "0 9 * * *",
+          "skill": "specsfy-coder-checklist",
+          "items": [
+            "Tarefas paradas em desenvolvimento",
+            "Entradas de tempo sem fim",
+            "Testes do projeto"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-coder-checklist",
+        "specsfy-coder-desenvolver"
+      ]
+    },
+    {
+      "name": "specs",
+      "title": "Specs",
+      "description": "Gere as specs: monta spec a partir de conversa, responde comentários, aplica sugestões do mockup e cuida de backlog, milestones e changelog.",
+      "writes": true,
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-specs-daily",
+          "name": "Checklist diária (specs)",
+          "schedule": "0 9 * * *",
+          "skill": "specsfy-specs-checklist",
+          "items": [
+            "Comentários e revisões abertos",
+            "Elos soltos do trace map",
+            "Specs sem gate",
+            "Divergência entre spec e código"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-specs-checklist",
+        "specsfy-specs-gerir"
+      ]
+    },
+    {
+      "name": "produto",
+      "title": "Produto",
+      "description": "Conversa sobre o produto: MVP, público, prioridade e o que entra na próxima versão.",
+      "writes": false,
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-produto-weekly",
+          "name": "Checklist semanal (produto)",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-produto-checklist",
+          "items": [
+            "Itens do MVP sem spec",
+            "Milestone atrasada em relação ao alvo",
+            "Linha do tempo"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-produto-checklist",
+        "specsfy-produto-conversa"
+      ]
+    },
+    {
+      "name": "dados",
+      "title": "Dados",
+      "description": "Conversa sobre banco e modelagem olhando o schema, as migrations e o DATABASE.md.",
+      "writes": false,
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-dados-weekly",
+          "name": "Checklist semanal (dados)",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-dados-checklist",
+          "items": [
+            "Migration sem rollback declarado",
+            "Tabela sem índice em chave de busca",
+            "Divergência entre DATABASE.md e as migrations"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-dados-checklist",
+        "specsfy-dados-conversa"
+      ]
+    },
+    {
+      "name": "interface",
+      "title": "Interface",
+      "description": "Conversa sobre front-end e design: páginas, componentes, Storybook, acessibilidade e responsividade.",
+      "writes": false,
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-interface-weekly",
+          "name": "Checklist semanal (interface)",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-interface-checklist",
+          "items": [
+            "Componente sem story aprovada",
+            "Tela sem variação vazia ou de erro",
+            "Sugestão do mockup sem resposta"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-interface-checklist",
+        "specsfy-interface-conversa"
+      ]
+    },
+    {
+      "name": "arquitetura",
+      "title": "Arquitetura",
+      "description": "Conversa sobre o servidor: módulos, rotas, filas, desempenho e dependências.",
+      "writes": false,
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-arquitetura-weekly",
+          "name": "Checklist semanal (arquitetura)",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-arquitetura-checklist",
+          "items": [
+            "Dependência desatualizada",
+            "Rota sem teste",
+            "Regra do RULES.md descumprida"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-arquitetura-checklist",
+        "specsfy-arquitetura-conversa"
+      ]
+    },
+    {
+      "name": "seguranca",
+      "title": "Segurança",
+      "description": "Roda as rotinas de segurança da aplicação: dependências vulneráveis, segredos versionados, rotas sem autorização e configuração de produção.",
+      "writes": false,
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-seguranca-daily",
+          "name": "Checklist diária (seguranca)",
+          "schedule": "0 9 * * *",
+          "skill": "specsfy-seguranca-checklist",
+          "items": [
+            "Dependências com vulnerabilidade conhecida",
+            "Segredo em arquivo versionado",
+            "Rota sem autorização",
+            "Cabeçalhos e configuração de produção"
+          ]
+        }
+      ],
+      "skills": [
+        "specsfy-seguranca-checklist",
+        "specsfy-seguranca-conversa"
+      ]
+    }
+  ]
+}

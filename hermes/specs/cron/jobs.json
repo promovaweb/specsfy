@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-specs-daily",
+      "name": "{{PROJECT_NAME}} specs: checklist diária",
+      "schedule": "0 9 * * *",
+      "prompt": "Rode a checklist diária do agente specs no projeto {{PROJECT_NAME}} pela skill specsfy-specs-checklist. Registre a execução e cada achado pela skill specsfy-achados (checklist \"daily\") e termine com o relatório, inclusive quando não achar nada.",
+      "skills": [
+        "specsfy-specs-checklist",
+        "specsfy-achados",
+        "specsfy-herdr"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

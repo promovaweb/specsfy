@@ -8,8 +8,18 @@
  * backlog and inbox, next steps derived from the current state and the MCP
  * block an agent uses to connect. The project root is in the header. It redraws when the project store reloads, which
  * happens only when the project files change. `r` reloads on demand.
+ *
+ * With v2 data (spec 0037) a row appears between the progress and the specs:
+ * `Project phase` (when `.specsfy/project.json` follows `mockup-first`)
+ * draws the phase track with `◉` on the current phase (`you are here`) and
+ * the conditions of the next one, and `In development` lists the tasks in
+ * progress with the clock of the open time entry and the open comments and
+ * review tasks of their spec. Projects in the classic flow without tasks in
+ * progress keep the Overview as before.
  */
 import { BoxRenderable, TextRenderable, type Renderable } from "@opentui/core";
+import { PHASES } from "../../domain/v2/project-file.ts";
+import { formatClock, hasPhase, type ActiveWork, type V2Snapshot } from "../v2.ts";
 import { manifest } from "../../app/manifest.ts";
 import type { ProjectOverview, SpecSummary } from "../../core/overview.ts";
 import type { SpecFolder } from "../../domain/lifecycle.ts";
@@ -251,11 +261,58 @@ function stepsPanel(renderer: CliRenderer, theme: Theme, overview: ProjectOvervi
   ];
 }
 
+/** Phase track of a `mockup-first` project and the conditions of the next phase. */
+export function phaseRows(renderer: CliRenderer, theme: Theme, v2: V2Snapshot): Renderable[] {
+  if (!hasPhase(v2)) return [];
+  const project = v2.project;
+  const current = project.phase ? PHASES.indexOf(project.phase) : -1;
+  const track: Segment[] = [];
+  PHASES.forEach((phase, index) => {
+    if (index) track.push([` ${glyphs.trail} `, theme.textDim]);
+    const done = index < current;
+    const here = index === current;
+    track.push([`${here ? glyphs.here : done ? glyphs.ok : glyphs.pending} ${phase}`, here ? theme.accent : done ? theme.ok : theme.textDim]);
+  });
+  const nodes: Renderable[] = [segments(renderer, track)];
+  const here: Segment = [`${glyphs.here} You are here: ${project.phase ?? "no phase yet"}`, theme.accent];
+  if (!project.next.phase) nodes.push(segments(renderer, [here, [`  ${glyphs.ok} no phase after this one`, theme.ok]]));
+  else {
+    nodes.push(segments(renderer, [
+      here,
+      [`  ${glyphs.arrow} next: ${project.next.phase} `, theme.textStrong],
+      [project.next.ready ? `${glyphs.ok} ready` : `${glyphs.warn} missing`, project.next.ready ? theme.ok : theme.warn],
+    ]));
+    for (const condition of project.next.conditions.slice(0, 2)) {
+      nodes.push(segments(renderer, [[`${condition.ok ? glyphs.ok : glyphs.error} `, condition.ok ? theme.ok : theme.error], [condition.message, theme.text]]));
+    }
+  }
+  return nodes;
+}
+
+/** One line of a task in progress: spec, task, clock, comments, reviews and flag or text. */
+export function activeLine(work: ActiveWork, now: number = Date.now()): string {
+  const counters = `${work.comments} comment${work.comments === 1 ? "" : "s"} ${glyphs.bullet} ${work.reviews} review${work.reviews === 1 ? "" : "s"}`;
+  const tail = work.flag ? `${glyphs.flag} ${work.flag}` : work.text.replace(/^[TR]\d+\s*/u, "");
+  const clock = work.since ? formatClock(work.since, now) : "clock off";
+  return `${glyphs.running} ${work.spec} ${work.task} ${work.agent ?? ""}  ${glyphs.clock} ${clock}  ${counters}  ${tail}`;
+}
+
+/** Rows of the `In development` panel, at most `limit`. */
+export function activeRows(renderer: CliRenderer, theme: Theme, v2: V2Snapshot, width: number, limit: number): Renderable[] {
+  if (!v2.active.length) return [dim(renderer, theme, "No task in progress. tasks status <spec> <task> in_progress starts one and its clock.")];
+  const now = Date.now();
+  const nodes: Renderable[] = v2.active.slice(0, limit).map((work) => segments(renderer, [[fit(activeLine(work, now), width), work.flag ? theme.warn : theme.text]]));
+  if (v2.active.length > limit) nodes.push(dim(renderer, theme, `… and ${v2.active.length - limit} more in the Specs tab`));
+  return nodes;
+}
+
 /** Creates the Overview screen bound to a project store. */
 export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {}): Screen {
   let selected = 0;
   let current: SpecSummary[] = [];
   let redraw: () => void = () => {};
+  let redrawActive: () => void = () => {};
+  let clock: ReturnType<typeof setInterval> | undefined;
   return {
     id: "overview",
     title: "Overview",
@@ -283,11 +340,38 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
       const steps = panel(renderer, theme, { title: "Guide", width: layout.side });
       bottomRow.add(queue);
       bottomRow.add(steps);
+      // v2 row (spec 0037): project phase and tasks in development.
+      const v2Row = new BoxRenderable(renderer, { flexDirection: "row", flexShrink: 0, visible: false });
+      const phasePanel = panel(renderer, theme, { title: "Project phase", flexGrow: 1 });
+      const activePanel = panel(renderer, theme, { title: "In development", flexGrow: 1 });
+      v2Row.add(phasePanel);
+      v2Row.add(activePanel);
       rootBox.add(topRow);
+      rootBox.add(v2Row);
       rootBox.add(middleRow);
       rootBox.add(bottomRow);
+      const drawV2 = (v2: V2Snapshot | undefined) => {
+        const showPhase = hasPhase(v2);
+        const showActive = Boolean(v2 && (v2.active.length || showPhase));
+        v2Row.visible = Boolean(v2) && (showPhase || showActive);
+        if (!v2 || !v2Row.visible) return;
+        const limit = renderer.height >= 40 ? 3 : 2;
+        phasePanel.visible = showPhase;
+        activePanel.visible = showActive;
+        replaceChildren(phasePanel, showPhase ? phaseRows(renderer, theme, v2) : []);
+        activePanel.title = ` In development · ${v2.active.length} `;
+        const width = Math.max(20, (showPhase ? Math.floor(renderer.width / 2) : renderer.width) - 6);
+        replaceChildren(activePanel, activeRows(renderer, theme, v2, width, limit));
+        const lines = Math.max(showPhase ? phaseRows(renderer, theme, v2).length : 0, Math.min(v2.active.length, limit) + (v2.active.length > limit ? 1 : 0), 1);
+        v2Row.height = Math.min(lines, limit + 2) + 2;
+      };
+      redrawActive = () => {
+        const state = store.state();
+        const v2 = state.status === "loading" ? undefined : state.snapshot?.v2;
+        if (v2?.active.some((work) => work.since)) drawV2(v2);
+      };
 
-      for (const box of [progress, states, specs, gates, queue, steps]) box.overflow = "hidden";
+      for (const box of [progress, states, specs, gates, queue, steps, phasePanel, activePanel]) box.overflow = "hidden";
       let last = store.state();
       const draw = (state: StoreState) => {
         last = state;
@@ -295,6 +379,10 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
         for (const box of [states, gates, steps]) box.width = layout.side;
         bottomRow.visible = layout.showBottom;
         const snapshot = state.status === "loading" ? undefined : state.snapshot;
+        drawV2(snapshot?.v2);
+        // The v2 row takes the place of the backlog band below 50 lines: the
+        // Backlog tab and the Home band keep that information one key away.
+        if (v2Row.visible && renderer.height < 50) bottomRow.visible = false;
         if (!snapshot) {
           replaceChildren(progress, [stateText(renderer, theme, state)]);
           replaceChildren(states, []);
@@ -324,8 +412,18 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
       renderer.once("destroy", () => {
         unsubscribe();
         renderer.off("resize", onResize);
+        if (clock) clearInterval(clock);
+        clock = undefined;
       });
       return rootBox;
+    },
+    // The clocks of the tasks in development tick only while the tab is visible.
+    onEnter: () => {
+      if (!clock) clock = setInterval(() => redrawActive(), 1000);
+    },
+    onLeave: () => {
+      if (clock) clearInterval(clock);
+      clock = undefined;
     },
     onKey: (name, ctx) => {
       switch (name) {

@@ -1,0 +1,9 @@
+# Perfil Hermes do agente arquitetura do Specsfy para o projeto {{PROJECT_NAME}}.
+# Gerado pelo specsfy hermes install a partir de hermes/ do monorepo.
+name: {{PROJECT_NAME}}-arquitetura
+version: {{SPECSFY_VERSION}}
+description: "Conversa sobre o servidor: módulos, rotas, filas, desempenho e dependências."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

@@ -31,6 +31,8 @@ import { registerV2Resources } from "./resources/v2.ts";
 import { registerReleaseTools } from "./tools/releases.ts";
 import { registerServeTools } from "./tools/serve.ts";
 import { registerMockupTools } from "./tools/mockup.ts";
+import { registerBackendTools } from "./tools/backend.ts";
+import { registerHermesTools } from "./tools/hermes.ts";
 
 /** Metadata collected during registration, for `mcp --list`. */
 export interface Catalog {
@@ -80,6 +82,8 @@ function registerAll(r: Registrar): void {
   registerReleaseTools(r);
   registerServeTools(r);
   registerMockupTools(r);
+  registerBackendTools(r);
+  registerHermesTools(r);
   registerResources(r);
   registerV2Resources(r);
   registerPrompts(r);

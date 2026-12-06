@@ -1,0 +1,9 @@
+# Perfil Hermes do agente dados do Specsfy para o projeto {{PROJECT_NAME}}.
+# Gerado pelo specsfy hermes install a partir de hermes/ do monorepo.
+name: {{PROJECT_NAME}}-dados
+version: {{SPECSFY_VERSION}}
+description: "Conversa sobre banco e modelagem olhando o schema, as migrations e o DATABASE.md."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

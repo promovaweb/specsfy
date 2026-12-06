@@ -23,6 +23,7 @@ const ReleasesScreen = lazy(() => import("./screens/releases"));
 const FilesScreen = lazy(() => import("./screens/files"));
 const TimesheetScreen = lazy(() => import("./screens/timesheet"));
 const AgentsScreen = lazy(() => import("./screens/agents"));
+const FindingsScreen = lazy(() => import("./screens/findings"));
 const MockupScreen = lazy(() => import("./screens/mockup"));
 const StorybookScreen = lazy(() => import("./screens/storybook"));
 const ServersScreen = lazy(() => import("./screens/servers"));
@@ -71,6 +72,7 @@ export const screenRoutes: RouteObject[] = [
   { path: "files", element: <FilesScreen /> },
   { path: "timesheet", element: <TimesheetScreen /> },
   { path: "agents", element: <AgentsScreen /> },
+  { path: "findings", element: <FindingsScreen /> },
   { path: "mockup", element: <MockupScreen /> },
   { path: "storybook", element: <StorybookScreen /> },
   { path: "servers", element: <ServersScreen /> },

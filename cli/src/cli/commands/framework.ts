@@ -63,10 +63,10 @@ export function splitNames(value: unknown): string[] {
  * Installer bound to the settings. Skills come from the tag of this binary,
  * so they match its inventory; `latest` uses the default branch instead.
  */
-async function installer(project: string, force: boolean, latest = false): Promise<SkillInstaller> {
+async function installer(project: string, force: boolean, latest = false, mvpfy = true): Promise<SkillInstaller> {
   assertPrerequisites(await checkPrerequisites(project), ["git", "skills", "project"]);
   const { repository, agents } = frameworkSettings();
-  return SkillInstaller.create(project, force, { repository, agents, ref: latest ? undefined : releaseRef() });
+  return SkillInstaller.create(project, force, { repository, agents, ref: latest ? undefined : releaseRef(), mvpfy });
 }
 
 const rel = (project: string, paths: string[]) => paths.map((path) => relative(project, path) || ".");
@@ -96,14 +96,14 @@ export interface InstallData {
 /** Installs the framework and, optionally, specialists. */
 export async function installFramework(
   projectOptionValue: string | boolean | undefined,
-  options: { detected?: boolean; specialists?: string[]; force?: boolean; latest?: boolean },
+  options: { detected?: boolean; specialists?: string[]; force?: boolean; latest?: boolean; mvpfy?: boolean },
 ): Promise<InstallData> {
   const project = frameworkProject(projectOptionValue);
   const requested = splitNames(options.specialists ?? []);
   for (const name of requested) {
     if (!name.startsWith("specsfy-specialist-")) throw error.usage(`specialist skills must use the specsfy-specialist- prefix: ${name}`, { name });
   }
-  const target = await installer(project, Boolean(options.force), Boolean(options.latest));
+  const target = await installer(project, Boolean(options.force), Boolean(options.latest), options.mvpfy !== false);
   const changed = await target.installBase();
   let specialists: string[] = [];
   if (options.detected || requested.length) {
@@ -138,10 +138,10 @@ export interface UpdateData {
  */
 export async function updateFramework(
   projectOptionValue: string | boolean | undefined,
-  options: { force?: boolean; check?: boolean; latest?: boolean },
+  options: { force?: boolean; check?: boolean; latest?: boolean; mvpfy?: boolean },
 ): Promise<UpdateData> {
   const project = frameworkProject(projectOptionValue);
-  const target = await installer(project, Boolean(options.force), Boolean(options.latest));
+  const target = await installer(project, Boolean(options.force), Boolean(options.latest), options.mvpfy !== false);
   const check = Boolean(options.check);
   const { plan, changed } = await target.reconcile(check);
   const relativeFiles = { ...plan, files: rel(project, plan.files) };
@@ -202,6 +202,7 @@ export async function upgradeBinary(check: boolean): Promise<UpgradeResult> {
 
 const checkOption = { name: "--check", description: "Only report what would change; exit code 10 when the project differs from the inventory." };
 const latestOption = { name: "--latest", description: "Use the default branch of the framework repository instead of the tag of this binary." };
+const noMvpfyOption = { name: "--no-mvpfy", description: "Do not install or update the pinned MVPfy skills that come with the framework (spec 0032)." };
 const forceOption = { name: "--force", description: "Replace managed files and skills that have local changes." };
 
 const pathsText = (paths: string[], empty: string) => () => (paths.length ? paths.join("\n") : empty);
@@ -222,6 +223,7 @@ const installCommand: Command = {
     { name: "--specialist", argument: { name: "name" }, description: "Specialist to install with its requirements. Comma-separated list." },
     latestOption,
     forceOption,
+    noMvpfyOption,
     projectOption,
   ],
   exitCodes: [ExitCode.CREDENTIALS, ExitCode.NETWORK_OR_API, ExitCode.NOT_FOUND, ExitCode.PERMISSION],
@@ -232,6 +234,7 @@ const installCommand: Command = {
       specialists: splitNames(ctx.options.specialist),
       force: Boolean(ctx.options.force),
       latest: Boolean(ctx.options.latest),
+      mvpfy: ctx.options["no-mvpfy"] !== true,
     });
     return { data, text: pathsText(data.installed, "Specsfy is already installed and up to date.") };
   },
@@ -265,6 +268,7 @@ const updateRun = async (ctx: Context) => {
     force: Boolean(ctx.options.force),
     check: Boolean(ctx.options.check),
     latest: Boolean(ctx.options.latest),
+    mvpfy: ctx.options["no-mvpfy"] !== true,
   });
   return { data, text: planText(data), code: data.check && !data.in_sync ? ExitCode.GATE_FAILED : ExitCode.SUCCESS };
 };
@@ -278,7 +282,7 @@ const updateCommand: Command = {
   name: "update",
   description: "Bring the Specsfy skills of the project to the framework inventory: install missing, update changed, remove renamed and retired.",
   longDescription: updateLongDescription,
-  options: [checkOption, latestOption, forceOption, projectOption],
+  options: [checkOption, latestOption, forceOption, noMvpfyOption, projectOption],
   exitCodes: [ExitCode.GATE_FAILED, ExitCode.NETWORK_OR_API, ExitCode.NOT_FOUND, ExitCode.PERMISSION],
   examples: [`${bin} update`, `${bin} update --check`, `${bin} update --force --json`],
   run: updateRun,

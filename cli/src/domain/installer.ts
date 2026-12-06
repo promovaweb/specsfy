@@ -50,6 +50,7 @@ import { ExitCode } from "../app/exit-codes.ts";
 import { manifest } from "../app/manifest.ts";
 import { DESIGNFY_REPOSITORY, DESIGNFY_SKILLS, DESIGNFY_TAG, designfyBinaryPath, ensureDesignfyBinary, hasDesignfyBinary } from "./designfy.ts";
 import { githubToken } from "./github.ts";
+import { MVPFY_REPOSITORY, MVPFY_SKILLS, MVPFY_SOURCE, MVPFY_TAG } from "./mvpfy.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -140,6 +141,8 @@ export interface InstallerOptions {
    * default branch is used. Undefined always uses the default branch.
    */
   ref?: string;
+  /** Installs the pinned MVPfy skills with the framework (spec 0032). Default true; `--no-mvpfy` passes false. */
+  mvpfy?: boolean;
 }
 
 /** One skill the update leaves untouched, with the reason. */
@@ -198,6 +201,8 @@ export class SkillInstaller {
   readonly repository: string;
   readonly agents: readonly string[];
   readonly ref: string | undefined;
+  /** Whether the MVPfy skills come with the framework dependencies (spec 0032). */
+  readonly mvpfy: boolean;
 
   private constructor(project: string, force: boolean, options: InstallerOptions) {
     this.project = resolvePath(project);
@@ -205,6 +210,7 @@ export class SkillInstaller {
     this.repository = options.repository?.trim() || MONOREPO_REPOSITORY;
     this.agents = normalizeAgents(options.agents);
     this.ref = options.ref?.trim() || undefined;
+    this.mvpfy = options.mvpfy !== false;
   }
 
   /** Validates the target and creates the official lock before returning the installer. */
@@ -240,6 +246,7 @@ export class SkillInstaller {
     checkout: string,
     names: readonly string[] = BASE_SKILLS,
     withDesignfy = false,
+    withMvpfy = withDesignfy && this.mvpfy,
   ): Promise<string[]> {
     await this.validateSkillInstallation(checkout, names);
     const legacy = await this.legacyBaseTargets();
@@ -250,6 +257,7 @@ export class SkillInstaller {
       join(this.project, "skills-lock.json"),
       ...names.flatMap((name) => agentSkillPaths(this.project, name)),
       ...(withDesignfy ? DESIGNFY_SKILLS.map((name) => this.designfySkillPath(name)) : []),
+      ...(withMvpfy ? MVPFY_SKILLS.flatMap((name) => agentSkillPaths(this.project, name)) : []),
       ...legacy.map(([, target]) => target),
     ], async () => {
       const changed = await this.installFrameworkFromCheckout(checkout);
@@ -258,6 +266,7 @@ export class SkillInstaller {
         ...(await this.removeLegacyBase(legacy)),
       );
       if (withDesignfy) changed.push(...await this.installDesignfy(await this.pendingDesignfy()));
+      if (withMvpfy) changed.push(...await this.installMvpfy(await this.pendingMvpfy()));
       return changed;
     });
   }
@@ -413,7 +422,7 @@ export class SkillInstaller {
   }
 
   /** Same as `reconcile`, from a local copy of the framework repository. */
-  async reconcileFromCheckout(root: string, check = false, withDesignfy = false): Promise<{ plan: UpdatePlan; changed: string[] }> {
+  async reconcileFromCheckout(root: string, check = false, withDesignfy = false, withMvpfy = withDesignfy && this.mvpfy): Promise<{ plan: UpdatePlan; changed: string[] }> {
     const skillsDirectory = join(root, BASE_DIRECTORY);
     const specialistsDirectory = join(root, SPECIALISTS_DIRECTORY);
     const inventory = await readInventory(skillsDirectory);
@@ -421,6 +430,8 @@ export class SkillInstaller {
     const frameworkFiles = [...plan.files];
     const designfy = withDesignfy && plan.framework ? await this.pendingDesignfy() : [];
     plan.files.push(...designfy);
+    const mvpfy = withMvpfy && plan.framework ? await this.pendingMvpfy() : [];
+    plan.files.push(...mvpfy);
     if (check || planInSync(plan)) return { plan, changed: [] };
     const isSpecialist = (name: string) => name.startsWith("specsfy-specialist-");
     const write = [...plan.install, ...plan.update];
@@ -435,6 +446,7 @@ export class SkillInstaller {
       join(this.project, "skills-lock.json"),
       ...[...write, ...remove].flatMap((name) => agentSkillPaths(this.project, name)),
       ...designfy.filter((path) => path !== designfyBinaryPath()),
+      ...mvpfy.flatMap((path) => agentSkillPaths(this.project, basename(path))),
     ], async () => {
       const paths: string[] = [];
       if (plan.framework && frameworkFiles.length) paths.push(...(await this.installFrameworkFromCheckout(skillsDirectory)));
@@ -442,6 +454,7 @@ export class SkillInstaller {
       if (specialists.length) paths.push(...(await this.installFromCheckout(specialistsDirectory, specialists, "specialists")));
       if (remove.length) paths.push(...(await this.removeLegacyBase(remove.map((name) => [name, skillPath(name)]))));
       paths.push(...await this.installDesignfy(designfy));
+      paths.push(...await this.installMvpfy(mvpfy));
       return paths;
     });
     return { plan, changed };
@@ -481,6 +494,29 @@ export class SkillInstaller {
       installed.push(path);
     }
     return installed;
+  }
+
+  /** MVPfy skills missing or recorded with another source (spec 0032). */
+  private async pendingMvpfy(): Promise<string[]> {
+    const lock = await this.readLock();
+    const pending: string[] = [];
+    for (const name of MVPFY_SKILLS) {
+      const path = join(this.project, ".agents", "skills", name);
+      if (lock.skills[name]?.source !== MVPFY_SOURCE || !(await isFile(join(path, "SKILL.md")))) pending.push(path);
+    }
+    return pending;
+  }
+
+  /** Materializes the pinned MVPfy skills; MVPfy has no required binary. */
+  private async installMvpfy(pending: string[]): Promise<string[]> {
+    if (!pending.length) return [];
+    const names = pending.map((entry) => basename(entry));
+    return withRepositoryCheckout(
+      MVPFY_REPOSITORY,
+      "skills",
+      (checkout) => this.installFromCheckout(checkout, names, MVPFY_SOURCE),
+      MVPFY_TAG,
+    );
   }
 
   /** Compares the project with an inventory and its source, without writing. */

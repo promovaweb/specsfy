@@ -1,0 +1,10 @@
+{
+  "schema": "specsfy.servers/1",
+  "host": "127.0.0.1",
+  "servers": {
+    "panel": { "port": 47310 },
+    "mockup": { "port": 47311, "command": "bun run mockup/server.ts --port {port}" },
+    "storybook": { "port": 47312, "command": "npx storybook dev -p {port} --no-open" },
+    "app": { "port": 47313, "command": "php artisan serve --port={port}" }
+  }
+}

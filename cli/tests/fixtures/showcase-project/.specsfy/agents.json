@@ -1,0 +1,15 @@
+{
+  "schema": "specsfy.agents/1",
+  "roles": {
+    "orchestrator": { "agent": "claude-code", "model": "claude-opus-5-5", "effort": "medium" },
+    "specification": { "agent": "claude-code", "model": "claude-opus-5-5", "effort": "high" },
+    "code": { "agent": "codex", "model": "gpt-6-astra", "effort": "medium" },
+    "interface": { "agent": "antigravity-cli", "model": "gemini-4-neon-high", "effort": null },
+    "documentation": { "agent": "codex", "model": "gpt-6-astra", "effort": "low" },
+    "tests": { "agent": "opencode", "model": null, "effort": null },
+    "review": { "agent": "claude-code", "model": "claude-opus-5-5", "effort": "high" }
+  },
+  "overrides": [
+    { "spec": "0005", "task": "T002", "role": "tests", "agent": "codex", "model": "gpt-6-astra", "effort": "high" }
+  ]
+}

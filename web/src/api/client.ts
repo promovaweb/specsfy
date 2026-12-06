@@ -117,6 +117,9 @@ export const api = {
   servers: () => request("GET /servers"),
   startServer: (name: string) => request("POST /servers/:name/start", { params: { name } }),
   stopServer: (name: string) => request("POST /servers/:name/stop", { params: { name } }),
+  findings: (query: RouteQueries["GET /findings"] = {}) => request("GET /findings", { query }),
+  patchFinding: (id: string, body: Routes["PATCH /findings/:id"]["body"]) => request("PATCH /findings/:id", { params: { id }, body }),
+  hermes: () => request("GET /hermes"),
 };
 
 /** Query keys, shared with `EVENT_INVALIDATES`. */
@@ -142,4 +145,6 @@ export const keys = {
   mockupRoutes: ["mockup-routes"] as const,
   storybook: ["storybook"] as const,
   servers: ["servers"] as const,
+  findings: (query: object = {}) => ["findings", query] as const,
+  hermes: ["hermes"] as const,
 };

@@ -22,6 +22,7 @@ independentes.
 | `specsfy/` | visão geral pública detalhada |
 | `specialists/` | skills técnicas opcionais |
 | `cli/` | instalação, TUI e progresso visual |
+| `hermes/` | agentes Hermes opcionais do projeto: perfis, checklists por cron e skills |
 <!-- markdownlint-enable MD013 -->
 
 - Execute Git somente na raiz do monorepo.

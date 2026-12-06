@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { isolate, makeProject, text } from "./helpers.ts";
 import { startPanelServer, type PanelServer } from "../../src/server/index.ts";
 import { API_BASE } from "../../src/server/contract.ts";
+import { notImplemented, PENDING } from "../../src/server/routes/pending.ts";
 
 let project: ReturnType<typeof makeProject>;
 let restore: () => void;
@@ -78,11 +79,13 @@ describe("serve: read routes", () => {
     expect(servers.servers.map((server: { name: string }) => server.name)).toEqual(["panel", "mockup", "storybook", "app"]);
   });
 
-  test("unknown route is not_found; pending route answers 501 with its spec", async () => {
+  test("unknown route is not_found; a pending route answers 501 with its spec; spec 0042 routes are real", async () => {
     expect((await call("GET", "/nothing")).status).toBe(404);
-    const pending = await call("GET", "/findings");
+    const pending = notImplemented("0099", "GET", "/later");
     expect(pending.status).toBe(501);
-    expect(pending.json).toMatchObject({ ok: false, error: { code: "not_implemented" }, spec: "0042" });
+    expect(await pending.json()).toMatchObject({ ok: false, error: { code: "not_implemented" }, spec: "0099" });
+    expect(PENDING.filter((item) => item.spec === "0042")).toEqual([]);
+    expect((await call("GET", "/findings")).json).toMatchObject({ ok: true, data: { items: [], runs: [], open: 0 } });
   });
 
   test("the root answers the page of a panel not built", async () => {

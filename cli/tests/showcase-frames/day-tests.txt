@@ -1,4 +1,4 @@
- ▌ Specsfy v0.42.2  │  ~/projects/loja-online                                                                         linux-x64 • Bun 1.4.5 
+ ▌ Specsfy v0.42.2  › Tests  ◉ mockup → backend  │  ~/projects/loja-online                                            linux-x64 • Bun 1.4.5 
  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
    Overview         Specs         Backlog      Milestones       Context         Gates          Tests         Skills          About          
  ╭─ Summary ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
@@ -37,4 +37,4 @@
  │                                                                                                                                        │ 
  │                                                                                                                                        │ 
  ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-  Enter  run tests   PgUp/PgDn  scroll   ←/→  tab   1-9  go   ?  help   q  quit
+  Enter  run tests   PgUp/PgDn  scroll  │   ←/→  tab   1-9  go   ?  help   q  quit

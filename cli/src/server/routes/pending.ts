@@ -1,10 +1,8 @@
 /**
  * Routes whose domain modules belong to other specs and are not wired yet
- * (today only spec 0042, Hermes agents and findings). Each answers `501` with `{ error: "not_implemented", spec }`
+ * (none today: spec 0042 moved its routes to `findings.ts`). Each answers `501` with `{ error: "not_implemented", spec }`
  * inside the failure envelope, so the panel can show the state and the
  * orchestrator can replace the entry with the real handler later:
- *
- * - spec 0042: Hermes agents and findings.
  *
  * To wire one, move its line to a route module and register that module in
  * `../api.ts`; the real route then wins because `pendingRoutes` comes last.
@@ -12,11 +10,7 @@
 import type { Route } from "../router.ts";
 
 /** One pending route: method, path and the spec that owns it. */
-export const PENDING: ReadonlyArray<{ method: Route["method"]; path: string; spec: string }> = [
-  { method: "GET", path: "/findings", spec: "0042" },
-  { method: "PATCH", path: "/findings/:id", spec: "0042" },
-  { method: "GET", path: "/hermes", spec: "0042" },
-];
+export const PENDING: ReadonlyArray<{ method: Route["method"]; path: string; spec: string }> = [];
 
 /** Body of a pending route. */
 export function notImplemented(spec: string, method: string, path: string): Response {

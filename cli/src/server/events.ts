@@ -20,6 +20,7 @@ import { readProjectFile } from "../domain/v2/project-file.ts";
 import { collectEntries, targetKey } from "../domain/v2/time.ts";
 import { listComments } from "../domain/v2/comments.ts";
 import { readChangelog } from "../domain/v2/changelog.ts";
+import { readFindings } from "../domain/v2/findings.ts";
 import { folderOf } from "../core/overview.ts";
 import { nowIso } from "../domain/v2/json-file.ts";
 import { WRITABLE_ROOT_FILES, type EventPayloads, type EventType, type ServerEvent, type ServerName, type ServerState, type SpecState } from "./contract.ts";
@@ -113,6 +114,8 @@ export interface Snapshot {
   servers: Map<string, { state: string; port: number | null }>;
   /** Releases of `.specsfy/changelog.json` by version (`unreleased` for the open block). */
   releases: Map<string, { version: string | null; status: string; items: number; digest: string }>;
+  /** Findings of the Hermes agents (spec 0042), by id. */
+  findings?: Map<string, { agent: string; severity: string; title: string; spec: string | null }>;
 }
 
 async function releasesSnapshot(root: string): Promise<Snapshot["releases"]> {
@@ -123,6 +126,16 @@ async function releasesSnapshot(root: string): Promise<Snapshot["releases"]> {
     }
   } catch {
     // Unreadable changelog this round.
+  }
+  return out;
+}
+
+async function findingsSnapshot(root: string): Promise<NonNullable<Snapshot["findings"]>> {
+  const out: NonNullable<Snapshot["findings"]> = new Map();
+  try {
+    for (const item of (await readFindings(root)).data.items) out.set(item.id, { agent: item.agent, severity: item.severity, title: item.title, spec: item.spec ?? null });
+  } catch {
+    // Unreadable findings this round.
   }
   return out;
 }
@@ -177,7 +190,7 @@ export async function takeSnapshot(root: string, previous?: Snapshot): Promise<S
     // Comments unreadable this round.
   }
   const feedback = new Map((await feedbackItems(root)).map((item) => [item.id, { status: item.status, route: item.route, kind: item.kind }]));
-  return { fingerprint, specs, phase, time, comments, feedback, servers: await serversSnapshot(root), releases: await releasesSnapshot(root) };
+  return { fingerprint, specs, phase, time, comments, feedback, servers: await serversSnapshot(root), releases: await releasesSnapshot(root), findings: await findingsSnapshot(root) };
 }
 
 /** Events produced by the difference between two snapshots, in emission order. */
@@ -218,6 +231,9 @@ export function diffSnapshots(before: Snapshot, after: Snapshot): ServerEvent[] 
   for (const [key, release] of after.releases) {
     const old = before.releases?.get(key);
     if (!old || old.digest !== release.digest) push("release.changed", { version: release.version, status: release.status as EventPayloads["release.changed"]["status"] });
+  }
+  for (const [id, item] of after.findings ?? []) {
+    if (before.findings && !before.findings.has(id)) push("finding.created", { id, agent: item.agent, severity: item.severity as EventPayloads["finding.created"]["severity"], title: item.title, spec: item.spec });
   }
   for (const [name, server] of after.servers) {
     const old = before.servers.get(name);

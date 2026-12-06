@@ -1,0 +1,9 @@
+# Perfil Hermes do agente produto do Specsfy para o projeto {{PROJECT_NAME}}.
+# Gerado pelo specsfy hermes install a partir de hermes/ do monorepo.
+name: {{PROJECT_NAME}}-produto
+version: {{SPECSFY_VERSION}}
+description: "Conversa sobre o produto: MVP, público, prioridade e o que entra na próxima versão."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

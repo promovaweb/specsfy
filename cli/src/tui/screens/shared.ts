@@ -9,6 +9,7 @@ import { SPEC_FOLDERS } from "../../domain/lifecycle.ts";
 import type { SpecSummary } from "../../core/overview.ts";
 import type { StoreState } from "../store.ts";
 import { glyphs, type Theme } from "../theme.ts";
+import type { ServerState } from "../../server/contract.ts";
 
 /** Removes every child of `box` and adds `nodes`, destroying the old ones. */
 export function replaceChildren(box: BoxRenderable, nodes: Renderable[]): void {
@@ -55,4 +56,42 @@ export function storeStatus(state: StoreState): string {
   if (state.status === "loading") return "Loading…";
   if (state.status === "error") return `Error: ${state.message}`;
   return `Updated ${state.snapshot.loadedAt.toLocaleTimeString()}`;
+}
+
+/** Glyph, word and color of a task status (spec 0037): the four statuses of `[ ]`, `[~]`, `[x]` and `[!]`. */
+export function taskTone(theme: Theme, status: string): { glyph: string; word: string; color: ColorInput } {
+  const symbol = taskSymbol(status);
+  switch (status) {
+    case "in_progress": return { ...symbol, color: theme.warn };
+    case "done": return { ...symbol, color: theme.ok };
+    case "error": return { ...symbol, color: theme.error };
+    default: return { ...symbol, color: theme.textDim };
+  }
+}
+
+/** Glyph and word of a task status, without color. */
+export function taskSymbol(status: string): { glyph: string; word: string } {
+  switch (status) {
+    case "in_progress": return { glyph: glyphs.running, word: "in progress" };
+    case "done": return { glyph: glyphs.ok, word: "done" };
+    case "error": return { glyph: glyphs.error, word: "error" };
+    default: return { glyph: glyphs.pending, word: "open" };
+  }
+}
+
+/** Glyph, word and color of a server state. */
+export function serverTone(theme: Theme, state: ServerState): { glyph: string; word: string; color: ColorInput } {
+  switch (state) {
+    case "running": return { glyph: glyphs.active, word: "running", color: theme.ok };
+    case "starting": return { glyph: glyphs.running, word: "starting", color: theme.warn };
+    case "error": return { glyph: glyphs.error, word: "error", color: theme.error };
+    case "external": return { glyph: glyphs.external, word: "external", color: theme.accentSecondary };
+    default: return { glyph: glyphs.pending, word: "stopped", color: theme.textDim };
+  }
+}
+
+/** Color of the n-th agent in stacked bars, cycling through the theme roles. */
+export function seriesColor(theme: Theme, index: number): ColorInput {
+  const colors = [theme.accent, theme.accentSecondary, theme.ok, theme.warn, theme.error, theme.textStrong];
+  return colors[index % colors.length]!;
 }

@@ -11,7 +11,7 @@
  * - `mcp --list` lists the tools;
  * - `doctor --json` answers with the checks (exit 0 or 3);
  * - `install` materializes the framework in a temporary project from this
- *   repository and the Designfy test fixture through the embedded `skills` CLI,
+ *   repository and the Designfy and MVPfy test fixtures through the embedded `skills` CLI,
  *   in `.agents/skills/` and in the Claude Code copy under `.claude/skills/`;
  * - `update --check` then reports the project in sync with the inventory;
  * - `serve --only panel` on a high port answers `/api/v1/project` and
@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { manifest } from "../src/app/manifest.ts";
 import { DESIGNFY_SKILLS } from "../src/domain/designfy.ts";
+import { MVPFY_SKILLS } from "../src/domain/mvpfy.ts";
 import { prepareDesignfyFixture } from "../tests/designfy-fixture.ts";
 
 const CLI = resolve(import.meta.dir, "..");
@@ -131,8 +132,8 @@ try {
   check("doctor --json", [0, 3].includes(doctor.code) && doctor.stdout.includes('"checks"'), () => doctor.stdout + doctor.stderr);
 
   const install = run(["install", "--latest", "--project", project, "--json"]);
-  check("install Specsfy and Designfy together", install.code === 0 &&
-    ["specsfy-setup", ...DESIGNFY_SKILLS].every((name) => existsSync(join(project, ".agents", "skills", name, "SKILL.md"))),
+  check("install Specsfy, Designfy and MVPfy together", install.code === 0 &&
+    ["specsfy-setup", ...DESIGNFY_SKILLS, ...MVPFY_SKILLS].every((name) => existsSync(join(project, ".agents", "skills", name, "SKILL.md"))),
   () => install.stdout + install.stderr);
   // Spec 0025: the default agents include Claude Code, which reads .claude/skills/.
   check("install also writes the Claude Code copy", existsSync(join(project, ".claude", "skills", "specsfy-setup", "SKILL.md")),

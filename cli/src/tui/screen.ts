@@ -46,4 +46,15 @@ export interface Screen {
    * typed query and calls it on every change; an empty query clears it.
    */
   filter?: (query: string) => void;
+  /**
+   * When true, Left and Right reach `onKey` instead of switching tabs (the
+   * Home grid walks its cards with them); `[`, `]` and Tab still switch.
+   */
+  ownsArrows?: boolean;
+  /**
+   * `false` keeps the screen out of the tab bar: it opens from the Home
+   * cards (or `0`, `Backspace`, `goTo`) and shows a module bar with the back
+   * chip instead of the tabs while active. Defaults to `true`.
+   */
+  inTabBar?: boolean;
 }

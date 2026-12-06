@@ -52,6 +52,10 @@ describe("example project", () => {
     context: ["PROJECT.md", ".specsfy/STACK.md"],
     skills: ["Framework · 9", "✓ installed", "specsfy-01-inbox", "Catalog", "1 specialist(s)"],
     about: ["Credits", "OpenTUI"],
+    time: ["Totals", "No open entry", "Entries"],
+    agents: ["Roles · 0/7 set", "orchestrator", "No exceptions"],
+    servers: ["Reviews waiting", "Panel", "Servers · 0/4 running"],
+    home: ["1 • Overview", "0 • Time", "Servers", "Next: Plan the tasks of 0006-produtos"],
   };
 
   for (const id of SCREEN_IDS) {
@@ -149,6 +153,10 @@ describe("empty project", () => {
     tests: "Not run in this session.",
     skills: "○ available",
     about: "Credits",
+    time: "No open entry",
+    agents: "Roles · 0/7 set",
+    servers: "Servers · 0/4 running",
+    home: "0 • Time",
   };
 
   for (const id of SCREEN_IDS) {

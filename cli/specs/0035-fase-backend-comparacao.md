@@ -61,18 +61,18 @@ pessoa vê o mockup e a aplicação lado a lado e confere se batem.
 
 ## Tasks
 
-- [ ] Liberação das tarefas de servidor pela fase.
+- [x] Liberação das tarefas de servidor pela fase.
 - [ ] Contrato deduzido do mockup e uso na geração de tarefas.
-- [ ] Servidor da aplicação no `serve`.
+- [x] Servidor da aplicação no `serve`.
 - [ ] `compare` por dado e modo Comparar no painel.
-- [ ] Exigência no gate de entrega.
+- [x] Exigência no gate de entrega.
 
 ## Tests
 
-- [ ] Contrato deduzido de um módulo de dados de exemplo.
-- [ ] `compare` contra um servidor de teste que devolve props iguais, com
+- [x] Contrato deduzido de um módulo de dados de exemplo.
+- [x] `compare` contra um servidor de teste que devolve props iguais, com
   chave faltando e com tipo trocado.
-- [ ] Fase `backend` recusada sem a aprovação do mockup.
+- [x] Fase `backend` recusada sem a aprovação do mockup.
 
 ## Notes
 

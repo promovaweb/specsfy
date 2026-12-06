@@ -10,6 +10,8 @@ import {
   API_BASE,
   CHANGE_TYPES,
   COMMENT_STATUSES,
+  FINDING_STATUSES,
+  HERMES_AGENTS,
   FLAG_MAX_LENGTH,
   ROLES,
   SPEC_STATES,
@@ -32,6 +34,10 @@ import {
   type FeedbackPatchRequest,
   type FileContent,
   type FileWriteRequest,
+  type Finding,
+  type FindingPatchRequest,
+  type FindingsView,
+  type HermesView,
   type Milestone,
   type PhaseChangeRequest,
   type ProjectSummary,
@@ -1190,6 +1196,80 @@ export function createMockServer(options: MockServerOptions = {}) {
     emit("files.changed", { paths: [".specsfy/storybook.json"] });
     return component;
   });
+  /* ------------------------------ hermes (0042) ---------------------------- */
+
+  const HERMES_CATALOG: Record<string, { title: string; description: string; checklist: string; schedule: string }> = {
+    coder: { title: "Coder", description: "Desenvolve: pega a próxima tarefa, aciona o agente de código pelo Herdr, revisa e registra tempo e status.", checklist: "daily", schedule: "0 9 * * *" },
+    specs: { title: "Specs", description: "Gere as specs: comentários, sugestões do mockup, backlog, milestones e changelog.", checklist: "daily", schedule: "0 9 * * *" },
+    produto: { title: "Produto", description: "Conversa sobre MVP, público, prioridade e próxima versão.", checklist: "weekly", schedule: "0 9 * * 1" },
+    dados: { title: "Dados", description: "Conversa sobre banco e modelagem olhando schema e migrations.", checklist: "weekly", schedule: "0 9 * * 1" },
+    interface: { title: "Interface", description: "Conversa sobre front-end, Storybook, acessibilidade e responsividade.", checklist: "weekly", schedule: "0 9 * * 1" },
+    arquitetura: { title: "Arquitetura", description: "Conversa sobre módulos, rotas, filas, desempenho e dependências.", checklist: "weekly", schedule: "0 9 * * 1" },
+    seguranca: { title: "Segurança", description: "Rotinas de segurança: dependências, segredos, rotas sem autorização e produção.", checklist: "daily", schedule: "0 9 * * *" },
+  };
+
+  const findingsView = (query: Record<string, string | undefined>): FindingsView => ({
+    items: state.findings.items
+      .filter((item) => (!query.status || item.status === query.status) && (!query.agent || item.agent === query.agent) && (!query.severity || item.severity === query.severity))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id)),
+    runs: state.findings.runs.filter((run) => !query.agent || run.agent === query.agent).sort((a, b) => b.at.localeCompare(a.at)),
+    open: state.findings.items.filter((item) => item.status === "open").length,
+  });
+
+  const hermesView = (): HermesView => ({
+    project: state.hermes.project,
+    frameworkVersion: state.hermes.frameworkVersion,
+    hermes: { available: state.hermes.hermesVersion !== null, version: state.hermes.hermesVersion },
+    file: ".specsfy/hermes.json",
+    agents: HERMES_AGENTS.map((name) => {
+      const entry = HERMES_CATALOG[name]!;
+      const version = state.hermes.installed[name] ?? null;
+      const lastRun = state.findings.runs.filter((run) => run.agent === name && run.checklist === entry.checklist).sort((a, b) => b.at.localeCompare(a.at))[0] ?? null;
+      return {
+        name,
+        title: entry.title,
+        description: entry.description,
+        profile: `${state.hermes.project}-${name}`,
+        installed: version !== null,
+        version,
+        outdated: version !== null && version !== state.hermes.frameworkVersion,
+        checklists: [{ id: entry.checklist, name: `Checklist ${entry.checklist === "daily" ? "diária" : "semanal"} (${name})`, schedule: entry.schedule, lastRun }],
+        openFindings: state.findings.items.filter((item) => item.agent === name && item.status === "open").length,
+      };
+    }),
+  });
+
+  const patchFinding = (id: string, body: FindingPatchRequest): Finding => {
+    const item = state.findings.items.find((entry) => entry.id === id) ?? fail(404, "not_found", `Achado ${id} não encontrado.`);
+    if (!(FINDING_STATUSES as readonly string[]).includes(body?.status)) fail(400, "invalid_input", `Estado inválido. Aceitos: ${FINDING_STATUSES.join(", ")}.`);
+    if (body.status === "dismissed" && !(body.resolution ?? item.resolution)) fail(400, "invalid_input", "Descartar pede o motivo.");
+    if (body.spec !== undefined) item.spec = body.spec;
+    if (body.status === "approved" && !item.outcome) {
+      const text = `Achado ${item.id} do agente Hermes ${item.agent} (${item.area}, ${item.severity}): ${item.title}\n\n${item.detail}`;
+      if (item.spec) {
+        const comment = createComment({ spec: item.spec, text, author: `hermes:${item.agent}`, anchor: { type: "document", heading: null, task: null, quote: null, prefix: null, suffix: null } });
+        item.outcome = { kind: "comment", ref: comment.id, spec: item.spec };
+      } else {
+        const slug = item.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const name = `${iso().slice(0, 10)}-${slug}.md`;
+        const capture = { name, path: `specs/inbox/${name}`, status: "Capturada", processed: false, capturedAt: iso(), content: text };
+        state.inbox.unshift(capture);
+        state.files[capture.path] = { content: `# ${item.title}\n\n${text}\n`, modifiedAt: iso() };
+        emit("files.changed", { paths: [capture.path] });
+        item.outcome = { kind: "inbox", ref: capture.path, spec: null };
+      }
+    }
+    item.status = body.status;
+    if (body.status === "open") item.resolution = null;
+    else if (body.resolution) item.resolution = body.resolution;
+    item.updatedAt = iso();
+    return item;
+  };
+
+  route("GET", "/findings", (_, query) => findingsView(query));
+  route("PATCH", "/findings/:id", ({ id }, _, body) => patchFinding(id!, body ?? {}));
+  route("GET", "/hermes", () => hermesView());
+
   route("GET", "/servers", () => ({ host: "0.0.0.0", servers: state.servers }));
   route("POST", "/servers/:name/start", ({ name }) => serverAction(name!, "start"));
   route("POST", "/servers/:name/stop", ({ name }) => serverAction(name!, "stop"));

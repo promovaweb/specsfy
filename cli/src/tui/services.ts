@@ -12,6 +12,11 @@
  * `readSkillsLock`, not from `ensureSkillsLock`, so opening the TUI on a
  * read-only project leaves it untouched. Only the confirmed skill actions
  * write, through `SkillInstaller`.
+ *
+ * The v2 operations (spec 0037) follow the same rule: task status and flag,
+ * time entries, agent roles and the servers go through `src/domain/v2/` and
+ * `src/server/processes.ts`, the modules behind `tasks status`, `time fix`,
+ * `agents set` and `servers start`.
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -29,6 +34,15 @@ import { installedSpecSpecialists } from "../domain/spec-specialists.ts";
 import { specsFingerprint } from "../domain/progress.ts";
 import { backlogsFingerprint } from "../domain/backlog.ts";
 import { scanInboxCaptures } from "../domain/inbox.ts";
+import { spawn } from "node:child_process";
+import { readSpecFile, setTaskFlag, taskViews, type TaskView, type TimeEntry } from "../domain/v2/spec-file.ts";
+import { setStatus } from "../domain/v2/task-status.ts";
+import { buildTarget, fixEntry, timeGaps, timesheet, type GapSuggestion } from "../domain/v2/time.ts";
+import { setRole, showAgents, unsetRole } from "../domain/v2/agents-file.ts";
+import { resolveSpecPath } from "../domain/spec-paths.ts";
+import { serversStatus, startServer, stopServer } from "../server/processes.ts";
+import type { ServerName, ServerStatus } from "../server/contract.ts";
+import { loadV2, v2Fingerprint, type V2Snapshot } from "./v2.ts";
 
 /** Outcome of one gate run, ready to show. */
 export interface GateRun {
@@ -37,6 +51,23 @@ export interface GateRun {
   /** Script output (structured result or stdout) followed by stderr. */
   output: string;
 }
+
+/** One task of a spec with its status, flag and open time entry (spec 0037). */
+export interface TaskRow extends TaskView {
+  /** Start of the open time entry, or `null`. */
+  since: string | null;
+  /** Seconds recorded on the task (closed entries plus the open one up to now). */
+  seconds: number;
+}
+
+/** Timesheet and gaps shown by the Time screen. */
+export interface TimeData {
+  sheet: Awaited<ReturnType<typeof timesheet>>;
+  gaps: GapSuggestion[];
+}
+
+/** Agents file as the Agents screen shows it. */
+export type AgentsData = Awaited<ReturnType<typeof showAgents>>;
 
 /** Operations used by the screens. */
 export interface TuiServices {
@@ -82,6 +113,32 @@ export interface TuiServices {
   startBacklog(project: string, title: string, idea: string): Promise<string>;
   /** Runs the whole project policy, as `specsfy verify`. */
   verify(project: string): Promise<GateRun>;
+  /** v2 data of the project (phase, tasks in progress, time, agents, servers); optional for older service objects. */
+  v2?(project: string): Promise<V2Snapshot>;
+  /** Tasks of a spec with status, flag and clock, as `specs show`. */
+  specTasks(project: string, specPath: string): Promise<TaskRow[]>;
+  /** Changes the status of a task, as `tasks status`; `flag` is required for `error`. */
+  setTaskStatus(project: string, specPath: string, task: string, status: string, flag?: string): Promise<{ previous: string; status: string }>;
+  /** Records or clears (`null`) the flag of a task, as `tasks flag`. */
+  setTaskFlag(project: string, specPath: string, task: string, flag: string | null): Promise<void>;
+  /** Timesheet by day and the open entries with their suggested end, as `time timesheet` and `time gaps`. */
+  timeData(project: string): Promise<TimeData>;
+  /** Closes an open entry, as `time fix`; `key` is the entry key (`0007/T003`, `0007/stage:specify`, `scope:mvp`). */
+  fixTimeEntry(project: string, key: string, entry: string, end: string, source: "suggested" | "manual"): Promise<void>;
+  /** Roles and exceptions of `.specsfy/agents.json`, as `agents show`. */
+  agents(project: string): Promise<AgentsData>;
+  /** Writes the assignment of a role, as `agents set`. */
+  setRole(project: string, role: string, input: { agent: string; model?: string; effort?: string }): Promise<void>;
+  /** Removes the assignment of a role, as `agents unset`. */
+  unsetRole(project: string, role: string): Promise<void>;
+  /** Servers with state, port and addresses, as `servers list`. */
+  servers(project: string): Promise<ServerStatus[]>;
+  /** Starts a server with the supervisor of `serve`, as `servers start`. */
+  startServer(project: string, name: ServerName): Promise<ServerStatus>;
+  /** Stops a server Specsfy opened, as `servers stop`. */
+  stopServer(project: string, name: ServerName): Promise<ServerStatus & { stopped: boolean }>;
+  /** Opens an address in the default browser. */
+  openUrl(url: string): Promise<void>;
 }
 
 /** Runs a write script and fails with its output when it does not succeed. */
@@ -143,6 +200,44 @@ async function installSkills(project: string, names: string[], catalog?: Catalog
   return changed;
 }
 
+/** Tasks of a spec with the statuses and flags of `spec.json` and the open entry. */
+async function specTasks(_project: string, specPath: string): Promise<TaskRow[]> {
+  const content = await readFile(specPath, "utf8");
+  const file = (await readSpecFile(specPath)).data;
+  const now = Date.now();
+  return taskViews(content, file).map((view) => {
+    const key = Object.keys(file.tasks).find((candidate) => candidate.toUpperCase() === view.id.toUpperCase());
+    const entries: TimeEntry[] = key && Array.isArray(file.tasks[key]?.time) ? file.tasks[key]!.time! : [];
+    const open = entries.find((entry) => entry.end === null);
+    const seconds = entries.reduce((sum, entry) => {
+      const start = Date.parse(entry.start);
+      const end = entry.end ? Date.parse(entry.end) : now;
+      return Number.isFinite(start) && Number.isFinite(end) && end > start ? sum + Math.round((end - start) / 1000) : sum;
+    }, 0);
+    return { ...view, since: open?.start ?? null, seconds };
+  });
+}
+
+/** Target of an entry key, as `time fix` builds it. */
+async function targetOfKey(project: string, key: string) {
+  const scope = /^scope:(.+)$/u.exec(key);
+  if (scope) return buildTarget(project, { scope: scope[1] });
+  const [spec, rest] = key.split("/");
+  const specPath = await resolveSpecPath(project, spec ?? "");
+  const stage = /^stage:(.+)$/u.exec(rest ?? "");
+  return buildTarget(project, stage ? { specPath, stage: stage[1] } : { specPath, task: rest });
+}
+
+/** Opens a URL with the platform opener, detached; fails when the opener cannot start. */
+function openUrl(url: string): Promise<void> {
+  const argv = process.platform === "darwin" ? ["open", url] : process.platform === "win32" ? ["cmd", "/c", "start", "", url] : ["xdg-open", url];
+  return new Promise((resolve, reject) => {
+    const child = spawn(argv[0]!, argv.slice(1), { detached: true, stdio: "ignore" });
+    child.once("error", reject);
+    child.once("spawn", () => { child.unref(); resolve(); });
+  });
+}
+
 /** Real services, backed by the shared modules. */
 export function defaultServices(): TuiServices {
   return {
@@ -151,13 +246,14 @@ export function defaultServices(): TuiServices {
     installedSkills: async (project) => new Set(Object.keys((await readSkillsLock(project)).skills)),
     installedSpecialists: installedSpecSpecialists,
     fingerprint: async (project) => {
-      const [specs, backlog, lock, inbox] = await Promise.all([
+      const [specs, backlog, lock, inbox, v2] = await Promise.all([
         specsFingerprint(project),
         backlogsFingerprint(project),
         skillsLockFingerprint(project),
         scanInboxCaptures(project).then((items) => items.map((item) => `${item.name}:${item.status}:${item.processed}`).join("|")).catch(() => ""),
+        v2Fingerprint(project).catch(() => ""),
       ]);
-      return [specs, backlog, lock, inbox].join("\n");
+      return [specs, backlog, lock, inbox, v2].join("\n");
     },
     gates: () => gateDefinitions,
     runGate,
@@ -180,6 +276,22 @@ export function defaultServices(): TuiServices {
       const { data } = await runVerify({ project });
       return { ok: data.ok, exitCode: data.exitCode, output: formatScriptOutput(data.result, [data.stderr, renderVerifyWarnings(data)].filter(Boolean).join("\n")) };
     },
+    v2: (project) => loadV2(project),
+    specTasks,
+    setTaskStatus: async (project, specPath, task, status, flag) => {
+      const result = await setStatus(project, specPath, task, status, flag ? { flag } : {});
+      return { previous: result.previous, status: result.status };
+    },
+    setTaskFlag: async (_project, specPath, task, flag) => { await setTaskFlag(specPath, task, flag); },
+    timeData: async (project) => ({ sheet: await timesheet(project, { group: "day" }), gaps: await timeGaps(project) }),
+    fixTimeEntry: async (project, key, entry, end, source) => { await fixEntry(project, await targetOfKey(project, key), entry, end, source); },
+    agents: (project) => showAgents(project),
+    setRole: async (project, role, input) => { await setRole(project, role, input); },
+    unsetRole: async (project, role) => { await unsetRole(project, role); },
+    servers: async (project) => (await serversStatus(project)).servers,
+    startServer: (project, name) => startServer(project, name),
+    stopServer: (project, name) => stopServer(project, name),
+    openUrl,
   };
 }
 

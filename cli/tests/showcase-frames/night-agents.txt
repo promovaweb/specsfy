@@ -1,0 +1,40 @@
+ ▌ Specsfy v0.42.2  › Agents  ◉ mockup → backend  │  ~/projects/loja-online                                           linux-x64 • Bun 1.4.5 
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+  ⌫ Home   Agents  Roles with agent, model and effort, and the exceptions                                                                   
+ ╭─ Roles · 7/7 set ────────────────────────────────────╮╭─ Role ─────────────────────────────────────────────────────────────────────────╮ 
+ │ > ● orchestrator  claude-code     claude-op… medium  ││ Role     orchestrator                                                          │ 
+ │   ● specification claude-code     claude-op… high    ││ Agent    claude-code                                                           │ 
+ │   ● code          codex           gpt-6-ast… medium  ││ Model    claude-opus-5-5                                                       │ 
+ │   ● interface     antigravity-cli gemini-4-… -       ││ Effort   medium                                                                │ 
+ │   ● documentation codex           gpt-6-ast… low     ││ Source   ● set in agents.json                                                  │ 
+ │   ● tests         opencode        -          -       ││ Command  claude --model claude-opus-5-5 --effort medium                        │ 
+ │   ● review        claude-code     claude-op… high    ││ File     .specsfy/agents.json                                                  │ 
+ │                                                      │╰────────────────────────────────────────────────────────────────────────────────╯ 
+ │                                                      │╭─ Exceptions · 1 ───────────────────────────────────────────────────────────────╮ 
+ │                                                      ││ • 0005 T002 → tests: codex gpt-6-astra (high)                                  │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ │                                                      ││                                                                                │ 
+ ╰──────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────╯ 
+  ↑/↓  role   /  filter   Enter  edit   x  remove   r  reload  │   ←/→  tab   ⌫  home   1-9  go   ?  help   q  quit

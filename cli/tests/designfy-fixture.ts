@@ -1,7 +1,12 @@
-/** Provides the pinned dependency without reaching the private repository in CI. */
+/**
+ * Provides the pinned dependencies without reaching GitHub in CI: the
+ * Designfy skills and binary, plus the MVPfy skills (spec 0032) through
+ * `prepareMvpfyFixture`, both redirected by `GIT_CONFIG_*`.
+ */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DESIGNFY_REPOSITORY, DESIGNFY_SKILLS, DESIGNFY_TAG } from "../src/domain/designfy.ts";
+import { prepareMvpfyFixture } from "./mvpfy-fixture.ts";
 
 export function prepareDesignfyFixture(root: string, home: string): Record<string, string> {
   const source = join(root, "designfy-source");
@@ -31,8 +36,9 @@ export function prepareDesignfyFixture(root: string, home: string): Record<strin
     writeFileSync(join(bin, "designfy"), `#!/bin/sh\necho '${version}'\n`, { mode: 0o755 });
   }
   return {
-    GIT_CONFIG_COUNT: "1",
+    GIT_CONFIG_COUNT: "2",
     GIT_CONFIG_KEY_0: `url.${source}.insteadOf`,
     GIT_CONFIG_VALUE_0: DESIGNFY_REPOSITORY,
+    ...prepareMvpfyFixture(root, 1),
   };
 }

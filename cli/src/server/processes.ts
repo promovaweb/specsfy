@@ -23,6 +23,7 @@ import { ExitCode } from "../app/exit-codes.ts";
 import { getPath, readSettings } from "../config/settings.ts";
 import { readJsonFile, writeJsonFile, nowIso } from "../domain/v2/json-file.ts";
 import { mockupServerCommand, storybookServerCommand, writeMockupKit } from "../domain/v2/mockup.ts";
+import { readProjectFile } from "../domain/v2/project-file.ts";
 import { SERVER_NAMES, type ServerName, type ServerState, type ServerStatus, type ServersView } from "./contract.ts";
 import { findFreePort, isPortFree, serverUrls } from "./ports.ts";
 
@@ -363,10 +364,19 @@ export async function serverLogs(root: string, nameValue: unknown, lines = 50): 
   return { name, path: `.specsfy/run/logs/${name}.log`, lines: all.slice(Math.max(0, all.length - Math.max(1, lines))) };
 }
 
-/** Servers `serve` starts besides the panel: mockup and Storybook, when they are active (`mockup/routes.json`, `.storybook/`) or `servers.json` gives a command. */
+/**
+ * Servers `serve` starts besides the panel: mockup and Storybook, when they are active (`mockup/routes.json`, `.storybook/`) or `servers.json` gives a command.
+ * Spec 0035: in the `backend` and `delivered` phases of the `mockup-first` flow the application joins them, unless `servers.app.url` says it is served elsewhere.
+ */
 export async function autoStartNames(root: string): Promise<ServerName[]> {
   const file = (await readServersFile(root)).data;
-  return (["mockup", "storybook"] as const).filter((name) => Boolean(preference(file, name).command ?? defaultCommand(root, name)));
+  const names: ServerName[] = (["mockup", "storybook"] as const).filter((name) => Boolean(preference(file, name).command ?? defaultCommand(root, name)));
+  const app = preference(file, "app");
+  if (!(typeof app.url === "string" && app.url.trim()) && (app.command ?? defaultCommand(root, "app"))) {
+    const project = await readProjectFile(root).catch(() => null);
+    if (project?.data.flow === "mockup-first" && (project.data.phase === "backend" || project.data.phase === "delivered")) names.push("app");
+  }
+  return names;
 }
 
 /**

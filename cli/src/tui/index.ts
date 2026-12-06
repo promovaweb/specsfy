@@ -9,7 +9,10 @@
  *   └ status bar: available keys ────────────────────────────────────────┘
  *
  * Global keys: Left/Right or [ ] switch tabs, 1..9 jump to the tab with
- * that number, Tab moves forward, q or Esc quit, ? toggles the help box.
+ * that number and 0 to the tenth, Tab moves forward, Backspace opens the
+ * Home cards, q or Esc quit, ? toggles the help box. The header is a band
+ * with the brand (a click opens Home), the trail of the active tab, the
+ * project phase when `.specsfy/project.json` exists, and the project root.
  * Each screen adds its own keys to the bottom bar. The host owns the
  * project store: it starts polling after the first tab is shown and stops
  * it when the renderer is destroyed. The renderer is destroyed on every
@@ -34,6 +37,7 @@ import { createScreens } from "./screens/index.ts";
 import { resolveProject } from "../core/project.ts";
 import { defaultServices, type TuiServices } from "./services.ts";
 import { createProjectStore, type ProjectStore } from "./store.ts";
+import { hasPhase } from "./v2.ts";
 import type { ScreenContext, Screen } from "./screen.ts";
 
 export interface TuiOptions {
@@ -67,7 +71,13 @@ function defaultInitialTab(screens: readonly Screen[]): string {
   return screens[0]?.id ?? "overview";
 }
 
-function keyBar(renderer: CliRenderer, theme: Theme, pairs: ReadonlyArray<{ key: string; action: string }>): BoxRenderable {
+/** One key hint of the bottom bar; `divider` draws the `│` between the screen keys and the global ones. */
+type KeyHint = { key: string; action: string; divider?: boolean };
+
+/** Divider between the screen keys and the global keys. */
+const DIVIDER: KeyHint = { key: "", action: "", divider: true };
+
+function keyBar(renderer: CliRenderer, theme: Theme, pairs: ReadonlyArray<KeyHint>): BoxRenderable {
   const bar = new BoxRenderable(renderer, {
     height: 1,
     flexDirection: "row",
@@ -75,7 +85,11 @@ function keyBar(renderer: CliRenderer, theme: Theme, pairs: ReadonlyArray<{ key:
     paddingLeft: 1,
     gap: 2,
   });
-  for (const { key, action } of pairs) {
+  for (const { key, action, divider } of pairs) {
+    if (divider) {
+      bar.add(new TextRenderable(renderer, { content: glyphs.separator, fg: theme.textDim, selectable: false }));
+      continue;
+    }
     const item = new BoxRenderable(renderer, { flexDirection: "row" });
     item.add(new TextRenderable(renderer, { content: ` ${key} `, fg: theme.keyText, bg: theme.keyBackground, selectable: false }));
     item.add(new TextRenderable(renderer, { content: ` ${action}`, fg: theme.barText, selectable: false }));
@@ -119,12 +133,25 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     paddingLeft: 1,
     paddingRight: 1,
     gap: 2,
+    backgroundColor: theme.barBackground,
   });
   const brand = new BoxRenderable(renderer, { flexDirection: "row", flexShrink: 0 });
   brand.add(new TextRenderable(renderer, { content: `${glyphs.block} `, fg: theme.accent, selectable: false }));
   brand.add(new TextRenderable(renderer, { content: manifest.title, fg: theme.textStrong, attributes: TextAttributes.BOLD }));
   brand.add(new TextRenderable(renderer, { content: ` v${manifest.version}`, fg: theme.textDim }));
   header.add(brand);
+  // Trail of the active tab and the project phase, filled by show() and the store.
+  const trail = new TextRenderable(renderer, { content: "", fg: theme.accent, flexShrink: 0, wrapMode: "none", height: 1 });
+  header.add(trail);
+  const phase = new TextRenderable(renderer, { content: "", fg: theme.accentSecondary, flexShrink: 0, wrapMode: "none", height: 1 });
+  header.add(phase);
+  const drawPhase = () => {
+    const state = store.state();
+    const v2 = state.status === "loading" ? undefined : state.snapshot?.v2;
+    const next = hasPhase(v2) && v2.project.next.phase ? ` ${glyphs.arrow} ${v2.project.next.phase}${v2.project.next.ready ? " ready" : ""}` : "";
+    phase.content = hasPhase(v2) ? `${glyphs.here} ${v2.project.phase ?? "no phase"}${next}` : "";
+  };
+  const unsubscribePhase = store.subscribe(drawPhase);
   header.add(
     new TextRenderable(renderer, {
       content: `${glyphs.separator}  ${store.project}`,
@@ -161,15 +188,18 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   // so the centering works on the inner width and never pads the end.
   // Up to three cells of air on each side, but never wider than the
   // terminal can show for all tabs (80 columns fit seven tabs of 11).
-  const longest = Math.max(...screens.map((s) => s.title.length));
-  const tabWidth = Math.max(longest + 2, Math.min(longest + 6, Math.floor((renderer.width - 2) / screens.length)));
+  // Screens marked `inTabBar: false` (the v2 modules and Home) open from the
+  // Home cards and replace the tab bar with a module bar while active.
+  const tabScreens = screens.filter((s) => s.inTabBar !== false);
+  const longest = Math.max(...tabScreens.map((s) => s.title.length));
+  const tabWidth = Math.max(longest + 2, Math.min(longest + 6, Math.floor((renderer.width - 2) / tabScreens.length)));
   const centered = (title: string) => `${" ".repeat(Math.floor((tabWidth - 2 - title.length) / 2))}${title}`;
   const tabs = new TabSelectRenderable(renderer, {
     width: "100%",
     height: 1,
     tabWidth,
     showUnderline: false,
-    options: screens.map((s) => ({ name: centered(s.title), description: s.description })),
+    options: tabScreens.map((s) => ({ name: centered(s.title), description: s.description })),
     backgroundColor: theme.background,
     textColor: theme.textDim,
     focusedBackgroundColor: theme.background,
@@ -184,16 +214,27 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   // A click on a tab selects it while every tab fits the bar (when the bar
   // scrolls, the keys and the digits still reach every tab).
   tabs.onMouseDown = (event) => {
-    if (tabWidth * screens.length > renderer.width) return;
+    if (tabWidth * tabScreens.length > renderer.width) return;
     const index = Math.floor((event.x - tabs.x) / tabWidth);
-    if (index >= 0 && index < screens.length) tabs.setSelectedIndex(index);
+    if (index >= 0 && index < tabScreens.length) openTab(index);
   };
   app.add(tabs);
+
+  // Module bar: back chip, title and subtitle of a screen outside the tab bar.
+  const moduleBar = new BoxRenderable(renderer, { height: 1, flexDirection: "row", paddingLeft: 1, gap: 2, visible: false });
+  const backChip = new TextRenderable(renderer, { content: " ⌫ Home ", fg: theme.keyText, bg: theme.keyBackground, selectable: false });
+  const moduleTitle = new TextRenderable(renderer, { content: "", fg: theme.textStrong, attributes: TextAttributes.BOLD, flexShrink: 0, wrapMode: "none" });
+  const moduleSubtitle = new TextRenderable(renderer, { content: "", fg: theme.textDim, wrapMode: "none", flexShrink: 1, minWidth: 0 });
+  moduleBar.add(backChip);
+  moduleBar.add(moduleTitle);
+  moduleBar.add(moduleSubtitle);
+  backChip.onMouseDown = () => context.goTo("home");
+  app.add(moduleBar);
 
   const content = new BoxRenderable(renderer, { flexGrow: 1, flexDirection: "column", paddingLeft: 1, paddingRight: 1 });
   app.add(content);
 
-  const globalKeys = [
+  const globalKeys: KeyHint[] = [
     { key: "←/→", action: "tab" },
     { key: "1-9", action: "go" },
     { key: "?", action: "help" },
@@ -212,8 +253,10 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     renderer,
     theme,
     goTo: (id) => {
-      const index = screens.findIndex((s) => s.id === id);
-      if (index >= 0) tabs.setSelectedIndex(index);
+      const index = tabScreens.findIndex((s) => s.id === id);
+      if (index >= 0) return openTab(index);
+      const screen = screens.find((s) => s.id === id);
+      if (screen) show(screen);
     },
     quit,
     prompt: (label, onSubmit) => {
@@ -242,19 +285,27 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
    * Screen keys plus the global ones that fit the width. When they do not
    * fit, the global keys shrink to help and quit; `?` lists all of them.
    */
-  const fitKeys = (own: Array<{ key: string; action: string }>) => {
-    const width = (pairs: Array<{ key: string; action: string }>) => pairs.reduce((sum, { key, action }) => sum + key.length + action.length + 5, 1);
-    const all = [...own, ...globalKeys];
+  const fitKeys = (own: KeyHint[], screen?: Screen) => {
+    const width = (pairs: KeyHint[]) => pairs.reduce((sum, { key, action, divider }) => sum + (divider ? 3 : key.length + action.length + 5), 1);
+    const join = (left: KeyHint[], right: KeyHint[]) => (left.length ? [...left, DIVIDER, ...right] : right);
+    // Home owns the arrows; a module outside the tab bar shows the way back.
+    const global = globalKeys
+      .filter(({ key }) => !(screen?.ownsArrows && key === "←/→"))
+      .flatMap((hint) => (hint.key === "1-9" && screen && screen.inTabBar === false && screen.id !== "home" ? [{ key: "⌫", action: "home" }, hint] : [hint]));
+    const all = join(own, global);
     if (width(all) <= renderer.width) return all;
     const essential = globalKeys.filter(({ key }) => key === "?" || key === "q");
     const kept = [...own];
     // Still too wide: drop the screen's own hints from the end; `?` lists them.
-    while (kept.length > 1 && width([...kept, ...essential]) > renderer.width) kept.pop();
-    return [...kept, ...essential];
+    while (kept.length > 1 && width(join(kept, essential)) > renderer.width) kept.pop();
+    return join(kept, essential);
   };
   const refreshFooter = (screen: Screen) => {
     app.remove(footer);
-    const own = [...(screen.keys ?? []), ...(screen.filter ? [{ key: "/", action: "filter" }] : [])];
+    // `/ filter` comes right after the first hint, so a narrow bar drops the
+    // screen's rarer keys first and keeps the filter visible.
+    const keys = [...(screen.keys ?? [])];
+    const own = screen.filter ? [...keys.slice(0, 1), { key: "/", action: "filter" }, ...keys.slice(1)] : keys;
     footer = keyBar(
       renderer,
       theme,
@@ -262,7 +313,7 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
         ? [{ key: `${typing.label}: ${typing.value}▏`, action: "" }, ...promptKeys]
         : filtering
           ? [{ key: `/${query}`, action: "" }, ...filterKeys]
-          : fitKeys(own),
+          : fitKeys(own, screen),
     );
     app.add(footer);
   };
@@ -316,9 +367,22 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     return true;
   };
 
-  const show = (index: number) => {
-    const screen = screens[index];
+  /** Selects the tab at `index` of the tab bar and shows its screen. */
+  function openTab(index: number): void {
+    const screen = tabScreens[index];
+    if (!screen) return;
+    tabs.setSelectedIndex(index);
+    show(screen);
+  }
+
+  function show(screen: Screen | undefined): void {
     if (!screen || screen === active) return;
+    const inBar = screen.inTabBar !== false;
+    tabs.visible = inBar;
+    moduleBar.visible = !inBar;
+    backChip.visible = screen.id !== "home";
+    moduleTitle.content = screen.title;
+    moduleSubtitle.content = screen.description;
     if (active) {
       if (query) active.filter?.("");
       filtering = false;
@@ -335,9 +399,10 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     }
     content.add(node);
     active = screen;
+    trail.content = `${glyphs.trail} ${screen.title}`;
     screen.onEnter?.(context);
     refreshFooter(screen);
-  };
+  }
 
   const toggleHelp = () => {
     helpVisible = !helpVisible;
@@ -360,17 +425,29 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
       const rows: Array<[string, string]> = [
         ["←  →  [  ]", "previous / next tab"],
         ["Tab", "next tab"],
-        ["1 … 9", "go to the tab with that number"],
+        ["1 … 9  0", "go to the tab with that number"],
+        ["Backspace", "Home: the cards of every module"],
         ["?", "show or hide this help"],
         ["q  Esc  Ctrl+C", "quit"],
         ["↑ ↓  PgUp PgDn", "move or scroll in a tab"],
       ];
-      for (const [k, v] of rows) {
+      const box = helpBox;
+      const add = (k: string, v: string, strong = false) => {
         const row = new BoxRenderable(renderer, { flexDirection: "row" });
-        row.add(new TextRenderable(renderer, { content: k.padEnd(16), fg: theme.accent }));
+        row.add(new TextRenderable(renderer, { content: k.padEnd(16), fg: strong ? theme.textStrong : theme.accent }));
         row.add(new TextRenderable(renderer, { content: v, fg: theme.text }));
-        helpBox.add(row);
+        box.add(row);
+      };
+      // The keys of the tab come first when the terminal is tall enough for them.
+      const own = active?.keys ?? [];
+      const room = renderer.height - 8 - rows.length - 3;
+      if (active && own.length && room >= own.length + 1) {
+        add(active.title, "", true);
+        for (const { key, action } of own) add(key, action);
+        add("Global", "", true);
       }
+      for (const [k, v] of rows) add(k, v);
+      if (renderer.height >= 24) add("Mouse", "click selects, wheel scrolls");
       renderer.root.add(helpBox);
     } else if (helpBox) {
       renderer.root.remove(helpBox);
@@ -378,8 +455,17 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
     }
   };
 
-  tabs.on(TabSelectRenderableEvents.SELECTION_CHANGED, (index: number) => show(index));
-  tabs.on(TabSelectRenderableEvents.ITEM_SELECTED, (index: number) => show(index));
+  // A screen that owns the arrows (Home) receives Left and Right instead of the tab bar.
+  const tabKeys = tabs.handleKeyPress.bind(tabs);
+  tabs.handleKeyPress = (key: KeyEvent) => {
+    if (active?.ownsArrows && (key.name === "left" || key.name === "right")) return false;
+    return tabKeys(key);
+  };
+  const goHome = () => context.goTo("home");
+  brand.onMouseDown = () => goHome();
+
+  tabs.on(TabSelectRenderableEvents.SELECTION_CHANGED, (index: number) => show(tabScreens[index]));
+  tabs.on(TabSelectRenderableEvents.ITEM_SELECTED, (index: number) => show(tabScreens[index]));
 
   const onKey = (key: KeyEvent) => {
     if (promptKey(key)) return;
@@ -401,14 +487,24 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
         toggleHelp();
         return;
       case "tab":
-        tabs.setSelectedIndex((tabs.getSelectedIndex() + 1) % screens.length);
+        // From a module outside the bar, Tab returns to the selected tab.
+        openTab(active?.inTabBar === false ? tabs.getSelectedIndex() : (tabs.getSelectedIndex() + 1) % tabScreens.length);
         return;
+      case "backspace":
+        goHome();
+        return;
+      case "0": {
+        // The tenth screen: the first one outside the tab bar (Time).
+        const tenth = screens.find((s) => s.inTabBar === false && s.id !== "home");
+        if (tenth) show(tenth);
+        return;
+      }
       default:
         break;
     }
     if (/^[1-9]$/.test(key.name)) {
       const index = Number(key.name) - 1;
-      if (index < screens.length) tabs.setSelectedIndex(index);
+      if (index < tabScreens.length) openTab(index);
     }
   };
   renderer.keyInput.on("keypress", onKey);
@@ -424,14 +520,16 @@ export async function mountTui(renderer: CliRenderer, options: TuiOptions = {}, 
   renderer.once("destroy", () => {
     renderer.keyInput.off("keypress", onKey);
     store.stop();
+    unsubscribePhase();
     if (versionTimer) clearInterval(versionTimer);
   });
 
   const initial = options.initialTab ?? defaultInitialTab(screens);
-  const initialIndex = Math.max(0, screens.findIndex((s) => s.id === initial));
   tabs.focus();
-  tabs.setSelectedIndex(initialIndex);
-  show(initialIndex);
+  const initialTab = tabScreens.findIndex((s) => s.id === initial);
+  const initialModule = screens.find((s) => s.id === initial && s.inTabBar === false);
+  if (initialModule) show(initialModule);
+  else openTab(Math.max(0, initialTab));
   store.start();
 
   await closed;

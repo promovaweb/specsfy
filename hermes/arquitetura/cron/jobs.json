@@ -1,0 +1,17 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-arquitetura-weekly",
+      "name": "{{PROJECT_NAME}} arquitetura: checklist semanal",
+      "schedule": "0 9 * * 1",
+      "prompt": "Rode a checklist semanal do agente arquitetura no projeto {{PROJECT_NAME}} pela skill specsfy-arquitetura-checklist. Registre a execução e cada achado pela skill specsfy-achados (checklist \"weekly\") e termine com o relatório, inclusive quando não achar nada.",
+      "skills": [
+        "specsfy-arquitetura-checklist",
+        "specsfy-achados",
+        "specsfy-herdr"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

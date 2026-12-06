@@ -1,0 +1,9 @@
+# Perfil Hermes do agente specs do Specsfy para o projeto {{PROJECT_NAME}}.
+# Gerado pelo specsfy hermes install a partir de hermes/ do monorepo.
+name: {{PROJECT_NAME}}-specs
+version: {{SPECSFY_VERSION}}
+description: "Gere as specs: monta spec a partir de conversa, responde comentários, aplica sugestões do mockup e cuida de backlog, milestones e changelog."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

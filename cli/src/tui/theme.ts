@@ -370,4 +370,16 @@ export const glyphs = {
   block: "▌",
   barFull: "█",
   barEmpty: "░",
+  /** Running or active item (server up, role set in agents.json). */
+  active: "●",
+  /** Current phase of the project (`you are here`). */
+  here: "◉",
+  /** Flag of a task (spec 0037). */
+  flag: "⚑",
+  /** Running clock of a task in progress. */
+  clock: "◷",
+  /** Address or process outside Specsfy. */
+  external: "↗",
+  /** Trail separator in the header. */
+  trail: "›",
 };
