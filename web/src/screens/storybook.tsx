@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Segmented } from "@/components/ui/segmented";
 import { APPROVAL } from "@/lib/labels";
-import { cn, formatRelative } from "@/lib/utils";
+import { cn, formatRelative, serverUrl } from "@/lib/utils";
 
 function ComponentRow({ component, selected, onSelect }: { component: StorybookComponent; selected: boolean; onSelect: () => void }) {
   const client = useQueryClient();
@@ -69,7 +69,7 @@ export default function StorybookScreen() {
   const components = storybook.data.components;
   const current = components.find((item) => item.file === selected) ?? components.find((item) => item.storyId);
   const visible = filter === "all" ? components : components.filter((item) => item.state === filter);
-  const src = server && current?.storyId ? `${server.urls[0]}?path=/story/${current.storyId}` : null;
+  const src = server && current?.storyId ? `${serverUrl(server.urls)}?path=/story/${current.storyId}` : null;
   return (
     <Page className="max-w-none">
       <PageHeader

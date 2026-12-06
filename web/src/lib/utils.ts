@@ -91,3 +91,36 @@ export function taskTags(text: string): string[] {
   }
   return tags;
 }
+
+/**
+ * Address of a project server as seen from where the panel is open: the URL
+ * of the list with the same host as the page, otherwise the first one with
+ * the host swapped for the page host (localhost stays localhost).
+ */
+export function serverUrl(urls: readonly string[] | undefined, pageHost: string = typeof window === "undefined" ? "" : window.location.hostname): string {
+  const list = urls ?? [];
+  if (!list.length) return "";
+  if (!pageHost) return list[0]!;
+  const same = list.find((url) => {
+    try {
+      return new URL(url).hostname === pageHost;
+    } catch {
+      return false;
+    }
+  });
+  if (same) return same;
+  try {
+    const url = new URL(list[0]!);
+    url.hostname = pageHost;
+    return url.toString().replace(/\/$/, "");
+  } catch {
+    return list[0]!;
+  }
+}
+
+/** The same list with the address of the page host first. */
+export function orderedServerUrls(urls: readonly string[] | undefined, pageHost?: string): string[] {
+  const list = [...(urls ?? [])];
+  const best = serverUrl(list, pageHost);
+  return best ? [best, ...list.filter((url) => url !== best)] : list;
+}

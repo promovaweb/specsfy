@@ -21,7 +21,7 @@ import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
 import { COMPARE_STATUS, DIFFERENCE_KIND, FEEDBACK_KIND, FEEDBACK_STATUS } from "@/lib/labels";
-import { cn, formatRelative, plural } from "@/lib/utils";
+import { cn, formatRelative, plural, serverUrl } from "@/lib/utils";
 
 const VIEWPORT_ICON: Record<ViewportName, typeof Monitor> = { "full-hd": Monitor, notebook: Laptop, tablet: Tablet, "foldable-open": Tablet, "foldable-closed": Smartphone, phone: Smartphone };
 
@@ -251,8 +251,8 @@ export default function MockupScreen() {
   const viewport = VIEWPORTS.find((item) => item.name === viewportName)!;
   const base = (url: string | undefined) => (url ?? "").replace(/\/$/, "");
   const query = `?variant=${variant}${dark ? "&theme=dark" : ""}&r=${reload}`;
-  const mockupSrc = mockup ? `${base(mockup.urls[0])}${current?.path ?? "/"}${query}` : "";
-  const appSrc = app ? `${base(app.urls[0])}${current?.path ?? "/"}${query}` : "";
+  const mockupSrc = mockup ? `${base(serverUrl(mockup.urls))}${current?.path ?? "/"}${query}` : "";
+  const appSrc = app ? `${base(serverUrl(app.urls))}${current?.path ?? "/"}${query}` : "";
   const items = feedback.data ?? [];
 
   return (

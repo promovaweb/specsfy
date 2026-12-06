@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SERVER, SERVER_STATE, TONE_DOT } from "@/lib/labels";
-import { cn, formatRelative } from "@/lib/utils";
+import { cn, formatRelative, orderedServerUrls } from "@/lib/utils";
 
 function ServerCard({ server, index }: { server: ServerStatus; index: number }) {
   const client = useQueryClient();
@@ -44,7 +44,7 @@ function ServerCard({ server, index }: { server: ServerStatus; index: number }) 
           </div>
         </div>
         <div className="flex-1 space-y-2 border-t border-border px-5 py-4 text-[13px]">
-          {server.urls.map((url) => (
+          {orderedServerUrls(server.urls).map((url) => (
             <a key={url} href={url} target="_blank" rel="noreferrer" className={cn("flex items-center gap-2 font-mono text-[12.5px] hover:text-primary", !running && "pointer-events-none text-subtle")}>
               <ExternalLink className="size-3.5 shrink-0" />{url}
             </a>
