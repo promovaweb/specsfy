@@ -58,6 +58,15 @@ test("reads unique specialist names from the metadata, plan and task annotations
   expect(readSpecSpecialists(validSpec({ Especialistas: "" }))).toEqual([]);
 });
 
+test("reads task annotations with the bare name and with the legacy Codex mention alike (spec 0025)", () => {
+  const legacy = fixture.replace(/Especialista: \$specsfy-/gu, "Especialista: $specsfy-");
+  const bare = fixture.replace(/Especialista: \$specsfy-/gu, "Especialista: specsfy-");
+  const ticked = fixture.replace(/Especialista: \$(specsfy-[a-z-]+)/gu, "Especialista: `$1`");
+  expect(bare).not.toContain("Especialista: $");
+  expect(readSpecSpecialists(bare)).toEqual(readSpecSpecialists(legacy));
+  expect(readSpecSpecialists(ticked)).toEqual(readSpecSpecialists(legacy));
+});
+
 test("reads unnumbered specialist sections and excludes their declarations from signals", async () => {
   const spec = "specs/defined/0003-unnumbered/spec.md";
   const markdown = fixture.replace("### 8. Plano técnico", "### Plano técnico").replace("### 14. Tarefas", "### Tarefas");
@@ -296,8 +305,8 @@ test("groups signals by mode with source lines and ignores negated and out-of-sc
       "Conferir rollback da migration durante deploy.",
       "### 14. Tarefas",
       "- [ ] T001 [CODE] Implementar página React em resources/js/pages/coupons.tsx — Depends: none",
-      "  - Especialista: $specsfy-specialist-interface (ux)",
-      "  - Especialista: $specsfy-specialist-ui-components (components)",
+      "  - Especialista: specsfy-specialist-interface (ux)",
+      "  - Especialista: specsfy-specialist-ui-components (components)",
       "- [ ] T002 [TEST] Rodar regressão Pest — Depends: T001",
       "  - [ ] **VERIFY**: Rodar Playwright para teste de navegador.",
       "- [ ] T003 [OPS] Configurar runtime como pré-condição do deploy — Depends: none",
@@ -313,7 +322,7 @@ test("groups signals by mode with source lines and ignores negated and out-of-sc
     };
     for (const declared of [true, false]) {
       const source = declared ? markdown : markdown.split("\n").filter((line) =>
-        !/^\| (?:interface \| (?:ux|discovery)|architecture \| web-api)|Especialista: \$specsfy-specialist-interface \(ux\)/u.test(line)
+        !/^\| (?:interface \| (?:ux|discovery)|architecture \| web-api)|Especialista: specsfy-specialist-interface \(ux\)/u.test(line)
       ).join("\n");
       put(project, relativeSpec, source);
       const found = await suggest();

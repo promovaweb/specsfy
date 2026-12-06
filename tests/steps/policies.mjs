@@ -40,7 +40,7 @@ const expectations = [
   ['cada entidade de negócio tem a necessidade de CRUD verificada', 'setupCoverage', ['criar, consultar, editar e apagar']],
   ['cada tela aplicável tem um caminho pelos menus do sistema', 'setupCoverage', ['menus do sistema', 'item, o destino, a permissão']],
   ['dúvidas sobre CRUD ou menus são confirmadas com a pessoa', 'setupCoverage', ['confirme com a pessoa']],
-  ['a documentação técnica completa é reconstruída durante o setup', 'setupCoverage', ['todo o sistema existente', '$specsfy-documentator']],
+  ['a documentação técnica completa é reconstruída durante o setup', 'setupCoverage', ['todo o sistema existente', 'specsfy-documentator']],
 ];
 export const policySteps = [
   ...expectations.map(([step, key, terms]) => [step, ctx => { includes(step.startsWith('comandos que zeram') ? ctx[key].toLowerCase() : ctx[key], terms); if (step.startsWith('o Definition Gate')) includes(ctx.framework, ['**Cobre**']); }]),
@@ -50,7 +50,7 @@ export const policySteps = [
   ['os repositórios de skills, CLI e documentação do Specsfy', ctx => { ctx.integrated = true; }],
   ['o contrato de contexto auxiliar é inspecionado', ctx => { assert.ok(ctx.integrated); ctx.setup = skill('specsfy-setup'); ctx.aux = Object.fromEntries(Object.keys(contextModes).map(mode => [mode, read(`skills/specsfy-setup/references/${mode}.md`)])); ctx.framework = read('skills/Spec.md'); ctx.installer = (read('cli/src/domain/installer.ts')+read('skills/inventory.json')); }],
   ['setup e as três skills auxiliares possuem responsabilidades distintas', ctx => { includes(ctx.setup, ['name: specsfy-setup']); for (const [mode, file] of Object.entries(contextModes)) { includes(ctx.setup, ['`' + mode + '`']); includes(ctx.aux[mode], ['.specsfy/' + file + '.md']); } }],
-  ['o projeto consumidor recebe caminhos canônicos para projeto stack regras e banco', ctx => { includes(ctx.framework, ['PROJECT.md', '.specsfy/STACK.md', '.specsfy/RULES.md', '.specsfy/DATABASE.md']); includes(read('docs/user/project-context.md'), ['$specsfy-setup']); }],
+  ['o projeto consumidor recebe caminhos canônicos para projeto stack regras e banco', ctx => { includes(ctx.framework, ['PROJECT.md', '.specsfy/STACK.md', '.specsfy/RULES.md', '.specsfy/DATABASE.md']); includes(read('docs/user/project-context.md'), ['specsfy-setup']); }],
   ['as diretrizes publicáveis dos agentes possuem uma referência sincronizada', () => { const start = '<!-- specsfy:framework:start -->', end = '<!-- specsfy:framework:end -->'; const block = source => { includes(source, [start, end]); return (start + source.split(start)[1].split(end)[0] + end).trim(); }; assert.equal(block(read('skills/AGENTS.md')), block(read('skills/specsfy-setup/references/framework-instructions.md'))); }],
   ['a instalação reconhece setup e skills auxiliares como parte do framework', ctx => includes(ctx.installer, ['"specsfy-setup"'])],
   ['o monitor de contexto publicado pela skill de setup', ctx => { ctx.monitor = read('skills/specsfy-setup/scripts/monitor_context.mjs'); }],
@@ -64,7 +64,7 @@ export const policySteps = [
   ['as skills posteriores à captura anunciam e executam a transição automaticamente', ctx => { assert.equal(ctx.skills.length, 6); for (const source of ctx.skills) { includes(source, ['Transição automática:']); includes(normalized(source), ['carregue imediatamente a skill de destino']); } }],
   ['o fluxo documenta avanço, retorno e retomada automáticos', ctx => includes(normalized(ctx.flow), ['avanço', 'retorno', 'retomada', 'automaticamente'])],
   ['a etapa escolhida continua na mesma conversa sem confirmação', ctx => { includes(ctx.skillsReadme, ['## Orquestração conversacional']); includes(ctx.docs, ['## Conversa contínua entre etapas']); includes(normalized(ctx.framework), ['mesma conversa', 'sem pedir confirmação']); }],
-  ['mudança tardia usa uma entrada pública e executável', () => { for (const source of [skill('specsfy-06-implement'), read('specsfy/README.md')]) includes(source, ['$specsfy-update-spec']); includes(skill('specsfy-update-spec'), ['esqueceu']); }],
+  ['mudança tardia usa uma entrada pública e executável', () => { for (const source of [skill('specsfy-06-implement'), read('specsfy/README.md')]) includes(source, ['specsfy-update-spec']); includes(skill('specsfy-update-spec'), ['esqueceu']); }],
   ['o contrato do refinamento do backlog e do método MCR-10', ctx => { ctx.backlog = skill('specsfy-02-backlog'); ctx.mcr = read('skills/specsfy-03-specify/references/mcr-10.md'); }],
   ['a pessoa responde uma pergunta do refinamento do backlog', ctx => includes(ctx.backlog, ['## Conduzir a descoberta adaptativa'])],
   ['o refinamento do backlog reavalia o contexto acumulado com as novas respostas', ctx => { for (const source of [ctx.backlog, ctx.mcr]) includes(normalized(source), ['contexto acumulado e as novas respostas']); }],

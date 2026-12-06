@@ -169,7 +169,7 @@ Cada gate sai com 0 quando aprova e com 10 quando encontra problemas. O
 | `gate database` | Confere que os testes usam um banco separado e que um comando não apaga dados. | `--command <command>`, `--project <dir>` |
 | `verify` | Roda a política do projeto ou diagnostica uma spec. | `--spec <id>`, `--boundary local\|git\|ci`, `--attestation <file>`, `--timeout-seconds <seconds>`, `--max-output-bytes <bytes>`, `--self-test`, `--project <dir>` |
 
-`gate interface` exige `Especialista: $specsfy-specialist-ui-components (components)`
+`gate interface` exige `Especialista: specsfy-specialist-ui-components (components)`
 no bloco de cada tarefa que implementa uma tela React. O diagnóstico indica o
 ID da tarefa que precisa da anotação.
 

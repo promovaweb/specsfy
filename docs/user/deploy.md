@@ -31,7 +31,7 @@ mudança e impede que uma correção pareça uma quebra de compatibilidade:
 - aumente `MAJOR` quando a interface pública perde a compatibilidade, como
   `1.5.0` para `2.0.0`.
 
-A skill `$specsfy-specialist-delivery` analisa o alcance da entrega, propõe o
+A skill `specsfy-specialist-delivery` analisa o alcance da entrega, propõe o
 incremento e explica a consequência. Durante a preparação autorizada, ela
 atualiza o arquivo. Publicar imagem, criar tag, abrir uma GitHub Release ou
 alterar um servidor continua dependendo de autorização explícita.
@@ -100,7 +100,7 @@ flowchart TD
 Você não precisa chamar cada especialista manualmente durante um fluxo de
 deploy. O catálogo declara as relações necessárias.
 
-Use `$specsfy-specialist-delivery` como entrada única para um release ou deploy
+Use a skill `specsfy-specialist-delivery` como entrada única para um release ou deploy
 completo. Ela gera a base operacional com:
 
 ```bash
@@ -193,13 +193,13 @@ curtos para outro painel do Herdr.
 
 ### Versionamento prepara a entrega
 
-`$specsfy-specialist-delivery` lê o estado atual, propõe `patch`, `minor` ou
+`specsfy-specialist-delivery` lê o estado atual, propõe `patch`, `minor` ou
 `major` e atualiza `SEMVER`. Ela compara o valor com a publicação anterior e
 recusa reutilizar um número já publicado.
 
 ### Docker produz a imagem
 
-`$specsfy-specialist-docker` carrega a versão quando a imagem deixa de servir
+`specsfy-specialist-docker` carrega a versão quando a imagem deixa de servir
 apenas ao desenvolvimento local. O build recebe a tag SemVer, a tag do commit
 e as anotações OCI. A mesma imagem serve HTTP, filas, scheduler ou outros
 processos, com comandos próprios.
@@ -209,7 +209,7 @@ sem um novo build por ambiente.
 
 ### Servidor e Ansible preparam os hosts
 
-`$specsfy-specialist-server` confere `SEMVER`, imagem e manifestos no
+`specsfy-specialist-server` confere `SEMVER`, imagem e manifestos no
 preflight. Depois, prepara o Debian, autentica no registry, instala os arquivos
 versionados e valida a stack antes da escrita no cluster.
 
@@ -219,7 +219,7 @@ segredos ficam no Ansible Vault ou em um cofre externo, fora do repositório.
 
 ### Docker Swarm aplica a versão
 
-`$specsfy-specialist-docker` recebe uma imagem já publicada. O arquivo de
+`specsfy-specialist-docker` recebe uma imagem já publicada. O arquivo de
 stack aponta para a tag conferida ou, de preferência, para o digest. O Swarm
 distribui as réplicas, respeita healthchecks e executa `update_config`.
 

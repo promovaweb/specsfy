@@ -14,9 +14,9 @@ description: Implementar e revisar Tailwind CSS com tokens, variantes, responsiv
   instalada (scrollbar, container de tamanho, zoom, tab-size) resolve sem CSS
   próprio.
 - Não acionar para a escolha da biblioteca de componentes em si (Radix,
-  shadcn/ui); usar `$specsfy-specialist-ui-components` para isso e voltar aqui
+  shadcn/ui); usar a skill `specsfy-specialist-ui-components` para isso e voltar aqui
   para o sistema de tokens e classes que a sustenta.
-- Combinar com `$specsfy-specialist-interface` para contraste, zoom e
+- Combinar com a skill `specsfy-specialist-interface` para contraste, zoom e
   `prefers-reduced-motion`.
 
 ## No Specsfy
@@ -37,13 +37,13 @@ description: Implementar e revisar Tailwind CSS com tokens, variantes, responsiv
    Leia também `.specsfy/STACK.md`,
    `.specsfy/RULES.md` e, para tokens e telas em uso, `INTERFACE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-tailwind-css`. Sem indicação, confirme
+   `Especialista: specsfy-specialist-tailwind-css`. Sem indicação, confirme
    pelo "Quando usar" acima a versão instalada antes de propor sintaxe.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Mapeie cada token ou classe nova para a tela e o estado descritos em
    `INTERFACE.md` e, quando a fase trabalhar o plano técnico da spec, registre
    na seção 8 a escolha entre utilitário,
@@ -128,7 +128,7 @@ description: Implementar e revisar Tailwind CSS com tokens, variantes, responsiv
 - Confundir a responsabilidade desta skill com a escolha de biblioteca de
   componentes prontos: Tailwind é a camada de utilitários/tema; a escolha
   de "qual Data Table usar" pertence a
-  `$specsfy-specialist-ui-components`.
+  `specsfy-specialist-ui-components`.
 
 ## Validação
 
@@ -148,15 +148,15 @@ description: Implementar e revisar Tailwind CSS com tokens, variantes, responsiv
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-ui-components` mantém as composições React e Tailwind do
+- `specsfy-specialist-ui-components` mantém as composições React e Tailwind do
   catálogo gratuito e o sistema de componentes construído sobre Tailwind +
   Radix; este especialista cobre o token e o utilitário que o sustenta.
-- `$specsfy-specialist-interface` escolhe e compõe a página e aprofunda
+- `specsfy-specialist-interface` escolhe e compõe a página e aprofunda
   contraste, zoom, reflow e `prefers-reduced-motion`.
-- `$specsfy-specialist-react` e `$specsfy-specialist-nextjs` fornecem o
+- `specsfy-specialist-react` e `specsfy-specialist-nextjs` fornecem o
   componente/framework onde as classes Tailwind são aplicadas; esta skill não
   decide estrutura de componente nem fronteira server/client.
-- `$specsfy-specialist-typescript` tipa variantes `cva` quando o projeto
+- `specsfy-specialist-typescript` tipa variantes `cva` quando o projeto
   expõe props de estilo fortemente tipadas.
 
 Leia [references/standards.md](references/standards.md) para camadas de

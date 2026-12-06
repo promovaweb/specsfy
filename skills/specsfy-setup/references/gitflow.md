@@ -5,12 +5,12 @@ existente, uma branch chamada `develop` ou qualquer outro sinal do repositório
 não autorizam propor Gitflow. A escolha do modelo de branch pertence à pessoa
 que conduz o projeto.
 
-- Carregar `$specsfy-specialist-git` somente quando a pessoa pedir
+- Carregar a skill `specsfy-specialist-git` somente quando a pessoa pedir
   Gitflow explicitamente nesta conversa, ou quando `RULES.md` já registrar
   essa escolha de uma tarefa anterior.
 - Ao carregar, registrar a convenção confirmada (branches permanentes,
   prefixos de `feature/`, `release/`, `hotfix/` e política de merge) em
-  `.specsfy/RULES.md` pelo modo `rules` de `$specsfy-setup`, para que o
+  `.specsfy/RULES.md` pelo modo `rules` da skill `specsfy-setup`, para que o
   setup não precise perguntar de novo na próxima execução.
 - Se a pessoa não mencionar Gitflow nem indicar essa preferência, seguir o
   setup normalmente sem branch model nenhum declarado. A ausência de menção
@@ -19,7 +19,7 @@ que conduz o projeto.
 Instale no projeto consumidor:
 
 ```bash
-npx skills add https://github.com/promovaweb/specsfy --skill specsfy-specialist-git --agent universal --copy --full-depth
+npx skills add https://github.com/promovaweb/specsfy --skill specsfy-specialist-git --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 Se a skill já estiver instalada, anuncie a transição automática e carregue-a

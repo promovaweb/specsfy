@@ -160,7 +160,7 @@ Reserve `RefreshDatabase` e `migrate:fresh` para bancos descartáveis.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-mysql --agent universal --copy --full-depth
+  --skill specsfy-specialist-mysql --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Skills relacionadas

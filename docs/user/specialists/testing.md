@@ -152,7 +152,7 @@ Veja [configuração e exemplos de Vitest](../../../specialists/specsfy-speciali
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-testing --agent universal --copy --full-depth
+  --skill specsfy-specialist-testing --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Skills relacionadas

@@ -40,7 +40,7 @@ stack já existentes, conduz as perguntas sobre telas e encaminha a tecnologia
 correta para a entrega.
 
 `specsfy-specialist-interface` mantém `DESIGNSYSTEM.MD` no projeto
-consumidor. O `$specsfy-setup` cria o arquivo a partir do template quando ele
+consumidor. O `specsfy-setup` cria o arquivo a partir do template quando ele
 está ausente. Quando a pessoa não informa direção visual, a skill aplica
 defaults para SaaS: `DataGrid` em listas com detalhe clicável por linha,
 `DetailLists` em detalhes, `PageHeader` nas superfícies e seções de formulário

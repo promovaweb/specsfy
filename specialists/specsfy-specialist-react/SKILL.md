@@ -12,13 +12,13 @@ description: Projetar, implementar e revisar interfaces React com composição, 
 - Acionar também para revisar por que um componente rerenderiza demais, por
   que um efeito roda em loop, ou como decidir onde um estado deve viver.
 - Não acionar para escolha de Server vs Client Component, cache de dados ou
-  roteamento de framework; usar `$specsfy-specialist-nextjs` nesse caso.
+  roteamento de framework; usar a skill `specsfy-specialist-nextjs` nesse caso.
 - Não acionar para escolher ou adaptar uma biblioteca de componentes visuais
-  prontos; usar `$specsfy-specialist-ui-components` para o catálogo e
-  `$specsfy-specialist-interface` para a composição visual.
-- Combinar com `$specsfy-specialist-typescript` quando o componente expõe
+  prontos; usar a skill `specsfy-specialist-ui-components` para o catálogo e
+  `specsfy-specialist-interface` para a composição visual.
+- Combinar com a skill `specsfy-specialist-typescript` quando o componente expõe
   props públicas ou modela estado com union discriminada e com
-  `$specsfy-specialist-interface` para auditoria aprofundada de
+  `specsfy-specialist-interface` para auditoria aprofundada de
   teclado e leitor de tela.
 
 ## No Specsfy
@@ -39,13 +39,13 @@ description: Projetar, implementar e revisar interfaces React com composição, 
    Leia também `.specsfy/STACK.md` e
    `.specsfy/RULES.md` e, quando a tarefa renderizar tela, `INTERFACE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-react`. Sem indicação, confirme pelo
+   `Especialista: specsfy-specialist-react`. Sem indicação, confirme pelo
    "Quando usar" acima se o React está instalado antes de assumir a stack.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Confirme telas e estados em `INTERFACE.md` e, quando a fase trabalhar o plano
    técnico da spec, registre o componente, o ownership de estado e o teste
    correspondente na seção 8 e na estratégia TDD.
@@ -55,7 +55,7 @@ description: Projetar, implementar e revisar interfaces React com composição, 
 1. Para uma tela ou formulário, ler `INTERFACE.md` e a seção de interface da spec antes do
    código. Confirmar telas, fluxo de informação, campos, validações, padrão de
    abertura e estados. Se o material não existir, retornar ao
-   `$specsfy-specialist-interface`; não trocar uma interface pedida por
+   `specsfy-specialist-interface`; não trocar uma interface pedida por
    endpoint ou componente vazio.
 2. Confirmar versão do React, renderer, framework (se houver), convenções do
    projeto e estratégia de testes já em uso. Registre a geração: `<Activity>` e
@@ -63,7 +63,7 @@ description: Projetar, implementar e revisar interfaces React com composição, 
    Fragment refs e `browser()` a partir do 19.3; não proponha esses recursos em
    projeto 18 sem plano de upgrade. Quando a tela usar shadcn/ui,
    identificar antes a base de primitives instalada, seguindo
-   `$specsfy-specialist-ui-components`; nunca deduzir Radix ou Base UI pela
+   `specsfy-specialist-ui-components`; nunca deduzir Radix ou Base UI pela
    aparência do componente.
    Se `.specsfy/STACK.md` não declarar React ou o projeto não tiver essa
    dependência, não inicie esta implementação: encaminhe ao especialista da
@@ -137,7 +137,7 @@ description: Projetar, implementar e revisar interfaces React com composição, 
 - Context único guardando todo o estado global da aplicação ("god context"):
   qualquer mudança rerenderiza toda a árvore; prefira contexts menores ou
   uma biblioteca de estado dedicada quando o grafo de dependências crescer.
-- Confundir este escopo com o de `$specsfy-specialist-nextjs`: adicionar
+- Confundir este escopo com o da skill `specsfy-specialist-nextjs`: adicionar
   `"use client"` em cascata para "resolver" um erro de hook, em vez de mover a
   interatividade para o componente folha correto.
 
@@ -157,20 +157,20 @@ description: Projetar, implementar e revisar interfaces React com composição, 
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-ui-components` mantém o catálogo de composições React e
+- `specsfy-specialist-ui-components` mantém o catálogo de composições React e
   Tailwind, identifica a base de primitives instalada e governa os componentes
   visuais; esta skill governa o comportamento React dentro deles.
-- `$specsfy-specialist-interface` escolhe e compõe a biblioteca visual pronta e
+- `specsfy-specialist-interface` escolhe e compõe a biblioteca visual pronta e
   aprofunda a auditoria de acessibilidade além do teclado básico validado aqui.
-- `$specsfy-specialist-tailwind-css` estiliza o componente sem assumir
+- `specsfy-specialist-tailwind-css` estiliza o componente sem assumir
   ownership de estado, effect ou concorrência.
-- `$specsfy-specialist-nextjs` para fronteira server/client, cache de dados e
+- `specsfy-specialist-nextjs` para fronteira server/client, cache de dados e
   roteamento: este especialista trata React independente de framework.
-- `$specsfy-specialist-typescript` para tipar props, estado e union
+- `specsfy-specialist-typescript` para tipar props, estado e union
   discriminada de forma exaustiva.
-- `$specsfy-specialist-testing` testa o comportamento visível com Testing
+- `specsfy-specialist-testing` testa o comportamento visível com Testing
   Library, sem substituir a definição de estado e composição daqui.
-- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` definem
+- `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` definem
   as props e as rotas das páginas Inertia em Laravel for Go e Laravel for Rust.
 
 Leia [references/standards.md](references/standards.md) para modelagem de

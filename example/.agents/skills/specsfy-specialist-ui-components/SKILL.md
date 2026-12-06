@@ -21,13 +21,13 @@ referências copiáveis para interfaces com ou sem essa base.
 Não use para:
 
 - Determinar jornada, layout, densidade ou auditar conformidade WCAG. Use
-  `$specsfy-specialist-interface`.
+  `specsfy-specialist-interface`.
 - Corrigir estado, effects ou concorrência sem alteração visual. Use
-  `$specsfy-specialist-react`.
+  `specsfy-specialist-react`.
 - Definir o sistema de tokens e utilitários Tailwind. Use
-  `$specsfy-specialist-tailwind-css`.
+  `specsfy-specialist-tailwind-css`.
 - Introduzir ReUI em uma stack não confirmada ou usar itens premium. Avalie
-  o modo components se houver React ou use `$specsfy-specialist-interface`
+  o modo components se houver React ou use a skill `specsfy-specialist-interface`
   com o especialista da stack existente. Para outra biblioteca visual já
   adotada, avalie o modo components junto do modo ui de interface.
 - Instalar ou migrar primitives sem confirmar a base: desde julho de 2026 o
@@ -48,14 +48,14 @@ Não use para:
      indicada. Só `specsfy-05-tasks` escreve a seção 14: aqui apenas se indica
      o que a tarefa deve prever, sem criar tarefa.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-ui-components (components|reui|shadcn)`.
+   `Especialista: specsfy-specialist-ui-components (components|reui|shadcn)`.
    Sem indicação, escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Confirme componentes, primitives e telas em `INTERFACE.md` e descreva a
    composição na subseção `Views e experiência` da seção 8, sem trocar
    primitive já registrada nem instalar registry novo sem decisão.
@@ -64,8 +64,8 @@ Não use para:
 
 1. Abra [references/standards.md](references/standards.md) para regras comuns
    e o índice por modo. Leia `DESIGNSYSTEM.MD` e `INTERFACE.md` antes da
-   seleção. Carregue `$specsfy-specialist-interface` para regras macro e
-   composição. No modo reui, rode `$specsfy-setup` se faltar `INTERFACE.md`.
+   seleção. Carregue a skill `specsfy-specialist-interface` para regras macro e
+   composição. No modo reui, rode a skill `specsfy-setup` se faltar `INTERFACE.md`.
 2. Inspecione telas, framework, manifests, lockfile, versões de React e
    Tailwind, ícones, primitives locais, testes e `components.json`, quando
    presente. Preserve roteamento, hidratação e convenções da stack.
@@ -126,7 +126,7 @@ a interação. (regra da casa)
    registry, usando itens `@reui/c-*` e as dependências públicas resolvidas.
 4. Leia [reui-standards.md](references/reui-standards.md) para aplicar os
    tokens ReUI consumidos pela tela nos dois temas. Em Laravel, combine
-   com `$specsfy-specialist-laravel` e mantenha Form Requests, policies,
+   com a skill `specsfy-specialist-laravel` e mantenha Form Requests, policies,
    autorização e validação no servidor. Para Blade, Livewire ou Vue, registre
    e confirme a migração na spec antes de introduzir React.
 
@@ -178,9 +178,9 @@ a interação. (regra da casa)
   respeitar a densidade de navegação e indicar a rota ativa.
 - Preserve os valores após erro. Valide formulários também no servidor e
   associe mensagens ao respectivo campo por `aria-describedby` ou relação
-  equivalente. Em Server Actions, combine com `$specsfy-specialist-nextjs`
-  e `$specsfy-specialist-application-security` para validação e autorização.
-  Use `$specsfy-specialist-typescript` para `cva` e schemas de formulário
+  equivalente. Em Server Actions, combine com a skill `specsfy-specialist-nextjs`
+  e `specsfy-specialist-application-security` para validação e autorização.
+  Use a skill `specsfy-specialist-typescript` para `cva` e schemas de formulário
   (`zod` e `react-hook-form`).
 
 ## Antipadrões
@@ -221,11 +221,11 @@ a interação. (regra da casa)
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-interface` conduz discovery, design system, UX, UI e
+- `specsfy-specialist-interface` conduz discovery, design system, UX, UI e
   auditoria WCAG que orientam a seleção e a revisão dos componentes.
-- `$specsfy-specialist-react` governa ownership de estado, effects,
+- `specsfy-specialist-react` governa ownership de estado, effects,
   concorrência e testes React.
-- `$specsfy-specialist-tailwind-css` governa tokens, temas e utilitários
+- `specsfy-specialist-tailwind-css` governa tokens, temas e utilitários
   usados na adaptação.
-- `$specsfy-specialist-nextjs` governa roteamento, hidratação e a fronteira
+- `specsfy-specialist-nextjs` governa roteamento, hidratação e a fronteira
   server/client dos componentes usados no framework.

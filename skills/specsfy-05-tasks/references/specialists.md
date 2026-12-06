@@ -3,7 +3,7 @@
 Compare os sinais com o escopo da mudança e a stack confirmada no projeto.
 Combine especialistas quando os sinais se somarem. Por exemplo, uma migration
 ativa `modeling` em `data` e o especialista do banco aplicável, como `postgres`
-ou `supabase`. Um deploy que muda o host combina `delivery` com `server`. Para automatizar testes, build e deploy via Ansible, use `$specsfy-specialist-delivery (pipeline)`.
+ou `supabase`. Um deploy que muda o host combina `delivery` com `server`. Para automatizar testes, build e deploy via Ansible, use a skill `specsfy-specialist-delivery (pipeline)`.
 Use `padrão` para skills sem modos nomeados.
 
 <!-- specsfy:signals:start -->
@@ -91,7 +91,7 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 Use a seção 8 e os sinais de cada tarefa. Carregue as skills previstas para
 `tasks` no modo aplicável e incorpore as verificações técnicas ao checklist
 existente. Na tarefa, inclua um item sem checkbox
-`Especialista: $specsfy-specialist-<nome> (<modo>)` por referência
+`Especialista: specsfy-specialist-<nome> (<modo>)` por referência
 aplicável. Registre o item logo abaixo da linha da tarefa. Se o planejamento
 revelar um sinal novo, sincronize o cabeçalho e a seção 8 com a seleção.
 
@@ -104,5 +104,5 @@ Registre a pendência e prossiga com o que puder enquanto ela estiver aberta.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-<nome> --agent universal --copy --full-depth
+  --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```

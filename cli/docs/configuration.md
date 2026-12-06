@@ -23,7 +23,7 @@ Keys em notação de ponto. O schema do Specsfy:
 | `tui.theme` | `terminal`, `night` ou `day` | `terminal` | paleta da TUI; `terminal` herda as cores do tema do terminal |
 | `tui.watchInterval` | number | `0.75` | segundos entre as checagens de arquivos alterados na TUI e no `progress --watch` |
 | `catalog.repository` | string | `https://github.com/promovaweb/specsfy` | repositório Git de onde as skills são instaladas |
-| `skills.agents` | string | `universal` | agentes passados ao `npx skills add`, separados por vírgula |
+| `skills.agents` | string | `claude-code,codex,antigravity-cli,opencode` | agentes passados ao `npx skills add`, separados por vírgula; `universal` entra sempre |
 | `update.check` | boolean | `true` | checa uma vez por dia se existe versão nova |
 | `gate.timeoutSeconds` | number | `300` | tempo máximo de cada checagem do `verify` |
 | `telemetry.enabled` | boolean | `false` | reservado; nada é enviado |

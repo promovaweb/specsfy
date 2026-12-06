@@ -182,7 +182,7 @@ export function createSpecsScreen(store: ProjectStore, focus: SpecFocus): Screen
           const state = store.state();
           replaceChildren(detail, state.status === "ready" ? [dim(renderer, theme, "No spec selected.")] : [stateText(renderer, theme, state)]);
           reader?.setTitle("spec.md");
-          reader?.setMarkdown(specs.length ? "" : "No specs yet. Create one with `$specsfy-03-specify`.");
+          reader?.setMarkdown(specs.length ? "" : "No specs yet. Create one with the `specsfy-03-specify` skill.");
           return;
         }
         focus.spec = spec.path;

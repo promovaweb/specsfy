@@ -80,7 +80,7 @@ Este especialista cuida do contrato de tipos que eles expõem.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-typescript --agent universal --copy --full-depth
+  --skill specsfy-specialist-typescript --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

@@ -53,7 +53,7 @@ node \
 
 Esta skill documenta a metodologia, a arquitetura do monorepo e seus guias
 oficiais. Para `<projeto>/docs/` de uma aplicação consumidora, carregue
-`$specsfy-documentator`.
+`specsfy-documentator`.
 
 ## Exclusividade local
 

@@ -47,8 +47,8 @@ disputam a mesma solicitação, corrija as descrições e os limites antes de
 adicionar mais instruções.
 
 `agents/openai.yaml` fornece o prompt padrão, menciona `$<nome-da-skill>` e
-define o nome exibido. Os identificadores técnicos permanecem em minúsculas,
-mas o nome exibido segue estes padrões: `Specsfy - 01 - Nome` para as seis
+define o nome exibido; fora dele, cite "a skill `<nome>`". Os identificadores
+técnicos ficam em minúsculas, mas o nome exibido segue estes padrões: `Specsfy - 01 - Nome` para as seis
 skills centrais numeradas, `Specsfy - Nome` para as demais skills base e
 `Specsfy - Especialista - Nome` para o catálogo técnico opcional.
 
@@ -249,11 +249,11 @@ backlog lê o trecho importado, aplica
 respostas já declaradas e defaults inequívocos e cobre somente lacunas,
 ambiguidades ou contradições. Ao terminar cada backlog, a skill cria sua spec
 Draft, marca o que não foi respondido como `Pendente` e não implementa código
-nem passa gates. Quando necessário, chama `$specsfy-setup` no modo
+nem passa gates. Quando necessário, chama a skill `specsfy-setup` no modo
 `data-discovery`; depois sincroniza milestones, sem sobrescrever arquivos
 existentes.
 
-O modo `data-discovery` de `$specsfy-setup` traduz a conversa de produto em
+O modo `data-discovery` da skill `specsfy-setup` traduz a conversa de produto em
 informações a guardar no `DATABASE.md`. Ele não escolhe estrutura interna;
 backlog, descoberta de MVP e especificação a carregam quando a jornada
 depender de dados persistidos.

@@ -88,7 +88,7 @@ No projeto que vai usar o especialista, execute:
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-mcp --agent universal --copy --full-depth
+  --skill specsfy-specialist-mcp --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

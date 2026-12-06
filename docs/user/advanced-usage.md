@@ -38,7 +38,7 @@ Em um projeto já preparado, acrescente somente os especialistas escolhidos com
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-laravel --agent universal --copy --full-depth
+  --skill specsfy-specialist-laravel --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 A detecção usa manifests, dependências e arquivos reconhecidos pelo catálogo.
@@ -106,7 +106,7 @@ chmod +x "$HOME/.local/bin/specsfy"
 Quando surgir algo novo depois da definição, use a entrada explícita:
 
 ```text
-Use $specsfy-update-spec em
+Use a skill specsfy-update-spec em
 specs/<estado>/<NNNN>-<slug>/spec.md:
 quero adicionar, remover, corrigir ou mudar esta especificação.
 ```

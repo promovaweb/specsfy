@@ -21,7 +21,7 @@ rodada.
 Quando a ideia já tiver sido refinada no backlog, informe o caminho do item:
 
 ```text
-Use $specsfy-03-specify para promover
+Use a skill specsfy-03-specify para promover
 specs/backlog/0003-idioma-da-interface.md.
 ```
 
@@ -29,7 +29,7 @@ Quando o refinamento do backlog tiver produzido um brief na conversa, peça a cr
 base nas definições registradas:
 
 ```text
-Use $specsfy-03-specify para criar uma especificação para recuperação de senha
+Use a skill specsfy-03-specify para criar uma especificação para recuperação de senha
 com base nas definições desta conversa.
 ```
 

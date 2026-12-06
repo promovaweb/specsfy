@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-architecture
-description: "Analisar e evoluir arquitetura de software (modo system: boundaries, direção de dependência, atributos de qualidade mensuráveis, ADRs, custo operacional e migração) e projetar contratos HTTP (modo web-api: recursos, métodos, status, erros, paginação, idempotência, webhooks e evolução compatível). Use para modularização, coupling, escalabilidade, resiliência, REST, JSON APIs, OpenAPI ou escolhas caras de reverter. Não use para renomeação local sem impacto estrutural; para definir o boundary de um conceito de domínio use `$specsfy-specialist-modeling`; para diagnosticar latência use `$specsfy-specialist-observability`; para ameaças, OAuth e segredos use `$specsfy-specialist-application-security`."
+description: "Analisar e evoluir arquitetura de software (modo system: boundaries, direção de dependência, atributos de qualidade mensuráveis, ADRs, custo operacional e migração) e projetar contratos HTTP (modo web-api: recursos, métodos, status, erros, paginação, idempotência, webhooks e evolução compatível). Use para modularização, coupling, escalabilidade, resiliência, REST, JSON APIs, OpenAPI ou escolhas caras de reverter. Não use para renomeação local sem impacto estrutural; para definir o boundary de um conceito de domínio use a skill `specsfy-specialist-modeling`; para diagnosticar latência use a skill `specsfy-specialist-observability`; para ameaças, OAuth e segredos use a skill `specsfy-specialist-application-security`."
 ---
 
 # Arquitetura
@@ -22,11 +22,11 @@ Não use para:
 - Renomear, mover arquivo ou refatorar localmente sem impacto de boundary.
   Isso é manutenção, não escolha arquitetural.
 - Inventar o boundary de um conceito de domínio ainda não modelado. Rode
-  `$specsfy-specialist-modeling` no modo domain primeiro.
+  `specsfy-specialist-modeling` no modo domain primeiro.
 - Diagnosticar a causa de uma latência ou provar uma otimização. Use
-  `$specsfy-specialist-observability` no modo performance.
+  `specsfy-specialist-observability` no modo performance.
 - Fazer threat modeling, escolher fluxo OAuth ou tratar abuso e credencial. Use
-  `$specsfy-specialist-application-security`.
+  `specsfy-specialist-application-security`.
 - Aplicar estilo REST a RPC ou eventos sem antes confirmar o estilo real do
   contrato.
 
@@ -44,14 +44,14 @@ Não use para:
      indicada. Só `specsfy-05-tasks` escreve a seção 14: aqui apenas se indica
      o que a tarefa deve prever, sem criar tarefa.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-architecture (system|web-api)`. Sem
+   `Especialista: specsfy-specialist-architecture (system|web-api)`. Sem
    indicação, escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Registre a escolha na subseção `Arquitetura e módulos` da seção 8 e em
    `### 17. Decisões`, com o cenário de qualidade que comprova a escolha; ADR
    em arquivo separado só quando o projeto já mantiver esse diretório.
@@ -188,24 +188,24 @@ Não use para:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-modeling` define o vocabulário e os invariantes antes de
+- `specsfy-specialist-modeling` define o vocabulário e os invariantes antes de
   decidir onde colocar o boundary de serviço ou de expor o recurso.
-- `$specsfy-specialist-research` reúne comprovação primária quando a escolha
+- `specsfy-specialist-research` reúne comprovação primária quando a escolha
   depende de capacidade, limite ou compatibilidade externa.
-- `$specsfy-specialist-observability` mede o atributo de qualidade, define o
+- `specsfy-specialist-observability` mede o atributo de qualidade, define o
   sinal de saúde e diagnostica a latência do contrato.
-- `$specsfy-specialist-application-security` cobre threat modeling, OAuth,
+- `specsfy-specialist-application-security` cobre threat modeling, OAuth,
   proteção de segredo, abuso e trust boundaries.
-- `$specsfy-specialist-code-review` verifica que o código implementado respeita
+- `specsfy-specialist-code-review` verifica que o código implementado respeita
   os boundaries decididos aqui.
-- `$specsfy-specialist-typescript` modela tipos internos sem torná-los
+- `specsfy-specialist-typescript` modela tipos internos sem torná-los
   automaticamente a fonte pública do contrato.
-- `$specsfy-specialist-interface` trata a superfície para pessoas quando o
+- `specsfy-specialist-interface` trata a superfície para pessoas quando o
   mesmo sistema também é acessado por tela.
-- `$specsfy-specialist-mcp` quando o contrato exposto for MCP em vez de REST:
+- `specsfy-specialist-mcp` quando o contrato exposto for MCP em vez de REST:
   o boundary de serviço continua decidido aqui, o protocolo Streamable HTTP
   fica lá.
-- `$specsfy-specialist-mongodb` quando o contrato público for servido por
+- `specsfy-specialist-mongodb` quando o contrato público for servido por
   documento: a forma de armazenar não muda o contrato decidido aqui.
 
 Leia [references/standards.md](references/standards.md) para o padrão comum, o

@@ -139,7 +139,7 @@ contrato segue Inertia. OpenAPI e Problem Details ficam fora dessa definição.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-architecture --agent universal --copy --full-depth
+  --skill specsfy-specialist-architecture --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

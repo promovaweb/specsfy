@@ -83,7 +83,7 @@ estruturas temporárias.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-redis --agent universal --copy --full-depth
+  --skill specsfy-specialist-redis --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

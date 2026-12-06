@@ -20,7 +20,7 @@ test('A mesma demanda recebe a mesma indicação em cada fase', t => {
     const content = read('skills/' + path);
     const table = content.match(/^\| Sinal na demanda, na spec ou no código \| Especialista \| Modo \|\n(?:\|[^\n]+\|\n)+/m);
     assert.ok(table, path);
-    assert.match(content, /--skill specsfy-specialist-<nome> --agent universal --copy --full-depth/);
+    assert.match(content, /--skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth/);
     return table[0];
   });
   for (const table of tables) assert.equal(table, tables[0]);
@@ -44,11 +44,11 @@ test('Uma tarefa especializada preserva o contrato da seção 14', t => {
   assert.match(spec, /^\| Especialistas \| \|$/m);
   assert.match(spec, /^### 8\. Plano técnico\n(?:(?!### ).*\n)*?#### Especialistas\n\n\| Especialista \| Modo \| Sinal que o puxou \| Fases \|$/m);
 
-  const annotation = 'Especialista: $specsfy-specialist-ui-components (components)';
+  const annotation = 'Especialista: specsfy-specialist-ui-components (components)';
   const tasks = read('skills/templates/Tasks.md');
   const task = tasks.match(/^- \[ \] T006 .+\n(?: {2}[-<].*\n)+/m)?.[0];
   assert.ok(task?.includes(annotation));
-  assert.match(spec, /^  - Especialista: \$specsfy-specialist-ui-components \(components\)$/m);
+  assert.match(spec, /^  - Especialista: specsfy-specialist-ui-components \(components\)$/m);
   const path = put(temporary(t), 'spec.md', [
     spec.slice(0, spec.indexOf('## Ato I')).replace('| Especialistas | |', '| Especialistas | ui-components |')
       .replace('| Status | Draft |', '| Status | Planned |').replaceAll('Gate | Pending |', 'Gate | Passed |'),

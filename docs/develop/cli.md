@@ -92,7 +92,9 @@ testes.
 
 `SkillInstaller`, em `src/domain/installer.ts`, recusa a raiz oficial do
 monorepo, clona o repositório definido em `catalog.repository` e delega a
-materialização ao `skills add`, com os agentes de `skills.agents`. O módulo
+materialização ao `skills add`, com os agentes de `skills.agents` (padrão
+`claude-code,codex,antigravity-cli,opencode`, sempre com `universal`). A
+reversão restaura `.agents/skills/<nome>` e `.claude/skills/<nome>`. O módulo
 mantém o `skills-lock.json`, os fingerprints e os blocos gerenciados de
 `AGENTS.md` e `CLAUDE.md`.
 

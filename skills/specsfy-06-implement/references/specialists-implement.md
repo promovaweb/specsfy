@@ -3,7 +3,7 @@
 Compare os sinais com o escopo da mudança e a stack confirmada no projeto.
 Combine especialistas quando os sinais se somarem. Por exemplo, uma migration
 ativa `modeling` em `data` e o especialista do banco aplicável, como `postgres`
-ou `supabase`. Um deploy que muda o host combina `delivery` com `server`. Para automatizar testes, build e deploy via Ansible, use `$specsfy-specialist-delivery (pipeline)`.
+ou `supabase`. Um deploy que muda o host combina `delivery` com `server`. Para automatizar testes, build e deploy via Ansible, use a skill `specsfy-specialist-delivery (pipeline)`.
 Use `padrão` para skills sem modos nomeados.
 
 <!-- specsfy:signals:start -->
@@ -106,5 +106,5 @@ Registre a pendência e prossiga com o que puder enquanto ela estiver aberta.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-<nome> --agent universal --copy --full-depth
+  --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```

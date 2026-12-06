@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { parseGateTasks } from "./parse_tasks.mjs";
 
-const components = "$specsfy-specialist-ui-components (components)";
+const components = "specsfy-specialist-ui-components (components)";
 
 function materializesReact(task, reactStack) {
   if (!task.tags.has("CODE") || task.tags.has("TEST") || task.tags.has("MIGRATION")) return false;
@@ -46,7 +46,9 @@ if (!input || !existsSync(input)) {
     const stack = text.match(/^####\s+Stack e convenções de interface[ \t]*$([\s\S]*?)(?=^#{1,6}\s|(?![\s\S]))/im)?.[1] ?? "";
     const reactStack = /\bReact\b/iu.test(stack);
     for (const task of parseGateTasks(source)) {
-      if (materializesReact(task, reactStack) && !task.annotations.includes(components)) {
+      // Older specs prefixed the name with the Codex mention sign or wrapped it in backticks.
+      const annotations = task.annotations.map((annotation) => annotation.replace(/^[`$]+|`/gu, ""));
+      if (materializesReact(task, reactStack) && !annotations.includes(components)) {
         errors.push(`${task.id} exige 'Especialista: ${components}' no próprio bloco da tarefa.`);
       }
     }

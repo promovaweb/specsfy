@@ -197,7 +197,7 @@ Para instalar um especialista:
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-<nome> --agent universal --copy --full-depth
+  --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 O catálogo reúne 29 especialistas: Laravel, Laravel for Go, Laravel for Rust,

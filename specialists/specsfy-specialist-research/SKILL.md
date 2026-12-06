@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-research
-description: "Investigar questões técnicas em fontes primárias (modo sources: hierarquia de fontes, triangulação, síntese com fato, inferência e lacuna) e construir protótipos descartáveis (modo prototype: pergunta única, fidelidade mínima, experimento e descarte). Use quando uma escolha depende de comportamento real de API, comparação de tecnologias ou fato técnico incerto, ou quando só um artefato executável responde à pergunta. Não use para justificar uma escolha já tomada nem para promover protótipo a produção; para a causa de uma falha observada use `$specsfy-specialist-debugging`; para registrar a escolha estrutural use `$specsfy-specialist-architecture`; para rigor de fluxo e hierarquia visual use `$specsfy-specialist-interface`."
+description: "Investigar questões técnicas em fontes primárias (modo sources: hierarquia de fontes, triangulação, síntese com fato, inferência e lacuna) e construir protótipos descartáveis (modo prototype: pergunta única, fidelidade mínima, experimento e descarte). Use quando uma escolha depende de comportamento real de API, comparação de tecnologias ou fato técnico incerto, ou quando só um artefato executável responde à pergunta. Não use para justificar uma escolha já tomada nem para promover protótipo a produção; para a causa de uma falha observada use a skill `specsfy-specialist-debugging`; para registrar a escolha estrutural use a skill `specsfy-specialist-architecture`; para rigor de fluxo e hierarquia visual use a skill `specsfy-specialist-interface`."
 ---
 
 # Pesquisa
@@ -24,11 +24,11 @@ Não use para:
   viés de confirmação, não pesquisa.
 - Investigar por que um comportamento observado diverge do documentado. Nesse
   caso o objetivo é diagnóstico de causa raiz e o especialista é
-  `$specsfy-specialist-debugging`.
+  `specsfy-specialist-debugging`.
 - Promover código de protótipo a produção. A fidelidade reduzida (sem cobertura,
   tratamento de erro e segurança) é deliberada e válida apenas enquanto o
   artefato é descartável.
-- Registrar a decisão estrutural. Use `$specsfy-specialist-architecture`, que
+- Registrar a decisão estrutural. Use a skill `specsfy-specialist-architecture`, que
   mantém o ADR e o cenário de qualidade.
 
 ## No Specsfy
@@ -48,13 +48,13 @@ Não use para:
    pertinente à fase. Consulte também `### 2. Research e esclarecimentos` na spec.
    Leia `.specsfy/STACK.md` e `.specsfy/RULES.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-research (sources|prototype)`. Sem
+   `Especialista: specsfy-specialist-research (sources|prototype)`. Sem
    indicação, escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Quando a fase trabalhar a seção de pesquisa da spec, guarde cada artefato
    em `research/` dentro da pasta da spec e cite-o como
    `R-00x` na seção 2, com versão, data e URL da fonte primária.
@@ -197,15 +197,15 @@ Não use para:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-modeling` usa fontes externas para alinhar conceitos e
+- `specsfy-specialist-modeling` usa fontes externas para alinhar conceitos e
   recebe o aprendizado do protótipo como modelo, não como código descartável.
-- `$specsfy-specialist-architecture` registra em ADR a escolha estrutural
+- `specsfy-specialist-architecture` registra em ADR a escolha estrutural
   apoiada pela pesquisa e fornece o cenário de qualidade a comprovar.
-- `$specsfy-specialist-laravel` confirma documentação, versão e instalação de um
+- `specsfy-specialist-laravel` confirma documentação, versão e instalação de um
   pacote Composer no modo packages.
-- `$specsfy-specialist-interface` recebe o protótipo de interface e acrescenta
+- `specsfy-specialist-interface` recebe o protótipo de interface e acrescenta
   rigor de fluxo, hierarquia visual e acessibilidade.
-- `$specsfy-specialist-debugging` investiga por que o comportamento observado
+- `specsfy-specialist-debugging` investiga por que o comportamento observado
   difere do documentado, quando o objetivo é causa raiz e não comparação.
 
 Leia [references/standards.md](references/standards.md) para o padrão comum, o

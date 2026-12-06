@@ -30,7 +30,7 @@ escolha de produto sobre qual mudança deve prevalecer pertence a você.
 3. Escolhe o modo e conduz o ciclo ou a resolução a partir da intenção real de
    cada lado.
 4. Registra a convenção em `.specsfy/RULES.md` por meio do modo `rules` de
-   `$specsfy-setup` ou registra o trade-off descartado na resolução.
+   `specsfy-setup` ou registra o trade-off descartado na resolução.
 5. Confere o resultado antes de encerrar o ciclo ou publicar a integração.
 
 ## Gitflow
@@ -139,7 +139,7 @@ Padrões do modo Conflitos:
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-git --agent universal --copy --full-depth
+  --skill specsfy-specialist-git --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

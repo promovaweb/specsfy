@@ -95,7 +95,7 @@ test("gate interface requires a component specialist in each React screen task",
   expect(blocked.code).toBe(10);
   expect(blocked.stderr + blocked.stdout).toContain("T003 exige");
   put(root, "specs/specs/0001-lista/spec.md", source.replace(/(^- \[x\] T003 .*\n)/mu,
-    "$1  - Especialista: $specsfy-specialist-ui-components (components)\n"));
+    "$1  - Especialista: specsfy-specialist-ui-components (components)\n"));
   const run = await cli(args, home);
   expect(run.code).toBe(0);
   expect(run.json?.data.result).toContain("Interface nas tarefas: OK");

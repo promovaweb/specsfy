@@ -128,7 +128,7 @@ e o limite estrutural que restringe a capacidade com a
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-observability --agent universal --copy --full-depth
+  --skill specsfy-specialist-observability --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

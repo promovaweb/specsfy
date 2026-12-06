@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-mongodb
-description: Modelar, consultar e operar MongoDB com modelo de documento explícito, índices medidos e operação com réplica e restauração comprovadas. Use no modo modeling para decidir embed ou referência, array sem limite, schema validation com $jsonSchema, padrão bucket e evolução de documento; no modo queries para índice composto pela regra equality-sort-range, multikey, partial, TTL, explain executionStats e aggregation pipeline; no modo operation para replica set, eleição, write concern, backup com mongodump ou snapshot, point-in-time com oplog, transação e atualização de versão. Não use para schema relacional com integridade referencial (`$specsfy-specialist-postgres`), para decidir entidade e relação antes do documento (`$specsfy-specialist-modeling`) nem para coordenar release e deploy (`$specsfy-specialist-delivery`).
+description: Modelar, consultar e operar MongoDB com modelo de documento explícito, índices medidos e operação com réplica e restauração comprovadas. Use no modo modeling para decidir embed ou referência, array sem limite, schema validation com $jsonSchema, padrão bucket e evolução de documento; no modo queries para índice composto pela regra equality-sort-range, multikey, partial, TTL, explain executionStats e aggregation pipeline; no modo operation para replica set, eleição, write concern, backup com mongodump ou snapshot, point-in-time com oplog, transação e atualização de versão. Não use para schema relacional com integridade referencial (`specsfy-specialist-postgres`), para decidir entidade e relação antes do documento (`specsfy-specialist-modeling`) nem para coordenar release e deploy (`specsfy-specialist-delivery`).
 ---
 
 # MongoDB
@@ -21,17 +21,17 @@ o modo operation trata réplica, backup, transação e upgrade.
 Não use para:
 
 - Schema relacional, `JOIN`, constraint, transação com isolamento por nível ou
-  integridade referencial. Use `$specsfy-specialist-postgres` quando o dado for
+  integridade referencial. Use a skill `specsfy-specialist-postgres` quando o dado for
   relacional por natureza.
 - Decidir entidade, agregado e ciclo de vida antes de escolher documento ou
-  tabela. Use `$specsfy-specialist-modeling` e materialize a decisão aqui.
+  tabela. Use a skill `specsfy-specialist-modeling` e materialize a decisão aqui.
 - Release, versionamento de imagem e rollout. Use
-  `$specsfy-specialist-delivery`; este especialista entrega a topologia, o
+  `specsfy-specialist-delivery`; este especialista entrega a topologia, o
   índice e o procedimento de recuperação que a entrega consome.
 
-Combine com `$specsfy-specialist-architecture` quando o documento for a
-representação de um contrato de API, com `$specsfy-specialist-redis` quando
-houver cache na frente da leitura e com `$specsfy-specialist-observability`
+Combine com a skill `specsfy-specialist-architecture` quando o documento for a
+representação de um contrato de API, com a skill `specsfy-specialist-redis` quando
+houver cache na frente da leitura e com a skill `specsfy-specialist-observability`
 quando a latência atravessar aplicação, rede e banco.
 
 ## No Specsfy
@@ -51,7 +51,7 @@ quando a latência atravessar aplicação, rede e banco.
    pertinente à fase. Se receber apenas um ID inequívoco, use
    `specsfy specs show <id> --content`.
    Leia também `.specsfy/STACK.md`, `.specsfy/RULES.md` e `.specsfy/DATABASE.md`.
-2. Siga o modo indicado, no formato `Especialista: $specsfy-specialist-mongodb (modeling)`, `(queries)` ou `(operation)`.
+2. Siga o modo indicado, no formato `Especialista: specsfy-specialist-mongodb (modeling)`, `(queries)` ou `(operation)`.
    Sem indicação, confirme a versão do servidor e a topologia.
 3. Retorne conclusões e dúvidas à fase chamadora para registro no destino
    indicado no item 1. Em `prepare`, a implementação no modo `tests`
@@ -59,7 +59,7 @@ quando a latência atravessar aplicação, rede e banco.
    Entregue o formato do documento, o validador, o predicado que justifica o
    índice, os planos comparados, o write concern e o procedimento de
    restauração.
-   A atualização de `.specsfy/DATABASE.md` cabe a `$specsfy-setup` no modo
+   A atualização de `.specsfy/DATABASE.md` cabe a `specsfy-setup` no modo
    `database`.
 
 ## Fluxo
@@ -187,19 +187,19 @@ quando a latência atravessar aplicação, rede e banco.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-modeling` decide agregado e invariante antes do formato;
+- `specsfy-specialist-modeling` decide agregado e invariante antes do formato;
   este especialista materializa em documento, validador e índice.
-- `$specsfy-specialist-architecture` define o contrato HTTP que o documento
+- `specsfy-specialist-architecture` define o contrato HTTP que o documento
   representa; a forma de armazenar não substitui o contrato público.
-- `$specsfy-specialist-postgres` cobre o caso relacional com integridade
+- `specsfy-specialist-postgres` cobre o caso relacional com integridade
   referencial; escolher documento não elimina a necessidade de relação.
-- `$specsfy-specialist-redis` cuida de cache e fila na frente da leitura; a
+- `specsfy-specialist-redis` cuida de cache e fila na frente da leitura; a
   coleção continua sendo a fonte de verdade.
-- `$specsfy-specialist-docker` empacota e opera MongoDB em container, com volume
+- `specsfy-specialist-docker` empacota e opera MongoDB em container, com volume
   e healthcheck; modelagem e índice continuam aqui.
-- `$specsfy-specialist-observability` define métrica, alerta e SLO de banco;
+- `specsfy-specialist-observability` define métrica, alerta e SLO de banco;
   este especialista entrega o que medir no `serverStatus` e no `currentOp`.
-- `$specsfy-specialist-application-security` define ameaça e autorização;
+- `specsfy-specialist-application-security` define ameaça e autorização;
   usuário, role e TLS do MongoDB materializam a decisão.
 
 Leia [references/standards.md](references/standards.md) para o índice dos modos,

@@ -15,7 +15,7 @@ description: "Construir e revisar servidores MCP (Model Context Protocol) servid
 
 Não use para:
 
-- API REST comum. Use `$specsfy-specialist-architecture (web-api)`.
+- API REST comum. Use a skill `specsfy-specialist-architecture (web-api)`.
 - Implementação de cliente MCP que consome servidores de terceiros.
 - Servidor exclusivamente local por `stdio`.
 
@@ -36,7 +36,7 @@ Não use para:
    pertinente à fase.
    Leia também `.specsfy/STACK.md` e `.specsfy/RULES.md`.
 2. Siga o modo indicado na spec ou na tarefa, por exemplo
-   `Especialista: $specsfy-specialist-mcp (laravel)`. Sem indicação,
+   `Especialista: specsfy-specialist-mcp (laravel)`. Sem indicação,
    escolha pela tabela e consulte o modo `protocol` para o contrato HTTP comum.
 3. Devolva as conclusões e dúvidas abertas no destino indicado no item 1.
 4. Deixe as transições de estado da spec e o registro dos gates a cargo das
@@ -124,11 +124,11 @@ Não use para:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-laravel` para serviços, policies e middleware Laravel.
-- `$specsfy-specialist-nextjs` para App Router, runtime e limites de deploy.
-- `$specsfy-specialist-typescript` para tipos e validação nas fronteiras.
-- `$specsfy-specialist-architecture` para fronteiras de serviços e APIs REST
+- `specsfy-specialist-laravel` para serviços, policies e middleware Laravel.
+- `specsfy-specialist-nextjs` para App Router, runtime e limites de deploy.
+- `specsfy-specialist-typescript` para tipos e validação nas fronteiras.
+- `specsfy-specialist-architecture` para fronteiras de serviços e APIs REST
   no modo `web-api`.
-- `$specsfy-specialist-application-security` para revisar identidade,
+- `specsfy-specialist-application-security` para revisar identidade,
   autorização e exposição de dados.
-- `$specsfy-specialist-testing` para cobertura de contrato e integração.
+- `specsfy-specialist-testing` para cobertura de contrato e integração.

@@ -63,7 +63,7 @@ revisão avalia o que já foi escrito.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-code-review --agent universal --copy --full-depth
+  --skill specsfy-specialist-code-review --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

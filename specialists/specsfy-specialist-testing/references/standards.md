@@ -18,7 +18,7 @@ versões efetivas antes de aplicar uma receita.
 Em `prepare`, a tarefa `[TEST] [TDD]` está aberta e o Plan Gate fica
 `Pending`. Devolva ID da tarefa, comando, nome do caso, caminho do arquivo,
 marcador `SPECSFY:` e saída da falha de comportamento. O modo `tests`
-registra o RED e conclui o checklist antes do retorno a `$specsfy-05-tasks`.
+registra o RED e conclui o checklist antes do retorno a `specsfy-05-tasks`.
 Em `cycle`, devolva a evidência focal e de regressão solicitada. Em `verify`,
 devolva resultados e lacunas da conferência de rastreabilidade e aceite.
 

@@ -34,7 +34,7 @@ sinalizam o campo pendente para a etapa conversacional responsável.
 | `database` | monitor com persistência pendente, banco, tabela, coleção, model persistente, coluna, índice, relação, schema ou migration criado ou alterado, ou conferência do mapa contra o código | [references/database.md](references/database.md) |
 | `data-discovery` | backlog, importação do MVP ou spec dependem de informações lembradas pelo sistema que ainda estão ausentes ou ambíguas | [references/data-discovery.md](references/data-discovery.md) |
 
-1. Quando outra skill carrega `$specsfy-setup` sem nomear um modo, o modo é
+1. Quando outra skill carrega a skill `specsfy-setup` sem nomear um modo, o modo é
    `setup`. É essa a execução obrigatória antes de qualquer skill do
    framework, e ela não se chama recursivamente.
 2. Os modos `stack`, `rules`, `database` e `data-discovery` começam pelo modo

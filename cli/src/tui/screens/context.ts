@@ -1,7 +1,7 @@
 /**
  * Context tab: the persistent context files of the project.
  *
- * Lists the documents that `$specsfy-setup` maintains (PROJECT.md, the
+ * Lists the documents that the `specsfy-setup` skill maintains (PROJECT.md, the
  * design system, the interface map and the files of `.specsfy/`), marking
  * which exist, with a preview of the selected one. Read only: the documents
  * change through the setup skill or `specsfy context`.
@@ -69,7 +69,7 @@ export function createContextScreen(store: ProjectStore): Screen {
           (error) => {
             if (mine !== generation) return;
             const missing = (error as NodeJS.ErrnoException).code === "ENOENT";
-            reader?.setMarkdown(missing ? `\`${item.id}\` does not exist yet. Create it with \`$specsfy-setup\` or \`specsfy context setup\`.` : `Unable to read the file: ${errorMessage(error)}`);
+            reader?.setMarkdown(missing ? `\`${item.id}\` does not exist yet. Create it with the \`specsfy-setup\` skill or \`specsfy context setup\`.` : `Unable to read the file: ${errorMessage(error)}`);
           },
         );
       };

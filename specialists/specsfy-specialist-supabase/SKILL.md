@@ -14,9 +14,9 @@ description: Projetar, implementar e revisar soluções Supabase — Postgres, A
 - Acionar também para revisão de política de acesso, policy RLS ausente ou
   incorreta, ou exposição indevida de `service_role`.
 - Não acionar para tuning puro de índice/plano/isolation do Postgres
-  subjacente sem o contexto Supabase: usar `$specsfy-specialist-postgres`
+  subjacente sem o contexto Supabase: usar a skill `specsfy-specialist-postgres`
   e trazer o resultado de volta para as policies.
-- Combinar com `$specsfy-specialist-application-security` quando a revisão
+- Combinar com a skill `specsfy-specialist-application-security` quando a revisão
   envolver JWT, claims customizadas ou superfícies de autorização fora do
   banco.
 
@@ -39,13 +39,13 @@ description: Projetar, implementar e revisar soluções Supabase — Postgres, A
    `.specsfy/RULES.md` e, por tratar schema, policy e dado persistido,
    `.specsfy/DATABASE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-supabase`. Sem indicação, confirme pelo
+   `Especialista: specsfy-specialist-supabase`. Sem indicação, confirme pelo
    "Quando usar" acima se existe `supabase/config.toml` no projeto.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Quando a fase trabalhar o modelo de dados ou o plano técnico da spec,
    registre papel, privilégio e policy de cada operação em
    `### 9. Modelo de dados`, marque a migration na subseção `Migrations` e
@@ -139,13 +139,13 @@ description: Projetar, implementar e revisar soluções Supabase — Postgres, A
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-docker` cobre serviços locais e imagens auxiliares; esta
+- `specsfy-specialist-docker` cobre serviços locais e imagens auxiliares; esta
   skill governa os contratos gerenciados da plataforma Supabase.
-- `$specsfy-specialist-postgres` para modelagem de schema, índice, plano de
+- `specsfy-specialist-postgres` para modelagem de schema, índice, plano de
   query e isolation por trás do Supabase.
-- `$specsfy-specialist-application-security` para modelagem de ameaça de
+- `specsfy-specialist-application-security` para modelagem de ameaça de
   JWT, claims e superfícies de autorização além de RLS.
-- `$specsfy-specialist-laravel` quando o mesmo projeto tiver um backend
+- `specsfy-specialist-laravel` quando o mesmo projeto tiver um backend
   Laravel consumindo o mesmo Postgres além do Supabase.
 
 Leia [references/standards.md](references/standards.md) antes de alterar

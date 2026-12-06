@@ -29,10 +29,10 @@
  ╰──────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────╯ 
  ╭─ Backlog and inbox ──────────────────────────────────────────────────────────────────────╮╭─ Guide ────────────────────────────────────╮ 
  │ Backlog · 3                                                                              ││ Next steps                                 │ 
- │ • BACKLOG-0001  Emissão de notas fiscais  [Ready]                                        ││ → Process 1 inbox capture(s) with          │ 
- │ • BACKLOG-0002  Frete calculado por região  [Refining]                                   ││   $specsfy-02-backlog                      │ 
+ │ • BACKLOG-0001  Emissão de notas fiscais  [Ready]                                        ││ → Process 1 inbox capture(s) with the      │ 
+ │ • BACKLOG-0002  Frete calculado por região  [Refining]                                   ││   specsfy-02-backlog skill                 │ 
  │ • BACKLOG-0003  Painel de vendas para o lojista  [Promoted]                              ││ → Turn 2 backlog item(s) into specs with   │ 
- │                                                                                          ││   $specsfy-03-specify                      │ 
+ │                                                                                          ││   the specsfy-03-specify skill             │ 
  │ Inbox · 1 pending of 1                                                                   ││                                            │ 
  │ • 2026-11-19-assinatura-mensal.md  [Capturada]                                           ││ For agents (MCP)                           │ 
  │                                                                                          ││ { "command": "specsfy", "args": ["mcp"] }  │ 

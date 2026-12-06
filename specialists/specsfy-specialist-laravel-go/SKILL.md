@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-laravel-go
-description: "Implementar, revisar e operar aplicações Laravel for Go: rotas, handlers por recurso, validação tipada, models e relações, migrations só de avanço, autorização por abilities, filas, workflows duráveis, eventos, agendamento, Inertia e testes com go test. Use quando o `go.mod` requer `go.laravel.com` e a tarefa toca `bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `jobs/`, `workflows/`, `database/migrations/` ou `tests/`. Não use para Laravel em PHP: use `$specsfy-specialist-laravel`. Não use para Go sem o framework. Para schema, índice e plano de query use `$specsfy-specialist-postgres`; para páginas React do Inertia use `$specsfy-specialist-react`; para autenticação, upload e dado sensível como assunto principal use `$specsfy-specialist-application-security`."
+description: "Implementar, revisar e operar aplicações Laravel for Go: rotas, handlers por recurso, validação tipada, models e relações, migrations só de avanço, autorização por abilities, filas, workflows duráveis, eventos, agendamento, Inertia e testes com go test. Use quando o `go.mod` requer `go.laravel.com` e a tarefa toca `bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `jobs/`, `workflows/`, `database/migrations/` ou `tests/`. Não use para Laravel em PHP: use a skill `specsfy-specialist-laravel`. Não use para Go sem o framework. Para schema, índice e plano de query use a skill `specsfy-specialist-postgres`; para páginas React do Inertia use a skill `specsfy-specialist-react`; para autenticação, upload e dado sensível como assunto principal use a skill `specsfy-specialist-application-security`."
 ---
 
 # Laravel for Go
@@ -22,17 +22,17 @@ Nenhuma API de Laravel em PHP nem de outro framework Go vale como fonte.
 Não use para:
 
 - Laravel em PHP, com `artisan` e `composer.json`. Use
-  `$specsfy-specialist-laravel`. Octane, Pest e Composer não existem aqui.
+  `specsfy-specialist-laravel`. Octane, Pest e Composer não existem aqui.
 - Go sem `go.laravel.com` no `go.mod`.
 - Escolha pura de schema, índice ou plano de query. Use
-  `$specsfy-specialist-postgres` e traga o resultado para o model.
+  `specsfy-specialist-postgres` e traga o resultado para o model.
 - Componentes e estado das páginas em `resources/js/pages/`. Use
-  `$specsfy-specialist-react`; a fronteira com o servidor, que são as props
+  `specsfy-specialist-react`; a fronteira com o servidor, que são as props
   do `inertia.Render`, fica aqui.
 - Autenticação, upload ou dado sensível como assunto principal. Combine com
-  `$specsfy-specialist-application-security`.
+  `specsfy-specialist-application-security`.
 - Teste E2E no navegador das páginas Inertia. Use
-  `$specsfy-specialist-testing` no modo `playwright`. O teste de feature
+  `specsfy-specialist-testing` no modo `playwright`. O teste de feature
   com `go test` fica aqui.
 
 ## No Specsfy
@@ -51,13 +51,13 @@ Não use para:
    a subseção `#### Especialistas` em `### 8. Plano técnico` e a seção
    pertinente à fase. Leia também `.specsfy/STACK.md` e `.specsfy/RULES.md`.
    Ao tocar migrations, models ou dado persistido, leia `.specsfy/DATABASE.md`.
-2. Use o formato `Especialista: $specsfy-specialist-laravel-go` na spec e na
+2. Use o formato `Especialista: specsfy-specialist-laravel-go` na spec e na
    tarefa. O especialista tem um modo só.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Quando a fase trabalhar o plano técnico, leve migrations e models para as
    subseções `Migrations` e `Models` da seção 8, com o nome do arquivo em
    `database/migrations/` e a entrada em `migrations.All`. Na linha de
@@ -194,21 +194,21 @@ Não use para:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-laravel` para aplicação Laravel em PHP. As duas não
+- `specsfy-specialist-laravel` para aplicação Laravel em PHP. As duas não
   se combinam no mesmo serviço.
-- `$specsfy-specialist-modeling` para entidades, relações e ciclo de vida
+- `specsfy-specialist-modeling` para entidades, relações e ciclo de vida
   antes de criar migrations ou models.
-- `$specsfy-specialist-postgres` para schema, índice e plano de query por
+- `specsfy-specialist-postgres` para schema, índice e plano de query por
   trás do model.
-- `$specsfy-specialist-application-security` para autenticação, upload,
+- `specsfy-specialist-application-security` para autenticação, upload,
   dado sensível e trilha de auditoria.
-- `$specsfy-specialist-interface` para a decisão de tela e fluxo antes da
+- `specsfy-specialist-interface` para a decisão de tela e fluxo antes da
   página Inertia.
-- `$specsfy-specialist-react` para os componentes das páginas em
+- `specsfy-specialist-react` para os componentes das páginas em
   `resources/js/pages/`.
-- `$specsfy-specialist-delivery` para a imagem do binário, a stack com
+- `specsfy-specialist-delivery` para a imagem do binário, a stack com
   `app`, `worker` e `scheduler` e a migration no deploy.
-- `$specsfy-specialist-observability` para logs, métricas e traces dos três
+- `specsfy-specialist-observability` para logs, métricas e traces dos três
   processos.
 
 Leia [references/standards.md](references/standards.md) para a estrutura do

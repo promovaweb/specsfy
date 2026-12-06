@@ -3,8 +3,8 @@
 Transforme o que a pessoa aprendeu e planeja depois do MVP em uma sequência de
 marcos demonstráveis, com dependências claras, sem alterar o que já foi aceito.
 
-Referência do modo `roadmap` de `$specsfy-milestones`. A preparação
-obrigatória com `$specsfy-setup` e o modo de interação `perguntas` estão no
+Referência do modo `roadmap` da skill `specsfy-milestones`. A preparação
+obrigatória com a skill `specsfy-setup` e o modo de interação `perguntas` estão no
 `SKILL.md` e valem para este modo.
 
 ## Pronto quando
@@ -36,7 +36,7 @@ agora.
 
 Quando uma resposta alterar problema, fluxo central, limite ou condição de
 saída de um milestone do MVP, apresente o impacto e peça confirmação
-explícita. Mudança em spec existente vai para `$specsfy-update-spec`. O roadmap
+explícita. Mudança em spec existente vai para a skill `specsfy-update-spec`. O roadmap
 novo não reescreve o núcleo como efeito colateral.
 
 ## Propor e registrar os marcos
@@ -62,4 +62,4 @@ capacidades que devem entrar no backlog.
 - Não criar tarefas técnicas nem implementar código.
 - Definir o MVP inicial pertence ao modo `mvp` ([mvp.md](mvp.md)); conferir
   vínculos existentes, ao modo `sync` ([sync.md](sync.md)); mudar spec
-  concluída, a `$specsfy-update-spec`.
+  concluída, a `specsfy-update-spec`.

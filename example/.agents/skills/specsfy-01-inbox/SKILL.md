@@ -11,7 +11,7 @@ sinais úteis, mas não decide requisitos nem autoriza implementação.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -109,7 +109,7 @@ de criar um template paralelo dentro da skill.
 
 A captura nasce com `Status: Capturada` e fica em `specs/inbox/`, a fila
 ativa, enquanto alguma parte do pedido estiver sem destino. Quando specs com
-`Definition Gate: Passed` cobrirem o pedido inteiro, `$specsfy-04-validate`
+`Definition Gate: Passed` cobrirem o pedido inteiro, `specsfy-04-validate`
 executa `specsfy inbox process`, que move a captura para
 `specs/inbox/processed/` com `Status: Processada`, o texto original intacto e
 as specs derivadas registradas. Capturar e processar pertencem a etapas
@@ -122,14 +122,14 @@ captura é o resultado final do pedido. Depois de gravar, apenas sugira um
 destes próximos passos:
 
 - manter a entrada na Inbox;
-- usar `$specsfy-02-backlog` para refiná-la ou aprofundá-la;
-- usar `$specsfy-setup` no modo `data-discovery` quando a entrada indicar
+- usar a skill `specsfy-02-backlog` para refiná-la ou aprofundá-la;
+- usar a skill `specsfy-setup` no modo `data-discovery` quando a entrada indicar
   informações que o sistema precisará guardar. Essa conversa posterior registra somente o que
   for confirmado em `.specsfy/DATABASE.md`.
 
 Carregue outra skill apenas se o mesmo pedido também ordenar esse trabalho de
 forma explícita. Nesse caso, com a captura já gravada, anuncie
-`Transição automática: $specsfy-01-inbox → $<destino> — motivo: <motivo> —
+`Transição automática: specsfy-01-inbox → <destino> — motivo: <motivo> —
 resultado esperado: <resultado>`.
 
 ## Limites

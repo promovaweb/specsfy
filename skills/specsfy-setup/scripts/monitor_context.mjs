@@ -72,6 +72,6 @@ else {
   pending.forEach((item) => console.log(`- ${item.document} via ${item.skill}${item.mode ? ` (modo ${item.mode})` : ""}: ${item.reason} (${item.evidence.join(", ")})`));
   if (report.project_review_required) console.log("- PROJECT.md foi revisado ou a ausência de impacto deve ser registrada na evidência da tarefa.");
   if (report.rules_review_required) console.log("- RULES.md foi revisado ou a ausência de nova regra deve ser registrada na evidência da tarefa.");
-  if (report.documentation_review_required) console.log("- docs/ e .specsfy/PACKAGES.md foram reconstruídos por $specsfy-documentator após a mudança.");
+  if (report.documentation_review_required) console.log("- docs/ e .specsfy/PACKAGES.md foram reconstruídos pela skill specsfy-documentator após a mudança.");
 }
 process.exitCode = check && pending.length ? 1 : 0;

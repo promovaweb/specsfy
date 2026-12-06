@@ -171,7 +171,7 @@ bloqueio estão em
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-cloudflare --agent universal --copy --full-depth
+  --skill specsfy-specialist-cloudflare --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Skills relacionadas

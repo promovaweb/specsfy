@@ -21,7 +21,7 @@ texto para criar um item reconhecível em `specs/backlog/`, sem tratá-lo como
 autorização para implementar. Por exemplo:
 
 ```text
-Use $specsfy-02-backlog para refinar esta entrada:
+Use a skill specsfy-02-backlog para refinar esta entrada:
 permitir que a pessoa escolha o idioma da interface.
 ```
 

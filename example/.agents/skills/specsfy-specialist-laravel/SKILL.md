@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-laravel
-description: "Implementar, revisar e operar aplicações Laravel (modo app: domínio, HTTP, filas, autorização, dados e testes) e integrar pacotes Composer recebidos por URL do GitHub (modo packages: leitura do repositório, instalação autorizada e fichas em docs/packages/). O modo mcp publica servidores MCP por HTTP com laravel/mcp. Use quando o projeto tem `artisan` ou `laravel/framework` e a tarefa toca rotas, controllers, models, policies, form requests, jobs, migrations, Pest/PHPUnit, uma dependência Composer ou routes/ai.php. Não use para PHP sem Laravel, pacotes npm ou publicação no Packagist; para schema, índice e plano de query use `$specsfy-specialist-postgres`; para Postgres gerenciado por Supabase use `$specsfy-specialist-supabase`; para autenticação, upload e dado sensível use `$specsfy-specialist-application-security`; para comparar versões e fontes primárias use `$specsfy-specialist-research`."
+description: "Implementar, revisar e operar aplicações Laravel (modo app: domínio, HTTP, filas, autorização, dados e testes) e integrar pacotes Composer recebidos por URL do GitHub (modo packages: leitura do repositório, instalação autorizada e fichas em docs/packages/). O modo mcp publica servidores MCP por HTTP com laravel/mcp. Use quando o projeto tem `artisan` ou `laravel/framework` e a tarefa toca rotas, controllers, models, policies, form requests, jobs, migrations, Pest/PHPUnit, uma dependência Composer ou routes/ai.php. Não use para PHP sem Laravel, pacotes npm ou publicação no Packagist; para schema, índice e plano de query use a skill `specsfy-specialist-postgres`; para Postgres gerenciado por Supabase use a skill `specsfy-specialist-supabase`; para autenticação, upload e dado sensível use a skill `specsfy-specialist-application-security`; para comparar versões e fontes primárias use a skill `specsfy-specialist-research`."
 ---
 
 # Laravel
@@ -24,13 +24,13 @@ Não use para:
 - PHP sem Laravel, pacotes npm ou publicação de uma biblioteca no Packagist. O
   modo packages cobre apenas dependências Composer de uma aplicação Laravel.
 - Escolha pura de schema, índice ou plano de query. Use
-  `$specsfy-specialist-postgres` e traga o resultado para o Eloquent.
+  `specsfy-specialist-postgres` e traga o resultado para o Eloquent.
 - Postgres gerenciado por Supabase, onde a RLS substitui parte da autorização
-  de aplicação. Use `$specsfy-specialist-supabase`.
+  de aplicação. Use a skill `specsfy-specialist-supabase`.
 - Autenticação, mass assignment, upload ou trilha de auditoria como assunto
-  principal. Combine com `$specsfy-specialist-application-security`.
+  principal. Combine com a skill `specsfy-specialist-application-security`.
 - Comparar versões, changelogs e documentação de terceiros. Use
-  `$specsfy-specialist-research` e registre a conclusão aqui.
+  `specsfy-specialist-research` e registre a conclusão aqui.
 
 ## No Specsfy
 
@@ -48,14 +48,14 @@ Não use para:
      apenas indique o que a tarefa deve prever; em `specsfy-06-implement`, siga
      a tarefa indicada.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-laravel (app|packages|mcp)`. Sem indicação,
+   `Especialista: specsfy-specialist-laravel (app|packages|mcp)`. Sem indicação,
    escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. No modo packages, registre a ficha em `docs/packages/` e alinhe
    `.specsfy/PACKAGES.md` antes de fechar a tarefa; no modo app, leve
    migrations e models para as subseções `Migrations` e `Models` da seção 8.
@@ -95,7 +95,7 @@ Não use para:
    `php artisan make:migration`, aplicar no banco de teste e conferir com
    `php artisan migrate:status --env=testing`.
 7. Inspecionar as queries geradas (`DB::listen`, Telescope, Debugbar ou
-   `EXPLAIN` via `$specsfy-specialist-postgres`) quando cardinalidade ou
+   `EXPLAIN` via skill `specsfy-specialist-postgres`) quando cardinalidade ou
    latência importarem.
 8. Executar testes, análise estática (Larastan/PHPStan) e formatter (Pint)
    disponíveis no projeto antes de considerar a tarefa concluída.
@@ -269,27 +269,27 @@ Não use para:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-mcp` para contrato Streamable HTTP, revisão do
+- `specsfy-specialist-mcp` para contrato Streamable HTTP, revisão do
   protocolo, descoberta OAuth e interoperabilidade entre stacks.
-- `$specsfy-specialist-interface` para telas e fluxos em projetos Laravel com
+- `specsfy-specialist-interface` para telas e fluxos em projetos Laravel com
   Inertia, incluindo a decisão de composição antes do componente React.
-- `$specsfy-specialist-modeling` para entidades, relações e ciclo de vida antes
+- `specsfy-specialist-modeling` para entidades, relações e ciclo de vida antes
   de criar migrations ou models.
-- `$specsfy-specialist-postgres` para modelagem de schema, índice e plano de
+- `specsfy-specialist-postgres` para modelagem de schema, índice e plano de
   query por trás do Eloquent.
-- `$specsfy-specialist-supabase` quando o Postgres do projeto for gerenciado
+- `specsfy-specialist-supabase` quando o Postgres do projeto for gerenciado
   por Supabase.
-- `$specsfy-specialist-application-security` para autenticação, mass
+- `specsfy-specialist-application-security` para autenticação, mass
   assignment, upload e trilha de auditoria.
-- `$specsfy-specialist-redis` quando cache, fila ou lock usar Redis como
+- `specsfy-specialist-redis` quando cache, fila ou lock usar Redis como
   driver.
-- `$specsfy-specialist-observability` para instrumentar filas, workers e
+- `specsfy-specialist-observability` para instrumentar filas, workers e
   sinais do modo app.
-- `$specsfy-specialist-mysql` quando migration, Eloquent ou transação rodar em
+- `specsfy-specialist-mysql` quando migration, Eloquent ou transação rodar em
   MySQL: o dialeto e o plano de query ficam lá, a aplicação continua aqui.
-- `$specsfy-specialist-testing` quando a tarefa for escrever ou executar o
+- `specsfy-specialist-testing` quando a tarefa for escrever ou executar o
   teste Pest que comprova o comportamento implementado aqui.
-- `$specsfy-specialist-research` para comparar documentação, versões e fontes
+- `specsfy-specialist-research` para comparar documentação, versões e fontes
   primárias quando o repositório não esclarecer uma dúvida.
 
 Leia [references/standards.md](references/standards.md) para o checklist por

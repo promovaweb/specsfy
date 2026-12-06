@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-testing
-description: Escrever e executar testes nas três ferramentas da stack com isolamento, determinismo e falha diagnosticável. Use no modo pest para PHP com Pest ou PHPUnit, com ou sem Laravel, teste de feature e unit, dataset, factory, banco de teste, fake e parallel; no modo playwright para E2E automatizado previsto no plano, com runner compatível confirmado ou instalação decidida na spec; no modo vitest para unit e componente em TypeScript e React com Testing Library, mock, fake timer e cobertura. Implemente o teste designado por $specsfy-06-implement no modo tests, no nível informado e com o runner instalado; não use para revisar acessibilidade (`$specsfy-specialist-interface`), para a lógica do framework (`$specsfy-specialist-laravel`, `$specsfy-specialist-react`) nem para montar o pipeline de entrega (`$specsfy-specialist-delivery`).
+description: Escrever e executar testes nas três ferramentas da stack com isolamento, determinismo e falha diagnosticável. Use no modo pest para PHP com Pest ou PHPUnit, com ou sem Laravel, teste de feature e unit, dataset, factory, banco de teste, fake e parallel; no modo playwright para E2E automatizado previsto no plano, com runner compatível confirmado ou instalação decidida na spec; no modo vitest para unit e componente em TypeScript e React com Testing Library, mock, fake timer e cobertura. Implemente o teste designado pela skill specsfy-06-implement no modo tests, no nível informado e com o runner instalado; não use para revisar acessibilidade (`specsfy-specialist-interface`), para a lógica do framework (`specsfy-specialist-laravel`, `specsfy-specialist-react`) nem para montar o pipeline de entrega (`specsfy-specialist-delivery`).
 ---
 
 # Testes
@@ -21,24 +21,24 @@ sendo decisão do método.
 Não use para:
 
 - Decidir escopo, nível, critério de aceite ou evidência RED do teste. Use
-  `$specsfy-06-implement` no modo `tests`, que lê o Gherkin da spec e o
+  `specsfy-06-implement` no modo `tests`, que lê o Gherkin da spec e o
   `test-levels.md`; este especialista escreve e executa o teste na ferramenta
   escolhida.
 - Revisar semântica, foco, contraste e leitor de tela ou verificar teclado
-  manualmente. Use `$specsfy-specialist-interface` no modo `accessibility`.
+  manualmente. Use a skill `specsfy-specialist-interface` no modo `accessibility`.
 - Corrigir a lógica de Eloquent, React, Next.js ou TypeScript. Use o especialista
   do framework; o teste apenas revela o comportamento.
 - Testar aplicação Laravel for Go ou Laravel for Rust. O runner é `go test`
   ou `cargo test`, com o cliente de teste do próprio framework. Use
-  `$specsfy-specialist-laravel-go` ou `$specsfy-specialist-laravel-rust`; os
+  `specsfy-specialist-laravel-go` ou `specsfy-specialist-laravel-rust`; os
   modos deste especialista cobrem Pest, Playwright e Vitest.
 - Montar pipeline, promoção e rollback de entrega. Use
-  `$specsfy-specialist-delivery` e traga só o comando de teste que o pipeline
+  `specsfy-specialist-delivery` e traga só o comando de teste que o pipeline
   executa.
 
 Para um teste de comportamento da aplicação Laravel, combine
-`testing/pest + laravel/app`. Use `$specsfy-specialist-testing` em `pest` para
-o teste e `$specsfy-specialist-laravel` em `app` para comportamento, migrations
+`testing/pest + laravel/app`. Use a skill `specsfy-specialist-testing` em `pest` para
+o teste e `specsfy-specialist-laravel` em `app` para comportamento, migrations
 do framework e domínio. Para schema SQL, índices e plano de execução, use o
 especialista da engine observada, como PostgreSQL ou MySQL.
 
@@ -59,15 +59,15 @@ especialista da engine observada, como PostgreSQL ou MySQL.
    pertinente à fase. Consulte os critérios de aceite (ACs) relevantes. Se receber
    apenas um ID inequívoco, use `specsfy specs show <id> --content`.
    Leia também `.specsfy/STACK.md` e `.specsfy/RULES.md`.
-2. Em `$specsfy-06-implement` no modo `tests`, receba passo, tarefa, AC, nível
+2. Na skill `specsfy-06-implement` no modo `tests`, receba passo, tarefa, AC, nível
    e runner. Em `prepare`, a tarefa `[TEST] [TDD]` indicada ainda está aberta.
    Use o modo registrado como
-   `Especialista: $specsfy-specialist-testing (pest)`, `(playwright)` ou
+   `Especialista: specsfy-specialist-testing (pest)`, `(playwright)` ou
    `(vitest)`. Em caso de dúvida, confira configuração, scripts e lockfiles.
    Devolva divergências ao chamador para decisão.
 3. Devolva a saída à fase chamadora para registro no destino do item 1.
    No passo `prepare`, o modo `tests` registra o RED, conclui o checklist
-   da tarefa e retorna a `$specsfy-05-tasks` com o Plan Gate ainda `Pending`.
+   da tarefa e retorna a `specsfy-05-tasks` com o Plan Gate ainda `Pending`.
    Estado e gates permanecem sob responsabilidade do método.
 4. Antes de cada comando focal, suíte ou regressão, obtenha `SAFE` para o
    comando exato com `specsfy gate database`, mesmo se o teste parecer
@@ -202,24 +202,24 @@ especialista da engine observada, como PostgreSQL ou MySQL.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-laravel` define aplicação, Eloquent, fila e regra de
+- `specsfy-specialist-laravel` define aplicação, Eloquent, fila e regra de
   negócio e migrations do framework; aqui se implementa o teste designado.
-- `$specsfy-specialist-react` define componente, hook e estado; aqui se testa o
+- `specsfy-specialist-react` define componente, hook e estado; aqui se testa o
   comportamento visível com Testing Library.
-- `$specsfy-specialist-nextjs` define rota, cache e fronteira server/client; aqui
+- `specsfy-specialist-nextjs` define rota, cache e fronteira server/client; aqui
   se testa a jornada no navegador e a unidade do módulo.
-- `$specsfy-specialist-typescript` define tipo e configuração do projeto; o teste
+- `specsfy-specialist-typescript` define tipo e configuração do projeto; o teste
   aproveita o mesmo contrato de tipo.
-- `$specsfy-specialist-interface` define acessibilidade e semântica; o teste E2E
+- `specsfy-specialist-interface` define acessibilidade e semântica; o teste E2E
   pode chamar a verificação automatizada, sem substituir a revisão.
-- `$specsfy-specialist-delivery` monta pipeline e promoção; aqui se entrega o
+- `specsfy-specialist-delivery` monta pipeline e promoção; aqui se entrega o
   comando e o artefato que o pipeline consome.
-- `$specsfy-specialist-debugging` investiga a causa quando o teste revela falha
+- `specsfy-specialist-debugging` investiga a causa quando o teste revela falha
   que não é do próprio teste.
-- `$specsfy-specialist-mcp` define o contrato Streamable HTTP e as primitivas;
+- `specsfy-specialist-mcp` define o contrato Streamable HTTP e as primitivas;
   aqui se testa a chamada, a saída estruturada e a recusa de acesso.
 
-O método que decide o que testar é `$specsfy-06-implement` no modo `tests`, com o
+O método que decide o que testar é `specsfy-06-implement` no modo `tests`, com o
 Gherkin da spec e a tabela de níveis. Este especialista não substitui essa
 decisão e não registra gate.
 

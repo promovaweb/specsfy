@@ -12,7 +12,7 @@ pelo pedido, leia a referência do modo por inteiro e siga somente ela.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -29,7 +29,7 @@ runner adotar em projeto Node sem PHP.
 
 | Modo | Quando o pedido indica | Leia e siga |
 | --- | --- | --- |
-| `tests` | TDD, BDD, testes derivados da spec, RED, ciclo RED-GREEN-REFACTOR, rastreabilidade ou auditoria de aceite; `$specsfy-05-tasks` pediu o predecessor TDD de uma fatia | [references/tests.md](references/tests.md) |
+| `tests` | TDD, BDD, testes derivados da spec, RED, ciclo RED-GREEN-REFACTOR, rastreabilidade ou auditoria de aceite; `specsfy-05-tasks` pediu o predecessor TDD de uma fatia | [references/tests.md](references/tests.md) |
 | `implement` | implementar, executar, continuar a próxima tarefa pronta ou concluir uma feature com `Plan Gate: Passed` | [references/implement.md](references/implement.md) |
 
 1. Leia o cabeçalho da spec quando o pedido não deixar o modo claro. Com
@@ -60,7 +60,7 @@ outra. Anuncie `Troca de modo: <origem> → <destino> — motivo: <motivo> —
 resultado esperado: <resultado>`, leia a referência do novo modo antes de
 continuar e siga na mesma conversa, sem pedir confirmação. Ao voltar, anuncie
 `Retomada do modo: <destino> → <origem> — pendência resolvida: <resultado>`.
-A raiz confirmada no `$specsfy-setup` continua valendo na troca.
+A raiz confirmada na skill `specsfy-setup` continua valendo na troca.
 
 ## Orquestrar a conversa
 
@@ -69,21 +69,21 @@ Siga a seção `Orquestração conversacional` de `.specsfy/Spec.md`. Resumo:
 - Pendência dentro do escopo: anuncie
   `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e resolva.
 - Troca de responsabilidade: anuncie `Transição automática:
-  $specsfy-06-implement → $<destino> — motivo: <motivo> — resultado esperado:
+  specsfy-06-implement → <destino> — motivo: <motivo> — resultado esperado:
   <resultado>` e carregue imediatamente a skill de destino, sem pedir
   confirmação nem repetir o comando. Continue na mesma conversa.
-- Correção concluída: anuncie `Retomada automática: $<destino> →
-  $specsfy-06-implement — pendência resolvida: <resultado>` e retome.
+- Correção concluída: anuncie `Retomada automática: <destino> →
+  specsfy-06-implement — pendência resolvida: <resultado>` e retome.
 
 Reavalie o estado depois de cada handoff para não entrar em ciclo. O handoff
 dispensa confirmação; ações sensíveis continuam exigindo autorização
 específica.
 
-Destinos mais comuns: `$specsfy-05-tasks` quando falta tarefa, predecessor TDD
+Destinos mais comuns: `specsfy-05-tasks` quando falta tarefa, predecessor TDD
 ou RED em um plano antes aprovado, e depois do RED do passo `prepare`;
-`$specsfy-documentator` depois de cada tarefa `[CODE]`; `$specsfy-04-validate`
+`specsfy-documentator` depois de cada tarefa `[CODE]`; `specsfy-04-validate`
 para o aceite final. Quando a entrega exigir comportamento não descrito na
-spec, carregue automaticamente `$specsfy-update-spec`.
+spec, carregue automaticamente a skill `specsfy-update-spec`.
 
 ## Proteção obrigatória do banco
 
@@ -128,10 +128,10 @@ Use o script somente quando o binário `specsfy` não estiver instalado.
   e com RED registrado na spec.
 - Não crie `tasks.md`, `plan.md`, `research.md` ou `data-model.md`; a spec é a
   fonte única.
-- Para uma tarefa de tela com ViewSpec, carregue `$designfy` e execute os
+- Para uma tarefa de tela com ViewSpec, carregue a skill `designfy` e execute os
   itens vinculados com as especialistas do ViewSpec durante GREEN e REFACTOR.
   Antes de fechar a entrega visual, rode as capturas de celular e desktop,
-  passe por `$designfy-review` e siga o fechamento de `$designfy-viewspec`.
+  passe pela skill `designfy-review` e siga o fechamento da skill `designfy-viewspec`.
   Registre na spec os resultados dos testes e o caminho das capturas.
 - Não declare `Delivery Gate: Passed` com tarefa aberta, lacuna de
   rastreabilidade ou comprovação ausente.

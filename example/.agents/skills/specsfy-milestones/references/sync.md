@@ -4,8 +4,8 @@ Mantenha o mapa de milestones coerente com o que specs e backlog realmente
 dizem. Cada artefato tem um papel: o marco descreve um estado demonstrável, a
 spec define uma capacidade e o backlog registra trabalho ainda refinável.
 
-Referência do modo `sync` de `$specsfy-milestones`. A preparação
-obrigatória com `$specsfy-setup` e o modo de interação `perguntas` estão no
+Referência do modo `sync` da skill `specsfy-milestones`. A preparação
+obrigatória com a skill `specsfy-setup` e o modo de interação `perguntas` estão no
 `SKILL.md` e valem para este modo.
 
 ## Pronto quando

@@ -37,7 +37,7 @@ npx skills add https://github.com/promovaweb/specsfy \
   --skill specsfy-specialist-laravel \
   --skill specsfy-specialist-postgres \
   --skill specsfy-specialist-redis \
-  --agent universal --copy --full-depth
+  --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 As skills base podem sugerir um especialista. Quando ele já estiver instalado,
@@ -81,7 +81,7 @@ acessibilidade ou pesquisa técnica:
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-interface --agent universal --copy --full-depth
+  --skill specsfy-specialist-interface --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 O setup não remove especialistas instalados manualmente. Eles permanecem no
@@ -92,7 +92,7 @@ especialista de componentes e suas dependências resolvidas pelo catálogo:
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-ui-components --agent universal --copy --full-depth
+  --skill specsfy-specialist-ui-components --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 Ele prepara o registry ReUI para React 19, Tailwind CSS v4 e shadcn/ui. Em
@@ -150,7 +150,7 @@ blocos React e os componentes shadcn/ui e ReUI escolhidos. As tarefas de
 interface atualizam o `INTERFACE.md` antes de serem concluídas.
 
 Antes de desenvolver uma tela React, o planejamento e a implementação carregam
-`$specsfy-specialist-ui-components`. A skill procura primeiro os blocos
+`specsfy-specialist-ui-components`. A skill procura primeiro os blocos
 existentes, orienta o reaproveitamento ou a adaptação e mantém `INTERFACE.md`
 alinhado ao código. Se a skill estiver ausente, o agente propõe a instalação
 e pede autorização antes de escrever JSX ou TSX.
@@ -252,7 +252,7 @@ de um par ainda sem declaração também geram aviso.
 - **Planejamento de tarefas (`tasks`)** recebe sugestões dos especialistas e
   sincroniza nomes e modos entre cabeçalho, seção 8 e tarefas. Só essa fase
   escreve a seção 14. Cada tarefa recebe a indicação aplicável, por
-  exemplo, `Especialista: $specsfy-specialist-ui-components (components)`.
+  exemplo, `Especialista: specsfy-specialist-ui-components (components)`.
 - **Implementação e testes (`implement`)** carregam os modos indicados e
   aplicam as orientações à tarefa e ao passo em execução.
 - **Atualização da spec (`update-spec`)** atualiza o cabeçalho e a tabela da

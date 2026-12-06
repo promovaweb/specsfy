@@ -67,4 +67,4 @@
 
 ## Próximo passo
 
-Manter em `specs/inbox/` ou refinar com `$specsfy-02-backlog`.
+Manter em `specs/inbox/` ou refinar com a skill `specsfy-02-backlog`.

@@ -17,7 +17,7 @@ outra resposta`, `Gere outras opções` e `Avançar` desde a primeira rodada.
 ## Como descrever a tarefa
 
 ```text
-Use $specsfy-04-validate em
+Use a skill specsfy-04-validate em
 specs/<estado>/0004-recuperar-senha/spec.md.
 ```
 

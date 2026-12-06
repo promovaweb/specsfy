@@ -306,7 +306,7 @@ Continue a spec 0005 de onde parou.
 ```
 
 **O que esperar:** um anúncio como
-`Transição automática: $specsfy-05-tasks → $specsfy-06-implement` com o motivo
+`Transição automática: specsfy-05-tasks → specsfy-06-implement` com o motivo
 e o resultado esperado, seguido do trabalho na mesma conversa. Se a mesma
 pendência se repetir sem mudança observável, o agente para e relata o impasse
 em vez de girar em círculo.

@@ -78,7 +78,7 @@ export function createBacklogScreen(store: ProjectStore): Screen {
       ctx.prompt("The idea, in one line", (idea) =>
         run("Creating", async () => {
           await store.services.startBacklog(store.project, title, idea);
-          return `Backlog item "${title}" created; refine it with $specsfy-02-backlog`;
+          return `Backlog item "${title}" created; refine it with the specsfy-02-backlog skill`;
         })));
   };
   return {
@@ -107,7 +107,7 @@ export function createBacklogScreen(store: ProjectStore): Screen {
         const mine = ++generation;
         if (!item) {
           reader?.setTitle("Preview");
-          reader?.setMarkdown("Nothing to preview. Capture ideas with `$specsfy-01-inbox` and refine them with `$specsfy-02-backlog`.");
+          reader?.setMarkdown("Nothing to preview. Capture ideas with the `specsfy-01-inbox` skill and refine them with the `specsfy-02-backlog` skill.");
           return;
         }
         reader?.setTitle(item.id);

@@ -22,10 +22,10 @@ macro em `DESIGNSYSTEM.MD` e os componentes e telas locais em `INTERFACE.md`.
 Não use para:
 
 - Selecionar, instalar ou adaptar assets, composições ou primitives React.
-  Use `$specsfy-specialist-ui-components` depois de definir a interface.
+  Use a skill `specsfy-specialist-ui-components` depois de definir a interface.
 - Definir contratos de endpoint ou mudanças arquiteturais sem superfície para
-  pessoas. Use `$specsfy-specialist-architecture`. Para jobs internos, use o
-  especialista da stack, como `$specsfy-specialist-laravel`.
+  pessoas. Use a skill `specsfy-specialist-architecture`. Para jobs internos, use o
+  especialista da stack, como a skill `specsfy-specialist-laravel`.
 - Tratar uma preferência visual isolada como auditoria WCAG. Use o modo ui.
   Se a dúvida for o fluxo ou a tarefa, use o modo ux antes de ui.
 
@@ -47,14 +47,14 @@ Não use para:
    Leia também `.specsfy/STACK.md` e
    `.specsfy/RULES.md` e, para tela nova ou alterada, `INTERFACE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-interface (<modo>)`, com `discovery`,
+   `Especialista: specsfy-specialist-interface (<modo>)`, com `discovery`,
    `system`, `ux`, `ui` ou `accessibility`. Sem indicação, escolha o modo pelo
    "Quando usar" acima.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Confirme telas, estados, permissões e testes em `INTERFACE.md` e
    `DESIGNSYSTEM.MD`, e, quando a fase trabalhar o plano técnico da spec,
    registre o resultado na subseção `Views e experiência` antes de escrever
@@ -80,7 +80,7 @@ Não use para:
 
 ### Modo discovery
 
-1. Carregue `$specsfy-setup` e leia instruções locais, `.specsfy/STACK.md`,
+1. Carregue a skill `specsfy-setup` e leia instruções locais, `.specsfy/STACK.md`,
    `.specsfy/PACKAGES.md`, manifests e documentação. Rode o inspetor antes
    da leitura detalhada.
 
@@ -104,8 +104,8 @@ Não use para:
 5. Indique à fase `specsfy-05-tasks` a `Fase de interface`, com uma tarefa por
    tela e testes de navegação, formulários, validação, feedback e teclado, sem
    criar tarefa fora dela. Encaminhe aos modos ux e ui. Em React, carregue
-   `$specsfy-specialist-ui-components` antes de escrever JSX ou TSX e
-   `$specsfy-specialist-react` para a stack.
+   `specsfy-specialist-ui-components` antes de escrever JSX ou TSX e
+   `specsfy-specialist-react` para a stack.
 
 ### Modo system
 
@@ -135,8 +135,8 @@ contraste e uso do shell. A composição deve informar e orientar a tarefa.
 3. Escolha método proporcional à pergunta e ao impacto. Defina recrutamento,
    consentimento, roteiro e regra de parada. Prototipe na menor fidelidade
    que permita testar sem simular comportamento que distorça o resultado.
-   Combine com `$specsfy-specialist-research` quando precisar desse artefato
-   descartável e com `$specsfy-specialist-modeling` para vocabulário e
+   Combine com a skill `specsfy-specialist-research` quando precisar desse artefato
+   descartável e com a skill `specsfy-specialist-modeling` para vocabulário e
    invariantes complexos do domínio.
 4. Use tarefas e prompts neutros. Registre sucesso, erro, tempo, hesitação,
    compreensão e citações relevantes. Sintetize por evidência, severidade,
@@ -226,7 +226,7 @@ contraste e uso do shell. A composição deve informar e orientar a tarefa.
   método, resultado e ajustes no item `VISUAL` antes de `EVIDENCE`, ou
   justifique a ausência de interface. Use screenshots, DOM ou inspeção
   equivalente. Confira tradução expandida, valores extremos, data, moeda e
-  timezone. Revise com `$specsfy-specialist-ui-components` se adaptou assets.
+  timezone. Revise com a skill `specsfy-specialist-ui-components` se adaptou assets.
 - Exercite caminho nominal e estados adversos. Faça a tarefa inteira por
   teclado e confira foco, contraste, zoom de texto a 200%, reflow a 320 CSS
   px, espaçamento, orientação, forced colors e reduced motion. Combine
@@ -242,17 +242,17 @@ contraste e uso do shell. A composição deve informar e orientar a tarefa.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-ui-components` adapta assets, composições ReUI e
+- `specsfy-specialist-ui-components` adapta assets, composições ReUI e
   primitives shadcn/ui depois das decisões de interface.
-- `$specsfy-specialist-react` e `$specsfy-specialist-nextjs` implementam na
+- `specsfy-specialist-react` e `specsfy-specialist-nextjs` implementam na
   stack, incluindo a fronteira server/client e o roteamento em Next.js.
-- `$specsfy-specialist-tailwind-css` traduz tokens, variantes, contraste,
+- `specsfy-specialist-tailwind-css` traduz tokens, variantes, contraste,
   reflow, forced colors e reduced motion em utilitários da stack.
-- `$specsfy-specialist-laravel` implementa telas Inertia e preserva o layout,
+- `specsfy-specialist-laravel` implementa telas Inertia e preserva o layout,
   a tipagem do breadcrumb e as regras do backend.
-- `$specsfy-specialist-code-review` amplia a revisão além de acessibilidade.
-- `$specsfy-specialist-testing` executa o teste de navegação, formulário e
+- `specsfy-specialist-code-review` amplia a revisão além de acessibilidade.
+- `specsfy-specialist-testing` executa o teste de navegação, formulário e
   teclado que comprova os estados e a semântica definidos aqui.
-- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust`
+- `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust`
   implementam as páginas Inertia em Laravel for Go e Laravel for Rust e
   definem as props que o servidor entrega.

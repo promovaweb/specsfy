@@ -1,6 +1,6 @@
 # Cuidar dos milestones do projeto
 
-Use `$specsfy-milestones` (`specsfy-milestones`) para trabalhar com os marcos
+Use a skill `specsfy-milestones` (`specsfy-milestones`) para trabalhar com os marcos
 do produto. A skill tem três modos e escolhe um deles pelo seu pedido:
 
 | Modo | Para que serve |
@@ -84,11 +84,11 @@ inequívoca, registra o campo preenchido, a base usada e a lacuna que ficou
 aberta. Cada backlog também recebe o trecho que o originou como registro
 confirmado.
 
-A própria skill carrega `$specsfy-02-backlog`, que reaproveita os defaults e
+A própria skill carrega a skill `specsfy-02-backlog`, que reaproveita os defaults e
 só pergunta por lacunas, ambiguidades, contradições ou escolhas reais. Ela
-chama `$specsfy-setup` no modo `data-discovery` quando houver informações
+chama a skill `specsfy-setup` no modo `data-discovery` quando houver informações
 ambíguas e retorna à fila até entrevistar todos. Depois sincroniza os
-milestones e só chama `$specsfy-03-specify` para gerar uma spec Draft para
+milestones e só chama a skill `specsfy-03-specify` para gerar uma spec Draft para
 cada backlog. Os campos sem resposta confiável ficam marcados como `Pendente`.
 A seção 10 de cada spec Draft também registra menus e navegação principal,
 usando o que o MVP informar ou `Pendente` quando essa parte não existir. A
@@ -118,7 +118,7 @@ de saída de um marco continua dependendo de validação confirmada por você.
 ## Próximo passo
 
 Leia [Milestones](../milestones.md) para conhecer arquivos, comando e
-sincronização. Mudanças no núcleo do MVP seguem por `$specsfy-update-spec`.
+sincronização. Mudanças no núcleo do MVP seguem pela skill `specsfy-update-spec`.
 
 ## Nomes anteriores
 

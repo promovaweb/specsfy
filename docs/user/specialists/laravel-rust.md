@@ -27,7 +27,7 @@ A escolha de índices e planos de consulta fica com [PostgreSQL](postgres.md).
 3. Registra decisões e dúvidas no backlog. Na especificação e na validação,
    devolve as conclusões à seção da spec que está em revisão.
 4. No planejamento, sincroniza o especialista entre o cabeçalho, a seção 8
-   e as tarefas. Usa `Especialista: $specsfy-specialist-laravel-rust`, pois
+   e as tarefas. Usa `Especialista: specsfy-specialist-laravel-rust`, pois
    a skill tem um único modo.
 5. Na implementação, lê `.specsfy/STACK.md` e `.specsfy/RULES.md` e trabalha
    na tarefa indicada. Para dados persistidos, consulta `.specsfy/DATABASE.md`.
@@ -115,7 +115,7 @@ Com `.refresh_database()`, cada teste usa uma cópia numerada do banco
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-laravel-rust --agent universal --copy --full-depth
+  --skill specsfy-specialist-laravel-rust --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

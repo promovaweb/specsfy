@@ -105,5 +105,5 @@ Registre a pendência e prossiga com o que puder enquanto ela estiver aberta.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-<nome> --agent universal --copy --full-depth
+  --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```

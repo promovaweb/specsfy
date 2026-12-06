@@ -16,7 +16,7 @@ especificação, porque fontes paralelas divergem e quebram a rastreabilidade.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -36,18 +36,18 @@ Antes de formular qualquer pergunta, leia e aplique o
 - `specsfy gate spec <spec> --allow-draft` passa;
 - research material está indexada e nenhum claim `critical` segue sem
   verificação;
-- a transição automática para `$specsfy-04-validate` foi anunciada.
+- a transição automática para a skill `specsfy-04-validate` foi anunciada.
 
 ## Orquestrar a conversa
 
 Ao concluir esta etapa ou detectar trabalho de outra etapa, anuncie
 `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e resolva-a
 quando pertencer ao próprio escopo. Quando houver troca de responsabilidade,
-anuncie `Transição automática: $specsfy-03-specify → $<destino> — motivo:
+anuncie `Transição automática: specsfy-03-specify → <destino> — motivo:
 <motivo> — resultado esperado: <resultado>` e carregue imediatamente a skill de
 destino, sem pedir confirmação nem repetir o comando. Continue na mesma
 conversa. Depois de uma correção necessária a esta etapa, anuncie `Retomada
-automática: $<destino> → $specsfy-03-specify — pendência resolvida:
+automática: <destino> → specsfy-03-specify — pendência resolvida:
 <resultado>` e retome-a imediatamente. Reavalie o estado após cada handoff para
 evitar ciclos. Não peça confirmação para o handoff; ações sensíveis continuam
 exigindo autorização específica.
@@ -90,16 +90,16 @@ exigindo autorização específica.
    `docs/packages/README.md` e as fichas pertinentes de `docs/packages/` quando
    existirem ou quando o pedido envolver o modo Laravel `packages`. Se o pedido
    trouxer uma URL GitHub de pacote ou depender de uma biblioteca Composer,
-   carregue `$specsfy-specialist-laravel` no modo `packages` para verificar o
+   carregue a skill `specsfy-specialist-laravel` no modo `packages` para verificar o
    inventário e registrar a necessidade sem duplicar dependências.
 6. Se faltar informação para identificar problema, ator e resultado, anuncie a
-   pendência e carregue `$specsfy-02-backlog` para executar o ciclo. Retome
+   pendência e carregue a skill `specsfy-02-backlog` para executar o ciclo. Retome
    esta skill ao final e use o brief completo ou parcial produzido.
 7. Leia `references/mcr-10.md` ao receber relato, história, transcrição ou
    especificação a refinar.
 8. Se a jornada depender de informações guardadas e `.specsfy/DATABASE.md` não
    explicar o que o produto precisa lembrar, quem usa essas informações ou
-   quando elas deixam de ser necessárias, carregue `$specsfy-setup` no modo
+   quando elas deixam de ser necessárias, carregue a skill `specsfy-setup` no modo
    `data-discovery` e retome esta skill depois do registro confirmado.
 
 ## Aplicar o MCR-10
@@ -110,7 +110,7 @@ exigindo autorização específica.
    posse, ação e afecção como lentes adaptativas, não como questionário.
 4. Distinga cada declaração da pessoa de inferência, hipótese, decisão,
    conflito ou questão aberta produzida durante a análise.
-5. Se existir lacuna aplicável, carregue `$specsfy-02-backlog` para executar o
+5. Se existir lacuna aplicável, carregue a skill `specsfy-02-backlog` para executar o
    ciclo limitado a oito perguntas por área e retome esta skill ao final do
    ciclo. Se a pessoa escolher `avançar`, aplique a confirmação e o registro
    definidos no contrato central. Mantenha `Status: Draft` e
@@ -146,7 +146,7 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
   caminho na spec e preserve a captura sem alteração. A análise inicial é
   contexto, não requisito confirmado. A captura continua em `specs/inbox/`
   enquanto a spec estiver em Draft; ela só passa para `specs/inbox/processed/`
-  quando `$specsfy-04-validate` aprovar o Definition Gate e confirmar que as
+  quando a skill `specsfy-04-validate` aprovar o Definition Gate e confirmar que as
   specs cobrem o pedido inteiro.
 
 ### Estrutura
@@ -198,7 +198,7 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
 ### Interface
 
 - Quando a entrega criar ou alterar uma tela web, carregue as skills instaladas
-  `$designfy` e `$designfy-viewspec`. Use o Designfy para ler ou preparar o
+  `designfy` e `designfy-viewspec`. Use o Designfy para ler ou preparar o
   guia `VIEWSPEC.md` e criar ou atualizar o ViewSpec de cada tela com os modos
   guia e criação. Encerre essa etapa com os ViewSpecs novos em `draft`.
 - Se as skills estiverem ausentes em um projeto já instalado, execute
@@ -224,7 +224,7 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
   como fonte da stack e do sistema atual; registre o que será preservado e
   alterado. Sem esse exame, não proponha biblioteca incompatível nem
   reestruture uma tela existente.
-- Carregue `$specsfy-specialist-interface` e o especialista da stack de
+- Carregue a skill `specsfy-specialist-interface` e o especialista da stack de
   interface. Não aceite uma descrição de CRUD que
   tenha somente API, banco ou serviço. Em `Contrato CRUD`, liste as operações incluídas e
   escreva uma entrada por operação com o controle de interface e o ID
@@ -239,7 +239,7 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
 
 Se a spec já obteve `Definition Gate: Passed` e a pessoa pedir para adicionar,
 remover, corrigir ou mudar algo, anuncie a pendência e carregue
-automaticamente `$specsfy-update-spec`. Essa skill classifica o impacto,
+automaticamente a skill `specsfy-update-spec`. Essa skill classifica o impacto,
 atualiza a fonte normativa e invalida somente os gates afetados. Retome esta
 skill apenas se a mudança devolver a spec ao estado de definição inicial.
 
@@ -310,7 +310,7 @@ Informe:
 - status;
 - contagem de `US`, `FR`, `NFR` e `AC`;
 - suposições relevantes;
-- transição automática para `$specsfy-04-validate`, com motivo e resultado
+- transição automática para a skill `specsfy-04-validate`, com motivo e resultado
   esperado.
 
 ## Especialistas

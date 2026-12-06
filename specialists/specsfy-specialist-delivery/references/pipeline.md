@@ -14,14 +14,14 @@ ambientes independentes. O mesmo digest roda em staging e produção.
 | Push de tag `vX.Y.Z` | `test → promote → deploy`. Confere a versão e o staging do commit, resolve o digest no registry e aguarda aprovação em produção. |
 | Falha no rollout ou na verificação | O playbook restaura a última stack validada e verifica a recuperação. Na primeira entrega, remove a stack criada. A execução termina com falha. |
 
-1. **Testes.** Acione `$specsfy-specialist-testing` no modo `pest` para PHP.
+1. **Testes.** Acione a skill `specsfy-specialist-testing` no modo `pest` para PHP.
    O template usa Composer, PHP 8.4 e SQLite em memória. Ajuste as extensões,
    serviços e comandos ao projeto. Acrescente Vitest para frontend e
    Playwright para fluxos de navegador quando a aplicação os usar. Ponha os
    jobs necessários antes da publicação e da promoção. O cache do Composer
    usa o hash de `composer.lock`. O BuildKit usa um cache separado do GitHub
    Actions para suas camadas.
-2. **Build e registry.** Acione `$specsfy-specialist-docker` nos modos
+2. **Build e registry.** Acione a skill `specsfy-specialist-docker` nos modos
    `compose` para imagem e healthcheck e `swarm` para a stack. Use
    `proxy` se a rota pública passar pelo Traefik. O build publica primeiro
    `<imagem>:sha-<commit-completo>` e, pelo digest, publica também
@@ -38,7 +38,7 @@ ambientes independentes. O mesmo digest roda em staging e produção.
    imagem resolvam para o digest registrado após o smoke de staging.
    Promova dentro do prazo de retenção dos artefatos do GitHub Actions.
    Crie a GitHub Release depois da tag, seguindo a ordem do modo versioning.
-4. **Infraestrutura e deploy.** Acione `$specsfy-specialist-server` nos modos
+4. **Infraestrutura e deploy.** Acione a skill `specsfy-specialist-server` nos modos
    `debian` e `ansible` para preparar os hosts e o acesso. Use `report`
    para inspecionar o alvo. O [modo deploy](deploy.md) fornece grupos do
    inventário, o usuário `deploy`, o [Vault](vault.md), o template da stack

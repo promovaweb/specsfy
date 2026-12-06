@@ -10,13 +10,13 @@ interação do setup.
 As orientações gerais de interface ficam em `DESIGNSYSTEM.MD`, na raiz do
 projeto. Elas seguem um ciclo próprio com a skill especialista de interface.
 
-Execute `$specsfy-setup` depois de instalar o framework. Depois disso, o
+Execute a skill `specsfy-setup` depois de instalar o framework. Depois disso, o
 framework a executa obrigatoriamente antes de iniciar cada skill, inclusive em
 transições automáticas, para verificar e reconciliar os contextos iniciais e os
 blocos reservados de agentes. Na mesma conversa, a raiz confirmada é
 reaproveitada sem perguntar de novo. A skill detecta Laravel, Next.js e Astro
 pelos manifests e sugere o modelo correspondente.
-`$specsfy-documentator` acrescenta e atualiza `PACKAGES.md`. Juntas, as skills
+`specsfy-documentator` acrescenta e atualiza `PACKAGES.md`. Juntas, as skills
 mantêm esta estrutura:
 
 ```text
@@ -43,16 +43,16 @@ preservado em todas as execuções. A referência publicável das diretrizes viv
 
 | Arquivo | Conteúdo | Skill mantenedora |
 | --- | --- | --- |
-| `PROJECT.md` | finalidade e capacidades | `$specsfy-setup` cria o modelo |
-| `.specsfy/STACK.md` | stack e evidências | `$specsfy-setup` (modo `stack`) |
-| `.specsfy/RULES.md` | diretrizes explícitas confirmadas | `$specsfy-setup` (modo `rules`) |
-| `.specsfy/DATABASE.md` | persistência e relações | `$specsfy-setup` (modo `database`) |
-| `.specsfy/PACKAGES.md` | pacotes npm e Composer com finalidade | `$specsfy-documentator` |
-| `docs/packages/README.md` | índice dos pacotes Composer diretos e links para fichas de uso | `$specsfy-specialist-laravel` |
-| `docs/packages/<vendor>-<nome>.md` | instalação, configuração, uso local e testes do pacote | `$specsfy-specialist-laravel` |
-| `.specsfy/USER-PROFILE.md` | nível de conhecimento, respostas confirmadas e fontes do setup | `$specsfy-setup` |
-| `.specsfy/SPECKIT.md` | constituição e fontes preservadas do GitHub Spec Kit | `$specsfy-setup` |
-| `DESIGNSYSTEM.MD` | defaults comuns de interface, CRUD, dashboards, estados e exceções | `$specsfy-setup` cria; `$specsfy-specialist-interface` mantém |
+| `PROJECT.md` | finalidade e capacidades | `specsfy-setup` cria o modelo |
+| `.specsfy/STACK.md` | stack e evidências | `specsfy-setup` (modo `stack`) |
+| `.specsfy/RULES.md` | diretrizes explícitas confirmadas | `specsfy-setup` (modo `rules`) |
+| `.specsfy/DATABASE.md` | persistência e relações | `specsfy-setup` (modo `database`) |
+| `.specsfy/PACKAGES.md` | pacotes npm e Composer com finalidade | `specsfy-documentator` |
+| `docs/packages/README.md` | índice dos pacotes Composer diretos e links para fichas de uso | `specsfy-specialist-laravel` |
+| `docs/packages/<vendor>-<nome>.md` | instalação, configuração, uso local e testes do pacote | `specsfy-specialist-laravel` |
+| `.specsfy/USER-PROFILE.md` | nível de conhecimento, respostas confirmadas e fontes do setup | `specsfy-setup` |
+| `.specsfy/SPECKIT.md` | constituição e fontes preservadas do GitHub Spec Kit | `specsfy-setup` |
+| `DESIGNSYSTEM.MD` | defaults comuns de interface, CRUD, dashboards, estados e exceções | `specsfy-setup` cria; `specsfy-specialist-interface` mantém |
 
 Os modelos ficam em `.specsfy/templates/Project.md`, `Stack.md`, `Rules.md`,
 `Database.md` e `UserProfile.md`, junto dos demais templates do framework. Para
@@ -81,7 +81,7 @@ podem ficar fora do menu. Quando o destino ou a presença do link estiverem
 abertos, você escolhe em uma pergunta numerada antes da continuação.
 
 Ao terminar a preparação dos contextos e especialistas, o setup executa
-`$specsfy-documentator`. Essa etapa reconstrói a documentação técnica de todo o
+`specsfy-documentator`. Essa etapa reconstrói a documentação técnica de todo o
 sistema existente em `docs/` e atualiza `.specsfy/PACKAGES.md`, mesmo quando a
 execução não começou por uma alteração recente no código.
 
@@ -90,7 +90,7 @@ pode ficar como `A confirmar` até você responder.
 
 ## Conversar sobre os dados
 
-Use `$specsfy-setup` no modo `data-discovery` quando uma jornada depender de
+Use a skill `specsfy-setup` no modo `data-discovery` quando uma jornada depender de
 informações que o sistema precisa guardar, exibir, alterar ou apagar. A
 conversa usa palavras do seu produto e grava suas confirmações e escolhas
 delegadas em `.specsfy/DATABASE.md`.
@@ -107,7 +107,7 @@ produto precisa guardar.
 ### Como descrever a tarefa
 
 ```text
-Use $specsfy-setup no modo data-discovery para entender o que nosso sistema
+Use a skill specsfy-setup no modo data-discovery para entender o que nosso sistema
 precisa guardar sobre cada reserva, quais papéis consultam essas informações e
 quando elas perdem a utilidade.
 ```
@@ -130,8 +130,8 @@ o campo pode indicar que depende de escolha delegada. A decisão fica em
 - copiar dados pessoais de clientes, senhas ou chaves para a conversa;
 - pular a conversa quando a jornada depende de informações guardadas.
 
-Volte ao `$specsfy-02-backlog` para concluir o refinamento ou ao
-`$specsfy-03-specify` para consolidar a fonte normativa da entrega.
+Volte à skill `specsfy-02-backlog` para concluir o refinamento ou ao
+`specsfy-03-specify` para consolidar a fonte normativa da entrega.
 
 ## Projeto existente com GitHub Spec Kit
 
@@ -151,10 +151,10 @@ Você pode acrescentar notas próprias fora do bloco
 o bloco delimitado. Se a constituição divergir de `.specsfy/RULES.md`, preserve
 os dois textos e resolva a divergência antes de alterar a feature.
 
-Execute `$specsfy-setup` no modo `stack` após alterar frameworks, runtimes,
-ferramentas estruturais ou persistência. Execute `$specsfy-setup` no modo
+Execute a skill `specsfy-setup` no modo `stack` após alterar frameworks, runtimes,
+ferramentas estruturais ou persistência. Execute a skill `specsfy-setup` no modo
 `database` toda vez que criar ou alterar banco, schema, tabela, coleção, model
-persistente, campo, relação, índice ou migration. Use `$specsfy-setup` no modo
+persistente, campo, relação, índice ou migration. Use a skill `specsfy-setup` no modo
 `rules` para formular e acrescentar uma diretriz confirmada em
 `.specsfy/RULES.md` sem duplicar ou apagar as anteriores.
 
@@ -187,12 +187,12 @@ termina em `CURRENT` quando os caminhos conhecidos não geram pendências.
 
 | Sinal observado | Obrigação |
 | --- | --- |
-| manifest, lockfile ou configuração | `$specsfy-setup` no modo `stack` revisa `STACK.md` |
-| manifest ou lockfile npm/Composer | `$specsfy-documentator` reconstrói `PACKAGES.md` e `docs/` |
-| schema, model ou migration | `$specsfy-setup` no modo `database` revisa `DATABASE.md` |
+| manifest, lockfile ou configuração | `specsfy-setup` no modo `stack` revisa `STACK.md` |
+| manifest ou lockfile npm/Composer | `specsfy-documentator` reconstrói `PACKAGES.md` e `docs/` |
+| schema, model ou migration | `specsfy-setup` no modo `database` revisa `DATABASE.md` |
 | código da aplicação | revisar `PROJECT.md` |
-| aplicação ou persistência | `$specsfy-documentator` reconstrói `docs/` e `PACKAGES.md` |
-| instrução ou convenção | `$specsfy-setup` no modo `rules` revisa `RULES.md` |
+| aplicação ou persistência | `specsfy-documentator` reconstrói `docs/` e `PACKAGES.md` |
+| instrução ou convenção | `specsfy-setup` no modo `rules` revisa `RULES.md` |
 
 `PENDING` impede a conclusão da tarefa e do Delivery Gate. Quando uma mudança
 de aplicação não altera história, finalidade, capacidades ou limites, registre
@@ -210,7 +210,7 @@ Veja a topologia e o `--check` no guia de
   iniciais apresentam padrões comuns de interface, CRUD, dashboard e registro
   da conversa. Os arquivos continuam humanos e qualquer conteúdo existente é
   preservado.
-- Os modos `stack`, `rules` e `database` da `$specsfy-setup` atualizam apenas
+- Os modos `stack`, `rules` e `database` da `specsfy-setup` atualizam apenas
   blocos detectados delimitados e preservam seções humanas.
 - Uma nova varredura não autoriza remover silenciosamente uma definição
   humana.

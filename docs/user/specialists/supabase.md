@@ -86,7 +86,7 @@ PostgreSQL. O resultado dessa análise volta para as policies do Supabase.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-supabase --agent universal --copy --full-depth
+  --skill specsfy-specialist-supabase --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

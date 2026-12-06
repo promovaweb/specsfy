@@ -93,7 +93,7 @@ No fluxo gerado pelo Specsfy, `./deploy run` pede a senha no terminal e
 configura o arquivo externo por projeto com pasta `700` e arquivo `600`.
 O agente deve usar o modo sem interação; o cadastro da senha pertence à pessoa
 no terminal. As opções e a precedência ficam na referência de Vault do
-`$specsfy-specialist-delivery`, que mantém os wrappers e o configurador.
+`specsfy-specialist-delivery`, que mantém os wrappers e o configurador.
 
 ```bash
 ansible-playbook --syntax-check playbook.yml

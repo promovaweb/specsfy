@@ -55,7 +55,7 @@ com sua autorização.
 O agente confirma React 19+, Tailwind CSS v4, shadcn/ui com a CLI atual e a
 variante Base UI ou Radix já em uso. Projeto novo criado pelo shadcn/ui nasce
 em Base UI; para manter Radix, o comando é `npx shadcn@latest init -b radix`.
-Quando `INTERFACE.md` está ausente, usa `$specsfy-setup`. Em Laravel, usa o
+Quando `INTERFACE.md` está ausente, usa a skill `specsfy-setup`. Em Laravel, usa o
 frontend React existente e mantém Form Requests, policies e validação no
 servidor. Blade, Livewire ou Vue precisam de migração aprovada e registrada na
 spec antes de receber ReUI. Em Next.js, Astro e React com Vite, o framework
@@ -122,7 +122,7 @@ após falha, associa o erro ao campo e valida a entrada no servidor.
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
   --skill specsfy-specialist-ui-components \
-  --agent universal --copy --full-depth
+  --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 Use junto de Interface, React e Tailwind CSS para cobrir os requisitos da

@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-modeling
-description: "Modelar o domínio e os dados persistidos (modo domain: linguagem compartilhada, invariantes, eventos, aggregates e bounded contexts; modo data: entidades, relações, ciclos de vida e contratos persistentes). Use quando termos, regras ou ownership estiverem ambíguos, quando for necessário decidir se algo é entidade, value object, evento ou projeção, e antes de alterar tabelas, schemas, models ou migrations. Não crie documento de modelo paralelo à spec e ao código; para topologia de serviços, infraestrutura e contrato HTTP use `$specsfy-specialist-architecture`; para schema, índice e plano de query use `$specsfy-specialist-postgres`; para migrations e models Laravel use `$specsfy-specialist-laravel`."
+description: "Modelar o domínio e os dados persistidos (modo domain: linguagem compartilhada, invariantes, eventos, aggregates e bounded contexts; modo data: entidades, relações, ciclos de vida e contratos persistentes). Use quando termos, regras ou ownership estiverem ambíguos, quando for necessário decidir se algo é entidade, value object, evento ou projeção, e antes de alterar tabelas, schemas, models ou migrations. Não crie documento de modelo paralelo à spec e ao código; para topologia de serviços, infraestrutura e contrato HTTP use a skill `specsfy-specialist-architecture`; para schema, índice e plano de query use a skill `specsfy-specialist-postgres`; para migrations e models Laravel use a skill `specsfy-specialist-laravel`."
 ---
 
 # Modelagem
@@ -20,14 +20,14 @@ ciclos de vida e contratos persistentes, sem escolher tecnologia por suposição
 Não use para:
 
 - Decidir topologia de serviços, escolha de banco ou infraestrutura. Isso é
-  `$specsfy-specialist-architecture`; a modelagem informa essa escolha e não a
+  `specsfy-specialist-architecture`; a modelagem informa essa escolha e não a
   substitui.
 - Escolher índice, tipo de coluna do Postgres ou ler `EXPLAIN`. Use
-  `$specsfy-specialist-postgres`.
+  `specsfy-specialist-postgres`.
 - Escrever a migration Laravel, o model Eloquent ou o teste de persistência.
-  Use `$specsfy-specialist-laravel` com o modelo já definido aqui.
+  Use a skill `specsfy-specialist-laravel` com o modelo já definido aqui.
 - Definir rótulos, jornada e conteúdo da tela. Use
-  `$specsfy-specialist-interface`, que valida o vocabulário na jornada.
+  `specsfy-specialist-interface`, que valida o vocabulário na jornada.
 
 ## No Specsfy
 
@@ -48,14 +48,14 @@ Não use para:
    `.specsfy/RULES.md` e, por tratar dado persistido,
    `.specsfy/DATABASE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-modeling (domain|data)`. Sem indicação,
+   `Especialista: specsfy-specialist-modeling (domain|data)`. Sem indicação,
    escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
-5. Atualize `.specsfy/DATABASE.md` pela skill `$specsfy-setup` no modo
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
+5. Atualize `.specsfy/DATABASE.md` pela skill `specsfy-setup` no modo
    `database` quando couber à fase. Quando a fase trabalhar o modelo de dados
    na spec, registre entidades, invariantes e transições na seção 9.
 
@@ -103,7 +103,7 @@ Não use para:
    quando forem pertinentes.
 4. Comparar a proposta com os contratos e as consultas atuais.
 5. Atualizar a seção de dados da spec e encaminhar respostas confirmadas para o
-   modo `database` de `$specsfy-setup` e `.specsfy/DATABASE.md`.
+   modo `database` da skill `specsfy-setup` e `.specsfy/DATABASE.md`.
 6. Derivar cenários para criação, leitura, atualização, exclusão, autorização e
    dados inválidos.
 7. Exigir uma tarefa `[MIGRATION]` com arquivo versionado para qualquer mudança
@@ -186,23 +186,23 @@ precisa guardar quando o sistema atual não responder.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-architecture` decide onde colocar um boundary já definido
+- `specsfy-specialist-architecture` decide onde colocar um boundary já definido
   pelo domínio e expõe o vocabulário no contrato público.
-- `$specsfy-specialist-research` confere como um sistema externo define o mesmo
+- `specsfy-specialist-research` confere como um sistema externo define o mesmo
   conceito e testa suposições com protótipo descartável.
-- `$specsfy-specialist-laravel` escreve migrations, models e testes com o modelo
+- `specsfy-specialist-laravel` escreve migrations, models e testes com o modelo
   já validado.
-- `$specsfy-specialist-postgres` escolhe schema físico, índice e plano de query.
-- `$specsfy-specialist-interface` valida o vocabulário na jornada e nos rótulos
+- `specsfy-specialist-postgres` escolhe schema físico, índice e plano de query.
+- `specsfy-specialist-interface` valida o vocabulário na jornada e nos rótulos
   da tela.
-- `$specsfy-specialist-code-review` confere se o código preserva nomes,
+- `specsfy-specialist-code-review` confere se o código preserva nomes,
   invariantes e boundaries decididos aqui.
-- `$specsfy-specialist-git` preserva nomes e invariantes quando um conflito de
+- `specsfy-specialist-git` preserva nomes e invariantes quando um conflito de
   merge atinge o modelo.
-- `$specsfy-specialist-mysql` e `$specsfy-specialist-mongodb` materializam o
+- `specsfy-specialist-mysql` e `specsfy-specialist-mongodb` materializam o
   mesmo modelo em tabela relacional ou em documento, sem mudar entidades,
   relações e invariantes decididos aqui.
-- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` escrevem
+- `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` escrevem
   migrations só de avanço e models em Laravel for Go e Laravel for Rust com o
   modelo já definido aqui.
 

@@ -167,7 +167,7 @@ validação de integração estão em
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-n8n --agent universal --copy --full-depth
+  --skill specsfy-specialist-n8n --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Skills relacionadas

@@ -36,6 +36,6 @@ rg --files assets/components | rg 'pricing|comparison|toggle'
 ```
 
 Ler dois ou três candidatos, comparar estrutura e dependências e escolher a
-variante cuja intenção coincide com a composição definida pelo modo ui de `$specsfy-specialist-interface`.
+variante cuja intenção coincide com a composição definida pelo modo ui da skill `specsfy-specialist-interface`.
 Nomes usados no mapa de composição, como `ui-hero`, correspondem à família
 homônima desta tabela, como `assets/components/hero/`.

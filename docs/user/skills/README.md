@@ -24,7 +24,7 @@ O framework reúne nove skills base e duas de apoio.
 
 ## Nomes exibidos
 
-Os comandos técnicos continuam com o nome técnico, como `$specsfy-02-backlog`.
+Os comandos técnicos continuam com o nome técnico, como a skill `specsfy-02-backlog`.
 Na interface, as seis etapas centrais aparecem como `Specsfy - 01 - Inbox` até
 `Specsfy - 06 - Testar e implementar`. As skills adicionais usam `Specsfy - Nome`,
 enquanto as técnicas usam `Specsfy - Especialista - Nome`.

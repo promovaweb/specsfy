@@ -14,9 +14,9 @@ description: Projetar e operar Redis para cache, filas, sessões, rate limiting,
   Cluster/Sentinel ou política de memória em produção.
 - Não acionar para modelar o dado durável de origem: Redis é acelerador ou
   estrutura efêmera; a fonte de verdade e sua integridade pertencem a
-  `$specsfy-specialist-postgres` (ou ao banco relevante).
-- Combinar com `$specsfy-specialist-observability` para métricas e alertas
-  de cache em produção e com `$specsfy-specialist-laravel`/outro framework
+  `specsfy-specialist-postgres` (ou ao banco relevante).
+- Combinar com a skill `specsfy-specialist-observability` para métricas e alertas
+  de cache em produção e com a skill `specsfy-specialist-laravel`/outro framework
   quando o driver de cache/fila da aplicação for Redis.
 
 ## No Specsfy
@@ -34,14 +34,14 @@ description: Projetar e operar Redis para cache, filas, sessões, rate limiting,
      indicada. Só `specsfy-05-tasks` escreve a seção 14: aqui apenas se indica
      o que a tarefa deve prever, sem criar tarefa.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-redis`. Sem indicação, confirme pelo
+   `Especialista: specsfy-specialist-redis`. Sem indicação, confirme pelo
    "Quando usar" acima qual dado fica no Redis e qual é a fonte de verdade.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Registre chave, TTL, eviction e o comportamento com o Redis indisponível
    como decisão da seção 8, dizendo qual dado volta ao banco quando a chave
    expira ou o serviço cai.
@@ -137,20 +137,20 @@ description: Projetar e operar Redis para cache, filas, sessões, rate limiting,
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-observability` mede se Redis reduz o gargalo, verifica
+- `specsfy-specialist-observability` mede se Redis reduz o gargalo, verifica
   custo, cauda de latência e regressão sob carga e entrega as métricas e os
   alertas de cache em produção.
-- `$specsfy-specialist-postgres` quando Redis for cache derivado de dado
+- `specsfy-specialist-postgres` quando Redis for cache derivado de dado
   cuja fonte de verdade e integridade são do banco relacional.
-- `$specsfy-specialist-observability` para métricas, alertas e dashboards
+- `specsfy-specialist-observability` para métricas, alertas e dashboards
   de cache em produção.
-- `$specsfy-specialist-laravel` quando o cliente for o driver de cache/
+- `specsfy-specialist-laravel` quando o cliente for o driver de cache/
   fila/sessão do framework.
-- `$specsfy-specialist-docker` para empacotar e operar Redis/Sentinel/Cluster,
+- `specsfy-specialist-docker` para empacotar e operar Redis/Sentinel/Cluster,
   inclusive no cluster de produção.
-- `$specsfy-specialist-mysql` e `$specsfy-specialist-mongodb` guardam a fonte
+- `specsfy-specialist-mysql` e `specsfy-specialist-mongodb` guardam a fonte
   de verdade que o cache e a fila nunca substituem.
-- `$specsfy-specialist-n8n` quando o Redis for o broker do queue mode: aqui se
+- `specsfy-specialist-n8n` quando o Redis for o broker do queue mode: aqui se
   define chave, TTL e eviction; lá se decide a topologia da fila.
 
 Leia [references/standards.md](references/standards.md) para estruturas de

@@ -210,7 +210,7 @@ ignorados. Sem itens de tarefa, o percentual vem dos três gates.
 Itens como `PREP` ou `VERIFY` fora de uma tarefa aparecem com o número da
 linha. No JSON, consulte `orphan_checklist_lines` por spec e
 `orphan_checklist_items` no resumo. Para corrigir, peça a
-`$specsfy-update-spec` que confira as linhas indicadas: texto que repete uma
+`specsfy-update-spec` que confira as linhas indicadas: texto que repete uma
 tarefa concluída vira anotação sem checkbox, e trabalho ainda necessário
 volta ao planejamento da spec.
 
@@ -223,8 +223,8 @@ O agente usa formatos fixos para que você acompanhe o fluxo:
 
 ```text
 Pendência detectada: <descrição> — ação: resolvendo nesta etapa
-Transição automática: $<origem> → $<destino> — motivo: <motivo> — resultado esperado: <resultado>
-Retomada automática: $<destino> → $<origem> — pendência resolvida: <resultado>
+Transição automática: <origem> → <destino> — motivo: <motivo> — resultado esperado: <resultado>
+Retomada automática: <destino> → <origem> — pendência resolvida: <resultado>
 ```
 
 Uma transição não autoriza sozinha ações destrutivas, publicação, deploy ou

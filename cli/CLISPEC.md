@@ -210,7 +210,7 @@ aberto segue na versão que carregou até ser reaberto.
 | `tui.theme` | `enum` (`terminal`, `night`, `day`) | `terminal` | TUI palette. `terminal` (default) inherits the terminal theme colors; `night` and `day` are the fixed Specsfy brand palettes. |
 | `tui.watchInterval` | `number` | `0.75` | Seconds between checks for changed spec files in the TUI and in progress --watch. |
 | `catalog.repository` | `string` | `https://github.com/promovaweb/specsfy` | Git repository the framework skills are installed from. |
-| `skills.agents` | `string` | `universal` | Comma-separated agent targets passed to npx skills add (universal, claude-code, codex, opencode). |
+| `skills.agents` | `string` | `claude-code,codex,antigravity-cli,opencode` | Comma-separated agent targets passed to npx skills add; universal is always added (claude-code, codex, antigravity-cli, opencode). |
 | `update.check` | `boolean` | `true` | Check once a day for a newer Specsfy release and mention it in the TUI and in doctor. |
 | `gate.timeoutSeconds` | `number` | `300` | Time limit for each check run by verify. |
 | `telemetry.enabled` | `boolean` | `false` | Reserved for derived projects. The skeleton sends nothing. |
@@ -249,6 +249,7 @@ aberto segue na versão que carregou até ser reaberto.
 | 0022 | Aviso de versão instalada na TUI | done |
 | 0023 | Especialistas na spec | done |
 | 0024 | Ajustes do segundo ensaio | done |
+| 0025 | Skills compatíveis com Claude Code, Codex e Antigravity | done |
 
 ## Notes
 
@@ -298,3 +299,4 @@ aberto segue na versão que carregou até ser reaberto.
 - 2026-11-20: spec 0022 (Aviso de versão instalada na TUI) closed.
 - 2026-11-20: spec 0023 (Especialistas na spec) closed.
 - 2026-11-20: spec 0024 (Ajustes do segundo ensaio) closed.
+- 2026-12-05: spec 0025 (Skills compatíveis com Claude Code, Codex e Antigravity) closed.

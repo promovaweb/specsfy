@@ -7,7 +7,7 @@ perguntas e sem transformá-lo em compromisso de entrega.
 ## Capturar
 
 ```text
-Use $specsfy-01-inbox para guardar esta entrada:
+Use a skill specsfy-01-inbox para guardar esta entrada:
 quero permitir que a pessoa continue um formulário em outro dispositivo.
 ```
 
@@ -40,7 +40,7 @@ inventada.
 
 Quando o texto indicar que o sistema precisa guardar, consultar, compartilhar
 ou apagar informações, a Inbox registra o sinal sem perguntar. No backlog,
-`$specsfy-setup`, no modo `data-discovery`, conversa sobre essas informações
+`specsfy-setup`, no modo `data-discovery`, conversa sobre essas informações
 antes de o item ser considerado pronto.
 
 O texto será versionado no Git, por isso a captura não deve incluir senhas,
@@ -59,7 +59,7 @@ captura sem perguntas → backlog refinável → spec normativa
 - `specs/<estado>/<NNNN>-<slug>/spec.md` governa comportamento e entrega.
 
 Uma captura pode permanecer na Inbox pelo tempo que for preciso. Quando quiser
-avançar, use `$specsfy-02-backlog` com o caminho do arquivo.
+avançar, use a skill `specsfy-02-backlog` com o caminho do arquivo.
 
 ## Quando a captura sai da Inbox
 
@@ -67,7 +67,7 @@ Virar backlog ou spec em Draft não retira a captura da fila ativa: enquanto
 qualquer parte da solicitação estiver sem definição aprovada, ela continua em
 `specs/inbox/`. A leitura da pasta mostra o que ainda precisa de tratamento.
 
-A saída acontece em um único momento: quando `$specsfy-04-validate` aprova o
+A saída acontece em um único momento: quando a skill `specsfy-04-validate` aprova o
 Definition Gate de uma spec e confirma que essa spec, sozinha ou com outras já
 aprovadas, cobre a solicitação inteira. A validação então executa:
 
@@ -107,7 +107,7 @@ encaminhar.
 
 ## Sessões de descoberta do MVP
 
-O modo `mvp` de `$specsfy-milestones` pode usar Inboxes para capturar respostas
+O modo `mvp` da skill `specsfy-milestones` pode usar Inboxes para capturar respostas
 novas durante a conversa. Isso não se aplica à importação de `MVP.md`: nela a
 skill cria `M01` e seleciona somente requisitos de desenvolvimento para gerar
 backlog e spec Draft diretamente. Os temas de negócio e produto permanecem no

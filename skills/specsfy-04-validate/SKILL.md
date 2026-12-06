@@ -13,7 +13,7 @@ da verdade.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -35,18 +35,18 @@ desta skill é qual spec validar quando houver várias e nenhum slug informado.
   os campos de `Status` e gates refletem esse resultado;
 - em `READY`, a spec foi movida com `specsfy specs transition <id> defined`,
   equivalente a `specsfy specs transition <id> defined`, as capturas esgotadas
-  saíram da fila e `$specsfy-05-tasks` foi carregada.
+  saíram da fila e `specsfy-05-tasks` foi carregada.
 
 ## Orquestrar a conversa
 
 Ao concluir esta etapa ou detectar trabalho de outra etapa, anuncie
 `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e resolva-a
 quando pertencer ao próprio escopo. Quando houver troca de responsabilidade,
-anuncie `Transição automática: $specsfy-04-validate → $<destino> — motivo:
+anuncie `Transição automática: specsfy-04-validate → <destino> — motivo:
 <motivo> — resultado esperado: <resultado>` e carregue imediatamente a skill de
 destino, sem pedir confirmação nem repetir o comando. Continue na mesma
 conversa. Depois de uma correção necessária a esta etapa, anuncie `Retomada
-automática: $<destino> → $specsfy-04-validate — pendência resolvida:
+automática: <destino> → specsfy-04-validate — pendência resolvida:
 <resultado>` e retome-a imediatamente. Reavalie o estado após cada handoff para
 evitar ciclos. Não peça confirmação para o handoff; ações sensíveis continuam
 exigindo autorização específica.
@@ -90,7 +90,7 @@ sequenciais.
    visível e o destino na própria seção, ou a justificativa de acesso direto.
    Em `Contrato CRUD`, o Definition Gate confere uma entrada por operação
    declarada, com seu controle de interface e a **reserva** do ID da tarefa.
-   No planejamento, `$specsfy-05-tasks` materializa cada ID reservado como
+   No planejamento, `specsfy-05-tasks` materializa cada ID reservado como
    tarefa `[CODE]` na seção 14 e confere se ela implementa o controle e a
    operação. Com tarefas presentes, o validador também resolve os vínculos.
    Para cada tela web criada ou alterada no escopo em revisão, abra o ViewSpec
@@ -99,7 +99,7 @@ sequenciais.
    válido e resultado sem erro. Cobre os vínculos ao revisar a definição ou
    reabri-la por mudança de tela.
    Se faltar uma decisão sobre a interface, registre `BLOCKER` e volte para
-   `$specsfy-02-backlog`.
+   `specsfy-02-backlog`.
 7. Compare research, requisitos, BDD, plano técnico, modelo de dados,
    contratos, TDD, matriz e tarefas. Confirme no mínimo três `AC` distintos
    para a feature inteira e para cada `US`, `FR` e `NFR`.
@@ -144,13 +144,13 @@ Retorne exatamente um resultado:
 Inclua contagens, cobertura mínima `US/FR/NFR ↔ 3 ACs`, os três achados mais
 importantes e a transição automática correspondente:
 
-- `READY` → `$specsfy-05-tasks` para planejar a seção 14.
-- `NOT READY` com decisão faltando → `$specsfy-02-backlog`. O refinamento do
+- `READY` → `specsfy-05-tasks` para planejar a seção 14.
+- `NOT READY` com decisão faltando → `specsfy-02-backlog`. O refinamento do
   backlog executa seu ciclo completo, e esta validação só é retomada depois de
   fechar as lacunas ou registrar a saída explícita `avançar`. Após essa saída,
   registre `NOT READY` e não reabra o mesmo ciclo nesta retomada.
-- `NOT READY` com correção já decidida → `$specsfy-update-spec` para uma spec
-  anteriormente aprovada ou `$specsfy-03-specify` para a definição inicial.
+- `NOT READY` com correção já decidida → `specsfy-update-spec` para uma spec
+  anteriormente aprovada ou `specsfy-03-specify` para a definição inicial.
 
 Anuncie o motivo. Registre o resultado e, em `READY`, conclua a transição e
 o gate estrito antes de carregar a próxima skill.
@@ -195,7 +195,7 @@ captura e não apague capturas, porque o histórico serve à busca de duplicatas
 ### Aceite final em `review`
 
 Use a mesma análise para o aceite final. Antes de concluir, chame
-`$specsfy-interviewer` quando uma resposta puder mudar a entrega ou o Effort.
+`specsfy-interviewer` quando uma resposta puder mudar a entrega ou o Effort.
 Com Delivery Gate passado, `Status: Complete` e a DoD comprovada, execute
 `specsfy specs transition <id> completed`, equivalente a
 `specsfy specs transition <id> completed`.

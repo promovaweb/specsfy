@@ -15,7 +15,7 @@ oficiais: `docs/user/` e `docs/develop/`.
 
 ## Como usar
 
-Acione `$specsfy-monorepo-documentator` somente na raiz de
+Acione a skill `specsfy-monorepo-documentator` somente na raiz de
 [`promovaweb/specsfy`](https://github.com/promovaweb/specsfy). A skill confirma
 o remoto e a raiz Git única antes de coletar evidências:
 
@@ -141,7 +141,7 @@ e não integra o catálogo instalado em consumidores. A skill
 [`specsfy-documentator`](../../skills/specsfy-documentator/) reconstrói
 `<projeto>/docs/` de uma aplicação consumidora.
 
-`$specsfy-release-cli` também é local ao módulo
+`specsfy-release-cli` também é local ao módulo
 [`cli/`](../../cli/), em
 [`cli/.agents/skills/specsfy-release-cli/`](../../cli/.agents/skills/specsfy-release-cli/).
 Ela versiona os artefatos em `cli/`,

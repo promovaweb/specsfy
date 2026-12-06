@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-n8n
-description: Construir, hospedar e integrar automações n8n com workflow legível, operação recuperável e contrato de webhook explícito. Use no modo workflows para nó, item, expressão, credencial, tratamento de erro, retry, sub-workflow e fila de trabalho; no modo self-hosting para Docker e Compose, variável de ambiente, banco Postgres, queue mode com Redis, webhook atrás de proxy reverso, backup e atualização de versão; no modo integration para API pública do n8n, webhook como contrato, chave de API, idempotência e versionamento de workflow. Não use para release e deploy da aplicação que chama o n8n (`$specsfy-specialist-delivery`), para a operação do Postgres e do Redis (`$specsfy-specialist-postgres` e `$specsfy-specialist-redis`) nem para o host Debian e o proxy (`$specsfy-specialist-server`).
+description: Construir, hospedar e integrar automações n8n com workflow legível, operação recuperável e contrato de webhook explícito. Use no modo workflows para nó, item, expressão, credencial, tratamento de erro, retry, sub-workflow e fila de trabalho; no modo self-hosting para Docker e Compose, variável de ambiente, banco Postgres, queue mode com Redis, webhook atrás de proxy reverso, backup e atualização de versão; no modo integration para API pública do n8n, webhook como contrato, chave de API, idempotência e versionamento de workflow. Não use para release e deploy da aplicação que chama o n8n (`specsfy-specialist-delivery`), para a operação do Postgres e do Redis (`specsfy-specialist-postgres` e `specsfy-specialist-redis`) nem para o host Debian e o proxy (`specsfy-specialist-server`).
 ---
 
 # n8n
@@ -21,18 +21,18 @@ versionamento do workflow.
 Não use para:
 
 - Release, versionamento de imagem e rollout da aplicação ao redor do n8n. Use
-  `$specsfy-specialist-delivery`.
+  `specsfy-specialist-delivery`.
 - Configuração interna do Postgres e do Redis usados pelo n8n. Use
-  `$specsfy-specialist-postgres` e `$specsfy-specialist-redis`; aqui se decide
+  `specsfy-specialist-postgres` e `specsfy-specialist-redis`; aqui se decide
   qual instância o n8n consome e com que parâmetro.
 - Host Debian, systemd, firewall e proxy reverso do servidor. Use
-  `$specsfy-specialist-server`.
+  `specsfy-specialist-server`.
 - Credencial de terceiro, autorização de usuário final e segredo da aplicação.
-  Use `$specsfy-specialist-application-security`.
+  Use a skill `specsfy-specialist-application-security`.
 
-Combine com `$specsfy-specialist-docker` quando a implantação for Compose ou
-Swarm, com `$specsfy-specialist-observability` quando o sinal do n8n entrar no
-SLO e com `$specsfy-specialist-git` quando o workflow exportado for versionado no
+Combine com a skill `specsfy-specialist-docker` quando a implantação for Compose ou
+Swarm, com a skill `specsfy-specialist-observability` quando o sinal do n8n entrar no
+SLO e com a skill `specsfy-specialist-git` quando o workflow exportado for versionado no
 repositório.
 
 ## No Specsfy
@@ -52,7 +52,7 @@ repositório.
    a subseção `#### Especialistas` em `### 8. Plano técnico` e a seção em
    elaboração. Consulte `.specsfy/STACK.md`, `.specsfy/RULES.md` e
    `.specsfy/DATABASE.md` quando o modo tocar banco. Siga o modo indicado:
-   `Especialista: $specsfy-specialist-n8n (workflows)`, `(self-hosting)` ou
+   `Especialista: specsfy-specialist-n8n (workflows)`, `(self-hosting)` ou
    `(integration)`. Sem indicação, confirme versão, modo de execução e objetivo.
 3. Entregue conclusão, lacunas e evidências à fase chamadora. A fase dona
    registra a saída na spec ou no item de backlog. O especialista preserva
@@ -188,23 +188,23 @@ repositório.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-docker` cuida da imagem, do Compose e da stack que
+- `specsfy-specialist-docker` cuida da imagem, do Compose e da stack que
   executam o n8n; aqui se decide configuração, banco e fila.
-- `$specsfy-specialist-postgres` opera o banco que guarda workflow, execução e
+- `specsfy-specialist-postgres` opera o banco que guarda workflow, execução e
   credencial; este especialista define o que o n8n grava e como poda.
-- `$specsfy-specialist-redis` opera o broker do queue mode; aqui se decide
+- `specsfy-specialist-redis` opera o broker do queue mode; aqui se decide
   topologia de fila e concorrência.
-- `$specsfy-specialist-server` define o host, o proxy reverso e a rede que expõem
+- `specsfy-specialist-server` define o host, o proxy reverso e a rede que expõem
   o webhook.
-- `$specsfy-specialist-cloudflare` define DNS, TLS e Tunnel que publicam a URL do
+- `specsfy-specialist-cloudflare` define DNS, TLS e Tunnel que publicam a URL do
   webhook; a configuração da instância e do workflow continua aqui.
-- `$specsfy-specialist-delivery` coordena release da aplicação que integra com o
+- `specsfy-specialist-delivery` coordena release da aplicação que integra com o
   n8n; este especialista entrega o contrato e a versão do workflow.
-- `$specsfy-specialist-application-security` define ameaça e autorização;
+- `specsfy-specialist-application-security` define ameaça e autorização;
   credencial, chave de API e webhook autenticado materializam a decisão.
-- `$specsfy-specialist-observability` define métrica, log e alerta; aqui se
+- `specsfy-specialist-observability` define métrica, log e alerta; aqui se
   garante que execução com erro gera sinal utilizável.
-- `$specsfy-specialist-git` define branch e revisão do workflow exportado; o
+- `specsfy-specialist-git` define branch e revisão do workflow exportado; o
   formato do JSON e a promoção entre ambientes ficam aqui.
 
 Leia [references/standards.md](references/standards.md) para o índice dos modos,

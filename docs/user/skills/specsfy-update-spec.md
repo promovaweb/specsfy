@@ -17,7 +17,7 @@ e gates já registrados.
 ## Como descrever a tarefa
 
 ```text
-Use $specsfy-update-spec para adicionar expiração de 30 minutos à
+Use a skill specsfy-update-spec para adicionar expiração de 30 minutos à
 specs/<estado>/0004-recuperar-senha/spec.md.
 ```
 

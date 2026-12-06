@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-observability
-description: "Projetar e revisar logs, métricas, traces, correlação, SLOs, alertas e dashboards (modo signals) e diagnosticar performance com orçamento, medição, profiling, teste de carga, Web Vitals e regressão (modo performance). Use quando a tarefa envolve instrumentação, incidente, telemetria, SLI/SLO, alerta, dashboard, lentidão, throughput, uso de recursos, bundle ou capacidade. Não confunda volume de logs com observabilidade; para isolar a causa de uma falha funcional use `$specsfy-specialist-debugging`; para contrato HTTP, arquitetura e atributos de qualidade use `$specsfy-specialist-architecture`; para cache, índice e query use `$specsfy-specialist-postgres` ou `$specsfy-specialist-redis`."
+description: "Projetar e revisar logs, métricas, traces, correlação, SLOs, alertas e dashboards (modo signals) e diagnosticar performance com orçamento, medição, profiling, teste de carga, Web Vitals e regressão (modo performance). Use quando a tarefa envolve instrumentação, incidente, telemetria, SLI/SLO, alerta, dashboard, lentidão, throughput, uso de recursos, bundle ou capacidade. Não confunda volume de logs com observabilidade; para isolar a causa de uma falha funcional use a skill `specsfy-specialist-debugging`; para contrato HTTP, arquitetura e atributos de qualidade use a skill `specsfy-specialist-architecture`; para cache, índice e query use a skill `specsfy-specialist-postgres` ou `specsfy-specialist-redis`."
 ---
 
 # Observabilidade
@@ -23,11 +23,11 @@ Não use para:
 - Diagnosticar a causa raiz de uma latência já detectada no modo signals: siga
   no modo performance, que faz profiling e otimização.
 - Isolar uma falha funcional que aparece sob carga. Use
-  `$specsfy-specialist-debugging`; o defeito não é oportunidade de otimização.
+  `specsfy-specialist-debugging`; o defeito não é oportunidade de otimização.
 - Decidir boundary de serviço, contrato HTTP ou atributo de qualidade
-  estrutural. Use `$specsfy-specialist-architecture`.
+  estrutural. Use a skill `specsfy-specialist-architecture`.
 - Coletar inventário de host, serviços e disco. Use
-  `$specsfy-specialist-server` quando ele estiver disponível; aqui o foco é o
+  `specsfy-specialist-server` quando ele estiver disponível; aqui o foco é o
   sinal que explica o comportamento do serviço.
 
 ## No Specsfy
@@ -43,14 +43,14 @@ Não use para:
      `specsfy-05-tasks` escreve a seção 14, então apenas indique o que a tarefa
      deve prever; em `specsfy-06-implement`, siga a tarefa indicada.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-observability (signals|performance)`.
+   `Especialista: specsfy-specialist-observability (signals|performance)`.
    Sem indicação, escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Escreva SLI, SLO e alerta como NFR mensurável em `### 7. Requisitos` e a
    instrumentação na seção 8; o baseline medido entra em `### 12. Plano de
    testes e rastreabilidade` como verificação do requisito.
@@ -196,24 +196,24 @@ Não use para:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-architecture` define o boundary, o contrato HTTP e o
+- `specsfy-specialist-architecture` define o boundary, o contrato HTTP e o
   atributo de qualidade mensurável que este especialista mede.
-- `$specsfy-specialist-laravel` define o runtime Octane, as filas, o scheduler e
+- `specsfy-specialist-laravel` define o runtime Octane, as filas, o scheduler e
   o cache que produzem os sinais do modo app.
-- `$specsfy-specialist-debugging` consome os sinais para isolar causa e pede
+- `specsfy-specialist-debugging` consome os sinais para isolar causa e pede
   instrumentação adicional quando a comprovação é insuficiente.
-- `$specsfy-specialist-docker` expõe runtime, service e node signals; esta
+- `specsfy-specialist-docker` expõe runtime, service e node signals; esta
   skill define correlação e escolha.
-- `$specsfy-specialist-postgres` e `$specsfy-specialist-redis` produzem sinais
+- `specsfy-specialist-postgres` e `specsfy-specialist-redis` produzem sinais
   de dados e cache com cardinalidade e retenção controladas aqui.
-- `$specsfy-specialist-nextjs` aplica budgets e correções no framework depois
+- `specsfy-specialist-nextjs` aplica budgets e correções no framework depois
   que a medição localiza o gargalo.
-- `$specsfy-specialist-application-security` define quais eventos de segurança
+- `specsfy-specialist-application-security` define quais eventos de segurança
   entram ou ficam fora da telemetria.
-- `$specsfy-specialist-delivery` usa o sinal de saúde definido aqui para
+- `specsfy-specialist-delivery` usa o sinal de saúde definido aqui para
   continuar, pausar ou reverter um rollout.
-- `$specsfy-specialist-mysql`, `$specsfy-specialist-mongodb`,
-  `$specsfy-specialist-n8n` e `$specsfy-specialist-cloudflare` entregam os
+- `specsfy-specialist-mysql`, `specsfy-specialist-mongodb`,
+  `specsfy-specialist-n8n` e `specsfy-specialist-cloudflare` entregam os
   sinais de dados, execução e borda que este especialista transforma em SLO,
   alerta e dashboard.
 

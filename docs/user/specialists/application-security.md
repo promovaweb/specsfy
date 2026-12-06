@@ -78,7 +78,7 @@ Entrega. Este guia trata da aplicação e das informações que ela guarda.
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
   --skill specsfy-specialist-application-security \
-  --agent universal --copy --full-depth
+  --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

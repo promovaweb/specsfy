@@ -2,6 +2,30 @@
 
 Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
 
+## [Unreleased]
+
+### Alterado
+
+- As skills, os especialistas, os templates, o `Spec.md`, as mensagens da TUI
+  e a documentação citam outra skill pelo nome entre crases ("use a skill
+  `specsfy-03-specify`"), sem a menção `$specsfy-*`, que só o Codex
+  entende. O `agents/openai.yaml` continua com `$<nome>` (spec 0025).
+- O padrão de `skills.agents` passa a ser
+  `claude-code,codex,antigravity-cli,opencode`. O `install`, o `update` e o
+  `skills install` entregam as skills ao Claude Code (`.claude/skills/`), ao
+  Codex, ao Antigravity CLI e ao OpenCode (`.agents/skills/`). A reversão de
+  uma instalação que falhou restaura as duas pastas.
+- As anotações gravadas na spec usam o nome puro:
+  `Especialista: specsfy-specialist-<nome> (<modo>)` e
+  `Transição automática: <origem> → <destino>`. Os leitores do CLI e o
+  `validate_interface_tasks.mjs` aceitam também a forma antiga com `# Changelog
+
+Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
+
+.
+- Todo `npx skills add` documentado leva
+  `--agent claude-code --agent codex --agent antigravity-cli --agent opencode`.
+
 ## [0.42.2] - 2026-12-03
 
 ### Corrigido

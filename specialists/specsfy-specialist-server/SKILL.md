@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-server
-description: Administrar servidores Debian e a automação deles com os modos debian (APT, systemd, journald, SSH, nftables, sysctl, storage, usuários e Docker Engine), ansible (inventário, roles idempotentes, Vault e preflight) e report (relatório somente leitura por host com Ansible, Docker, Swarm e disco). Use para instalar, proteger, atualizar ou diagnosticar o host, para playbooks e roles ou para um relatório de servidor; não use para release e SEMVER (`$specsfy-specialist-delivery`), para imagem, Compose e Swarm (`$specsfy-specialist-docker`), para SLO e alerta (`$specsfy-specialist-observability`) nem para causa raiz de um erro (`$specsfy-specialist-debugging`).
+description: Administrar servidores Debian e a automação deles com os modos debian (APT, systemd, journald, SSH, nftables, sysctl, storage, usuários e Docker Engine), ansible (inventário, roles idempotentes, Vault e preflight) e report (relatório somente leitura por host com Ansible, Docker, Swarm e disco). Use para instalar, proteger, atualizar ou diagnosticar o host, para playbooks e roles ou para um relatório de servidor; não use para release e SEMVER (`specsfy-specialist-delivery`), para imagem, Compose e Swarm (`specsfy-specialist-docker`), para SLO e alerta (`specsfy-specialist-observability`) nem para causa raiz de um erro (`specsfy-specialist-debugging`).
 ---
 
 # Servidores
@@ -21,14 +21,14 @@ alterar.
 Não use para:
 
 - Coordenar release, deploy, `SEMVER` ou a senha do Vault. Use
-  `$specsfy-specialist-delivery`, que aciona este especialista na ordem da
+  `specsfy-specialist-delivery`, que aciona este especialista na ordem da
   entrega.
 - Governar imagem, Compose ou a topologia do Swarm. Use
-  `$specsfy-specialist-docker`.
+  `specsfy-specialist-docker`.
 - Transformar achados recorrentes em SLO, alerta ou dashboard. Use
-  `$specsfy-specialist-observability`.
+  `specsfy-specialist-observability`.
 - Investigar a causa raiz de um erro apontado no relatório. Use
-  `$specsfy-specialist-debugging`.
+  `specsfy-specialist-debugging`.
 
 ## No Specsfy
 
@@ -48,7 +48,7 @@ Não use para:
    Leia também `.specsfy/STACK.md` e `.specsfy/RULES.md`. Abrir
    `.specsfy/DATABASE.md` quando o host hospedar banco ou storage do serviço.
 2. Seguir o modo indicado na spec ou na tarefa
-   (`Especialista: $specsfy-specialist-server (debian)`, `(ansible)` ou
+   (`Especialista: specsfy-specialist-server (debian)`, `(ansible)` ou
    `(report)`); sem indicação, escolher pelo "Quando usar".
 3. Devolver as conclusões e dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
@@ -74,7 +74,7 @@ Não use para:
 4. Separar leitura de escrita. No modo report nenhuma task altera estado; nos
    modos debian e ansible, confirmar janela de manutenção, acesso de recuperação
    e escopo de hosts antes de tocar em produção.
-5. Em release ou deploy completo, atuar sob `$specsfy-specialist-delivery` e
+5. Em release ou deploy completo, atuar sob a skill `specsfy-specialist-delivery` e
    usar o `SEMVER`, a imagem e os manifests que ele preparou.
 6. Executar o modo escolhido e comprovar o resultado com a seção Validação.
 
@@ -276,17 +276,17 @@ No modo report:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-delivery` coordena release, deploy, `SEMVER` e Vault;
+- `specsfy-specialist-delivery` coordena release, deploy, `SEMVER` e Vault;
   este especialista prepara o host e a automação que a entrega consome.
-- `$specsfy-specialist-docker` governa imagem, Compose e Swarm; este
+- `specsfy-specialist-docker` governa imagem, Compose e Swarm; este
   especialista cuida do daemon, kernel, disco e serviço Docker do host.
-- `$specsfy-specialist-observability` transforma achados recorrentes do
+- `specsfy-specialist-observability` transforma achados recorrentes do
   relatório em SLO, alerta e dashboard.
-- `$specsfy-specialist-debugging` investiga a causa raiz de um erro apontado no
+- `specsfy-specialist-debugging` investiga a causa raiz de um erro apontado no
   relatório; este especialista para no achado comprovado.
-- `$specsfy-specialist-application-security` revisa a gestão de segredos do
+- `specsfy-specialist-application-security` revisa a gestão de segredos do
   vault, o acesso SSH e a exposição de portas que este especialista configura.
-- `$specsfy-specialist-cloudflare` e `$specsfy-specialist-n8n` publicam o que
+- `specsfy-specialist-cloudflare` e `specsfy-specialist-n8n` publicam o que
   este especialista expõe; a borda e o webhook continuam com eles.
 
 Leia [references/standards.md](references/standards.md) para os padrões comuns,

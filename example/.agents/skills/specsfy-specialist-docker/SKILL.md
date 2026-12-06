@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-docker
-description: Criar, revisar e operar imagens Docker, ambientes Compose e stacks Docker Swarm com builds reproduzíveis, segurança, saúde, rollout e recuperação. Use no modo compose para Dockerfile, BuildKit, Compose de desenvolvimento e CI, registry, política de tag e container que não builda, não sobe ou não responde ao healthcheck; use no modo swarm para docker swarm init/join, docker stack deploy, topologia de managers e workers, redes overlay, secrets, configs, update_config, rollback e recuperação de quorum; use no modo proxy para Traefik v3 no Compose e no Swarm, roteamento HTTP, middlewares, TLS com ACME e dashboard protegido. Não use para coordenar release ou deploy com SEMVER e Vault (`$specsfy-specialist-delivery`), para o host Debian e o Docker Engine (`$specsfy-specialist-server`), para supply chain e CVE de dependência (`$specsfy-specialist-application-security`) nem para escolher os sinais que autorizam o rollout (`$specsfy-specialist-observability`).
+description: Criar, revisar e operar imagens Docker, ambientes Compose e stacks Docker Swarm com builds reproduzíveis, segurança, saúde, rollout e recuperação. Use no modo compose para Dockerfile, BuildKit, Compose de desenvolvimento e CI, registry, política de tag e container que não builda, não sobe ou não responde ao healthcheck; use no modo swarm para docker swarm init/join, docker stack deploy, topologia de managers e workers, redes overlay, secrets, configs, update_config, rollback e recuperação de quorum; use no modo proxy para Traefik v3 no Compose e no Swarm, roteamento HTTP, middlewares, TLS com ACME e dashboard protegido. Não use para coordenar release ou deploy com SEMVER e Vault (`specsfy-specialist-delivery`), para o host Debian e o Docker Engine (`specsfy-specialist-server`), para supply chain e CVE de dependência (`specsfy-specialist-application-security`) nem para escolher os sinais que autorizam o rollout (`specsfy-specialist-observability`).
 ---
 
 # Docker
@@ -23,14 +23,14 @@ redes, secrets e rollout entre nós. O modo proxy configura a entrada HTTP e HTT
 Não use para:
 
 - Coordenar release e deploy completos, cadastrar servidor, preparar `SEMVER` ou
-  tratar a senha do Vault. Use `$specsfy-specialist-delivery`, que aciona este
+  tratar a senha do Vault. Use a skill `specsfy-specialist-delivery`, que aciona este
   especialista na ordem da entrega.
 - Kernel, filesystem, systemd, APT, nftables e Docker Engine do host. Use
-  `$specsfy-specialist-server`.
+  `specsfy-specialist-server`.
 - SBOM, proveniência e CVE de dependência além do container. Use
-  `$specsfy-specialist-application-security`.
+  `specsfy-specialist-application-security`.
 - Elegar os sinais de saúde, SLO ou alerta que continuam, pausam ou revertem um
-  rollout. Use `$specsfy-specialist-observability`.
+  rollout. Use a skill `specsfy-specialist-observability`.
 
 ## No Specsfy
 
@@ -49,7 +49,7 @@ escreve e a conclusão volta para a spec.
      `specsfy-05-tasks` escreve a seção 14, então apenas indicar o que a tarefa
      deve prever; em `specsfy-06-implement`, seguir a tarefa indicada.
 2. Seguir o modo indicado na spec ou na tarefa
-   (`Especialista: $specsfy-specialist-docker (compose)`, `(swarm)` ou `(proxy)`);
+   (`Especialista: specsfy-specialist-docker (compose)`, `(swarm)` ou `(proxy)`);
    sem indicação, escolher pelo "Quando usar".
 3. Devolver as conclusões para a seção da spec ou para a tarefa que a fase está
    escrevendo, nunca em arquivo paralelo. Se faltar informação, registrar como
@@ -72,7 +72,7 @@ escreve e a conclusão volta para a spec.
    (topologia e serviços em cluster) ou proxy (entrada HTTP/HTTPS). `docker stack
    deploy` usa o formato Compose v3 legado, ignora `build` e não implementa
    recursos da especificação atual, como `profiles` e `depends_on.condition`.
-4. Em release ou deploy, executar sob `$specsfy-specialist-delivery`, usar a
+4. Em release ou deploy, executar sob a skill `specsfy-specialist-delivery`, usar a
    versão que ele preparou, gerar a referência com `docker-tag` e recusá-la
    quando `verify-docker-tag` apontar diferença.
 5. Executar o modo escolhido e validar com as comprovações da seção Validação
@@ -156,7 +156,7 @@ No modo compose:
 
 No modo swarm:
 
-- Em deploy coordenado por `$specsfy-specialist-delivery`, usar Cloudflare
+- Em deploy coordenado pela skill `specsfy-specialist-delivery`, usar Cloudflare
   Tunnel como entrada pública padrão, com `cloudflared` e a aplicação na mesma
   rede overlay e sem publicar a porta do Laravel no host. Aceitar outro proxy
   só quando a pessoa pedir a troca de forma explícita. (regra da casa)
@@ -243,20 +243,20 @@ No modo proxy:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-delivery` coordena release, SEMVER, Vault e a ordem da
+- `specsfy-specialist-delivery` coordena release, SEMVER, Vault e a ordem da
   entrega; este especialista cuida da imagem, do Compose, do Swarm e do Traefik.
-- `$specsfy-specialist-server` define o estado Debian do host, incluindo o
+- `specsfy-specialist-server` define o estado Debian do host, incluindo o
   serviço do Docker Engine que executa a imagem e os nodes do cluster.
-- `$specsfy-specialist-application-security` revisa supply chain, SBOM,
+- `specsfy-specialist-application-security` revisa supply chain, SBOM,
   proveniência e CVE de dependência além do container.
-- `$specsfy-specialist-observability` escolhe os sinais de saúde, erro e
+- `specsfy-specialist-observability` escolhe os sinais de saúde, erro e
   latência que decidem continuar, pausar ou reverter o rollout.
-- `$specsfy-specialist-postgres`, `$specsfy-specialist-redis` e
-  `$specsfy-specialist-supabase` definem configuração, persistência e backup
+- `specsfy-specialist-postgres`, `specsfy-specialist-redis` e
+  `specsfy-specialist-supabase` definem configuração, persistência e backup
   dos serviços de dados que rodam em container; este especialista cuida da
   imagem, dos volumes e da rede.
-- `$specsfy-specialist-mysql`, `$specsfy-specialist-mongodb`,
-  `$specsfy-specialist-n8n` e `$specsfy-specialist-cloudflare` recebem a
+- `specsfy-specialist-mysql`, `specsfy-specialist-mongodb`,
+  `specsfy-specialist-n8n` e `specsfy-specialist-cloudflare` recebem a
   imagem, o volume e a rede definidos aqui; a configuração de cada serviço
   continua com eles.
 

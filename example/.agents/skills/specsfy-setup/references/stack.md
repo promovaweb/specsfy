@@ -5,9 +5,9 @@ projeto, a responsabilidade de cada uma e a fonte que comprova a linha. O
 objetivo é dar aos agentes um mapa curto e confiável, não copiar a árvore de
 dependências.
 
-Referência do modo `stack` de `$specsfy-setup`. O mapa de dados fica com o
+Referência do modo `stack` da skill `specsfy-setup`. O mapa de dados fica com o
 modo `database` e o registro completo de pacotes fica com
-`$specsfy-documentator`.
+`specsfy-documentator`.
 
 ## Pronto quando
 
@@ -19,7 +19,7 @@ modo `database` e o registro completo de pacotes fica com
 
 ## Preparação obrigatória
 
-Antes de executar este modo, siga o modo `setup` de `$specsfy-setup` na
+Antes de executar este modo, siga o modo `setup` da skill `specsfy-setup` na
 raiz do projeto, pelo caminho curto quando o contexto já foi reconciliado
 nesta conversa. Em handoff automático, repita o caminho curto antes desta
 etapa. Reutilize a raiz confirmada na conversa e não prossiga se o setup

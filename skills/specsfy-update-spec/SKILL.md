@@ -12,7 +12,7 @@ preservar o trabalho ainda válido.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -22,7 +22,7 @@ pendência.
 Modo de interação: `perguntas`.
 Antes de formular qualquer pergunta, leia e aplique o
 `Contrato de perguntas numeradas` de `.specsfy/Spec.md`. Perguntas sobre
-decisões materiais pertencem ao refinamento em `$specsfy-02-backlog`.
+decisões materiais pertencem ao refinamento na skill `specsfy-02-backlog`.
 
 ## Pronto quando
 
@@ -39,11 +39,11 @@ decisões materiais pertencem ao refinamento em `$specsfy-02-backlog`.
 Ao concluir esta etapa ou detectar trabalho de outra etapa, anuncie
 `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e resolva-a
 quando pertencer ao próprio escopo. Quando houver troca de responsabilidade,
-anuncie `Transição automática: $specsfy-update-spec → $<destino> — motivo:
+anuncie `Transição automática: specsfy-update-spec → <destino> — motivo:
 <motivo> — resultado esperado: <resultado>` e carregue imediatamente a skill de
 destino, sem pedir confirmação nem repetir o comando. Continue na mesma
 conversa. Depois de uma correção necessária a esta etapa, anuncie `Retomada
-automática: $<destino> → $specsfy-update-spec — pendência resolvida:
+automática: <destino> → specsfy-update-spec — pendência resolvida:
 <resultado>` e retome-a imediatamente. Reavalie o estado após cada handoff para
 evitar ciclos. Não peça confirmação para o handoff; ações sensíveis continuam
 exigindo autorização específica.
@@ -59,10 +59,10 @@ exigindo autorização específica.
 3. Inspecione mudanças Git preexistentes na spec para não atribuí-las ao
    pedido atual.
 4. Se não existir uma spec, anuncie a pendência e carregue
-   `$specsfy-02-backlog` para uma ideia superficial ou `$specsfy-03-specify`
+   `specsfy-02-backlog` para uma ideia superficial ou `specsfy-03-specify`
    quando já houver intenção explícita de criar a fatia.
 5. Se a spec ainda estiver em `Draft` e nunca tiver obtido
-   `Definition Gate: Passed`, carregue `$specsfy-03-specify`. Esta skill
+   `Definition Gate: Passed`, carregue a skill `specsfy-03-specify`. Esta skill
    governa somente a revisão de uma definição que já avançou.
 
 ## Classificar antes de escrever
@@ -72,18 +72,18 @@ pedido puder alterar comportamento, plano ou fronteira entre specs.
 
 | Tipo de pedido | O que fazer |
 | --- | --- |
-| correção interna reversível sem efeito observável | não altere a spec; registre a avaliação na evidência da tarefa e retome `$specsfy-06-implement` no modo `implement` |
+| correção interna reversível sem efeito observável | não altere a spec; registre a avaliação na evidência da tarefa e retome a skill `specsfy-06-implement` no modo `implement` |
 | esclarecimento editorial sem mudança de significado | preserve os gates e altere somente a redação necessária |
 | mudança de comportamento, aceite, escopo, dados, segurança ou interface | reabra desde o Ato I |
 | mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato II |
 
 Quando uma mudança reabrir a definição de uma tela web, leve o ViewSpec já
-vinculado para `$specsfy-03-specify`. Revise a rota, a checklist e os critérios
+vinculado para a skill `specsfy-03-specify`. Revise a rota, a checklist e os critérios
 afetados e preserve o identificador enquanto a tela for a mesma.
-| capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue `$specsfy-02-backlog` ou `$specsfy-03-specify` conforme a maturidade do pedido |
+| capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue a skill `specsfy-02-backlog` ou `specsfy-03-specify` conforme a maturidade do pedido |
 
 Quando opções plausíveis mudarem materialmente o resultado, faça handoff para
-`$specsfy-02-backlog`, execute o ciclo adaptativo e retome esta skill ao final
+`specsfy-02-backlog`, execute o ciclo adaptativo e retome esta skill ao final
 do ciclo. Se a pessoa escolher `avançar`, aplique a confirmação e o registro
 definidos no contrato central, reabra o Ato I quando restarem pontos
 aplicáveis, não encaminhe a definição como aprovada e não reabra o mesmo ciclo
@@ -163,7 +163,7 @@ depender dela, seguindo o protocolo da referência.
 | esclarecimento editorial comprovadamente sem mudança semântica | preserve status e gates |
 
 Um gate posterior não permanece aprovado sobre uma entrada invalidada.
-Preserve tarefas e evidências ainda válidas; `$specsfy-05-tasks` reconcilia os
+Preserve tarefas e evidências ainda válidas; `specsfy-05-tasks` reconcilia os
 itens afetados e suas dependências antes de novo RED.
 
 Valide a estrutura intermediária:
@@ -182,14 +182,14 @@ node .agents/skills/specsfy-04-validate/scripts/validate_spec.mjs \
 
 ## Retomar o fluxo
 
-- Mudança desde o Ato I: carregue `$specsfy-04-validate` e depois percorra
-  tarefas, o modo `tests` de `$specsfy-06-implement` e a etapa que originou a
+- Mudança desde o Ato I: carregue a skill `specsfy-04-validate` e depois percorra
+  tarefas, o modo `tests` da skill `specsfy-06-implement` e a etapa que originou a
   mudança. Se o refinamento do backlog terminou por `avançar`, não faça esse
   handoff na mesma retomada: relate as lacunas e encerre com os gates
   pendentes.
-- Mudança somente do Ato II: carregue `$specsfy-05-tasks`, que reconcilia o
-  plano, chama `$specsfy-06-implement` no modo `tests` e retoma a origem.
-- Mudança detectada durante a implementação: retome `$specsfy-06-implement`
+- Mudança somente do Ato II: carregue a skill `specsfy-05-tasks`, que reconcilia o
+  plano, chama a skill `specsfy-06-implement` no modo `tests` e retoma a origem.
+- Mudança detectada durante a implementação: retome a skill `specsfy-06-implement`
   no modo `implement` somente depois de Definition e Plan Gate voltarem a `Passed` e existir RED
   válido para o comportamento novo ou alterado.
 - Mudança detectada depois de `Complete`: percorra novamente os atos

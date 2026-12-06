@@ -6,14 +6,14 @@ comportamento em testes TDD executáveis, observa a falha antes do código e
 registra evidência rastreável na mesma `spec.md`. Sem RED observado, não há
 prova de que o teste protege o requisito.
 
-Referência do modo `tests` de `$specsfy-06-implement`. A preparação
-obrigatória com `$specsfy-setup`, o modo de interação `perguntas` e os
+Referência do modo `tests` da skill `specsfy-06-implement`. A preparação
+obrigatória com a skill `specsfy-setup`, o modo de interação `perguntas` e os
 anúncios de handoff e de troca de modo estão no `SKILL.md` e valem para este
 modo. A pergunta típica deste modo é qual runner adotar em projeto Node sem
 PHP.
 
 Este modo não executa Gherkin nem arquivos `.feature` e não inventa
-comportamento. O plano de tarefas fica com `$specsfy-05-tasks` e as tarefas
+comportamento. O plano de tarefas fica com a skill `specsfy-05-tasks` e as tarefas
 de produção da seção 14 ficam com o modo `implement`.
 
 ## Pronto quando
@@ -21,7 +21,7 @@ de produção da seção 14 ficam com o modo `implement`.
 - `prepare`: o teste TDD da fatia existe com marcador `SPECSFY:`, falhou pelo
   comportamento ausente, o RED está na tabela `Evidência RED-GREEN-REFACTOR` e
   a tarefa `[TEST]` tem os seis itens concluídos; o controle voltou para
-  `$specsfy-05-tasks`;
+  `specsfy-05-tasks`;
 - `cycle`: RED, GREEN e REFACTOR estão registrados na mesma linha de evidência
   e as suítes relacionadas passam;
 - `verify`: `specsfy gate trace <spec>` e `specsfy gate acceptance <spec>`
@@ -81,7 +81,7 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
 1. Exija `Formato: Specsfy/2.0` e `Definition Gate: Passed`. No passo
    `prepare`, use `Status: Defined` e `Plan Gate: Pending`; nos passos `cycle`
    e `verify`, use `Status: Planned` ou `Implementing`.
-2. Em `prepare`, use o ID enviado por `$specsfy-05-tasks`. Se ele faltar,
+2. Em `prepare`, use o ID enviado pela skill `specsfy-05-tasks`. Se ele faltar,
    percorra os `Depends` da seção 14 e selecione a primeira tarefa
    `[TEST] [TDD]` aberta exigida pelo Plan Gate com dependências concluídas.
    Use a ordem da seção 14 entre tarefas prontas. Derive o teste do `AC`
@@ -145,7 +145,7 @@ Registre o RED observado na tabela `Evidência RED-GREEN-REFACTOR`.
 
 No passo `prepare`, registre um RED válido e conclua o checklist da tarefa
 `[TEST] [TDD]` correspondente. Informe o ID e a evidência no retorno automático
-a `$specsfy-05-tasks`. O Plan Gate permanece `Pending` enquanto faltar
+a `specsfy-05-tasks`. O Plan Gate permanece `Pending` enquanto faltar
 qualquer RED exigido. A skill de tarefas valida cada retorno e faz um novo
 handoff de `tests` → `prepare` para o próximo RED até completar o plano.
 

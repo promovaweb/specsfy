@@ -14,7 +14,7 @@ implementação, que pertencem às etapas seguintes.
 ## Como descrever a tarefa
 
 ```text
-Use $specsfy-01-inbox para capturar:
+Use a skill specsfy-01-inbox para capturar:
 seria útil avisar clientes quando uma entrega atrasar, talvez por e-mail.
 ```
 

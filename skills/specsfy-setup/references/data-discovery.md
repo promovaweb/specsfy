@@ -5,13 +5,13 @@ quem usa cada informação e quando ela muda ou deixa de valer. O resultado é u
 registro confirmado em `.specsfy/DATABASE.md` que backlog e spec usam como
 contexto.
 
-Referência do modo `data-discovery` de `$specsfy-setup`. Mapear o banco já
+Referência do modo `data-discovery` da skill `specsfy-setup`. Mapear o banco já
 existente no código é trabalho do modo `database`. Este modo não escolhe
 tecnologia nem modela tabelas.
 
 ## Preparação obrigatória
 
-Antes de executar este modo, siga o modo `setup` de `$specsfy-setup` na
+Antes de executar este modo, siga o modo `setup` da skill `specsfy-setup` na
 raiz do projeto, pelo caminho curto quando o contexto já foi reconciliado
 nesta conversa. Em handoff automático, repita o caminho curto antes desta
 etapa. Reutilize a raiz confirmada na conversa e não prossiga se o setup
@@ -140,10 +140,10 @@ Preserve o trecho detectado automaticamente pelo modo `database`.
 
 | Origem | Quando chamar este modo |
 | --- | --- |
-| `$specsfy-02-backlog` | antes de declarar o brief pronto, se a jornada depender de informações guardadas |
-| `$specsfy-milestones` (modo `mvp`) | para cada informação a guardar ausente ou ambígua em um backlog importado, preservando `MVP.md` como fonte |
-| `$specsfy-03-specify` | quando a fonte de dados não explicar o que a jornada precisa lembrar ou quem consulta cada informação |
-| `$specsfy-01-inbox` | nunca chama: a Inbox não pergunta, só preserva sinais para esta etapa |
+| `specsfy-02-backlog` | antes de declarar o brief pronto, se a jornada depender de informações guardadas |
+| `specsfy-milestones` (modo `mvp`) | para cada informação a guardar ausente ou ambígua em um backlog importado, preservando `MVP.md` como fonte |
+| `specsfy-03-specify` | quando a fonte de dados não explicar o que a jornada precisa lembrar ou quem consulta cada informação |
+| `specsfy-01-inbox` | nunca chama: a Inbox não pergunta, só preserva sinais para esta etapa |
 
 ## Limites
 

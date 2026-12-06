@@ -224,7 +224,7 @@ o mesmo job em várias versões ou plataformas.
 
 ## Pipeline de deploy
 
-Use o modo `$specsfy-specialist-delivery (pipeline)` para ligar os testes à
+Use o modo `specsfy-specialist-delivery (pipeline)` para ligar os testes à
 produção. Para executar o pipeline, o projeto precisa de um `SEMVER` na raiz,
 um `Dockerfile`, um Swarm preparado com Ansible e uma rota HTTP de saúde em
 cada ambiente.
@@ -322,7 +322,7 @@ validação.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-delivery --agent universal --copy --full-depth
+  --skill specsfy-specialist-delivery --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 Ao instalar o Delivery, o catálogo resolve as dependências e traz os

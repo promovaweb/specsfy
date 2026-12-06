@@ -1,6 +1,6 @@
 # Usar Specsfy com Laravel
 
-`$specsfy-specialist-laravel` acrescenta verificações próprias do Laravel ao
+`specsfy-specialist-laravel` acrescenta verificações próprias do Laravel ao
 fluxo do Specsfy, enquanto a spec continua governando a mudança. O especialista
 segue as convenções e a versão comprovadas pelo projeto.
 
@@ -37,14 +37,14 @@ especialista Laravel e registra os arquivos gerenciados:
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-laravel --agent universal --copy --full-depth
+  --skill specsfy-specialist-laravel --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 Para adotar um pacote Laravel a partir de um repositório GitHub, use o modo de
 pacotes do mesmo especialista, que já vem na instalação acima. Peça ao agente:
 
 ```text
-Use $specsfy-specialist-laravel com https://github.com/organizacao/pacote.
+Use a skill specsfy-specialist-laravel com https://github.com/organizacao/pacote.
 Leia a documentação, confira se o pacote já está instalado e, com autorização,
 instale-o e documente seu uso.
 ```
@@ -59,7 +59,7 @@ são reaproveitados; dependências transitivas continuam relacionadas em
 ## Aplicar na spec
 
 1. Capture ou promova a ideia pelo [primeiro projeto](getting-started.md).
-2. Peça ao agente para usar `$specsfy-specialist-laravel` na fatia ativa.
+2. Peça ao agente para usar a skill `specsfy-specialist-laravel` na fatia ativa.
 3. Confirme a versão, extensões, convenções locais e o caminho da requisição.
 4. Na definição e no plano, registre autorização e validação. Quando a mudança
    alcançar persistência ou execução assíncrona, inclua transações,

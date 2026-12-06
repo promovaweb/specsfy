@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-code-review
-description: Revisar diffs, branches e PRs por contrato, correção, segurança, arquitetura, testes e impacto operacional, relatando achados por severidade com localização e comprovação. Use quando o usuário pedir code review, segunda opinião sobre uma mudança ou avaliação de impacto de um diff; é somente leitura salvo pedido explícito para corrigir; não use para desenhar a arquitetura do zero, use `$specsfy-specialist-architecture` para isso.
+description: Revisar diffs, branches e PRs por contrato, correção, segurança, arquitetura, testes e impacto operacional, relatando achados por severidade com localização e comprovação. Use quando o usuário pedir code review, segunda opinião sobre uma mudança ou avaliação de impacto de um diff; é somente leitura salvo pedido explícito para corrigir; não use para desenhar a arquitetura do zero, use a skill `specsfy-specialist-architecture` para isso.
 ---
 
 # Revisão de código
@@ -12,11 +12,11 @@ description: Revisar diffs, branches e PRs por contrato, correção, segurança,
 - Acionar também quando o pedido for "segunda opinião" sobre uma mudança já
   escrita, mesmo sem PR aberto.
 - Não acionar para desenhar uma escolha estrutural nova do zero: use
-  `$specsfy-specialist-architecture`; a revisão avalia o que já foi
+  `specsfy-specialist-architecture`; a revisão avalia o que já foi
   decidido e escrito, não substitui a escolha.
-- Combinar com `$specsfy-specialist-application-security` quando o diff tocar
+- Combinar com a skill `specsfy-specialist-application-security` quando o diff tocar
   autenticação, autorização, dados sensíveis ou entrada externa e com
-  `$specsfy-specialist-modeling` quando o achado for sobre nomes,
+  `specsfy-specialist-modeling` quando o achado for sobre nomes,
   invariantes ou fronteiras de domínio confusas.
 
 ## No Specsfy
@@ -34,14 +34,14 @@ description: Revisar diffs, branches e PRs por contrato, correção, segurança,
      indicada. Só `specsfy-05-tasks` escreve a seção 14: aqui apenas se indica
      o que a tarefa deve prever, sem criar tarefa.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-code-review`. Sem indicação, confirme
+   `Especialista: specsfy-specialist-code-review`. Sem indicação, confirme
    pelo "Quando usar" acima qual diff ou PR está sob revisão.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Revise o diff contra os cenários BDD da seção 6 e os requisitos da
    seção 7, e devolva cada achado com `arquivo:linha`, impacto e correção
    provável como comentário da tarefa ou dúvida aberta, sem corrigir por
@@ -112,18 +112,18 @@ description: Revisar diffs, branches e PRs por contrato, correção, segurança,
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-debugging` fornece reprodução e causa raiz quando o
+- `specsfy-specialist-debugging` fornece reprodução e causa raiz quando o
   review encontra um defeito ainda não explicado.
-- `$specsfy-specialist-typescript` aprofunda contratos de tipo e
-  `$specsfy-specialist-interface` aprofunda semântica, teclado e WCAG
+- `specsfy-specialist-typescript` aprofunda contratos de tipo e
+  `specsfy-specialist-interface` aprofunda semântica, teclado e WCAG
   quando essas falhas aparecem no diff.
-- `$specsfy-specialist-application-security` quando o diff tocar identidade,
+- `specsfy-specialist-application-security` quando o diff tocar identidade,
   autorização, dado sensível ou entrada externa: a revisão de segurança
   aprofunda o que esta skill só sinaliza.
-- `$specsfy-specialist-architecture` quando o achado for sobre
+- `specsfy-specialist-architecture` quando o achado for sobre
   acoplamento, boundary ou escolha estrutural que o diff expõe, não apenas
   sobre o diff em si.
-- `$specsfy-specialist-git` quando a revisão precisar
+- `specsfy-specialist-git` quando a revisão precisar
   ser refeita após uma resolução de conflito, já que a resolução pode mudar
   o comportamento resultante.
 

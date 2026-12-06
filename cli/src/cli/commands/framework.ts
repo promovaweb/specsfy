@@ -23,7 +23,7 @@ import { readSettings, getPath } from "../../config/settings.ts";
 import { resolveProject } from "../../core/project.ts";
 import { projectOption } from "../../engine/script-command.ts";
 import { Catalog, DEFAULT_REPOSITORY, type CatalogEntryValue } from "../../domain/catalog.ts";
-import { FRAMEWORK_SKILLS, isSpecsfySkillName, planInSync, releaseRef, SkillInstaller, type UpdatePlan } from "../../domain/installer.ts";
+import { DEFAULT_SKILL_AGENTS, FRAMEWORK_SKILLS, isSpecsfySkillName, planInSync, releaseRef, SkillInstaller, type UpdatePlan } from "../../domain/installer.ts";
 import { assertPrerequisites, checkPrerequisites } from "../../domain/prerequisites.ts";
 import { compareVersions, upgrade, type UpgradeResult } from "../../domain/updater.ts";
 import { color } from "../format.ts";
@@ -35,7 +35,7 @@ const bin = manifest.bin;
 export function frameworkSettings(): { repository: string; agents: string } {
   const settings = readSettings();
   const repository = String(getPath(settings, "catalog.repository") ?? "").trim() || DEFAULT_REPOSITORY;
-  const agents = String(getPath(settings, "skills.agents") ?? "").trim() || "universal";
+  const agents = String(getPath(settings, "skills.agents") ?? "").trim() || DEFAULT_SKILL_AGENTS;
   return { repository, agents };
 }
 

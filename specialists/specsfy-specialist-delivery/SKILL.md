@@ -22,14 +22,14 @@ desde o pull request até a produção.
 Não use para:
 
 - Estado Debian do host, playbook, role, Vault operacional ou relatório de
-  servidor. Use `$specsfy-specialist-server`.
+  servidor. Use a skill `specsfy-specialist-server`.
 - `Dockerfile`, Compose, Swarm, secrets de cluster e mecânica de
-  `update_config`. Use `$specsfy-specialist-docker`.
-- Branch, merge, conflito e ciclo de release. Use `$specsfy-specialist-git`.
+  `update_config`. Use a skill `specsfy-specialist-docker`.
+- Branch, merge, conflito e ciclo de release. Use a skill `specsfy-specialist-git`.
 - Sinais objetivos de erro, latência e saturação que continuam, pausam ou
-  revertem um rollout. Use `$specsfy-specialist-observability`.
+  revertem um rollout. Use a skill `specsfy-specialist-observability`.
 - Hardening de credencial de pipeline, assinatura e supply chain. Use
-  `$specsfy-specialist-application-security`.
+  `specsfy-specialist-application-security`.
 
 ## No Specsfy
 
@@ -49,7 +49,7 @@ Não use para:
    Leia também `.specsfy/STACK.md` e `.specsfy/RULES.md`. Abrir
    `.specsfy/DATABASE.md` quando a entrega envolver migration ou banco.
 2. Seguir o modo indicado na spec ou na tarefa
-   (`Especialista: $specsfy-specialist-delivery (deploy)`, `(versioning)` ou
+   (`Especialista: specsfy-specialist-delivery (deploy)`, `(versioning)` ou
    `(ci-cd)`, ou `(pipeline)`); sem indicação, escolher pelo "Quando usar".
 3. Devolver as conclusões e dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
@@ -73,8 +73,8 @@ Não use para:
    PHP, extensões, dependências, assets, entrypoint, usuário interno, portas,
    healthcheck e comando da aplicação. Preservar trechos personalizados e
    apresentar o diff antes de substituir arquivo sem marcações gerenciadas.
-4. Acionar `$specsfy-specialist-server` para o estado do host e
-   `$specsfy-specialist-docker` para imagem, Compose e Swarm.
+4. Acionar a skill `specsfy-specialist-server` para o estado do host e
+   `specsfy-specialist-docker` para imagem, Compose e Swarm.
 5. Executar a validação do modo antes de declarar a entrega concluída.
 
 ### Modo deploy
@@ -183,9 +183,9 @@ proteções de ambiente, reuso e concorrência.
 ### Modo pipeline
 
 1. Ler [pipeline.md](references/pipeline.md). Escolher os testes com
-   `$specsfy-specialist-testing`, a imagem e o rollout com
-   `$specsfy-specialist-docker` e o acesso ao Swarm com
-   `$specsfy-specialist-server`.
+   `specsfy-specialist-testing`, a imagem e o rollout com
+   `specsfy-specialist-docker` e o acesso ao Swarm com
+   `specsfy-specialist-server`.
 2. Gerar o scaffold com `--pipeline` em um projeto novo. Em um projeto
    existente, comparar com o scaffold gerado em outra pasta e incorporar
    os arquivos e as adaptações necessárias.
@@ -322,20 +322,20 @@ No modo pipeline:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-server` define o estado Debian do host, executa a
+- `specsfy-specialist-server` define o estado Debian do host, executa a
   automação com escrita e produz o relatório somente leitura.
-- `$specsfy-specialist-docker` prepara imagem, Compose e Swarm, incluindo
+- `specsfy-specialist-docker` prepara imagem, Compose e Swarm, incluindo
   `update_config`, secrets e o rollout dentro do cluster.
-- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` definem
+- `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` definem
   o binário, as features e os processos que o template de Go e Rust publica.
-- `$specsfy-specialist-git` entrega a branch e a tag corretas no Gitflow e
+- `specsfy-specialist-git` entrega a branch e a tag corretas no Gitflow e
   resolve conflito já aberto.
-- `$specsfy-specialist-observability` fornece os sinais objetivos que continuam,
+- `specsfy-specialist-observability` fornece os sinais objetivos que continuam,
   pausam ou revertem um rollout.
-- `$specsfy-specialist-application-security` revisa credencial de pipeline,
+- `specsfy-specialist-application-security` revisa credencial de pipeline,
   assinatura de artefato e supply chain.
-- `$specsfy-specialist-cloudflare` e `$specsfy-specialist-n8n` recebem a
-  promoção coordenada aqui, e `$specsfy-specialist-testing` prova a versão
+- `specsfy-specialist-cloudflare` e `specsfy-specialist-n8n` recebem a
+  promoção coordenada aqui, e `specsfy-specialist-testing` prova a versão
   promovida antes da tag.
 
 Leia [references/standards.md](references/standards.md) para os padrões comuns,

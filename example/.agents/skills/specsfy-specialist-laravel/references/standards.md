@@ -58,7 +58,7 @@ Revisado em 2026-11-20 contra: docs oficiais do Laravel 13.x (releases, Octane, 
   write/backfill, migrar leitura, só então remover a coluna antiga — nunca um
   `ALTER` único que renomeia/remove coluna lida em produção no mesmo deploy.
 - Medir o lock esperado da DDL antes de rodar em tabela grande (ver
-  `$specsfy-specialist-postgres` para o comportamento exato do Postgres);
+  `specsfy-specialist-postgres` para o comportamento exato do Postgres);
   `Schema::table` com `ALTER COLUMN TYPE` reescreve a tabela em versões e
   situações que não suportam mudança de metadado apenas.
 - Seeder/factory reproduz estado de teste; migration nunca depende de dado

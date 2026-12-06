@@ -90,7 +90,7 @@ test('especialistas de plataforma cobrem a cadeia de deploy versionado', () => {
   for (const [suffix, terms] of Object.entries(contracts)) includes(folder(`specsfy-specialist-${suffix}`), terms);
 });
 test('especialistas de plataforma delegam a orquestração completa ao delivery', () => {
-  for (const suffix of ['docker', 'server']) includes(content(`specsfy-specialist-${suffix}`), ['$specsfy-specialist-delivery']);
+  for (const suffix of ['docker', 'server']) includes(content(`specsfy-specialist-${suffix}`), ['specsfy-specialist-delivery']);
   assert.deepEqual(entry('specsfy-specialist-docker').requires ?? [], []);
 });
 test('delivery instala a cadeia de servidor completa', () => {
@@ -101,8 +101,8 @@ test('delivery instala a cadeia de servidor completa', () => {
 });
 test('componentes de UI possuem apoio de interface e galeria completa', () => {
   const name = 'specsfy-specialist-ui-components';
-  includes(content(name), ['$specsfy-specialist-interface']);
-  includes(content('specsfy-specialist-interface'), [`$${name}`]);
+  includes(content(name), ['specsfy-specialist-interface']);
+  includes(content('specsfy-specialist-interface'), [name]);
   assert.ok(entry(name).requires.includes('specsfy-specialist-interface'));
   const directory = join(base, name, 'assets/components');
   const groups = readdirSync(directory, { withFileTypes: true }).filter(item => item.isDirectory()).map(item => item.name);
@@ -111,7 +111,7 @@ test('componentes de UI possuem apoio de interface e galeria completa', () => {
   assert.deepEqual(populated.sort(), ['actions-feedback', 'data-display', 'forms', 'hero', 'layout-navigation', 'marketing-company', 'marketing-content', 'marketing-conversion', 'marketing-features', 'marketing-proof', 'typography'].sort());
 });
 test('React e shadcn identificam a base de primitives do projeto', () => {
-  includes(content('specsfy-specialist-react'), ['$specsfy-specialist-ui-components']);
+  includes(content('specsfy-specialist-react'), ['specsfy-specialist-ui-components']);
   includes(content('specsfy-specialist-react').toLowerCase(), ['base de primitives']);
   includes(content('specsfy-specialist-ui-components'), ['Base UI', 'Radix', '(references/shadcn-primitives.md)']);
   includes(read('specialists/specsfy-specialist-ui-components/references/shadcn-primitives.md'), ['@base-ui/react', 'radix-ui', '@radix-ui/react-', 'react-aria-components', 'não comprova que o componente usa Base UI']);

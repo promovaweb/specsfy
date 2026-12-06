@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-mysql
-description: Modelar, consultar e operar MySQL com schema consistente, índices justificados pelo plano e operação recuperável. Use no modo schema para tipos, chave primária, índices compostos, charset utf8mb4, collation, constraints e DDL online; no modo queries para EXPLAIN, plano real, índice composto, locks InnoDB, isolation level, deadlock e consulta lenta; no modo operation para backup com mysqldump e XtraBackup, point-in-time recovery, replicação com GTID, upgrade do servidor e configuração do servidor. Não use para PostgreSQL (`$specsfy-specialist-postgres`), para decidir entidade e relação (`$specsfy-specialist-modeling`) nem para coordenar release e deploy (`$specsfy-specialist-delivery`).
+description: Modelar, consultar e operar MySQL com schema consistente, índices justificados pelo plano e operação recuperável. Use no modo schema para tipos, chave primária, índices compostos, charset utf8mb4, collation, constraints e DDL online; no modo queries para EXPLAIN, plano real, índice composto, locks InnoDB, isolation level, deadlock e consulta lenta; no modo operation para backup com mysqldump e XtraBackup, point-in-time recovery, replicação com GTID, upgrade do servidor e configuração do servidor. Não use para PostgreSQL (`specsfy-specialist-postgres`), para decidir entidade e relação (`specsfy-specialist-modeling`) nem para coordenar release e deploy (`specsfy-specialist-delivery`).
 ---
 
 # MySQL
@@ -21,21 +21,21 @@ operation trata backup, replicação, upgrade e configuração.
 Não use para:
 
 - PostgreSQL, `EXPLAIN (ANALYZE, BUFFERS)`, `jsonb`, `CREATE INDEX
-  CONCURRENTLY` ou RLS. Use `$specsfy-specialist-postgres`.
+  CONCURRENTLY` ou RLS. Use a skill `specsfy-specialist-postgres`.
 - Decidir entidade, cardinalidade, invariante de domínio ou ciclo de vida do
-  dado antes do schema. Use `$specsfy-specialist-modeling` e materialize a
+  dado antes do schema. Use a skill `specsfy-specialist-modeling` e materialize a
   decisão aqui.
 - Release, versionamento, deploy e rollback coordenados. Use
-  `$specsfy-specialist-delivery`; este especialista entrega o schema, o plano e
+  `specsfy-specialist-delivery`; este especialista entrega o schema, o plano e
   o procedimento de banco que a entrega consome.
 
 Em Laravel, confirme a engine da conexão usada pelo fluxo. Encaminhe
 schema, índice e plano ao especialista da engine observada. Use
-`$specsfy-specialist-laravel` para domínio, Eloquent e migrations do framework.
+`specsfy-specialist-laravel` para domínio, Eloquent e migrations do framework.
 Para implementar o teste indicado pelo método, use
-`$specsfy-specialist-testing` e o runner instalado. Combine com
-`$specsfy-specialist-redis` para cache e
-`$specsfy-specialist-observability` para latência entre aplicação e banco.
+`specsfy-specialist-testing` e o runner instalado. Combine com
+`specsfy-specialist-redis` para cache e
+`specsfy-specialist-observability` para latência entre aplicação e banco.
 
 ## No Specsfy
 
@@ -54,7 +54,7 @@ Para implementar o teste indicado pelo método, use
    pertinente à fase. Se receber apenas um ID inequívoco, use
    `specsfy specs show <id> --content`.
    Leia também `.specsfy/STACK.md`, `.specsfy/RULES.md` e `.specsfy/DATABASE.md`.
-2. Siga o modo indicado, no formato `Especialista: $specsfy-specialist-mysql (schema)`, `(queries)` ou `(operation)`.
+2. Siga o modo indicado, no formato `Especialista: specsfy-specialist-mysql (schema)`, `(queries)` ou `(operation)`.
    Sem indicação, confirme a engine MySQL e a versão com `SELECT VERSION()`.
 3. Retorne conclusões e dúvidas à fase chamadora para registro no destino
    indicado no item 1. Em `prepare`, a implementação no modo `tests`
@@ -62,7 +62,7 @@ Para implementar o teste indicado pelo método, use
    Entregue o DDL com algoritmo e lock aplicável, o predicado que justifica
    o índice, os planos comparados e o RPO/RTO. Aponte o arquivo versionado
    para a tarefa `[MIGRATION]`.
-   A atualização de `.specsfy/DATABASE.md` cabe a `$specsfy-setup` no modo
+   A atualização de `.specsfy/DATABASE.md` cabe a `specsfy-setup` no modo
    `database`.
 
 ## Fluxo
@@ -200,20 +200,20 @@ Use `RefreshDatabase` ou `migrate:fresh` somente em banco descartável.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-modeling` decide entidade, relação e ciclo de vida antes
+- `specsfy-specialist-modeling` decide entidade, relação e ciclo de vida antes
   do schema; este especialista materializa em tabela, tipo e constraint.
-- `$specsfy-specialist-postgres` cobre o outro banco relacional; semântica de
+- `specsfy-specialist-postgres` cobre o outro banco relacional; semântica de
   índice, lock e DDL não é transportável entre os dois.
-- `$specsfy-specialist-laravel` trata domínio, Eloquent, migrations e
+- `specsfy-specialist-laravel` trata domínio, Eloquent, migrations e
   transações da aplicação. Use MySQL para tipo, índice e plano se essa
   for a engine observada.
-- `$specsfy-specialist-redis` cuida do cache na frente da consulta; o MySQL
+- `specsfy-specialist-redis` cuida do cache na frente da consulta; o MySQL
   permanece a fonte de verdade que o cache não substitui.
-- `$specsfy-specialist-docker` empacota e opera o servidor MySQL em container,
+- `specsfy-specialist-docker` empacota e opera o servidor MySQL em container,
   incluindo volume e healthcheck; schema e plano continuam aqui.
-- `$specsfy-specialist-observability` define métricas, alertas e SLO de banco;
+- `specsfy-specialist-observability` define métricas, alertas e SLO de banco;
   este especialista entrega o que medir e o limite que importa.
-- `$specsfy-specialist-application-security` define ameaça e autorização;
+- `specsfy-specialist-application-security` define ameaça e autorização;
   privilégio, TLS e usuário do banco materializam essa decisão.
 
 Leia [references/standards.md](references/standards.md) para o índice dos modos,

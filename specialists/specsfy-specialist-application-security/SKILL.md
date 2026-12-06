@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-application-security
-description: "Modelar ameaças e revisar segurança de aplicações, APIs, autenticação, autorização, dados, dependências, secrets e infraestrutura. Use para mudanças com trust boundaries, identidade, entrada externa, dados sensíveis ou revisão de segurança; use também para threat modeling antes de uma feature com nova superfície de ataque; não declare segurança sem comprovação, e para hardening de pipeline/credenciais de deploy use `$specsfy-specialist-delivery`."
+description: "Modelar ameaças e revisar segurança de aplicações, APIs, autenticação, autorização, dados, dependências, secrets e infraestrutura. Use para mudanças com trust boundaries, identidade, entrada externa, dados sensíveis ou revisão de segurança; use também para threat modeling antes de uma feature com nova superfície de ataque; não declare segurança sem comprovação, e para hardening de pipeline/credenciais de deploy use a skill `specsfy-specialist-delivery`."
 ---
 
 # Segurança de aplicações
@@ -13,11 +13,11 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
   (novo endpoint público, nova integração, novo tipo de usuário) para fazer
   threat modeling preventivo.
 - Não acionar como substituto de revisão de credenciais de pipeline/deploy:
-  usar `$specsfy-specialist-delivery` para isso; aqui o foco é a
+  usar a skill `specsfy-specialist-delivery` para isso; aqui o foco é a
   aplicação e seus dados, não a esteira de entrega.
 - Para modelar acesso por linha ou tenant, combine com
-  `$specsfy-specialist-postgres` se a stack confirmada usar PostgreSQL ou com
-  `$specsfy-specialist-supabase` se usar Supabase. Para outras stacks, use o
+  `specsfy-specialist-postgres` se a stack confirmada usar PostgreSQL ou com
+  `specsfy-specialist-supabase` se usar Supabase. Para outras stacks, use o
   especialista da tecnologia confirmada quando houver.
 
 ## No Specsfy
@@ -39,13 +39,13 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
    `.specsfy/RULES.md` e, quando a superfície for tela ou formulário,
    `INTERFACE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-application-security`. Sem indicação,
+   `Especialista: specsfy-specialist-application-security`. Sem indicação,
    confirme pelo "Quando usar" acima se a mudança cria trust boundary nova.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Quando a fase trabalhar a spec, registre ameaça e controle em
    `### 7. Requisitos` e o teste negativo em
    `### 12. Plano de testes e rastreabilidade`, conforme a seção em trabalho.
@@ -136,31 +136,31 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-server` e `$specsfy-specialist-docker` implementam
+- `specsfy-specialist-server` e `specsfy-specialist-docker` implementam
   hardening de host, container e runtime; esta skill define ameaça, privilégio
   e controle que a configuração precisa provar.
-- `$specsfy-specialist-laravel`, `$specsfy-specialist-nextjs` e
-  `$specsfy-specialist-ui-components` implementam superfícies de aplicação;
+- `specsfy-specialist-laravel`, `specsfy-specialist-nextjs` e
+  `specsfy-specialist-ui-components` implementam superfícies de aplicação;
   autorização, validação server-side e exposição de dados permanecem aqui.
-- `$specsfy-specialist-code-review` aplica a revisão ampla e
-  `$specsfy-specialist-observability` registra sinais de abuso sem vazar dados
+- `specsfy-specialist-code-review` aplica a revisão ampla e
+  `specsfy-specialist-observability` registra sinais de abuso sem vazar dados
   sensíveis.
-- `$specsfy-specialist-postgres` ou `$specsfy-specialist-supabase` para
+- `specsfy-specialist-postgres` ou `specsfy-specialist-supabase` para
   autorização por linha ou tenant no nível de dado (RLS, constraints),
   conforme a tecnologia confirmada na stack.
-- `$specsfy-specialist-delivery` para hardening de credenciais
+- `specsfy-specialist-delivery` para hardening de credenciais
   de pipeline, assinatura de artefato e supply chain.
-- `$specsfy-specialist-architecture` quando a exposição vem do desenho do
+- `specsfy-specialist-architecture` quando a exposição vem do desenho do
   contrato de API (verbos, versionamento, exposição de campo sensível).
-- `$specsfy-specialist-mysql` e `$specsfy-specialist-mongodb` materializam
+- `specsfy-specialist-mysql` e `specsfy-specialist-mongodb` materializam
   usuário, privilégio e TLS do banco; ameaça e autorização continuam aqui.
-- `$specsfy-specialist-n8n` quando webhook, credencial e variável de ambiente
+- `specsfy-specialist-n8n` quando webhook, credencial e variável de ambiente
   do fluxo entram na superfície de ataque.
-- `$specsfy-specialist-mcp` para autorização por operação e por objeto em
+- `specsfy-specialist-mcp` para autorização por operação e por objeto em
   servidores MCP; a ameaça e o controle continuam decididos aqui.
-- `$specsfy-specialist-cloudflare` para WAF, rate limiting, Access e Tunnel: a
+- `specsfy-specialist-cloudflare` para WAF, rate limiting, Access e Tunnel: a
   política de borda materializa o controle de acesso decidido aqui.
-- `$specsfy-specialist-laravel-go` e `$specsfy-specialist-laravel-rust` aplicam os
+- `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` aplicam os
   controles nas abilities, policies e structs de entrada de Laravel for Go e
   Laravel for Rust.
 

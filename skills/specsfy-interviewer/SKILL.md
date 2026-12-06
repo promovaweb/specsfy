@@ -12,7 +12,7 @@ respostas, escolhas e justificativas confirmadas pela pessoa responsável.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -56,7 +56,7 @@ Antes de formular qualquer pergunta, leia e aplique o
 | `completed` | não entreviste para alterar a entrega; inicie ou reabra a mudança pelo fluxo correto |
 
 `inbox` não recebe perguntas. `backlog` continua sob responsabilidade de
-`$specsfy-02-backlog`, que chama este protocolo de descoberta quando necessário.
+`specsfy-02-backlog`, que chama este protocolo de descoberta quando necessário.
 
 ## Atualizar Effort
 

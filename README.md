@@ -51,7 +51,7 @@ responsabilidades próprias.
 
 | Modo | Como se usa | Para quem |
 | --- | --- | --- |
-| Skills | `$specsfy-*` dentro do agente | conduzir a especificação e a entrega |
+| Skills | `specsfy-*` dentro do agente | conduzir a especificação e a entrega |
 | CLI | `specsfy <comando>` | terminal, scripts e CI |
 | TUI | `specsfy` | acompanhar specs, gates e tarefas |
 | MCP | `specsfy mcp` | agentes que acessam o projeto por ferramentas |
@@ -110,16 +110,16 @@ CLI lê o projeto.
 A primeira spec nasce na conversa com o agente:
 
 ```text
-Use $specsfy-setup para preparar este projeto.
-Use $specsfy-01-inbox para capturar: criar uma página /boas-vindas que cumprimente a pessoa pelo nome.
+Use a skill specsfy-setup para preparar este projeto.
+Use a skill specsfy-01-inbox para capturar: criar uma página /boas-vindas que cumprimente a pessoa pelo nome.
 ```
 
-O agente grava a captura em `specs/inbox/`. A skill `$specsfy-setup` lê o
+O agente grava a captura em `specs/inbox/`. A skill `specsfy-setup` lê o
 projeto antes de perguntar e registra o perfil de interação em
 `.specsfy/USER-PROFILE.md`.
 
 Em um projeto iniciado com o [GitHub Spec Kit](https://github.com/github/spec-kit),
-`$specsfy-setup` lê `.specify/memory/constitution.md` e os arquivos de
+`specsfy-setup` lê `.specify/memory/constitution.md` e os arquivos de
 `specs/`. A skill publica uma ponte de leitura em `.specsfy/SPECKIT.md` e
 preserva os artefatos originais nos mesmos caminhos.
 

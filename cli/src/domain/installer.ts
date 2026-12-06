@@ -173,9 +173,20 @@ export function planInSync(plan: UpdatePlan): boolean {
   return !plan.install.length && !plan.update.length && !plan.rename.length && !plan.retire.length && !plan.files.length;
 }
 
-/** Normalizes the agent list: trimmed, unique, always starting with `universal`. */
+/**
+ * Agents the framework skills are installed for by default (spec 0025):
+ * Claude Code reads `.claude/skills/`; Codex, Antigravity CLI and OpenCode
+ * read `.agents/skills/`.
+ */
+export const DEFAULT_SKILL_AGENTS = "claude-code,codex,antigravity-cli,opencode";
+
+/**
+ * Normalizes the agent list: trimmed, unique, always starting with
+ * `universal`, because the installer checks every skill in `.agents/skills/`.
+ * An undefined list falls back to `DEFAULT_SKILL_AGENTS`.
+ */
 export function normalizeAgents(agents: readonly string[] | string | undefined): string[] {
-  const list = typeof agents === "string" ? agents.split(",") : agents ?? [];
+  const list = typeof agents === "string" ? agents.split(",") : agents ?? DEFAULT_SKILL_AGENTS.split(",");
   const clean = list.map((agent) => agent.trim()).filter(Boolean);
   return [...new Set(["universal", ...clean])];
 }
@@ -237,7 +248,7 @@ export class SkillInstaller {
       join(this.project, "AGENTS.md"),
       join(this.project, "CLAUDE.md"),
       join(this.project, "skills-lock.json"),
-      ...names.map((name) => join(this.project, ".agents", "skills", name)),
+      ...names.flatMap((name) => agentSkillPaths(this.project, name)),
       ...(withDesignfy ? DESIGNFY_SKILLS.map((name) => this.designfySkillPath(name)) : []),
       ...legacy.map(([, target]) => target),
     ], async () => {
@@ -422,7 +433,7 @@ export class SkillInstaller {
       join(this.project, "AGENTS.md"),
       join(this.project, "CLAUDE.md"),
       join(this.project, "skills-lock.json"),
-      ...[...write, ...remove].map(skillPath),
+      ...[...write, ...remove].flatMap((name) => agentSkillPaths(this.project, name)),
       ...designfy.filter((path) => path !== designfyBinaryPath()),
     ], async () => {
       const paths: string[] = [];
@@ -595,7 +606,7 @@ export class SkillInstaller {
     return withInstallationRollback([
       join(this.project, ".specsfy", "skills-lock.json"),
       join(this.project, "skills-lock.json"),
-      ...operations.filter(({ action }) => action !== "current").map(({ target }) => target),
+      ...operations.filter(({ action }) => action !== "current").flatMap(({ target }) => agentSkillPaths(this.project, basename(target))),
     ], async () => {
       const changedNames = operations
         .filter(({ action }) => action !== "current")
@@ -909,6 +920,15 @@ function appendBlock(content: string, block: string): string {
 
 function contentDigest(content: string): string {
   return createHash("sha256").update(content).digest("hex");
+}
+
+/**
+ * Folders an installed skill may occupy: `.agents/skills/<name>` (universal,
+ * Codex, Antigravity CLI, OpenCode) and the `.claude/skills/<name>` copy the
+ * skills CLI writes for Claude Code. Rollbacks restore both.
+ */
+function agentSkillPaths(project: string, name: string): string[] {
+  return [join(project, ".agents", "skills", name), join(project, ".claude", "skills", name)];
 }
 
 async function installWithSkillsCli(

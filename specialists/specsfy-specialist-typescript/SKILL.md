@@ -14,7 +14,7 @@ description: Modelar e revisar TypeScript seguro com strictness, narrowing, gene
 - Não acionar para a lógica de negócio ou de framework em si (React, hooks,
   rotas): combine com a skill do framework e use esta para o contrato de
   tipos que ele expõe.
-- Combinar com `$specsfy-specialist-architecture` quando o tipo modela um
+- Combinar com a skill `specsfy-specialist-architecture` quando o tipo modela um
   contrato de API consumido por outro serviço.
 
 ## No Specsfy
@@ -36,13 +36,13 @@ description: Modelar e revisar TypeScript seguro com strictness, narrowing, gene
    `.specsfy/RULES.md` e, quando a mudança publicar ou alterar pacote,
    `.specsfy/PACKAGES.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-typescript`. Sem indicação, confirme
+   `Especialista: specsfy-specialist-typescript`. Sem indicação, confirme
    pelo "Quando usar" acima qual contrato de tipos está em jogo.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Quando a fase trabalhar o plano técnico ou os contratos da spec, registre
    o contrato público de tipos na seção 8 ou em
    `### 10. Interfaces e contratos` e cite o typecheck como verificação; ao
@@ -141,24 +141,24 @@ description: Modelar e revisar TypeScript seguro com strictness, narrowing, gene
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-react` para a lógica de componente que consome os
+- `specsfy-specialist-react` para a lógica de componente que consome os
   tipos modelados aqui (props, estado, union de eventos).
-- `$specsfy-specialist-nextjs` consome estes tipos para params de rota, Server
+- `specsfy-specialist-nextjs` consome estes tipos para params de rota, Server
   Actions/endpoints e content collections; esta skill não decide roteamento ou
   fronteira server/client.
-- `$specsfy-specialist-tailwind-css` e `$specsfy-specialist-ui-components` usam
+- `specsfy-specialist-tailwind-css` e `specsfy-specialist-ui-components` usam
   tipos desta skill para variantes (`cva`) e schemas de formulário fortemente
   tipados.
-- `$specsfy-specialist-architecture` quando o tipo espelha um contrato de
+- `specsfy-specialist-architecture` quando o tipo espelha um contrato de
   API consumido por outro serviço: a fonte de verdade do contrato vive lá.
-- `$specsfy-specialist-code-review` para revisão ampla além de tipos, quando
+- `specsfy-specialist-code-review` para revisão ampla além de tipos, quando
   a mudança também afeta lógica de negócio ou arquitetura.
-- `$specsfy-specialist-mcp` usa estes tipos em `inputSchema` e
+- `specsfy-specialist-mcp` usa estes tipos em `inputSchema` e
   `structuredContent`; o contrato do protocolo fica lá, o tipo do domínio
   continua aqui.
-- `$specsfy-specialist-cloudflare` quando o código tipado rodar em Worker ou
+- `specsfy-specialist-cloudflare` quando o código tipado rodar em Worker ou
   Pages: tipo e configuração ficam aqui, runtime e binding lá.
-- `$specsfy-specialist-testing` usa o mesmo contrato de tipo ao escrever o
+- `specsfy-specialist-testing` usa o mesmo contrato de tipo ao escrever o
   teste que comprova o comportamento.
 
 Leia [references/standards.md](references/standards.md) para modelagem de

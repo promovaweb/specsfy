@@ -4,8 +4,8 @@ Este modo transforma convenções confirmadas em regras verificáveis em
 `.specsfy/RULES.md`. Só entra no arquivo o que a pessoa declarou ou confirmou;
 inferências e sugestões ficam na conversa até serem aceitas.
 
-Referência do modo `rules` de `$specsfy-setup`. Requisitos e condições de
-aceite de uma feature ficam com `$specsfy-03-specify`, e instruções gerais
+Referência do modo `rules` da skill `specsfy-setup`. Requisitos e condições de
+aceite de uma feature ficam com a skill `specsfy-03-specify`, e instruções gerais
 do agente ficam em `AGENTS.md`.
 
 ## Pronto quando
@@ -18,7 +18,7 @@ do agente ficam em `AGENTS.md`.
 
 ## Preparação obrigatória
 
-Antes de executar este modo, siga o modo `setup` de `$specsfy-setup` na
+Antes de executar este modo, siga o modo `setup` da skill `specsfy-setup` na
 raiz do projeto, pelo caminho curto quando o contexto já foi reconciliado
 nesta conversa. Em handoff automático, repita o caminho curto antes desta
 etapa. Reutilize a raiz confirmada na conversa e não prossiga se o setup

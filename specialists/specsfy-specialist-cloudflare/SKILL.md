@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-cloudflare
-description: Configurar e diagnosticar DNS, Workers e segurança de borda na Cloudflare com proxy, TLS e política explícitos. Use no modo dns para registro, zona, proxy laranja, SSL/TLS, certificado de origem, regra de redirecionamento, CAA e CNAME pendente; no modo workers para projeto com wrangler, bindings KV, D1, R2 e Pages, ambiente, rota, domínio, migração de banco e limite de runtime; no modo security para WAF, rate limiting, bot, Zero Trust e Access, Tunnel, origem protegida e token de API. Não use para o framework Next.js (`$specsfy-specialist-nextjs`), para release e posicionamento de imagem (`$specsfy-specialist-delivery`), para o host Debian que serve a origem (`$specsfy-specialist-server`) nem para ameaça de aplicação fora do edge (`$specsfy-specialist-application-security`).
+description: Configurar e diagnosticar DNS, Workers e segurança de borda na Cloudflare com proxy, TLS e política explícitos. Use no modo dns para registro, zona, proxy laranja, SSL/TLS, certificado de origem, regra de redirecionamento, CAA e CNAME pendente; no modo workers para projeto com wrangler, bindings KV, D1, R2 e Pages, ambiente, rota, domínio, migração de banco e limite de runtime; no modo security para WAF, rate limiting, bot, Zero Trust e Access, Tunnel, origem protegida e token de API. Não use para o framework Next.js (`specsfy-specialist-nextjs`), para release e posicionamento de imagem (`specsfy-specialist-delivery`), para o host Debian que serve a origem (`specsfy-specialist-server`) nem para ameaça de aplicação fora do edge (`specsfy-specialist-application-security`).
 ---
 
 # Cloudflare
@@ -21,18 +21,18 @@ requisição e acesso privado.
 Não use para:
 
 - Framework Next.js, rota, cache de framework e fronteira server/client. Use
-  `$specsfy-specialist-nextjs`; aqui o trabalho é a camada que publica o build.
+  `specsfy-specialist-nextjs`; aqui o trabalho é a camada que publica o build.
 - Release, versionamento de artefato, ordem de publicação e rollback. Use
-  `$specsfy-specialist-delivery`.
+  `specsfy-specialist-delivery`.
 - Estado do host Debian, systemd, nftables e serviço que responde na origem. Use
-  `$specsfy-specialist-server`.
+  `specsfy-specialist-server`.
 - Modelo de ameaça, autorização de aplicação e segredo fora do edge. Use
-  `$specsfy-specialist-application-security` e traga só a política de borda
+  `specsfy-specialist-application-security` e traga só a política de borda
   correspondente.
 
-Combine com `$specsfy-specialist-docker` quando o `cloudflared` roda em
-container, com `$specsfy-specialist-typescript` quando o Worker for TypeScript
-tipado e com `$specsfy-specialist-observability` quando o sinal de borda entrar
+Combine com a skill `specsfy-specialist-docker` quando o `cloudflared` roda em
+container, com a skill `specsfy-specialist-typescript` quando o Worker for TypeScript
+tipado e com a skill `specsfy-specialist-observability` quando o sinal de borda entrar
 no SLO do serviço.
 
 ## No Specsfy
@@ -52,7 +52,7 @@ no SLO do serviço.
    a subseção `#### Especialistas` em `### 8. Plano técnico` e a seção em
    elaboração. Consulte `.specsfy/STACK.md`, `.specsfy/RULES.md` e
    `.specsfy/DATABASE.md` quando o modo tocar banco. Siga o modo indicado:
-   `Especialista: $specsfy-specialist-cloudflare (dns)`, `(workers)` ou
+   `Especialista: specsfy-specialist-cloudflare (dns)`, `(workers)` ou
    `(security)`. Sem indicação, confirme conta, zona, ambiente e objetivo.
 3. Entregue conclusão, lacunas e evidências à fase chamadora. A fase dona
    registra a saída na spec ou no item de backlog. O especialista preserva
@@ -192,22 +192,22 @@ no SLO do serviço.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-delivery` coordena release, artefato e ordem de
+- `specsfy-specialist-delivery` coordena release, artefato e ordem de
   publicação; este especialista entrega a zona, a rota e a política de borda que
   a entrega consome.
-- `$specsfy-specialist-docker` cuida da imagem e do Compose que executam
+- `specsfy-specialist-docker` cuida da imagem e do Compose que executam
   `cloudflared` e serviços de origem; a configuração do túnel fica aqui.
-- `$specsfy-specialist-server` define o host Debian e o serviço que responde na
+- `specsfy-specialist-server` define o host Debian e o serviço que responde na
   origem; aqui se decide como a borda alcança esse host.
-- `$specsfy-specialist-nextjs` decide rota, cache e runtime do framework; aqui se
+- `specsfy-specialist-nextjs` decide rota, cache e runtime do framework; aqui se
   decide Pages, Worker, domínio e binding de publicação.
-- `$specsfy-specialist-typescript` define tipo e configuração do código do
+- `specsfy-specialist-typescript` define tipo e configuração do código do
   Worker; o comportamento de runtime e binding continua aqui.
-- `$specsfy-specialist-observability` define SLO, métrica e alerta; este
+- `specsfy-specialist-observability` define SLO, métrica e alerta; este
   especialista entrega os sinais de borda que entram neles.
-- `$specsfy-specialist-application-security` define ameaça e autorização da
+- `specsfy-specialist-application-security` define ameaça e autorização da
   aplicação; WAF, Access e Tunnel materializam a parte que vive no edge.
-- `$specsfy-specialist-n8n` configura a instância e o webhook que ficam atrás do
+- `specsfy-specialist-n8n` configura a instância e o webhook que ficam atrás do
   Tunnel ou do Worker; a política de borda continua aqui.
 
 Leia [references/standards.md](references/standards.md) para o índice dos modos,

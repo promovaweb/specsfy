@@ -22,7 +22,7 @@ test('Avançar registra encerramento ou adiamento sem passar o gate', () => {
   for (const term of ['encerra definitivamente', 'responde depois', 'Área encerrada pelo usuário', 'Área adiada pelo usuário', 'Status: Draft', 'Definition Gate: Pending']) assert.ok(backlog.includes(term), term);
 });
 test('specify e update delegam perguntas materiais ao backlog', () => {
-  assert.ok(normalized(specify).includes('carregue `$specsfy-02-backlog` para executar o ciclo'));
+  assert.ok(normalized(specify).includes('carregue a skill `specsfy-02-backlog` para executar o ciclo'));
   for (const source of [specify, update]) assert.ok(normalized(source).includes('retome esta skill ao final do ciclo'));
 });
 test('Avançar não reabre imediatamente a mesma conversa', () => {
@@ -32,7 +32,7 @@ test('update-spec preserva nome e metadados canônicos', () => {
   assert.ok(update.includes('name: specsfy-update-spec'));
   const metadata = read('skills/specsfy-update-spec/agents/openai.yaml');
   assert.ok(metadata.includes('display_name: "Specsfy - Atualizar especificação"'));
-  assert.ok(metadata.includes('$specsfy-update-spec'));
+  assert.ok(metadata.includes('specsfy-update-spec'));
 });
 test('analisador reabre somente os atos afetados pela alteração', t => {
   const root = temporary(t);

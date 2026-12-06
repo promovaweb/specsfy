@@ -23,7 +23,7 @@ export const monorepoDocumentationSteps = [
   }],
   ['ele roteia arquitetura módulos dependências stack dados fluxos e testes', ctx => includes(ctx.standard, ['arquitetura', 'módulos', 'dependências', 'stack', 'dados', 'fluxos', 'testes'])],
   ['ele roteia instalação método CLI contexto especialistas e documentação do sistema', ctx => includes(ctx.standard, ['instalação', 'método', 'CLI', 'contexto', 'especialistas', 'documentação do sistema'])],
-  ['a documentação oficial explica como executar a skill do monorepo', ctx => includes(ctx.guide, ['$specsfy-monorepo-documentator', 'monorepo'])],
+  ['a documentação oficial explica como executar a skill do monorepo', ctx => includes(ctx.guide, ['specsfy-monorepo-documentator', 'monorepo'])],
   ['a skill exige um guia temático de instalação em specsfy docs', ctx => { for (const source of [ctx.skill, ctx.standard]) includes(source, ['docs/user/installation.md']); assert.ok(existsSync(join(ROOT, 'docs/user/installation.md'))); }],
   ['o guia instala o CLI e o framework no projeto consumidor', ctx => {
     includes(ctx.installation, ['Node.js 22.20', 'npm install --global @promovaweb/specsfy', '`get.specsfy.dev`', 'curl -fL get.specsfy.dev', 'specsfy install --project .', 'specsfy --version', 'specsfy skills list', 'specsfy progress --project .', '## Corrija falhas comuns', '.agents/skills/specsfy-01-inbox', '.specsfy/Spec.md']);

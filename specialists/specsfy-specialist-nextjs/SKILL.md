@@ -13,11 +13,11 @@ description: Implementar e revisar aplicações Next.js com App Router, Server e
 - Acionar também para diagnosticar waterfalls de dados, hydration mismatch,
   ou cache servindo dado obsoleto/entre usuários.
 - Não acionar para hooks, estado ou composição de componentes que não dependem
-  do framework; usar `$specsfy-specialist-react` nesse caso e voltar aqui só
+  do framework; usar a skill `specsfy-specialist-react` nesse caso e voltar aqui só
   para a fronteira server/client.
-- Combinar com `$specsfy-specialist-application-security` quando a rota expõe
+- Combinar com a skill `specsfy-specialist-application-security` quando a rota expõe
   mutation, upload ou dado sensível e com
-  `$specsfy-specialist-observability` quando o sintoma for Web
+  `specsfy-specialist-observability` quando o sintoma for Web
   Vitals ou TTFB fora do SLO.
 
 ## No Specsfy
@@ -38,13 +38,13 @@ description: Implementar e revisar aplicações Next.js com App Router, Server e
    Leia também `.specsfy/STACK.md` e
    `.specsfy/RULES.md` e, quando a rota renderizar tela, `INTERFACE.md`.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-nextjs`. Sem indicação, confirme pelo
+   `Especialista: specsfy-specialist-nextjs`. Sem indicação, confirme pelo
    "Quando usar" acima se o projeto depende de `next` antes de propor rota.
 3. Devolva a conclusão e as dúvidas abertas no destino indicado no item 1,
    no próprio backlog, na spec ou na tarefa da fase.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Quando a fase trabalhar o plano técnico da spec, registre router,
    fronteira server/client, cache e revalidação da rota em
    `Arquitetura e módulos` na seção 8. Quando a fase tratar uma mudança de
@@ -150,29 +150,29 @@ description: Implementar e revisar aplicações Next.js com App Router, Server e
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-interface` aprofunda WCAG, foco e tecnologia
+- `specsfy-specialist-interface` aprofunda WCAG, foco e tecnologia
   assistiva nas rotas e Client Components.
-- `$specsfy-specialist-react` para hooks, estado, efeitos e composição
+- `specsfy-specialist-react` para hooks, estado, efeitos e composição
   independentes do framework: use em conjunto para qualquer Client Component
   não trivial.
-- `$specsfy-specialist-ui-components` e `$specsfy-specialist-interface`
+- `specsfy-specialist-ui-components` e `specsfy-specialist-interface`
   para a biblioteca visual e a composição de página, antes de decidir a
   fronteira server/client aqui.
-- `$specsfy-specialist-application-security` para autorização, upload e dado
+- `specsfy-specialist-application-security` para autorização, upload e dado
   sensível em Server Actions e route handlers.
-- `$specsfy-specialist-observability` para investigar Web Vitals,
+- `specsfy-specialist-observability` para investigar Web Vitals,
   TTFB ou regressão de performance com metodologia própria.
-- `$specsfy-specialist-typescript` para tipar params de rota, payload de
+- `specsfy-specialist-typescript` para tipar params de rota, payload de
   Server Action e retorno de data fetching de forma segura.
-- `$specsfy-specialist-mcp` quando a rota servir um servidor MCP: contrato
+- `specsfy-specialist-mcp` quando a rota servir um servidor MCP: contrato
   Streamable HTTP, OAuth e primitivas ficam lá; rota e runtime do framework
   continuam aqui.
-- `$specsfy-specialist-tailwind-css` e `$specsfy-specialist-ui-components` para a
+- `specsfy-specialist-tailwind-css` e `specsfy-specialist-ui-components` para a
   camada de estilo e os componentes visuais renderizados dentro de cada
   Server/Client Component.
-- `$specsfy-specialist-cloudflare` para Pages, Worker, domínio e binding de
+- `specsfy-specialist-cloudflare` para Pages, Worker, domínio e binding de
   publicação; a rota e o runtime do framework continuam aqui.
-- `$specsfy-specialist-testing` executa a jornada no navegador e a unidade do
+- `specsfy-specialist-testing` executa a jornada no navegador e a unidade do
   módulo que comprovam o comportamento da rota.
 
 Leia [references/standards.md](references/standards.md) para fronteiras

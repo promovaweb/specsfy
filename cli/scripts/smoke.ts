@@ -11,7 +11,8 @@
  * - `mcp --list` lists the tools;
  * - `doctor --json` answers with the checks (exit 0 or 3);
  * - `install` materializes the framework in a temporary project from this
- *   repository and the Designfy test fixture through the embedded `skills` CLI;
+ *   repository and the Designfy test fixture through the embedded `skills` CLI,
+ *   in `.agents/skills/` and in the Claude Code copy under `.claude/skills/`;
  * - `update --check` then reports the project in sync with the inventory.
  *
  * Usage: bun run smoke (after bun run build).
@@ -84,6 +85,9 @@ try {
   check("install Specsfy and Designfy together", install.code === 0 &&
     ["specsfy-setup", ...DESIGNFY_SKILLS].every((name) => existsSync(join(project, ".agents", "skills", name, "SKILL.md"))),
   () => install.stdout + install.stderr);
+  // Spec 0025: the default agents include Claude Code, which reads .claude/skills/.
+  check("install also writes the Claude Code copy", existsSync(join(project, ".claude", "skills", "specsfy-setup", "SKILL.md")),
+    () => install.stdout + install.stderr);
 
   const update = run(["update", "--check", "--latest", "--project", project, "--json"]);
   check("update --check after install", update.code === 0 && update.stdout.includes('"in_sync": true'), () => update.stdout + update.stderr);

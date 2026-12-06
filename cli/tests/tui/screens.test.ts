@@ -140,7 +140,7 @@ describe("empty project", () => {
   afterAll(() => project.cleanup());
 
   const expectations: Record<string, string> = {
-    overview: "Capture an idea with $specsfy-01-inbox",
+    overview: "Capture an idea with the specsfy-01-inbox skill",
     specs: "No specs found",
     backlog: "Backlog · 0",
     milestones: "No milestones yet",

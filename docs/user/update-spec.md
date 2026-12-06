@@ -14,7 +14,7 @@ skill usará esse arquivo para encontrar os requisitos, testes e tarefas
 afetados:
 
 ```text
-Use $specsfy-update-spec em
+Use a skill specsfy-update-spec em
 specs/<estado>/0001-pagina-boas-vindas/spec.md:
 esqueci de pedir que o nome tenha no máximo 80 caracteres.
 ```

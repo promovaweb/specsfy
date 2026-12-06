@@ -68,8 +68,8 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
   {
     key: "skills.agents",
     type: "string",
-    default: "universal",
-    description: "Comma-separated agent targets passed to npx skills add (universal, claude-code, codex, opencode).",
+    default: "claude-code,codex,antigravity-cli,opencode",
+    description: "Comma-separated agent targets passed to npx skills add; universal is always added (claude-code, codex, antigravity-cli, opencode).",
   },
   {
     key: "update.check",

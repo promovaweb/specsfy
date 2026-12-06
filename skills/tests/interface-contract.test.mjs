@@ -46,25 +46,31 @@ test('navegação direta pode justificar a ausência de menu principal', t => {
 test('skills base exigem descoberta e entrega da interface', () => {
   const contracts = {
     'specsfy-02-backlog': ['telas, fluxo de informação', 'menus e navegação principal', 'stack e as telas existentes'],
-    'specsfy-03-specify': ['Interface para pessoas: Sim', 'menus e navegação principal', '$designfy-viewspec', 'viewspec/<id>-<slug>/VIEWSPEC.md'],
+    'specsfy-03-specify': ['Interface para pessoas: Sim', 'menus e navegação principal', 'designfy-viewspec', 'viewspec/<id>-<slug>/VIEWSPEC.md'],
     'specsfy-04-validate': ['menus e navegação principal', 'designfy viewspec validate <id> --json'],
     'specsfy-05-tasks': ['telas, menus e navegação principal', 'menus e navegação principal', 'IDs de sua checklist'],
-    'specsfy-06-implement': ['$designfy-review', 'capturas de celular e desktop'],
+    'specsfy-06-implement': ['designfy-review', 'capturas de celular e desktop'],
   };
   for (const [name, terms] of Object.entries(contracts)) includes(skill(name), terms);
   includes(read('skills/specsfy-06-implement/references/implement.md'), ['menus e navegação principal', 'CRUD somente como API']);
 });
 test('trabalho em tela exige o especialista de componentes antes de JSX', () => {
-  const marker = '$specsfy-specialist-ui-components';
+  const marker = 'specsfy-specialist-ui-components';
   for (const text of [skill('specsfy-05-tasks'), read('skills/specsfy-06-implement/references/implement.md'), read('skills/templates/Tasks.md'), read('specialists/specsfy-specialist-interface/SKILL.md')]) includes(text, [marker]);
   includes(read('skills/specsfy-06-implement/references/implement.md'), ['antes de escrever JSX ou TSX', 'não implemente a tela']);
 });
 test('spec com telas exige fase de interface no plano de tarefas', t => {
   const root = temporary(t), script = join(ROOT, 'skills/specsfy-05-tasks/scripts/validate_interface_tasks.mjs');
-  const annotation = '  - Especialista: $specsfy-specialist-ui-components (components)\n';
+  const annotation = '  - Especialista: specsfy-specialist-ui-components (components)\n';
   const spec = put(root, 'spec.md', fixtures.phase.replace('### 15.', `${annotation}\n### 15.`));
   const complete = node(script, [spec]);
   assert.equal(complete.status, 0, complete.stderr);
+  // Specs escritas antes da spec 0025 do CLI gravavam a anotação com cifrão; continuam válidas.
+  for (const legacy of ['$specsfy-specialist-ui-components', '`specsfy-specialist-ui-components`']) {
+    put(root, 'spec.md', fixtures.phase.replace('### 15.', `${annotation.replace('specsfy-specialist-ui-components', legacy)}\n### 15.`));
+    const accepted = node(script, [spec]);
+    assert.equal(accepted.status, 0, accepted.stderr);
+  }
   put(root, 'spec.md', fixtures.phase.replace('#### Fase de interface\n\n- [ ] T001 [CODE] Criar a lista em src/clients/List.tsx e atualizar INTERFACE.md — Refs: FR-001 — Depends: none\n\n', ''));
   const incomplete = node(script, [spec]);
   assert.equal(incomplete.status, 1, incomplete.stdout + incomplete.stderr);
@@ -72,7 +78,7 @@ test('spec com telas exige fase de interface no plano de tarefas', t => {
 });
 test('cada tarefa de tela React exige seu próprio especialista de componentes', t => {
   const root = temporary(t), script = join(ROOT, 'skills/specsfy-05-tasks/scripts/validate_interface_tasks.mjs');
-  const annotation = '  - Especialista: $specsfy-specialist-ui-components (components)';
+  const annotation = '  - Especialista: specsfy-specialist-ui-components (components)';
   const tasks = [
     '- [ ] T001 [CODE] Criar a lista em src/clients/List.tsx e atualizar INTERFACE.md — Refs: FR-001 — Depends: none',
     annotation,
@@ -124,7 +130,7 @@ test('setup descobre CRUDs, menus e recompõe documentação do sistema', () => 
   const text = setupText();
   includes(text, ['## Cobertura funcional obrigatória no setup']);
   const normalized = text.split(/\s+/).join(' ');
-  includes(normalized, ['criar, consultar, editar e apagar', 'menus do sistema', 'confirme com a pessoa', 'todo o sistema existente', '$specsfy-documentator']);
+  includes(normalized, ['criar, consultar, editar e apagar', 'menus do sistema', 'confirme com a pessoa', 'todo o sistema existente', 'specsfy-documentator']);
   includes(normalized.toLowerCase(), ['em toda execução completa do setup']);
 });
 test('contrato Laravel exige Octane com Open Swoole', () => {

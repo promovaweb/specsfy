@@ -31,7 +31,7 @@ export const captureSteps = [
   ['o entrevistador de MVP inicia a descoberta', ctx => { ctx.result = run('specsfy-milestones/scripts/importar_mvp.mjs', ['--root', ctx.project]); success(ctx.result); ctx.imported = JSON.parse(ctx.result.stdout); }],
   ['ele importa MVP.md como a Milestone 1.0 sem sobrescrever uma existente', ctx => { includes(text(ctx.project, 'specs/milestones/M01.md'), ['# Milestone 1.0']); includes(ctx.mvpSkill.toLowerCase(), ['não sobrescreva a milestone 1.0']); }],
   ['cria backlog e spec Draft apenas para cada requisito de desenvolvimento', ctx => { assert.ok(ctx.imported.items.length); assert.ok(!existsSync(join(ctx.project, 'specs/inbox'))); for (const item of ctx.imported.items) for (const name of ['backlog', 'spec']) assert.ok(item[name] && existsSync(join(ctx.project, item[name]))); }],
-  ['entrevista cada backlog antes de qualquer promoção', ctx => { includes(normalized(ctx.mvpSkill).toLowerCase(), ['entrevistar cada backlog', 'somente avança quando cada etapa tiver resultado confirmado']); for (const item of ctx.imported.items) if (item.backlog) includes(text(ctx.project, item.backlog), ['$specsfy-02-backlog']); }],
+  ['entrevista cada backlog antes de qualquer promoção', ctx => { includes(normalized(ctx.mvpSkill).toLowerCase(), ['entrevistar cada backlog', 'somente avança quando cada etapa tiver resultado confirmado']); for (const item of ctx.imported.items) if (item.backlog) includes(text(ctx.project, item.backlog), ['specsfy-02-backlog']); }],
   ['um projeto consumidor instalado como submódulo Git de um Hub', ctx => {
     const root = temporary(ctx.t), source = join(root, 'consumer-source'); ctx.parent = join(root, 'hub');
     for (const path of [source, ctx.parent]) { mkdirSync(path); git(path, 'init', '-q'); git(path, 'config', 'user.email', 'tests@example.com'); git(path, 'config', 'user.name', 'Specsfy tests'); }
@@ -58,6 +58,6 @@ export const captureSteps = [
   ['preserva referências relevantes no item', ctx => includes(ctx.search, ['Referências relacionadas'])],
   ['uma ideia de backlog que depende de informações lembradas pelo sistema', ctx => { ctx.data = read('skills/specsfy-setup/references/data-discovery.md'); }],
   ['o agente identifica a necessidade de entender essas informações', ctx => { ctx.backlogSkill = skill('specsfy-02-backlog'); }],
-  ['ele transita para specsfy-setup no modo data-discovery antes de concluir o brief', ctx => includes(normalized(ctx.backlogSkill).toLowerCase(), ['`$specsfy-setup` no modo `data-discovery`', 'retome o backlog com o registro confirmado'])],
+  ['ele transita para specsfy-setup no modo data-discovery antes de concluir o brief', ctx => includes(normalized(ctx.backlogSkill).toLowerCase(), ['`specsfy-setup` no modo `data-discovery`', 'retome o backlog com o registro confirmado'])],
   ['registra somente respostas confirmadas em .specsfy/DATABASE.md', ctx => includes(normalized(ctx.data).toLowerCase(), ['somente respostas confirmadas', '.specsfy/database.md'])],
 ];

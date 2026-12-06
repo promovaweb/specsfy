@@ -60,7 +60,7 @@ export function createMilestonesScreen(store: ProjectStore): Screen {
         const mine = ++generation;
         if (!item) {
           reader?.setTitle("Milestone");
-          reader?.setMarkdown("No milestones in specs/milestones/. Plan them with `$specsfy-milestones`.");
+          reader?.setMarkdown("No milestones in specs/milestones/. Plan them with the `specsfy-milestones` skill.");
           return;
         }
         reader?.setTitle(item.id);

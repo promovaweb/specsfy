@@ -47,7 +47,7 @@ investigar. Inclua valor, unidade, período, comparação e fonte no indicador.
 Cubra loading, vazio, erro e atualização nos indicadores e visualizações.
 Forneça alternativa textual ou tabular aos gráficos.
 
-Em React e Tailwind, consulte `$specsfy-specialist-ui-components` para usar
+Em React e Tailwind, consulte a skill `specsfy-specialist-ui-components` para usar
 primitives de shadcn/ui em controles básicos e blocos gratuitos ReUI em
 composições de CRUD e dashboard compatíveis. Adapte dados, permissões, tokens,
 linguagem e acessibilidade. Registre origem, estados e consumidores em

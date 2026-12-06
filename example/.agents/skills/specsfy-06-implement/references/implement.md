@@ -5,15 +5,15 @@ seção 14 passa por `RED → GREEN → REFACTOR`, e spec, testes, código,
 comprovação e checkboxes continuam coerentes entre si durante todo o trabalho.
 A spec é a fonte única: tudo o que for decidido ou comprovado volta para ela.
 
-Referência do modo `implement` de `$specsfy-06-implement`. A preparação
-obrigatória com `$specsfy-setup`, o modo de interação `perguntas` e os
+Referência do modo `implement` da skill `specsfy-06-implement`. A preparação
+obrigatória com a skill `specsfy-setup`, o modo de interação `perguntas` e os
 anúncios de handoff e de troca de modo estão no `SKILL.md` e valem para este
 modo. Pergunte somente o que a spec e o projeto não respondem, como o runner
 de testes em projeto Node.
 
 Este modo não serve para apenas criar testes (use o modo `tests`), apenas
-decompor tarefas (use `$specsfy-05-tasks`) ou mudar o comportamento acordado
-(use `$specsfy-update-spec`).
+decompor tarefas (use a skill `specsfy-05-tasks`) ou mudar o comportamento acordado
+(use a skill `specsfy-update-spec`).
 
 ## Pronto quando
 
@@ -76,7 +76,7 @@ vem depois de `VERIFY` e precisa estar concluído antes de `EVIDENCE`.
 Faça em paralelo as leituras independentes do passo 1; os passos seguintes
 são sequenciais.
 
-1. Use a raiz confirmada no `$specsfy-setup`. Um subdiretório informado pela
+1. Use a raiz confirmada na skill `specsfy-setup`. Um subdiretório informado pela
    pessoa é o projeto; não o promova para a raiz Git. Leia
    `<raiz>/specs/planned/<NNNN>-<slug>/spec.md` (ou a pasta de estado atual),
    as fontes indexadas em `research/`, as instruções do repositório e o código
@@ -103,7 +103,7 @@ são sequenciais.
 
    Se o gate falhar por tarefa, predecessor TDD ou RED ausente em um plano
    antes aprovado, anuncie a pendência e retorne automaticamente para
-   `$specsfy-05-tasks` sem alterar produção. Essa skill reabre o Ato II, chama
+   `specsfy-05-tasks` sem alterar produção. Essa skill reabre o Ato II, chama
    o modo `tests` e devolve a entrega depois de validar o plano. Para outra falha,
    carregue a skill responsável pelo gate.
 4. Se `Interface para pessoas` for `Sim`, confira a interface antes de
@@ -111,7 +111,7 @@ são sequenciais.
 5. Para Laravel, consulte `.specsfy/PACKAGES.md`, `docs/packages/README.md` e
    as fichas existentes antes de adicionar ou trocar uma dependência. Se a
    tarefa trouxer uma URL do GitHub ou mudar o Composer, carregue
-   `$specsfy-specialist-laravel` e reutilize pacotes já
+   `specsfy-specialist-laravel` e reutilize pacotes já
    instalados que atendam ao requisito.
 6. Confira o comando da suíte base com `specsfy gate database` e execute-a
    somente após `SAFE`. Registre falhas preexistentes para não atribuí-las à
@@ -146,12 +146,12 @@ são sequenciais.
 - Compare stack, telas e fluxos atuais com o projeto e preserve componentes,
   rotas, conteúdo, permissões e comportamentos fora do alcance registrado.
 - Se faltar algum item ou a tecnologia proposta divergir sem confirmação,
-  retorne automaticamente para `$specsfy-05-tasks`. Não entregue um
+  retorne automaticamente para a skill `specsfy-05-tasks`. Não entregue um
   CRUD somente como API ou persistência.
 - Antes de programar, confirme os itens escolhidos na tabela da seção 10 e em
   `INTERFACE.md`. Depois, registre em `INTERFACE.md` todos os blocos criados,
   alterados ou reaproveitados.
-- Em projeto React, carregue `$specsfy-specialist-ui-components`
+- Em projeto React, carregue a skill `specsfy-specialist-ui-components`
   antes de escrever JSX ou TSX. Se ele não estiver instalado, siga o
   [protocolo de carregamento](specialists-implement.md) e
   não implemente a tela até concluir esse preparo.
@@ -173,13 +173,13 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
 3. **Pré-condição de código (`[CODE]`).** Confirme que o predecessor TDD está
    concluído para os mesmos IDs, com RED registrado na seção 11. Sem isso, não
    altere produção: anuncie a pendência e retorne automaticamente para
-   `$specsfy-05-tasks`, que reabre o plano, chama o modo `tests` desta skill e
+   `specsfy-05-tasks`, que reabre o plano, chama o modo `tests` desta skill e
    devolve a entrega após o novo `Plan Gate: Passed`.
 4. **GREEN.** Escreva a menor mudança de produção que deixa o teste verde.
    - Interface: implemente a tela, os menus, o formulário e a interação
      definidos na spec, com os estados descritos. Rota de API, componente
      vazio ou atalho não substituem a tela acordada.
-   - React: siga `$specsfy-specialist-ui-components` para localizar,
+   - React: siga a skill `specsfy-specialist-ui-components` para localizar,
      reaproveitar, adaptar e registrar componentes antes de criar uma nova
      composição.
    - `[MIGRATION]`: crie primeiro o arquivo versionado no caminho planejado,
@@ -201,16 +201,16 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
      --project <raiz> --check
    ```
 
-   Faça handoff de stack pendente para `$specsfy-setup` no modo `stack`, de
+   Faça handoff de stack pendente para a skill `specsfy-setup` no modo `stack`, de
    persistência para o modo `database` e de regra confirmada para o modo
    `rules`. Revise `PROJECT.md` em toda mudança de aplicação; sem
    impacto material em história, finalidade, capacidades ou limites, registre
    a avaliação na tarefa e repita com `--acknowledge-project-no-change`. A
    tarefa só avança quando o monitor deixar de retornar `PENDING`.
 6. **Documentação.** Depois de cada tarefa `[CODE]`, anuncie
-   `Transição automática: $specsfy-06-implement → $specsfy-documentator —
+   `Transição automática: specsfy-06-implement → specsfy-documentator —
    motivo: implementação alterou o sistema — resultado esperado: docs/
-   reconstruído e atual` e carregue `$specsfy-documentator`. Retome quando o
+   reconstruído e atual` e carregue a skill `specsfy-documentator`. Retome quando o
    `--check` da documentação passar.
 7. **EXECUTE.** Marque quando a entrega e a documentação exigida existirem nos
    caminhos declarados.
@@ -258,7 +258,7 @@ na seção 14.
 
 Pare quando a implementação exigir comportamento não descrito, contradizer um
 `AC` ou mudar interface pública, dados, segurança ou fora de escopo. Anuncie a
-pendência e carregue automaticamente `$specsfy-update-spec`. Ela preserva o
+pendência e carregue automaticamente a skill `specsfy-update-spec`. Ela preserva o
 pedido, decide se precisa refinar com a pessoa, atualiza a fonte normativa,
 reabre somente os gates afetados e percorre validação, tarefas e o modo
 `tests`.
@@ -296,13 +296,13 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
 5. `specsfy gate evidence <spec>` para toda tarefa `[MIGRATION]`, confirmando
    arquivo, aplicação e consulta de estado;
 6. `specsfy context monitor --project <raiz> --check` sem pendências;
-7. `$specsfy-documentator` com `specsfy docs build --project <raiz> --check`
+7. `specsfy-documentator` com `specsfy docs build --project <raiz> --check`
    aprovado.
 
 Com tudo comprovado, altere `Delivery Gate` para `Passed`, defina
 `Status: Reviewing` e execute `specsfy specs transition <id> review`, equivalente a
 `specsfy specs transition <id> review`. O aceite final e a mudança para
-`completed` pertencem ao `$specsfy-04-validate`. Se alguma comprovação faltar,
+`completed` pertencem à skill `specsfy-04-validate`. Se alguma comprovação faltar,
 não declare conclusão.
 
 Com `ClickUp Task` e ClickUpfy presentes, mova a tarefa remota para `revisar`

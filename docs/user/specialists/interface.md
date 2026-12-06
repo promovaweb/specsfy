@@ -36,7 +36,7 @@ verifica a lista com dados, vazia e sem permissão.
 
 ## Discovery
 
-O agente usa `$specsfy-setup` e lê a stack, os pacotes, as rotas, as telas
+O agente usa a skill `specsfy-setup` e lê a stack, os pacotes, as rotas, as telas
 e os testes. Ele roda o inspetor para localizar tecnologias e componentes.
 
 ```bash
@@ -146,7 +146,7 @@ a correção.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-interface --agent universal --copy --full-depth
+  --skill specsfy-specialist-interface --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

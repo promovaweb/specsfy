@@ -45,8 +45,8 @@ const definitions = [
   ['nenhuma referência ao repositório auditado permanece', ctx => { for (const path of ctx.files) { let text; try { text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(path)).toLowerCase(); } catch { continue; } for (const term of ['matt' + 'pocock', 'matt' + ' pocock', 'matt' + '-pocock', 'ai' + 'hero']) assert.ok(!text.includes(term), path); } }],
   ['os especialistas de componentes e interface orientam uso conjunto', ctx => {
     available(ctx, ['ui-components', 'interface']);
-    includes(readSpecialist('ui-components'), ['$specsfy-specialist-interface']);
-    includes(readSpecialist('interface'), ['$specsfy-specialist-ui-components']);
+    includes(readSpecialist('ui-components'), ['specsfy-specialist-interface']);
+    includes(readSpecialist('interface'), ['specsfy-specialist-ui-components']);
     const component = ctx.catalog.find(entry => entry.name === 'specsfy-specialist-ui-components');
     assert.deepEqual([...component.requires].sort(), names(['react', 'tailwind-css', 'interface']).sort());
   }],

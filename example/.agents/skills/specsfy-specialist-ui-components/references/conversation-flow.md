@@ -50,7 +50,7 @@ Use a resposta para decidir:
 ## 4. Escolher composição
 
 Abra [composition-map.md](composition-map.md) e defina a hierarquia com
-`$specsfy-specialist-interface` (modo ui).
+`specsfy-specialist-interface` (modo ui).
 
 Escolha uma sequência inicial e comunique de forma simples:
 

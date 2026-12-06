@@ -6,8 +6,8 @@ candidato para cada um. O contexto de negócio permanece no arquivo de origem.
 Em seguida, carrega as skills responsáveis para entrevistar cada backlog e
 somente avança quando cada etapa tiver resultado confirmado.
 
-Referência do modo `mvp` de `$specsfy-milestones`. A preparação
-obrigatória com `$specsfy-setup` e o modo de interação `perguntas` estão no
+Referência do modo `mvp` da skill `specsfy-milestones`. A preparação
+obrigatória com a skill `specsfy-setup` e o modo de interação `perguntas` estão no
 `SKILL.md` e valem para este modo.
 
 ## Pronto quando
@@ -18,7 +18,7 @@ obrigatória com `$specsfy-setup` e o modo de interação `perguntas` estão no
   `Definition Gate: Pending`.
 - Nenhum tema contextual gerou backlog, spec ou Inbox.
 - `specsfy milestones sync --project <raiz>` rodou, com a tool `milestones_sync`
-  quando o agente usar MCP, e o modo `sync` de `$specsfy-milestones`
+  quando o agente usar MCP, e o modo `sync` da skill `specsfy-milestones`
   ([sync.md](sync.md)) conferiu os vínculos de `M01`.
 - O relato final lista sessão, backlogs, specs, respostas confirmadas e pontos
   `Pendente`.
@@ -78,7 +78,7 @@ obrigatória com `$specsfy-setup` e o modo de interação `perguntas` estão no
 
 ## Filtrar o que será desenvolvido
 
-Antes de carregar `$specsfy-02-backlog`, classifique o tema:
+Antes de carregar a skill `specsfy-02-backlog`, classifique o tema:
 
 | Classe | Quando | Resultado |
 | --- | --- | --- |
@@ -117,16 +117,16 @@ Para cada item da fila, em sequência e sem pular responsabilidades. O objetivo
 é entrevistar cada backlog antes de qualquer promoção:
 
 1. Anuncie
-   `Transição automática: $specsfy-milestones → $specsfy-02-backlog — motivo: entrevistar o backlog derivado do MVP — resultado esperado: backlog refinado com respostas confirmadas`
-   e carregue `$specsfy-02-backlog` com o caminho do backlog candidato.
+   `Transição automática: specsfy-milestones → specsfy-02-backlog — motivo: entrevistar o backlog derivado do MVP — resultado esperado: backlog refinado com respostas confirmadas`
+   e carregue a skill `specsfy-02-backlog` com o caminho do backlog candidato.
 2. Use primeiro os registros do MVP que acompanham o backlog para preencher o
    que já foi declarado. A entrevista adaptativa cobre só lacunas,
    ambiguidades ou contradições restantes.
 3. Se houver informação a guardar ausente ou ambígua, anuncie a transição para
-   `$specsfy-setup` no modo `data-discovery`, conclua a entrevista de dados e
+   `specsfy-setup` no modo `data-discovery`, conclua a entrevista de dados e
    retome o backlog com `.specsfy/DATABASE.md` como contexto.
 4. Ao terminar o refinamento do backlog, retome este modo, registre a situação
-   do item na síntese da sessão e carregue `$specsfy-03-specify` para criar a
+   do item na síntese da sessão e carregue a skill `specsfy-03-specify` para criar a
    spec Draft baseada nele. A seção 10 mantém a área de menus e navegação
    principal: use o que o MVP declarar e marque `Pendente` quando faltar. Não
    implemente código, não execute tarefas e não promova o Definition Gate.
@@ -135,7 +135,7 @@ Para cada item da fila, em sequência e sem pular responsabilidades. O objetivo
 Quando a fila terminar, confirme que cada tema desenvolvível tem backlog e spec
 Draft e que nenhum tema contextual gerou artefato. Execute
 `specsfy milestones sync --project <raiz>`, com a tool `milestones_sync` pelo
-MCP, e siga o modo `sync` de `$specsfy-milestones` ([sync.md](sync.md)) para
+MCP, e siga o modo `sync` da skill `specsfy-milestones` ([sync.md](sync.md)) para
 conferir vínculos e progresso de `M01`. A
 geração automática de Drafts não autoriza implementação nem validação final.
 
@@ -149,7 +149,7 @@ geração automática de Drafts não autoriza implementação nem validação fi
    com no máximo oito perguntas por área.
 4. Explore só o necessário para entender jornada, dados indispensáveis,
    papéis, regras, integrações, limites, demonstração e validação. Cada
-   informação a guardar pouco clara passa por `$specsfy-setup` no modo
+   informação a guardar pouco clara passa pela skill `specsfy-setup` no modo
    `data-discovery` antes do próximo ponto. Não aplique formulário fixo nem repita resposta já
    preservada.
 5. Quando a pessoa encerrar ou adiar uma área, capture a formulação dela e
@@ -175,7 +175,7 @@ temas contextuais do MVP continuam sem Inbox.
 3. Informe `--sources` em toda chamada com o caminho de `MVP.md` e `BRAND.md`
    consultados, inclusive do superprojeto, ou indique que estavam ausentes.
 4. Aplique antes de cada escrita a triagem de dados sensíveis do
-   `$specsfy-01-inbox`. Se ela impedir a captura, pause a conversa até receber
+   `specsfy-01-inbox`. Se ela impedir a captura, pause a conversa até receber
    texto seguro.
 5. Escreva em Português do Brasil a análise, a síntese, os metadados e qualquer
    milestone gerada. Fonte ou resposta em outro idioma fica só como citação,

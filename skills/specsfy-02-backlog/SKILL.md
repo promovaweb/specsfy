@@ -12,7 +12,7 @@ refinamento e descoberta sem transformar o backlog em fonte normativa.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -37,13 +37,13 @@ Antes de formular qualquer pergunta, leia e aplique o
 Ao concluir esta etapa ou detectar trabalho de outra etapa, anuncie
 `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e resolva-a
 quando pertencer ao próprio escopo. Quando houver troca de responsabilidade,
-anuncie `Transição automática: $specsfy-02-backlog → $<destino> — motivo:
+anuncie `Transição automática: specsfy-02-backlog → <destino> — motivo:
 <motivo> — resultado esperado: <resultado>` e carregue imediatamente a skill
 de destino, sem pedir confirmação nem repetir o comando. Continue na mesma
 conversa.
 
 Depois de uma correção necessária a esta etapa, anuncie `Retomada automática:
-$<destino> → $specsfy-02-backlog — pendência resolvida: <resultado>` e retome-a
+<destino> → specsfy-02-backlog — pendência resolvida: <resultado>` e retome-a
 imediatamente. Reavalie o estado após cada handoff para evitar ciclos. O
 handoff não exige confirmação; ações sensíveis continuam exigindo autorização
 específica.
@@ -214,7 +214,7 @@ palavra “interface”.
 2. Pergunte sobre telas, fluxo de informação, menus e navegação principal,
    formulário, padrão de ação como painel lateral ou modal e composição. Não
    escolha o padrão no lugar da pessoa quando houver alternativas reais.
-3. Carregue `$specsfy-specialist-interface` antes de fechar essa
+3. Carregue a skill `specsfy-specialist-interface` antes de fechar essa
    área; ele coordena a análise do sistema atual, conduz a descoberta e fecha a
    jornada, o fluxo, a composição e os estados antes dos especialistas
    seguintes.
@@ -223,7 +223,7 @@ palavra “interface”.
    Considere Data Grid ou List para listagem e Form para criação ou edição.
    Inclua Filters se a jornada exigir recorte e Dialog ou Sheet se a ação
    exigir modal ou painel lateral. Carregue
-   `$specsfy-specialist-ui-components` antes de fechar a área. No Backlog e
+   `specsfy-specialist-ui-components` antes de fechar a área. No Backlog e
    em Specify, registre a seleção como decisão documental, com a base
    observada. Instale a composição somente na execução autorizada da tarefa.
 
@@ -294,7 +294,7 @@ projeto.
 
 Quando a jornada depender de informações guardadas, consultadas,
 compartilhadas ou apagadas, anuncie a transição automática para
-`$specsfy-setup` no modo `data-discovery` antes de declarar o brief pronto.
+`specsfy-setup` no modo `data-discovery` antes de declarar o brief pronto.
 Retome o backlog com o registro confirmado em `.specsfy/DATABASE.md` como
 contexto, sem converter a conversa em desenho técnico.
 
@@ -331,8 +331,8 @@ Atualize o item de backlog quando a pessoa autorizar esse registro. Com o
 brief suficiente ou a escolha de `avançar`:
 
 - se a etapa foi chamada por mudança tardia em spec aprovada, retorne
-  automaticamente para `$specsfy-update-spec`;
-- para criar ou consolidar a definição inicial, chame `$specsfy-03-specify`.
+  automaticamente para a skill `specsfy-update-spec`;
+- para criar ou consolidar a definição inicial, chame a skill `specsfy-03-specify`.
 
 No caso de `avançar`, entregue brief parcial e informe as lacunas que impedem
 o Definition Gate.

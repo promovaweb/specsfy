@@ -3,7 +3,7 @@
 Revisado em 2026-11-20 contra: shadcn/ui CLI v4 (changelog até outubro de 2026) e ReUI (registry e docs de 2026).
 
 - Leia `DESIGNSYSTEM.MD` e `INTERFACE.md`. Resolva tarefa, hierarquia e
-  estados com `$specsfy-specialist-interface` antes de escolher componentes.
+  estados com a skill `specsfy-specialist-interface` antes de escolher componentes.
 - Confirme versões, imports, aliases e dependências em manifests, lockfile,
   código local e `components.json`. Preserve as APIs da base de primitives
   instalada e prefira uma extensão local quando ela atender à tarefa.

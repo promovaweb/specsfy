@@ -40,13 +40,13 @@ test('arquivos normativos e exemplo mantêm estrutura carregável', () => {
 });
 test('framework aponta para contexto e setup canônicos', () => {
   const spec = source('Spec.md').replace(/\s+/g, ' ');
-  includes(spec, ['PROJECT.md','.specsfy/STACK.md','.specsfy/RULES.md','.specsfy/DATABASE.md','$specsfy-setup','no modo `database`','Antes de iniciar qualquer skill do framework','não se chama recursivamente','transição automática']);
+  includes(spec, ['PROJECT.md','.specsfy/STACK.md','.specsfy/RULES.md','.specsfy/DATABASE.md','specsfy-setup','no modo `database`','Antes de iniciar qualquer skill do framework','não se chama recursivamente','transição automática']);
   for (const path of ['AGENTS.md', 'specsfy-setup/references/framework-instructions.md']) includes(source(path), ['Antes de iniciar qualquer skill do framework']);
 });
 test('todas as skills operacionais carregam setup no início e no handoff', () => {
   assert.ok(names.length > 1);
-  for (const name of names.filter(name => name !== 'specsfy-setup')) includes(source(name + '/SKILL.md'), ['## Preparação obrigatória', 'Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup`', 'Em handoff automático, carregue-o de novo']);
-  for (const mode of ['stack', 'rules', 'database', 'data-discovery']) includes(source('specsfy-setup/references/' + mode + '.md'), ['## Preparação obrigatória', 'siga o modo `setup` de `$specsfy-setup`', 'Em handoff automático, repita o caminho curto']);
+  for (const name of names.filter(name => name !== 'specsfy-setup')) includes(source(name + '/SKILL.md'), ['## Preparação obrigatória', 'Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup`', 'Em handoff automático, carregue-o de novo']);
+  for (const mode of ['stack', 'rules', 'database', 'data-discovery']) includes(source('specsfy-setup/references/' + mode + '.md'), ['## Preparação obrigatória', 'siga o modo `setup` da skill `specsfy-setup`', 'Em handoff automático, repita o caminho curto']);
 });
 test('contrato de testes deriva da stack do consumidor', () => {
   const tdd = source('specsfy-06-implement/references/tests.md');

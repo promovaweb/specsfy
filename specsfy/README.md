@@ -97,7 +97,7 @@ interface e `UserProfile.md` para o perfil de interação. Personalizações
 homônimas ficam em `.specsfy/templates/custom/`, têm precedência e não são
 sobrescritas pelo CLI. Ele não cria uma spec de produto.
 
-Ao executar `$specsfy-setup`, o agente consulta o perfil, a conversa e os
+Ao executar a skill `specsfy-setup`, o agente consulta o perfil, a conversa e os
 arquivos do projeto antes de perguntar. Ele registra o nível de conhecimento e
 as respostas confirmadas em `.specsfy/USER-PROFILE.md`, não repete assuntos já
 respondidos e adapta a explicação: iniciantes recebem mais contexto, enquanto
@@ -121,12 +121,12 @@ projeção final. As outras quatro skills base atendem conversas sobre uma spec 
 o planejamento e acompanhamento de milestones, explicados no
 [guia de milestones](../docs/user/milestones.md).
 
-### 1. Capture uma entrada — `$specsfy-01-inbox`
+### 1. Capture uma entrada — `specsfy-01-inbox`
 
 Envie:
 
 ```text
-Use $specsfy-01-inbox para capturar:
+Use a skill specsfy-01-inbox para capturar:
 criar uma página /boas-vindas que cumprimente a pessoa pelo nome.
 ```
 
@@ -137,12 +137,12 @@ Entrada capturada em
 specs/inbox/2026-07-28-143205-pagina-boas-vindas.md
 ```
 
-### 2. Refine no backlog — `$specsfy-02-backlog`
+### 2. Refine no backlog — `specsfy-02-backlog`
 
 Envie:
 
 ```text
-Use $specsfy-02-backlog para refinar esta entrada:
+Use a skill specsfy-02-backlog para refinar esta entrada:
 criar uma página /boas-vindas que cumprimente a pessoa pelo nome.
 ```
 
@@ -155,14 +155,14 @@ Backlog registrado em specs/backlog/0001-pagina-boas-vindas.md
 #### Refinar a partir de texto livre
 
 ```text
-Use $specsfy-02-backlog para aprofundar este texto:
+Use a skill specsfy-02-backlog para aprofundar este texto:
 quero uma página /boas-vindas que cumprimente a pessoa pelo nome.
 ```
 
 #### Refinar a partir do backlog
 
 ```text
-Use $specsfy-02-backlog em specs/backlog/0001-pagina-boas-vindas.md
+Use a skill specsfy-02-backlog em specs/backlog/0001-pagina-boas-vindas.md
 ```
 
 O agente reavalia cada rodada e continua enquanto houver lacunas aplicáveis,
@@ -178,12 +178,12 @@ Você: Olá, visitante!
 Brief pronto para especificar.
 ```
 
-### 3. Crie a especificação — `$specsfy-03-specify`
+### 3. Crie a especificação — `specsfy-03-specify`
 
 #### Especificar a partir de texto livre
 
 ```text
-Use $specsfy-03-specify para criar uma especificação a partir deste texto:
+Use a skill specsfy-03-specify para criar uma especificação a partir deste texto:
 a página /boas-vindas mostra Olá e o nome informado.
 Sem nome, usa visitante.
 ```
@@ -191,7 +191,7 @@ Sem nome, usa visitante.
 #### Especificar a partir do backlog
 
 ```text
-Use $specsfy-03-specify para promover specs/backlog/0001-pagina-boas-vindas.md
+Use a skill specsfy-03-specify para promover specs/backlog/0001-pagina-boas-vindas.md
 ```
 
 Resultado:
@@ -204,12 +204,12 @@ specs/<estado>/0001-pagina-boas-vindas/spec.md
 Ela registra dois resultados esperados: com `?nome=Ana`, mostrar `Olá, Ana!`.
 Sem nome, mostrar `Olá, visitante!`.
 
-### 4. Confira a especificação — `$specsfy-04-validate`
+### 4. Confira a especificação — `specsfy-04-validate`
 
 Envie:
 
 ```text
-Use $specsfy-04-validate em specs/<estado>/0001-pagina-boas-vindas/spec.md
+Use a skill specsfy-04-validate em specs/<estado>/0001-pagina-boas-vindas/spec.md
 ```
 
 Resultado:
@@ -221,12 +221,12 @@ Definition Gate: Passed
 
 `READY` significa que a ideia está clara o bastante para virar trabalho.
 
-### 5. Divida o trabalho — `$specsfy-05-tasks`
+### 5. Divida o trabalho — `specsfy-05-tasks`
 
 Envie:
 
 ```text
-Use $specsfy-05-tasks em specs/<estado>/0001-pagina-boas-vindas/spec.md
+Use a skill specsfy-05-tasks em specs/<estado>/0001-pagina-boas-vindas/spec.md
 ```
 
 Resultado:
@@ -235,12 +235,12 @@ Resultado:
 2 tarefas preparadas.
 ```
 
-### 6. Prepare a verificação — `$specsfy-06-implement` no modo `tests`
+### 6. Prepare a verificação — `specsfy-06-implement` no modo `tests`
 
 Envie:
 
 ```text
-Use $specsfy-06-implement no modo tests em specs/<estado>/0001-pagina-boas-vindas/spec.md
+Use a skill specsfy-06-implement no modo tests em specs/<estado>/0001-pagina-boas-vindas/spec.md
 para preparar a verificação.
 ```
 
@@ -250,12 +250,12 @@ Resultado:
 Verificação preparada.
 ```
 
-### 7. Implemente — `$specsfy-06-implement` no modo `implement`
+### 7. Implemente — `specsfy-06-implement` no modo `implement`
 
 Envie:
 
 ```text
-Use $specsfy-06-implement em specs/<estado>/0001-pagina-boas-vindas/spec.md
+Use a skill specsfy-06-implement em specs/<estado>/0001-pagina-boas-vindas/spec.md
 ```
 
 Resultado:
@@ -266,12 +266,12 @@ Página /boas-vindas criada.
 Verificação aprovada.
 ```
 
-### 8. Altere a especificação — `$specsfy-update-spec`
+### 8. Altere a especificação — `specsfy-update-spec`
 
 Depois de implementar, imagine que você lembrou de uma regra:
 
 ```text
-Use $specsfy-update-spec em
+Use a skill specsfy-update-spec em
 specs/<estado>/0001-pagina-boas-vindas/spec.md:
 o nome deve ter no máximo 80 caracteres.
 ```
@@ -309,7 +309,7 @@ specsfy progress --project .
 specsfy progress --project . --json
 ```
 
-### 10. Converse antes da próxima etapa — `$specsfy-interviewer`
+### 10. Converse antes da próxima etapa — `specsfy-interviewer`
 
 Quando uma lacuna puder alterar o plano, a execução ou o aceite, o
 entrevistador lê a mesma spec e apresenta pelo menos três perguntas numeradas

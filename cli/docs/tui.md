@@ -50,7 +50,7 @@ em vermelho quando falha. A cada resultado a TUI recarrega o projeto.
 | `n` | Specs | Pede o título na barra de teclas e cria uma spec em `specs/draft/`, igual a `specsfy specs new`; `Enter` cria e `Esc` cancela. |
 | `c` | Backlog | Pede uma linha na barra de teclas e registra uma captura em `specs/inbox/`, igual a `specsfy inbox capture`; `Enter` registra e `Esc` cancela. |
 | `p` | Backlog | Processa a captura selecionada de `specs/inbox/`, pedindo as specs que a cobrem (por exemplo, `0004,0005`), igual a `specsfy inbox process --spec`. |
-| `b` | Backlog | Cria um item de backlog pedindo o título e a ideia; os outros campos ficam `A esclarecer` para refinar com `$specsfy-02-backlog`, igual a `specsfy backlog start`. |
+| `b` | Backlog | Cria um item de backlog pedindo o título e a ideia; os outros campos ficam `A esclarecer` para refinar com a skill `specsfy-02-backlog`, igual a `specsfy backlog start`. |
 | `v` | Gates | Roda o `specsfy verify` do projeto inteiro e mostra o relatório e os avisos de especialistas no painel Output. Use `Enter` para rodar os gates da spec selecionada. |
 
 `PgUp/PgDn` continuam rolando o Markdown; na aba Specs, `Espaço` deixou de

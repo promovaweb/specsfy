@@ -80,7 +80,7 @@ Especialistas de tecnologia (`postgres`, `supabase`, `redis`, `laravel`, `react`
 Use a seção 8 e os sinais de cada tarefa. Carregue as skills previstas para
 `tasks` no modo aplicável e incorpore as verificações técnicas ao checklist
 existente. Na tarefa, inclua um item sem checkbox
-`Especialista: $specsfy-specialist-<nome> (<modo>)` por referência
+`Especialista: specsfy-specialist-<nome> (<modo>)` por referência
 aplicável. Registre o item logo abaixo da linha da tarefa. Se o planejamento
 revelar um sinal novo, sincronize o cabeçalho e a seção 8 com a seleção.
 
@@ -93,5 +93,5 @@ Registre a pendência e prossiga com o que puder enquanto ela estiver aberta.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-<nome> --agent universal --copy --full-depth
+  --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```

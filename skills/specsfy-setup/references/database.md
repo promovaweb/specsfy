@@ -4,7 +4,7 @@ Este modo garante que `.specsfy/DATABASE.md` mostre a estrutura de dados que
 o código realmente implementa, ao lado do que a conversa definiu. Uma mudança
 de dados só está completa quando o mapa a reflete.
 
-Referência do modo `database` de `$specsfy-setup`. Descobrir com a pessoa
+Referência do modo `database` da skill `specsfy-setup`. Descobrir com a pessoa
 quais dados guardar é trabalho do modo `data-discovery`, e o stack fica com
 o modo `stack`.
 
@@ -19,7 +19,7 @@ o modo `stack`.
 
 ## Preparação obrigatória
 
-Antes de executar este modo, siga o modo `setup` de `$specsfy-setup` na
+Antes de executar este modo, siga o modo `setup` da skill `specsfy-setup` na
 raiz do projeto, pelo caminho curto quando o contexto já foi reconciliado
 nesta conversa. Em handoff automático, repita o caminho curto antes desta
 etapa. Reutilize a raiz confirmada na conversa e não prossiga se o setup

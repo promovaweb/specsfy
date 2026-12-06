@@ -13,10 +13,10 @@ description: Modelar, consultar, migrar e operar PostgreSQL com integridade, ín
 - Acionar também quando um ORM (Eloquent, Prisma, Drizzle) gerar SQL
   ineficiente e a causa raiz for modelagem ou índice, não a API do ORM.
 - Não acionar para escolhas específicas de Supabase (RLS, Auth, Realtime,
-  Edge Functions): usar `$specsfy-specialist-supabase`, que aplica Postgres
+  Edge Functions): usar a skill `specsfy-specialist-supabase`, que aplica Postgres
   por baixo com essas camadas adicionais.
-- Combinar com `$specsfy-specialist-laravel` quando o ponto de entrada for
-  Eloquent e com `$specsfy-specialist-observability` quando o
+- Combinar com a skill `specsfy-specialist-laravel` quando o ponto de entrada for
+  Eloquent e com a skill `specsfy-specialist-observability` quando o
   gargalo abranger além do banco (aplicação, rede, cache).
 
 ## No Specsfy
@@ -34,17 +34,17 @@ description: Modelar, consultar, migrar e operar PostgreSQL com integridade, ín
      indicada. Só `specsfy-05-tasks` escreve a seção 14: aqui apenas se indica
      o que a tarefa deve prever, sem criar tarefa.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-postgres`. Sem indicação, confirme pelo
+   `Especialista: specsfy-specialist-postgres`. Sem indicação, confirme pelo
    "Quando usar" acima se o banco é Postgres e qual versão está instalada.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. Leve schema, índice e plano real para a subseção `Migrations` da seção 8
    e para `### 9. Modelo de dados`, e mantenha `.specsfy/DATABASE.md`
-   sincronizado pela skill `$specsfy-setup` no modo `database`.
+   sincronizado pela skill `specsfy-setup` no modo `database`.
 
 ## Fluxo
 
@@ -128,29 +128,29 @@ description: Modelar, consultar, migrar e operar PostgreSQL com integridade, ín
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-modeling` para entidades, relações e ciclo de vida
+- `specsfy-specialist-modeling` para entidades, relações e ciclo de vida
   antes dos detalhes específicos do Postgres.
-- `$specsfy-specialist-application-security` define ameaça, autorização e
+- `specsfy-specialist-application-security` define ameaça, autorização e
   isolamento que constraints, roles e RLS materializam no banco.
-- `$specsfy-specialist-supabase` quando o Postgres for gerenciado por
+- `specsfy-specialist-supabase` quando o Postgres for gerenciado por
   Supabase (RLS, Auth, Realtime, pooling específico).
-- `$specsfy-specialist-laravel` quando o ponto de entrada for Eloquent e a
+- `specsfy-specialist-laravel` quando o ponto de entrada for Eloquent e a
   correção precisar refletir em migration/model.
-- `$specsfy-specialist-observability` quando o gargalo não se resolver só com
+- `specsfy-specialist-observability` quando o gargalo não se resolver só com
   índice/plano (rede, cache, aplicação) e para métricas e alertas de banco em
   produção (conexões, locks, replicação, lag).
-- `$specsfy-specialist-redis` quando parte do estado consultado estiver em
+- `specsfy-specialist-redis` quando parte do estado consultado estiver em
   cache fora do banco: o Postgres continua sendo a fonte de verdade que o
   Redis nunca substitui.
-- `$specsfy-specialist-docker` para empacotar e operar o servidor Postgres
+- `specsfy-specialist-docker` para empacotar e operar o servidor Postgres
   em container (imagem oficial, volume de dados, healthcheck): escolha de
   schema, índice e plano continuam aqui.
-- `$specsfy-specialist-mysql` cobre o outro banco relacional quando o projeto
+- `specsfy-specialist-mysql` cobre o outro banco relacional quando o projeto
   usa MySQL ou Percona: semântica de índice, lock e DDL não é transportável
   entre os dois.
-- `$specsfy-specialist-mongodb` cobre o caso de documento quando o dado
+- `specsfy-specialist-mongodb` cobre o caso de documento quando o dado
   relacional não serve; aqui permanece a integridade referencial do schema.
-- `$specsfy-specialist-n8n` quando o Postgres guarda workflow, execução e
+- `specsfy-specialist-n8n` quando o Postgres guarda workflow, execução e
   credencial da instância n8n: o schema, o índice e a poda continuam aqui.
 
 Leia [references/standards.md](references/standards.md) para tipos, índices,

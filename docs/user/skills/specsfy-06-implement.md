@@ -30,7 +30,7 @@ Para preparar o próximo teste focal e produzir a prova de RED, peça o modo
 `tests` no passo `prepare`:
 
 ```text
-Use $specsfy-06-implement no modo tests, passo prepare, para
+Use a skill specsfy-06-implement no modo tests, passo prepare, para
 specs/<estado>/0004-recuperar-senha/spec.md.
 ```
 
@@ -38,13 +38,13 @@ Para conferir os testes e a rastreabilidade de uma entrega existente, peça o
 passo `verify`:
 
 ```text
-Use $specsfy-06-implement no modo tests, passo verify, na spec 0004.
+Use a skill specsfy-06-implement no modo tests, passo verify, na spec 0004.
 ```
 
 Para executar o plano, peça o modo `implement`:
 
 ```text
-Use $specsfy-06-implement para executar a próxima tarefa pronta de
+Use a skill specsfy-06-implement para executar a próxima tarefa pronta de
 specs/<estado>/0004-recuperar-senha/spec.md.
 ```
 
@@ -95,7 +95,7 @@ suíte normal do projeto, não em um arquivo `.feature` nem em uma segunda suít
 
 1. A skill confirma Definition Gate e Plan Gate aprovados.
 2. Para uma interface, confere as telas, menus, formulário, ações e estados definidos.
-3. Em React, carrega `$specsfy-specialist-ui-components`, localiza os
+3. Em React, carrega a skill `specsfy-specialist-ui-components`, localiza os
    componentes atuais e define quais serão reaproveitados ou adaptados antes
    de escrever JSX ou TSX.
 4. Verifica a tarefa predecessora e o RED atual.
@@ -160,7 +160,7 @@ O arquivo da migration precisa existir e os comandos registrados precisam ter
 saída zero; declarar um runner não executa migrations nem comprova que o banco
 foi atualizado. O comentário `specsfy:evidence` deve refletir a execução real.
 
-Ao atualizar a stack, `$specsfy-setup` no modo `stack` registra a presença
+Ao atualizar a stack, `specsfy-setup` no modo `stack` registra a presença
 dessa configuração em `.specsfy/STACK.md` e preserva o conteúdo de
 `migrations.json`.
 

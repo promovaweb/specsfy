@@ -785,7 +785,7 @@ Operações: listar, criar, editar, apagar
 
 ### 14. Tarefas
 
-- As tarefas executáveis ainda não foram decompostas. `$specsfy-05-tasks`
+- As tarefas executáveis ainda não foram decompostas. `specsfy-05-tasks`
   preencherá esta seção com dependências, checklists e referências de aceite.
   Os IDs T020 a T023 da seção 10 ficam reservados às operações de interface.
 

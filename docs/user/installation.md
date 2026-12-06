@@ -77,6 +77,13 @@ Quando o projeto estiver em um Hub, use o subdiretório escolhido pela pessoa em
 `--project`, como `specsfy install --project apps/portal`. O setup confirma o
 mesmo caminho e mantém nele os contextos, as specs e o trabalho de código.
 
+As skills funcionam no Claude Code, no Codex, no Antigravity CLI (`agy`) e no
+OpenCode. Por padrão, o instalador entrega as skills aos quatro: o Codex, o
+Antigravity e o OpenCode leem `.agents/skills/` e o Claude Code lê a cópia em
+`.claude/skills/`. Para mudar a lista, use
+`specsfy config set skills.agents claude-code,codex`. Dentro do agente, peça a
+skill pelo nome, como "use a skill `specsfy-01-inbox`".
+
 O instalador publica as etapas numeradas a partir de
 `.agents/skills/specsfy-01-inbox`, grava o contrato central em
 `.specsfy/Spec.md` e adiciona templates, exemplos e registros técnicos em
@@ -98,7 +105,7 @@ Projetos existentes recebem o Designfy com `specsfy update` ou com a tecla
 `u` na aba **Skills**. Use `specsfy update --check` para conferir a
 pendência antes de aplicar.
 
-Ao executar `$specsfy-setup`, o template também gera `DESIGNSYSTEM.MD` na raiz
+Ao executar a skill `specsfy-setup`, o template também gera `DESIGNSYSTEM.MD` na raiz
 do projeto quando o arquivo ainda não existe. O setup preserva um arquivo local
 existente e deixa a aplicação pronta para registrar seus padrões de CRUD,
 dashboard e interface.

@@ -18,9 +18,9 @@ description: "{{Verbo(s) no infinitivo + domínio coberto e, se houver vários m
 Não use para:
 
 - {{Caso adjacente coberto por outra skill}}. Use
-  `$specsfy-specialist-{{skill-vizinha}}`.
+  `specsfy-specialist-{{skill-vizinha}}`.
 
-Combine com `$specsfy-specialist-{{skill-complementar}}` quando
+Combine com a skill `specsfy-specialist-{{skill-complementar}}` quando
 {{condição que exige as duas}}.
 
 ## No Specsfy
@@ -33,14 +33,14 @@ Combine com `$specsfy-specialist-{{skill-complementar}}` quando
    (`.specsfy/{{DATABASE}}.md`, `.specsfy/{{PACKAGES}}.md`,
    `{{INTERFACE}}.md`) quando a tarefa tocar dados, telas ou pacotes.
 2. Siga o modo indicado na spec ou na tarefa, no formato
-   `Especialista: $specsfy-specialist-{{slug}} ({{modo}})`. Sem indicação,
+   `Especialista: specsfy-specialist-{{slug}} ({{modo}})`. Sem indicação,
    escolha o modo pelo "Quando usar" acima.
 3. Devolva a conclusão para a seção da spec ou para a tarefa que a fase está
    escrevendo; não abra arquivo paralelo. Se faltar informação, registre como
    dúvida aberta da spec.
 4. Não mude o estado da spec nem marque gate: isso pertence a
-   `$specsfy-03-specify`, `$specsfy-04-validate`, `$specsfy-05-tasks` e
-   `$specsfy-06-implement`.
+   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
+   `specsfy-06-implement`.
 5. {{Item próprio do domínio: o artefato que este especialista confirma na
    spec, no `.specsfy/*.md` ou na tarefa e o que ele encaminha para a fase}}.
 
@@ -102,9 +102,9 @@ checagem.
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-{{skill-relacionada-1}}` para {{fronteira clara de
+- `specsfy-specialist-{{skill-relacionada-1}}` para {{fronteira clara de
   responsabilidade}}.
-- `$specsfy-specialist-{{skill-relacionada-2}}` quando {{condição}}.
+- `specsfy-specialist-{{skill-relacionada-2}}` quando {{condição}}.
 
 Use `references/standards.md` como índice das referências por modo e das
 fontes oficiais, com as regras comuns do domínio. Aprofunde decisões,

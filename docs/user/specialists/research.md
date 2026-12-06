@@ -127,7 +127,7 @@ registrada com a [Arquitetura](architecture.md).
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-research --agent universal --copy --full-depth
+  --skill specsfy-specialist-research --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

@@ -1,6 +1,6 @@
 # Mapa de composição
 
-Use este mapa, junto de `$specsfy-specialist-interface` (modo ui), para decidir quais
+Use este mapa, junto da skill `specsfy-specialist-interface` (modo ui), para decidir quais
 famílias de `assets/components/` consultar e em qual ordem. Os nomes `ui-*`
 abaixo são rótulos de família herdados pelas composições; consulte a
 correspondência em [catalog.md](catalog.md).

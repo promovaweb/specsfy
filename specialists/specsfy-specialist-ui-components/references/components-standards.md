@@ -5,7 +5,7 @@
 ## Seleção antes da cópia
 
 1. Leia `DESIGNSYSTEM.MD`, defina a tarefa principal e os estados necessários com
-   `$specsfy-specialist-interface` (modo ui).
+   `specsfy-specialist-interface` (modo ui).
 2. Para CRUD, fixe um `PageHeader` reutilizável, `DataGrid`, `DetailLists` e
    seções de formulário em duas colunas responsivas conforme a superfície antes
    de consultar `catalog.md`. A lista ocupa a largura disponível, exibe `ID` e

@@ -35,18 +35,18 @@ test('especialista ausente exige autorização e instalação por npx',()=>{
 });
 test('ausência de RED reabre plano antes de TDD automático',()=>{
  includes(normalize(source('Spec.md')),['Plan Gate já estiver `Passed`']);
- includes(normalize(source('specsfy-06-implement/references/implement.md')),['retorne automaticamente para `$specsfy-05-tasks`']);
- includes(normalize(skill('specsfy-05-tasks')),['`Defined`, `Planned` ou `Implementing`','reabra o Ato II','chame automaticamente `$specsfy-06-implement` no modo `tests`']);
+ includes(normalize(source('specsfy-06-implement/references/implement.md')),['retorne automaticamente para a skill `specsfy-05-tasks`']);
+ includes(normalize(skill('specsfy-05-tasks')),['`Defined`, `Planned` ou `Implementing`','reabra o Ato II','chame automaticamente a skill `specsfy-06-implement` no modo `tests`']);
 });
 test('cadeia principal e retornos críticos nomeiam seus destinos',()=>{
  const routes={'specsfy-01-inbox':'specsfy-02-backlog','specsfy-02-backlog':'specsfy-03-specify','specsfy-03-specify':'specsfy-04-validate','specsfy-04-validate':'specsfy-05-tasks','specsfy-05-tasks':'specsfy-06-implement','specsfy-06-implement':'specsfy-05-tasks','specsfy-update-spec':'specsfy-04-validate'};
- for(const [name,destination] of Object.entries(routes))includes(skill(name),['$'+destination]);
- for(const name of ['specsfy-06-implement'])includes(normalize(skill(name)),['carregue automaticamente `$specsfy-update-spec`']);
- for(const name of ['specsfy-02-backlog','specsfy-04-validate','specsfy-05-tasks'])includes(skill(name),['$specsfy-update-spec']);
+ for(const [name,destination] of Object.entries(routes))includes(skill(name),['`'+destination+'`']);
+ for(const name of ['specsfy-06-implement'])includes(normalize(skill(name)),['carregue automaticamente a skill `specsfy-update-spec`']);
+ for(const name of ['specsfy-02-backlog','specsfy-04-validate','specsfy-05-tasks'])includes(skill(name),['specsfy-update-spec']);
 });
 test('update-spec é a entrada de mudanças tardias',()=>{
  const text=skill('specsfy-update-spec');
  includes(text.split('---')[1],['esqueceu','adicionar','remover','corrigir','mudar','spec existente']);
- includes(normalize(text),['não cria uma spec nova','não implementa','$specsfy-02-backlog','$specsfy-04-validate','$specsfy-05-tasks']);
+ includes(normalize(text),['não cria uma spec nova','não implementa','specsfy-02-backlog','specsfy-04-validate','specsfy-05-tasks']);
  includes(text,['analyze_change.mjs']);
 });

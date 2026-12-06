@@ -93,7 +93,7 @@ limite entre servidor e cliente.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-nextjs --agent universal --copy --full-depth
+  --skill specsfy-specialist-nextjs --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

@@ -145,7 +145,7 @@ Veja a [referência técnica do Traefik](../../../specialists/specsfy-specialist
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-docker --agent universal --copy --full-depth
+  --skill specsfy-specialist-docker --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados

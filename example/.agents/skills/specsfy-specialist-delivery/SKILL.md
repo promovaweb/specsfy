@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-delivery
-description: Coordenar a entrega com os modos deploy (release completo em servidor Docker e Swarm via Ansible, scaffold, inventário, Vault e publicação), versioning (SEMVER, incremento, tag Git e alinhamento entre artefato, imagem, manifesto e deploy) e ci-cd (pipeline, GitHub Actions, artefato imutável, promoção entre ambientes, migrations, rollout e rollback). Use para release, deploy, versão, tag, pipeline, promoção ou escolha entre rolling, blue-green, canary e feature flag; não use para o estado Debian do host (`$specsfy-specialist-server`), para build de imagem e topologia Swarm (`$specsfy-specialist-docker`), para os sinais que decidem o rollout (`$specsfy-specialist-observability`), para branches e conflitos (`$specsfy-specialist-git`) nem para hardening de credencial de pipeline (`$specsfy-specialist-application-security`).
+description: Coordenar a entrega com os modos deploy (release completo em servidor Docker e Swarm via Ansible, scaffold, inventário, Vault e publicação), versioning (SEMVER, incremento, tag Git e alinhamento entre artefato, imagem, manifesto e deploy) e ci-cd (pipeline, GitHub Actions, artefato imutável, promoção entre ambientes, migrations, rollout e rollback). Use para release, deploy, versão, tag, pipeline, promoção ou escolha entre rolling, blue-green, canary e feature flag; não use para o estado Debian do host (`specsfy-specialist-server`), para build de imagem e topologia Swarm (`specsfy-specialist-docker`), para os sinais que decidem o rollout (`specsfy-specialist-observability`), para branches e conflitos (`specsfy-specialist-git`) nem para hardening de credencial de pipeline (`specsfy-specialist-application-security`).
 ---
 
 # Entrega
@@ -20,14 +20,14 @@ número e o ci-cd desenha pipeline, promoção e rollback.
 Não use para:
 
 - Estado Debian do host, playbook, role, Vault operacional ou relatório de
-  servidor. Use `$specsfy-specialist-server`.
+  servidor. Use a skill `specsfy-specialist-server`.
 - `Dockerfile`, Compose, Swarm, secrets de cluster e mecânica de
-  `update_config`. Use `$specsfy-specialist-docker`.
-- Branch, merge, conflito e ciclo de release. Use `$specsfy-specialist-git`.
+  `update_config`. Use a skill `specsfy-specialist-docker`.
+- Branch, merge, conflito e ciclo de release. Use a skill `specsfy-specialist-git`.
 - Sinais objetivos de erro, latência e saturação que continuam, pausam ou
-  revertem um rollout. Use `$specsfy-specialist-observability`.
+  revertem um rollout. Use a skill `specsfy-specialist-observability`.
 - Hardening de credencial de pipeline, assinatura e supply chain. Use
-  `$specsfy-specialist-application-security`.
+  `specsfy-specialist-application-security`.
 
 ## No Specsfy
 
@@ -45,7 +45,7 @@ escreve e a conclusão volta para a spec.
      `specsfy-05-tasks` escreve a seção 14, então apenas indicar o que a tarefa
      deve prever; em `specsfy-06-implement`, seguir a tarefa indicada.
 2. Seguir o modo indicado na spec ou na tarefa
-   (`Especialista: $specsfy-specialist-delivery (deploy)`, `(versioning)` ou
+   (`Especialista: specsfy-specialist-delivery (deploy)`, `(versioning)` ou
    `(ci-cd)`); sem indicação, escolher pelo "Quando usar".
 3. Devolver as conclusões para a seção da spec ou para a tarefa que a fase está
    escrevendo, nunca em arquivo paralelo. Se faltar informação, registrar como
@@ -70,8 +70,8 @@ escreve e a conclusão volta para a spec.
    PHP, extensões, dependências, assets, entrypoint, usuário interno, portas,
    healthcheck e comando da aplicação. Preservar trechos personalizados e
    apresentar o diff antes de substituir arquivo sem marcações gerenciadas.
-4. Acionar `$specsfy-specialist-server` para o estado do host e
-   `$specsfy-specialist-docker` para imagem, Compose e Swarm.
+4. Acionar a skill `specsfy-specialist-server` para o estado do host e
+   `specsfy-specialist-docker` para imagem, Compose e Swarm.
 5. Executar a validação do modo antes de declarar a entrega concluída.
 
 ### Modo deploy
@@ -282,18 +282,18 @@ No modo ci-cd:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-server` define o estado Debian do host, executa a
+- `specsfy-specialist-server` define o estado Debian do host, executa a
   automação com escrita e produz o relatório somente leitura.
-- `$specsfy-specialist-docker` prepara imagem, Compose e Swarm, incluindo
+- `specsfy-specialist-docker` prepara imagem, Compose e Swarm, incluindo
   `update_config`, secrets e o rollout dentro do cluster.
-- `$specsfy-specialist-git` entrega a branch e a tag corretas no Gitflow e
+- `specsfy-specialist-git` entrega a branch e a tag corretas no Gitflow e
   resolve conflito já aberto.
-- `$specsfy-specialist-observability` fornece os sinais objetivos que continuam,
+- `specsfy-specialist-observability` fornece os sinais objetivos que continuam,
   pausam ou revertem um rollout.
-- `$specsfy-specialist-application-security` revisa credencial de pipeline,
+- `specsfy-specialist-application-security` revisa credencial de pipeline,
   assinatura de artefato e supply chain.
-- `$specsfy-specialist-cloudflare` e `$specsfy-specialist-n8n` recebem a
-  promoção coordenada aqui, e `$specsfy-specialist-testing` prova a versão
+- `specsfy-specialist-cloudflare` e `specsfy-specialist-n8n` recebem a
+  promoção coordenada aqui, e `specsfy-specialist-testing` prova a versão
   promovida antes da tag.
 
 Leia [references/standards.md](references/standards.md) para os padrões comuns,

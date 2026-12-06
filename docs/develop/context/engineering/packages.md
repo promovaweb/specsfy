@@ -37,7 +37,7 @@ documento registra somente finalidade, política e restrições. Na ausência de
 manifest, comandos explícitos revelam dependências efêmeras.
 
 Nos projetos consumidores, `.specsfy/PACKAGES.md` é a projeção reconstruível
-dessas fontes. `$specsfy-documentator` lista dependências npm e Composer
+dessas fontes. `specsfy-documentator` lista dependências npm e Composer
 diretas e transitivas, acrescenta a descrição local disponível e declara a
 ausência de finalidade quando nenhum metadado confiável existir. Esse
 inventário não redefine a política nem substitui manifests e lockfiles.

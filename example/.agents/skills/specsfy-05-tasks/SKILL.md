@@ -13,7 +13,7 @@ verdade.
 
 ## Preparação obrigatória
 
-Antes de executar esta skill, carregue obrigatoriamente `$specsfy-setup` na
+Antes de executar esta skill, carregue obrigatoriamente a skill `specsfy-setup` na
 raiz do projeto. Em handoff automático, carregue-o de novo antes desta etapa.
 Reutilize a raiz confirmada na conversa e não prossiga se o setup apontar uma
 pendência.
@@ -34,7 +34,7 @@ desta skill é qual runner de testes adotar em projeto Node sem PHP.
 - `Plan Gate: Passed`, `Status: Planned` e `Gate do Ato II — Plano` estão
   registrados, e `specsfy specs transition <id> planned`, equivalente a
   `specsfy specs transition <id> planned`, foi executado;
-- `$specsfy-06-implement` foi carregada no modo `implement`.
+- `specsfy-06-implement` foi carregada no modo `implement`.
 
 ## Proteção do banco no plano
 
@@ -61,11 +61,11 @@ dados de desenvolvimento.
 Ao concluir esta etapa ou detectar trabalho de outra etapa, anuncie
 `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e resolva-a
 quando pertencer ao próprio escopo. Quando houver troca de responsabilidade,
-anuncie `Transição automática: $specsfy-05-tasks → $<destino> — motivo:
+anuncie `Transição automática: specsfy-05-tasks → <destino> — motivo:
 <motivo> — resultado esperado: <resultado>` e carregue imediatamente a skill de
 destino, sem pedir confirmação nem repetir o comando. Continue na mesma
 conversa. Depois de uma correção necessária a esta etapa, anuncie `Retomada
-automática: $<destino> → $specsfy-05-tasks — pendência resolvida:
+automática: <destino> → specsfy-05-tasks — pendência resolvida:
 <resultado>` e retome-a imediatamente. Reavalie o estado após cada handoff para
 evitar ciclos. Não peça confirmação para o handoff; ações sensíveis continuam
 exigindo autorização específica.
@@ -101,9 +101,9 @@ configurações do repositório. Depois siga a ordem:
    Use os sinais de stack, aplicação, regras e persistência para planejar a
    documentação junto da mudança, sem inferir requisito novo.
 5. Se faltar uma decisão que mude arquitetura, dados ou aceite, anuncie e
-   retorne automaticamente para `$specsfy-02-backlog`. Depois da decisão, use
-   `$specsfy-update-spec` quando a spec já tiver sido aprovada ou
-   `$specsfy-03-specify` durante a definição inicial.
+   retorne automaticamente para a skill `specsfy-02-backlog`. Depois da decisão, use
+   `specsfy-update-spec` quando a spec já tiver sido aprovada ou
+   `specsfy-03-specify` durante a definição inicial.
 
 ## Gerar
 
@@ -153,7 +153,7 @@ plano técnico e aplique as atualizações de status e gates descritas abaixo.
   Node, usa o runner confirmado pelo usuário e o script `test:tdd`.
 - Faça cada tarefa `[CODE]` depender do predecessor TDD da mesma fatia com RED.
 - Faça toda tarefa `[CODE]` exigir a reconstrução independente de `docs/` por
-  `$specsfy-documentator` antes de `EXECUTE`, inclusive quando a documentação
+  `specsfy-documentator` antes de `EXECUTE`, inclusive quando a documentação
   já existia.
 
 ### Interface para pessoas
@@ -173,7 +173,7 @@ Quando `Interface para pessoas` for `Sim`:
   estados, consumidores e regra de reaproveitamento de todos os blocos criados
   ou alterados;
 - em projetos React, cada tarefa de tela inclui
-  `Especialista: $specsfy-specialist-ui-components (components)` para orientar
+  `Especialista: specsfy-specialist-ui-components (components)` para orientar
   a busca, o reaproveitamento e a adaptação de componentes. Se a skill
   estiver ausente, siga o protocolo da seção Especialistas antes de liberar
   a tarefa `[CODE]`;
@@ -287,7 +287,7 @@ siga a ordem de dependências da seção 14. Selecione a primeira tarefa
 `[TEST] [TDD]` aberta exigida pelo Plan Gate cujas dependências já estejam
 concluídas. Use a ordem da seção 14 para desempatar entre tarefas prontas.
 
-Com o ID da tarefa, chame automaticamente `$specsfy-06-implement` no modo
+Com o ID da tarefa, chame automaticamente a skill `specsfy-06-implement` no modo
 `tests`, passo `prepare`. A skill registra um RED e devolve o controle após
 concluir essa tarefa.
 A cada retorno, execute o validador com `--allow-draft`, confira a evidência e
@@ -307,14 +307,14 @@ Se a validação final falhar, mantenha `Status: Defined`, registre
 `Plan Gate: Failed` e `Delivery Gate: Pending` e relate as pendências.
 
 Quando a conversa alterar abrangência, dependência ou capacidade necessária,
-chame `$specsfy-interviewer` antes de replanejar e atualize o Effort com
+chame a skill `specsfy-interviewer` antes de replanejar e atualize o Effort com
 justificativa.
 
 ## Relatar
 
 Informe a contagem total e por tipo, o caminho crítico, as oportunidades
 `[P]` e a cobertura de IDs. Quando o gate passar, anuncie e carregue
-automaticamente `$specsfy-06-implement` no modo `implement`. O plano vive
+automaticamente a skill `specsfy-06-implement` no modo `implement`. O plano vive
 somente na spec, sem `tasks.md`.
 
 ## Ver o progresso
@@ -347,13 +347,13 @@ node .agents/skills/specsfy-05-tasks/scripts/progress.mjs <raiz> --json
   monitor e volte ao progresso depois que o documento for atualizado ou que a
   avaliação sem impacto estiver registrada.
 - `docs/` ausente ou desatualizado também impede a entrega: carregue
-  `$specsfy-documentator` e volte ao progresso depois que `docs/` for
+  `specsfy-documentator` e volte ao progresso depois que `docs/` for
   reconstruída.
 - Encaminhe pelo estado observado, anunciando e carregando a skill na mesma
   conversa, sem pedir confirmação: se uma spec existente precisar mudar de
-  comportamento ou de plano, carregue `$specsfy-update-spec`; sem nenhuma spec
-  e com captura a avançar, carregue `$specsfy-02-backlog`; com intenção e
-  definição suficientes, carregue `$specsfy-03-specify`; nos demais casos,
+  comportamento ou de plano, carregue a skill `specsfy-update-spec`; sem nenhuma spec
+  e com captura a avançar, carregue a skill `specsfy-02-backlog`; com intenção e
+  definição suficientes, carregue a skill `specsfy-03-specify`; nos demais casos,
   siga a próxima skill responsável que o relatório do progresso indica.
 - Não edite specs, checkboxes, testes ou código durante a consulta e não
   deduza progresso de commits, arquivos soltos ou memória da conversa. Para
@@ -365,4 +365,4 @@ Ao decompor a entrega, consulte a seção 8 da spec e
 [a tabela de sinais](references/specialists.md). Carregue os especialistas
 aplicáveis ao planejamento. Em tarefas de UI, dados, API, deploy ou qualquer
 outro sinal aplicável, registre um item sem checkbox
-`Especialista: $specsfy-specialist-<nome> (<modo>)` por especialista e modo.
+`Especialista: specsfy-specialist-<nome> (<modo>)` por especialista e modo.

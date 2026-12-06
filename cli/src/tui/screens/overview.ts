@@ -26,19 +26,19 @@ export function nextSteps(overview: ProjectOverview): string[] {
   const steps: string[] = [];
   const pendingInbox = overview.inbox.filter((item) => !item.processed).length;
   if (!overview.specs.length && !overview.backlog.length && !pendingInbox) {
-    steps.push("Capture an idea with $specsfy-01-inbox");
+    steps.push("Capture an idea with the specsfy-01-inbox skill");
     steps.push(`Or install the framework: ${manifest.bin} install`);
   }
-  if (pendingInbox) steps.push(`Process ${pendingInbox} inbox capture(s) with $specsfy-02-backlog`);
+  if (pendingInbox) steps.push(`Process ${pendingInbox} inbox capture(s) with the specsfy-02-backlog skill`);
   const openBacklog = overview.backlog.filter((item) => !/promoted|done|discarded/i.test(item.status)).length;
-  if (openBacklog) steps.push(`Turn ${openBacklog} backlog item(s) into specs with $specsfy-03-specify`);
+  if (openBacklog) steps.push(`Turn ${openBacklog} backlog item(s) into specs with the specsfy-03-specify skill`);
   for (const spec of overview.specs) {
     if (steps.length >= 5) break;
-    if (spec.definition_gate !== "Passed") steps.push(`Validate ${spec.slug} with $specsfy-04-validate`);
-    else if (spec.plan_gate !== "Passed") steps.push(`Plan the tasks of ${spec.slug} with $specsfy-05-tasks`);
-    else if (spec.delivery_gate !== "Passed" || spec.pending_tasks > 0) steps.push(`Implement ${spec.slug} with $specsfy-06-implement`);
+    if (spec.definition_gate !== "Passed") steps.push(`Validate ${spec.slug} with the specsfy-04-validate skill`);
+    else if (spec.plan_gate !== "Passed") steps.push(`Plan the tasks of ${spec.slug} with the specsfy-05-tasks skill`);
+    else if (spec.delivery_gate !== "Passed" || spec.pending_tasks > 0) steps.push(`Implement ${spec.slug} with the specsfy-06-implement skill`);
   }
-  if (!steps.length) steps.push("Every spec has passed its gates. Capture the next idea with $specsfy-01-inbox");
+  if (!steps.length) steps.push("Every spec has passed its gates. Capture the next idea with the specsfy-01-inbox skill");
   return steps.slice(0, 5);
 }
 
@@ -198,7 +198,7 @@ export function overviewSpecs(overview: ProjectOverview): SpecSummary[] {
 }
 
 function specsPanel(renderer: CliRenderer, theme: Theme, overview: ProjectOverview, layout: OverviewLayout, selected: number): Renderable[] {
-  if (!overview.specs.length) return [dim(renderer, theme, "No specs yet. Capture an idea with $specsfy-01-inbox.")];
+  if (!overview.specs.length) return [dim(renderer, theme, "No specs yet. Capture an idea with the specsfy-01-inbox skill.")];
   const rows = overviewSpecs(overview);
   const nodes: Renderable[] = rows.map((spec, index) => {
     const { full, empty } = barCells(spec.percent, 100, layout.specBar);

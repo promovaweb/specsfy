@@ -97,17 +97,17 @@ para próxima etapa com comentário do ponto onde parou. Na entrega, use
   os arquivos regulares encontrados em `specs/`, sem alterar as fontes do
   GitHub Spec Kit.
 - Antes de iniciar qualquer skill do framework, executar obrigatoriamente
-  `$specsfy-setup` para verificar e reconciliar os contextos iniciais e
+  `specsfy-setup` para verificar e reconciliar os contextos iniciais e
   os blocos reservados em `AGENTS.md` e `CLAUDE.md`. A única exceção é a própria
-  `$specsfy-setup`, que não se chama recursivamente. Em uma transição
+  `specsfy-setup`, que não se chama recursivamente. Em uma transição
   automática,
   executar novamente o setup com a mesma raiz já confirmada antes de carregar a
   skill de destino. Em projetos com GitHub Spec Kit, a mesma execução atualiza
   apenas o bloco gerenciado de `SPECKIT.md` e exige a leitura dos arquivos
   originais.
-  Executar `$specsfy-documentator` quando `PACKAGES.md` estiver ausente ou
+  Executar a skill `specsfy-documentator` quando `PACKAGES.md` estiver ausente ou
   desatualizado.
-- Executar `$specsfy-setup` no modo `stack` após mudanças estruturais de
+- Executar a skill `specsfy-setup` no modo `stack` após mudanças estruturais de
   tecnologia, no modo `rules` para regras confirmadas e no modo `database`
   sempre que banco, schema, tabela, campo, relação ou migration mudar.
 - Toda tarefa que cria ou altera a estrutura do banco inclui uma tarefa
@@ -117,7 +117,7 @@ para próxima etapa com comentário do ponto onde parou. Na entrega, use
 - Executar
   `.agents/skills/specsfy-setup/scripts/monitor_context.mjs --project . --check`
   no início, após cada tarefa de implementação e antes do Delivery Gate.
-- Executar `$specsfy-documentator` depois de cada tarefa de implementação e
+- Executar a skill `specsfy-documentator` depois de cada tarefa de implementação e
   sempre que o usuário pedir uma reconstrução técnica. A skill lê todo o
   projeto e mantém a projeção completa em `docs/` e `.specsfy/PACKAGES.md`,
   sem depender de uma spec.
@@ -279,10 +279,10 @@ componentes próprios. Antes de criar uma peça, leia `INTERFACE.md`, localize
 algo reutilizável e registre nela cada arquivo criado ou reaproveitado, sua
 origem, seus consumidores e o componente shadcn/ui ou ReUI correspondente.
 
-Orquestre `$specsfy-specialist-interface` para analisar o sistema atual,
+Orquestre a skill `specsfy-specialist-interface` para analisar o sistema atual,
 conduzir a descoberta, fechar jornada e fluxo e definir composição e estados;
 depois use o especialista da stack de interface detectada, como
-`$specsfy-specialist-react` somente em projetos React, para materializar o que
+`specsfy-specialist-react` somente em projetos React, para materializar o que
 foi especificado. Esses especialistas não substituem a conversa com a pessoa.
 O resultado deve ser simples, funcional e completo para a tarefa proposta.
 
@@ -353,15 +353,17 @@ Pergunta 1. <pergunta>
 
 ## Compatibilidade entre agentes
 
-As skills seguem o formato aberto `SKILL.md` e funcionam no Codex e em outros
-agentes da OpenAI, no Claude Code e em qualquer agente que leia
-`.agents/skills/`. As instruções descrevem o resultado esperado e a ordem das
-etapas, não a ferramenta de um fornecedor.
+As skills seguem o formato aberto `SKILL.md` e funcionam no Claude Code, no
+Codex, no Antigravity CLI (`agy`), no OpenCode e em qualquer agente que leia
+`.agents/skills/` ou `.claude/skills/`. As instruções descrevem o resultado
+esperado e a ordem das etapas, não a ferramenta de um fornecedor.
 
-- `$<nome>` identifica uma skill. Carregar ou chamar `$<nome>` significa ler e
-  seguir `.agents/skills/<nome>/SKILL.md` no agente em uso: menção `$<nome>` no
-  Codex, ferramenta Skill ou `/<nome>` no Claude Code, leitura direta do
-  arquivo nos demais.
+- Uma skill é citada pelo nome entre crases, como "use a skill
+  `specsfy-03-specify`". Carregar ou chamar uma skill significa ler e seguir
+  `.agents/skills/<nome>/SKILL.md` (ou `.claude/skills/<nome>/SKILL.md`) no
+  agente em uso: ferramenta Skill no Claude Code, menção `$<nome>` no Codex,
+  carregamento por nome no Antigravity e no OpenCode, leitura direta do arquivo
+  nos demais.
 - Caminhos de script como `.agents/skills/<skill>/scripts/<script>.mjs` são
   relativos à raiz do projeto e rodam com Node.js 22 ou superior. Quando a
   skill citar `scripts/<script>.mjs` sem prefixo, o caminho parte do diretório
@@ -388,28 +390,28 @@ pendência pertencente a outra etapa:
    `Pendência detectada: <descrição> — ação: resolvendo nesta etapa` e
    resolva-a imediatamente no próprio escopo;
 3. se exigir outra skill, avise
-   `Transição automática: $<origem> → $<destino> — motivo: <motivo> —
+   `Transição automática: <origem> → <destino> — motivo: <motivo> —
    resultado esperado: <resultado>`;
 4. carregue imediatamente a skill de destino, sem pedir confirmação; não peça
    que a pessoa repita o comando;
 5. continue na mesma conversa, preservando contexto, artefatos e decisões;
 6. quando a skill de destino resolver uma pendência necessária à etapa de
    origem, avise
-   `Retomada automática: $<destino> → $<origem> — pendência resolvida: <resultado>`
+   `Retomada automática: <destino> → <origem> — pendência resolvida: <resultado>`
    e carregue imediatamente a skill de origem.
 
 Aplique o mesmo protocolo a avanço ou retorno. Mudança surgida depois da
-definição retorna para `$specsfy-update-spec`, que chama
-`$specsfy-02-backlog` quando faltar decisão, `$specsfy-04-validate` após
-mudança de comportamento e `$specsfy-05-tasks` após mudança somente de plano.
+definição retorna para a skill `specsfy-update-spec`, que chama
+`specsfy-02-backlog` quando faltar decisão, `specsfy-04-validate` após
+mudança de comportamento e `specsfy-05-tasks` após mudança somente de plano.
 Teste ou RED ausente chama
-`$specsfy-06-implement` no modo `tests` quando `Plan Gate` estiver `Pending`;
-se o Plan Gate já estiver `Passed`, retorne primeiro para `$specsfy-05-tasks`,
+`specsfy-06-implement` no modo `tests` quando `Plan Gate` estiver `Pending`;
+se o Plan Gate já estiver `Passed`, retorne primeiro para a skill `specsfy-05-tasks`,
 que reabre o Ato II e chama o modo `tests` automaticamente. Depois de uma correção, retome
 automaticamente a etapa que a detectou.
 
 Não peça confirmação para o handoff. Se faltar uma decisão material que somente
-a pessoa pode fornecer, carregue `$specsfy-02-backlog`. O refinamento do backlog
+a pessoa pode fornecer, carregue a skill `specsfy-02-backlog`. O refinamento do backlog
 reanalisa o contexto acumulado e as novas respostas antes de cada rodada, até
 o máximo de oito perguntas por área.
 `Avançar` permanece disponível em cada pergunta desde a primeira rodada. Antes
@@ -427,7 +429,7 @@ autorização específica. Carregue automaticamente um especialista já instalad
 se estiver ausente, informe nome, finalidade e dependências, avise que usará
 `npx skills add`, peça autorização específica e só então execute
 `npx skills add https://github.com/promovaweb/specsfy --skill
-specsfy-specialist-<nome> --agent universal --copy --full-depth`. Nunca altere
+specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth`. Nunca altere
 gates para contornar a etapa responsável. Após cada
 handoff, reavalie o estado canônico; se origem, destino e pendência se repetirem
 sem mudança observável, pare o ciclo e relate o impasse.

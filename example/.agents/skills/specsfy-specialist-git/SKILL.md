@@ -1,6 +1,6 @@
 ---
 name: specsfy-specialist-git
-description: Aplicar o modelo Gitflow de branches e resolver conflitos de merge, rebase e cherry-pick pela intenção de cada lado. Use no modo gitflow para `main`/`develop`/`feature`/`release`/`hotfix`/`support`, convenção de nomes, política de merge e ciclo de release ou hotfix, e no modo conflicts quando já existe operação em andamento com arquivos unmerged, distinguindo conflito textual, estrutural, semântico e gerado. Não proponha Gitflow por inferência da estrutura do repositório; para o pipeline e a promoção de artefato use `$specsfy-specialist-delivery`, para revisar o resultado combinado use `$specsfy-specialist-code-review` e para modelagem incompatível entre os dois lados use `$specsfy-specialist-modeling`.
+description: Aplicar o modelo Gitflow de branches e resolver conflitos de merge, rebase e cherry-pick pela intenção de cada lado. Use no modo gitflow para `main`/`develop`/`feature`/`release`/`hotfix`/`support`, convenção de nomes, política de merge e ciclo de release ou hotfix, e no modo conflicts quando já existe operação em andamento com arquivos unmerged, distinguindo conflito textual, estrutural, semântico e gerado. Não proponha Gitflow por inferência da estrutura do repositório; para o pipeline e a promoção de artefato use a skill `specsfy-specialist-delivery`, para revisar o resultado combinado use a skill `specsfy-specialist-code-review` e para modelagem incompatível entre os dois lados use a skill `specsfy-specialist-modeling`.
 ---
 
 # Git
@@ -23,12 +23,12 @@ Não use para:
   conduz o projeto; a simples existência de uma branch `develop` não comprova
   Gitflow.
 - Desenhar pipeline, promoção de artefato ou reação a tag. Use
-  `$specsfy-specialist-delivery`.
+  `specsfy-specialist-delivery`.
 - Revisar o diff combinado como qualquer mudança nova. Use
-  `$specsfy-specialist-code-review`.
+  `specsfy-specialist-code-review`.
 - Decidir qual mudança deveria prevalecer em termos de produto; isso é escolha
   de quem pediu a integração. Quando o conflito revelar dois modelos de domínio
-  incompatíveis, use `$specsfy-specialist-modeling`.
+  incompatíveis, use a skill `specsfy-specialist-modeling`.
 
 ## No Specsfy
 
@@ -47,7 +47,7 @@ escreve e a conclusão volta para a spec.
      `specsfy-05-tasks` escreve a seção 14, então apenas indicar o que a tarefa
      deve prever; em `specsfy-06-implement`, seguir a tarefa indicada.
 2. Seguir o modo indicado na spec ou na tarefa
-   (`Especialista: $specsfy-specialist-git (gitflow)` ou `(conflicts)`); sem
+   (`Especialista: specsfy-specialist-git (gitflow)` ou `(conflicts)`); sem
    indicação, escolher pelo "Quando usar".
 3. Devolver as conclusões para a seção da spec ou para a tarefa que a fase está
    escrevendo, nunca em arquivo paralelo. Se faltar informação, registrar como
@@ -56,7 +56,7 @@ escreve e a conclusão volta para a spec.
    `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks` e
    `specsfy-06-implement`.
 5. Registrar a convenção adotada em `.specsfy/RULES.md` pelo modo `rules` de
-   `$specsfy-setup` (prefixos, branch-alvo e política de merge) e, no conflito,
+   `specsfy-setup` (prefixos, branch-alvo e política de merge) e, no conflito,
    a intenção preservada de cada lado na seção da spec.
 
 ## Fluxo
@@ -68,7 +68,7 @@ escreve e a conclusão volta para a spec.
 3. Escolher o modo: gitflow para topologia e ciclo de release, conflicts para
    conflito textual ou semântico aberto.
 4. Registrar a escolha como regra do projeto (o modo `rules` de
-   `$specsfy-setup` grava em `.specsfy/RULES.md`) ou registrar o trade-off
+   `specsfy-setup` grava em `.specsfy/RULES.md`) ou registrar o trade-off
    descartado na resolução.
 5. Validar com as comprovações da seção Validação antes de encerrar o ciclo ou
    publicar a integração.
@@ -177,7 +177,7 @@ No modo conflicts:
   (`git tag --points-at <commit-do-merge>`), com a mesma correção presente em
   `develop`.
 - `.specsfy/RULES.md` registrando convenção de nomes e política de merge,
-  revisitada pelo modo `rules` de `$specsfy-setup` quando alguém a violar.
+  revisitada pelo modo `rules` da skill `specsfy-setup` quando alguém a violar.
 - `git status` sem arquivo unmerged e `git diff --check` e
   `git diff --cached --check` sem marcador introduzido antes de continuar.
 - Diff combinado revisado hunk a hunk contra a intenção reconstruída de ambos os
@@ -190,13 +190,13 @@ No modo conflicts:
 
 ## Skills relacionadas
 
-- `$specsfy-specialist-delivery` entrega o `SEMVER`, a tag e a promoção que
+- `specsfy-specialist-delivery` entrega o `SEMVER`, a tag e a promoção que
   consomem a branch e o merge deste especialista.
-- `$specsfy-specialist-code-review` revisa o resultado combinado como qualquer
+- `specsfy-specialist-code-review` revisa o resultado combinado como qualquer
   diff novo, inclusive o que a resolução introduziu.
-- `$specsfy-specialist-modeling` entra quando o conflito semântico revela dois
+- `specsfy-specialist-modeling` entra quando o conflito semântico revela dois
   modelos do mesmo conceito de domínio incompatíveis.
-- `$specsfy-specialist-n8n` versiona o workflow exportado na branch e na
+- `specsfy-specialist-n8n` versiona o workflow exportado na branch e na
   revisão definidas aqui.
 
 Leia [references/standards.md](references/standards.md) para os padrões comuns,

@@ -1,6 +1,6 @@
 # Usar Specsfy com Next.js
 
-`$specsfy-specialist-nextjs` acrescenta ao fluxo do Specsfy as escolhas de
+`specsfy-specialist-nextjs` acrescenta ao fluxo do Specsfy as escolhas de
 Server e Client Components, cache, mutations, rotas e deploy próprias do
 Next.js. A skill confirma o router e a versão porque os padrões de cache mudam
 entre gerações do framework.
@@ -17,7 +17,7 @@ registrados no plano.
 ```bash
 specsfy skills detect --project .
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-nextjs --agent universal --copy --full-depth
+  --skill specsfy-specialist-nextjs --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 Quando todas as recomendações forem aplicáveis, `--detected` instala as bases e
@@ -31,7 +31,7 @@ specsfy install --project . --detected
 ## Aplicar na spec
 
 1. Conduza a ideia até a spec pelo [primeiro projeto](getting-started.md).
-2. Peça ao agente para usar `$specsfy-specialist-nextjs` na fatia ativa.
+2. Peça ao agente para usar a skill `specsfy-specialist-nextjs` na fatia ativa.
 3. Mapeie a rota, o layout e os estados `loading`, `error` e `not-found`.
    Registre também o limite entre o código do servidor e a interação no
    navegador.

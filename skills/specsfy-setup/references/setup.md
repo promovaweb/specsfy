@@ -5,7 +5,7 @@ outra skill trabalhar. O setup lê o sistema existente, cria apenas os arquivos
 de contexto ausentes, atualiza somente blocos reservados e encaminha lacunas
 para as skills responsáveis. Ele não cria telas, rotas, persistência nem specs.
 
-Referência do modo `setup` de `$specsfy-setup`. Os modos `stack`, `rules`,
+Referência do modo `setup` da skill `specsfy-setup`. Os modos `stack`, `rules`,
 `database` e `data-discovery` têm referência própria nesta pasta, e a tabela
 de modos está no `SKILL.md`.
 
@@ -115,11 +115,11 @@ em paralelo; as etapas dependem do resultado da anterior.
     o modo `stack`, `rules` ou `database` desta skill, conforme a lacuna,
     lendo a referência do modo antes de continuar.
 11. **Documentar.** Em toda execução completa do setup, carregue
-    `$specsfy-documentator` depois dos modos de contexto (seção `Cobertura funcional
+    `specsfy-documentator` depois dos modos de contexto (seção `Cobertura funcional
     obrigatória no setup`).
 12. **Gitflow, somente sob pedido.** Quando a pessoa pedir ou indicar
     explicitamente Gitflow (ver [references/gitflow.md](gitflow.md)),
-    anuncie o handoff, carregue `$specsfy-specialist-git` e registre a
+    anuncie o handoff, carregue a skill `specsfy-specialist-git` e registre a
     convenção de branches confirmada em `RULES.md` pelo modo `rules`.
     Uma branch `develop` ou outro sinal implícito no repositório não é pedido.
 13. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
@@ -135,7 +135,7 @@ em paralelo; as etapas dependem do resultado da anterior.
 - O núcleo e os especialistas detectados foram instalados ou a falha foi
   relatada com a saída do comando.
 - Na execução completa, `docs/` e `.specsfy/PACKAGES.md` foram reconstruídos
-  pelo `$specsfy-documentator`.
+  pela skill `specsfy-documentator`.
 - Repetir o setup com as mesmas entradas não altera nada.
 
 ## Arquivos de contexto
@@ -167,7 +167,7 @@ regulares em `specs/` e atualiza o bloco gerenciado de `.specsfy/SPECKIT.md`.
 - O setup inicial não cria `SEMVER`, `Dockerfile`, `compose.yaml`,
   `stack.yaml`, `deploy` nem `ansible/`. Versionamento e deploy começam só
   quando a pessoa pedir; nesse caso, anuncie o handoff para
-  `$specsfy-specialist-delivery`.
+  `specsfy-specialist-delivery`.
 - Toda execução é idempotente: com as mesmas entradas, não altera arquivos já
   reconciliados, não duplica blocos e não inicia outra etapa.
 
@@ -262,7 +262,7 @@ O setup registra essas necessidades no contexto e encaminha mudança de
 comportamento para backlog e spec. A implementação posterior cobre o CRUD e os
 links confirmados, com tarefas e testes próprios.
 
-Em toda execução completa do setup, carregue `$specsfy-documentator` depois de
+Em toda execução completa do setup, carregue a skill `specsfy-documentator` depois de
 reconciliar contextos e especialistas. Reconstrua a documentação técnica de
 todo o sistema existente em `docs/` e `.specsfy/PACKAGES.md`, mesmo sem mudança
 recente em aplicação, persistência ou dependências. Preserve texto humano fora
@@ -316,7 +316,7 @@ mantém `changed_paths` e `pending` como listas e informa `source`,
 | stack | modo `stack` ([stack.md](stack.md)) |
 | regras confirmadas | modo `rules` ([rules.md](rules.md)) |
 | persistência | modo `database` ([database.md](database.md)) |
-| `PACKAGES.md` ausente ou desatualizado, `docs/` desatualizado | `$specsfy-documentator` |
+| `PACKAGES.md` ausente ou desatualizado, `docs/` desatualizado | `specsfy-documentator` |
 
 Para mudança de aplicação sem impacto material na história ou finalidade,
 registre essa avaliação nas fontes da tarefa e repita com
@@ -357,7 +357,7 @@ Depois de ler a stack:
 
    ```bash
    npx skills add https://github.com/promovaweb/specsfy \
-     --skill <especialista-detectado> --agent universal --copy -y --full-depth
+     --skill <especialista-detectado> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy -y --full-depth
    ```
 
 4. Carregue os especialistas instalados necessários à etapa atual.

@@ -1,6 +1,6 @@
 # Documentação técnica do sistema
 
-`$specsfy-documentator` reconstrói a visão técnica de uma aplicação em
+`specsfy-documentator` reconstrói a visão técnica de uma aplicação em
 `<projeto>/docs/` e a lista de dependências em
 `<projeto>/.specsfy/PACKAGES.md`. Esses arquivos explicam o código e os pacotes
 do projeto consumidor e não se confundem com a documentação oficial da
@@ -35,9 +35,9 @@ mas não a apresenta como escolha humana confirmada. Escolhas explícitas do
 projeto continuam em PROJECT.md, RULES.md, na spec aplicável ou em um ADR,
 conforme o alcance da escolha.
 
-Execute `$specsfy-documentator` livremente para documentar um sistema legado ou
+Execute a skill `specsfy-documentator` livremente para documentar um sistema legado ou
 atualizar sua visão técnica. Depois de cada tarefa de código concluída por
-`$specsfy-06-implement`, a transição para o documentador é obrigatória. A
+`specsfy-06-implement`, a transição para o documentador é obrigatória. A
 implementação só continua quando `docs/` representar o código atual.
 
 A skill lê o código completo e as fontes que descrevem a aplicação. Isso inclui

@@ -64,7 +64,7 @@ substitui. Índice, tipo de coluna e plano de query ficam com o
 4. Compara a proposta com os contratos e as consultas atuais.
 5. Atualiza a seção de banco de dados da spec e encaminha as respostas
    confirmadas para `.specsfy/DATABASE.md` pelo modo `database` de
-   `$specsfy-setup`.
+   `specsfy-setup`.
 6. Deriva cenários de criação, leitura, atualização, exclusão, autorização e
    entrada inválida.
 7. Exige uma tarefa `[MIGRATION]` com arquivo versionado para toda mudança no
@@ -128,7 +128,7 @@ atual não responde, você confirma o que o produto precisa guardar.
 
 ```bash
 npx skills add https://github.com/promovaweb/specsfy \
-  --skill specsfy-specialist-modeling --agent universal --copy --full-depth
+  --skill specsfy-specialist-modeling --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
 ## Especialistas relacionados
