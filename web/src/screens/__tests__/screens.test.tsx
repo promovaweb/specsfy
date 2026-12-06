@@ -136,6 +136,26 @@ describe("Agentes, Mockup, Storybook e Servidores", () => {
     expect(screen.getByRole("button", { name: /Comparar/ })).toBeInTheDocument();
   });
 
+  it("Comparar shows each route equal or different with the diverging keys and compares again (spec 0035)", async () => {
+    const user = userEvent.setup();
+    renderRoute("/mockup");
+    await user.click(await screen.findByRole("button", { name: /Comparar com a aplicação/ }));
+    const panel = await screen.findByLabelText("Comparação com a aplicação");
+    expect(await within(panel).findByText("✓ Igual")).toBeInTheDocument();
+    expect(within(panel).getByText("✗ Diferente")).toBeInTheDocument();
+    const keys = within(panel).getByRole("list", { name: "Chaves que divergem em /customers" });
+    expect(within(keys).getByText("filters")).toBeInTheDocument();
+    expect(within(keys).getByText("total")).toBeInTheDocument();
+    expect(within(keys).getByText(/esperado number · veio string/)).toBeInTheDocument();
+    expect(within(panel).getAllByText("○ Não comparada").length).toBe(2);
+    expect(screen.getByTitle("Mockup")).toBeInTheDocument();
+    await user.click(within(panel).getByRole("button", { name: /Comparar agora/ }));
+    expect(await within(panel).findByText("– Pulada")).toBeInTheDocument();
+    expect(within(panel).getByText(/Redirected to \/login/)).toBeInTheDocument();
+    await user.click(within(panel).getByRole("button", { name: /\/settings\/reminders/ }));
+    expect(within(panel).getByRole("button", { name: /\/settings\/reminders/ })).toHaveAttribute("aria-current", "true");
+  });
+
   it("lists components with approve", async () => {
     renderRoute("/storybook");
     expect((await screen.findAllByRole("button", { name: /Aprovar/ })).length).toBeGreaterThan(0);

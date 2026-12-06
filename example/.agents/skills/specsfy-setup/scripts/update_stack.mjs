@@ -2,6 +2,7 @@
 /** Atualiza a stack detectada preservando linhas e complementos humanos. */
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { readLaravelManifests } from "./inspect_interface.mjs";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 
@@ -13,7 +14,7 @@ const add = (kind, name, source) => { if (!rows.some((row) => row.join("|") === 
 
 /** Busca manifests locais, respeitando exclusões usuais e o .gitignore aplicável. */
 async function manifestRoots(directory, found = []) {
-  const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "dist", "build", "coverage", "__pycache__"]);
+  const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "dist", "build", "coverage", "__pycache__", "target"]);
   const entries = await readdir(directory, { withFileTypes: true });
   if (directory === project || entries.some((entry) => entry.isFile() && ["package.json", "composer.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml", "Gemfile"].includes(entry.name))) found.push(directory);
   for (const entry of entries) {
@@ -37,6 +38,19 @@ if (Object.keys(packageJson).length) add("Runtime", "Node.js", prefix + "package
 if (existsSync(join(directory, "docker-compose.yml")) || existsSync(join(directory, "compose.yaml"))) add("Infraestrutura", "Containers", "arquivo Compose");
 
   if (existsSync(join(directory, "pyproject.toml")) || existsSync(join(directory, "requirements.txt"))) add("Linguagem", "Python", prefix + (existsSync(join(directory, "pyproject.toml")) ? "pyproject.toml" : "requirements.txt"));
+  const { go, rust } = await readLaravelManifests(directory);
+  if (go.exists) add("Linguagem", "Go", prefix + "go.mod");
+  if (go.laravel) {
+    const source = `\`${prefix}go.mod\` (\`go.laravel.com\`)`;
+    add("Framework", "Laravel for Go", source);
+    add("Testes", "go test", source);
+  }
+  if (rust.exists) add("Linguagem", "Rust", prefix + "Cargo.toml");
+  if (rust.laravel) {
+    const source = `\`${prefix}Cargo.toml\` (\`laravel-rust\`)`;
+    add("Framework", "Laravel for Rust", source);
+    add("Testes", "cargo test", source);
+  }
 }
 // Registra a declaração; a validade dos padrões pertence ao verify_evidence.
 if (existsSync(join(project, ".specsfy", "migrations.json"))) add("Migrations", "Runner próprio declarado", "`.specsfy/migrations.json`");

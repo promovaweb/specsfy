@@ -44,8 +44,13 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
   --project <raiz> --command "<comando-de-teste>"
 ```
 
-Em Laravel, a conferência exige `.env.testing`, `APP_ENV=testing` e um banco
-explicitamente diferente do banco de desenvolvimento registrado no `.env`.
+Em Laravel em PHP, a conferência exige `.env.testing`, `APP_ENV=testing` e um
+banco explicitamente diferente do banco de desenvolvimento registrado no `.env`.
+Em Laravel for Go e Laravel for Rust, ela exige `laraveltest.RefreshDatabase`
+em `tests/tests.go` ou `.refresh_database()` em `src/testing.rs` sempre que
+o projeto tem banco: `DATABASE_URL` definido, migrations em
+`database/migrations/` ou feature `database-*` do `laravel-rust`. Com essa opção, o framework roda
+cada teste numa cópia numerada do banco.
 
 - `PENDING`: não execute teste algum. Corrija o ambiente de testes, repita a
   conferência e prossiga somente depois de `SAFE`.
@@ -56,9 +61,11 @@ A lista de comandos destrutivos está em `Proteção do banco de desenvolvimento
 de `.specsfy/Spec.md` e inclui `migrate:fresh`, `migrate:refresh`,
 `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`,
 `prisma migrate reset`, `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE` e
-`TRUNCATE`. Não use `RefreshDatabase` nem `DatabaseMigrations`; em Laravel,
-prefira `DatabaseTransactions` e factories que criem somente os registros
-usados pelo caso.
+`TRUNCATE`. Em Laravel em PHP, não use `RefreshDatabase` nem
+`DatabaseMigrations`; prefira `DatabaseTransactions` e factories que criem
+somente os registros usados pelo caso. Em Laravel for Go e Laravel for Rust,
+mantenha a opção de mesmo nome do framework, que isola o teste, e crie os
+registros com factories dentro do caso.
 
 ## Escolher o passo
 
@@ -82,20 +89,30 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
    `prepare`, use `Status: Defined` e `Plan Gate: Pending`; nos passos `cycle`
    e `verify`, use `Status: Planned` ou `Implementing`.
 2. Em `prepare`, use o ID enviado pela skill `specsfy-05-tasks`. Se ele faltar,
-   percorra os `Depends` da seção 14 e selecione a primeira tarefa
-   `[TEST] [TDD]` aberta exigida pelo Plan Gate com dependências concluídas.
-   Use a ordem da seção 14 entre tarefas prontas. Derive o teste do `AC`
+   execute `specsfy tasks next <spec> --phase red` ou use `task_next` com
+   `phase: red`. Sem ambos, selecione na ordem da seção 14 a primeira tarefa
+   `[TEST] [TDD]` aberta exigida pelo Plan Gate com `Depends` concluídos.
+   Após o Plan Gate, use `specsfy tasks next <spec>` para a execução.
+   Derive o teste do `AC`
    Gherkin e dos `FR/NFR` referenciados. Em `cycle`, selecione a fatia ativa
    pelo `AC` e seus `FR/NFR`.
 3. Resolva o runner de testes pela stack antes de escrever testes:
    - projeto PHP (`composer.json` ou `artisan`), inclusive PHP + Node: use
-     Pest;
+     Pest. Em Laravel, aplique `testing/pest + laravel/app`;
+   - projeto Laravel for Go (`go.laravel.com` no `go.mod`): use `go test`
+     com `tests.New(t)` e aplique `laravel-go`;
+   - projeto Laravel for Rust (`laravel-rust` no `Cargo.toml`): use
+     `cargo test` com `#[laravel::test]` e aplique `laravel-rust`;
    - projeto Node sem PHP: pergunte ao usuário qual runner adotar antes de
      instalar ou configurar e recomende Vitest por padrão. Considere a decisão
      materializada quando `package.json` expuser o script `test:tdd`; não
      escolha nem instale dependência silenciosamente;
    - outra stack: preserve o runner existente ou pergunte quando não houver
-     decisão reproduzível.
+     decisão reproduzível;
+   - Playwright exige um plano automatizado de navegador com stack
+     compatível confirmada ou decisão explícita de instalar o runner para o
+     plano. Para inspeção manual de teclado, use `interface/accessibility`
+     e registre a evidência visual na tarefa.
 4. Confira o ambiente e o comando com `specsfy gate database`. Se o estado
    não for `SAFE`, não execute teste algum e mantenha a etapa pendente.
 5. Escolha com [test-levels.md](test-levels.md) o nível mais baixo que ainda prova o
@@ -141,7 +158,31 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
 5. Se passar antes da mudança, o teste não demonstra o gap: refine-o ou prove
    que a funcionalidade já existe.
 
-Registre o RED observado na tabela `Evidência RED-GREEN-REFACTOR`.
+Em uma rota nova, um `404` pode ser RED quando o teste chega à aplicação
+com URL, sessão, escopo e dados válidos e a rota ainda não existe. Mantenha a
+asserção do contrato, por exemplo, `403` para quem não tem permissão de criar,
+mesmo que a resposta observada antes da implementação seja `404`. Confirme a
+causa no roteamento. Um erro de bootstrap, fixture, dependência ou schema de
+base exige correção antes de repetir o teste.
+
+No checklist (`VERIFY` e `EVIDENCE`) e na linha do AC na tabela
+`Evidência RED-GREEN-REFACTOR`, registre quais asserções produziram RED, com
+comando e causa. Para cada asserção marcada como `pendente de schema`, indique
+a tarefa `[MIGRATION]` que a libera e o ID e passo da tarefa que a verifica.
+Nesse ponto, rode o teste focal com a migration aplicada e atualize a mesma
+evidência com o comando e o resultado de cada asserção pendente.
+
+| Asserção pendente após o RED inicial | Ponto de verificação após a migration |
+| --- | --- |
+| Paginação com ordenação estável e limite por página | No `VERIFY` da tarefa de listagem, use fixtures suficientes para cruzar o limite da página e compare os IDs de duas páginas. |
+| Estado de validade exibido na lista | No `VERIFY` da listagem, use fixtures válidas e expiradas em torno do limite e congele o relógio. Uma prova da regra temporal sem banco pode rodar antes, quando prevista para o AC. |
+| Ausência de gravação após um POST proibido | Prove o contrato HTTP separadamente. No `VERIFY` da tarefa de regressão, repita o POST e confira que a tabela permanece igual. |
+
+Um `404` pela ausência da rota prova somente a ausência daquele contrato HTTP.
+Repetir esse resultado em outros testes não prova paginação, validade ou
+persistência. Falha por falta da tabela fica pendente de schema. Se faltar
+um RED válido exigido pelo Plan Gate, revise o desenho do teste ou as
+dependências com a skill `specsfy-05-tasks` e mantenha o gate pendente.
 
 No passo `prepare`, registre um RED válido e conclua o checklist da tarefa
 `[TEST] [TDD]` correspondente. Informe o ID e a evidência no retorno automático

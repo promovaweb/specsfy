@@ -38,6 +38,13 @@ import {
   type FindingPatchRequest,
   type FindingsView,
   type HermesView,
+  type CompareLastView,
+  type CompareRequest,
+  type CompareResultView,
+  type CompareStatus,
+  type PropDifference,
+  type RouteComparison,
+  type Shape,
   type Milestone,
   type PhaseChangeRequest,
   type ProjectSummary,
@@ -1183,6 +1190,60 @@ export function createMockServer(options: MockServerOptions = {}) {
   route("GET", "/timeline", (_, query) => timeline(query));
   route("GET", "/trace", () => trace());
   route("GET", "/mockup/routes", () => state.routes);
+
+  /* ------------------------- server phase (0035) --------------------------- */
+
+  const countOf = (routes: RouteComparison[]): Record<CompareStatus, number> => {
+    const counts: Record<CompareStatus, number> = { match: 0, different: 0, skipped: 0, error: 0 };
+    for (const item of routes) counts[item.status] += 1;
+    return counts;
+  };
+  /** Same rule as the CLI: missing, extra and type changes; children only when the parent exists in both. */
+  const diffShapes = (contract: Shape, actual: Shape): PropDifference[] => {
+    const differences: PropDifference[] = [];
+    const parent = (key: string) => (key.endsWith("[]") ? key.slice(0, -2) : key.includes(".") ? key.slice(0, key.lastIndexOf(".")) : null);
+    const checked = (key: string) => { const up = parent(key); return up === null || (up in contract && up in actual); };
+    for (const [key, types] of Object.entries(contract)) {
+      if (!checked(key)) continue;
+      const got = actual[key];
+      if (!got) differences.push({ key, kind: "missing", expected: types, actual: [] });
+      else if (!got.every((type) => types.includes(type))) differences.push({ key, kind: "type", expected: types, actual: got });
+    }
+    for (const [key, types] of Object.entries(actual)) if (!(key in contract) && checked(key)) differences.push({ key, kind: "extra", expected: [], actual: types });
+    return differences.sort((a, b) => a.key.localeCompare(b.key));
+  };
+  route("GET", "/backend/contract", (_, query) => {
+    const spec = query.spec ? query.spec.padStart(4, "0") : null;
+    const routes = spec ? state.contracts.filter((item) => item.spec === spec) : state.contracts;
+    return { spec, seed: state.routes.seed, shared: { auth: ["object"], "auth.user": ["null", "object"] }, routes, errors: spec && !routes.length ? [`No route of mockup/routes.json declares spec ${spec}.`] : [] };
+  });
+  route("GET", "/compare", (): CompareLastView => {
+    const routes = Object.values(state.compare).sort((a, b) => a.path.localeCompare(b.path));
+    return { routes, counts: countOf(routes), updatedAt: routes.map((item) => item.at).sort().at(-1) ?? null };
+  });
+  route("POST", "/compare", (_, __, body?: CompareRequest): CompareResultView => {
+    const app = state.servers.find((server) => server.name === "app");
+    const base = (body?.url ?? app?.urls[0] ?? "").replace(/\/+$/, "");
+    if (!base) fail(503, "server_unavailable", "No application address: set servers.app.url or servers.app.command in .specsfy/servers.json, or pass --url.");
+    let contracts = state.contracts;
+    if (body?.route) {
+      contracts = contracts.filter((item) => item.path === body.route);
+      if (!contracts.length) fail(404, "not_found", `Route ${body.route} not found in mockup/routes.json.`);
+    }
+    if (body?.spec) contracts = contracts.filter((item) => item.spec === body.spec!.padStart(4, "0"));
+    const now = iso();
+    const routes = contracts.map((item): RouteComparison => {
+      const actual = state.appProps[item.path];
+      const page = { expected: item.page, actual: actual === null ? null : item.page };
+      if (actual === null || actual === undefined) return { path: item.path, url: base + item.path, spec: item.spec, status: "skipped", page, differences: [], reason: "Redirected to /login: set servers.app.login or .specsfy/run/app-cookie.", at: now };
+      const differences = diffShapes(item.props, actual);
+      return { path: item.path, url: base + item.path, spec: item.spec, status: differences.length ? "different" : "match", page, differences, reason: null, at: now };
+    });
+    for (const item of routes) state.compare[item.path] = item;
+    if (routes.length) emit("files.changed", { paths: [".specsfy/compare.json"] });
+    const counts = countOf(routes);
+    return { base, ok: counts.different === 0 && counts.error === 0, routes, counts };
+  });
   route("GET", "/storybook", () => ({
     components: state.storybook,
     totals: { approved: 0, pending: 0, stale: 0, "missing-story": 0, ...Object.fromEntries(["approved", "pending", "stale", "missing-story"].map((key) => [key, state.storybook.filter((item) => item.state === key).length])) },

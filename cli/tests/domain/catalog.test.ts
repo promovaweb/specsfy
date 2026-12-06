@@ -166,3 +166,22 @@ describe("catalog source", () => {
     }
   });
 });
+
+describe("catalog v2 of the stack specialists (spec 0035)", () => {
+  test("the embedded catalog carries v2 for laravel, laravel-go and laravel-rust", () => {
+    const embedded = Catalog.embedded();
+    const v2 = Object.fromEntries(embedded.entries.filter((entry) => entry.v2).map((entry) => [entry.name, entry.v2]));
+    expect(Object.keys(v2).sort()).toEqual(["specsfy-specialist-laravel", "specsfy-specialist-laravel-go", "specsfy-specialist-laravel-rust"]);
+    expect(v2["specsfy-specialist-laravel"]).toEqual({ backend: "laravel-php", server: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test" });
+    expect(v2["specsfy-specialist-laravel-go"]).toMatchObject({ backend: "laravel-go", server: "go run .", test: "go test ./..." });
+    expect(v2["specsfy-specialist-laravel-rust"]).toMatchObject({ backend: "laravel-rust", server: "cargo run", test: "cargo test" });
+    expect(embedded.entries.find((entry) => entry.name === "specsfy-specialist-react")!.v2).toBeNull();
+  });
+
+  test("rejects a v2 without backend or with a non-string field", () => {
+    for (const v2 of [{}, { backend: "" }, { backend: "laravel-go", server: 1 }, "laravel-go"]) {
+      expect(() => Catalog.fromPayload({ schema_version: 1, skills: [{ name: "specsfy-specialist-laravel-go", description: "Go", category: "backend", v2 }] }))
+        .toThrow("invalid v2 in specialist catalog: specsfy-specialist-laravel-go");
+    }
+  });
+});

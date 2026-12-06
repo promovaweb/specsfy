@@ -19,7 +19,7 @@
  *
  * Usage: bun run smoke (after bun run build).
  */
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { manifest } from "../src/app/manifest.ts";
@@ -137,6 +137,10 @@ try {
   () => install.stdout + install.stderr);
   // Spec 0025: the default agents include Claude Code, which reads .claude/skills/.
   check("install also writes the Claude Code copy", existsSync(join(project, ".claude", "skills", "specsfy-setup", "SKILL.md")),
+    () => install.stdout + install.stderr);
+  // Spec 0026: install registers the Specsfy MCP server for the four agents.
+  check("install writes the MCP entry of the four agents",
+    [".mcp.json", ".codex/config.toml", "opencode.json", ".agents/plugins/specsfy/mcp_config.json"].every((file) => existsSync(join(project, file)) && readFileSync(join(project, file), "utf8").includes("specsfy")),
     () => install.stdout + install.stderr);
 
   const update = run(["update", "--check", "--latest", "--project", project, "--json"]);

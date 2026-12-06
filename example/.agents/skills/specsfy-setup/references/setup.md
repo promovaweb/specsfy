@@ -44,11 +44,14 @@ Use quando outra skill carrega o setup ou quando há handoff automático.
      --project <raiz> --check
    ```
 
-   Em uma cópia sem metadados Git, forneça os caminhos alterados conhecidos com
+   Em uma cópia sem Git e sem lista informada, o monitor retorna `BASELINE`
+   com diagnóstico e recuperação. Reexecute com os caminhos realmente
+   alterados usando
    `specsfy context monitor --project <raiz> --check --paths <caminho1>,<caminho2>`.
-   No script, passe `--paths <caminho1> <caminho2>` após as outras opções.
+   No script, use `--paths <caminho1> <caminho2>`. Use `--paths '[]'` no CLI
+   ou no script quando souber que nenhum caminho mudou.
 
-3. Em Laravel, execute também `specsfy gate database --project <raiz>`
+3. Em Laravel (PHP, Go ou Rust), execute também `specsfy gate database --project <raiz>`
    (seção `Proteção do banco durante o setup`).
 4. Se tudo estiver atual, devolva o controle à skill chamadora. Se houver
    `PENDING`, resolva pela tabela de handoffs da seção `Monitorar e resolver
@@ -91,7 +94,7 @@ em paralelo; as etapas dependem do resultado da anterior.
    `context_setup`. Sem o binário instalado, rode
    `node .agents/skills/specsfy-setup/scripts/setup_context.mjs --project <raiz>`.
    Detalhes na seção `Arquivos de contexto`.
-6. **Proteger o banco.** Em Laravel, rode a conferência da seção
+6. **Proteger o banco.** Em Laravel (PHP, Go ou Rust), rode a conferência da seção
    `Proteção do banco durante o setup`.
 7. **Inspecionar o resultado.** Abra os arquivos gerados, incluindo
    `.specsfy/USER-PROFILE.md` e `.specsfy/PACKAGES.md` quando existir, e a
@@ -104,10 +107,11 @@ em paralelo; as etapas dependem do resultado da anterior.
    `node .agents/skills/specsfy-setup/scripts/inspect_interface.mjs --project <raiz>`.
    A saída orienta a leitura; não substitui as fontes.
 8. **Conversar sobre lacunas.** Siga as seções `Perfil de conhecimento e
-   memória de respostas` e `Roteiro adaptativo do setup`.
+   memória de respostas` e `Roteiro adaptativo do setup`. Em seguida, siga
+   a seção `Fluxo e agentes do projeto`.
 9. **Instalar especialistas e diagnosticar stack.** Siga a seção `Stack e
-   especialistas instalados pelo setup` e, em Laravel, registre as ausências
-   conforme `Diagnóstico de stack para Laravel`.
+   especialistas instalados pelo setup` e, em Laravel em PHP, registre as
+   ausências conforme `Diagnóstico de stack para Laravel`.
 10. **Completar stack, regras e dados.** Anuncie o handoff e carregue
     o modo `stack`, `rules` ou `database` desta skill, conforme a lacuna,
     lendo a referência do modo antes de continuar.
@@ -120,12 +124,53 @@ em paralelo; as etapas dependem do resultado da anterior.
     convenção de branches confirmada em `RULES.md` pelo modo `rules`.
     Uma branch `develop` ou outro sinal implícito no repositório não é pedido.
 13. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
+14. **Encaminhar.** Em projeto no fluxo `mockup-first` com a fase `mvp`,
+    anuncie a transição automática e carregue a skill `specsfy-00-mvp`.
+    Nos demais casos, devolva o controle à skill chamadora ou indique a
+    próxima skill pelo estado observado.
+
+## Fluxo e agentes do projeto
+
+Esta seção vale quando o binário `specsfy` está instalado. Ela grava o
+fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
+
+1. Rode `specsfy project show --project <raiz>` (tool `project_show`).
+   Quando `.specsfy/project.json` já existe, preserve fluxo, fase e stack e
+   siga para o passo 4.
+2. Sem o arquivo, pergunte, pelo `Contrato de perguntas numeradas`, se o
+   sistema começa do zero ou já tem código, e se a pessoa quer o fluxo
+   `mockup-first` (MVP, especificação, mockup navegável, servidor e
+   entrega) ou prefere seguir no fluxo `classic`. Pule a pergunta cuja
+   resposta já está em `.specsfy/USER-PROFILE.md` ou na conversa.
+   Projeto com specs da v1 e sem pedido de mudança fica no `classic`.
+3. Grave a resposta:
+
+   ```bash
+   specsfy project init --flow mockup-first --origin new --project <raiz>
+   specsfy project init --flow mockup-first --origin existing --project <raiz>
+   specsfy project init --flow classic --project <raiz>
+   ```
+
+   Pelo MCP, use a tool `project_init`. Acrescente
+   `--backend laravel-php|laravel-go|laravel-rust` quando o stack
+   detectado for Laravel. A pessoa que dispensa a conversa do MVP recebe
+   `--mvp skipped`, e o projeto começa na fase `specification`.
+4. Rode `specsfy agents show --project <raiz>` (tool `agents_show`). Sem
+   `.specsfy/agents.json`, crie o arquivo com todos os papéis no agente em
+   execução: `specsfy agents init --project <raiz>`. Quando a pessoa
+   quiser outro agente num papel, use
+   `specsfy agents set <papel> --agent <agente>` (tool `agents_set`). Os
+   papéis são `orchestrator`, `specification`, `code`, `interface`,
+   `documentation`, `tests` e `review`, e os agentes `claude-code`,
+   `codex`, `antigravity-cli` e `opencode`.
+5. Registre a resposta da origem e do fluxo em `.specsfy/USER-PROFILE.md`.
+   Não edite `project.json` nem `agents.json` à mão.
 
 ## Pronto quando
 
 - A raiz está confirmada e todos os comandos usaram essa raiz.
 - `specsfy context monitor --check` não retorna `PENDING`.
-- Em Laravel, `specsfy gate database` retornou `SAFE`. As ausências de
+- Em Laravel (PHP, Go ou Rust), `specsfy gate database` retornou `SAFE`. As ausências de
   runtime ou de composição da UI foram registradas no diagnóstico de stack.
 - Os arquivos de contexto existem, nenhum arquivo existente foi substituído e
   os blocos reservados estão atualizados sem duplicação.
@@ -189,7 +234,10 @@ palavras. Pergunte somente por lacuna, conflito ou informação que mudou desde
 a última confirmação.
 
 Quando o nível geral ainda não estiver no perfil nem na conversa, faça esta
-primeira rodada:
+primeira rodada em uma execução interativa. Em execução delegada, deixe a
+preferência pessoal como `A confirmar` em `.specsfy/USER-PROFILE.md` quando
+faltar confirmação. Aprove o setup se os demais critérios passarem. Registre
+um nível somente quando a pessoa o confirmar.
 
 ```text
 Pergunta 1. Como você prefere receber as orientações deste setup?
@@ -299,6 +347,12 @@ Execute `specsfy context monitor --project <raiz> --check` no início e no fim d
 cada mudança. Não contorne um `PENDING`: atualize o documento indicado e rode o
 monitor de novo.
 
+Um `BASELINE` registra que nenhum diff foi verificado. Para comprovar o
+contexto antes de concluir, compare a cópia com sua origem e informe os
+caminhos alterados, ou volte a executar em uma cópia com Git. A saída JSON
+mantém `changed_paths` e `pending` como listas e informa `source`,
+`diagnostic` e `recovery`. `--check` bloqueia pendências detectadas.
+
 | Pendência | Responsável |
 | --- | --- |
 | stack | modo `stack` ([stack.md](stack.md)) |
@@ -355,7 +409,9 @@ Depois de ler a stack:
 
 | Stack observada | Especialista instalado |
 | --- | --- |
-| Laravel, inclusive pacote recebido por URL GitHub | `specsfy-specialist-laravel` |
+| Laravel em PHP, inclusive pacote recebido por URL GitHub | `specsfy-specialist-laravel` |
+| Laravel for Go (`go.laravel.com` no `go.mod`) | `specsfy-specialist-laravel-go` |
+| Laravel for Rust (`laravel-rust` no `Cargo.toml`) | `specsfy-specialist-laravel-rust` |
 | Supabase | `specsfy-specialist-supabase` |
 | PostgreSQL | `specsfy-specialist-postgres` |
 | Redis | `specsfy-specialist-redis` |
@@ -379,11 +435,17 @@ Depois de ler a stack:
 
 ### Diagnóstico de stack para Laravel
 
-Para toda aplicação Laravel, Laravel Octane com Open Swoole é obrigatório.
+Este diagnóstico vale para Laravel em PHP. Em Laravel for Go e Laravel for
+Rust não há Octane nem Composer: registre em `.specsfy/STACK.md` a versão de
+`go.laravel.com` ou de `laravel-rust`, as features do crate em Rust e o
+banco indicado por `DATABASE_URL`, sem pendência de runtime.
+
+Para toda aplicação Laravel em PHP, Laravel Octane com Open Swoole é obrigatório.
 Confira `laravel/octane` em `composer.json` e `composer.lock`, a extensão
 `openswoole` na imagem e `--server=swoole` no runtime.
 
-Em Laravel com React, shadcn/ui e ReUI são obrigatórios. Confira a base
+Em Laravel com React, inclusive Laravel for Go e Laravel for Rust com
+Inertia, shadcn/ui e ReUI são obrigatórios. Confira a base
 shadcn/ui e as composições ReUI usadas no projeto. Depois da instalação,
 registre em `INTERFACE.md` os componentes próprios, primitives shadcn/ui e
 composições ReUI com arquivos e consumidores reais.

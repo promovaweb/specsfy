@@ -237,6 +237,8 @@ tests/
 #### Telas e responsabilidades
 
 - [Tela, pessoa que a usa, tarefa principal, entrada e saída, ou “Não aplicável”.]
+- [Para cada tela web criada ou alterada, indique a rota e vincule seu
+  `viewspec/<id>-<slug>/VIEWSPEC.md` com link relativo a este arquivo.]
 
 #### Fluxo de informação e navegação
 
@@ -245,6 +247,8 @@ tests/
 #### Menus e navegação principal
 
 - [Menu principal e menus secundários, seus itens, destinos ou rotas, permissões e comportamento responsivo. Se não houver menu, declare como a pessoa chega às telas e por que a navegação direta é suficiente.]
+- [Registre menu, rótulo visível e destino juntos nesta seção. Exemplo:
+  **Menu**: AppSidebar — **Rótulo**: Cupons — **Destino**: `/equipes/{equipe}/cupons`.]
 
 #### Formulários e ações
 
@@ -254,7 +258,10 @@ tests/
 
 - [Hierarquia, navegação, `Breadcrumb` no shell, regiões da tela, densidade,
   responsividade e componentes existentes.]
-- [Em aplicação Laravel, Laravel Octane com Open Swoole e `laravel/octane` são
+- [Em aplicação Laravel for Go ou Laravel for Rust, registre o binário
+  compilado, o healthcheck e os processos `queue:work` e `schedule:run`.
+  Octane não se aplica.]
+- [Em aplicação Laravel em PHP, Laravel Octane com Open Swoole e `laravel/octane` são
   obrigatórios. Registre `--server=swoole`, o healthcheck e o reload dos
   workers persistentes. Se houver pendência de stack no setup, planeje
   instalação e configuração como pré-condição do deploy.]
@@ -281,16 +288,18 @@ tests/
 
 #### Contrato CRUD
 
-- **Operações**: [Escolha entre listar, consultar, criar, editar, apagar.
-  Escreva os itens incluídos em uma única linha, por exemplo: `listar, criar`.]
+- **Operações**: [Escolha entre listar, consultar, criar, editar, apagar e
+  escreva os itens incluídos em uma única linha.]
 - [As telas incluídas compartilham o mesmo `PageHeader` reutilizável.]
-- [Se listar, use `DataGrid` em largura total com a coluna `ID` visível.
-  Se consultar, descreva o acesso ao detalhe. Quando houver também listagem,
-  a linha abre o detalhe por mouse e teclado.]
-- [Se criar ou editar, descreva o formulário ou a ação que o abre. Se apagar,
-  descreva a ação independente, a permissão e a confirmação.]
-- [Na seção 14, nomeie as operações incluídas nas tarefas de interface. Uma
-  tarefa pode cobrir mais de uma operação.]
+- [Escreva uma entrada em uma única linha para cada operação declarada,
+  com o controle de interface e o ID da tarefa `[CODE]` da seção 14.
+  O Definition Gate confere a reserva dos IDs. No planejamento, resolva
+  cada ID em uma tarefa que implemente a operação e seu controle.]
+- [Formato da entrada: `- **listar**: DataGrid com a coluna ID visível — Tarefa: T005`.]
+- [Para consulta, descreva o acesso ao detalhe. Quando também houver
+  listagem, a linha abre o detalhe por mouse e teclado.]
+- [Para criar ou editar, descreva o formulário ou a ação que o abre. Para
+  apagar, descreva a ação independente, a permissão e a confirmação.]
 - [Registre em `INTERFACE.md` os componentes reaproveitados e os novos, com
   seus consumidores, estados e regra de extensão.]
 
@@ -432,12 +441,12 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
 
 #### Fase de interface
 
-- [ ] T005 [CODE] [US-001] Implementar a tela de [responsabilidade] em src/features/recurso/ListaRecurso.tsx — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
+- [ ] T005 [CODE] [US-001] Implementar a tela de [responsabilidade] com DataGrid e coluna ID em src/features/recurso/ListaRecurso.tsx — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
   - Especialista: specsfy-specialist-ui-components (components)
   - [ ] **PREP**: Confirmar stack, tela atual, fluxo, formulário e estados definidos na seção 10.
   - [ ] **EXECUTE**: Implementar os blocos React, tela, ações e formulário conforme a composição acordada; registrar cada bloco e componente em `INTERFACE.md`.
   - [ ] **VERIFY**: Exercitar Breadcrumb, navegação, validações, feedback e teclado.
-  - [ ] **VISUAL**: Conferir PageHeader reutilizado, DataGrid em largura total, coluna `ID`, link da linha, ações de editar e apagar, bordas, espaçamentos, margens, padding e tipografia nos estados e viewports relevantes.
+  - [ ] **VISUAL**: Conferir PageHeader reutilizado, DataGrid em largura total, coluna `ID`, bordas, espaçamentos, margens, padding e tipografia. Conforme `Operações:` no Contrato CRUD, confira link de linha para `consultar`, ação de edição para `editar` e exclusão para `apagar`.
   - [ ] **EVIDENCE**: Registrar arquivos, comando e resultado da interação.
   - [ ] **IMPROVE**: Aplicar melhoria de interface ou justificar nenhuma.
   <!-- specsfy:evidence {"task":"T005","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["src/features/recurso/ListaRecurso.tsx"],"commands":[{"run":"comando focal","exit":0}]} -->

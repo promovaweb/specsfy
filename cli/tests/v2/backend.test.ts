@@ -7,15 +7,16 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { appServer, backendContract, pagePropsShape, shapeOf, stackFromCatalog } from "../../src/domain/v2/backend.ts";
+import { appServer, backendContract, pagePropsShape, shapeOf, stackFromCatalog, stackInfo } from "../../src/domain/v2/backend.ts";
+import { projectBackend } from "../../src/domain/v2/stacks.ts";
 import { changePhase } from "../../src/domain/v2/project-file.ts";
-import { autoStartNames } from "../../src/server/processes.ts";
+import { autoStartNames, defaultCommand } from "../../src/server/processes.ts";
 import { backendContractDef } from "../../src/cli/commands/compare.ts";
 import { isolate, makeProject } from "./helpers.ts";
 import { writeMockup } from "./backend-fixture.ts";
 
-function projectJson(root: string, phase: string, approvedAt: string | null = null): void {
-  writeFileSync(join(root, ".specsfy", "project.json"), JSON.stringify({ schema: "specsfy.project/1", flow: "mockup-first", phase, stack: { backend: "laravel-php" }, mockup: { approvedAt, approvedBy: null, note: null }, history: [] }));
+function projectJson(root: string, phase: string, approvedAt: string | null = null, backend = "laravel-php"): void {
+  writeFileSync(join(root, ".specsfy", "project.json"), JSON.stringify({ schema: "specsfy.project/1", flow: "mockup-first", phase, stack: { backend }, mockup: { approvedAt, approvedBy: null, note: null }, history: [] }));
 }
 
 describe("backend contract (spec 0035)", () => {
@@ -92,5 +93,26 @@ describe("backend contract (spec 0035)", () => {
     expect(await autoStartNames(project.root)).not.toContain("app");
     projectJson(project.root, "backend", "2026-12-06T12:00:00Z");
     expect(await autoStartNames(project.root)).toContain("app");
+  });
+
+  test("the catalog v2 gives the serve command of the three stacks", async () => {
+    expect(stackInfo("laravel-php")).toEqual({ command: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test" });
+    expect(stackInfo("laravel-go")).toMatchObject({ command: "go run .", test: "go test ./..." });
+    expect(stackInfo("laravel-rust")).toMatchObject({ command: "cargo run", test: "cargo test" });
+    expect(stackInfo("rails")).toBeNull();
+    for (const [backend, command] of [["laravel-php", "php artisan serve --host={host} --port={port}"], ["laravel-go", "go run ."], ["laravel-rust", "cargo run"]] as const) {
+      projectJson(project.root, "backend", "2026-12-06T12:00:00Z", backend);
+      expect(defaultCommand(project.root, "app")).toBe(command);
+      expect(await appServer(project.root)).toMatchObject({ source: "stack", backend, command });
+      expect(await autoStartNames(project.root)).toContain("app");
+    }
+  });
+
+  test("without project.json the stack comes from artisan, go.mod or Cargo.toml", () => {
+    expect(projectBackend(project.root)).toBeNull();
+    expect(defaultCommand(project.root, "app")).toBeNull();
+    writeFileSync(join(project.root, "go.mod"), "module app\n\nrequire go.laravel.com/framework v0.4.0\n");
+    expect(projectBackend(project.root)).toBe("laravel-go");
+    expect(defaultCommand(project.root, "app")).toBe("go run .");
   });
 });

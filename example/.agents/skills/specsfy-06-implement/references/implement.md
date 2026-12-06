@@ -22,7 +22,8 @@ decompor tarefas (use a skill `specsfy-05-tasks`) ou mudar o comportamento acord
 - Suíte completa, lint, tipos e build disponíveis passaram depois de `SAFE`.
 - A rastreabilidade não tem lacunas e cada `AC`, `FR`, `NFR` e item da
   Definition of Done aponta para comprovação atual.
-- `specsfy context monitor --check` e `specsfy docs build --check` passam.
+- `specsfy context monitor --check` retorna `CURRENT` e
+  `specsfy docs build --check` passa.
 - `Delivery Gate: Passed`, `Status: Reviewing` e a spec está em `review/`.
 
 ## Proteção obrigatória do banco
@@ -48,8 +49,10 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
 | `PENDING` | não execute teste algum; corrija o ambiente e confira de novo |
 | `IGNORED` | ignore o comando: não execute, não vire tarefa, não peça autorização |
 
-Em Laravel, exija `.env.testing`, `APP_ENV=testing` e um banco explicitamente
-diferente do banco de desenvolvimento definido no `.env`.
+Em Laravel em PHP, exija `.env.testing`, `APP_ENV=testing` e um banco
+explicitamente diferente do banco de desenvolvimento definido no `.env`. Em
+Laravel for Go e Laravel for Rust, exija `laraveltest.RefreshDatabase` em
+`tests/tests.go` ou `.refresh_database()` em `src/testing.rs`.
 
 Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados,
 mesmo com autorização: `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
@@ -155,14 +158,22 @@ são sequenciais.
   antes de escrever JSX ou TSX. Se ele não estiver instalado, siga o
   [protocolo de carregamento](specialists-implement.md) e
   não implemente a tela até concluir esse preparo.
-- Em um CRUD, confirme um único `PageHeader` reutilizável em todas as telas,
-  `DataGrid` em largura total, coluna `ID` sempre visível, link da linha para o
-  detalhe e botões de editar e apagar independentes na linha.
+- Em um CRUD, confirme um único `PageHeader` reutilizável e, para `listar`,
+  `DataGrid` em largura total com coluna `ID` visível. Conforme `Operações:`
+  no Contrato CRUD, confira link de linha para `consultar` e ações
+  independentes para `editar` e `apagar`.
 
 ## Executar uma tarefa
 
 Atualize cada item no momento em que ele acontece, não em lote no final.
 
+0. **Registro.** Quando o binário estiver instalado, siga o `Registro de
+   trabalho` de `.specsfy/Spec.md`: rode
+   `specsfy agents resolve <spec> TNNN` (tool `agents_resolve`) para saber
+   quem executa e abra a tarefa com
+   `specsfy tasks status <spec> TNNN in_progress` (tool `tasks_status`),
+   que marca `[~]` e abre a entrada de tempo. Só uma tarefa por spec fica
+   em desenvolvimento por agente.
 1. **PREP.** Confirme ID, tipo, referências, dependências, arquivos e
    resultado verificável. Marque `PREP`.
 2. **Teste (`[TEST]`).** Troque para o modo `tests`, leia
@@ -201,12 +212,16 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
      --project <raiz> --check
    ```
 
+   Se retornar `BASELINE` em uma cópia sem Git, reexecute com os caminhos
+   alterados em `--paths` (vírgulas no CLI, espaços no script). Use
+   `--paths '[]'` para uma lista sabidamente vazia.
+
    Faça handoff de stack pendente para a skill `specsfy-setup` no modo `stack`, de
    persistência para o modo `database` e de regra confirmada para o modo
    `rules`. Revise `PROJECT.md` em toda mudança de aplicação; sem
    impacto material em história, finalidade, capacidades ou limites, registre
    a avaliação na tarefa e repita com `--acknowledge-project-no-change`. A
-   tarefa só avança quando o monitor deixar de retornar `PENDING`.
+   tarefa só avança quando o monitor retornar `CURRENT`.
 6. **Documentação.** Depois de cada tarefa `[CODE]`, anuncie
    `Transição automática: specsfy-06-implement → specsfy-documentator —
    motivo: implementação alterou o sistema — resultado esperado: docs/
@@ -243,7 +258,15 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
     registre “nenhuma melhoria necessária” com justificativa.
 12. **Fechar.** Marque o pai `- [x]` somente com os seis itens concluídos,
     rode `specsfy gate tasks <spec>` e recalcule a próxima tarefa com
-    `specsfy tasks next <spec>`.
+    `specsfy tasks next <spec>`. Com o binário instalado, feche por
+    `specsfy tasks status <spec> TNNN done`, que marca `[x]` e fecha a
+    entrada de tempo.
+
+Ao parar uma tarefa sem terminar, grave a flag antes de sair:
+`specsfy tasks status <spec> TNNN error --flag "<o que impediu>"` quando
+houver impedimento, que marca `[!]`, ou
+`specsfy tasks flag <spec> TNNN --text "<onde parou>"` quando ela só ficou
+pela metade.
 
 Uma tarefa `[MIGRATION]` não fecha só porque o model, a query ou o teste
 existe. `specsfy gate evidence <spec>` exige o arquivo da migration, o comando
@@ -295,15 +318,28 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
 4. busca por tarefas abertas, placeholders, testes pulados e falhas conhecidas;
 5. `specsfy gate evidence <spec>` para toda tarefa `[MIGRATION]`, confirmando
    arquivo, aplicação e consulta de estado;
-6. `specsfy context monitor --project <raiz> --check` sem pendências;
+6. `specsfy context monitor --project <raiz> --check` em `CURRENT`, com
+   `--paths` quando a cópia não tiver Git;
 7. `specsfy-documentator` com `specsfy docs build --project <raiz> --check`
-   aprovado.
+   aprovado;
+8. nenhuma tarefa de revisão `R` aberta na seção `15. Comentários e
+   revisão`: `specsfy tasks delivery <spec>` sem `--preview` e
+   `specsfy gate evidence <spec> --delivery` reprovam enquanto houver uma.
+   Trate-as com a skill `specsfy-update-spec` ou, no mockup, com a
+   `specsfy-mockup-review`.
 
 Com tudo comprovado, altere `Delivery Gate` para `Passed`, defina
 `Status: Reviewing` e execute `specsfy specs transition <id> review`, equivalente a
 `specsfy specs transition <id> review`. O aceite final e a mudança para
 `completed` pertencem à skill `specsfy-04-validate`. Se alguma comprovação faltar,
 não declare conclusão.
+
+Depois da transição para `review`, registre a entrega no changelog: no
+fluxo `mockup-first`, e no `classic` quando `.specsfy/changelog.json`
+existir, anuncie `Transição automática: specsfy-06-implement →
+specsfy-changelog — motivo: spec entregue — resultado esperado: itens em
+Não lançado` e carregue a skill `specsfy-changelog` no modo `registrar`,
+que grava os itens sem perguntar. Retome para o relato.
 
 Com `ClickUp Task` e ClickUpfy presentes, mova a tarefa remota para `revisar`
 (`In Review`) na entrega. `pronto` e `concluido` só mediante ordem humana.

@@ -84,6 +84,21 @@ Antigravity e o OpenCode leem `.agents/skills/` e o Claude Code lê a cópia em
 `specsfy config set skills.agents claude-code,codex`. Dentro do agente, peça a
 skill pelo nome, como "use a skill `specsfy-01-inbox`".
 
+O `install` e o `update` também ligam o servidor MCP do Specsfy
+(`specsfy mcp`) nos quatro agentes, cada um no arquivo que ele lê:
+
+| Agente | Arquivo no projeto |
+| --- | --- |
+| Claude Code | `.mcp.json` |
+| Codex | `.codex/config.toml` |
+| OpenCode | `opencode.json` |
+| Antigravity CLI | `.agents/plugins/specsfy/mcp_config.json` e `plugin.json` |
+
+Só a entrada `specsfy` é gravada. Os outros servidores que você já tinha
+nesses arquivos ficam como estavam. Se um desses arquivos estiver com o JSON
+quebrado, o instalador não mexe nele. O comando gravado é o
+`specsfy` do PATH, então você pode versionar os arquivos junto com o projeto.
+
 O instalador publica as etapas numeradas a partir de
 `.agents/skills/specsfy-01-inbox`, grava o contrato central em
 `.specsfy/Spec.md` e adiciona templates, exemplos e registros técnicos em

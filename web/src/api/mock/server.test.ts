@@ -11,7 +11,7 @@ const ok = <T,>(response: { status: number; body: unknown }) => {
 describe("mock server", () => {
   it("serves every GET route of the contract with an envelope", () => {
     const server = make();
-    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers", "/findings", "/hermes"]) {
+    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers", "/findings", "/hermes", "/backend/contract", "/compare"]) {
       const response = server.handle("GET", `/api/v1${path}`);
       expect(response.status, path).toBe(200);
       expect((response.body as { ok: boolean }).ok, path).toBe(true);
@@ -126,5 +126,37 @@ describe("mock server: Hermes agents and findings (spec 0042)", () => {
     expect(ok<Array<{ id: string; author: string }>>(server.handle("GET", "/api/v1/comments?spec=0004")).find((item) => item.id === comment.outcome.ref)?.author).toBe("hermes:seguranca");
     expect(server.handle("PATCH", "/api/v1/findings/a-0001", { status: "dismissed" }).status).toBe(400);
     expect(ok<{ resolution: string }>(server.handle("PATCH", "/api/v1/findings/a-0001", { status: "dismissed", resolution: "Já existe" })).resolution).toBe("Já existe");
+  });
+});
+
+describe("mock server: server phase (spec 0035)", () => {
+  it("serves the backend contract of every route or of one spec", () => {
+    const server = make();
+    const all = ok<{ routes: Array<{ path: string; props: Record<string, string[]>; actions: unknown[] }> }>(server.handle("GET", "/api/v1/backend/contract"));
+    expect(all.routes.map((route) => route.path)).toEqual(["/schedule", "/customers", "/booking/clinica-sorriso", "/settings/reminders"]);
+    const one = ok<{ spec: string; routes: Array<{ path: string; props: Record<string, string[]>; actions: unknown[] }> }>(server.handle("GET", "/api/v1/backend/contract?spec=3"));
+    expect(one.spec).toBe("0003");
+    expect(one.routes.map((route) => route.path)).toEqual(["/customers"]);
+    expect(one.routes[0]!.props["customers[].id"]).toEqual(["number"]);
+    expect(one.routes[0]!.actions).toHaveLength(1);
+  });
+
+  it("compares the routes, keeps the last result and lists the diverging keys", () => {
+    const server = make();
+    const events: string[] = [];
+    server.subscribe((event) => events.push(event.type));
+    const last = ok<{ routes: Array<{ path: string; status: string }>; updatedAt: string | null }>(server.handle("GET", "/api/v1/compare"));
+    expect(last.routes.map((route) => [route.path, route.status])).toEqual([["/customers", "different"], ["/schedule", "match"]]);
+    const result = ok<{ ok: boolean; counts: Record<string, number>; routes: Array<{ path: string; status: string; differences: Array<{ key: string; kind: string }>; reason: string | null }> }>(server.handle("POST", "/api/v1/compare", {}));
+    expect(result.ok).toBe(false);
+    expect(result.counts).toEqual({ match: 2, different: 1, skipped: 1, error: 0 });
+    const customers = result.routes.find((route) => route.path === "/customers")!;
+    expect(customers.differences.map((item) => `${item.kind} ${item.key}`)).toEqual(["missing filters", "type total"]);
+    expect(result.routes.find((route) => route.path === "/booking/clinica-sorriso")!.reason).toContain("login");
+    expect(events).toContain("files.changed");
+    expect(ok<{ routes: unknown[]; counts: Record<string, number> }>(server.handle("GET", "/api/v1/compare")).counts).toEqual({ match: 2, different: 1, skipped: 1, error: 0 });
+    const route = ok<{ routes: Array<{ path: string }> }>(server.handle("POST", "/api/v1/compare", { route: "/schedule" }));
+    expect(route.routes.map((item) => item.path)).toEqual(["/schedule"]);
+    expect(server.handle("POST", "/api/v1/compare", { route: "/nope" }).status).toBe(404);
   });
 });

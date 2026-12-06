@@ -59,7 +59,11 @@ Use a skill specsfy-00-mvp para montar o MVP a partir do código atual.
    ```
 
 6. Importa tudo com `specsfy milestones import-mvp`: um item de backlog e
-   uma spec em rascunho por funcionalidade, na milestone `M01`.
+   uma spec em rascunho para cada funcionalidade `parcial` ou
+   `planejada`, na milestone `M01`. O que já existe (`existente`) fica só
+   listado na `M01`, e o que é decisão de negócio (`[negócio]`) fica só no
+   `MVP.md`. No `mockup-first`, cada spec já nasce com as telas, as
+   entidades e as fases de interface e de servidor separadas.
 7. Confere os vínculos com `specsfy trace map --check` e passa o projeto
    para a fase `specification` com `specsfy project phase specification`.
 
@@ -73,7 +77,8 @@ O tempo da conversa fica registrado com `specsfy time start --scope mvp` e
 - cada funcionalidade com um número `MVP-NNN`, que liga o MVP ao backlog, à
   spec, ao changelog e à linha do tempo.
 - mapa de telas e mapa de entidades no próprio `MVP.md`.
-- a milestone `M01` com backlog e specs em rascunho.
+- a milestone `M01` com backlog e specs em rascunho, sem spec para o que
+  já existe.
 - o projeto na fase `specification`.
 
 ## Erros comuns

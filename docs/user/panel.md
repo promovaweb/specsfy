@@ -48,6 +48,17 @@ privada como a tailnet.
 
 A tela atualiza sozinha quando um agente muda algo no projeto.
 
+## Comparar o mockup com a aplicação
+
+Na fase `backend`, o botão **Comparar com a aplicação** da tela Mockup
+abre os dois frames lado a lado, com a rolagem sincronizada, e a lista
+**Comparação por dado**: cada rota aparece como igual, diferente, pulada ou
+com erro, e as rotas diferentes mostram as chaves que divergem (o que falta,
+o que sobra e o tipo esperado contra o que veio). **Comparar agora** roda a
+mesma conferência de `specsfy compare` e guarda o resultado em
+`.specsfy/compare.json`. Clicar numa rota da lista abre essa rota nos dois
+frames.
+
 ## Servidores pelo terminal
 
 ```bash

@@ -63,15 +63,15 @@ do código.
 ## Tasks
 
 - [x] Dependência do MVPfy no instalador, no update e no doctor.
-- [ ] Skill `specsfy-00-mvp` com referências e exemplos.
+- [x] Skill `specsfy-00-mvp` com referências e exemplos.
 - [x] `import-mvp` com os mapas e as fases.
 - [ ] `specsfy-setup` encaminha para a etapa de MVP em projeto novo.
 
 ## Tests
 
-- [ ] Smoke do `install` com Specsfy, Designfy e MVPfy.
+- [x] Smoke do `install` com Specsfy, Designfy e MVPfy.
 - [x] `import-mvp` a partir de um `MVP.md` de exemplo com mapas.
-- [ ] Contrato da skill nos testes de `skills/tests/`.
+- [x] Contrato da skill nos testes de `skills/tests/`.
 
 ## Notes
 

@@ -116,7 +116,15 @@ resposta de tool MCP.
 | `SPECSFY_WEB_DEV` | URL do Vite do painel em desenvolvimento; o `serve` faz proxy de tudo fora de `/api/` ([serve.md](serve.md)) |
 | `SPECSFY_WEB_DIST` | pasta de um painel compilado, no lugar do painel embutido |
 | `SPECSFY_TAILSCALE` | `0` desliga a consulta ao `tailscale status` no `serve` |
-| `SPECSFY_BIN` | caminho do binário usado pela barra do mockup para gravar sugestões; o supervisor passa o executável atual ([mockup.md](mockup.md)) |
+| `SPECSFY_BIN` | caminho do binário usado pela barra do mockup para gravar sugestões; o supervisor passa o executável atual ([mockup.md](mockup.md)); também é o command gravado nos perfis Hermes ([hermes.md](hermes.md)) |
+| `SPECSFY_HERMES_BIN` | executável do Hermes; padrão `hermes` no PATH ([hermes.md](hermes.md)) |
+| `SPECSFY_HC_BIN` | executável do `hc` (herdr-core, Herdr Desktop); padrão `hc` no PATH |
+| `SPECSFY_HERDR_BIN` | executável do `herdr` (Herdr TUI); padrão `herdr` no PATH |
+
+O `bun run test` do repositório roda com as três últimas apontando para um
+caminho inexistente, e o preload `tests/preload.ts` põe no PATH sentinelas
+`hc`, `herdr` e `hermes` que registram a chamada e reprovam a suíte: nenhum
+teste chama os executáveis reais da máquina.
 
 ## Rotação da master key
 

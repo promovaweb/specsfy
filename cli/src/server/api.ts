@@ -4,6 +4,7 @@
  * same path wins. `GET /events` is the Server-Sent Events stream.
  */
 import { agentsRoutes } from "./routes/agents.ts";
+import { backendRoutes } from "./routes/backend.ts";
 import { commentsRoutes } from "./routes/comments.ts";
 import { filesRoutes } from "./routes/files.ts";
 import { findingsRoutes } from "./routes/findings.ts";
@@ -31,6 +32,7 @@ export const apiRoutes: readonly Route[] = [
   ...serversRoutes,
   ...releasesRoutes,
   ...mockupRoutes,
+  ...backendRoutes,
   ...findingsRoutes,
   eventsRoute,
   ...pendingRoutes,

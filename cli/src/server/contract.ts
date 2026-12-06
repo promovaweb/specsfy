@@ -14,6 +14,7 @@
  * - 0030 `.specsfy/servers.json` and the runtime server state;
  * - 0033 `feedback.json` (spec folder or `.specsfy/`) and `mockup/routes.json`;
  * - 0034 `.specsfy/storybook.json`;
+ * - 0035 the server contract deduced from the mockup and `.specsfy/compare.json`;
  * - 0039 comments (`spec.json` `comments` or `.specsfy/comments/`) and the
  *   review tasks `R<n>` of section "15. Comentários e revisão";
  * - 0040 `.specsfy/changelog.json` and releases;
@@ -978,6 +979,98 @@ export interface ServersView {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Server phase: contract and comparison (spec 0035)                          */
+/* -------------------------------------------------------------------------- */
+
+/** JSON types a prop can have. */
+export type ShapeType = "string" | "number" | "boolean" | "null" | "array" | "object";
+/** Flat shape: prop path (`customers[].id`) → sorted JSON types. */
+export type Shape = Record<string, ShapeType[]>;
+
+/** One write route of the contract (a form action of the mockup). */
+export interface ContractAction {
+  method: string;
+  path: string;
+  redirect: string;
+  /** Fields validated by the server, from the action's `errors`. */
+  validates: string[];
+}
+
+/** Contract of one route of `mockup/routes.json`. */
+export interface RouteContract {
+  path: string;
+  page: string;
+  pageFile: string | null;
+  data: string;
+  spec: string | null;
+  variants: string[];
+  /** Props the controller must return (union of the variants). */
+  props: Shape;
+  /** Props declared by the page types. */
+  declared: Shape;
+  /** `data` when the data module ran, `types` when only the page types were read. */
+  source: "data" | "types" | "none";
+  errors: string[];
+  actions: ContractAction[];
+}
+
+/** `GET /backend/contract`: the server contract fixed by the mockup. */
+export interface BackendContractView {
+  spec: string | null;
+  seed: number | null;
+  /** Props shared by every page (`mockup/shared.ts`), ignored by the comparison. */
+  shared: Shape;
+  routes: RouteContract[];
+  errors: string[];
+}
+
+export const COMPARE_STATUSES = ["match", "different", "skipped", "error"] as const;
+export type CompareStatus = (typeof COMPARE_STATUSES)[number];
+
+/** One difference between the contract and the application. */
+export interface PropDifference {
+  key: string;
+  kind: "missing" | "extra" | "type" | "page";
+  expected: string[];
+  actual: string[];
+}
+
+/** Result of one route (also the entries of `.specsfy/compare.json`). */
+export interface RouteComparison {
+  path: string;
+  url: string | null;
+  spec: string | null;
+  status: CompareStatus;
+  page: { expected: string; actual: string | null };
+  differences: PropDifference[];
+  reason: string | null;
+  at: IsoDate;
+}
+
+/** `POST /compare`: every route, or one route or one spec; `url` overrides the application address. */
+export interface CompareRequest {
+  route?: string | null;
+  spec?: string | null;
+  url?: string | null;
+}
+
+/** `POST /compare`: the comparison just made. */
+export interface CompareResultView {
+  base: string;
+  ok: boolean;
+  routes: RouteComparison[];
+  counts: Record<CompareStatus, number>;
+}
+
+/** `GET /compare`: the last result of each route, from `.specsfy/compare.json`. */
+export interface CompareLastView {
+  routes: RouteComparison[];
+  counts: Record<CompareStatus, number>;
+  /** Most recent `at` of the routes, or `null` before the first comparison. */
+  updatedAt: IsoDate | null;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Hermes agents and findings (spec 0042)                                     */
 /* -------------------------------------------------------------------------- */
 
@@ -1166,6 +1259,9 @@ export interface Routes {
   "GET /servers": { body: never; data: ServersView };
   "POST /servers/:name/start": { body: never; data: ServerStatus };
   "POST /servers/:name/stop": { body: never; data: ServerStatus };
+  "GET /backend/contract": { body: never; data: BackendContractView };
+  "GET /compare": { body: never; data: CompareLastView };
+  "POST /compare": { body: CompareRequest; data: CompareResultView };
   "GET /findings": { body: never; data: FindingsView };
   "PATCH /findings/:id": { body: FindingPatchRequest; data: Finding };
   "GET /hermes": { body: never; data: HermesView };
@@ -1182,6 +1278,7 @@ export interface RouteQueries {
   "GET /comments": { spec?: string; file?: string; status?: CommentFilter };
   "GET /timeline": { zone?: TimelineZone; milestone?: string; release?: string; spec?: string; type?: TimelineEventType };
   "GET /findings": { status?: FindingStatus; agent?: string; severity?: FindingSeverity };
+  "GET /backend/contract": { spec?: string };
 }
 
 /**
@@ -1190,7 +1287,7 @@ export interface RouteQueries {
  * mutation emits the event that refreshes the right view.
  */
 export const EVENT_INVALIDATES: Record<EventType, readonly string[]> = {
-  "files.changed": ["files", "tree", "specs", "spec", "backlog", "inbox", "milestones", "project"],
+  "files.changed": ["files", "tree", "specs", "spec", "backlog", "inbox", "milestones", "project", "compare", "backend-contract"],
   "spec.changed": ["specs", "spec", "project", "milestones", "timeline", "trace", "releases"],
   "task.status": ["specs", "spec", "project", "timesheet", "timeline"],
   "time.changed": ["timesheet", "gaps", "spec", "specs", "project"],

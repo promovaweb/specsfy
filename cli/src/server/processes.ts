@@ -24,6 +24,7 @@ import { getPath, readSettings } from "../config/settings.ts";
 import { readJsonFile, writeJsonFile, nowIso } from "../domain/v2/json-file.ts";
 import { mockupServerCommand, storybookServerCommand, writeMockupKit } from "../domain/v2/mockup.ts";
 import { readProjectFile } from "../domain/v2/project-file.ts";
+import { projectBackend, stackInfo } from "../domain/v2/stacks.ts";
 import { SERVER_NAMES, type ServerName, type ServerState, type ServerStatus, type ServersView } from "./contract.ts";
 import { findFreePort, isPortFree, serverUrls } from "./ports.ts";
 
@@ -164,13 +165,18 @@ export function isAlive(pid: number | null | undefined): boolean {
 /**
  * Default command of a server when `servers.json` has none: the Vite of the
  * mockup kit when `mockup/routes.json` exists, `storybook dev` when
- * `.storybook/` exists (both from `domain/v2/mockup.ts`) and
- * `php artisan serve` for a Laravel app.
+ * `.storybook/` exists (both from `domain/v2/mockup.ts`) and, for the
+ * application, the server command of the project's stack (`laravel-php`,
+ * `laravel-go` or `laravel-rust`) from the `v2` field of the specialist
+ * catalog (spec 0035).
  */
 export function defaultCommand(root: string, name: ServerName): string | null {
   if (name === "mockup" && existsSync(join(root, "mockup", "routes.json"))) return mockupServerCommand("{port}").join(" ");
   if (name === "storybook" && existsSync(join(root, ".storybook"))) return storybookServerCommand("{port}").join(" ");
-  if (name === "app" && existsSync(join(root, "artisan"))) return "php artisan serve --host={host} --port={port}";
+  if (name === "app") {
+    const backend = projectBackend(root);
+    return backend ? stackInfo(backend)?.command ?? null : null;
+  }
   return null;
 }
 

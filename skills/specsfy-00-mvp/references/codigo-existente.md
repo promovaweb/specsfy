@@ -34,10 +34,13 @@ Cada funcionalidade recebe a situação:
   falta a tela. Fonte: `routes/web.php:58`.
 ```
 
-- Funcionalidade `existente` não pede construção. O importador não lê a
-  situação e cria item de backlog e spec em rascunho para toda
-  funcionalidade de desenvolvimento; na spec de uma `existente`, registre
-  que ela descreve e testa o comportamento atual, sem tarefa de construção.
+- Funcionalidade `existente` não pede construção: `specsfy milestones
+  import-mvp` a lista na milestone `M01` e não gera item de backlog nem
+  spec de construção para ela.
+- Funcionalidade `parcial` gera backlog e spec em rascunho, com o que já
+  existe registrado em `#### Contexto existente` a partir da linha
+  `Fonte:`; a spec cobre só o que falta.
+- Funcionalidade sem situação vale como `planejada`.
 - A seção `Padrões adotados` registra o que o código já adotou (por exemplo,
   como o usuário entra), com a situação `encontrado no código`.
 

@@ -2,6 +2,17 @@
 /** Valida a fase de interface exigida para specs com tela usada por pessoas. */
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { parseGateTasks } from "./parse_tasks.mjs";
+
+const components = "specsfy-specialist-ui-components (components)";
+
+function materializesReact(task, reactStack) {
+  if (!task.tags.has("CODE") || task.tags.has("TEST") || task.tags.has("MIGRATION")) return false;
+  const execute = task.checklist.find(({ key }) => key === "EXECUTE")?.text ?? "";
+  const work = `${task.description} ${execute}`;
+  return /\.(?:jsx|tsx)\b|\b(?:telas?|páginas?|componentes?|formulários?) React\b/iu.test(work) ||
+    (reactStack && /^Fase de interface$/iu.test(task.subsection));
+}
 
 const input = process.argv.slice(2).find((argument) => !argument.startsWith("--"));
 
@@ -22,7 +33,7 @@ if (!input || !existsSync(input)) {
     const blocks = text.match(/^####\s+Blocos React e componentes selecionados[ \t]*$([\s\S]*?)(?=^####|^###)/im)?.[1] ?? "";
     const screenCount = [...screens.matchAll(/^\s*-\s+.+$/gm)].length;
     const phase = tasks.match(/^####\s+Fase de interface[ \t]*$([\s\S]*?)(?=^####|^###|(?![\s\S]))/im)?.[1];
-    const taskCount = phase ? [...phase.matchAll(/^\s*-\s+\[[ xX]\]\s+T\d{3,}\b/gm)].length : 0;
+    const taskCount = phase ? [...phase.matchAll(/^\s*-\s+\[[ xX~!]\]\s+T\d{3,}\b/gm)].length : 0;
 
     if (!phase) errors.push("Interface para pessoas exige a subseção 'Fase de interface' na seção 14.");
     if (!taskCount) errors.push("Fase de interface exige ao menos uma tarefa de tela, formulário ou interação.");
@@ -30,6 +41,16 @@ if (!input || !existsSync(input)) {
     if (phase && !phase.includes("INTERFACE.md")) errors.push("Fase de interface deve atualizar INTERFACE.md com os blocos e componentes usados.");
     if (screenCount && taskCount < screenCount) {
       errors.push(`Fase de interface possui ${taskCount} tarefa(s) para ${screenCount} tela(s) registrada(s).`);
+    }
+    const source = tasks.replace(/<!--[\s\S]*?-->/gu, (comment) => comment.replace(/[^\r\n]/gu, " "));
+    const stack = text.match(/^####\s+Stack e convenções de interface[ \t]*$([\s\S]*?)(?=^#{1,6}\s|(?![\s\S]))/im)?.[1] ?? "";
+    const reactStack = /\bReact\b/iu.test(stack);
+    for (const task of parseGateTasks(source)) {
+      // Older specs prefixed the name with the Codex mention sign or wrapped it in backticks.
+      const annotations = task.annotations.map((annotation) => annotation.replace(/^[`$]+|`/gu, ""));
+      if (materializesReact(task, reactStack) && !annotations.includes(components)) {
+        errors.push(`${task.id} exige 'Especialista: ${components}' no próprio bloco da tarefa.`);
+      }
     }
   }
 

@@ -105,6 +105,8 @@ Mapeamento por stack:
 | Stack | O que mapear |
 | --- | --- |
 | Laravel | rotas, controllers, models, services, jobs, policies, Blade, migrations e Pest/PHPUnit |
+| Laravel for Go | `routes/`, `handlers/`, `models/`, `actions/`, `jobs/`, `workflows/`, `listeners/`, `commands/`, `database/migrations/` e `tests/feature/` |
+| Laravel for Rust | `src/routes/`, `src/http/handlers/`, `src/models/`, `src/actions/`, `src/jobs/`, `src/workflows/`, `src/listeners/`, `src/console/`, `database/migrations/` e `tests/` |
 | Node, Next.js, React ou Astro | páginas, rotas de API, componentes, módulos, scripts e Vitest/Jest/Node Test |
 
 ## Limites

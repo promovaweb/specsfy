@@ -46,3 +46,61 @@ test('MVP exclusivamente comercial não cria backlog ou specs',t=>{
  assert.deepEqual(output.items,[]);for(const path of ['specs/inbox','specs/backlog','specs/draft'])assert.ok(!existsSync(join(root,path)));
  assert.ok(!read(output.milestone).includes('Agências de marketing'));
 });
+test('o tema livre preserva checkbox e tags das linhas de tarefa do modelo',t=>{
+ const {output,read}=run(t,'# MVP\n\n## Cadastro de clientes\n\nO sistema deve permitir cadastrar clientes.\n');
+ const spec=read(output.items[0].spec);
+ assert.ok(!/Pendente:\s+T\d{3}/u.test(spec),'linha de tarefa trocada por Pendente');
+ assert.ok(!spec.includes('Pendente: TEST'),'tag [TEST] trocada');
+ const tasks=spec.split('\n').filter(line=>/^\s*- \[[ xX~!]\] T\d{3}/u.test(line));
+ assert.ok(tasks.length>0,'o modelo perdeu as linhas de tarefa');
+ for(const line of tasks)assert.ok(!line.includes('Pendente:'),line);
+});
+const structured=readFileSync(join(ROOT,'skills/specsfy-00-mvp/examples/MVP.md'),'utf8');
+function runStructured(t,text,flow){
+ const root=temporary(t);put(root,'MVP.md',text);
+ if(flow)put(root,'.specsfy/project.json',JSON.stringify({schema:'specsfy.project/1',flow,phase:'mvp',stack:{backend:'laravel-php'},history:[]}));
+ const result=node(importer,['--root',root]);assert.equal(result.status,0,result.stderr);
+ return {root,output:JSON.parse(result.stdout),read:path=>readFileSync(join(root,path),'utf8')};
+}
+test('MVP estruturado: uma spec por funcionalidade, [negócio] só no MVP.md e MVP no backlog',t=>{
+ const {root,output,read}=runStructured(t,structured);
+ assert.equal(output.flow,'classic');assert.equal(output.phases,false);
+ assert.deepEqual(output.items.map(item=>item.mvp),['MVP-001','MVP-002','MVP-003','MVP-004','MVP-005','MVP-006','MVP-007','MVP-008','MVP-009','MVP-010']);
+ assert.deepEqual(output.business,['Definir o preço do plano pago.']);
+ assert.deepEqual(output.counts,{features:11,screens:10,entities:5,patterns:7});
+ counts(root,10);
+ assert.ok(!existsSync(join(root,'specs/backlog')) || readdirSync(join(root,'specs/backlog')).every(name=>!read(`specs/backlog/${name}`).includes('preço do plano')));
+ const customers=output.items.find(item=>item.mvp==='MVP-003');
+ assert.deepEqual(customers.screens,['/customers','/customers/create']);assert.deepEqual(customers.entities,['Cliente']);
+ assert.ok(customers.title.length<=68,customers.title);
+ includes(read(customers.backlog),['| MVP | MVP-003 |','| Milestones | M01 |','| Status | Promoted |','## Registros confirmados no MVP']);
+ const spec=read(customers.spec);
+ includes(spec,['**Lista de clientes** — rota `/customers`','**Cliente** (Mapa de entidades do `MVP.md`)','Padrões adotados no `MVP.md`','MVP-003: A recepção cadastra um cliente','| Milestones | M01 |']);
+ assert.ok(!spec.includes('Fases do fluxo mockup-first'));
+ assert.ok(!spec.includes('Pendente:   T'),'linhas de tarefa preservadas');
+ const json=JSON.parse(read(customers.spec.replace(/spec\.md$/u,'spec.json')));
+ assert.equal(json.schema,'specsfy.spec/1');assert.deepEqual(json.mvp,['MVP-003']);assert.deepEqual(json.entities,['Cliente']);
+ assert.deepEqual(json.screens.map(screen=>screen.route),['/customers','/customers/create']);assert.equal(json.phases,undefined);
+ includes(read(output.milestone),['Funcionalidades importadas: 10','Itens de negócio, mantidos só no `MVP.md`: 1.','Fluxo `classic`']);
+});
+test('MVP estruturado: existente não gera backlog nem spec; parcial registra o contexto; mockup-first separa as fases',t=>{
+ const text=structured
+  .replace('- MVP-001 O dono','- MVP-001 `existente` O dono')
+  .replace('- MVP-003 A recepção','- MVP-003 `parcial` A recepção')
+  .replace('encontra depois pela busca.','encontra depois pela busca. Fonte: `routes/web.php:41`.');
+ const {root,output,read}=runStructured(t,text,'mockup-first');
+ assert.equal(output.flow,'mockup-first');assert.equal(output.phases,true);
+ assert.ok(!output.items.some(item=>item.mvp==='MVP-001'));
+ assert.deepEqual(output.skipped.map(item=>item.mvp),['MVP-001']);
+ counts(root,9);
+ includes(read(output.milestone),['sem backlog nem spec de construção: MVP-001','Fluxo `mockup-first`']);
+ const customers=output.items.find(item=>item.mvp==='MVP-003');
+ assert.equal(customers.situation,'parcial');
+ const spec=read(customers.spec);
+ includes(spec,['#### Fases do fluxo mockup-first','**Fase de interface (`mockup`)**','das telas `/customers`, `/customers/create`','**Fase de servidor (`backend`)**','`specsfy backend contract`','está `parcial` no `MVP.md`','`routes/web.php:41`']);
+ assert.ok(spec.indexOf('#### Fases do fluxo mockup-first')>spec.indexOf('### 14. Tarefas'));
+ const json=JSON.parse(read(customers.spec.replace(/spec\.md$/u,'spec.json')));
+ assert.deepEqual(json.phases,{interface:{phase:'mockup',routes:['/customers','/customers/create']},backend:{phase:'backend',requires:'mockup.approvedAt'}});
+ const routine=output.items.find(item=>item.mvp==='MVP-009');
+ assert.deepEqual(routine.screens,[]);includes(read(routine.backlog),['Telas: nenhuma no Mapa de telas']);
+});

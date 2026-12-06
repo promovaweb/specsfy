@@ -1,6 +1,6 @@
 ---
 name: specsfy-update-spec
-description: "Incorpora à spec existente um pedido que surgiu depois da definição, invalida somente os gates afetados e coordena a retomada do fluxo. Use quando o usuário esqueceu algo ou quer adicionar, remover, corrigir ou mudar um pedido em uma spec existente que já foi definida, planejada, está sendo implementada ou foi concluída, e quando uma transição automática detectar mudança tardia de comportamento, escopo, aceite, dados, segurança ou plano. Não cria spec nova nem implementa: para criar a spec inicial use specsfy-03-specify, para decidir uma ambiguidade use specsfy-02-backlog e para implementar use specsfy-06-implement."
+description: "Incorpora à spec existente um pedido que surgiu depois da definição, invalida somente os gates afetados e coordena a retomada do fluxo. Use quando o usuário esqueceu algo ou quer adicionar, remover, corrigir ou mudar um pedido em uma spec existente que já foi definida, planejada, está sendo implementada ou foi concluída, também para responder e aplicar comentários do painel e tarefas de revisão R, inclusive de spec concluída, e quando uma transição automática detectar mudança tardia de comportamento, escopo, aceite, dados, segurança ou plano. Não cria spec nova nem implementa: para criar a spec inicial use specsfy-03-specify, para decidir uma ambiguidade use specsfy-02-backlog e para implementar use specsfy-06-implement."
 ---
 
 # Atualizar uma especificação existente
@@ -65,6 +65,18 @@ exigindo autorização específica.
    `Definition Gate: Passed`, carregue a skill `specsfy-03-specify`. Esta skill
    governa somente a revisão de uma definição que já avançou.
 
+## Comentários e tarefas de revisão
+
+Quando o pedido vier de um comentário do painel, ou a spec tiver tarefa de
+revisão `R` aberta na seção `15. Comentários e revisão`, leia e siga
+[references/comentarios.md](references/comentarios.md). A regra vale também
+para spec concluída. Rode `specsfy comments list <spec> --status open` (tool
+`comments_list`) ao confirmar a entrada. Responda cada comentário antes de
+fechá-lo, altere o `spec.md` pelas regras desta skill e feche com
+`specsfy comments set <id> --status applied --resolution "<o que mudou>"`.
+Abra e feche a tarefa `R` com `specsfy tasks status`, conforme o `Registro
+de trabalho` de `.specsfy/Spec.md`. Não edite `spec.json` à mão.
+
 ## Classificar antes de escrever
 
 Leia [a matriz de classificação](references/change-classification.md) quando o
@@ -76,6 +88,10 @@ pedido puder alterar comportamento, plano ou fronteira entre specs.
 | esclarecimento editorial sem mudança de significado | preserve os gates e altere somente a redação necessária |
 | mudança de comportamento, aceite, escopo, dados, segurança ou interface | reabra desde o Ato I |
 | mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato II |
+
+Quando uma mudança reabrir a definição de uma tela web, leve o ViewSpec já
+vinculado para a skill `specsfy-03-specify`. Revise a rota, a checklist e os critérios
+afetados e preserve o identificador enquanto a tela for a mesma.
 | capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue a skill `specsfy-02-backlog` ou `specsfy-03-specify` conforme a maturidade do pedido |
 
 Quando opções plausíveis mudarem materialmente o resultado, faça handoff para

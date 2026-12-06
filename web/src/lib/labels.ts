@@ -6,6 +6,7 @@ import type {
   ApprovalState,
   ChangeType,
   CommentStatus,
+  CompareStatus,
   FeedbackKind,
   FeedbackStatus,
   GateResult,
@@ -165,6 +166,22 @@ export const TIMELINE_TYPE: Record<TimelineEventType, string> = {
   "milestone.planned": "Milestone não iniciada",
   "mvp.pending": "Item do MVP sem spec",
   "release.planned": "Versão planejada",
+};
+
+/** Result of one route in the Comparar mode (spec 0035): symbol, color and word. */
+export const COMPARE_STATUS: Record<CompareStatus, { label: string; symbol: string; tone: Tone }> = {
+  match: { label: "Igual", symbol: "✓", tone: "success" },
+  different: { label: "Diferente", symbol: "✗", tone: "danger" },
+  skipped: { label: "Pulada", symbol: "–", tone: "neutral" },
+  error: { label: "Erro", symbol: "!", tone: "warning" },
+};
+
+/** Kind of a difference between the contract and the application. */
+export const DIFFERENCE_KIND: Record<"missing" | "extra" | "type" | "page", string> = {
+  missing: "falta",
+  extra: "sobra",
+  type: "tipo",
+  page: "página",
 };
 
 export const TONE_CLASS: Record<Tone, string> = {

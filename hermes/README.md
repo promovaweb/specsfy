@@ -1,5 +1,14 @@
 # Agentes Hermes do Specsfy
 
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <picture>
+    <source srcset="../brand/logo/icon.svg" type="image/svg+xml">
+    <img src="../brand/logo/icon.png" alt="Logo do Specsfy" width="128">
+  </picture>
+</p>
+<!-- markdownlint-enable MD033 -->
+
 Esta pasta traz uma equipe opcional de agentes [Hermes](https://hermes-agent.nousresearch.com)
 para o seu projeto. Cada agente é um perfil do Hermes com memória própria,
 uma checklist que roda sozinha pelo cron e acesso ao Specsfy pelo MCP. Eles

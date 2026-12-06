@@ -13,6 +13,8 @@ import { compareDef } from "../../src/cli/commands/compare.ts";
 import { ExitCode } from "../../src/app/exit-codes.ts";
 import { isolate, makeProject } from "./helpers.ts";
 import { writeMockup } from "./backend-fixture.ts";
+import { startPanelServer } from "../../src/server/index.ts";
+import { API_BASE } from "../../src/server/contract.ts";
 
 let mode: "equal" | "missing" | "type" | "login" | "html" = "equal";
 let server: ReturnType<typeof Bun.serve>;
@@ -124,5 +126,51 @@ describe("compare (spec 0035)", () => {
     const combined = await deliveryReviewPolicy(project.root, values, true);
     expect(combined === null || !combined.rule.includes("compare")).toBe(true);
     expect(existsSync(join(project.root, ".specsfy", "compare.json"))).toBe(true);
+  });
+});
+
+describe("compare: panel API (spec 0035)", () => {
+  let project: ReturnType<typeof makeProject>;
+  let restore: () => void;
+  beforeEach(() => {
+    project = makeProject();
+    restore = isolate(project.home);
+    writeMockup(project.root);
+    mode = "type";
+    process.env.SPECSFY_TAILSCALE = "0";
+  });
+  afterEach(() => {
+    delete process.env.SPECSFY_TAILSCALE;
+    restore();
+    project.cleanup();
+  });
+
+  test("GET /backend/contract, POST /compare and GET /compare", async () => {
+    const panel = await startPanelServer(project.root, { host: "127.0.0.1", port: 0, source: { kind: "none" } });
+    const api = `http://127.0.0.1:${panel.port}${API_BASE}`;
+    try {
+      const contract: any = await (await fetch(`${api}/backend/contract?spec=0007`)).json();
+      expect(contract).toMatchObject({ ok: true, data: { spec: "0007" } });
+      expect(contract.data.routes.map((route: { path: string }) => route.path)).toEqual(["/customers"]);
+      expect(contract.data.routes[0].props.total).toEqual(["number"]);
+
+      const empty: any = await (await fetch(`${api}/compare`)).json();
+      expect(empty.data).toEqual({ routes: [], counts: { match: 0, different: 0, skipped: 0, error: 0 }, updatedAt: null });
+
+      const unavailable = await fetch(`${api}/compare`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+      expect(unavailable.status).toBe(503);
+      const missing = await fetch(`${api}/compare`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: `http://127.0.0.1:${server.port}`, route: "/nope" }) });
+      expect(missing.status).toBe(404);
+
+      const run: any = await (await fetch(`${api}/compare`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: `http://127.0.0.1:${server.port}` }) })).json();
+      expect(run.data).toMatchObject({ ok: false, counts: { match: 0, different: 1, skipped: 0, error: 0 } });
+      expect(run.data.routes[0].differences).toEqual([{ key: "total", kind: "type", expected: ["number"], actual: ["string"] }]);
+
+      const last: any = await (await fetch(`${api}/compare`)).json();
+      expect(last.data.routes.map((route: { path: string; status: string }) => [route.path, route.status])).toEqual([["/customers", "different"]]);
+      expect(last.data.updatedAt).toBe(run.data.routes[0].at);
+    } finally {
+      await panel.stop();
+    }
   });
 });

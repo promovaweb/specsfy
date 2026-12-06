@@ -78,7 +78,7 @@ com React, Tailwind, shadcn, ReUI, Kokonut UI e Storybook.
   `specialists/tests/`.
 - [ ] Teste que confere a presença de `examples/` com os seis arquivos do
   recurso em cada especialista de stack.
-- [ ] `bun run embed:check`.
+- [x] `bun run embed:check`.
 
 ## Notes
 

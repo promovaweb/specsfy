@@ -10,6 +10,7 @@ import type { TestRun } from "../../src/domain/project-testing.ts";
 import { HOME_VARIABLE } from "../../src/config/paths.ts";
 import { defaultServices } from "../../src/tui/services.ts";
 import { prepareDesignfyFixture } from "../designfy-fixture.ts";
+import { prepareFrameworkFixture } from "../framework-fixture.ts";
 import { emptyProject, EXAMPLE, fakeServices, isolateHome, mount } from "./helpers.ts";
 
 let restoreHome: () => void;
@@ -140,20 +141,24 @@ describe("skills", () => {
     const environment = prepareDesignfyFixture(home, home);
     const previous = Object.fromEntries(Object.keys(environment).map((key) => [key, process.env[key]]));
     Object.assign(process.env, environment);
+    // The TUI installs from releaseRef(); the fixture tags the committed HEAD with it.
+    const framework = prepareFrameworkFixture();
     writeFileSync(join(home, "settings.json"), JSON.stringify({
-      catalog: { repository: join(EXAMPLE, "..") },
+      catalog: { repository: framework.repository },
       update: { check: false },
     }));
     const services = fakeServices({ installSkills: defaultServices().installSkills });
     const tui = await mount({ project: project.path, initialTab: "skills", services, height: 40 });
     try {
-      await tui.waitFor(/> ○ available {2}specsfy-01-inbox/);
+      // specsfy-00-mvp is the first framework skill since the MVP step (spec 0032).
+      await tui.waitFor(/> ○ available {2}specsfy-00-mvp/);
       await tui.press("i");
       await tui.waitFor("Press y to confirm");
       expect(existsSync(join(project.path, ".agents", "skills", "designfy-viewspec", "SKILL.md"))).toBe(false);
       await tui.press("y");
       await tui.waitFor("✓ Installed:", 30_000);
-      expect(existsSync(join(project.path, ".agents", "skills", "specsfy-01-inbox", "SKILL.md"))).toBe(true);
+      expect(existsSync(join(project.path, ".agents", "skills", "specsfy-00-mvp", "SKILL.md"))).toBe(true);
+      expect(existsSync(join(project.path, ".agents", "skills", "mvpfy-audience", "SKILL.md"))).toBe(true);
       expect(existsSync(join(project.path, ".agents", "skills", "designfy-viewspec", "SKILL.md"))).toBe(true);
     } finally {
       await tui.close();
@@ -163,6 +168,7 @@ describe("skills", () => {
       }
       resetHome();
       project.cleanup();
+      framework.cleanup();
     }
   }, 40_000);
 
@@ -202,20 +208,20 @@ describe("skills", () => {
     });
     const tui = await mount({ project: EXAMPLE, initialTab: "skills", services });
     try {
-      await tui.waitFor("> ✓ installed  specsfy-01-inbox");
+      await tui.waitFor("> ✓ installed  specsfy-00-mvp");
       await tui.press("x");
-      await tui.waitFor("Remove specsfy-01-inbox? Press y to confirm");
+      await tui.waitFor("Remove specsfy-00-mvp? Press y to confirm");
       await tui.press("ESCAPE");
       expect(tui.setup.renderer.isDestroyed).toBe(false);
       expect(removed).toHaveLength(0);
       await tui.press("x");
       await tui.press("y");
-      await tui.waitFor("✓ Removed: specsfy-01-inbox");
+      await tui.waitFor("✓ Removed: specsfy-00-mvp");
       await tui.press("u");
       await tui.waitFor("Update every installed Specsfy skill? Press y");
       await tui.press("y");
       await tui.waitFor("Every installed skill is up to date.");
-      expect(removed).toEqual([["specsfy-01-inbox"]]);
+      expect(removed).toEqual([["specsfy-00-mvp"]]);
       expect(updates).toBe(1);
     } finally {
       await tui.close();

@@ -28,6 +28,7 @@ import { assertPrerequisites, checkPrerequisites } from "../../domain/prerequisi
 import { compareVersions, upgrade, type UpgradeResult } from "../../domain/updater.ts";
 import { color } from "../format.ts";
 import type { Command, Context } from "../registry.ts";
+import { hermesOutdatedWarning } from "../../domain/v2/hermes.ts";
 
 const bin = manifest.bin;
 
@@ -270,6 +271,9 @@ const updateRun = async (ctx: Context) => {
     latest: Boolean(ctx.options.latest),
     mvpfy: ctx.options["no-mvpfy"] !== true,
   });
+  // Spec 0042: installed Hermes profiles behind the framework are reported, never updated here.
+  const hermes = await hermesOutdatedWarning(frameworkProject(ctx.options.project)).catch(() => null);
+  if (hermes) ctx.stderr(hermes);
   return { data, text: planText(data), code: data.check && !data.in_sync ? ExitCode.GATE_FAILED : ExitCode.SUCCESS };
 };
 

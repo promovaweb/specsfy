@@ -44,6 +44,20 @@ export interface CatalogTrigger {
   keywords: string[];
 }
 
+/**
+ * Server-phase metadata of a stack specialist (spec 0035): the
+ * `stack.backend` it serves, the command that serves the application
+ * (`{host}` and `{port}` are replaced), the Inertia pages folder, the
+ * Inertia adapter and the test command.
+ */
+export interface CatalogV2 {
+  backend: string;
+  server?: string;
+  pages?: string;
+  adapter?: string;
+  test?: string;
+}
+
 /** Normalized entry of the specialist catalog. */
 export interface CatalogEntryValue {
   name: string;
@@ -58,6 +72,8 @@ export interface CatalogEntryValue {
   requires: string[];
   modes: CatalogMode[];
   triggers: CatalogTrigger[];
+  /** Server-phase metadata; `null` for specialists that are not a backend stack. */
+  v2: CatalogV2 | null;
 }
 
 interface CatalogPayload {
@@ -73,6 +89,7 @@ interface CatalogPayload {
     modes?: CatalogMode[];
     triggers?: CatalogTrigger[];
     detect?: { files?: string[]; dependencies?: string[]; images?: string[] };
+    v2?: CatalogV2;
   }>;
 }
 
@@ -127,6 +144,11 @@ export class Catalog {
         (value.aliases !== undefined && !isMarkerList(value.aliases))) {
         throw new AppError(ExitCode.NETWORK_OR_API, `invalid stack metadata in specialist catalog: ${value.name}`);
       }
+      const v2 = value.v2;
+      if (v2 !== undefined && (!isRecord(v2) || typeof v2.backend !== "string" || !v2.backend.trim() ||
+        (["server", "pages", "adapter", "test"] as const).some((key) => v2[key] !== undefined && typeof v2[key] !== "string"))) {
+        throw new AppError(ExitCode.NETWORK_OR_API, `invalid v2 in specialist catalog: ${value.name}`);
+      }
       const modes = value.modes ?? [];
       const triggers = value.triggers ?? [];
       if (!Array.isArray(modes) || !modes.every((mode) =>
@@ -151,6 +173,7 @@ export class Catalog {
         requires: value.requires ?? [],
         modes,
         triggers,
+        v2: v2 ?? null,
       };
     }));
   }

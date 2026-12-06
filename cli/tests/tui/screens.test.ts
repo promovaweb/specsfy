@@ -50,7 +50,7 @@ describe("example project", () => {
     tests: ["Not run in this session.", "No output yet."],
     milestones: ["No milestones yet"],
     context: ["PROJECT.md", ".specsfy/STACK.md"],
-    skills: ["Framework · 9", "✓ installed", "specsfy-01-inbox", "Catalog", "1 specialist(s)"],
+    skills: ["Framework · 12", "✓ installed", "specsfy-00-mvp", "specsfy-01-inbox", "specsfy-mockup-review", "Catalog", "1 specialist(s)"],
     about: ["Credits", "OpenTUI"],
     time: ["Totals", "No open entry", "Entries"],
     agents: ["Roles · 0/7 set", "orchestrator", "No exceptions"],

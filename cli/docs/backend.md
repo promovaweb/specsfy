@@ -76,13 +76,17 @@ tipos JSON vistos (`string`, `number`, `boolean`, `null`, `array`,
 ### Servidor da aplicação
 
 O `serve` acompanha a aplicação nas fases `backend` e `delivered`: sobe o
-comando de `servers.app.command` ou o comando padrão (`php artisan serve`
-quando existe `artisan`), a não ser que `servers.app.url` diga que ela roda
-em outro lugar. O binário conhece o comando, a pasta das páginas, o
+comando de `servers.app.command` ou o comando padrão da stack, a não ser
+que `servers.app.url` diga que ela roda em outro lugar. A stack vem de
+`stack.backend` no `.specsfy/project.json` ou, sem ele, de `artisan`
+(`laravel-php`), de `go.mod` com `go.laravel.com` (`laravel-go`) ou de
+`Cargo.toml` com `laravel-rust` (`laravel-rust`). O binário conhece o comando, a pasta das páginas, o
 adaptador do Inertia e o comando de teste de cada stack (`laravel-php`,
 `laravel-go`, `laravel-rust`); o campo `v2` de uma entrada do catálogo de
-especialistas (`server`, `pages`, `adapter`, `test`) substitui esses
-valores.
+especialistas (`backend`, `server`, `pages`, `adapter`, `test`) substitui
+esses valores. O catálogo publica esse campo para `laravel`
+(`php artisan serve --host={host} --port={port}`), `laravel-go` (`go run .`)
+e `laravel-rust` (`cargo run`).
 
 ### Comparação com a aplicação
 
@@ -136,6 +140,19 @@ A tool `milestones_import_mvp` mantém o nome e o formato de retorno; com o
 | `.specsfy/run/contract-runner.mjs` | não | Executor gerado que roda os módulos de dados do mockup. |
 | `servers.app.login` em `.specsfy/servers.json` | sim | Rota de login de desenvolvimento visitada antes da comparação. |
 | `spec.json`: `screens`, `entities`, `phases` | sim | Telas, entidades e fases gravadas pela importação do MVP. |
+
+## API do painel
+
+| Rota | Resposta |
+| --- | --- |
+| `GET /backend/contract?spec=` | `BackendContractView`: as rotas com página, formato das props e ações de escrita. |
+| `GET /compare` | `CompareLastView`: o último resultado de cada rota e as contagens por estado. |
+| `POST /compare` | `{ route?, spec?, url? }`; devolve `CompareResultView`. Sem endereço da aplicação, `503` com `server_unavailable`; rota inexistente, `404`. |
+
+O modo Comparar da tela Mockup do painel usa essas rotas: lista as rotas
+com igual ou diferente, as chaves que divergem e o botão "Comparar agora",
+ao lado dos frames do mockup e da aplicação. O evento `files.changed`
+invalida as queries `compare` e `backend-contract`.
 
 ## Exit codes
 

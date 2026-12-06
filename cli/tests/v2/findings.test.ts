@@ -105,6 +105,7 @@ describe("findings: approval", () => {
 describe("findings: server", () => {
   test("GET /findings, PATCH /findings/:id, GET /hermes and finding.created", async () => {
     process.env.SPECSFY_TAILSCALE = "0";
+    const savedHermes = process.env.SPECSFY_HERMES_BIN;
     process.env.SPECSFY_HERMES_BIN = join(project.home, "no-hermes");
     const before = await takeSnapshot(project.root);
     const item = await addFinding(project.root, { agent: "seguranca", title: "Segredo versionado", severity: "critical" });
@@ -127,7 +128,8 @@ describe("findings: server", () => {
     } finally {
       await panel.stop();
       delete process.env.SPECSFY_TAILSCALE;
-      delete process.env.SPECSFY_HERMES_BIN;
+      if (savedHermes === undefined) delete process.env.SPECSFY_HERMES_BIN;
+      else process.env.SPECSFY_HERMES_BIN = savedHermes;
     }
     expect(existsSync(join(project.root, ".specsfy", "hermes.json"))).toBe(false);
   });

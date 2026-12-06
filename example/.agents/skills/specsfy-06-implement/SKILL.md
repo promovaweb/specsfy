@@ -31,14 +31,21 @@ runner adotar em projeto Node sem PHP.
 | --- | --- | --- |
 | `tests` | TDD, BDD, testes derivados da spec, RED, ciclo RED-GREEN-REFACTOR, rastreabilidade ou auditoria de aceite; `specsfy-05-tasks` pediu o predecessor TDD de uma fatia | [references/tests.md](references/tests.md) |
 | `implement` | implementar, executar, continuar a próxima tarefa pronta ou concluir uma feature com `Plan Gate: Passed` | [references/implement.md](references/implement.md) |
+| `mockup` | fluxo `mockup-first`, fase `specification` ou `mockup`, tarefa da fase de interface: página Inertia, componente, story, dados com Faker e rota no `mockup/routes.json` | [references/implement.md](references/implement.md) e [references/mockup.md](references/mockup.md) |
+| `servidor` | fluxo `mockup-first`, fase `backend`, depois da aprovação do mockup | [references/implement.md](references/implement.md) e [references/servidor.md](references/servidor.md) |
 
 1. Leia o cabeçalho da spec quando o pedido não deixar o modo claro. Com
    `Status: Defined` e `Plan Gate: Pending`, o modo é `tests`, no passo
-   `prepare`. Com `Status: Planned` ou `Implementing` e `Plan Gate: Passed`,
+   `prepare`. Selecione a tarefa com `specsfy tasks next <spec> --phase red`
+   quando o handoff não indicar um ID. Com `Status: Planned` ou `Implementing` e `Plan Gate: Passed`,
    o modo é `implement`.
-2. Se ainda houver mais de uma leitura razoável, pergunte qual modo a pessoa
+2. No fluxo `mockup-first`, informado por `specsfy project show` (tool
+   `project_show`), a execução usa o modo `mockup` antes da aprovação do
+   mockup e o modo `servidor` na fase `backend`. No fluxo `classic`, ou sem
+   `.specsfy/project.json`, os modos são só `tests` e `implement`.
+3. Se ainda houver mais de uma leitura razoável, pergunte qual modo a pessoa
    quer, pelo `Contrato de perguntas numeradas`.
-3. Um modo encaminha ao outro. O `implement` passa pelo `tests` em toda tarefa
+4. Um modo encaminha ao outro. O `implement` passa pelo `tests` em toda tarefa
    `[TEST]` e na verificação final de rastreabilidade e aceite. O `tests`
    devolve ao `implement` quando o RED da fatia está registrado e a tarefa de
    produção pode começar.
@@ -112,12 +119,28 @@ sempre ignorados e as regras de cada modo estão na referência do modo.
 | --- | --- | --- | --- |
 | auditar rastreabilidade | `specsfy gate trace <spec>` | `gate_trace` | `node .agents/skills/specsfy-06-implement/scripts/check_traceability.mjs <spec.md> .` |
 | auditar aceite | `specsfy gate acceptance <spec>` | `gate_acceptance` | `node .agents/skills/specsfy-06-implement/scripts/verify_acceptance.mjs <spec.md> .` |
-| próxima tarefa pronta | `specsfy tasks next <spec>` | `task_next` | `node .agents/skills/specsfy-06-implement/scripts/next_task.mjs <spec.md>` |
+| próximo predecessor no passo `tests` → `prepare` | `specsfy tasks next <spec> --phase red` | `task_next` com `phase: red` | seleção pela seção 14 conforme [tests.md](references/tests.md) |
+| próxima tarefa pronta após o Plan Gate | `specsfy tasks next <spec>` | `task_next` | `node .agents/skills/specsfy-06-implement/scripts/next_task.mjs <spec.md>` |
 | conferir a comprovação de uma tarefa | `specsfy gate evidence <spec> --task TNNN` | `gate_evidence` | `node .agents/skills/specsfy-06-implement/scripts/verify_evidence.mjs <spec.md> . --task TNNN` |
 | resumo de entrega | `specsfy tasks delivery <spec> --format markdown` | `delivery_render` | `node .agents/skills/specsfy-06-implement/scripts/render_delivery.mjs <spec.md> --format markdown` |
 | progresso geral | `specsfy progress --project <raiz>` | `project_status` | `node .agents/skills/specsfy-05-tasks/scripts/progress.mjs <raiz> --json` |
+| quem executa a tarefa | `specsfy agents resolve <spec> TNNN` | `agents_resolve` | nenhum |
+| abrir, fechar ou marcar erro na tarefa | `specsfy tasks status <spec> TNNN in_progress\|done\|error` | `tasks_status` | nenhum |
+| gravar onde parou | `specsfy tasks flag <spec> TNNN --text "<texto>"` | `tasks_flag` | nenhum |
+| conferir o mockup e as stories | `specsfy gate mockup <spec>`, `specsfy gate storybook <spec>` | `gate_mockup`, `gate_storybook` | nenhum |
 
 Use o script somente quando o binário `specsfy` não estiver instalado.
+
+## Registro de trabalho e changelog
+
+Com o binário instalado, toda tarefa segue o `Registro de trabalho` de
+`.specsfy/Spec.md`, nos dois fluxos: `agents resolve` antes de executar,
+`tasks status ... in_progress` ao abrir, `tasks status ... done` ao fechar e
+a flag quando parar sem terminar. A entrada de tempo acompanha o status. No
+fim da entrega, depois da transição para `review`, a skill chama a
+`specsfy-changelog` no modo `registrar` no fluxo `mockup-first`, e no
+`classic` quando `.specsfy/changelog.json` existir. Nunca edite `spec.json`
+nem outro JSON de `.specsfy/` à mão.
 
 ## Limites
 
@@ -126,6 +149,11 @@ Use o script somente quando o binário `specsfy` não estiver instalado.
   e com RED registrado na spec.
 - Não crie `tasks.md`, `plan.md`, `research.md` ou `data-model.md`; a spec é a
   fonte única.
+- Para uma tarefa de tela com ViewSpec, carregue a skill `designfy` e execute os
+  itens vinculados com as especialistas do ViewSpec durante GREEN e REFACTOR.
+  Antes de fechar a entrega visual, rode as capturas de celular e desktop,
+  passe pela skill `designfy-review` e siga o fechamento da skill `designfy-viewspec`.
+  Registre na spec os resultados dos testes e o caminho das capturas.
 - Não declare `Delivery Gate: Passed` com tarefa aberta, lacuna de
   rastreabilidade ou comprovação ausente.
 - Os limites completos de cada modo estão na referência correspondente.

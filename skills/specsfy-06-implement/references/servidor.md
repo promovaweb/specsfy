@@ -14,9 +14,11 @@ entrega exatamente as props que os dados falsos entregavam.
 1. `specsfy project show --project <raiz>` confirma a fase `backend` e a
    data da aprovação do mockup. Sem aprovação, volte ao modo `mockup` ou à
    skill `specsfy-mockup-review`.
-2. Leia a rota em `specsfy mockup routes <spec>` (tool `mockup_routes`), a
-   função de dados em `mockup/data/` e a página em `resources/js/pages/`.
-   Elas definem nomes, tipos e formato das props.
+2. Leia o contrato com `specsfy backend contract <spec> --json` (tool
+   `backend_contract`): página, props com os tipos JSON de cada chave,
+   props compartilhadas e ações com método, redirecionamento e campos
+   validados. Ele vem da função de dados de `mockup/data/` e dos tipos da
+   página em `resources/js/pages/`, e é o formato que o controller entrega.
 3. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents resolve`
    (as tarefas de servidor resolvem para o papel `code`) e
    `tasks status <spec> TNNN in_progress`.
@@ -41,6 +43,22 @@ entrega exatamente as props que os dados falsos entregavam.
 
 ## Comparar
 
-O mockup continua no ar. Antes de fechar a tarefa, abra a rota no mockup e
-na aplicação e confira que mostram a mesma tela com os dados de cada lado.
-Registre a comparação no item `VISUAL`.
+Com a aplicação no ar (`specsfy serve` sobe a aplicação na fase `backend`
+pelo comando da stack, ou `servers.app.url` em `.specsfy/servers.json`
+aponta para ela), rode `specsfy compare --spec <spec>` (tool
+`compare_routes`). Para cada rota ele confere a página que a aplicação
+renderiza e as chaves e tipos das props contra o contrato, e grava o
+resultado em `.specsfy/compare.json`.
+
+| Resultado | O que fazer |
+| --- | --- |
+| `match` | siga para o fechamento |
+| `different` (saída 10) | corrija o controller pelas chaves listadas (`missing`, `extra`, `type`, `page`) e rode de novo; diferença que precisa ficar volta à spec pela `specsfy-update-spec` |
+| `skipped` | a rota pede sessão: configure `servers.app.login` (rota de login de desenvolvimento) ou `.specsfy/run/app-cookie` e rode de novo |
+| sem endereço (saída 11) | suba a aplicação ou passe `--url` |
+
+O Delivery Gate do `mockup-first`, nas fases `backend` e `delivered`,
+reprova enquanto a última comparação de uma rota da spec tiver diferença.
+Depois, abra a rota no modo Comparar do painel, com o mockup e a aplicação
+lado a lado e a mesma lista de rotas, e registre a conferência visual no
+item `VISUAL`.

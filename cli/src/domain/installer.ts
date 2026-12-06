@@ -50,6 +50,7 @@ import { ExitCode } from "../app/exit-codes.ts";
 import { manifest } from "../app/manifest.ts";
 import { DESIGNFY_REPOSITORY, DESIGNFY_SKILLS, DESIGNFY_TAG, designfyBinaryPath, ensureDesignfyBinary, hasDesignfyBinary } from "./designfy.ts";
 import { githubToken } from "./github.ts";
+import { agentMcpPaths, syncAgentMcp } from "./agent-mcp.ts";
 import { MVPFY_REPOSITORY, MVPFY_SKILLS, MVPFY_SOURCE, MVPFY_TAG } from "./mvpfy.ts";
 
 const execFileAsync = promisify(execFile);
@@ -255,12 +256,14 @@ export class SkillInstaller {
       join(this.project, "AGENTS.md"),
       join(this.project, "CLAUDE.md"),
       join(this.project, "skills-lock.json"),
+      ...agentMcpPaths(this.project),
       ...names.flatMap((name) => agentSkillPaths(this.project, name)),
       ...(withDesignfy ? DESIGNFY_SKILLS.map((name) => this.designfySkillPath(name)) : []),
       ...(withMvpfy ? MVPFY_SKILLS.flatMap((name) => agentSkillPaths(this.project, name)) : []),
       ...legacy.map(([, target]) => target),
     ], async () => {
       const changed = await this.installFrameworkFromCheckout(checkout);
+      changed.push(...(await syncAgentMcp(this.project)).changed);
       changed.push(
         ...(await this.installFromCheckout(checkout, names, "base")),
         ...(await this.removeLegacyBase(legacy)),
@@ -432,6 +435,9 @@ export class SkillInstaller {
     plan.files.push(...designfy);
     const mvpfy = withMvpfy && plan.framework ? await this.pendingMvpfy() : [];
     plan.files.push(...mvpfy);
+    // Spec 0026: the Specsfy MCP entry of the four agents is part of the framework files.
+    const agentMcp = plan.framework ? (await syncAgentMcp(this.project, false)).changed : [];
+    plan.files.push(...agentMcp);
     if (check || planInSync(plan)) return { plan, changed: [] };
     const isSpecialist = (name: string) => name.startsWith("specsfy-specialist-");
     const write = [...plan.install, ...plan.update];
@@ -444,6 +450,7 @@ export class SkillInstaller {
       join(this.project, "AGENTS.md"),
       join(this.project, "CLAUDE.md"),
       join(this.project, "skills-lock.json"),
+      ...agentMcpPaths(this.project),
       ...[...write, ...remove].flatMap((name) => agentSkillPaths(this.project, name)),
       ...designfy.filter((path) => path !== designfyBinaryPath()),
       ...mvpfy.flatMap((path) => agentSkillPaths(this.project, basename(path))),
@@ -455,6 +462,7 @@ export class SkillInstaller {
       if (remove.length) paths.push(...(await this.removeLegacyBase(remove.map((name) => [name, skillPath(name)]))));
       paths.push(...await this.installDesignfy(designfy));
       paths.push(...await this.installMvpfy(mvpfy));
+      if (agentMcp.length) paths.push(...(await syncAgentMcp(this.project)).changed);
       return paths;
     });
     return { plan, changed };

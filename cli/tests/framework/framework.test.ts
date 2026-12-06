@@ -421,4 +421,18 @@ describe("mcp tools", () => {
     expect(update.structuredContent).toEqual({ current: manifest.version, latest: "99.0.0", available: true });
     await client.close();
   });
+
+  test("framework_install and framework_update accept mvpfy: false (spec 0032)", async () => {
+    const { client } = await connect();
+    const tools = (await client.listTools()).tools;
+    for (const name of ["framework_install", "framework_update"]) {
+      const schema = tools.find((tool) => tool.name === name)!.inputSchema as { properties: Record<string, { type?: string }> };
+      expect(schema.properties.mvpfy?.type, name).toBe("boolean");
+    }
+    // A missing project is refused before any clone, with mvpfy accepted by the schema.
+    const refused = await client.callTool({ name: "framework_update", arguments: { mvpfy: false, check: true, project: join(tmpdir(), "specsfy-no-such-project") } });
+    expect(refused.isError).toBe(true);
+    expect(JSON.parse((refused.content as Array<{ text: string }>)[0]!.text).code).toBe(ExitCode.NOT_FOUND);
+    await client.close();
+  });
 });

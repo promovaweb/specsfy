@@ -3,6 +3,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { parseGateTasks, parseSpecIds } from "../../specsfy-05-tasks/scripts/parse_tasks.mjs";
 
 const args = process.argv.slice(2);
 const input = args.find((arg) => !arg.startsWith("--"));
@@ -11,33 +12,51 @@ const asJson = args.includes("--json");
 const sections = ["Problema e resultado", "Research e esclarecimentos", "Escopo e atores", "Princípios e restrições do projeto", "Histórias de usuário", "Cenários BDD de aceite", "Requisitos", "Plano técnico", "Modelo de dados", "Interfaces e contratos", "Estratégia TDD", "Plano de testes e rastreabilidade", "Validações", "Tarefas", "Ordem de execução", "Dependências, riscos e suposições", "Decisões", "Definition of Done"];
 const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const field = (body, key) => body.match(new RegExp(`^\\|\\s*${escape(key)}\\s*\\|\\s*(.+?)\\s*\\|\\s*$`, "im"))?.[1]?.trim();
-const identifiers = (body, kind) => [...new Set([...body.matchAll(new RegExp(`\\b${kind}-\\d{3,}\\b`, "g"))].map((match) => match[0]))];
-
-function minimumBddErrors(body) {
+function minimumBddErrors(body, declarations, ids) {
   const covered = new Map();
-  const matches = [...body.matchAll(/^####\s+(AC-\d{3,})\b/gm)];
-  for (const [index, match] of matches.entries()) {
-    const chunk = body.slice(match.index, matches[index + 1]?.index);
-    const ids = chunk.match(/\*\*Cobre\*\*:\s*([^\n]+)/i)?.[1]?.match(/\b(?:US|FR|NFR)-\d{3,}\b/g) ?? [];
-    for (const id of ids) covered.set(id, new Set([...(covered.get(id) ?? []), match[1]]));
+  for (const [index, id] of ids.AC.entries()) {
+    const next = declarations.get(ids.AC[index + 1]);
+    const chunk = body.slice(declarations.get(id).index, next?.index);
+    const refs = chunk.match(/\*\*Cobre\*\*:\s*([^\n]+)/i)?.[1]?.match(/\b(?:US|FR|NFR)-\d{3,}\b/g) ?? [];
+    for (const ref of refs) covered.set(ref, new Set([...(covered.get(ref) ?? []), id]));
   }
   const errors = [];
-  for (const kind of ["US", "FR", "NFR"]) for (const id of identifiers(body, kind)) {
+  for (const kind of ["US", "FR", "NFR"]) for (const id of ids[kind]) {
     const count = covered.get(id)?.size ?? 0;
     if (count < 3) errors.push(`${id} possui ${count} cenários BDD; mínimo exigido: 3.`);
   }
   return errors;
 }
 
+const formOrAction = /\b(?:formulários?|aç(?:ão|ões)|bot(?:ão|ões))\b/i;
 const crudOperations = new Map([
-  ["listar", { control: /DataGrid/i, label: "DataGrid com coluna ID", task: /\blist(?:ar|agem|a)\b/i }],
-  ["consultar", { control: /\b(?:detalhe|consulta)\b/i, label: "acesso ao detalhe", task: /\b(?:consult(?:ar|a)|detalh(?:ar|e))\b/i }],
-  ["criar", { control: /(?:formulários?|ação|ações|botão|botões)[^.]*(?:\bcriar\b|criação|cadastro)/i, label: "formulário ou ação de criação", task: /(?:\bcriar\b|criação|\bcadastr(?:ar|o)\b)/i }],
-  ["editar", { control: /(?:formulários?|ação|ações|botão|botões)[^.]*(?:\beditar\b|edição)/i, label: "controle de edição", task: /(?:\beditar\b|edição)/i }],
-  ["apagar", { control: /(?:ação|ações|botão|botões)[^.]*(?:\bapagar\b|\bexcluir\b|exclusão)/i, label: "ação de exclusão", task: /(?:\bapagar\b|\bexcluir\b|exclusão)/i }],
+  ["listar", { control: /\bDataGrid\b/i, label: "DataGrid com coluna ID" }],
+  ["consultar", {
+    control: /\b(?:link|tela|DetailLists|aç(?:ão|ões)|bot(?:ão|ões))\b/i,
+    action: /\b(?:consultar|consulta|detalhar|detalhe|DetailLists)\b/i,
+    label: "acesso ao detalhe",
+  }],
+  ["criar", {
+    control: formOrAction, action: /\b(?:criar|criação|cadastrar|cadastro|incluir|inclusão)\b/i,
+    label: "formulário ou ação de criação",
+  }],
+  ["editar", {
+    control: formOrAction, action: /\b(?:editar|edição|alterar|alteração|atualizar|atualização)\b/i,
+    label: "controle de edição",
+  }],
+  ["apagar", {
+    control: /\b(?:aç(?:ão|ões)|bot(?:ão|ões))\b/i,
+    action: /\b(?:apagar|excluir|exclusão|remover|remoção)\b/i,
+    label: "ação de exclusão",
+  }],
 ]);
 
-function crudErrors(content, body) {
+function affirmativeControl(text, pattern, extra = /.*/) {
+  return text.split(/[.!?;\r\n]+/).some((clause) =>
+    pattern.test(clause) && extra.test(clause) && !/\b(?:n(?:ã|a)o|nem|sem)\b/i.test(clause));
+}
+
+function crudErrors(content, body, status, tasks) {
   const prefix = "Interface para pessoas: Contrato CRUD";
   const declaration = /^[ \t]*(?:[-*][ \t]+)?(?:\*\*Operações\*\*:|\*\*Operações:\*\*|Operações:)[ \t]*(.*)$/gim;
   const declarations = [...content.matchAll(declaration)];
@@ -55,25 +74,65 @@ function crudErrors(content, body) {
 
   const controls = content.replace(declaration, "");
   const errors = [];
-  if (!/PageHeader/i.test(controls)) errors.push(`${prefix} precisa declarar PageHeader.`);
-  const taskSection = body.match(/^###[ \t]+(?:14\.[ \t]+)?Tarefas[ \t]*$([\s\S]*?)(?=^###[ \t]+|(?![\s\S]))/im)?.[1] ?? "";
-  const tasks = [...taskSection.matchAll(/^[ \t]*- \[[ xX]\] T\d{3,}[ \t]+((?:\[[^\]\r\n]+\][ \t]+)+)([^\r\n]+)/gm)];
-  const codeTasks = tasks.filter(task => task[1].includes("[CODE]"))
-    .map(task => task[2].split(/[—-] Refs:/)[0]);
+  if (!affirmativeControl(controls, /\bPageHeader\b/i)) errors.push(`${prefix} precisa declarar PageHeader.`);
+
+  const entries = new Map();
+  for (const line of controls.split(/\r?\n/)) {
+    const entry = line.match(/^[ \t]*[-*][ \t]+(?:\*\*([\p{L}]+)\*\*|([\p{L}]+)):[ \t]*(.*)$/iu);
+    if (!entry) continue;
+    const operation = (entry[1] ?? entry[2]).toLowerCase();
+    if (!crudOperations.has(operation) && !/\bTarefa:/i.test(entry[3])) continue;
+    if (!operations.includes(operation)) {
+      errors.push(`${prefix}: entrada para operação não declarada: ${operation}.`);
+      continue;
+    }
+    if (!entries.has(operation)) entries.set(operation, []);
+    entries.get(operation).push(entry[3]);
+  }
+
+  const resolveTasks = tasks.length > 0 || !["Draft", "Defined"].includes(status) ||
+    field(body, "Plan Gate") === "Passed";
   for (const operation of operations) {
-    const { control, label, task } = crudOperations.get(operation);
-    if (!control.test(controls) || (operation === "listar" && !/\bID\b/.test(controls))) {
+    const { control, action, label } = crudOperations.get(operation);
+    const rows = entries.get(operation) ?? [];
+    if (rows.length !== 1) {
+      errors.push(`${prefix}: ${operation} exige uma entrada com ${label} e a tarefa da seção 14.`);
+      continue;
+    }
+    const entry = rows[0].match(/^(.+?)[ \t]+[—-][ \t]+Tarefa:[ \t]+(`?)(T\d{3,})\2\.?[ \t]*$/i);
+    const description = entry?.[1] ?? rows[0];
+    const id = entry?.[3].toUpperCase();
+    if (!affirmativeControl(description, control, operation === "listar" ? /\bID\b/ : undefined)) {
       errors.push(`${prefix}: ${operation} exige ${label}.`);
     }
-    if (tasks.length && !codeTasks.some(description => task.test(description))) {
-      errors.push(`${prefix}: ${operation} exige uma tarefa [CODE] na seção 14.`);
+    if (!id) {
+      errors.push(`${prefix}: ${operation} exige a referência Tarefa: TNNN.`);
+    } else if (resolveTasks) {
+      const matching = tasks.filter(task => task.id === id);
+      const task = matching[0];
+      if (matching.length !== 1 || !task.tags.has("CODE") || !task.refs.size ||
+          !affirmativeControl(task.description, control, action)) {
+        errors.push(`${prefix}: ${operation} exige que ${id} seja uma tarefa [CODE] da seção 14 que implemente ${label}.`);
+      }
     }
   }
   return errors;
 }
 
+function hasMenuMapping(content) {
+  const text = content.replaceAll("**", "").replaceAll("`", "");
+  if (/\b(?:não há|não haverá|sem)\s+menus?\b/i.test(text)) {
+    return /\b(?:rota|link|tela|acesso|navegação|diretamente)\b/i.test(text);
+  }
+  const menu = /\b(?:menus?|\w*sidebar)\b/i;
+  const label = /\b(?:rótulo|item|itens)\b/i;
+  const destination = /\b(?:destino|rota)[ \t]*:?[ \t]+[^\s—–;|]|(?:^|[\s(])\/[\w{]|(?:→|\bpara)\s+(?:\/|a\s+tela\b|o\s+painel\b)/i;
+  return menu.test(text) && destination.test(text) &&
+    (label.test(text) || /\bmenus?\s+(?:(?:principal|secundário)\s+)?com\s+\S/i.test(text));
+}
+
 /** Exige o contrato de interface e, quando aplicável, o contrato CRUD. */
-function interfaceErrors(body, status) {
+function interfaceErrors(body, status, tasks) {
   const value = field(body, "Interface para pessoas");
   if (!value) return status === "Draft" ? [] : ["O cabeçalho deve informar se há Interface para pessoas."];
   if (status === "Draft" && /^(?:A definir|Pendente)\b/i.test(value)) return [];
@@ -107,14 +166,14 @@ function interfaceErrors(body, status) {
     if (/\[(?:Tela|Como|Menu|Campos|Hierarquia|Loading|Sim ou Não)/i.test(content) || !content.trim()) {
       errors.push(`Interface para pessoas: ${title} precisa descrever o comportamento real.`);
     }
-    if (title === "Menus e navegação principal" && (!/\bmenus?\b/i.test(content) || !/\b(?:item|rota|destino|tela|navega)/i.test(content))) {
+    if (title === "Menus e navegação principal" && !hasMenuMapping(content)) {
       errors.push("Interface para pessoas: Menus e navegação principal precisa mapear menus, itens e destinos, ou declarar por que não há menu.");
     }
     const visualChecks = [[/bordas/i, "bordas"], [/espaçamentos/i, "espaçamentos"], [/margens/i, "margens"], [/padding/i, "padding"], [/tipografia/i, "tipografia"]];
     if (title === "Revisão visual durante o desenvolvimento" && visualChecks.some(([pattern]) => !pattern.test(content))) {
       errors.push("Interface para pessoas: Revisão visual durante o desenvolvimento precisa conferir bordas, espaçamentos, margens, padding e tipografia.");
     }
-    if (title === "Contrato CRUD") errors.push(...crudErrors(content, body));
+    if (title === "Contrato CRUD") errors.push(...crudErrors(content, body, status, tasks));
   }
   return errors;
 }
@@ -137,12 +196,15 @@ if (!input || !existsSync(input)) {
   for (const name of ["definition", "plan"]) if (!['Pending', 'Failed', 'Passed'].includes(gates[name])) errors.push(`${name} Gate inválido.`);
   if (!['Pending', 'In Progress', 'Failed', 'Passed'].includes(gates.delivery)) errors.push("Delivery Gate inválido.");
   for (const title of sections) if (!new RegExp(`^###\\s+(?:\\d+\\.\\s+)?${escape(title)}\\s*$`, "im").test(body) && !(title === "Dependências, riscos e suposições" && /^###\s+(?:16\.\s+)?Dependências, falhas possíveis e suposições\s*$/imu.test(body))) errors.push(`Heading obrigatório ausente: ${title}.`);
-  const ids = Object.fromEntries(["US", "FR", "NFR", "AC", "DEC"].map((kind) => [kind, identifiers(body, kind)]));
+  const tasks = parseGateTasks(body);
+  const declarations = parseSpecIds(body, tasks);
+  const ids = Object.fromEntries(["US", "FR", "NFR", "AC", "DEC"].map((kind) =>
+    [kind, [...declarations.keys()].filter(id => id.startsWith(`${kind}-`))]));
   for (const kind of ["US", "FR", "NFR", "AC"]) if (!ids[kind].length) errors.push(`Nenhuma definição ${kind}-NNN encontrada.`);
-  errors.push(...minimumBddErrors(body));
-  if (status === "Complete" && /^\s*-\s+\[ \]\s+T\d{3,}/m.test(body)) errors.push("Status Complete não permite tarefas abertas na seção 14.");
+  errors.push(...minimumBddErrors(body, declarations, ids));
+  if (status === "Complete" && tasks.some(task => !task.complete)) errors.push("Status Complete não permite tarefas abertas na seção 14.");
   if ((/(?<![\p{L}\p{N}_])(?:TODO|TBD|FIXME)(?![\p{L}\p{N}_])/u.test(body) || /\[NEEDS CLARIFICATION/i.test(body)) && !(status === "Draft" && draft)) errors.push("Marcadores não resolvidos.");
-  errors.push(...interfaceErrors(body, status));
+  errors.push(...interfaceErrors(body, status, tasks));
   const result = { path, format: field(body, "Formato"), slug, status, gates, counts: Object.fromEntries(Object.entries(ids).map(([key, value]) => [key, value.length])), errors, warnings };
   if (asJson) console.log(JSON.stringify(result, null, 2));
   else { console.log(`Spec: ${path}`); errors.forEach((error) => console.log(`ERRO: ${error}`)); console.log(errors.length ? "RESULTADO: NOT READY" : status === "Draft" ? "RESULTADO: VALID DRAFT" : "RESULTADO: READY"); }

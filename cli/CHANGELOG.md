@@ -18,11 +18,7 @@ Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
 - As anotações gravadas na spec usam o nome puro:
   `Especialista: specsfy-specialist-<nome> (<modo>)` e
   `Transição automática: <origem> → <destino>`. Os leitores do CLI e o
-  `validate_interface_tasks.mjs` aceitam também a forma antiga com `# Changelog
-
-Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
-
-.
+  `validate_interface_tasks.mjs` aceitam também a forma antiga com `$`.
 - Todo `npx skills add` documentado leva
   `--agent claude-code --agent codex --agent antigravity-cli --agent opencode`.
 

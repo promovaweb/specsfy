@@ -1,6 +1,6 @@
 ---
 name: specsfy-03-specify
-description: "Cria, inicia ou consolida uma especificação nova ou ainda em Draft em `spec.md`, promovendo uma entrada ou um backlog já refinado. Use também quando uma transição automática exigir criar ou completar a fonte normativa inicial. Inicializa specs em `specs/draft/` e aplica o MCR-10. Para mudar spec aprovada use specsfy-update-spec; para captura sem perguntas use specsfy-01-inbox; para refinamento use specsfy-02-backlog; para revisão sem edição use specsfy-04-validate."
+description: "Cria, inicia ou consolida uma especificação nova ou ainda em Draft em `spec.md`, promovendo uma entrada ou um backlog já refinado. Use também quando uma transição automática exigir criar ou completar a fonte normativa inicial. Inicializa specs em `specs/draft/` e aplica o MCR-10. No fluxo mockup-first, separa interface e servidor e descreve cada tela com rota, dados, variações e componentes. Para mudar spec aprovada use specsfy-update-spec; para captura sem perguntas use specsfy-01-inbox; para refinamento use specsfy-02-backlog; para revisão sem edição use specsfy-04-validate."
 ---
 
 # Montar a especificação única
@@ -197,6 +197,25 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
 
 ### Interface
 
+- Quando a entrega criar ou alterar uma tela web, carregue as skills instaladas
+  `designfy` e `designfy-viewspec`. Use o Designfy para ler ou preparar o
+  guia `VIEWSPEC.md` e criar ou atualizar o ViewSpec de cada tela com os modos
+  guia e criação. Encerre essa etapa com os ViewSpecs novos em `draft`.
+- Se as skills estiverem ausentes em um projeto já instalado, execute
+  `specsfy update --project <raiz>` e recarregue-as antes da definição visual.
+- Em `Telas e responsabilidades`, vincule cada tela e rota ao seu arquivo
+  `viewspec/<id>-<slug>/VIEWSPEC.md` por link relativo ao `spec.md`. Nas notas
+  do ViewSpec, registre o ID ou slug da spec, que pode ser localizado com
+  `specsfy specs show <id> --json` mesmo após uma mudança de estado.
+- Rode `designfy viewspec validate <id> --json` na raiz do projeto e confirme
+  `data.guide: "valid"` para cada tela afetada. Se o executável instalado pelo
+  Specsfy estiver fora do PATH, use seu caminho absoluto ou acrescente o
+  diretório dele ao PATH da sessão. O cache fica em `~/.specsfy/bin/`, ou
+  `SPECSFY_HOME/bin/` quando configurado, com uma pasta por versão.
+- O `spec.md` mantém os requisitos, a navegação funcional, o BDD e o aceite.
+  O ViewSpec detalha composição, componentes, tokens, movimento, estados,
+  responsividade e acessibilidade visual. Resolva divergências pela fonte do
+  requisito antes do Definition Gate. A execução visual fica para o Ato III.
 - Quando o cabeçalho declarar `Interface para pessoas: Sim`, preencha na seção
   10 as nove partes do template: stack e convenções locais, telas, fluxo de
   informação, menus e navegação principal, formulários e ações, composição,
@@ -207,13 +226,29 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
   reestruture uma tela existente.
 - Carregue a skill `specsfy-specialist-interface` e o especialista da stack de
   interface. Não aceite uma descrição de CRUD que
-  tenha somente API, banco ou serviço. Em `Contrato CRUD`, declare as
-  operações incluídas e descreva os controles correspondentes.
+  tenha somente API, banco ou serviço. Em `Contrato CRUD`, liste as operações incluídas e
+  escreva uma entrada por operação com o controle de interface e o ID
+  reservado para a tarefa `[CODE]` da seção 14.
 - Em Laravel com React, registre explicitamente shadcn/ui e ReUI, todos os
   blocos React previstos, suas responsabilidades, arquivos, componentes de
   origem e regra de reuso. A página apenas compõe esses blocos.
 - Quando não houver interface, declare `Interface para pessoas: Não` e explique
   por que a entrega não será usada por uma pessoa em uma tela.
+
+### Fluxo mockup-first
+
+Rode `specsfy project show --project <raiz>` (tool `project_show`). No
+fluxo `mockup-first`, leia e siga [references/mockup-first.md](references/mockup-first.md):
+a spec separa a interface (fase `mockup`) do servidor (fase `backend`) e
+descreve cada tela com rota, página, dados, variações, componentes e ações.
+No fluxo `classic`, ou sem `.specsfy/project.json`, siga só o template.
+
+### Tempo da etapa
+
+Quando o binário estiver instalado, abra a entrada de tempo da etapa ao
+começar, `specsfy time start <spec> --stage specify` (tool `time_start`), e
+feche ao relatar, `specsfy time stop <spec> --stage specify` (tool
+`time_stop`), conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
 
 ## Respeitar specs já aprovadas
 

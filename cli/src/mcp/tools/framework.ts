@@ -26,6 +26,7 @@ import type { Registrar } from "../server.ts";
 const project = z.string().optional().describe("Project root. An explicit path is used as given; defaults to the nearest directory with specs/, .specsfy/ or skills-lock.json.");
 const force = z.boolean().optional().describe("Replace or remove managed files and skills that have local changes.");
 const names = z.array(z.string().min(1)).min(1);
+const mvpfy = z.boolean().optional().describe("Install the MVPfy skills with the framework (default true); false skips them, like --no-mvpfy.");
 
 /** Wraps a handler so domain errors come back as tool errors. */
 function respond<T>(fn: () => Promise<T>) {
@@ -63,16 +64,17 @@ export function registerFrameworkTools({ server, catalog }: Registrar): void {
   server.registerTool("framework_install", {
     title: "Install the Specsfy framework",
     description:
-      "Install base skills, .specsfy/ and the managed blocks of AGENTS.md and CLAUDE.md; optionally specialists. Idempotent; " +
+      "Install base skills, the Designfy and MVPfy skills, .specsfy/ and the managed blocks of AGENTS.md and CLAUDE.md; optionally specialists. Idempotent; " +
       "files with local changes stop the install unless force is true. Returns installed, skipped and specialists.",
     inputSchema: {
       detected: z.boolean().optional().describe("Also install the detected specialists."),
       specialists: z.array(z.string().min(1)).optional().describe("Specialists to install with their requirements."),
+      mvpfy,
       force,
       project,
     },
     annotations: write,
-  }, (input) => respond(() => installFramework(input.project, { detected: input.detected, specialists: input.specialists, force: input.force })));
+  }, (input) => respond(() => installFramework(input.project, { detected: input.detected, specialists: input.specialists, force: input.force, mvpfy: input.mvpfy })));
 
   catalog.tools.push({ name: "framework_update", description: "Bring the Specsfy skills of the project to the framework inventory." });
   server.registerTool("framework_update", {
@@ -83,11 +85,12 @@ export function registerFrameworkTools({ server, catalog }: Registrar): void {
     inputSchema: {
       check: z.boolean().optional().describe("Only compute the plan, without writing."),
       latest: z.boolean().optional().describe("Use the default branch of the framework repository instead of the tag of this binary."),
+      mvpfy,
       force,
       project,
     },
     annotations: write,
-  }, (input) => respond(() => updateFramework(input.project, { force: input.force, check: input.check, latest: input.latest })));
+  }, (input) => respond(() => updateFramework(input.project, { force: input.force, check: input.check, latest: input.latest, mvpfy: input.mvpfy })));
 
   catalog.tools.push({ name: "skills_install", description: "Install specialists with their requirements." });
   server.registerTool("skills_install", {

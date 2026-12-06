@@ -178,6 +178,23 @@ campo `augment` de `ScriptCommandDef`: a função roda depois do script e
 grava o resultado em `data.policy`; quando reprova, o exit code vira
 `GATE_FAILED`.
 
+Na onda 3, `domain/v2/` ganhou a importação nativa do `MVP.md`
+estruturado (`mvp-import.ts`), o contrato e a comparação da fase de
+servidor (`backend.ts`, `compare.ts`), as stacks (`stacks.ts`, que lê o
+campo `v2` do catálogo de especialistas e detecta `laravel-php`,
+`laravel-go` ou `laravel-rust` pelo `project.json`, `artisan`, `go.mod` ou
+`Cargo.toml`) e os achados dos agentes Hermes (`findings.ts`). Os perfis
+Hermes e as abas do Herdr ficam em `domain/v2/hermes.ts` e
+`domain/v2/herdr.ts`; a árvore de `../hermes/` entra no binário por
+`src/engine/hermes.gen.ts` (`bun run embed:hermes`). Os executáveis externos
+(`hermes`, `hc`, `herdr`) só são chamados por esses módulos, pelo caminho de
+`SPECSFY_HERMES_BIN`, `SPECSFY_HC_BIN` e `SPECSFY_HERDR_BIN`.
+
+`domain/agent-mcp.ts` grava a entrada `specsfy` do MCP nos arquivos dos
+quatro agentes (`.mcp.json`, `.codex/config.toml`, `opencode.json` e o
+plugin do `agy` em `.agents/plugins/specsfy/`), chamado pelo `install` e
+pelo `update` dentro da mesma reversão das skills.
+
 ## Servidor local e painel
 
 `src/server/` é a camada do `specsfy serve` (spec 0030). Ela importa de

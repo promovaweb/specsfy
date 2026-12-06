@@ -1,6 +1,6 @@
 ---
 name: specsfy-05-tasks
-description: "Decompõe uma spec aprovada em tarefas pequenas, ordenadas e rastreáveis nas seções 14 e 15 da própria spec.md e conduz o Plan Gate. Use quando o usuário quiser quebrar a especificação em tarefas, preencher ou atualizar a seção 14. Tarefas, ordenar dependências, planejar fatias verticais ou preparar a execução, e quando uma transição automática pedir planejamento, replanejamento ou retomada após RED. Edita somente o plano dentro da fonte única: não cria tasks.md, não escreve código e não marca trabalho como concluído. Testes, RED e a execução ficam com specsfy-06-implement, nos modos tests e implement."
+description: "Decompõe uma spec aprovada em tarefas pequenas, ordenadas e rastreáveis nas seções 14 e 15 da própria spec.md e conduz o Plan Gate. Use quando o usuário quiser quebrar a especificação em tarefas, preencher ou atualizar a seção 14. Tarefas, ordenar dependências, planejar fatias verticais ou preparar a execução, e quando uma transição automática pedir planejamento, replanejamento ou retomada após RED. No fluxo mockup-first, planeja a fase de interface (página, componente, story e dados falsos) antes do mockup aprovado e o servidor na fase backend. Edita somente o plano dentro da fonte única: não cria tasks.md, não escreve código e não marca trabalho como concluído. Testes, RED e a execução ficam com specsfy-06-implement, nos modos tests e implement."
 ---
 
 # Quebrar a especificação em tarefas
@@ -38,7 +38,7 @@ desta skill é qual runner de testes adotar em projeto Node sem PHP.
 
 ## Proteção do banco no plano
 
-Em projeto Laravel, execute `specsfy gate database --project <raiz>` antes de
+Em projeto Laravel (PHP, Go ou Rust), execute `specsfy gate database --project <raiz>` antes de
 planejar ou liberar qualquer tarefa `[TEST]`. Pelo MCP, use a tool
 `gate_database`. Sem o binário instalado, rode
 `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project
@@ -98,6 +98,12 @@ configurações do repositório. Depois siga a ordem:
      --project .
    ```
 
+   Se a cópia estiver sem Git, `BASELINE` indica a falta de comparação.
+   Reexecute com `--paths` e a lista de caminhos alterados (vírgulas no CLI,
+   espaços no script). Quando souber que a lista está vazia, use
+   `--paths '[]'`. Trate o baseline como diagnóstico até obter uma lista
+   conhecida ou rodar em uma cópia com Git.
+
    Use os sinais de stack, aplicação, regras e persistência para planejar a
    documentação junto da mudança, sem inferir requisito novo.
 5. Se faltar uma decisão que mude arquitetura, dados ou aceite, anuncie e
@@ -142,15 +148,26 @@ plano técnico e aplique as atualizações de status e gates descritas abaixo.
 ### Testes e código
 
 - Para cada `AC`, crie uma tarefa `[TEST] [TDD]` distinta cujo desenho usa como
-  referência o Gherkin mantido na spec. O conjunto dessas tarefas materializa
-  pelo menos três casos TDD distintos para a feature inteira e para cada `US`,
-  `FR` e `NFR`.
+  referência o Gherkin mantido na spec. Em `Refs`, liste o `AC` principal
+  antes dos demais ACs. Os mínimos da feature, de cada `US`, `FR` e `NFR`
+  e dos predecessores de cada tarefa `[CODE]` contam ACs principais distintos.
 - Use `[TEST] [TDD]` para predecessores e `[TEST]` para aceite e regressão
-  pós-código. A regressão tem subtotal próprio no validador.
+  pós-código. Em planos legados sem nenhuma tag `[TDD]`, o validador
+  reconhece testes executáveis que antecedem o código correspondente e
+  contabiliza os testes que dependem do código como regressão.
 - O Gherkin da spec é contrato de referência: não crie tarefa para arquivo
   `.feature` ou step definition e não o execute.
 - Em PHP, a tarefa TDD aponta para teste Pest e exige marcador `SPECSFY`; em
   Node, usa o runner confirmado pelo usuário e o script `test:tdd`.
+- Para cada AC que depende de tabela nova, indique no checklist `VERIFY` quais
+  asserções podem dar RED antes da migration e quais ficam como
+  `pendente de schema`. Para cada pendência, indique o ID da tarefa
+  `[MIGRATION]` que a libera e a tarefa e o passo posteriores que verificam
+  a asserção. Repita os vínculos em `EVIDENCE` e na evidência do AC. Exemplos:
+  paginação e validade da lista exigem fixtures da tabela nova. A ausência de
+  gravação após um `403` exige a tabela para comparar o estado antes e depois.
+  Mantenha a tarefa de verificação posterior dependente da migration e do
+  código necessário. O predecessor TDD exige RED válido antes do Plan Gate.
 - Faça cada tarefa `[CODE]` depender do predecessor TDD da mesma fatia com RED.
 - Faça toda tarefa `[CODE]` exigir a reconstrução independente de `docs/` por
   `specsfy-documentator` antes de `EXECUTE`, inclusive quando a documentação
@@ -162,8 +179,12 @@ Quando `Interface para pessoas` for `Sim`:
 
 - crie tarefas explícitas para as telas, menus e navegação principal,
   formulário e ações descritos na seção 10, além da camada de dados ou API;
+- nas tarefas de tela web, cite o ViewSpec vinculado, os IDs de sua checklist
+  e as skills Designfy que executam os itens. Use os critérios de aceite da
+  spec para o TDD e planeje revisão visual com capturas em celular e desktop;
 - quando houver `Contrato CRUD`, nomeie nas tarefas `[CODE]` as operações
-  incluídas em `Operações`. Planeje controles e testes para esse recorte;
+  incluídas em `Operações` e seus controles de interface, resolvendo cada ID
+  reservado no Definition Gate em uma tarefa da seção 14;
 - inclua testes de comportamento para navegação, estados, envio, validação,
   recuperação de erro e padrão de abertura que a interface declarar;
 - use somente os componentes, convenções e runners da stack de interface
@@ -180,6 +201,18 @@ Quando `Interface para pessoas` for `Sim`:
 - agrupe essas tarefas na subseção obrigatória `#### Fase de interface` da
   seção 14. Cada tela registrada recebe ao menos uma tarefa própria, em vez de
   ficar escondida dentro de uma tarefa genérica de backend.
+
+### Fluxo mockup-first
+
+Rode `specsfy project show --project <raiz>` (tool `project_show`). No
+fluxo `mockup-first`, leia e siga [references/mockup-first.md](references/mockup-first.md):
+antes da aprovação do mockup, a fase de interface traz tarefas de página,
+componente, story e dados falsos; na fase `backend`, o plano ganha o
+servidor pelo contrato do mockup, lido com `specsfy backend contract <spec>`
+(tool `backend_contract`) e conferido com `specsfy compare` (tool
+`compare_routes`). No fluxo `classic`, siga só este arquivo.
+Em qualquer fluxo, abra e feche a entrada de tempo da etapa `tasks`
+conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
 
 ### Migrations
 
@@ -283,9 +316,11 @@ tarefa concluída sem evidence.
 ### Fechar o Plan Gate
 
 Quando a estrutura passar com `Status: Defined` e `Plan Gate: Pending`,
-siga a ordem de dependências da seção 14. Selecione a primeira tarefa
-`[TEST] [TDD]` aberta exigida pelo Plan Gate cujas dependências já estejam
-concluídas. Use a ordem da seção 14 para desempatar entre tarefas prontas.
+selecione o próximo predecessor com `specsfy tasks next <spec> --phase red`
+ou a tool MCP `task_next` com `phase: red`. Sem o binário ou a tool, selecione
+a primeira tarefa `[TEST] [TDD]` aberta exigida pelo Plan Gate com dependências
+concluídas, na ordem da seção 14. Após a aprovação do plano, use
+`specsfy tasks next <spec>` para selecionar tarefas de execução.
 
 Com o ID da tarefa, chame automaticamente a skill `specsfy-06-implement` no modo
 `tests`, passo `prepare`. A skill registra um RED e devolve o controle após
@@ -366,3 +401,5 @@ Ao decompor a entrega, consulte a seção 8 da spec e
 aplicáveis ao planejamento. Em tarefas de UI, dados, API, deploy ou qualquer
 outro sinal aplicável, registre um item sem checkbox
 `Especialista: specsfy-specialist-<nome> (<modo>)` por especialista e modo.
+Para automatizar testes, build e deploy via Ansible, use
+`specsfy-specialist-delivery (pipeline)`.

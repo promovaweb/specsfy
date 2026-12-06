@@ -2,15 +2,17 @@
  * Mockup (specs 0033 and 0035): the mockup in a frame with the viewport
  * picker (1920, 1366, 820, 717, 344, 390), route, variant and theme; the
  * list of suggestions with their state; and the Comparar mode, with mockup
- * and app side by side in the same route and synced scrolling.
+ * and app side by side in the same route and synced scrolling, next to the
+ * real comparison of `specsfy compare` (`GET /compare`, `POST /compare`):
+ * each route equal or different, with the keys that diverge.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CheckCheck, Columns2, ExternalLink, Laptop, Monitor, MousePointerClick, RotateCw, Smartphone, Tablet, X } from "lucide-react";
+import { CheckCheck, Columns2, ExternalLink, GitCompareArrows, Laptop, Monitor, MousePointerClick, RotateCw, Smartphone, Tablet, X } from "lucide-react";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router";
 import { api, keys } from "@/api/client";
-import { FEEDBACK_STATUSES, VIEWPORTS, type Feedback, type FeedbackStatus, type ViewportName } from "@/api/contract";
+import { FEEDBACK_STATUSES, VIEWPORTS, type Feedback, type FeedbackStatus, type RouteComparison, type ViewportName } from "@/api/contract";
 import { Page, PageHeader } from "@/components/page";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
-import { FEEDBACK_KIND, FEEDBACK_STATUS } from "@/lib/labels";
+import { COMPARE_STATUS, DIFFERENCE_KIND, FEEDBACK_KIND, FEEDBACK_STATUS } from "@/lib/labels";
 import { cn, formatRelative, plural } from "@/lib/utils";
 
 const VIEWPORT_ICON: Record<ViewportName, typeof Monitor> = { "full-hd": Monitor, notebook: Laptop, tablet: Tablet, "foldable-open": Tablet, "foldable-closed": Smartphone, phone: Smartphone };
@@ -107,6 +109,70 @@ function SuggestionList({ items }: { items: Feedback[] }) {
           </ul>
         ) : (
           <p className="py-6 text-center text-[13px] text-muted">{items.length ? "Nada nesse estado." : "Nenhuma sugestão ainda. Ligue o modo de sugestão na barra do mockup e clique num elemento."}</p>
+        )}
+      </CardBody>
+    </Card>
+  );
+}
+
+/** Real comparison of the routes (spec 0035): last result of each route, a button to compare again and the diverging keys. */
+function ComparePanel({ paths, current, onSelect }: { paths: string[]; current: string | undefined; onSelect: (path: string) => void }) {
+  const client = useQueryClient();
+  const last = useQuery({ queryKey: keys.compare, queryFn: api.lastCompare });
+  const run = useMutation({
+    mutationFn: () => api.compare({}),
+    onSuccess: () => void client.invalidateQueries({ queryKey: keys.compare }),
+  });
+  const reduced = useReducedMotion();
+  const byPath = new Map<string, RouteComparison>((last.data?.routes ?? []).map((item) => [item.path, item]));
+  const counts = last.data?.counts;
+  return (
+    <Card className="flex h-full flex-col" aria-label="Comparação com a aplicação">
+      <CardHeader
+        title="Comparação por dado"
+        description={last.data?.updatedAt ? `specsfy compare · ${formatRelative(last.data.updatedAt)}` : "specsfy compare: rota, página e chaves dos dados"}
+        icon={<GitCompareArrows />}
+      />
+      <div className="flex flex-wrap items-center gap-2 px-5 pb-3">
+        <Button size="sm" variant="accent" onClick={() => run.mutate()} disabled={run.isPending}><RotateCw className={run.isPending && !reduced ? "animate-spin" : undefined} /> {run.isPending ? "Comparando…" : "Comparar agora"}</Button>
+        {counts ? (
+          <span className="flex flex-wrap gap-1.5 text-[11.5px]">
+            {(["match", "different", "skipped", "error"] as const).filter((status) => counts[status]).map((status) => (
+              <Badge key={status} tone={COMPARE_STATUS[status].tone}>{COMPARE_STATUS[status].symbol} {counts[status]} {COMPARE_STATUS[status].label.toLowerCase()}</Badge>
+            ))}
+          </span>
+        ) : null}
+      </div>
+      {run.isError ? <p role="alert" className="mx-5 mb-3 rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-[12.5px] text-danger">{run.error.message}</p> : null}
+      <CardBody className="flex-1 overflow-y-auto scrollbar-thin lg:max-h-[640px]">
+        {last.isPending ? <LoadingState /> : last.isError ? <ErrorState error={last.error} onRetry={() => void last.refetch()} /> : (
+          <ul className="space-y-2">
+            {paths.map((path) => {
+              const item = byPath.get(path);
+              const status = item ? COMPARE_STATUS[item.status] : null;
+              return (
+                <motion.li key={path} layout={!reduced} className={cn("rounded-xl border p-2.5", path === current ? "border-primary/40 bg-primary-soft/40" : "border-border")}>
+                  <button type="button" className="flex w-full items-center gap-2 text-left" onClick={() => onSelect(path)} aria-current={path === current}>
+                    <span className="truncate font-mono text-[12.5px] font-semibold">{path}</span>
+                    <span className="ml-auto">{status ? <Badge tone={status.tone}>{status.symbol} {status.label}</Badge> : <Badge tone="neutral">○ Não comparada</Badge>}</span>
+                  </button>
+                  {item?.differences.length ? (
+                    <ul className="mt-2 space-y-1 font-mono text-[11.5px]" aria-label={`Chaves que divergem em ${path}`}>
+                      {item.differences.map((difference) => (
+                        <li key={`${difference.kind}-${difference.key}`} className="flex flex-wrap gap-x-2">
+                          <span className="text-danger">{DIFFERENCE_KIND[difference.kind]}</span>
+                          <span className="font-semibold">{difference.key}</span>
+                          <span className="text-subtle">esperado {difference.expected.join(" | ") || "-"} · veio {difference.actual.join(" | ") || "-"}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {item?.reason ? <p className="mt-1.5 text-[12px] text-muted">{item.reason}</p> : null}
+                  {item && item.page.actual && item.page.actual !== item.page.expected ? <p className="mt-1.5 text-[12px] text-muted">Página {item.page.actual}, esperada {item.page.expected}</p> : null}
+                </motion.li>
+              );
+            })}
+          </ul>
         )}
       </CardBody>
     </Card>
@@ -206,7 +272,7 @@ export default function MockupScreen() {
       ) : !routes.data.routes.length ? (
         <EmptyState title="Mockup sem rotas" body="Declare as rotas, páginas e dados falsos em mockup/routes.json." command="specsfy mockup check" />
       ) : (
-        <div className={cn("grid gap-5", compare ? "" : "2xl:grid-cols-[minmax(0,1fr)_380px] lg:grid-cols-[minmax(0,1fr)_340px]")}>
+        <div className={cn("grid gap-5", compare ? "2xl:grid-cols-[minmax(0,1fr)_400px]" : "2xl:grid-cols-[minmax(0,1fr)_380px] lg:grid-cols-[minmax(0,1fr)_340px]")}>
           <div className="min-w-0 space-y-3">
             <Card className="flex flex-wrap items-center gap-3 p-3">
               <div className="overflow-x-auto scrollbar-thin">
@@ -245,7 +311,12 @@ export default function MockupScreen() {
               <DeviceFrame key={viewportName} src={mockupSrc} viewport={viewport} title={`Mockup em ${viewport.width} px`} frameRef={left} />
             )}
           </div>
-          {!compare ? <SuggestionList items={items} /> : <div className="grid gap-4 lg:grid-cols-2"><SuggestionList items={items.filter((item) => item.route === current?.path)} /></div>}
+          {!compare ? <SuggestionList items={items} /> : (
+            <div className="grid content-start gap-4 lg:grid-cols-2 2xl:grid-cols-1">
+              <ComparePanel paths={routes.data.routes.map((item) => item.path)} current={current?.path} onSelect={(path) => { setRoute(path); setVariant("default"); }} />
+              <SuggestionList items={items.filter((item) => item.route === current?.path)} />
+            </div>
+          )}
         </div>
       )}
     </Page>

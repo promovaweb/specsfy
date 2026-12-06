@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-06T12:30:35Z",
-  "source_sha256": "2b47342d33e6b84f51b3e3996fa763313f0bbd05f9ee423dc163d00422cf9bed",
+  "generated_at": "2026-12-06T13:12:51Z",
+  "source_sha256": "c7e83fc26be0c6f7f29f4fda6929b710c42b2f5bc44e79deb884931d8f8a161e",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -30,25 +30,33 @@
     "docs/user/assets/cli/cli-skills.png",
     "docs/user/assets/cli/cli-specs.png",
     "docs/user/assets/showcase/day-about.png",
+    "docs/user/assets/showcase/day-agents.png",
     "docs/user/assets/showcase/day-backlog.png",
     "docs/user/assets/showcase/day-context.png",
     "docs/user/assets/showcase/day-gates.png",
     "docs/user/assets/showcase/day-help.png",
+    "docs/user/assets/showcase/day-home.png",
     "docs/user/assets/showcase/day-milestones.png",
     "docs/user/assets/showcase/day-overview.png",
+    "docs/user/assets/showcase/day-servers.png",
     "docs/user/assets/showcase/day-skills.png",
     "docs/user/assets/showcase/day-specs.png",
     "docs/user/assets/showcase/day-tests.png",
+    "docs/user/assets/showcase/day-time.png",
     "docs/user/assets/showcase/night-about.png",
+    "docs/user/assets/showcase/night-agents.png",
     "docs/user/assets/showcase/night-backlog.png",
     "docs/user/assets/showcase/night-context.png",
     "docs/user/assets/showcase/night-gates.png",
     "docs/user/assets/showcase/night-help.png",
+    "docs/user/assets/showcase/night-home.png",
     "docs/user/assets/showcase/night-milestones.png",
     "docs/user/assets/showcase/night-overview.png",
+    "docs/user/assets/showcase/night-servers.png",
     "docs/user/assets/showcase/night-skills.png",
     "docs/user/assets/showcase/night-specs.png",
     "docs/user/assets/showcase/night-tests.png",
+    "docs/user/assets/showcase/night-time.png",
     "docs/user/backlog.md",
     "docs/user/cli-reference.md",
     "docs/user/cli.md",
@@ -159,11 +167,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "153de79652b710cbbaa351bf8bf0581c5975ff65eb370ee1ed68a6b9a2f72629"
+      "sha256": "0f81683ba77545a9723b132648bf51c287d71129b52c394c630afc2f32f58d42"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "a5dd30474a446d0a8d0599fc9e2be4e9b4bd12fac061d8d2834db1c40fed1d65"
+      "sha256": "05f9b433ceea9aa4388196cc3fef80a61cf10af661d5f84d77c646a5fd82ca81"
     }
   }
 }

@@ -44,6 +44,15 @@ servidor local com o command em lista:
 }
 ```
 
+No Antigravity CLI (`agy`), o plugin do projeto fica em
+`.agents/plugins/{{bin}}/mcp_config.json`, no mesmo formato `mcpServers` do
+Claude Code, ao lado de um `plugin.json` com `{ "name": "{{bin}}" }`.
+
+O `install` e o `update` do Specsfy gravam essas quatro entradas no
+projeto (spec 0026), sem apagar os outros servidores: `.mcp.json`,
+`.codex/config.toml`, `opencode.json` e o plugin do `agy`. O command é o
+`{{bin}}` do PATH, então os arquivos podem ser versionados.
+
 Para desenvolvimento, sem compilar, use
 `"command": "bun", "args": ["run", "src/main.ts", "mcp"]`.
 
@@ -168,11 +177,29 @@ grava apenas quando uma option pede.
 | `storybook_scaffold` | Cria a story inicial ao lado do componente. | altera |
 | `storybook_approve` | Aprova um componente com o hash atual do componente e da story. | altera |
 | `gate_storybook` | Story, stories mínimas e aprovação válida de cada componente da spec. | só lê |
+| `backend_contract` | Contrato de servidor das rotas de `mockup/routes.json`: props deduzidas dos módulos de dados e rotas de escrita (spec 0035). | executa código do projeto; não grava |
+| `compare_routes` | Compara o mockup com a aplicação rodando, por dado; `isError` com rota diferente ou com erro, e `SERVER_UNAVAILABLE` sem endereço. | executa requisições; grava `.specsfy/compare.json` |
+| `findings_add` | Grava um achado aberto de um agente Hermes (spec 0042). | altera |
+| `findings_run` | Grava uma execução de checklist, inclusive sem achado. | altera |
+| `findings_list` | Achados e as últimas execuções, por estado, agente ou severidade. | só lê |
+| `findings_set` | Muda o estado do achado (`open`, `approved`, `dismissed`, `resolved`); aprovado vira captura ou comentário. | altera |
+| `herdr_layout` | Padrão de abas do projeto no Herdr, sem abrir nada. | só lê |
+| `herdr_state` | Lê as abas no Herdr e grava `.specsfy/run/herdr.json`. | grava estado local |
+| `hermes_status` | Perfis Hermes do projeto, versão, última execução e achados abertos. | só lê |
 
 As tools `framework_install`, `framework_update`, `skills_list`,
 `skills_detect`, `skills_install`, `skills_remove` e `update_check` pertencem
 às specs 0002 e 0011. Quando uma versão ainda não as registrar, `mcp --list`
-continua sendo a lista efetiva daquela versão.
+continua sendo a lista efetiva daquela versão. `framework_install` e
+`framework_update` aceitam `mvpfy: false`, igual ao `--no-mvpfy`, para não
+instalar as skills do MVPfy (spec 0032).
+
+As tools da fase de servidor (`backend_contract`, `compare_routes`), dos
+achados (`findings_*`), do Herdr (`herdr_*`) e `hermes_status` nascem das
+definições dos commands e devolvem o mesmo `data` do `--json`. Ficam só no
+CLI `findings show`, `herdr show` e `hermes install`, `update` e
+`remove`, que mudam perfis fora do projeto e pedem confirmação. Os
+conceitos estão em [backend.md](backend.md) e [hermes.md](hermes.md).
 
 As tools da v2 (specs 0026 a 0029 e 0039) nascem da mesma definição dos
 commands `project`, `tasks status`, `tasks flag`, `specs review`, `time`,

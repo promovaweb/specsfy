@@ -9,14 +9,21 @@ Use `padrão` para skills sem modos nomeados.
 <!-- specsfy:signals:start -->
 Especialistas de tecnologia (`postgres`, `supabase`, `redis`, `laravel`, `react`, `nextjs`, `typescript`, `tailwind-css`, `docker`) só entram quando o `.specsfy/STACK.md` ou os manifests confirmam a tecnologia; sem essa confirmação, use o especialista de conceito (`modeling`, `architecture`, `interface`). Um sinal pode puxar mais de um especialista.
 
+Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel × operação, aplique `application-security`, `laravel/app`, `interface/ux` e `testing/pest`. Verifique em Pest HTTP a capacidade de criar exposta à UI e as decisões no GET do formulário e no POST. No reenvio de um código normalizado, use `modeling/data` e `laravel/app` para garantir unicidade por equipe e `architecture/web-api` para definir o erro de campo no fluxo Inertia. Em Pest, prove que equipes distintas podem usar o mesmo código e que repetir o POST na mesma equipe após um resultado incerto exibe o erro sem duplicar a gravação.
+
 | Sinal na demanda, na spec ou no código | Especialista | Modo |
 | --- | --- | --- |
 | Login, autorização, dado sensível ou entrada externa | `application-security` | `padrão` |
 | Papel por equipe, dono do recurso ou isolamento entre tenants | `application-security` | `padrão` |
+| Permissão por papel e operação na equipe | `application-security` | `padrão` |
 | Nova tabela, migration, entidades persistidas ou cardinalidade | `modeling` | `data` |
 | Domínio, vocabulário, invariantes e transições de negócio | `modeling` | `domain` |
 | Janela de validade, vencimento ou vigência | `modeling` | `domain` |
-| Cota, contador, saldo ou resgate concorrente | `modeling` | `data` |
+| Validade por data civil com relógio controlado, fuso e inclusão do último dia | `modeling` | `domain` |
+| Limite de uso configurado ou cota persistida | `modeling` | `data` |
+| Consumo de limite ou resgate concorrente com regra de negócio | `modeling` | `domain` |
+| Consumo de limite ou resgate concorrente com atualização atômica | `modeling` | `data` |
+| Unicidade normalizada por equipe | `modeling` | `data` |
 | Valor monetário, percentual ou desconto | `modeling` | `domain` |
 | Schema, migration, índice ou concorrência com PostgreSQL confirmado no STACK.md | `postgres` | `padrão` |
 | Supabase confirmado no STACK.md: migration, Auth, RLS, Storage, Realtime ou Edge Functions | `supabase` | `padrão` |
@@ -33,18 +40,24 @@ Especialistas de tecnologia (`postgres`, `supabase`, `redis`, `laravel`, `react`
 | Composições ou registry ReUI | `ui-components` | `reui` |
 | Primitives ou registry shadcn/ui | `ui-components` | `shadcn` |
 | React em Laravel ou SPA, composição, hooks ou estado em React | `react` | `padrão` |
+| Página Inertia, layout persistente, useForm, props compartilhadas, recarga parcial ou protocolo X-Inertia | `inertia` | `padrão` |
+| Storybook, story de componente, variações e estados visuais, função play ou gate storybook | `storybook` | `padrão` |
+| Dados falsos de mockup com Faker, semente fixa, variações de tela, mockup/data ou mockup/shared | `mockup-data` | `padrão` |
 | Rota, cache, runtime ou fronteira server/client no Next.js | `nextjs` | `padrão` |
 | Contrato de tipos, erro do compilador ou configuração TypeScript | `typescript` | `padrão` |
 | Tailwind CSS, utilitários, variantes ou tema | `tailwind-css` | `padrão` |
 | Domínio, HTTP, Eloquent, filas ou testes Laravel | `laravel` | `app` |
 | Novo pacote Composer para Laravel ou pacote recebido por URL GitHub | `laravel` | `packages` |
 | Servidor MCP com o pacote laravel/mcp | `laravel` | `mcp` |
+| Handler, model, migration, fila, workflow ou teste em Laravel for Go | `laravel-go` | `padrão` |
+| Handler, model, migration, fila, workflow ou teste em Laravel for Rust | `laravel-rust` | `padrão` |
 | Dockerfile, imagem, Compose ou ambiente Docker local | `docker` | `compose` |
 | Stack Docker Swarm | `docker` | `swarm` |
 | Reverse proxy, Traefik, roteamento por domínio ou certificado TLS automático | `docker` | `proxy` |
 | Servidor Debian, serviços systemd, rede ou configuração do host | `server` | `debian` |
 | Inventário ou playbook Ansible | `server` | `ansible` |
 | Relatório de servidor somente leitura | `server` | `report` |
+| Pipeline de deploy automático do teste à produção | `delivery` | `pipeline` |
 | Deploy, rollout, rollback ou inventário de entrega | `delivery` | `deploy` |
 | Versão de release, arquivo SEMVER ou tag da imagem | `delivery` | `versioning` |
 | Pipeline de build, testes ou publicação | `delivery` | `ci-cd` |
@@ -69,7 +82,8 @@ Especialistas de tecnologia (`postgres`, `supabase`, `redis`, `laravel`, `react`
 | Instalar ou operar n8n em Docker, queue mode ou variáveis de ambiente | `n8n` | `self-hosting` |
 | Webhook ou API do n8n como contrato com o sistema | `n8n` | `integration` |
 | Teste Pest ou PHPUnit, factory, dataset ou banco de teste em Laravel | `testing` | `pest` |
-| Teste E2E, navegador, locator ou trace | `testing` | `playwright` |
+| Validade por data civil com relógio controlado em testes Laravel | `testing` | `pest` |
+| Teste automatizado de navegador com stack compatível ou decisão explícita de instalar Playwright | `testing` | `playwright` |
 | Teste unitário ou de componente em TypeScript ou React | `testing` | `vitest` |
 | Servidor MCP, tool, resource ou prompt MCP por HTTP | `mcp` | `protocol` |
 | Descoberta OAuth do servidor MCP (RFC 9728) | `mcp` | `protocol` |

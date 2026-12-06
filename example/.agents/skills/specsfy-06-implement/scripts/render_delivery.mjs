@@ -2,6 +2,7 @@
 /** Renderiza um resumo de entrega para stdout, sem criar uma nova fonte. */
 
 import { readFile } from "node:fs/promises";
+import { parseReviewTasks } from "../../specsfy-05-tasks/scripts/parse_tasks.mjs";
 
 function metadata(text, key) {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -19,9 +20,10 @@ function build(text, preview) {
     plan: metadata(text, "Plan Gate"),
     delivery: metadata(text, "Delivery Gate"),
   };
-  const tasks = [...text.matchAll(/^-\s+\[([ xX])\]\s+(T\d{3,})\b(.+)$/gm)].map((match) => ({
+  const tasks = [...text.matchAll(/^-\s+\[([ xX~!])\]\s+(T\d{3,})\b(.+)$/gm)].map((match) => ({
     id: match[2], complete: match[1].toLowerCase() === "x", summary: match[3].trim(),
   }));
+  const reviews = parseReviewTasks(text);
   const risks = text.match(/^####\s+Riscos\s*$\n([\s\S]*?)(?=^####\s+|^###\s+|$)/m);
   const evidence = [...text.matchAll(/^\s*<!--\s*specsfy:evidence\s+(\{.*\})\s*-->\s*$/gm)]
     .flatMap((match) => { try { return [JSON.parse(match[1])]; } catch { return []; } })
@@ -30,6 +32,7 @@ function build(text, preview) {
     schema_version: 1, preview, status: metadata(text, "Status"), gates,
     delivered_ids: ids(text), tasks, evidence,
     risks_and_rollback: risks ? risks[1].trim() : "",
+    ...(reviews.length ? { review_tasks: reviews.map((item) => ({ id: item.id, complete: item.complete, status: item.status, summary: item.text })) } : {}),
   };
 }
 
@@ -61,8 +64,11 @@ if (!spec || !["markdown", "json"].includes(format)) {
   try {
     const payload = build(await readFile(spec, "utf8"), preview);
     const openTasks = payload.tasks.filter((task) => !task.complete).map((task) => task.id);
-    if (!preview && (payload.gates.delivery !== "Passed" || openTasks.length > 0)) {
-      const error = "resumo final exige Delivery Gate Passed e nenhuma tarefa aberta";
+    const openReviews = (payload.review_tasks ?? []).filter((task) => !task.complete).map((task) => task.id);
+    if (!preview && (payload.gates.delivery !== "Passed" || openTasks.length > 0 || openReviews.length > 0)) {
+      const error = openReviews.length
+        ? `resumo final exige tarefas de revisão fechadas: ${openReviews.join(", ")}`
+        : "resumo final exige Delivery Gate Passed e nenhuma tarefa aberta";
       if (format === "json") console.log(JSON.stringify({ ...payload, result: "failed", errors: [error] }, null, 2));
       else console.error(`ERRO: ${error}`);
       process.exitCode = 1;

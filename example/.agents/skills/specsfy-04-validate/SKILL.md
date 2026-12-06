@@ -86,10 +86,20 @@ sequenciais.
    informação e navegação, menus e navegação principal, formulários e ações,
    composição e disposição, estados e acessibilidade. Confirme que a tecnologia
    proposta segue as fontes da stack ou que a lacuna foi registrada para a
-   pessoa. Em `Contrato CRUD`, confira as telas e os controles das operações
-   declaradas em `Operações`. Exija formulário quando a operação incluída o
-   usar. Se faltar uma decisão sobre a interface, registre `BLOCKER` e volte
-   para a skill `specsfy-02-backlog`.
+   pessoa. Em `Menus e navegação principal`, confira o menu, o rótulo
+   visível e o destino na própria seção, ou a justificativa de acesso direto.
+   Em `Contrato CRUD`, o Definition Gate confere uma entrada por operação
+   declarada, com seu controle de interface e a **reserva** do ID da tarefa.
+   No planejamento, `specsfy-05-tasks` materializa cada ID reservado como
+   tarefa `[CODE]` na seção 14 e confere se ela implementa o controle e a
+   operação. Com tarefas presentes, o validador também resolve os vínculos.
+   Para cada tela web criada ou alterada no escopo em revisão, abra o ViewSpec
+   vinculado e confirme a rota e a coerência com os critérios de aceite. Rode
+   `designfy viewspec validate <id> --json` na raiz do projeto e exija guia
+   válido e resultado sem erro. Cobre os vínculos ao revisar a definição ou
+   reabri-la por mudança de tela.
+   Se faltar uma decisão sobre a interface, registre `BLOCKER` e volte para
+   `specsfy-02-backlog`.
 7. Compare research, requisitos, BDD, plano técnico, modelo de dados,
    contratos, TDD, matriz e tarefas. Confirme no mínimo três `AC` distintos
    para a feature inteira e para cada `US`, `FR` e `NFR`.
@@ -112,6 +122,20 @@ sequenciais.
     o comando de aplicação ou a consulta de estado.
 
 Antes de classificar os achados, execute a conferência da seção Especialistas.
+
+### Fluxo, comentários e tempo
+
+- Com o binário instalado, abra a entrada de tempo da etapa ao começar,
+  `specsfy time start <spec> --stage validate` (tool `time_start`), e feche
+  ao registrar o gate, `specsfy time stop <spec> --stage validate`, conforme
+  o `Registro de trabalho` de `.specsfy/Spec.md`.
+- Rode `specsfy comments list <spec> --status open` (tool `comments_list`).
+  No fluxo `mockup-first`, comentário `open` ou `planned` reprova o
+  `gate spec`: carregue a skill `specsfy-update-spec` para tratá-lo antes de
+  aprovar a definição. No `classic`, relate o aviso.
+- No fluxo `mockup-first`, confira que a spec separa interface e servidor e
+  descreve cada tela com rota, página, dados, variações, componentes e ações;
+  a falta é achado de definição.
 
 ## Classificar achados
 
@@ -142,7 +166,8 @@ importantes e a transição automática correspondente:
 - `NOT READY` com correção já decidida → `specsfy-update-spec` para uma spec
   anteriormente aprovada ou `specsfy-03-specify` para a definição inicial.
 
-Anuncie o motivo e carregue imediatamente a skill escolhida.
+Anuncie o motivo. Registre o resultado e, em `READY`, conclua a transição e
+o gate estrito antes de carregar a próxima skill.
 
 ## Registrar no arquivo único
 
@@ -150,15 +175,14 @@ Registre o resultado sem alterar requisitos por conta própria:
 
 1. atualize `Gate do Ato I — Definição` na seção 13 com resultado, data e
    achados;
-2. em `READY`, defina `Definition Gate: Passed` e `Status: Defined`;
-3. em `NOT READY`, defina `Definition Gate: Failed`, `Plan Gate: Pending`,
+2. em `NOT READY`, defina `Definition Gate: Failed`, `Plan Gate: Pending`,
    `Delivery Gate: Pending` e mantenha `Status: Draft`;
-4. quando o gate passar, execute novamente `specsfy gate spec <spec>` sem
-   `--allow-draft`;
+3. em `READY`, registre `Definition Gate: Passed` no cabeçalho e execute
+   `specsfy specs transition <id> defined`. O CLI atualiza `Status` para
+   `Defined` junto com a movimentação do arquivo;
+4. após a transição, execute `specsfy gate spec <spec>` sem `--allow-draft`,
+   usando o novo caminho em `specs/defined/`;
 5. relate o resultado no chat.
-
-Quando o Definition Gate passar, execute `specsfy specs transition <id> defined`,
-equivalente a `specsfy specs transition <id> defined`.
 
 ### Retirar da fila as capturas esgotadas
 
@@ -218,7 +242,7 @@ node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . \
   de arquivos; o digest cobre comandos, limites e os arquivos da política.
 - `--self-test` executa canários em diretório temporário e não produz binding
   probatório.
-- O contrato do catálogo exige as nove skills base, `specsfy-setup` e
+- O contrato do catálogo exige as doze skills base, `specsfy-setup` e
   `specsfy-documentator`, e recusa pastas com os nomes anteriores
   `specsfy-aux-*`. Ele também valida cada
   `specsfy-specialist-*` instalada, sem impor um total máximo de especialistas.

@@ -2,6 +2,7 @@
 /** Cria o contexto mínimo do projeto sem sobrescrever material do usuário. */
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { readLaravelManifests } from "./inspect_interface.mjs";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ const add = (kind, name, source) => { if (!rows.some((row) => row.join("|") === 
 
 /** Busca manifests locais, respeitando exclusões usuais e o .gitignore aplicável. */
 async function manifestRoots(directory, found = []) {
-  const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "dist", "build", "coverage", "__pycache__"]);
+  const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "dist", "build", "coverage", "__pycache__", "target"]);
   const entries = await readdir(directory, { withFileTypes: true });
   if (directory === project || entries.some((entry) => entry.isFile() && ["package.json", "composer.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml", "Gemfile"].includes(entry.name))) found.push(directory);
   for (const entry of entries) {
@@ -40,6 +41,19 @@ if (Object.keys(packageJson).length) add("Runtime", "Node.js", prefix + "package
 if (existsSync(join(directory, "docker-compose.yml")) || existsSync(join(directory, "compose.yaml"))) add("Infraestrutura", "Containers", "arquivo Compose");
 
   if (existsSync(join(directory, "pyproject.toml")) || existsSync(join(directory, "requirements.txt"))) add("Linguagem", "Python", prefix + (existsSync(join(directory, "pyproject.toml")) ? "pyproject.toml" : "requirements.txt"));
+  const { go, rust } = await readLaravelManifests(directory);
+  if (go.exists) add("Linguagem", "Go", prefix + "go.mod");
+  if (go.laravel) {
+    const source = `\`${prefix}go.mod\` (\`go.laravel.com\`)`;
+    add("Framework", "Laravel for Go", source);
+    add("Testes", "go test", source);
+  }
+  if (rust.exists) add("Linguagem", "Rust", prefix + "Cargo.toml");
+  if (rust.laravel) {
+    const source = `\`${prefix}Cargo.toml\` (\`laravel-rust\`)`;
+    add("Framework", "Laravel for Rust", source);
+    add("Testes", "cargo test", source);
+  }
 }
  const frameworks = rows.filter(([kind]) => kind === "Framework").map(([, technology]) => technology); const label = frameworks.join(", ") || rows.map((row) => row[1]).join(", ") || "stack ainda não identificado"; const guidance = [frameworks.includes("Laravel") && "Para Laravel, descreva módulos de domínio, fronteiras HTTP/console e use `database/migrations` como primeira evidência do mapa de dados.", frameworks.includes("Next.js") && "Para Next.js, explicite App Router, Server Components, Client Components e fronteiras entre servidor e navegador.", frameworks.includes("Astro") && "Para Astro, explicite páginas, conteúdo, integrações e as ilhas interativas hidratadas no cliente."].filter(Boolean).join("\n\n") || "Confirme os manifests e as fronteiras principais antes de completar o modelo genérico.";
 const table = (rows.length ? rows : [["Framework", "A confirmar", "Nenhum manifest reconhecido"]]).map((row) => `| ${row.join(" | ")} |`).join("\n"); const targets = new Map([[join(project, "PROJECT.md"), await template("Project.md", { "{{STACK_LABEL}}": label, "{{STACK_GUIDANCE}}": guidance })], [join(project, ".specsfy", "STACK.md"), await template("Stack.md", { "{{STACK_ROWS}}": table })], [join(project, ".specsfy", "RULES.md"), await template("Rules.md", { "{{STACK_LABEL}}": label, "{{STACK_GUIDANCE}}": guidance })], [join(project, ".specsfy", "DATABASE.md"), await template("Database.md", { "{{STACK_LABEL}}": label, "{{STACK_GUIDANCE}}": guidance })], [join(project, ".specsfy", "USER-PROFILE.md"), await template("UserProfile.md", {})], [join(project, "INTERFACE.md"), await template("Interface.md", { "{{STACK_LABEL}}": label, "{{STACK_GUIDANCE}}": guidance })], [join(project, "DESIGNSYSTEM.MD"), await template("DESIGNSYSTEM.MD", {})]]); const changed = [];

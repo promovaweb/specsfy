@@ -21,8 +21,8 @@
  *
  * `appServer` tells how the application is reached: `servers.app.url`, or
  * `servers.app.command`, or the default command of the stack
- * (`STACK_DEFAULTS`, overridable by the `v2` field of a specialist catalog
- * entry through `stackFromCatalog`).
+ * (`STACK_DEFAULTS` of `stacks.ts`, overridden by the `v2` field of the
+ * stack specialist in the catalog through `stackInfo`).
  */
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -32,43 +32,14 @@ import { readServersFile, preference } from "../../server/processes.ts";
 import { dataTarget, pageFile, readRoutes, routesFilePath, type MockupAction, type MockupRoute } from "./mockup.ts";
 import { readProjectFile } from "./project-file.ts";
 import { specNumber } from "./spec-file.ts";
+import { projectBackend, stackInfo } from "./stacks.ts";
 
 /** JSON types a prop can have. */
 export type ShapeType = "string" | "number" | "boolean" | "null" | "array" | "object";
 /** Flat shape: prop path → sorted JSON types. */
 export type Shape = Record<string, ShapeType[]>;
 
-/** What the binary knows of each backend stack (spec 0035, `v2` of the specialist catalog). */
-export interface StackInfo {
-  /** Command that serves the application; `{host}` and `{port}` are replaced. */
-  command: string;
-  /** Folder of the Inertia pages. */
-  pages: string;
-  /** Server adapter of Inertia. */
-  adapter: string;
-  /** Command of the server tests. */
-  test: string;
-}
-
-/** Defaults by `stack.backend`, used when the catalog entry has no `v2` field. */
-export const STACK_DEFAULTS: Readonly<Record<string, StackInfo>> = {
-  "laravel-php": { command: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test" },
-  "laravel-go": { command: "go run .", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Go", test: "go test ./..." },
-  "laravel-rust": { command: "cargo run", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Rust", test: "cargo test" },
-};
-
-/**
- * Reads the optional `v2` field of a specialist catalog entry
- * (`{ server, pages, adapter, test }`) over the defaults of the stack.
- * Unknown or missing values keep the default.
- */
-export function stackFromCatalog(backend: string, entry?: { v2?: unknown } | null): StackInfo | null {
-  const base = STACK_DEFAULTS[backend];
-  if (!base) return null;
-  const v2 = entry?.v2 && typeof entry.v2 === "object" ? entry.v2 as Record<string, unknown> : {};
-  const text = (value: unknown, fallback: string) => (typeof value === "string" && value.trim() ? value.trim() : fallback);
-  return { command: text(v2.server ?? v2.command, base.command), pages: text(v2.pages, base.pages), adapter: text(v2.adapter, base.adapter), test: text(v2.test, base.test) };
-}
+export { STACK_DEFAULTS, stackFromCatalog, stackInfo, type StackInfo } from "./stacks.ts";
 
 /** How the application is reached by `serve` and `compare`. */
 export interface AppServerInfo {
@@ -88,12 +59,12 @@ export interface AppServerInfo {
 export async function appServer(root: string): Promise<AppServerInfo> {
   const file = (await readServersFile(root)).data;
   const pref = preference(file, "app");
-  const backend = (await readProjectFile(root)).data.stack.backend ?? (existsSync(join(root, "artisan")) ? "laravel-php" : null);
+  const backend = (await readProjectFile(root)).data.stack.backend ?? projectBackend(root);
   const login = typeof pref.login === "string" && pref.login.trim() ? pref.login.trim() : null;
   const url = typeof pref.url === "string" && pref.url.trim() ? pref.url.trim().replace(/\/+$/u, "") : null;
   if (url) return { url, command: null, port: pref.port, source: "url", backend, login };
   if (typeof pref.command === "string" && pref.command.trim()) return { url: null, command: pref.command.trim(), port: pref.port, source: "servers.json", backend, login };
-  const stack = backend ? stackFromCatalog(backend) : null;
+  const stack = backend ? stackInfo(backend) : null;
   return { url: null, command: stack?.command ?? null, port: pref.port, source: stack ? "stack" : "none", backend, login };
 }
 

@@ -19,6 +19,9 @@ import type {
   MockupRoutes,
   ProjectFile,
   Review,
+  RouteComparison,
+  RouteContract,
+  Shape,
   Role,
   ServerStatus,
   SpecGates,
@@ -109,6 +112,12 @@ export interface MockState {
   /** Hermes agents installed in the sample project and their findings (spec 0042). */
   hermes: { project: string; frameworkVersion: string; hermesVersion: string | null; installed: Record<string, string> };
   findings: { runs: FindingRun[]; items: Finding[] };
+  /** Server contract of each mockup route (spec 0035). */
+  contracts: RouteContract[];
+  /** Props the sample application returns per route; `null` for a route behind a login. */
+  appProps: Record<string, Shape | null>;
+  /** Last comparison of each route (`.specsfy/compare.json`). */
+  compare: Record<string, RouteComparison>;
   /** Extra editable files (path → content), besides each spec.md. */
   files: Record<string, { content: string; modifiedAt: string }>;
   counter: number;
@@ -647,8 +656,36 @@ export function createState(now: number = Date.now()): MockState {
     finding("a-0000", "r-dados-1", "dados", "database", "medium", "Migration de agendamentos sem down", "A migration cria a tabela sem rollback declarado.", ["database/migrations/2026_11_02_create_appointments_table.php"], "0002", at(3, 12), "dismissed"),
   ];
 
+  const contract = (path: string, page: string, data: string, spec: string, props: Shape, actions: RouteContract["actions"] = []): RouteContract => ({
+    path, page, pageFile: `resources/js/pages/${page}.tsx`, data, spec,
+    variants: routes.routes.find((item) => item.path === path)?.variants ?? ["default"],
+    props, declared: props, source: "data", errors: [], actions,
+  });
+  const customers: Shape = { customers: ["array"], "customers[]": ["object"], "customers[].id": ["number"], "customers[].name": ["string"], "customers[].phone": ["string"], "customers[].email": ["string"], "customers[].active": ["boolean"], total: ["number"], filters: ["object"], "filters.search": ["string"], error: ["null", "string"] };
+  const contracts: RouteContract[] = [
+    contract("/schedule", "Schedule/Week", "schedule.week", "0002", { week: ["string"], appointments: ["array"], "appointments[]": ["object"], "appointments[].id": ["number"], "appointments[].customer": ["string"], "appointments[].startsAt": ["string"], error: ["null", "string"] }),
+    contract("/customers", "Customers/Index", "customers.index", "0003", customers, [{ method: "post", path: "/customers", redirect: "/customers", validates: ["name", "phone"] }]),
+    contract("/booking/clinica-sorriso", "Booking/Show", "booking.show", "0004", { clinic: ["object"], "clinic.name": ["string"], slots: ["array"], "slots[]": ["string"], error: ["null", "string"] }),
+    contract("/settings/reminders", "Settings/Reminders", "settings.reminders", "0005", { reminders: ["object"], "reminders.whatsapp": ["boolean"], "reminders.hoursBefore": ["number"], error: ["null", "string"] }),
+  ];
+  const appProps: Record<string, Shape | null> = {
+    "/schedule": contracts[0]!.props,
+    "/customers": { ...Object.fromEntries(Object.entries(customers).filter(([key]) => !key.startsWith("filters"))), total: ["string"] },
+    "/booking/clinica-sorriso": null,
+    "/settings/reminders": contracts[3]!.props,
+  };
+  const compared = at(0, 11);
+  const compare: Record<string, RouteComparison> = {
+    "/schedule": { path: "/schedule", url: "http://localhost:8000/schedule", spec: "0002", status: "match", page: { expected: "Schedule/Week", actual: "Schedule/Week" }, differences: [], reason: null, at: compared },
+    "/customers": {
+      path: "/customers", url: "http://localhost:8000/customers", spec: "0003", status: "different", page: { expected: "Customers/Index", actual: "Customers/Index" },
+      differences: [{ key: "filters", kind: "missing", expected: ["object"], actual: [] }, { key: "total", kind: "type", expected: ["number"], actual: ["string"] }],
+      reason: null, at: compared,
+    },
+  };
+
   return {
-    now, project, name: "Agenda Clara", specs, backlog, inbox, milestones, mvpItems, projectTime, agents, agentsExists: true,
+    now, project, name: "Agenda Clara", contracts, appProps, compare, specs, backlog, inbox, milestones, mvpItems, projectTime, agents, agentsExists: true,
     feedback, comments, storybook, servers, changelog, routes, files, counter: 0,
     hermes: { project: "agenda-clara", frameworkVersion: "0.42.2", hermesVersion: "0.23.6", installed: { coder: "0.42.2", specs: "0.42.2", dados: "0.41.0", interface: "0.42.2", seguranca: "0.42.2" } },
     findings: { runs: findingRuns, items: findingItems },

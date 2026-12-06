@@ -397,6 +397,67 @@ componente e da story. A página de conceito é [mockup.md](mockup.md) (specs
 `gate mockup` e `gate storybook`, na seção [Gates](#gates), conferem o
 mockup e as stories de uma spec.
 
+### Fase de servidor e comparação
+
+Na fase `backend` do fluxo `mockup-first`, o servidor é construído pelo
+contrato que o mockup aprovado já fixou: as props de cada página, deduzidas
+dos módulos de dados de `mockup/`, e as rotas de escrita das ações. O
+`compare` pede cada rota à aplicação rodando como visita Inertia e confere
+página, chaves e tipos das props; o último resultado fica em
+`.specsfy/compare.json` e o gate de entrega exige as rotas da spec sem
+diferença. O `serve` sobe a aplicação pelo comando da stack (`laravel-php`,
+`laravel-go` ou `laravel-rust`), lido do campo `v2` do catálogo de
+especialistas. A página de conceito é [backend.md](backend.md) (specs 0032
+e 0035).
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `backend contract` | Contrato de servidor das rotas da spec (ou de todas): rota, página, formato das props e ações de escrita. Roda os módulos de dados do projeto. | `[spec]`, `--project <dir>` |
+| `compare` | Compara o mockup com a aplicação por dado e grava `.specsfy/compare.json`; rota diferente ou com erro sai com 10, sem endereço da aplicação sai com 11. | `--route <rota>`, `--spec <spec>`, `--url <base>`, `--project <dir>` |
+
+Com o `MVP.md` estruturado da skill `specsfy-00-mvp`, o
+`milestones import-mvp` importa pelo próprio binário: `existente` não gera
+backlog nem spec, `[negócio]` fica só no `MVP.md` e, no `mockup-first`,
+cada spec nasce com as fases separadas.
+
+### Agentes Hermes, achados e abas do Herdr
+
+A equipe opcional de agentes [Hermes](https://hermes-agent.nousresearch.com)
+do projeto vem da pasta `hermes/` do monorepo: sete perfis
+`<projeto>-<agente>`, cada um com uma checklist no cron e o MCP
+`specsfy mcp`. O que um agente encontra vira achado em
+`.specsfy/findings.json`, nunca mudança direta; aprovado, o achado vira
+captura no inbox ou comentário na spec. O padrão de abas do projeto no
+Herdr fica em `.specsfy/herdr.json`. Tudo é opcional: projeto sem esses
+arquivos se comporta como antes. A página de conceito é
+[hermes.md](hermes.md) (spec 0042).
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `hermes` | Grupo dos agentes Hermes do projeto. | — |
+| `hermes list` | Agentes da pasta `hermes/` com descrição, checklist e skills. | `--project <dir>` |
+| `hermes status` | Perfis do projeto com versão instalada, se estão atrás do framework, última execução de cada checklist e achados abertos. | `--project <dir>` |
+| `hermes install` | Mostra o plano, confirma e instala os perfis. Sem o Hermes, informa o comando oficial e sai com zero. | `--agents <lista>`, `--yes`, `--project <dir>` |
+| `hermes update` | Reinstala os perfis na versão do framework, preservando memória e dados. | `--agents <lista>`, `--yes`, `--project <dir>` |
+| `hermes remove` | Remove os perfis com confirmação; `.specsfy/findings.json` fica. | `--agents <lista>`, `--yes`, `--project <dir>` |
+| `findings list` | Achados, do mais novo ao mais antigo, e as últimas execuções. | `--status`, `--agent`, `--severity`, `--project <dir>` |
+| `findings show` | Um achado com detalhe, locais, execução, resultado e resolução. | `<id>`, `--project <dir>` |
+| `findings add` | Grava um achado aberto; com `--run`, soma na execução. | `--agent`, `--title`, `--run`, `--area`, `--severity`, `--detail`, `--evidence`, `--spec`, `--project <dir>` |
+| `findings run` | Grava uma execução de checklist, inclusive sem achado. | `--agent`, `--checklist`, `--checked`, `--summary`, `--project <dir>` |
+| `findings approve` | Aprova: vira captura no inbox ou comentário na spec. | `<id>`, `--spec`, `--resolution`, `--project <dir>` |
+| `findings dismiss` | Descarta com o motivo. | `<id>`, `--resolution <motivo>`, `--project <dir>` |
+| `findings resolve` | Marca como resolvido. | `<id>`, `--resolution`, `--project <dir>` |
+| `herdr` | Grupo do padrão de abas do projeto no Herdr. | — |
+| `herdr layout` | Mostra o padrão de abas; `--apply` abre só as que faltam no espaço atual. | `--apply`, `--project <dir>` |
+| `herdr sync` | Lê as abas no Herdr e grava `.specsfy/run/herdr.json`. | `--project <dir>` |
+| `herdr show` | Mostra o estado gravado, sem chamar o Herdr. | `--project <dir>` |
+
+`hermes install`, `update` e `remove` só existem no CLI: mudam perfis fora
+do projeto e pedem confirmação. Sem terminal interativo, passe `--yes`; sem
+ele a operação é cancelada com exit code 130. Os executáveis externos vêm de
+`SPECSFY_HERMES_BIN`, `SPECSFY_HC_BIN` e `SPECSFY_HERDR_BIN`
+([configuration.md](configuration.md#variáveis-de-ambiente)).
+
 ### Gates
 
 Cada gate sai com 0 quando aprova e com 10 quando encontra problemas. O
@@ -489,6 +550,16 @@ binário baixado fica no cache de usuário do Specsfy. O primeiro acesso
 exige credenciais com permissão no repositório do Designfy.
 `update` preserva arquivos alterados. Com `--force`, atualiza também esses
 arquivos.
+`install` e `update` também instalam as skills `mvpfy-*` na tag fixada
+(`--no-mvpfy` pula) e gravam a entrada `specsfy` do MCP no formato de cada
+agente: `.mcp.json` (Claude Code), `.codex/config.toml` (Codex),
+`opencode.json` (OpenCode) e `.agents/plugins/specsfy/mcp_config.json` com
+`plugin.json` (Antigravity CLI). Só a entrada `specsfy` é escrita; os
+outros servidores e chaves ficam como estavam, e um JSON que não abre é
+deixado intacto. O `update --check` lista em `plan.files` os
+arquivos de agente que faltam ou divergem. As skills vão para
+`.agents/skills/` e `.claude/skills/`, para os quatro agentes
+(`skills.agents`, padrão `claude-code,codex,antigravity-cli,opencode`).
 `upgrade` troca o binário em uso pela última release; `--check` apenas
 consulta a versão publicada. O grupo `skills` consulta o catálogo, detecta
 e instala especialistas, remove skills do Specsfy e atualiza o framework.

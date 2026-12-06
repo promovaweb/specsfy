@@ -208,7 +208,9 @@ Rode `specsfy project show --project <raiz>` (tool `project_show`). No
 fluxo `mockup-first`, leia e siga [references/mockup-first.md](references/mockup-first.md):
 antes da aprovação do mockup, a fase de interface traz tarefas de página,
 componente, story e dados falsos; na fase `backend`, o plano ganha o
-servidor pelo contrato do mockup. No fluxo `classic`, siga só este arquivo.
+servidor pelo contrato do mockup, lido com `specsfy backend contract <spec>`
+(tool `backend_contract`) e conferido com `specsfy compare` (tool
+`compare_routes`). No fluxo `classic`, siga só este arquivo.
 Em qualquer fluxo, abra e feche a entrada de tempo da etapa `tasks`
 conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
 

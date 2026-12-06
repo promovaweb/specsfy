@@ -51,7 +51,14 @@ Exemplo:
 Vale quando `specsfy project show` informar a fase `backend`, o que só
 acontece depois de `specsfy mockup approve`. Reabra o Ato II pela regra
 `Reabrir o plano antes de editar` e acrescente a subseção
-`#### Fase de servidor`, depois da fase de interface:
+`#### Fase de servidor`, depois da fase de interface.
+
+Antes de escrever as tarefas, leia o contrato do servidor com
+`specsfy backend contract <spec> --json --project <raiz>` (tool
+`backend_contract`). Para cada rota da spec ele traz a página, as props
+com os tipos JSON (`customers[].id: number`), as props compartilhadas que
+ficam de fora e as ações com o método, o redirecionamento e os campos
+validados. As tarefas saem desse contrato, não da memória do mockup:
 
 - uma tarefa `[CODE] [MIGRATION]` para cada estrutura nova, pelas regras de
   `Migrations` do `SKILL.md`;
@@ -61,7 +68,10 @@ acontece depois de `specsfy mockup approve`. Reabra o Ato II pela regra
 - as ações do `mockup/routes.json` viram rotas de servidor com o mesmo
   método, o mesmo redirecionamento e a mesma mensagem;
 - um teste de página Inertia por tela, que confere o componente e o formato
-  das props, como predecessor TDD do controller.
+  das props do contrato, como predecessor TDD do controller;
+- o `VERIFY` de cada tarefa de controller registra
+  `specsfy compare --spec <spec>` (tool `compare_routes`) sem diferença: é
+  a mesma conferência que o Delivery Gate cobra na fase `backend`.
 
 As páginas e os componentes aprovados não são reescritos nesta rodada. Uma
 diferença necessária entre as props do mockup e as do servidor volta à spec

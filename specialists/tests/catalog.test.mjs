@@ -147,3 +147,20 @@ test('especialistas não contêm referências à origem auditada', () => {
     for (const term of forbidden) assert.ok(!text.includes(term), path);
   }
 });
+test('as três stacks Laravel publicam o campo v2 da fase de servidor (spec 0035)', () => {
+  const stacks = {
+    'specsfy-specialist-laravel': ['laravel-php', 'php artisan serve --host={host} --port={port}', 'php artisan test'],
+    'specsfy-specialist-laravel-go': ['laravel-go', 'go run .', 'go test ./...'],
+    'specsfy-specialist-laravel-rust': ['laravel-rust', 'cargo run', 'cargo test'],
+  };
+  assert.deepEqual(catalog.filter(item => item.v2).map(item => item.name).sort(), Object.keys(stacks).sort());
+  for (const [name, [backend, server, testCommand]] of Object.entries(stacks)) {
+    const { v2 } = entry(name);
+    assert.deepEqual(Object.keys(v2).sort(), ['adapter', 'backend', 'pages', 'server', 'test']);
+    assert.equal(v2.backend, backend);
+    assert.equal(v2.server, server);
+    assert.equal(v2.pages, 'resources/js/pages');
+    assert.equal(v2.test, testCommand);
+    includes(content(name), ['resources/js/pages']);
+  }
+});

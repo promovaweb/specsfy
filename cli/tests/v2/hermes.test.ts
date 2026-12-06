@@ -95,10 +95,13 @@ describe("hermes: project", () => {
     project = makeProject();
     restore = isolate(project.home);
   });
+  const savedHermes = process.env.SPECSFY_HERMES_BIN;
   afterEach(() => {
     restore();
     project.cleanup();
-    delete process.env.SPECSFY_HERMES_BIN;
+    // Back to the guard of tests/preload.ts, never to an unset variable.
+    if (savedHermes === undefined) delete process.env.SPECSFY_HERMES_BIN;
+    else process.env.SPECSFY_HERMES_BIN = savedHermes;
   });
 
   test("project name comes from PROJECT.md or the folder, slugged", async () => {
@@ -141,7 +144,7 @@ describe("hermes: CLI with and without Hermes", () => {
 
   test("install, update and remove call the fake Hermes and keep hermes.json", async () => {
     const fake = fakeHermes(join(project.home, "fake-bin"));
-    const env = { PATH: `${join(project.home, "fake-bin")}:${process.env.PATH}`, SPECSFY_BIN: "specsfy" };
+    const env = { PATH: `${join(project.home, "fake-bin")}:${process.env.PATH}`, SPECSFY_HERMES_BIN: fake.bin, SPECSFY_BIN: "specsfy" };
     const installed = await cli(project, env, "hermes", "install", "--agents", "seguranca,specs", "--yes");
     expect(installed.code).toBe(0);
     expect(installed.json.data.outcomes.map((item: { profile: string; ok: boolean }) => [item.profile, item.ok])).toEqual([["project-specs", true], ["project-seguranca", true]]);

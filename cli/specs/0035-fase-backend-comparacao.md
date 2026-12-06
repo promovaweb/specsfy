@@ -62,9 +62,9 @@ pessoa vê o mockup e a aplicação lado a lado e confere se batem.
 ## Tasks
 
 - [x] Liberação das tarefas de servidor pela fase.
-- [ ] Contrato deduzido do mockup e uso na geração de tarefas.
+- [x] Contrato deduzido do mockup e uso na geração de tarefas.
 - [x] Servidor da aplicação no `serve`.
-- [ ] `compare` por dado e modo Comparar no painel.
+- [x] `compare` por dado e modo Comparar no painel.
 - [x] Exigência no gate de entrega.
 
 ## Tests

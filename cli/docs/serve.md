@@ -165,10 +165,13 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 | `GET /mockup/routes` | Rotas de `mockup/routes.json`; vazio quando o mockup não existe. |
 | `GET /storybook` | Componentes, stories, estado da aprovação e totais (spec 0034). |
 | `POST /storybook/approve` | Aprova um componente (`file`, `by`); com `revoke: true`, remove a aprovação. |
+| `GET /backend/contract?spec=` | Contrato de servidor das rotas (spec 0035): props deduzidas e ações de escrita, o mesmo `data` do `backend contract`. |
+| `GET /compare` | Último resultado do `compare` de cada rota (`.specsfy/compare.json`), com as contagens. |
+| `POST /compare` | Roda a comparação (`route`, `spec`, `url` opcionais) e devolve rotas e contagens; sem endereço da aplicação responde `503` com `server_unavailable`. |
 | `GET /events` | Server-Sent Events. |
 
-As rotas de `/findings` e `/hermes` (spec 0042) respondem `501` com
-`error.code: "not_implemented"` e o número da spec, até serem ligadas.
+As rotas de `/findings` e `/hermes` (spec 0042) estão em
+[hermes.md](hermes.md#api-e-eventos).
 
 Textos para pessoas não saem da API: os requisitos de fase vão com o código
 estável em `id` (e a contagem em `count`), as lacunas de tempo com

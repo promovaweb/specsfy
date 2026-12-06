@@ -55,7 +55,12 @@ todas as specs completas. As skills rodam esse command por você.
 5. A `specsfy-mockup-review` trata as sugestões e, quando você aprova,
    registra a aprovação do mockup.
 6. A `specsfy-06-implement`, no modo `servidor`, cria banco, controllers e
-   regras, entregando às mesmas páginas as props que o mockup entregava.
+   regras, entregando às mesmas páginas as props que o mockup entregava. O
+   contrato vem de `specsfy backend contract <spec>`, e
+   `specsfy compare --spec <spec>` confere rota por rota se a aplicação
+   entrega as mesmas chaves e tipos. No [painel](panel.md), o modo Comparar
+   da tela Mockup mostra cada rota como igual ou diferente, com as chaves
+   que divergem, ao lado dos dois frames.
 7. No fim de cada entrega, a `specsfy-changelog` registra o que mudou, e
    você fecha a versão quando quiser.
 

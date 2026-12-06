@@ -63,11 +63,31 @@ caminho que a pessoa consiga percorrer no mockup. Ordem sugerida:
 specsfy milestones import-mvp --project <raiz>
 ```
 
-O command cria `specs/milestones/M01.md`, um item de backlog e uma spec em
-rascunho por funcionalidade de desenvolvimento, grava o número `MVP-NNN` no
-backlog e no `spec.json` (`mvp`) e devolve `mvp_links`. No fluxo
-`mockup-first`, a `specsfy-03-specify` separa depois a parte de interface
-da parte de servidor em cada spec.
+O command lê as seções `Funcionalidades`, `Mapa de telas`, `Mapa de
+entidades`, `Padrões adotados`, `Problema` e `Público e papéis` e cria:
+
+- `specs/milestones/M01.md`, com todas as funcionalidades;
+- um item de backlog e uma spec em rascunho por funcionalidade `parcial` ou
+  `planejada`, com `| MVP | MVP-NNN |` e `| Milestones | M01 |` no
+  backlog e o número em `mvp` no `spec.json`;
+- na spec, as telas da funcionalidade em `#### Telas e responsabilidades`,
+  as entidades citadas em `#### Entidades` e os padrões adotados na seção
+  de princípios do projeto.
+
+Regras da importação:
+
+- funcionalidade `existente` não gera backlog nem spec de construção: fica
+  só listada na `M01`;
+- item marcado `[negócio]` fica só no `MVP.md`, sem backlog nem spec;
+- funcionalidade sem número `MVP-NNN` é pulada e aparece no resultado com
+  o motivo;
+- no fluxo `mockup-first` (`.specsfy/project.json`), cada spec nasce com
+  as fases separadas: o bloco `#### Fases do fluxo mockup-first` logo abaixo
+  de `### 14. Tarefas` e `screens`, `entities` e `phases` (interface e
+  servidor, com as rotas) no `spec.json`.
+
+O resultado (`--json`) traz as specs criadas em `items`, as funcionalidades
+puladas em `skipped`, com o motivo, e os itens de negócio em `business`.
 
 Depois da importação:
 

@@ -114,9 +114,15 @@ para próxima etapa com comentário do ponto onde parou. Na entrega, use
   `[MIGRATION]` com arquivo
   versionado. A implementação aplica a migration no banco de teste e registra
   uma consulta de estado antes de concluir a tarefa ou o Delivery Gate.
-- Executar
+- Executar `specsfy context monitor --project . --check` no início, após
+  cada tarefa de implementação e antes do Delivery Gate. Pelo MCP, usar
+  `context_monitor`. Sem o binário, executar
   `.agents/skills/specsfy-setup/scripts/monitor_context.mjs --project . --check`
-  no início, após cada tarefa de implementação e antes do Delivery Gate.
+  com Node. Fora do Git, `BASELINE` indica que não houve comparação.
+  Reexecutar com os caminhos realmente alterados em `--paths` (separados
+  por vírgulas no CLI, por espaços no script). Usar `--paths '[]'` somente
+  quando a lista vazia for conhecida. Antes de fechar a verificação de
+  contexto, obter `CURRENT` com Git ou com a lista conhecida.
 - Executar a skill `specsfy-documentator` depois de cada tarefa de implementação e
   sempre que o usuário pedir uma reconstrução técnica. A skill lê todo o
   projeto e mantém a projeção completa em `docs/` e `.specsfy/PACKAGES.md`,
@@ -172,10 +178,82 @@ input → inbox → backlog → spec → validate → tasks → implement (tests
     guardar. A conversa usa
     linguagem cotidiana e registra respostas confirmadas em
     `.specsfy/DATABASE.md`.
+13. No fluxo `mockup-first`, use `specsfy-00-mvp` para abrir o projeto
+    com o MVP, `specsfy-mockup-review` para tratar sugestões e comentários
+    e registrar a aprovação do mockup, e `specsfy-changelog` para manter o
+    `CHANGELOG.md` e as versões. A `specsfy-06-implement` chama a
+    `specsfy-changelog` no fim de cada entrega no `mockup-first` e, no
+    `classic`, só quando o projeto já tem `.specsfy/changelog.json`.
+
+## Programa v2: fluxo, tempo, status e agentes
+
+O fluxo do projeto fica em `.specsfy/project.json`. Consulte-o com
+`specsfy project show --project <raiz>` (tool `project_show`). Sem esse
+arquivo, o projeto segue o fluxo `classic`, igual ao da v1: nenhuma etapa
+nova é cobrada e nenhum gate novo reprova.
+
+No fluxo `mockup-first`, as fases andam nesta ordem e cada uma tem suas
+skills:
+
+<!-- markdownlint-disable MD013 -->
+| Fase | O que acontece | Skills |
+| --- | --- | --- |
+| `mvp` | conversa ou leitura do código, `MVP.md`, mapas e importação da `M01` | `specsfy-00-mvp` |
+| `specification` | backlog, spec com interface e servidor separados, validação | `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate` |
+| `mockup` | tarefas de interface, mockup com dados falsos, Storybook, sugestões e aprovação | `specsfy-05-tasks`, `specsfy-06-implement` no modo `mockup`, `specsfy-mockup-review` |
+| `backend` | servidor construído pelo contrato do mockup aprovado | `specsfy-05-tasks`, `specsfy-06-implement` no modo `servidor` |
+| `delivered` | entrega, changelog e versões | `specsfy-changelog` |
+<!-- markdownlint-enable MD013 -->
+
+A fase muda só por `specsfy project phase <fase>` (tool `project_phase`),
+que confere as condições. `--force --reason "<motivo>"` só entra a pedido
+da pessoa.
+
+### Registro de trabalho
+
+Toda skill que executa trabalho numa spec segue estes passos, nos dois
+fluxos. No `classic`, eles são o único acréscimo à v1.
+
+1. **Quem executa.** Antes de executar uma tarefa, rode
+   `specsfy agents resolve <spec> <tarefa>` (tool `agents_resolve`). Quando
+   o papel aponta outro agente e o ambiente permite lançá-lo, entregue a
+   tarefa pelo comando de lançamento informado. Sem como lançar, execute e
+   registre o desvio na nota da entrada de tempo.
+2. **Abrir.** `specsfy tasks status <spec> <tarefa> in_progress` (tool
+   `tasks_status`). Com `time.autoTrack`, ligado por padrão, a entrada de
+   tempo abre junto. Sem ele, abra com `specsfy time start <spec> <tarefa>`
+   (tool `time_start`). Trabalho de etapa sem tarefa usa
+   `specsfy time start <spec> --stage <etapa>`, com a etapa entre
+   `specify`, `validate`, `tasks`, `implement`, `review` e `delivery`.
+   Trabalho fora de spec usa `--scope mvp|setup|mockup|project`.
+3. **Fechar.** `specsfy tasks status <spec> <tarefa> done` fecha a tarefa e
+   a entrada. Etapa e escopo fecham com `specsfy time stop` e o mesmo alvo
+   (tool `time_stop`).
+4. **Parar sem terminar.** Grave onde parou na flag, com até 160
+   caracteres: `specsfy tasks status <spec> <tarefa> error --flag "<o que
+   impediu>"` quando houver impedimento, ou
+   `specsfy tasks flag <spec> <tarefa> --text "<onde parou>"` (tool
+   `tasks_flag`) quando a tarefa só ficou pela metade.
+
+A linha da tarefa aceita quatro marcadores: `[ ]` aberta, `[~]` em
+desenvolvimento, `[x]` fechada e `[!]` com erro. As tarefas de revisão
+`R001`, `R002`... ficam na seção `15. Comentários e revisão`, nascem de um
+comentário da spec ou de uma sugestão do mockup e seguem o estado da origem.
+
+Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,
+`time.json`, `feedback.json`, `changelog.json` ou outro JSON de
+`.specsfy/` à mão: tudo passa pelo CLI ou pelo MCP. Quando o binário não
+estiver instalado, os passos acima ficam de fora e a skill avisa isso na
+entrega.
 
 ## Contrato de runtime Laravel
 
-Toda aplicação Laravel usa Laravel Octane como servidor de aplicação. O pacote
+Este contrato vale para Laravel em PHP, reconhecido por `artisan` e
+`laravel/framework`. Laravel for Go (`go.laravel.com` no `go.mod`) e Laravel
+for Rust (`laravel-rust` no `Cargo.toml`) compilam a aplicação num binário e
+seguem o parágrafo final desta seção.
+
+Toda aplicação Laravel em PHP usa Laravel Octane como servidor de aplicação. O pacote
 `laravel/octane` é obrigatório com Open Swoole. O Octane usa o identificador
 `swoole` para esse servidor. Código executado por workers persistentes não pode
 manter
@@ -184,6 +262,14 @@ devem exercitar o processo Octane que atende o tráfego real. No setup, registre
 ausência de runtime ou de um dos seus componentes como pendência de stack.
 O setup pode fechar com a pendência registrada. Planeje a instalação e
 configuração como pré-condição do deploy.
+
+Em Laravel for Go e Laravel for Rust, o runtime é o binário compilado
+(`go build` ou `cargo build --release`), sem Octane nem Composer. Build,
+healthcheck e deploy exercitam esse binário e os três processos que ele
+atende: o servidor HTTP, o worker `queue:work` e o agendador `schedule:run`.
+A versão do framework vem do `go.mod` ou do `Cargo.lock`, e a API vem da
+documentação que o módulo instalado carrega. Use
+`specsfy-specialist-laravel-go` ou `specsfy-specialist-laravel-rust`.
 
 ## Contrato de experiência de interface
 
@@ -203,6 +289,12 @@ definição, a conversa deve esclarecer, somente nas lacunas reais:
 7. como aparecem loading, vazio, erro, sucesso, permissão insuficiente e
    acessibilidade por teclado.
 
+Para uma tela web criada ou alterada, leia o guia `VIEWSPEC.md` com
+as skills `designfy` e `designfy-viewspec` e vincule o ViewSpec da tela à seção 10.
+O `spec.md` mantém o comportamento e o aceite. O ViewSpec detalha as
+decisões visuais que as tarefas de interface executarão depois do Plan Gate.
+Na entrega, registre a revisão visual junto da evidência dos testes.
+
 ### Contrato CRUD
 
 No `Contrato CRUD` da seção 10, declare em `Operações` os itens incluídos
@@ -216,7 +308,8 @@ incluídas, com variações por props ou configuração.
 - Ao criar ou editar, descreva o formulário e como abrir a ação de cada operação.
 - Ao apagar, use uma ação independente que respeite a permissão e confirme a
   consequência antes de executar.
-- Na seção 14, registre as tarefas das operações incluídas.
+- Reserve os IDs das tarefas de interface no Definition Gate. No planejamento,
+  resolva esses IDs nas tarefas `[CODE]` da seção 14.
 - Componentes recorrentes de cabeçalho, tabela, linha, ações, formulário,
   estados e feedback são registrados em `INTERFACE.md` e reaproveitados antes
   de uma nova implementação.
@@ -436,7 +529,8 @@ sem mudança observável, pare o ciclo e relate o impasse.
 
 ### Proteção do banco de desenvolvimento
 
-Nenhuma etapa executa testes usando o banco de desenvolvimento. Em Laravel, o
+Nenhuma etapa executa testes usando o banco de desenvolvimento. Em Laravel em
+PHP, o
 setup e cada skill que roda testes exigem `.env.testing`, `APP_ENV=testing` e
 um destino de banco explicitamente diferente do `.env`. Enquanto essa
 separação não estiver comprovada, nenhum teste focal, suíte ou regressão pode
@@ -447,8 +541,19 @@ recusa inclui `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
 `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
 `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE`,
 `RefreshDatabase`, `DatabaseMigrations` e equivalentes. Autorização da pessoa
-não remove essa proteção. Em Laravel, use `DatabaseTransactions` e factories
-restritas aos registros do caso.
+não remove essa proteção. Em Laravel em PHP, use `DatabaseTransactions` e
+factories restritas aos registros do caso.
+
+Em Laravel for Go e Laravel for Rust a proteção é do próprio framework e o
+nome engana: `laraveltest.RefreshDatabase` em `tests/tests.go` e
+`.refresh_database()` em `src/testing.rs` fazem cada teste usar uma cópia
+numerada do banco (`<banco>_test_N`) e desfazer a transação. Sem essa opção,
+o teste grava no banco de `DATABASE_URL`. Nessas duas stacks a opção é
+obrigatória sempre que o projeto tem banco (`DATABASE_URL` definido,
+migrations em `database/migrations/` ou feature `database-*` do
+`laravel-rust`), e
+`specsfy gate database` devolve `PENDING` quando ela falta. `migrate:fresh`
+e `db:wipe` continuam recusados.
 
 ## Três atos e estado
 

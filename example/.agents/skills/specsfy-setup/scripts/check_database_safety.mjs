@@ -6,7 +6,9 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readdir, readFile, stat } from "node:fs/promises";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { parseEnv as parseDotenv } from "node:util";
+import { readLaravelManifests } from "./inspect_interface.mjs";
 
 const arguments_ = process.argv.slice(2);
 const value = (flag) => {
@@ -40,6 +42,28 @@ const destructiveMigrationSource = [
   /\bTRUNCATE(?:\s+TABLE)?\b/iu,
 ];
 const destructiveTestTraits = /\b(?:RefreshDatabase|DatabaseMigrations)\b/u;
+const testCommands = {
+  php: /\b(?:artisan\s+test|pest|phpunit|composer\s+(?:test|ci))\b/iu,
+  go: /\bgo\s+test\b/iu,
+  rust: /\bcargo\s+(?:test|nextest)\b/iu,
+};
+const migrationCommands = {
+  php: /\b(?:artisan\s+migrate|migrate\s+--)/iu,
+  go: /\b(?:laravel|go\s+run\s+\.)\s+migrate\b/iu,
+  rust: /\b(?:laravel|cargo\s+run\s+--)\s+migrate\b/iu,
+};
+const isolationOptions = {
+  go: {
+    file: "tests/tests.go",
+    option: "laraveltest.RefreshDatabase",
+    pattern: /\blaraveltest\s*\.\s*RefreshDatabase\b/u,
+  },
+  rust: {
+    file: "src/testing.rs",
+    option: ".refresh_database()",
+    pattern: /\.\s*refresh_database\s*\(\s*\)/u,
+  },
+};
 
 const errors = [];
 const ignored = [];
@@ -50,6 +74,8 @@ const DEFAULT_PORTS = { pgsql: "5432", mysql: "3306", sqlsrv: "1433" };
 const LOCAL_HOSTS = new Set(["", "localhost", "127.0.0.1", "::1", "[::1]"]);
 /** Banco que o Laravel usa quando a URL não define um; os dois lados caem no mesmo padrão. */
 const DEFAULT_DATABASE = "(banco padrão do Laravel)";
+const ignoredProjectDirectories = new Set(["node_modules", "target", "vendor", "dist"]);
+const cargoString = String.raw`"(?:\\.|[^"\\\r\n])*"|'[^'\r\n]*'`;
 
 if (!existsSync(project)) {
   errors.push(`projeto não encontrado: ${project}`);
@@ -65,8 +91,23 @@ if (!existsSync(project)) {
 
   if (existsSync(join(project, "artisan"))) {
     await inspectLaravelEnvironment();
-    if (isTestCommand(command)) await inspectLaravelTests();
-    if (isMigrationCommand(command)) await inspectLaravelMigrations();
+    if (isTestCommand(command, "php")) await inspectLaravelTests();
+    if (isMigrationCommand(command, "php")) await inspectLaravelMigrations();
+  } else {
+    const cargo = await readCargo(project);
+    const local = await nativeRunners(project, cargo);
+    const projects = local.length ? [{ directory: project, cargo, runners: local }] :
+      await Promise.all((await nestedProjects(project, cargo)).map(async (directory) => {
+        const cargo = await readCargo(directory);
+        return { directory, cargo, runners: await nativeRunners(directory, cargo) };
+      }));
+    const matches = (runner) => isTestCommand(command, runner) || isMigrationCommand(command, runner);
+    const selectRunner = projects.some(({ runners }) => runners.some(matches));
+    for (const { directory, cargo, runners } of projects) {
+      for (const runner of runners) {
+        if (!selectRunner || matches(runner)) await inspectLaravelIsolation(directory, runner, cargo);
+      }
+    }
   }
 }
 
@@ -87,6 +128,180 @@ if (json) {
   for (const message of ignored) console.log(`IGNORADO: ${message}`);
 }
 process.exitCode = status === "safe" ? 0 : status === "ignored" ? 3 : 1;
+
+async function nativeRunners(directory, cargo) {
+  const { go } = await readLaravelManifests(directory);
+  const rust = ["dependencies", "dev-dependencies", "build-dependencies"].some((section) =>
+    cargoDependency(cargo, section) !== undefined);
+  return [...(go.laravel ? ["go"] : []), ...(rust ? ["rust"] : [])];
+}
+
+async function directoryEntries(directory) {
+  try {
+    return await readdir(directory, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR") return [];
+    throw error;
+  }
+}
+
+async function projectDirectories(root) {
+  return (await directoryEntries(root))
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith(".") && !ignoredProjectDirectories.has(entry.name))
+    .map((entry) => join(root, entry.name));
+}
+
+/** Combina projetos até dois níveis de profundidade com os membros do workspace Cargo. */
+async function nestedProjects(root, cargo) {
+  const children = await projectDirectories(root);
+  const nested = new Set([...children, ...(await Promise.all(children.map(projectDirectories))).flat()]);
+  for (const member of cargoArray(cargoField(cargo.get("workspace"), "members"))) {
+    const wildcard = member.endsWith("/*");
+    const path = wildcard ? member.slice(0, -2) : member;
+    if (isAbsolute(path) || /[*?\[\]]/u.test(path)) continue;
+    const segments = relative(root, resolve(root, path)).split(sep).filter(Boolean);
+    let directory = root;
+    for (const segment of segments) {
+      const child = join(directory, segment);
+      if (!(await projectDirectories(directory)).includes(child)) break;
+      directory = child;
+    }
+    if (directory !== resolve(root, path)) continue;
+    if (wildcard) {
+      for (const child of await projectDirectories(directory)) nested.add(child);
+    } else if (directory !== root) {
+      nested.add(directory);
+    }
+  }
+  return [...nested].sort();
+}
+
+/** Lê as tabelas Cargo necessárias ao gate usando apenas módulos padrão do Node. */
+async function readCargo(directory) {
+  const source = await readFile(join(directory, "Cargo.toml"), "utf8").catch(() => "");
+  const contents = source.replace(
+    new RegExp(`"""[^]*?"""|'''[^]*?'''|${cargoString}|#[^\\r\\n]*`, "gu"),
+    (token) => token.startsWith("#") || token.startsWith('"""') || token.startsWith("'''") ? "" : token,
+  );
+  const sections = contents.split(/^[ \t]*\[\[?([^\]\r\n]+)\]\]?[ \t]*\r?$/mu);
+  const tables = new Map();
+  for (let index = 1; index < sections.length; index += 2) {
+    const name = sections[index].split(".").map((part) => unquote(part.trim())).join(".");
+    tables.set(name, sections[index + 1]);
+  }
+  return tables;
+}
+
+/** Lê strings, arrays e tabelas inline sem confundir separadores dentro de aspas. */
+function cargoField(source, name) {
+  if (!source) return undefined;
+  const key = `(?:${cargoString}|[\\w-]+)`;
+  const value = String.raw`${cargoString}|\[(?:${cargoString}|[^\]"'])*\]|\{(?:${cargoString}|[^}"'])*\}|true\b|false\b`;
+  const fields = new RegExp(String.raw`(?:^|[,{])[ \t]*(${key}(?:[ \t]*\.[ \t]*${key})*)[ \t]*=[ \t]*(${value})`, "gmu");
+  for (const [, rawKey, rawValue] of source.matchAll(fields)) {
+    if (rawKey.split(".").map((part) => unquote(part.trim())).join(".") === name) return rawValue;
+  }
+  return undefined;
+}
+
+function cargoArray(value) {
+  if (!value?.startsWith("[")) return [];
+  return [...value.matchAll(new RegExp(cargoString, "gu"))].map(([item]) => decodeCargoString(item));
+}
+
+function decodeCargoString(value) {
+  if (!value?.startsWith('"')) return value && unquote(value);
+  try {
+    return JSON.parse(value);
+  } catch {
+    return unquote(value);
+  }
+}
+
+function cargoDependency(tables, section) {
+  const table = tables.get(section);
+  const inline = cargoField(table, "laravel-rust");
+  const dedicated = tables.get(`${section}.laravel-rust`);
+  const field = (name) => cargoField(dedicated ?? inline, name) ?? cargoField(table, `laravel-rust.${name}`);
+  const inherits = field("workspace") === "true";
+  const features = cargoArray(field("features"));
+  if (inline !== undefined || dedicated !== undefined || inherits || features.length) {
+    return { inherits, features };
+  }
+  return undefined;
+}
+
+async function cargoEnablesDatabase(directory, cargo) {
+  const dependency = cargoDependency(cargo, "dependencies");
+  const databaseFeature = (feature) => feature.startsWith("database-");
+  if (dependency?.features.some(databaseFeature)) return true;
+  if (!dependency?.inherits) return false;
+
+  const explicit = decodeCargoString(cargoField(cargo.get("package"), "workspace"));
+  let current = explicit ? resolve(directory, explicit) : directory;
+  for (;;) {
+    const tables = current === directory ? cargo : await readCargo(current);
+    if ([...tables.keys()].some((section) => section === "workspace" || section.startsWith("workspace."))) {
+      return cargoDependency(tables, "workspace.dependencies")?.features.some(databaseFeature) ?? false;
+    }
+    const parent = dirname(current);
+    if (explicit || current === parent) return false;
+    current = parent;
+  }
+}
+
+/** Verifica os sinais de banco e a opção de isolamento no projeto selecionado. */
+async function inspectLaravelIsolation(directory, runner, cargo) {
+  const testingPath = join(directory, ".env.testing");
+  const envPath = await isFile(testingPath) ? testingPath : join(directory, ".env");
+  const migrations = await directoryEntries(join(directory, "database", "migrations"));
+  const extension = runner === "go" ? ".go" : ".rs";
+  const hasMigration = migrations.some((entry) => entry.isFile() && entry.name.endsWith(extension) &&
+    (runner !== "go" || entry.name !== "migrations.go"));
+  const environment = await isFile(envPath) ? parseDotenv(await readFile(envPath, "utf8")) : {};
+  if (!environment.DATABASE_URL?.trim() && !process.env.DATABASE_URL?.trim() && !hasMigration &&
+    !(runner === "rust" && await cargoEnablesDatabase(directory, cargo))) return;
+
+  const { file, option, pattern } = isolationOptions[runner];
+  const sourcePath = join(directory, file);
+  const source = await readFile(sourcePath, "utf8").catch(() => "");
+  const code = testSourceCode(source, runner === "rust");
+  if (!pattern.test(code)) {
+    const location = relative(project, sourcePath).split(sep).join("/");
+    errors.push(`${location} precisa habilitar ${option} para isolar o banco de testes`);
+  }
+}
+
+/** Descarta strings e comentários antes de procurar a opção de isolamento. */
+function testSourceCode(source, nestedComments) {
+  const tokens = /r(#+)"[^]*?"\1|"(?:\\[^]|[^"\\])*"|'(?:\\.|[^'\\\r\n])'|`[^`]*`|\/\*|\/\/[^\r\n]*/gu;
+  const comment = /\/\*|\*\//gu;
+  let code = "";
+  let cursor = 0;
+  for (let token = tokens.exec(source); token; token = tokens.exec(source)) {
+    code += source.slice(cursor, token.index) + " ";
+    if (token[0] === "/*") {
+      let depth = 1;
+      comment.lastIndex = tokens.lastIndex;
+      while (depth > 0) {
+        const marker = comment.exec(source);
+        if (!marker) {
+          tokens.lastIndex = source.length;
+          break;
+        }
+        tokens.lastIndex = comment.lastIndex;
+        if (marker[0] === "*/") depth--;
+        else if (nestedComments) depth++;
+      }
+    }
+    cursor = tokens.lastIndex;
+  }
+  return code + source.slice(cursor);
+}
+
+async function isFile(path) {
+  return (await stat(path).catch(() => undefined))?.isFile() ?? false;
+}
 
 /** Exige um destino explícito de teste diferente do banco usado pelo .env. */
 async function inspectLaravelEnvironment() {
@@ -293,10 +508,12 @@ function unquote(input) {
   return input;
 }
 
-function isTestCommand(input) {
-  return /\b(?:artisan\s+test|pest|phpunit|composer\s+(?:test|ci))\b/iu.test(input);
+/** Reconhece um comando de teste do framework indicado. */
+function isTestCommand(input, runner) {
+  return testCommands[runner].test(input);
 }
 
-function isMigrationCommand(input) {
-  return /\b(?:artisan\s+migrate|migrate\s+--)/iu.test(input);
+/** Reconhece um comando de migration do framework indicado. */
+function isMigrationCommand(input, runner) {
+  return migrationCommands[runner].test(input);
 }
