@@ -7,7 +7,7 @@ import {ROOT,read} from './helpers.mjs';
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
 test('catálogo, instalador e documentação publicam o mesmo contexto',()=>{
  const modes=['stack','rules','database','data-discovery'];
- const installer=(read('cli/src/domain/installer.ts')+read('skills/inventory.json')),guide=read('docs/user/project-context.md'),framework=read('skills/Spec.md');
+ const installer=(read('scripts/sync-example.mjs')+read('skills/inventory.json')),guide=read('docs/user/project-context.md'),framework=read('skills/Spec.md');
  assert.ok(existsSync(join(ROOT,'skills','specsfy-setup','SKILL.md')));includes(installer,['"specsfy-setup"']);includes(guide,['specsfy-setup']);
  for(const mode of modes){assert.ok(existsSync(join(ROOT,'skills','specsfy-setup','references',mode+'.md')),mode);includes(guide,['modo `'+mode+'`']);}
  for(const path of ['PROJECT.md','DESIGNSYSTEM.MD','.specsfy/USER-PROFILE.md','.specsfy/STACK.md','.specsfy/RULES.md','.specsfy/DATABASE.md','.specify/memory/constitution.md','.specsfy/SPECKIT.md']){includes(framework,[path]);includes(guide,[path]);}

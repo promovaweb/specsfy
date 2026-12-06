@@ -7,8 +7,8 @@ import {ROOT,read} from './helpers.mjs';
 const ignored=new Set(['.venv','__pycache__','node_modules','vendor']);
 function files(path){if(!existsSync(path))return [];if(statSync(path).isFile())return [path];return readdirSync(path,{withFileTypes:true}).flatMap(entry=>ignored.has(entry.name)?[]:entry.isDirectory()?files(join(path,entry.name)):entry.isFile()?[join(path,entry.name)]:[]);}
 const exampleSkills=existsSync(join(ROOT,'example/.agents/skills'))?readdirSync(join(ROOT,'example/.agents/skills')).filter(name=>name.startsWith('specsfy-')).map(name=>'example/.agents/skills/'+name):[];
-const proseRoots=['README.md','AGENTS.md','docs','skills','specialists','brand','specsfy','.agents','cli/README.md','cli/AGENTS.md','example/.specsfy','example/docs',...exampleSkills];
-const pythonRoots=['.agents','.ebook','cli','scripts','skills','specialists','tests',...exampleSkills];
+const proseRoots=['README.md','AGENTS.md','docs','skills','specialists','brand','specsfy','.agents','hermes','example/.specsfy','example/docs',...exampleSkills];
+const pythonRoots=['.agents','.ebook','hermes','scripts','skills','specialists','tests',...exampleSkills];
 const patterns=[/\b(?:the|this|these|those)\s+(?:user|project|system|application|feature|component|repository|workspace|skill|file|source|template|page|team|product|data|request|response)\b/i,/\b(?:use|uses|using|run|read|write|create|creates|return|returns|ensure|check|validate|build|install|select|click)\s+(?:the|this|these|those|an)\b/i,/\b(?:you|we)\s+(?:can|must|should|will|are|use|need|have|recommend|support)\b/i,/\b(?:get started|learn more|contact us|sign in|sign up|create account|privacy policy|all rights reserved|accept all|reject all|email address|first name|last name|full name|send message|view all|read more|start today)\b/i];
 const data=JSON.parse(read('tests/fixtures/language-contract.json'));
 const pythonFiles=()=>pythonRoots.flatMap(root=>files(join(ROOT,root))).filter(path=>path.endsWith('.py')&&!path.endsWith('/test_idioma_portugues.py'));

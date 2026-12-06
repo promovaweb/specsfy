@@ -2,17 +2,17 @@
 /**
  * Confere VERSION e todas as projeções publicáveis sem executar os artefatos.
  *
- * O CLI compilado em Bun lê a versão de cli/package.json (embutida no binário
- * no build) e o wrapper npm publica cli/npm/package.json; os dois precisam
- * repetir VERSION, assim como o ebook.
+ * VERSION vale para skills, especialistas, agentes Hermes, guia e ebook. O
+ * ebook repete a versão em ebook/build.json e no nome dos arquivos. O binário
+ * `specsfy` tem versão própria no repositório promovaweb/specsfy-cli e fica
+ * fora desta conferência.
  */
 import { readFileSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /**
- * SemVer estável (`1.2.3`) ou de pré-release (`2.0.0-dev.1`, spec 0038 do
- * CLI), sem metadados de build: o sufixo entra no nome dos arquivos do ebook.
+ * SemVer estável (`1.2.3`) ou de pré-release (`2.0.0-dev.1`), sem metadados de build: o sufixo entra no nome dos arquivos do ebook.
  */
 export const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
 
@@ -31,8 +31,6 @@ export function checkVersionAlignment(root) {
   }
   const ebook = json('ebook/build.json');
   const versions = {
-    'cli/package.json': json('cli/package.json').version,
-    'cli/npm/package.json': json('cli/npm/package.json').version,
     'ebook/build.json': ebook.version,
     'ebook/build.json#edition': ebook.edition,
   };

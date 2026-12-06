@@ -129,7 +129,7 @@ for (const runner of [
   test('Laravel for ' + runner.label + ' exige isolamento quando o ambiente de teste configura banco', t => {
     const root = temporary(t);
     const app = join(root, 'apps', runner.fixture);
-    cpSync(join(ROOT, 'cli/tests/fixtures', runner.fixture), app, { recursive: true });
+    cpSync(join(ROOT, 'skills/tests/fixtures', runner.fixture), app, { recursive: true });
     const bootstrap = readFileSync(join(app, runner.file), 'utf8');
     assert.equal(check(root, runner.command).payload.status, 'safe');
     rmSync(join(app, runner.file));
@@ -179,7 +179,7 @@ for (const runner of [
 
 test('o gate do Rust reconhece a migration mesmo sem feature de banco ou URL', t => {
   const root = temporary(t);
-  cpSync(join(ROOT, 'cli/tests/fixtures/laravel-rust'), root, { recursive: true });
+  cpSync(join(ROOT, 'skills/tests/fixtures/laravel-rust'), root, { recursive: true });
   put(root, 'Cargo.toml', '[dependencies]\nlaravel-rust = "0.1"\n');
   rmSync(join(root, 'src/testing.rs'));
   assert.equal(check(root, 'cargo test').payload.status, 'pending');
@@ -189,7 +189,7 @@ for (const member of ['platform/apps/api', 'platform/apps/*']) {
   test('o gate verifica a feature de banco herdada do workspace: ' + member, t => {
     const root = temporary(t);
     const app = join(root, 'platform/apps/api');
-    cpSync(join(ROOT, 'cli/tests/fixtures/laravel-rust'), app, { recursive: true });
+    cpSync(join(ROOT, 'skills/tests/fixtures/laravel-rust'), app, { recursive: true });
     rmSync(join(app, 'database'), { recursive: true });
     rmSync(join(app, 'src/testing.rs'));
     put(root, 'Cargo.toml', `[workspace]\nmembers = [\n  '${member}', # API\n]\n[workspace.dependencies]\nlaravel-rust = { version = "0.1", features = ["database-sqlite"] }\n`);
@@ -206,7 +206,7 @@ for (const member of ['platform/apps/api', 'platform/apps/*']) {
 
 test('Laravel for Go recusa laravel migrate:fresh e permite migrate sem inspecionar migrations Go', t => {
   const root = temporary(t);
-  cpSync(join(ROOT, 'cli/tests/fixtures/laravel-go'), root, { recursive: true });
+  cpSync(join(ROOT, 'skills/tests/fixtures/laravel-go'), root, { recursive: true });
   put(root, 'database/migrations/drop.go', 'DROP TABLE posts');
   for (const command of ['laravel migrate', 'go run . migrate']) {
     assert.equal(check(root, command).payload.status, 'safe');

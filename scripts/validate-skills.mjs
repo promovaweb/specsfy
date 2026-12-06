@@ -48,13 +48,11 @@ export function validateSkill(directory) {
 
 /**
  * Descobre somente as bibliotecas publicadas e skills operacionais locais.
- * As skills `termfy*` de `cli/.agents/skills/` vêm do Termfy pelo
- * `npx skills`, com hash conferido em `cli/skills-lock.json`, e seguem o
- * contrato do repositório de origem; por isso ficam fora desta conferência.
+ * As skills do binário (`specsfy-release-cli` e as `termfy*`) vivem no
+ * repositório promovaweb/specsfy-cli e são conferidas lá.
  */
 export function defaultDirectories() {
-  const vendored = (base, name) => base === 'cli/.agents/skills' && name.startsWith('termfy');
-  return ['skills', 'specialists', '.agents/skills', 'cli/.agents/skills'].flatMap(base => readdirSync(join(ROOT, base), { withFileTypes: true }).filter(entry => entry.isDirectory() && !vendored(base, entry.name) && existsSync(join(ROOT, base, entry.name, 'SKILL.md'))).map(entry => join(ROOT, base, entry.name)));
+  return ['skills', 'specialists', '.agents/skills'].flatMap(base => readdirSync(join(ROOT, base), { withFileTypes: true }).filter(entry => entry.isDirectory() && existsSync(join(ROOT, base, entry.name, 'SKILL.md'))).map(entry => join(ROOT, base, entry.name)));
 }
 
 /** Recebe diretórios opcionais; sem argumentos confere todas as bibliotecas do projeto. */

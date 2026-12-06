@@ -14,8 +14,8 @@ function run(script, root) {
 
 test('setup e atualização registram a mesma stack para cada raiz de manifest', t => {
   const root = temporary(t);
-  cpSync(join(ROOT, 'cli/tests/fixtures/laravel-go'), join(root, 'services/web'), { recursive: true });
-  cpSync(join(ROOT, 'cli/tests/fixtures/laravel-rust'), join(root, 'services/api'), { recursive: true });
+  cpSync(join(ROOT, 'skills/tests/fixtures/laravel-go'), join(root, 'services/web'), { recursive: true });
+  cpSync(join(ROOT, 'skills/tests/fixtures/laravel-rust'), join(root, 'services/api'), { recursive: true });
   put(root, 'tools/go.mod', 'module go.laravel.com\n// require go.laravel.com v0.1.0\n');
   put(root, 'tools/Cargo.toml', '[package]\nname = "laravel-rust"\n');
   put(root, 'services/api/target/example/go.mod', 'require go.laravel.com v0.1.0\n');
@@ -46,7 +46,7 @@ for (const [fixture, framework, route] of [
 ]) {
   test('interface identifica ' + framework + ', rotas, páginas e componentes', t => {
     const root = temporary(t);
-    cpSync(join(ROOT, 'cli/tests/fixtures', fixture), root, { recursive: true });
+    cpSync(join(ROOT, 'skills/tests/fixtures', fixture), root, { recursive: true });
     put(root, 'resources/js/pages/Home.tsx', 'export default function Home() {}');
     put(root, 'resources/js/components/Card.tsx', 'export function Card() {}');
     const report = JSON.parse(run('inspect_interface', root));

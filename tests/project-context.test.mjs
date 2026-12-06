@@ -53,13 +53,13 @@ test('contextos apontam para fontes executáveis',()=>{
  includes(read('docs/develop/context/engineering/packages.md').toLowerCase(),['manifests e lockfiles']);includes(read('docs/develop/context/data/persistence.md').toLowerCase(),['schemas e migrations']);includes(read('docs/develop/context/flows/README.md'),['specs/<estado>/<NNNN>-<slug>/spec.md']);
 });
 test('módulos mantêm responsabilidades e exclusões na raiz',()=>{
- const entries={'README.md':['monorepo','módulos'],'brand/README.md':['marca','fonte normativa'],'skills/README.md':['metodologia executável','skills'],'specialists/README.md':['catálogo oficial','opcionais'],'cli/README.md':['cli e tui','progresso'],'docs/README.md':['documentação','usuário','develop'],'specsfy/README.md':['porta de entrada','usuário final']};for(const [path,terms] of Object.entries(entries))includes(read(path).toLowerCase(),terms);
+ const entries={'README.md':['monorepo','módulos'],'brand/README.md':['marca','fonte normativa'],'skills/README.md':['metodologia executável','skills'],'specialists/README.md':['catálogo oficial','opcionais'],'hermes/README.md':['hermes','agentes'],'docs/README.md':['documentação','usuário','develop'],'specsfy/README.md':['porta de entrada','usuário final']};for(const [path,terms] of Object.entries(entries))includes(read(path).toLowerCase(),terms);
  includes(read('AGENTS.md').toLowerCase(),['fronteiras git','skills/agents.md']);includes(read('specsfy/README.md'),['../docs/','../skills/','../brand/']);includes(read('skills/README.md'),['specsfy-02-backlog']);includes(read('docs/README.md'),['user/README.md','develop/README.md']);
- includes(read('docs/develop/context/architecture/modules.md'),['promovaweb/specsfy','brand/','skills/','docs/','example/','specsfy/','specialists/','cli/']);includes(read('docs/develop/context/architecture/dependencies.md'),['https://github.com/promovaweb/specsfy']);
+ includes(read('docs/develop/context/architecture/modules.md'),['promovaweb/specsfy','brand/','skills/','docs/','example/','specsfy/','specialists/','hermes/','promovaweb/specsfy-cli']);includes(read('docs/develop/context/architecture/dependencies.md'),['https://github.com/promovaweb/specsfy']);
  const ignores=new Set(read('.gitignore').split(/\r?\n/).map(line=>line.trim()).filter(line=>line&&!line.startsWith('#')));
- for(const name of ['brand','skills','docs','specsfy','specialists','cli']){assert.ok(!ignores.has('/'+name+'/'));assert.ok(!existsSync(join(ROOT,name,'.git')));}
- const skip=new Set(['.venv','dist','node_modules','vendor']);for(const name of ['brand','cli','docs','example','skills','specialists','specsfy'])assert.deepEqual(files(join(ROOT,name),'.gitignore',skip),[]);
- for(const pattern of ['/brand/guide/build/','/cli/.venv/','/cli/dist/','/example/vendor/','/example/node_modules/','/example/storage/logs/*'])assert.ok(ignores.has(pattern),pattern);
+ for(const name of ['brand','skills','docs','specsfy','specialists','hermes']){assert.ok(!ignores.has('/'+name+'/'));assert.ok(!existsSync(join(ROOT,name,'.git')));}
+ const skip=new Set(['.venv','dist','node_modules','vendor']);for(const name of ['brand','docs','example','hermes','skills','specialists','specsfy'])assert.deepEqual(files(join(ROOT,name),'.gitignore',skip),[]);
+ for(const pattern of ['/brand/guide/build/','/example/vendor/','/example/node_modules/','/example/storage/logs/*'])assert.ok(ignores.has(pattern),pattern);
  for(const path of ['.gitmodules','specs'])assert.ok(!existsSync(join(ROOT,path)));
  assert.ok(statSync(join(ROOT,'skills')).isDirectory());
 });

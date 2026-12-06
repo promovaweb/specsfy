@@ -1,10 +1,10 @@
 name: Specsfy
 
-# Tags are covered by CLI Release, which calls this workflow before
-# publishing the binaries and the GitHub Release.
+# The binary and its releases live in promovaweb/specsfy-cli.
 on:
   push:
-    branches: [main, 'release/**']
+    branches: [main, v2, 'release/**']
+    tags: ['v*']
   pull_request:
   workflow_call:
 
@@ -19,19 +19,16 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.20.0'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.4'
       - run: npm ci --ignore-scripts
       - run: npm ci --ignore-scripts
         working-directory: .ebook
-      - name: Instalar dependências do CLI para os contratos executados pelas fontes
-        run: bun install --frozen-lockfile
-        working-directory: cli
       - name: Instalar dependências de inspeção do ebook
         run: sudo apt-get install -y libxml2-utils poppler-utils
       - run: npm run validate:skills
+      - run: npm run signals:check
       - run: npm run test:integration
+      - run: npm run example:sync:check
+      - run: make verify-version
 
   skills:
     runs-on: ubuntu-24.04
@@ -71,13 +68,19 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: '1.4.4'
+      - name: Baixar o CLI usado pelo gate de banco
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: promovaweb/specsfy-cli
+          path: specsfy-cli
+          persist-credentials: false
       - name: Compilar o CLI usado pelo gate de banco
-        working-directory: cli
+        working-directory: specsfy-cli
         run: |
           bun install --frozen-lockfile
           bun run build
       - run: composer install --no-interaction --prefer-dist
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - run: PATH="$GITHUB_WORKSPACE/cli/dist:$PATH" composer ci:check
+      - run: PATH="$GITHUB_WORKSPACE/specsfy-cli/dist:$PATH" composer ci:check
       - run: node --test tests/*.test.mjs

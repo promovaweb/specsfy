@@ -2,7 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readdirSync} from 'node:fs';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {ROOT,read} from './helpers.mjs';
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
@@ -23,12 +23,18 @@ test('referência do método explica os contratos transversais',()=>{
 test('guia de documentação explica geração e manutenção',()=>{
  includes(user('system-documentation.md'),['## O que esta documentação explica','## O que é gerado e o que é preservado','## Como ler cada documento','## Procedimento depois de uma mudança','## Situações que impedem a conclusão','docs/architecture.md','docs/database.md','docs/flows.md','docs/testing.md','docs/integrations.md','.specsfy/PACKAGES.md']);
 });
+const routes={install:'installation.md',skills:'cli.md','specs transition':'cli.md','specs migrate':'cli.md','specs effort':'method-reference.md',progress:'cli.md',milestones:'milestones.md',test:'cli.md',tui:'cli.md',config:'cli.md',gate:'cli.md',verify:'cli.md',mcp:'cli.md'};
 test('cada comando público do CLI tem rota documental',()=>{
- // O registry do binário é a fonte: a descrição OpenCLI lista cada command público.
- const tree=JSON.parse(execFileSync(process.execPath,[join(ROOT,'cli/bin/specsfy'),'--opencli'],{encoding:'utf8'}));
+ for(const [command,route] of Object.entries(routes))includes(user(route),['specsfy '+command]);
+});
+// O registry do binário é a fonte: com o specsfy-cli ao lado (SPECSFY_CLI_DIR, padrão ../specsfy-cli),
+// a descrição OpenCLI confirma que cada command documentado existe. Sem a pasta, a conferência é pulada.
+const cliDir=resolve(ROOT,process.env.SPECSFY_CLI_DIR?.trim()||'../specsfy-cli');
+const launcher=[join(cliDir,'bin/specsfy')].find(path=>existsSync(path));
+test('commands documentados existem no registry do binário',{skip:launcher?false:'specsfy-cli ausente; defina SPECSFY_CLI_DIR'},()=>{
+ const tree=JSON.parse(execFileSync(process.execPath,[launcher,'--opencli'],{encoding:'utf8'}));
  const paths=new Set();const walk=(node,prefix)=>{for(const child of node.commands??[]){const path=[...prefix,child.name].join(' ');paths.add(path);walk(child,[...prefix,child.name]);}};walk(tree.command,[]);
- const routes={install:'installation.md',skills:'cli.md','specs transition':'cli.md','specs migrate':'cli.md','specs effort':'method-reference.md',progress:'cli.md',milestones:'milestones.md',test:'cli.md',tui:'cli.md',config:'cli.md',gate:'cli.md',verify:'cli.md',mcp:'cli.md'};
- for(const [command,route] of Object.entries(routes)){assert.ok(paths.has(command),command);includes(user(route),['specsfy '+command]);}
+ for(const command of Object.keys(routes))assert.ok(paths.has(command),command);
 });
 test('glossário define o vocabulário transversal',()=>{
  includes(develop('context/glossary.md'),['Estado operacional','Status','Transição','Effort','Definition Gate','Plan Gate','Delivery Gate','Rastreabilidade','Projeção de progresso','Contexto persistente','Documentação reconstruída'].map(term=>`| ${term} |`));
@@ -38,7 +44,7 @@ test('cada skill base tem página aprofundada e acessível',()=>{
  for(const name of base){includes(index,[`](${name}.md)`]);includes(user('skills/'+name+'.md'),['`'+name+'`','## Quando usar','## Como descrever a tarefa','## Exemplo passo a passo','## O que esperar','## Erros comuns','## Próximo passo','```text']);}
 });
 test('percurso develop explica como modificar o framework',()=>{
- const required={'README.md':['agentes','humanos','contribuir'],'methodology.md':['Specsfy/2.0','Ato I','Ato II','Ato III','Definition Gate','Plan Gate','Delivery Gate'],'contributing.md':['RED','GREEN','owner','regressão','documentação'],'skills.md':['SKILL.md','description','agents/openai.yaml','handoff'],'cli.md':['cli/src/','TypeScript','catálogo','GitHub','fingerprint']};
+ const required={'README.md':['agentes','humanos','contribuir'],'methodology.md':['Specsfy/2.0','Ato I','Ato II','Ato III','Definition Gate','Plan Gate','Delivery Gate'],'contributing.md':['RED','GREEN','owner','regressão','documentação'],'skills.md':['SKILL.md','description','agents/openai.yaml','handoff'],'cli.md':['promovaweb/specsfy-cli','framework.json','TypeScript','catálogo','GitHub','fingerprint']};
  for(const [path,terms] of Object.entries(required))includes(develop(path),terms);
  for(const path of ['context/README.md','context/documentation.md','context/architecture/modules.md','context/architecture/dependencies.md','context/engineering/testing.md','context/data/privacy.md','context/flows/README.md','decisions/README.md'])assert.ok(existsSync(join(ROOT,'docs/develop',path)),path);
 });

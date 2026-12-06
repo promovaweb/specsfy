@@ -37,7 +37,7 @@ test('especialista declara defaults e exceções com alcance',()=>{
  includes(specialist.split(/\s+/).join(' '),['DESIGNSYSTEM.MD','Aplique os defaults na ausência de direção visual','exceções','alcance','personalidade','hierarquia']);
 });
 test('catálogo, instalador e template de interface estão ligados',()=>{
- includes((read('cli/src/domain/installer.ts')+read('skills/inventory.json')),['"DESIGNSYSTEM.MD"']);includes(read('skills/templates/Interface.md'),['DESIGNSYSTEM.MD','Padrão de dashboard','ReUI']);
+ includes((read('scripts/sync-example.mjs')+read('skills/inventory.json')),['"DESIGNSYSTEM.MD"']);includes(read('skills/templates/Interface.md'),['DESIGNSYSTEM.MD','Padrão de dashboard','ReUI']);
  const entries=new Map(JSON.parse(read('specialists/catalog.json')).skills.map(entry=>[entry.name,entry]));assert.ok(entries.has('specsfy-specialist-interface'));
  // Design system, UX, UI, discovery and accessibility are modes of the interface specialist.
  includes(read('specialists/specsfy-specialist-interface/SKILL.md'),['| discovery |','| system |','| ux |','| ui |','| accessibility |']);

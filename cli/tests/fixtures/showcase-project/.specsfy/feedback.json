@@ -1,8 +1,0 @@
-{
-  "schema": "specsfy.feedback/1",
-  "items": [
-    { "id": "S001", "status": "open", "route": "/carrinho", "kind": "layout", "text": "O resumo do pedido some no celular.", "createdAt": "2026-11-19T14:10:00Z", "author": "Luiz" },
-    { "id": "S002", "status": "open", "route": "/produtos", "kind": "color", "text": "O botão de comprar precisa de mais contraste.", "createdAt": "2026-11-19T14:20:00Z", "author": "Luiz" },
-    { "id": "S003", "status": "planned", "route": "/checkout", "kind": "text", "text": "Trocar Finalizar por Pagar com Pix.", "createdAt": "2026-11-19T14:30:00Z", "author": "Luiz" }
-  ]
-}

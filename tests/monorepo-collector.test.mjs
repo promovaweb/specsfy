@@ -14,7 +14,7 @@ function fixture(t) {
   const git = (...args) => execFileSync('git', ['-C', root, ...args], { stdio: 'pipe' });
   git('init', '--quiet');
   git('remote', 'add', 'origin', 'https://github.com/promovaweb/specsfy.git');
-  for (const module of ['brand', 'skills', 'docs', 'example', 'specsfy', 'specialists', 'cli']) mkdirSync(join(root, module));
+  for (const module of ['brand', 'skills', 'docs', 'example', 'specsfy', 'specialists', 'hermes']) mkdirSync(join(root, module));
   writeFileSync(join(root, 'README.md'), '# Teste\n');
   git('add', 'README.md');
   git('-c', 'user.name=Teste', '-c', 'user.email=teste@example.invalid', 'commit', '--quiet', '-m', 'fixture');
@@ -37,12 +37,12 @@ test('coleta fontes e estado sem escrita', t => {
 });
 test('recusa subdiretório e remoto de outro projeto', t => {
   const { root, git } = fixture(t);
-  assert.throws(() => collect(join(root, 'cli')), /raiz Git/);
+  assert.throws(() => collect(join(root, 'hermes')), /raiz Git/);
   git('remote', 'set-url', 'origin', 'https://github.com/promovaweb/outro');
   assert.throws(() => collect(root), /remoto origin/);
 });
 test('recusa módulo com Git independente', t => {
   const { root } = fixture(t);
-  execFileSync('git', ['init', '--quiet', join(root, 'cli')]);
+  execFileSync('git', ['init', '--quiet', join(root, 'hermes')]);
   assert.throws(() => collect(root), /raiz Git divergente/);
 });

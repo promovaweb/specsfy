@@ -20,7 +20,7 @@ test('coletor recusa diretório externo',t=>{
 });
 test('documentador local não substitui documentador do consumidor',()=>{
  includes(read(skill+'/SKILL.md'),['documenta a metodologia','monorepo']);includes(read('skills/specsfy-documentator/SKILL.md'),['Manter em `docs/`']);
- const installer=(read('cli/src/domain/installer.ts')+read('skills/inventory.json'));assert.ok(!installer.includes('specsfy-monorepo-documentator'));includes(installer,['"specsfy-documentator"']);assert.ok(!existsSync(join(ROOT,'skills/specsfy-monorepo-documentator')));
+ const installer=(read('scripts/sync-example.mjs')+read('skills/inventory.json'));assert.ok(!installer.includes('specsfy-monorepo-documentator'));includes(installer,['"specsfy-documentator"']);assert.ok(!existsSync(join(ROOT,'skills/specsfy-monorepo-documentator')));
 });
 test('documentação publica rotas técnicas e de usuário',()=>{
  for(const path of [skill+'/references/documentation-standard.md','docs/develop/documentation.md'])includes(read(path),['docs/user/','docs/develop/']);includes(read('docs/README.md'),['develop/README.md']);
@@ -39,14 +39,14 @@ test('entrada pública e guias cobrem a jornada na ordem do fluxo',()=>{
  for(const text of [entry,read('docs/user/getting-started.md')]){
  includes(text,['specs/inbox/2026-07-28-143205-pagina-boas-vindas.md','specs/backlog/0001-pagina-boas-vindas.md','specs/<estado>/0001-pagina-boas-vindas/spec.md','READY','Reviewing',...flow]);for(const term of ['<?php','Route::','test('])assert.ok(!text.includes(term));const positions=flow.map(term=>text.indexOf(term));assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
  }
- const guides={'getting-started.md':['specsfy-01-inbox','Definition Gate'],'update-spec.md':['specsfy-update-spec','esqueci','adicionar','remover','corrigir','mudar'],'advanced-usage.md':['--detected','--specialist'],'../develop/modules.md':['specsfy/','docs/','skills/','specialists/','cli/','example/','brand/','promovaweb/specsfy'],'credits.md':['Promovaweb','Luiz Eduardo Oliveira Fonseca'],'laravel.md':['specsfy-specialist-laravel','artisan','composer.json'],'nextjs.md':['specsfy-specialist-nextjs','next.config','package.json']};
+ const guides={'getting-started.md':['specsfy-01-inbox','Definition Gate'],'update-spec.md':['specsfy-update-spec','esqueci','adicionar','remover','corrigir','mudar'],'advanced-usage.md':['--detected','--specialist'],'../develop/modules.md':['specsfy/','docs/','skills/','specialists/','hermes/','example/','brand/','promovaweb/specsfy','promovaweb/specsfy-cli'],'credits.md':['Promovaweb','Luiz Eduardo Oliveira Fonseca'],'laravel.md':['specsfy-specialist-laravel','artisan','composer.json'],'nextjs.md':['specsfy-specialist-nextjs','next.config','package.json']};
  for(const [file,terms] of Object.entries(guides)){includes(router,[`](${file})`]);includes(read('docs/user/'+file),terms);}
 });
 test('download público usa a URL curta canônica',()=>{
- for(const path of ['README.md','cli/README.md','specsfy/README.md','skills/README.md','docs/user/installation.md']){const text=read(path);includes(text,['`get.specsfy.dev`']);assert.ok(!text.includes('https://get.specsfy.dev'));}
+ for(const path of ['README.md','specsfy/README.md','skills/README.md','docs/user/installation.md']){const text=read(path);includes(text,['`get.specsfy.dev`']);assert.ok(!text.includes('https://get.specsfy.dev'));}
 });
 test('guia CLI publica imagens PNG e sequência fornecida',()=>{
  const screenshots=[['cli-dash.png','Dashboard Home'],['cli-backlogs.png','Backlogs'],['cli-specs.png','Specs'],['cli-skills.png','Skills']];
  for(const [file,alt] of screenshots){const bytes=readFileSync(join(ROOT,'docs/user/assets/cli',file));assert.deepEqual(bytes.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]));includes(read('docs/user/cli.md'),[`![${alt}](assets/cli/${file})`]);}
- const stacked=screenshots.map(([file,alt])=>`![${alt}](../docs/user/assets/cli/${file})`).join('\n\n');includes(read('cli/README.md'),[stacked]);includes(read('specsfy/README.md'),['![Dashboard Home do Specsfy](../docs/user/assets/cli/cli-dash.png)']);
+ includes(read('specsfy/README.md'),['![Dashboard Home do Specsfy](../docs/user/assets/cli/cli-dash.png)']);
 });

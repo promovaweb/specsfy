@@ -15,8 +15,6 @@ function fixture(t) {
     writeFileSync(join(root, path), typeof content === 'string' ? content : JSON.stringify(content));
   };
   put('VERSION', '1.2.3\n');
-  put('cli/package.json', { version: '1.2.3' });
-  put('cli/npm/package.json', { name: '@promovaweb/specsfy', version: '1.2.3' });
   const artifacts = {};
   for (const extension of ['pdf', 'epub']) {
     const file = `Specsfy-Guia-do-Usuario-v1.2.3.${extension}`;
@@ -30,7 +28,7 @@ function fixture(t) {
 test('aceita projeções alinhadas', t => {
   assert.deepEqual(checkVersionAlignment(fixture(t).root), { version: '1.2.3', errors: [] });
 });
-for (const path of ['cli/package.json', 'cli/npm/package.json', 'ebook/build.json']) {
+for (const path of ['ebook/build.json']) {
   test('recusa projeção divergente: ' + path, t => {
     const { root, put } = fixture(t);
     put(path, { version: '1.2.2' });
@@ -42,9 +40,14 @@ test('recusa versão da raiz inválida', t => {
   put('VERSION', '01.2.3');
   assert.throws(() => checkVersionAlignment(root), /SemVer/);
 });
-test('recusa wrapper npm ausente', t => {
+test('ignora a versão do binário, que vive no specsfy-cli', t => {
+  const { root, put } = fixture(t);
+  put('cli/package.json', { version: '9.9.9' });
+  assert.deepEqual(checkVersionAlignment(root).errors, []);
+});
+test('recusa build.json do ebook ausente', t => {
   const { root } = fixture(t);
-  rmSync(join(root, 'cli/npm/package.json'));
+  rmSync(join(root, 'ebook/build.json'));
   assert.throws(() => checkVersionAlignment(root), /ENOENT/);
 });
 test('recusa arquivo de ebook ausente', t => {
@@ -53,12 +56,10 @@ test('recusa arquivo de ebook ausente', t => {
   assert.ok(checkVersionAlignment(root).errors.some(error => error.includes('pdf: artefato atual ausente')));
 });
 
-/** Cria o mesmo pacote numa versão de pré-release (spec 0038 do CLI). */
+/** Cria o mesmo pacote numa versão de pré-release. */
 function prereleaseFixture(t, version) {
   const { root, put } = fixture(t);
   put('VERSION', version + '\n');
-  put('cli/package.json', { version });
-  put('cli/npm/package.json', { name: '@promovaweb/specsfy', version });
   const artifacts = {};
   for (const extension of ['pdf', 'epub']) {
     const file = `Specsfy-Guia-do-Usuario-v${version}.${extension}`;

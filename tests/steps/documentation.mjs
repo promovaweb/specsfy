@@ -9,7 +9,7 @@ const text = path => readFileSync(path, 'utf8');
 const docs = join(ROOT, 'docs'), develop = join(docs, 'develop'), context = join(develop, 'context');
 const domains = ['architecture', 'engineering', 'data'];
 const headings = ['Classificação', 'Papel', 'Como usar', 'Atualize quando', 'Não use para', 'Fonte da verdade e precedência'];
-const modules = ['brand', 'cli', 'docs', 'example', 'skills', 'specialists', 'specsfy'];
+const modules = ['brand', 'docs', 'example', 'hermes', 'skills', 'specialists', 'specsfy'];
 
 /** Percorre arquivos reais, excluindo dependências e saídas geradas. */
 function files(directory, suffix = '.md') {
@@ -58,11 +58,11 @@ export const documentationSteps = [
   ['uma pessoa consulta como documentar uma mudança', ctx => { ctx.generalText = text(ctx.general); ctx.operationalText = text(ctx.operational); }],
   ['encontra organização, autoridades e destinos para cada informação', ctx => includes(ctx.generalText, ['](user/README.md)', '](develop/README.md)', '## Fonte da verdade'])],
   ['encontra critérios de criação e manutenção sem duplicar o roteador', ctx => { includes(ctx.generalText, ['docs/develop/context/']); const heading = '## Roteamento por tipo de alteração'; assert.ok(!ctx.generalText.includes(heading)); includes(ctx.operationalText, [heading]); }],
-  ['o monorepo e seus módulos públicos', ctx => { ctx.modulePaths = ['README.md', ...['brand', 'skills', 'specialists', 'cli', 'docs', 'specsfy'].map(name => name + '/README.md')]; }],
+  ['o monorepo e seus módulos públicos', ctx => { ctx.modulePaths = ['README.md', ...['brand', 'skills', 'specialists', 'hermes', 'docs', 'specsfy'].map(name => name + '/README.md')]; }],
   ['uma pessoa ou agente consulta suas portas de entrada', ctx => { ctx.moduleSources = Object.fromEntries(ctx.modulePaths.map(path => [path, read(path).toLowerCase()])); }],
-  ['cada módulo declara público responsabilidade e ownership', ctx => { const terms = { 'README.md': ['monorepo', 'módulos'], 'brand/README.md': ['marca', 'fonte normativa'], 'skills/README.md': ['metodologia executável', 'skills'], 'specialists/README.md': ['catálogo oficial', 'opcionais'], 'cli/README.md': ['cli e tui', 'progresso'], 'docs/README.md': ['documentação', 'usuário', 'develop'], 'specsfy/README.md': ['porta de entrada', 'usuário final'] }; for (const [path, expected] of Object.entries(terms)) includes(ctx.moduleSources[path], expected); includes(read('AGENTS.md').toLowerCase(), ['fronteiras git', 'skills/agents.md']); }],
+  ['cada módulo declara público responsabilidade e ownership', ctx => { const terms = { 'README.md': ['monorepo', 'módulos'], 'brand/README.md': ['marca', 'fonte normativa'], 'skills/README.md': ['metodologia executável', 'skills'], 'specialists/README.md': ['catálogo oficial', 'opcionais'], 'hermes/README.md': ['hermes', 'agentes'], 'docs/README.md': ['documentação', 'usuário', 'develop'], 'specsfy/README.md': ['porta de entrada', 'usuário final'] }; for (const [path, expected] of Object.entries(terms)) includes(ctx.moduleSources[path], expected); includes(read('AGENTS.md').toLowerCase(), ['fronteiras git', 'skills/agents.md']); }],
   ['a metodologia documentação identidade e visão geral possuem módulos próprios', () => { includes(read('docs/develop/context/architecture/modules.md'), ['promovaweb/specsfy', ...modules.map(name => name + '/')]); includes(read('docs/develop/context/architecture/dependencies.md'), ['https://github.com/promovaweb/specsfy']); assert.ok(!existsSync(join(ROOT, '.gitmodules'))); }],
-  ['a raiz centraliza as regras de gitignore de todos os módulos', () => { includes(read('.gitignore'), ['/brand/guide/build/', '/cli/.venv/', '/cli/dist/', '/example/vendor/', '/example/node_modules/', '/example/storage/logs/*']); for (const name of modules) assert.deepEqual(files(join(ROOT, name), '.gitignore'), []); }],
+  ['a raiz centraliza as regras de gitignore de todos os módulos', () => { includes(read('.gitignore'), ['/brand/guide/build/', '/example/vendor/', '/example/node_modules/', '/example/storage/logs/*']); for (const name of modules) assert.deepEqual(files(join(ROOT, name), '.gitignore'), []); }],
   ['a raiz mantém só as skills locais operacionais e não instala as skills do projeto', () => {
     assert.ok(!existsSync(join(ROOT, 'specs'))); assert.deepEqual(readdirSync(join(ROOT, '.agents/skills')), ['specsfy-monorepo-documentator']);
     const source = join(ROOT, '.agents/skills/specsfy-monorepo-documentator'), link = join(ROOT, '.claude/skills/specsfy-monorepo-documentator');
@@ -71,7 +71,7 @@ export const documentationSteps = [
     for (const path of [join(ROOT, 'AGENTS.md'), join(ROOT, 'README.md'), ...files(join(ROOT, '.github/workflows'), '.yml'), ...files(join(ROOT, '.github/workflows'), '.yaml')]) assert.ok(!/skills\/specsfy-(?!monorepo-documentator)[^/\s]+\/scripts\//.test(text(path)), path);
   }],
   ['os repositórios integrados do framework Specsfy', ctx => { ctx.root = ROOT; }],
-  ['o contrato do documentador é inspecionado', ctx => { ctx.documentator = read('skills/specsfy-documentator/SKILL.md'); ctx.installer = (read('cli/src/domain/installer.ts')+read('skills/inventory.json')); ctx.guide = read('docs/user/system-documentation.md'); }],
+  ['o contrato do documentador é inspecionado', ctx => { ctx.documentator = read('skills/specsfy-documentator/SKILL.md'); ctx.installer = (read('scripts/sync-example.mjs')+read('skills/inventory.json')); ctx.guide = read('docs/user/system-documentation.md'); }],
   ['a instalação inclui a skill de documentação', ctx => includes(ctx.installer, ['"specsfy-documentator"'])],
   ['a skill cobre arquitetura aplicação banco fluxos testes frontend pacotes integrações e decisões', ctx => includes(ctx.documentator, ['arquitetura', 'aplicação', 'banco', 'fluxos', 'testes', 'frontend', 'pacotes', 'integrações', 'decisões'])],
   ['a documentação oficial explica a projeção reconstruível no consumidor', ctx => includes(ctx.guide, ['<projeto>/docs/', 'reconstrói'])],

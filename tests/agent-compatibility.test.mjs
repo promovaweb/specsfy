@@ -1,5 +1,5 @@
 /**
- * Compatibilidade com Claude Code, Codex, Antigravity CLI e OpenCode (spec 0025 do CLI).
+ * Compatibilidade com Claude Code, Codex, Antigravity CLI e OpenCode (spec 0025 do specsfy-cli).
  *
  * A menção `$specsfy-*` é sintaxe exclusiva do Codex. Fora de `agents/openai.yaml`,
  * lido só pelo Codex, as fontes citam a skill pelo nome entre crases. Todo
@@ -11,7 +11,7 @@ import {readdirSync} from 'node:fs';
 import {join,relative,extname,basename} from 'node:path';
 import {ROOT,read} from './helpers.mjs';
 
-const roots=['skills','specialists','docs','specsfy','README.md','cli/src','cli/docs','cli/README.md','.agents'];
+const roots=['skills','specialists','docs','specsfy','README.md','hermes','.agents'];
 const ignored=new Set(['node_modules','tests','assets','dist']);
 const suffixes=new Set(['.md','.mjs','.ts','.json','.yaml']);
 const AGENTS='--agent claude-code --agent codex --agent antigravity-cli --agent opencode';

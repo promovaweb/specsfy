@@ -9,19 +9,6 @@ __pycache__/
 # Brand
 /brand/guide/build/
 
-# CLI
-/cli/.venv/
-/cli/dist/
-/cli/node_modules/
-/cli/coverage/
-/cli/tmp/
-/cli/*.tsbuildinfo
-/cli/*.log
-/cli/.env
-/cli/.env.*
-!/cli/.env.example
-/cli/.termfy-home/
-
 # Example application
 /example/.phpunit.cache
 /example/bootstrap/ssr/
@@ -87,8 +74,3 @@ __pycache__/
 !/example/storage/framework/views/.gitkeep
 /example/storage/logs/*
 !/example/storage/logs/.gitkeep
-
-# web (painel)
-/web/node_modules/
-/web/dist/
-/web/.captures/

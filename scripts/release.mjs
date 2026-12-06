@@ -1,33 +1,37 @@
 #!/usr/bin/env node
 /**
- * Prepares and publishes a Specsfy release from the monorepo root.
+ * Prepares and publishes a release of the Specsfy framework from the
+ * repository root: skills, specialists, Hermes agents, user guide and ebook,
+ * all under the single SemVer of VERSION. The `specsfy` binary has its own
+ * version and release flow in promovaweb/specsfy-cli.
  *
  * Prepare (default) — writes files, never commits:
  *
  *   node scripts/release.mjs 0.34.0
  *
- *   1. writes the version to VERSION, cli/package.json and cli/npm/package.json;
- *   2. regenerates cli/src/engine/skills.gen.ts, cli/bin/specsfy,
- *      cli/docs/opencli.json and every showcase screen;
- *   3. rebuilds the ebook and checks the version alignment;
- *   4. runs the root tests, the skills validation and `bun run validate`
- *      of the CLI (tests, docs, showcase and the compiled-binary smoke test).
+ *   1. writes the version to VERSION;
+ *   2. brings example/ to the local skills (npm run example:sync) and
+ *      regenerates the specialist signals (npm run signals);
+ *   3. compares the CLI prints of the guide with SPECSFY_CLI_DIR, when that
+ *      folder exists (npm run cli:assets:check);
+ *   4. rebuilds the ebook and checks the version alignment;
+ *   5. runs the tests, the skills validation, the signals check and the
+ *      example check.
  *
  * Publish — after reviewing the diff and writing `## [X.Y.Z]` in
- * cli/CHANGELOG.md:
+ * CHANGELOG.md:
  *
  *   node scripts/release.mjs 0.34.0 --publish
  *
  *   1. refuses without the changelog section or with a tag that exists;
  *   2. commits everything as `chore(release): vX.Y.Z`, tags and pushes;
- *   3. waits for the CLI Release workflow, reruns a failed job once and
- *      checks the five executables plus SHA256SUMS;
- *   4. publishes the npm wrapper from cli/npm (npm needs a logged-in user).
+ *   3. creates the GitHub Release with the notes of the changelog section and
+ *      the PDF and EPUB of the ebook, and checks its assets.
  *
- * Inside the Promovaweb Hub (this monorepo is its `specsfy` submodule),
- * `--publish` keeps everything in sync: after npm it runs the site step and
- * then the Hub step below. `--no-site` and `--no-hub` skip them; `--site`
- * and `--hub` run only that step after a publish.
+ * Inside the Promovaweb Hub (this repository is its `specsfy` submodule),
+ * `--publish` keeps everything in sync: after the GitHub Release it runs the
+ * site step and then the Hub step below. `--no-site` and `--no-hub` skip
+ * them; `--site` and `--hub` run only that step after a publish.
  *
  * Site — the documentation of promovaweb.com/docs/specsfy:
  *
@@ -43,16 +47,15 @@
  *   1. fast-forwards the Hub to origin/main (other people's uncommitted
  *      files stay untouched; a Hub with staged files is refused);
  *   2. bumps the Hub patch version and writes its changelog entry from the
- *      bullets of ## [X.Y.Z] in cli/CHANGELOG.md (or from --hub-note "...");
+ *      bullets of ## [X.Y.Z] in CHANGELOG.md (or from --hub-note "...");
  *   3. commits only VERSION, CHANGELOG.md and the specsfy gitlink, tags,
  *      pushes and creates the Hub GitHub Release.
  *
- * Pre-release (spec 0038 of the CLI) — a version with a suffix, such as
- * `2.0.0-dev.1`, follows the same prepare and publish steps from any branch
- * (a stable version is published only from `main`). The push goes to the
- * current branch, the CLI Release workflow marks the GitHub Release as a
- * pre-release, and the npm wrapper, the site and the Hub are skipped
- * (`--site` and `--hub` still run them on request).
+ * Pre-release — a version with a suffix, such as `2.0.0-dev.1`, follows the
+ * same prepare and publish steps from any branch (a stable version is
+ * published only from `main`). The push goes to the current branch, the
+ * GitHub Release is marked as a pre-release, and the site and the Hub are
+ * skipped (`--site` and `--hub` still run them on request).
  *
  * Commit the feature work before `--publish`: everything left in the
  * working tree goes into the release commit.
@@ -65,8 +68,7 @@ import { fileURLToPath } from "node:url";
 import { planEditions } from "../.ebook/prune-editions.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const CLI = join(ROOT, "cli");
-const EXPECTED_ASSETS = 6;
+const CHANGELOG = join(ROOT, "CHANGELOG.md");
 
 const [version, ...flags] = process.argv.slice(2);
 const publish = flags.includes("--publish");
@@ -105,54 +107,37 @@ function output(command, args, cwd = ROOT) {
   return execFileSync(command, args, { cwd, encoding: "utf8" }).trim();
 }
 
-/** Writes the version field of a package.json, keeping its formatting. */
-function writePackageVersion(path) {
-  const pkg = JSON.parse(readFileSync(path, "utf8"));
-  pkg.version = version;
-  writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
+/** Body of the `## [X.Y.Z]` section of CHANGELOG.md, without the heading. */
+function changelogSection() {
+  const text = readFileSync(CHANGELOG, "utf8");
+  return text.split(`## [${version}]`)[1]?.split(/\n## \[/u)[0]?.replace(/^[^\n]*\n/u, "").trim() ?? "";
+}
+
+/** PDF and EPUB of the current ebook edition, from ebook/build.json. */
+function ebookFiles() {
+  const build = JSON.parse(readFileSync(join(ROOT, "ebook", "build.json"), "utf8"));
+  return ["pdf", "epub"].map((extension) => join(ROOT, "ebook", build.artifacts?.[extension]?.file ?? `missing.${extension}`));
 }
 
 function prepare() {
   writeFileSync(join(ROOT, "VERSION"), `${version}\n`);
-  writePackageVersion(join(CLI, "package.json"));
-  writePackageVersion(join(CLI, "npm", "package.json"));
-  console.log(`✓ version ${version} in VERSION, cli/package.json and cli/npm/package.json`);
-  step("embedded skills", "bun", ["run", "embed"], CLI);
-  step("launcher", "bun", ["run", "launcher"], CLI);
-  step("OpenCLI description", "bun", ["run", "opencli"], CLI);
-  step("showcase (every screen)", "bun", ["run", "showcase", "--", "--all"], CLI);
+  console.log(`✓ version ${version} in VERSION`);
+  step("example/ skills", "npm", ["run", "example:sync"]);
+  step("specialist signals", "npm", ["run", "signals"]);
+  step("CLI prints of the guide", "npm", ["run", "cli:assets:check"]);
   step("ebook", "make", ["ebook"]);
   step("version alignment", "make", ["verify-version"]);
-  step("root tests", "npm", ["test"]);
+  step("tests", "npm", ["test"]);
   step("skills validation", "npm", ["run", "validate:skills"]);
-  step("CLI validate (tests, docs, showcase, build, smoke)", "bun", ["run", "validate"], CLI);
-  console.log(`\n✓ ${version} is ready. Review the diff, write ## [${version}] in cli/CHANGELOG.md and run with --publish.`);
-}
-
-/** Waits for the workflow runs of the tag push, rerunning a failure once. */
-function waitForWorkflows() {
-  spawnSync("sleep", ["20"]);
-  const runs = JSON.parse(output("gh", ["run", "list", "--limit", "3", "--json", "databaseId,name,headBranch"]));
-  for (const run of runs) {
-    let ok = spawnSync("gh", ["run", "watch", String(run.databaseId), "--exit-status"], { stdio: "ignore" }).status === 0;
-    if (!ok) {
-      console.log(`! ${run.name} (${run.headBranch}) failed; rerunning the failed jobs once`);
-      spawnSync("gh", ["run", "rerun", String(run.databaseId), "--failed"], { stdio: "ignore" });
-      spawnSync("sleep", ["15"]);
-      ok = spawnSync("gh", ["run", "watch", String(run.databaseId), "--exit-status"], { stdio: "ignore" }).status === 0;
-    }
-    console.log(`${ok ? "✓" : "✗"} ${run.name} (${run.headBranch})`);
-    if (!ok) {
-      console.error("A workflow failed after one rerun: the npm wrapper was not published.");
-      process.exit(1);
-    }
-  }
+  step("signals check", "npm", ["run", "signals:check"]);
+  step("example check", "npm", ["run", "example:sync:check"]);
+  console.log(`\n✓ ${version} is ready. Review the diff, write ## [${version}] in CHANGELOG.md and run with --publish.`);
 }
 
 function publishRelease() {
   const tag = `v${version}`;
-  if (!readFileSync(join(CLI, "CHANGELOG.md"), "utf8").includes(`## [${version}]`)) {
-    console.error(`cli/CHANGELOG.md has no ## [${version}] section.`);
+  if (!existsSync(CHANGELOG) || !readFileSync(CHANGELOG, "utf8").includes(`## [${version}]`)) {
+    console.error(`CHANGELOG.md has no ## [${version}] section.`);
     process.exit(1);
   }
   if (output("git", ["tag", "-l", tag])) {
@@ -161,6 +146,12 @@ function publishRelease() {
   }
   if (readFileSync(join(ROOT, "VERSION"), "utf8").trim() !== version) {
     console.error(`VERSION is not ${version}. Run the prepare step first.`);
+    process.exit(1);
+  }
+  const files = ebookFiles();
+  const missing = files.filter((file) => !existsSync(file));
+  if (missing.length) {
+    console.error(`Ebook files missing: ${missing.join(", ")}. Run the prepare step first.`);
     process.exit(1);
   }
   const branch = output("git", ["rev-parse", "--abbrev-ref", "HEAD"]);
@@ -173,34 +164,32 @@ function publishRelease() {
   step("tag", "git", ["tag", tag]);
   step(`push ${branch}`, "git", ["push", "-q", "origin", branch]);
   step("push tag", "git", ["push", "-q", "origin", tag]);
-  waitForWorkflows();
+  const notes = join(mkdtempSync(join(tmpdir(), "specsfy-release-")), "notes.md");
+  writeFileSync(notes, `${changelogSection()}\n`);
+  step("GitHub Release", "gh", ["release", "create", tag, "--title", tag, "--notes-file", notes, "--verify-tag", ...(prerelease ? ["--prerelease"] : []), ...files]);
   const assets = Number(output("gh", ["release", "view", tag, "--json", "assets", "-q", ".assets|length"]));
-  if (assets !== EXPECTED_ASSETS) {
-    console.error(`GitHub Release ${tag} has ${assets} assets, expected ${EXPECTED_ASSETS}: the npm wrapper was not published.`);
+  if (assets !== files.length) {
+    console.error(`GitHub Release ${tag} has ${assets} assets, expected ${files.length} (the ebook PDF and EPUB).`);
     process.exit(1);
   }
   console.log(`✓ GitHub Release ${tag} with ${assets} assets`);
   if (prerelease) {
-    const marked = output("gh", ["release", "view", tag, "--json", "isPrerelease", "-q", ".isPrerelease"]);
-    console.log(marked === "true" ? `✓ ${tag} is marked as a pre-release` : `! ${tag} is not marked as a pre-release; check the CLI Release workflow`);
-    console.log(`\n✓ Specsfy ${version} published as a pre-release. The npm wrapper, the site and the Hub were skipped.`);
+    console.log(`\n✓ Specsfy ${version} published as a pre-release. The site and the Hub were skipped.`);
     return;
   }
-  step("npm wrapper", "npm", ["publish", "--access", "public"], join(CLI, "npm"));
   console.log(`\n✓ Specsfy ${version} published.${hub ? "" : " Next: the Hub gitlink, version and release (--hub)."}${site ? "" : " The site was not updated (--site)."}`);
 }
 
 /** One-line summary of the changelog section: first sentence of each bullet. */
 function changelogSummary() {
-  const text = readFileSync(join(CLI, "CHANGELOG.md"), "utf8");
-  const section = text.split(`## [${version}]`)[1]?.split(/\n## \[/u)[0] ?? "";
+  const section = changelogSection();
   const bullets = [];
   for (const line of section.split("\n")) {
     if (line.startsWith("- ")) bullets.push(line.slice(2).trim());
     else if (/^\s{2,}\S/u.test(line) && bullets.length) bullets[bullets.length - 1] += ` ${line.trim()}`;
   }
   const first = (bullet) => (bullet.match(/^.*?[.:](?=\s|$)/u)?.[0] ?? bullet).replace(/[.:]$/u, "");
-  return bullets.map(first).join("; ") || "veja o cli/CHANGELOG.md do Specsfy";
+  return bullets.map(first).join("; ") || "veja o CHANGELOG.md do Specsfy";
 }
 
 /** Next free sitespec id of the website (four digits). */
