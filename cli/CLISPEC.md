@@ -17,7 +17,7 @@ lê e altera o estado das specs dentro das regras, roda os gates de
 evidência, banco e testes, e expõe essas operações ao agente pelo MCP e ao
 CI pelo `--json`.
 
-A v2, em desenvolvimento na branch `v2` (specs 0026 a 0042), faz do binário
+A v2, em desenvolvimento na branch `v2` (specs 0026 a 0043), faz do binário
 o sistema especificador de aplicações Laravel (PHP, Go e Rust) com Inertia,
 React e Tailwind. O projeto que declara o fluxo `mockup-first` em
 `.specsfy/project.json` anda pelas fases `mvp`, `specification`, `mockup`,
@@ -26,7 +26,8 @@ falsos antes do servidor, o Storybook aprova os componentes e o `compare`
 confere a aplicação contra o mockup. Cada tarefa ganha status, flag e tempo
 no `spec.json`, cada papel tem um agente em `.specsfy/agents.json`, e o
 `serve` sobe o painel web, a API `/api/v1` e os servidores do projeto.
-Projeto sem `project.json` segue no fluxo `classic`, igual à v1.
+Projeto sem `project.json` segue no fluxo `classic`, igual à v1, e
+`migrate v2` leva um projeto da v1 para a v2 de uma vez (spec 0043).
 
 ## Audiences
 
@@ -125,6 +126,7 @@ Projeto sem `project.json` segue no fluxo `classic`, igual à v1.
 | `trace map` | Chain of links MVP item → backlog → spec → tasks → version, with the loose links. | `--check`, `--project <dir>` | ver `--skill reference` | 10 | n/a |
 | `hermes list` | List the Hermes agents the framework ships, with their purpose, checklist and skills. | `--project <dir>` | ver `--skill reference` | n/a | n/a |
 | `hermes status` | Show the Hermes profiles of the project: installed version, outdated flag, last run of each checklist and open findings. | `--project <dir>` | ver `--skill reference` | n/a | n/a |
+| `migrate v2` | Migrate a v1 project to v2: project.json, agents.json, spec.json of every spec, changelog, versions and the MCP of the four agents. | `--flow <flow>`, `--time-from-git`, `--check`, `--yes`, `--project <dir>` | ver `--skill reference` | 6, 10, 130 | n/a |
 | `hermes install` | Install the Hermes agents of the project as profiles `<project>-<agent>`, after showing the plan. | `--agents <list>`, `--project <dir>` | ver `--skill reference` | 130 | n/a |
 | `hermes update` | Bring the installed Hermes profiles to the framework version, keeping memory and user data. | `--agents <list>`, `--project <dir>` | ver `--skill reference` | 130 | n/a |
 | `hermes remove` | Remove Hermes profiles of the project with hermes profile delete, after confirmation. | `--agents <list>`, `--project <dir>` | ver `--skill reference` | 130 | n/a |
@@ -352,6 +354,7 @@ o cabeçalho mostra também a trilha e a fase do projeto; `0` abre Time e
 | tool | `herdr_layout` | Show the suggested Herdr tabs of the project; --apply opens the missing ones without closing or moving yours. | `read` |
 | tool | `herdr_state` | Read the tabs of the project space from Herdr and record them in .specsfy/run/herdr.json. | `write` |
 | tool | `hermes_status` | Show the Hermes profiles of the project: installed version, outdated flag, last run of each checklist and open findings. | `read` |
+| tool | `migrate_v2` | Migrate a v1 project to v2: project.json, agents.json, spec.json of every spec, changelog, versions and the MCP of the four agents. | `write` |
 | resource | `specsfy://about` | Binary identity and runtime as JSON. | `read` |
 | resource | `specsfy://exit-codes` | Exit-code table as JSON. | `read` |
 | resource | `specsfy://skill` | Full documentation in Markdown. | `read` |
@@ -437,6 +440,7 @@ um repositório público.
 | 0040 | Releases e changelog do projeto | draft |
 | 0041 | Linha do tempo do sistema | draft |
 | 0042 | Agentes Hermes do projeto | draft |
+| 0043 | Migrador da v1 para a v2 | draft |
 
 ## Notes
 

@@ -120,6 +120,7 @@ export const api = {
   findings: (query: RouteQueries["GET /findings"] = {}) => request("GET /findings", { query }),
   patchFinding: (id: string, body: Routes["PATCH /findings/:id"]["body"]) => request("PATCH /findings/:id", { params: { id }, body }),
   hermes: () => request("GET /hermes"),
+  migration: () => request("GET /migration"),
   backendContract: (spec?: string) => request("GET /backend/contract", { query: spec ? { spec } : {} }),
   lastCompare: () => request("GET /compare"),
   compare: (body: Routes["POST /compare"]["body"] = {}) => request("POST /compare", { body }),
@@ -150,6 +151,7 @@ export const keys = {
   servers: ["servers"] as const,
   findings: (query: object = {}) => ["findings", query] as const,
   hermes: ["hermes"] as const,
+  migration: ["migration"] as const,
   backendContract: (spec?: string) => ["backend-contract", spec ?? null] as const,
   compare: ["compare"] as const,
 };

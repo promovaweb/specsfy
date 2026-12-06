@@ -227,6 +227,7 @@ grava apenas quando uma option pede.
 | `herdr_layout` | Padrão de abas do projeto no Herdr, sem abrir nada. | só lê |
 | `herdr_state` | Lê as abas no Herdr e grava `.specsfy/run/herdr.json`. | grava estado local |
 | `hermes_status` | Perfis Hermes do projeto, versão, última execução e achados abertos. | só lê |
+| `migrate_v2` | Plano da migração da v1 para a v2 e, com `yes: true`, a aplicação (spec 0043). Com `check: true`, só lê e devolve `isError` quando há algo a migrar. | altera só com `yes: true` |
 
 As tools `framework_install`, `framework_update`, `skills_list`,
 `skills_detect`, `skills_install`, `skills_remove` e `update_check` pertencem

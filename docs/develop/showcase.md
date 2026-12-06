@@ -78,3 +78,11 @@ npx playwright install chromium
 ```
 
 O script fica em [`cli/scripts/showcase.ts`](../../cli/scripts/showcase.ts).
+
+O showcase também não depende das portas da máquina. Os servidores do
+projeto de demonstração são lidos sem sondar as portas preferidas
+(`withoutPortProbe` em `cli/src/tui/services.ts`), então um processo de
+outro projeto escutando na porta do mockup (47311 no
+`.specsfy/servers.json` do fixture) não troca `○ Mockup stopped` por
+`↗ Mockup external`. Um teste de `cli/tests/tui/v2.test.ts` desenha a aba
+Servers com a porta livre e ocupada e exige o mesmo quadro.

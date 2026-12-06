@@ -38,6 +38,9 @@ import {
   type FindingPatchRequest,
   type FindingsView,
   type HermesView,
+  type MigrationEntry,
+  type MigrationSpecEntry,
+  type MigrationView,
   type CompareLastView,
   type CompareRequest,
   type CompareResultView,
@@ -1330,6 +1333,32 @@ export function createMockServer(options: MockServerOptions = {}) {
   route("GET", "/findings", (_, query) => findingsView(query));
   route("PATCH", "/findings/:id", ({ id }, _, body) => patchFinding(id!, body ?? {}));
   route("GET", "/hermes", () => hermesView());
+
+  /* ------------------------------ migration (0043) ------------------------- */
+
+  /** Plan of `migrate v2 --check`: every file current, unless `state.v1` simulates a v1 project. */
+  const migrationView = (): MigrationView => {
+    const action = state.v1 ? "create" : "current";
+    const files: MigrationEntry[] = [
+      { path: ".specsfy/project.json", action, reason: state.v1 ? "classic flow, origin existing, backend laravel-php" : "already present (mockup-first flow); the flow is kept" },
+      { path: ".specsfy/agents.json", action, reason: state.v1 ? "every role with claude-code, as agents init" : "already present" },
+      { path: ".specsfy/changelog.json", action: "current", reason: "already present" },
+      { path: ".mcp.json", action: "current", reason: "specsfy MCP entry present" },
+    ];
+    const specs: MigrationSpecEntry[] = state.specs.map((spec) => ({
+      path: `specs/${spec.state}/${spec.slug}/spec.json`,
+      action,
+      reason: state.v1 ? `${spec.tasks.length} tasks` : "spec.json complete",
+      spec: spec.id,
+      state: spec.state,
+      tasks: { total: spec.tasks.length, done: spec.tasks.filter((task) => task.status === "done").length },
+      release: spec.release,
+    }));
+    const totals = { create: 0, update: 0, current: 0, skip: 0 };
+    for (const entry of [...files, ...specs]) totals[entry.action] += 1;
+    return { needed: state.v1, flow: state.project.flow, command: "specsfy migrate v2 --check", totals, files, specs, skills: [], warnings: [] };
+  };
+  route("GET", "/migration", () => migrationView());
 
   route("GET", "/servers", () => ({ host: "0.0.0.0", servers: state.servers }));
   route("POST", "/servers/:name/start", ({ name }) => serverAction(name!, "start"));

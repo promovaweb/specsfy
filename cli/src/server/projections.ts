@@ -1,8 +1,8 @@
 /**
  * Projections of the v2 modules that arrived after the first server cut
- * (specs 0033, 0034, 0040 and 0041) into the shapes of `contract.ts`:
+ * (specs 0033, 0034, 0040, 0041 and 0043) into the shapes of `contract.ts`:
  * releases and changelog, timeline with its lanes, trace map, mockup
- * suggestions, mockup routes and the Storybook scan. Like `views.ts`, no
+ * suggestions, mockup routes, the Storybook scan and the migration plan. Like `views.ts`, no
  * business rule lives here: every value comes from `domain/v2/*`, and this
  * file only renames, sums and orders it for the panel.
  */
@@ -16,6 +16,8 @@ import type { LocatedFeedback } from "../domain/v2/feedback.ts";
 import { readRoutes } from "../domain/v2/mockup.ts";
 import { scanStorybook, type ComponentView } from "../domain/v2/storybook.ts";
 import { pathExists } from "../domain/filesystem.ts";
+import { planMigration } from "../domain/v2/migrate-v1.ts";
+import { manifest } from "../app/manifest.ts";
 import {
   CHANGE_TYPES,
   TIMELINE_EVENT_TYPES,
@@ -27,6 +29,7 @@ import {
   type ChangelogItem,
   type Feedback,
   type FeedbackKind,
+  type MigrationView,
   type MockupRoutes,
   type Release,
   type ReleaseView,
@@ -373,4 +376,19 @@ export async function storybookView(root: string): Promise<StorybookView> {
   const totals: Record<ApprovalState, number> = { approved: 0, pending: 0, stale: 0, "missing-story": 0 };
   for (const component of components) totals[component.state] += 1;
   return { components, totals };
+}
+
+/** `GET /migration` (spec 0043): the plan of `migrate v2 --check`, without file contents. */
+export async function migrationView(root: string): Promise<MigrationView> {
+  const plan = await planMigration(root);
+  return {
+    needed: plan.needed,
+    flow: plan.flow,
+    command: `${manifest.bin} migrate v2 --check`,
+    totals: plan.totals,
+    files: [plan.project, plan.agents, plan.changelog, ...plan.mcp].map((entry) => ({ path: entry.path, action: entry.action, reason: entry.reason })),
+    specs: plan.specs.map((spec) => ({ path: spec.path, action: spec.action, reason: spec.reason, spec: spec.spec, state: spec.folder as SpecState, tasks: { total: spec.tasks.total, done: spec.tasks.done }, release: spec.release })),
+    skills: plan.skills.map((entry) => ({ folder: entry.folder, missing: [...entry.missing], command: entry.command })),
+    warnings: plan.warnings,
+  };
 }

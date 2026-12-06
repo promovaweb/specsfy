@@ -118,6 +118,7 @@ specsfy progress --watch
 | `specsfy specs research` | Carrega e confere a pesquisa indexada da spec. O identificador é obrigatório e aceita número, nome da pasta, slug ou caminho. |
 | `specsfy specs change` | Projeta o impacto de uma mudança tardia sem editar a spec. `--base <ref>` escolhe a referência de comparação e `--mode impact\|changelog` escolhe a leitura. `changelog` lista IDs adicionados, removidos e alterados. |
 | `specsfy specs migrate` | Converte os layouts anteriores `specs/<slug>/` e `specs/specs/<slug>/` e alinha o campo `Status`. Quando não há fonte legada, a execução não altera arquivos. |
+| `specsfy migrate v2` | Leva um projeto da versão 1 para a versão 2: mostra o plano arquivo por arquivo e aplica depois da confirmação. `--check` só mostra o plano (sai com 10 enquanto falta migrar), `--yes` confirma sem perguntar, `--time-from-git` sugere o tempo pelos commits e `--flow mockup-first` já liga esse fluxo. Detalhes em [Migração para a versão 2](migration-v2.md). |
 | `specsfy tasks next` | Mostra a próxima tarefa pronta da spec. `--all` lista todas as prontas no modo padrão. `--phase red` seleciona a próxima tarefa de teste TDD antes da aprovação do Plan Gate. |
 | `specsfy tasks check` | Marca ou desmarca o checkbox da tarefa ou de um item do checklist. `--undo` desfaz a marcação. |
 | `specsfy tasks delivery` | Projeta o resumo de entrega sem criar arquivo. Escreve somente em `stdout`. `--format markdown\|json` escolhe o formato. Sem `--preview`, exige Delivery Gate aprovado e nenhuma tarefa aberta. |

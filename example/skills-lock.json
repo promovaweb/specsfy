@@ -64,7 +64,7 @@
     "specsfy-setup": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "585d9da5335891a0c459e81f6eb15b6c047a1f4f34222ce977a7fa2d622d8fc5"
+      "computedHash": "7cc09e31363db3f55d53f25dd0c1620c85ef005a810d4886abeb326b542cfa33"
     },
     "specsfy-specialist-application-security": {
       "source": "../specialists",

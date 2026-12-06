@@ -21,6 +21,9 @@
  * columns a `mockup-first` project gets it as one line of the phase panel,
  * right after "You are here". Projects in
  * the classic flow without tasks in progress keep the Overview as before.
+ *
+ * A v1 project (specs without `spec.json` and no `.specsfy/project.json`)
+ * gets a one-line band on top pointing to `migrate v2 --check` (spec 0043).
  */
 import { BoxRenderable, TextRenderable, type Renderable } from "@opentui/core";
 import { PHASES } from "../../domain/v2/project-file.ts";
@@ -266,6 +269,13 @@ function stepsPanel(renderer: CliRenderer, theme: Theme, overview: ProjectOvervi
   ];
 }
 
+/** Band of a v1 project (spec 0043): how many specs lack spec.json and the command that shows the plan. */
+export function migrationLine(theme: Theme, migration: NonNullable<V2Snapshot["migration"]>, width: number): Segment[] {
+  const command = `${manifest.bin} migrate v2 --check`;
+  const lead = ` ${glyphs.warn} v1 project ${glyphs.bullet} ${migration.specs} spec${migration.specs === 1 ? "" : "s"} without spec.json ${glyphs.bullet} review the migration plan: `;
+  return [[fit(lead, Math.max(0, width - command.length - 1)), theme.warn], [command, theme.textStrong]];
+}
+
 /** Phase track of a `mockup-first` project and the conditions of the next phase. */
 export function phaseRows(renderer: CliRenderer, theme: Theme, v2: V2Snapshot): Renderable[] {
   if (!hasPhase(v2)) return [];
@@ -404,6 +414,9 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
       v2Row.add(phasePanel);
       v2Row.add(activePanel);
       v2Row.add(timelinePanel);
+      // Spec 0043: one line on top while the project is still on v1.
+      const migrationBand = new BoxRenderable(renderer, { flexDirection: "row", height: 1, flexShrink: 0, visible: false });
+      rootBox.add(migrationBand);
       rootBox.add(topRow);
       rootBox.add(v2Row);
       rootBox.add(middleRow);
@@ -445,6 +458,9 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
         for (const box of [states, gates, steps]) box.width = layout.side;
         bottomRow.visible = layout.showBottom;
         const snapshot = state.status === "loading" ? undefined : state.snapshot;
+        const migration = snapshot?.v2?.migration ?? null;
+        migrationBand.visible = Boolean(migration);
+        replaceChildren(migrationBand, migration ? [segments(renderer, migrationLine(theme, migration, renderer.width - 2))] : []);
         drawV2(snapshot?.v2);
         // The v2 row takes the place of the backlog band below 50 lines: the
         // Backlog tab and the Home band keep that information one key away.

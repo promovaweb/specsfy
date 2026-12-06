@@ -458,6 +458,80 @@ ele a operação é cancelada com exit code 130. Os executáveis externos vêm d
 `SPECSFY_HERMES_BIN`, `SPECSFY_HC_BIN` e `SPECSFY_HERDR_BIN`
 ([configuration.md](configuration.md#variáveis-de-ambiente)).
 
+### Migração da v1 para a v2
+
+Quem tem um projeto na v1 leva o projeto inteiro para a v2 com
+`migrate v2` (spec 0043). O command lê o projeto, monta um plano arquivo
+por arquivo, mostra o plano e pede confirmação. Cada linha do plano traz a
+ação (`create`, `update`, `current` ou `skip`) e o motivo.
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `migrate` | Grupo do migrador. Sem subcommand, continua sendo o alias da v1 de `specs migrate`. | `--project <dir>` |
+| `migrate v2` | Mostra o plano da migração e aplica depois da confirmação. | `--flow <classic\|mockup-first>`, `--time-from-git`, `--check`, `--yes`, `--project <dir>` |
+
+O que o migrador grava:
+
+- `.specsfy/project.json`, quando falta, com `origin: "existing"`, a
+  stack detectada pelo código e o fluxo pedido (`classic` por padrão). Um
+  `project.json` presente mantém o fluxo, e um `--flow` diferente é
+  recusado com exit code 2.
+- `.specsfy/agents.json`, quando falta, como o `agents init`.
+- o `spec.json` de cada spec sem ele ou incompleto: status de cada tarefa
+  pelo marcador (`[ ]`, `[x]`, `[~]`, `[!]`), papel deduzido como no
+  `agents resolve`, etapas `specify`, `validate`, `tasks` e
+  `implement` concluídas pela pasta e pelos gates, milestones, itens de
+  backlog e `MVP-NNN` citados, e as tarefas de revisão `R`. Quando o
+  marcador do `spec.md` diverge do `spec.json`, vale o `spec.md` e o
+  caso aparece nos avisos do plano.
+- a importação do `CHANGELOG.md`, igual ao `changelog import`, quando
+  `.specsfy/changelog.json` falta.
+- a versão de cada spec concluída: a menor tag SemVer com o prefixo
+  `release.tagPrefix` que contém o commit que moveu a spec para
+  `specs/completed/`. Sem essa tag, a spec fica sem versão.
+- a entrada `specsfy` do MCP nos arquivos dos quatro agentes.
+
+Com `--time-from-git`, cada tarefa concluída sem tempo ganha no máximo uma
+entrada `source: "suggested"`. A tarefa citada junto com a spec em dois ou
+mais commits (`0006 ... T003`) fica com a janela desses commits. As outras
+dividem, em partes iguais e seguidas e na ordem do ID, o maior trecho da
+janela dos commits que tocaram só a pasta dessa spec que nenhuma dessas
+janelas cobre, então as entradas não se sobrepõem. Commit que mexeu em
+várias specs de uma vez (importação, movimentação em lote) fica fora. Toda
+janela é limitada por `time.maxEntryHours`. O agente vem do autor do commit
+e fica `human` quando não é um agente conhecido. Sem a option, nenhum tempo
+é criado.
+
+Com `--flow mockup-first` num projeto sem `project.json`, a fase é
+calculada: `delivered` com todas as specs concluídas, `mockup` quando
+alguma spec passou o Definition Gate e `specification` nos demais casos,
+com a transição no `history` (`reason: "migrate v2"`). As specs abertas
+ganham o bloco `#### Fases do fluxo mockup-first` abaixo de
+`### 14. Tarefas` e `phases` no `spec.json`; essa é a única escrita no
+`spec.md`, e só nesse fluxo. A etapa de MVP fica `skipped` quando não
+existe `MVP.md`.
+
+O plano também lista as skills do framework que faltam em
+`.agents/skills/` e `.claude/skills/`, com o command que resolve
+(`update`); o migrador não instala skills. Nada é apagado. Uma falha no
+meio restaura todos os arquivos que a execução gravou, com a mesma reversão
+do instalador. O command roda quantas vezes a pessoa quiser: num projeto
+migrado, o plano só tem `current` e nada é gravado.
+
+`--check` só mostra o plano e sai com 10 quando há algo a criar ou
+atualizar, e com 0 quando o projeto já está migrado. Sem terminal
+interativo, passe `--yes`; sem ele a operação é cancelada com exit code
+130. Pasta sem `specs/` nem `.specsfy/` sai com 6. Em `--json`, `data`
+traz `project`, `agents`, `specs`, `changelog`, `releases`, `mcp`,
+`skills`, `warnings`, `totals` e `needed`; depois de aplicar, também
+`applied`, `written` e `remaining`.
+
+```bash
+{{bin}} migrate v2 --check
+{{bin}} migrate v2 --yes
+{{bin}} migrate v2 --flow mockup-first --time-from-git --yes
+```
+
 ### Gates
 
 Cada gate sai com 0 quando aprova e com 10 quando encontra problemas. O
@@ -623,6 +697,8 @@ devolve `in_sync`, `updated` e o `plan`, com `install`, `update`, `rename`,
 `retire`, `files`, `current` e `kept` (skills com alteração local, mantidas
 sem `--force`). `--check` não escreve nada e sai com 10 quando há diferença.
 Projeto sem o framework não é alterado. `install` aceita o mesmo `--latest`.
+`update` não migra o projeto: num projeto da v1 ele avisa em stderr e em
+`data.migration` que o plano está em `migrate v2 --check`.
 
 Este grupo pertence às specs 0002 (instalação e skills) e 0011 (upgrade do
 binário). Quando uma versão ainda não trouxer um dos commands, o `--help`
@@ -673,7 +749,9 @@ skill ou sobra nome renomeado ou aposentado. Quando `claude-code` está em
 `skills.agents`, o check `claude-skills` avisa quantas skills do lock não têm
 a cópia igual em `.claude/skills/`; com `antigravity-cli`, o check
 `agy-mcp` fica `ok` quando o arquivo global do `agy` já tem a entrada
-`specsfy` e avisa com o trecho para colar nos outros casos.
+`specsfy` e avisa com o trecho para colar nos outros casos. O check
+`migration` avisa quando o projeto tem specs sem `spec.json` e não tem
+`.specsfy/project.json`, com o command `migrate v2 --check`.
 
 `{{bin}} completion <shell>` imprime o script em stdout. O argument `shell`
 aceita `bash`, `zsh` ou `fish`; subcommands, options locais e globais e

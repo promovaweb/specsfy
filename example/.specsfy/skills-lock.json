@@ -64,8 +64,8 @@
     "specsfy-setup": {
       "source": "base",
       "installed_at": "2026-07-27T16:06:43.315970+00:00",
-      "content_sha256": "0268442c49be423f4e66665174928c4295007fcf90eccfd64689c4e417a3f3cc",
-      "updated_at": "2026-12-06T12:40:57.383Z"
+      "content_sha256": "ab499e876545889b09bf1a31566092c38fff25d973681bc07dbc51f01086821a",
+      "updated_at": "2026-12-06T14:33:15.741Z"
     },
     "specsfy-documentator": {
       "source": "base",

@@ -9,6 +9,7 @@
  * With the framework installed it also compares the Claude Code copies in
  * `.claude/skills/` with `.agents/skills/` and gives the agy MCP advice.
  */
+import { migrationNotice } from "../../domain/v2/migrate-v1.ts";
 import { statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { manifest } from "../../app/manifest.ts";
@@ -141,6 +142,9 @@ export async function collectProjectChecks(project: string, options: ProjectChec
   } catch {
     add("lock", "warn", `${LOCK_FILENAME} not found; run "${manifest.bin} install"`);
   }
+  // Spec 0043: a v1 project (specs without spec.json, no project.json) is pointed to the migrator.
+  const migration = await migrationNotice(project).catch(() => null);
+  add("migration", migration ? "warn" : "ok", migration ? migration.message : "no v1 data to migrate");
   const token = await resolveGithubToken();
   add("github-token", token ? "ok" : "warn", token ? `found (${token.source})` : `none; catalog requests are anonymous. Save one with "${manifest.bin} credentials set github.token"`);
   let enabled = options.updateCheck;
@@ -159,7 +163,7 @@ export async function collectProjectChecks(project: string, options: ProjectChec
 export const doctorCommand: Command = {
   name: "doctor",
   description: "Check runtime, terminal, settings, key source and vault readability without changing files; --project adds the project checks.",
-  options: [{ ...projectOption, description: "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, the Claude Code copies, the agy MCP advice, GitHub token and the daily release check." }],
+  options: [{ ...projectOption, description: "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, the Claude Code copies, the agy MCP advice, the v1 migration notice, GitHub token and the daily release check." }],
   exitCodes: [ExitCode.CONFIG, ExitCode.NOT_FOUND],
   run: async (ctx) => {
     const data = collectDoctorChecks();

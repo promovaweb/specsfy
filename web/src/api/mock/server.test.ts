@@ -11,7 +11,7 @@ const ok = <T,>(response: { status: number; body: unknown }) => {
 describe("mock server", () => {
   it("serves every GET route of the contract with an envelope", () => {
     const server = make();
-    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers", "/findings", "/hermes", "/backend/contract", "/compare"]) {
+    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers", "/findings", "/hermes", "/backend/contract", "/compare", "/migration"]) {
       const response = server.handle("GET", `/api/v1${path}`);
       expect(response.status, path).toBe(200);
       expect((response.body as { ok: boolean }).ok, path).toBe(true);
@@ -99,6 +99,21 @@ describe("mock server", () => {
     expect(sheet.groups.length).toBeGreaterThan(3);
     const gaps = ok<Array<{ spec: string; task: string }>>(server.handle("GET", "/api/v1/time/gaps"));
     expect(gaps.map((gap) => `${gap.spec} ${gap.task}`)).toEqual(expect.arrayContaining(["0003 T004", "0005 T002"]));
+  });
+});
+
+describe("mock server: migration (spec 0043)", () => {
+  it("reports a migrated project, and the files migrate v2 would write in a v1 project", () => {
+    const server = make();
+    const migrated = ok<{ needed: boolean; totals: Record<string, number>; command: string }>(server.handle("GET", "/api/v1/migration"));
+    expect(migrated.needed).toBe(false);
+    expect(migrated.totals.create).toBe(0);
+    server.state.v1 = true;
+    const v1 = ok<{ needed: boolean; totals: Record<string, number>; command: string; specs: Array<{ action: string }> }>(server.handle("GET", "/api/v1/migration"));
+    expect(v1.needed).toBe(true);
+    expect(v1.command).toBe("specsfy migrate v2 --check");
+    expect(v1.specs.every((spec) => spec.action === "create")).toBe(true);
+    expect(v1.totals.create).toBeGreaterThan(0);
   });
 });
 

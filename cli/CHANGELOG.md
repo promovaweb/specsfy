@@ -109,6 +109,20 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   vira captura em `specs/inbox/` ou comentário na spec. `herdr layout|sync|show`
   sugerem e registram as abas do projeto no Herdr em `.specsfy/run/herdr.json`.
   Detalhes em `docs/hermes.md`.
+- Migrador da v1 para a v2 (spec 0043): command `migrate v2` e tool
+  `migrate_v2`. Mostra o plano arquivo por arquivo e, com confirmação ou
+  `--yes`, grava `.specsfy/project.json`, `.specsfy/agents.json`, o
+  `spec.json` de cada spec (status pelo marcador, etapas pela pasta e pelos
+  gates, papel, milestones, backlog, MVP e revisões), o changelog importado,
+  a versão de cada spec concluída pela tag Git e o MCP dos quatro agentes.
+  `--time-from-git` sugere o tempo das tarefas concluídas pelos commits;
+  `--flow mockup-first` calcula a fase e põe o bloco de fases nas specs
+  abertas. `--check` sai com 10 enquanto falta migrar. Uma falha desfaz o
+  que foi gravado, e a segunda execução não muda nada. `doctor --project`
+  ganha o check `migration`, o `update` avisa, a rota `GET /migration`
+  alimenta o aviso da Visão geral do painel e a Overview da TUI mostra uma
+  faixa no topo. Sem subcommand, `migrate` segue como alias de
+  `specs migrate`.
 - MCP gravado nos quatro agentes (spec 0026): `install` e `update` gravam o
   servidor `specsfy mcp` em `.mcp.json`, `.codex/config.toml`,
   `opencode.json` e `.agents/plugins/specsfy/mcp_config.json`, sem apagar os
@@ -143,6 +157,10 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
 
 ### Alterado
 
+- O showcase da TUI lê os servidores sem sondar as portas da máquina
+  (`withoutPortProbe`): um processo escutando na porta do mockup do fixture
+  não muda mais o quadro da aba Servers. `serversStatus` aceita
+  `{ probe: false }`.
 - `tasks check` passa a atualizar o `spec.json` quando ele existe, e o
   resumo de progresso ganha os totais `task_status` e `review` (spec 0027).
 - `tasks delivery` sai com 10 quando a spec tem tarefa de revisão `R`

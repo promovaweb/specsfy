@@ -16,6 +16,7 @@
  * v2 files so the project store reloads when one of them changes, also when
  * another terminal or the web panel wrote it.
  */
+import { migrationNotice } from "../domain/v2/migrate-v1.ts";
 import { stat } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { scanSpecs } from "../domain/progress.ts";
@@ -92,6 +93,8 @@ export interface V2Snapshot {
   storybook: { approved: number; pending: number; stale: number; missing: number; total: number } | null;
   /** Timeline digest, or `null` in a project without `.specsfy/project.json` (classic flow). */
   timeline: TimelineDigest | null;
+  /** Notice of a v1 project to migrate (spec 0043), or `null`. */
+  migration: { specs: number; message: string } | null;
 }
 
 /** Snapshot of a project with no v2 data. */
@@ -106,6 +109,7 @@ export function emptyV2(): V2Snapshot {
     feedback: { open: 0, planned: 0 },
     storybook: null,
     timeline: null,
+    migration: null,
   };
 }
 
@@ -136,11 +140,12 @@ async function safe<T>(read: () => Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-/** Builds the v2 snapshot of a project. Reads only. */
-export async function loadV2(root: string, now: number = Date.now()): Promise<V2Snapshot> {
+/** Builds the v2 snapshot of a project. Reads only; `probePorts: false` skips the port probe of the servers (showcase). */
+export async function loadV2(root: string, now: number = Date.now(), options: { probePorts?: boolean } = {}): Promise<V2Snapshot> {
   const out = emptyV2();
   const project = await safe(() => showProject(root), null);
   out.project = project?.exists ? project : null;
+  out.migration = await safe(() => migrationNotice(root), null);
   if (out.project) out.timeline = await safe(async () => timelineDigest(await buildTimeline(root, {}, undefined, { git: false })), null);
 
   for (const spec of await safe(() => scanSpecs(root), [])) {
@@ -204,7 +209,7 @@ export async function loadV2(root: string, now: number = Date.now()): Promise<V2
       overrides: agents.overrides.length,
     };
   }
-  out.servers = await safe(async () => (await serversStatus(root)).servers, null);
+  out.servers = await safe(async () => (await serversStatus(root, undefined, { probe: options.probePorts !== false })).servers, null);
   const feedback = await safe(() => feedbackItems(root), []);
   out.feedback = { open: feedback.filter((item) => item.status === "open").length, planned: feedback.filter((item) => item.status === "planned").length };
   if (hasStorybook(root)) {

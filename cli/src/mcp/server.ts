@@ -26,6 +26,7 @@ import { registerProjectDocsTools } from "./tools/project-docs.ts";
 import { registerFrameworkTools } from "./tools/framework.ts";
 import { specialistSuggestDef } from "../cli/commands/specialists.ts";
 import { registerCommandTools } from "../engine/script-command.ts";
+import { registerMigrateTools } from "./tools/migrate.ts";
 import { registerV2Tools } from "./tools/v2.ts";
 import { registerV2Resources } from "./resources/v2.ts";
 import { registerReleaseTools } from "./tools/releases.ts";
@@ -84,6 +85,7 @@ function registerAll(r: Registrar): void {
   registerMockupTools(r);
   registerBackendTools(r);
   registerHermesTools(r);
+  registerMigrateTools(r);
   registerResources(r);
   registerV2Resources(r);
   registerPrompts(r);

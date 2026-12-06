@@ -136,14 +136,32 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
 
 1. Rode `specsfy project show --project <raiz>` (tool `project_show`).
    Quando `.specsfy/project.json` já existe, preserve fluxo, fase e stack e
-   siga para o passo 4.
-2. Sem o arquivo, pergunte, pelo `Contrato de perguntas numeradas`, se o
+   siga para o passo 5.
+2. Sem o arquivo e com specs em `specs/<estado>/<NNNN>-<slug>/` sem
+   `spec.json`, o projeto está na v1. Leve-o para a v2 pelo migrador, no
+   lugar do `specsfy project init`:
+
+   ```bash
+   specsfy migrate v2 --check --project <raiz>
+   specsfy migrate v2 --yes --project <raiz>
+   ```
+
+   Pelo MCP, use a tool `migrate_v2` com `check: true` para ver o plano e
+   com `yes: true` para aplicar. Mostre o plano à pessoa e pergunte, pelo
+   `Contrato de perguntas numeradas`, se aplica agora no fluxo `classic`,
+   no `mockup-first` (`--flow mockup-first`) ou se quer o tempo sugerido
+   pelo Git (`--time-from-git`). O migrador cria `project.json`,
+   `agents.json` e o `spec.json` de cada spec, importa o `CHANGELOG.md`
+   e grava o MCP dos quatro agentes, sem apagar nada e sem reescrever o
+   `spec.md`. Ele não instala skills: quando o plano listar skills
+   ausentes, rode `specsfy update`. Depois de aplicar,
+   `specsfy migrate v2 --check` sai com 0; siga para o passo 5.
+3. Sem o arquivo e sem specs da v1, pergunte, pelo `Contrato de perguntas numeradas`, se o
    sistema começa do zero ou já tem código, e se a pessoa quer o fluxo
    `mockup-first` (MVP, especificação, mockup navegável, servidor e
    entrega) ou prefere seguir no fluxo `classic`. Pule a pergunta cuja
    resposta já está em `.specsfy/USER-PROFILE.md` ou na conversa.
-   Projeto com specs da v1 e sem pedido de mudança fica no `classic`.
-3. Grave a resposta:
+4. Grave a resposta:
 
    ```bash
    specsfy project init --flow mockup-first --origin new --project <raiz>
@@ -155,7 +173,7 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
    `--backend laravel-php|laravel-go|laravel-rust` quando o stack
    detectado for Laravel. A pessoa que dispensa a conversa do MVP recebe
    `--mvp skipped`, e o projeto começa na fase `specification`.
-4. Rode `specsfy agents show --project <raiz>` (tool `agents_show`). Sem
+5. Rode `specsfy agents show --project <raiz>` (tool `agents_show`). Sem
    `.specsfy/agents.json`, crie o arquivo com todos os papéis no agente em
    execução: `specsfy agents init --project <raiz>`. Quando a pessoa
    quiser outro agente num papel, use
@@ -163,7 +181,7 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
    papéis são `orchestrator`, `specification`, `code`, `interface`,
    `documentation`, `tests` e `review`, e os agentes `claude-code`,
    `codex`, `antigravity-cli` e `opencode`.
-5. Registre a resposta da origem e do fluxo em `.specsfy/USER-PROFILE.md`.
+6. Registre a resposta da origem e do fluxo em `.specsfy/USER-PROFILE.md`.
    Não edite `project.json` nem `agents.json` à mão.
 
 ## Pronto quando

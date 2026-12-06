@@ -56,3 +56,10 @@ test('specsfy-06-implement chama specsfy-changelog no fim da entrega (0040)', ()
   assert.ok(skill.includes('`specsfy-changelog` no modo `registrar`'));
   assert.ok(existsSync(join(ROOT, 'skills', 'specsfy-changelog', 'SKILL.md')));
 });
+
+test('specsfy-setup leva projeto da v1 para o migrador, com o plano antes de aplicar (0043)', () => {
+  includes('specsfy-setup', ['specsfy migrate v2 --check --project <raiz>', 'specsfy migrate v2 --yes --project <raiz>', 'migrate_v2', 'no\n   lugar do `specsfy project init`', 'Ele não instala skills', '`specsfy update`']);
+  const reference = read('skills/specsfy-setup/references/setup.md');
+  assert.ok(reference.indexOf('specsfy migrate v2 --check') < reference.indexOf('specsfy migrate v2 --yes'), 'o plano vem antes de aplicar');
+  assert.ok(reference.indexOf('specsfy migrate v2 --yes') < reference.indexOf('specsfy project init --flow'), 'a migração vem antes do project init');
+});

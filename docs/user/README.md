@@ -141,7 +141,7 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina:
   exemplos do CLI.
 - [Jornada mockup-first](v2-journey.md): as fases do fluxo da versão 2, do
   MVP à entrega.
-- [Migração para a versão 2](migration-v2.md): o que muda para quem vem da
+- [Migração para a versão 2](migration-v2.md): o command `specsfy migrate v2`, o que muda para quem vem da
   versão 1 e como adotar o status, o tempo e o fluxo `mockup-first`.
 - [Painel web](panel.md): o projeto no navegador com `specsfy serve`.
 - [Folha de ponto](timesheet.md): o tempo de cada tarefa, etapa e agente.

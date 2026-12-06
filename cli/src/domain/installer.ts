@@ -1145,8 +1145,8 @@ function stringValue(value: unknown): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
-/** Restores the managed targets when the delegated process fails or diverges. */
-async function withInstallationRollback<T>(paths: string[], operation: () => Promise<T>): Promise<T> {
+/** Restores the managed targets when the operation fails; also used by `migrate v2` (spec 0043). */
+export async function withInstallationRollback<T>(paths: string[], operation: () => Promise<T>): Promise<T> {
   const backup = await mkdtemp(join(tmpdir(), "specsfy-install-rollback-"));
   const snapshots: Array<{ target: string; backup: string; existed: boolean }> = [];
   let retainBackup = false;

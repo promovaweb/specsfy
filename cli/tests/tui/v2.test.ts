@@ -348,3 +348,64 @@ describe("writes", () => {
     }
   });
 });
+
+describe("showcase without port probe (spec 0043, extra item)", () => {
+  test("the Servers frame is the same with the mockup port taken or free", async () => {
+    const { serversStatus } = await import("../../src/server/processes.ts");
+    const { withoutPortProbe } = await import("../../src/tui/services.ts");
+    const project = showcaseCopy();
+    const probe = Bun.listen({ hostname: "0.0.0.0", port: 0, socket: { data() {} } });
+    const port = probe.port;
+    probe.stop(true);
+    const file = join(project.path, ".specsfy/servers.json");
+    const servers = JSON.parse(readFileSync(file, "utf8"));
+    servers.servers.mockup.port = port;
+    writeFileSync(file, JSON.stringify(servers, null, 2));
+    const frame = async () => {
+      const tui = await mount({ project: project.path, initialTab: "servers", width: 140, height: 40, services: withoutPortProbe(fakeServices()) });
+      try {
+        return await tui.waitFor(/mockup → backend[^]*Mockup suggestions[^]*Mockup\s+stopped\s+:\d+/u);
+      } finally {
+        await tui.close();
+      }
+    };
+    let busy: { stop: (closeActiveConnections?: boolean) => void } | undefined;
+    try {
+      const free = await frame();
+      busy = Bun.listen({ hostname: "0.0.0.0", port, socket: { data() {} } });
+      expect((await serversStatus(project.path)).servers.find((item) => item.name === "mockup")!.state).toBe("external");
+      expect((await serversStatus(project.path, undefined, { probe: false })).servers.find((item) => item.name === "mockup")!.state).toBe("stopped");
+      const taken = await frame();
+      expect(taken).toBe(free);
+      expect(taken).not.toMatch(/Mockup\s+external/u);
+    } finally {
+      busy?.stop(true);
+      project.cleanup();
+    }
+  });
+});
+
+describe("migration notice on the Overview (spec 0043)", () => {
+  test("a v1 project shows the band with migrate v2 --check; a migrated one does not", async () => {
+    const path = mkdtempSync(join(tmpdir(), "specsfy-tui-v1-"));
+    const { mkdirSync } = await import("node:fs");
+    mkdirSync(join(path, "specs", "draft", "0001-pedidos"), { recursive: true });
+    writeFileSync(join(path, "specs", "draft", "0001-pedidos", "spec.md"), "# 0001 Pedidos\n\n| Campo | Valor |\n| --- | --- |\n| Status | Draft |\n\n### 14. Tarefas\n\n- [ ] T001 [CODE] Criar — Depends: none\n");
+    try {
+      const v2 = await loadV2(path, Date.now(), { probePorts: false });
+      expect(v2.migration?.specs).toBe(1);
+      const tui = await mount({ project: path, initialTab: "overview", width: 140, height: 40 });
+      try {
+        const frame = await tui.waitFor("migrate v2 --check");
+        expect(frame).toContain("! v1 project • 1 spec without spec.json");
+      } finally {
+        await tui.close();
+      }
+      mkdirSync(join(path, ".specsfy"), { recursive: true });
+      writeFileSync(join(path, ".specsfy", "project.json"), JSON.stringify({ schema: "specsfy.project/1", flow: "classic" }));
+      expect((await loadV2(path, Date.now(), { probePorts: false })).migration).toBeNull();
+    } finally {
+      rmSync(path, { recursive: true, force: true });
+    }
+  });
+});

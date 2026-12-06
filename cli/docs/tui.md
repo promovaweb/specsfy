@@ -192,6 +192,12 @@ Abaixo de 170 colunas, com a fase visível, o resumo vira uma linha dentro de
 `◉ v1.0.0  ✓8 done  …4 now  ○7 ahead`. Projeto `classic` sem os arquivos da
 v2 não mostra a linha do tempo.
 
+Projeto da v1, com specs sem `spec.json` e sem `.specsfy/project.json`,
+ganha uma faixa de uma linha no topo da Overview, na cor de aviso:
+`! v1 project • N specs without spec.json • review the migration plan:
+{{bin}} migrate v2 --check` (spec 0043). A TUI não migra o projeto; a
+faixa some quando o `project.json` existe.
+
 ## Gráficos e medidores
 
 | Componente | Uso |

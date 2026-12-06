@@ -197,7 +197,7 @@ export function panelCommand(root: string, port: number, host: string): string[]
 }
 
 /** Status of one server, combining preference, runtime state and liveness. */
-async function statusOf(root: string, file: ServersFile, run: RunFile, name: ServerName, host: string): Promise<ServerStatus> {
+async function statusOf(root: string, file: ServersFile, run: RunFile, name: ServerName, host: string, probe = true): Promise<ServerStatus> {
   const pref = preference(file, name);
   const entry = run.servers[name];
   const alive = entry?.pid ? isAlive(entry.pid) : false;
@@ -211,7 +211,7 @@ async function statusOf(root: string, file: ServersFile, run: RunFile, name: Ser
   if (name === "app" && typeof pref.url === "string" && pref.url.trim()) {
     return { name, preferredPort: pref.port, port: null, pid: null, state: "external", startedAt: null, urls: [pref.url.trim()], command: command ?? null, managed: false, message: "Application served outside Specsfy (servers.json app.url)." };
   }
-  const busy = !(await isPortFree(pref.port, host === "::" ? "::" : "0.0.0.0"));
+  const busy = probe && !(await isPortFree(pref.port, host === "::" ? "::" : "0.0.0.0"));
   const crashed = entry?.pid && !alive && (entry.state === "running" || entry.state === "starting");
   return {
     name, preferredPort: pref.port, port: busy ? pref.port : null, pid: null,
@@ -221,13 +221,23 @@ async function statusOf(root: string, file: ServersFile, run: RunFile, name: Ser
   };
 }
 
+/** Options of `serversStatus`. */
+export interface ServersStatusOptions {
+  /**
+   * `false` skips the probe of the preferred ports, so a port taken by
+   * another process of the machine never reads as `external`. The
+   * showcase uses it to draw the same frames on any machine.
+   */
+  probe?: boolean;
+}
+
 /** `GET /servers` and `servers list`: every server with port, PID, state and addresses. */
-export async function serversStatus(root: string, hostOption?: unknown): Promise<ServersView> {
+export async function serversStatus(root: string, hostOption?: unknown, options: ServersStatusOptions = {}): Promise<ServersView> {
   const file = (await readServersFile(root)).data;
   const run = (await readRunFile(root)).data;
   const host = serveHost(file, hostOption);
   const servers: ServerStatus[] = [];
-  for (const name of SERVER_NAMES) servers.push(await statusOf(root, file, run, name, host));
+  for (const name of SERVER_NAMES) servers.push(await statusOf(root, file, run, name, host, options.probe !== false));
   return { host, servers };
 }
 

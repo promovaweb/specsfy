@@ -58,3 +58,8 @@ na branch `v2` e a versão estável sincronizada com ebook, site e Hub.
 ## Notes
 
 - 2026-12-06: mesmo padrão de pré-release do SetupVibe 2 na branch `v2`.
+- 2026-12-06: decisão do Luiz para o beta: enquanto a v2 estiver em
+  pré-release, o binário dela se instala com o nome `specsfy2`, ao lado do
+  `specsfy` da v1, que não é sobrescrito. O nome volta a ser `specsfy` na
+  versão estável. Os arquivos de MCP de projeto em teste do beta chamam
+  `specsfy2 mcp`.

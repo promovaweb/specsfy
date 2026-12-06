@@ -21,6 +21,9 @@
  * The check runs in `bun run validate`, so any TUI change that alters a
  * screen asks for `bun run showcase`. Version, platform and runtime are
  * masked in the comparison, so a release alone does not fail the check.
+ * The servers are read without probing the ports (`withoutPortProbe`), so a
+ * process of the machine listening on a port of the fixture does not change
+ * the Servers frame.
  * Absolute paths are replaced by `~/projects/example` before saving, so the
  * images never show the machine of whoever ran the script. The specialist
  * catalog comes from `../specialists/catalog.json`, without network.
@@ -36,7 +39,7 @@ import { HOME_VARIABLE } from "../src/config/paths.ts";
 import { Catalog } from "../src/domain/catalog.ts";
 import { mountTui } from "../src/tui/index.ts";
 import { SCREEN_IDS } from "../src/tui/screens/index.ts";
-import { defaultServices } from "../src/tui/services.ts";
+import { defaultServices, withoutPortProbe } from "../src/tui/services.ts";
 import { themes, type Theme } from "../src/tui/theme.ts";
 
 const CLI = resolve(import.meta.dir, "..");
@@ -146,11 +149,13 @@ function frameHtml(frame: CapturedFrame, background: string): string {
 /** Mounts the TUI, presses the keys and returns the text and HTML frames. */
 async function capture(shot: Shot, theme: Theme, catalog: Catalog): Promise<{ text: string; html: string }> {
   const setup = await createTestRenderer({ width: WIDTH, height: HEIGHT });
-  const services = {
+  // The servers are read without probing the ports: a process of the machine
+  // listening on a port of the fixture must not change the frames.
+  const services = withoutPortProbe({
     ...defaultServices(),
     loadCatalog: async () => catalog,
     runTests: async () => { throw new Error("tests are not run in the showcase"); },
-  };
+  });
   const closed = mountTui(setup.renderer, { project: EXAMPLE, initialTab: shot.tab, services }, theme);
   // The store reads the project and the catalog asynchronously; wait until
   // the frame stops changing.

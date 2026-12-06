@@ -295,6 +295,20 @@ export function defaultServices(): TuiServices {
   };
 }
 
+/**
+ * Services that read the servers without probing the ports of the machine:
+ * a port taken by another process never turns a stopped server into
+ * `external`. The showcase and the frame tests use it, so the frames are
+ * the same on any machine.
+ */
+export function withoutPortProbe(services: TuiServices): TuiServices {
+  return {
+    ...services,
+    v2: (project) => loadV2(project, Date.now(), { probePorts: false }),
+    servers: async (project) => (await serversStatus(project, undefined, { probe: false })).servers,
+  };
+}
+
 /** Absolute path of a project-relative file. */
 export function projectFile(project: string, relativePath: string): string {
   return join(project, relativePath);

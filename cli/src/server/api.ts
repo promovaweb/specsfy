@@ -9,6 +9,7 @@ import { commentsRoutes } from "./routes/comments.ts";
 import { filesRoutes } from "./routes/files.ts";
 import { findingsRoutes } from "./routes/findings.ts";
 import { listsRoutes } from "./routes/lists.ts";
+import { migrationRoutes } from "./routes/migration.ts";
 import { mockupRoutes } from "./routes/mockup.ts";
 import { pendingRoutes } from "./routes/pending.ts";
 import { projectRoutes } from "./routes/project.ts";
@@ -34,6 +35,7 @@ export const apiRoutes: readonly Route[] = [
   ...mockupRoutes,
   ...backendRoutes,
   ...findingsRoutes,
+  ...migrationRoutes,
   eventsRoute,
   ...pendingRoutes,
 ];

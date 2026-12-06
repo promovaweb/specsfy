@@ -45,16 +45,18 @@ import { findingsCommands } from "./commands/findings.ts";
 import { herdrCommands } from "./commands/herdr.ts";
 import { hermesCommands } from "./commands/hermes.ts";
 import { backendCommands, compareCommand } from "./commands/compare.ts";
+import { migrateGroup } from "./commands/migrate.ts";
 import type { Command } from "./registry.ts";
 
 /**
  * Hidden top-level aliases for the commands the previous CLI exposed at the
- * root (`specsfy transition`, `effort`, `migrate`), so existing scripts keep
- * working. Help and OpenCLI show only the `specs` form.
+ * root (`specsfy transition`, `effort`), so existing scripts keep working.
+ * Help and OpenCLI show only the `specs` form. `migrate` became the group of
+ * `migrate v2` (spec 0043) and still runs `specs migrate` without a subcommand.
  */
 function legacyAliases(): Command[] {
   return specsWriteCommands
-    .filter((command) => ["transition", "effort", "migrate"].includes(command.name))
+    .filter((command) => ["transition", "effort"].includes(command.name))
     .map((command) => ({ ...command, hidden: true }));
 }
 
@@ -89,6 +91,7 @@ export const root: Command = {
     serveCommand,
     ...group("servers", "Project servers (panel, mockup, storybook, app): list, start, stop, restart, logs.", serversCommands),
     ...legacyAliases(),
+    migrateGroup(specsWriteCommands.find((command) => command.name === "migrate")!),
     ...group("mockup", "Mockup of the application: kit, routes, validation and approval (spec 0033).", mockupCommands),
     ...group("feedback", "Suggestions collected by the mockup bar, with review tasks R in the spec.", feedbackCommands),
     ...group("storybook", "Storybook of the components: setup, scan, scaffold and approval (spec 0034).", storybookCommands),

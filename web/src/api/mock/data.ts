@@ -112,6 +112,8 @@ export interface MockState {
   /** Hermes agents installed in the sample project and their findings (spec 0042). */
   hermes: { project: string; frameworkVersion: string; hermesVersion: string | null; installed: Record<string, string> };
   findings: { runs: FindingRun[]; items: Finding[] };
+  /** `true` simulates a v1 project: `GET /migration` then reports what migrate v2 would write (spec 0043). */
+  v1: boolean;
   /** Server contract of each mockup route (spec 0035). */
   contracts: RouteContract[];
   /** Props the sample application returns per route; `null` for a route behind a login. */
@@ -689,6 +691,7 @@ export function createState(now: number = Date.now()): MockState {
     feedback, comments, storybook, servers, changelog, routes, files, counter: 0,
     hermes: { project: "agenda-clara", frameworkVersion: "0.42.2", hermesVersion: "0.23.6", installed: { coder: "0.42.2", specs: "0.42.2", dados: "0.41.0", interface: "0.42.2", seguranca: "0.42.2" } },
     findings: { runs: findingRuns, items: findingItems },
+    v1: false,
   };
 
   function sb(file: string, name: string, stories: string[], state: StorybookComponent["state"], spec: string | null, approvedAt: number | null): StorybookComponent {

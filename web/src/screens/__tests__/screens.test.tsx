@@ -21,6 +21,17 @@ describe("Visão geral", () => {
     expect(await screen.findByText("Em desenvolvimento agora")).toBeInTheDocument();
     expect(await screen.findByText("Nenhuma sugestão aberta ou planejada")).toBeInTheDocument();
     expect(screen.queryByText(/mockup suggestion open or planned/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/ainda está na versão 1/)).not.toBeInTheDocument();
+  });
+
+  it("shows the migration notice with the command of a v1 project (spec 0043)", async () => {
+    const server = createMockServer({ now: () => NOW });
+    server.state.v1 = true;
+    renderRoute("/", server);
+    const notice = await screen.findByRole("status", { name: "Migração para a versão 2" });
+    expect(within(notice).getByText("Este projeto ainda está na versão 1 do Specsfy")).toBeInTheDocument();
+    expect(within(notice).getByText("specsfy migrate v2 --check")).toBeInTheDocument();
+    expect(within(notice).getByText(/a criar/)).toBeInTheDocument();
   });
 });
 

@@ -50,6 +50,7 @@ src/
       mockup.ts           mockup/routes.json, kit do servidor, gate, aprovação e comandos do supervisor (spec 0033)
       feedback.ts         sugestões do mockup em feedback.json, com a tarefa R (spec 0033)
       storybook.ts        varredura, stories mínimas, hash e aprovação dos componentes (spec 0034)
+      migrate-v1.ts       plano e aplicação do migrador da v1 para a v2, com a reversão do instalador (spec 0043)
       mockup-kit/         modelos .tpl do servidor do mockup, da barra e do Storybook, importados como texto
   engine/
     script-command.ts     ScriptCommandDef, toCommand e registerScriptTools

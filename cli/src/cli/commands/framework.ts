@@ -14,6 +14,7 @@
  * The functions exported here are the single implementation: the MCP tools
  * in `src/mcp/tools/framework.ts` call them with the same arguments.
  */
+import { migrationNotice } from "../../domain/v2/migrate-v1.ts";
 import { existsSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { manifest } from "../../app/manifest.ts";
@@ -292,7 +293,10 @@ const updateRun = async (ctx: Context) => {
   const hermes = await hermesOutdatedWarning(frameworkProject(ctx.options.project)).catch(() => null);
   if (hermes) ctx.stderr(hermes);
   if (data.agy_mcp) ctx.stderr(data.agy_mcp.message);
-  return { data, text: planText(data), code: data.check && !data.in_sync ? ExitCode.GATE_FAILED : ExitCode.SUCCESS };
+  // Spec 0043: update never migrates; it points a v1 project to migrate v2.
+  const migration = await migrationNotice(frameworkProject(ctx.options.project)).catch(() => null);
+  if (migration) ctx.stderr(migration.message);
+  return { data: { ...data, migration }, text: planText(data), code: data.check && !data.in_sync ? ExitCode.GATE_FAILED : ExitCode.SUCCESS };
 };
 
 const updateLongDescription =

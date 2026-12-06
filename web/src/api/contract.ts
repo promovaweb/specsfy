@@ -19,7 +19,8 @@
  *   review tasks `R<n>` of section "15. Comentários e revisão";
  * - 0040 `.specsfy/changelog.json` and releases;
  * - 0041 timeline and trace map (computed on every read, no file);
- * - 0042 `.specsfy/findings.json`, `.specsfy/hermes.json` and the Hermes agents.
+ * - 0042 `.specsfy/findings.json`, `.specsfy/hermes.json` and the Hermes agents;
+ * - 0043 the plan of the v1 to v2 migrator (computed on every read, no file).
  *
  * Conventions: keys in English, dates as ISO 8601 strings in UTC, durations
  * in seconds, spec ids as four-digit strings ("0007"), task ids as "T003".
@@ -1171,6 +1172,48 @@ export interface HermesView {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Migration from v1 (spec 0043)                                              */
+/* -------------------------------------------------------------------------- */
+
+export const MIGRATION_ACTIONS = ["create", "update", "current", "skip"] as const;
+export type MigrationAction = (typeof MIGRATION_ACTIONS)[number];
+
+/** One file of the migration plan. */
+export interface MigrationEntry {
+  /** Path relative to the project root. */
+  path: string;
+  action: MigrationAction;
+  reason: string;
+}
+
+/** Plan of one spec. */
+export interface MigrationSpecEntry extends MigrationEntry {
+  spec: string;
+  state: SpecState;
+  tasks: { total: number; done: number };
+  release: string | null;
+}
+
+/**
+ * `GET /migration`: the plan of `specsfy migrate v2 --check`. `needed` is
+ * true when the migrator would create or update a file; the panel then shows
+ * the notice with `command`. The panel never applies the migration.
+ */
+export interface MigrationView {
+  needed: boolean;
+  flow: Flow;
+  /** Command to review the plan, such as `specsfy migrate v2 --check`. */
+  command: string;
+  totals: Record<MigrationAction, number>;
+  /** project.json, agents.json, changelog and the MCP files of the agents. */
+  files: MigrationEntry[];
+  specs: MigrationSpecEntry[];
+  /** Framework skills missing in an agent folder; `specsfy update` installs them. */
+  skills: Array<{ folder: string; missing: string[]; command: string }>;
+  warnings: string[];
+}
+
+/* -------------------------------------------------------------------------- */
 /* Events (`GET /events`, Server-Sent Events)                                 */
 /* -------------------------------------------------------------------------- */
 
@@ -1265,6 +1308,7 @@ export interface Routes {
   "GET /findings": { body: never; data: FindingsView };
   "PATCH /findings/:id": { body: FindingPatchRequest; data: Finding };
   "GET /hermes": { body: never; data: HermesView };
+  "GET /migration": { body: never; data: MigrationView };
 }
 
 export type RouteKey = keyof Routes;
@@ -1287,14 +1331,14 @@ export interface RouteQueries {
  * mutation emits the event that refreshes the right view.
  */
 export const EVENT_INVALIDATES: Record<EventType, readonly string[]> = {
-  "files.changed": ["files", "tree", "specs", "spec", "backlog", "inbox", "milestones", "project", "compare", "backend-contract"],
-  "spec.changed": ["specs", "spec", "project", "milestones", "timeline", "trace", "releases"],
+  "files.changed": ["files", "tree", "specs", "spec", "backlog", "inbox", "milestones", "project", "compare", "backend-contract", "migration"],
+  "spec.changed": ["specs", "spec", "project", "milestones", "timeline", "trace", "releases", "migration"],
   "task.status": ["specs", "spec", "project", "timesheet", "timeline"],
   "time.changed": ["timesheet", "gaps", "spec", "specs", "project"],
   "feedback.created": ["feedback", "project", "spec", "specs"],
   "feedback.changed": ["feedback", "project", "spec", "specs"],
   "servers.changed": ["servers"],
-  "project.changed": ["project", "timeline"],
+  "project.changed": ["project", "timeline", "migration"],
   "comment.created": ["comments", "spec", "specs", "project"],
   "comment.changed": ["comments", "spec", "specs", "project"],
   "release.changed": ["releases", "release", "changelog", "timeline", "trace", "project"],

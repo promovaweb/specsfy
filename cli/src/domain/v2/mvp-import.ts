@@ -269,7 +269,8 @@ async function runCreator(root: string, script: string, args: string[]): Promise
   return resolve(root, path);
 }
 
-function insertAfterHeading(content: string, heading: string, lines: string[]): string {
+/** Inserts `lines` right after the first `heading` line; unchanged when the heading is missing. Shared with `migrate v2` (spec 0043). */
+export function insertAfterHeading(content: string, heading: string, lines: string[]): string {
   if (!lines.length) return content;
   const index = content.indexOf(`\n${heading}\n`);
   if (index < 0) return content;

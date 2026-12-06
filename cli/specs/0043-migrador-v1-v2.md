@@ -59,7 +59,10 @@ O migrador não inventa tempo. Com `--time-from-git`, cada tarefa concluída
 ganha no máximo uma entrada com `source: "suggested"`, do primeiro ao último
 commit que tocou a spec ou citou a tarefa, limitada por
 `time.maxEntryHours`, com `agent: "human"` quando o autor não é
-identificável. Sem a option, nenhuma entrada é criada.
+identificável. Sem a option, nenhuma entrada é criada. A tarefa citada com
+a spec em dois ou mais commits usa a janela desses commits; as demais
+dividem a janela da spec em partes iguais e seguidas, sem sobreposição, e
+commits que tocaram várias specs de uma vez ficam fora da janela.
 
 ### Changelog e versões
 
@@ -123,24 +126,24 @@ as skills que faltam nas pastas dos agentes, com o command que resolve
 
 ## Tasks
 
-- [ ] Plano e aplicação com reversão, idempotentes.
-- [ ] `spec.json` das specs existentes, com status, etapas e ligações.
-- [ ] Tempo sugerido pelo Git, só com a option.
-- [ ] Changelog importado e specs ligadas às versões pelas tags.
-- [ ] Fase calculada e bloco de fases no `mockup-first`.
-- [ ] Aviso no `doctor`, no `update`, no painel e na TUI.
-- [ ] Skill `specsfy-setup` encaminha projeto da v1 para o migrador.
-- [ ] Documentação de usuário, `cli/docs/` e `CLISPEC.md`.
+- [x] Plano e aplicação com reversão, idempotentes.
+- [x] `spec.json` das specs existentes, com status, etapas e ligações.
+- [x] Tempo sugerido pelo Git, só com a option.
+- [x] Changelog importado e specs ligadas às versões pelas tags.
+- [x] Fase calculada e bloco de fases no `mockup-first`.
+- [x] Aviso no `doctor`, no `update`, no painel e na TUI.
+- [x] Skill `specsfy-setup` encaminha projeto da v1 para o migrador.
+- [x] Documentação de usuário, `cli/docs/` e `CLISPEC.md`.
 
 ## Tests
 
-- [ ] Projeto de teste da v1 com specs em todos os estados: plano, aplicação
+- [x] Projeto de teste da v1 com specs em todos os estados: plano, aplicação
       e segunda execução sem mudança.
-- [ ] `--check` não grava nada e sai com `10`, depois com `0`.
-- [ ] `spec.md` idêntico byte a byte depois da migração no fluxo `classic`.
-- [ ] Gates e progresso de cada spec iguais antes e depois.
-- [ ] Tempo sugerido num repositório de teste com commits datados.
-- [ ] Falha no meio desfaz o que foi gravado.
+- [x] `--check` não grava nada e sai com `10`, depois com `0`.
+- [x] `spec.md` idêntico byte a byte depois da migração no fluxo `classic`.
+- [x] Gates e progresso de cada spec iguais antes e depois.
+- [x] Tempo sugerido num repositório de teste com commits datados.
+- [x] Falha no meio desfaz o que foi gravado.
 - [ ] Ensaio no `example/` e numa cópia de um projeto real da v1.
 
 ## Notes

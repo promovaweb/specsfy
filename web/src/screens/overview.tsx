@@ -2,11 +2,12 @@
  * Visão geral: phase with what is missing for the next one, "você está aqui"
  * (spec 0041), progress by state, the task in development now with its
  * running clock, time today and this week, open suggestions and comments,
- * review tasks and servers.
+ * review tasks and servers. A v1 project gets the migration notice on top
+ * (spec 0043), with the command that shows the plan; the panel never migrates.
  */
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, CheckCircle2, Circle, Clock3, MapPin, MessageSquare, MousePointerClick, Package, Server, Sparkles, Target } from "lucide-react";
+import { ArrowRight, ArrowUpCircle, CheckCircle2, Circle, Clock3, MapPin, MessageSquare, MousePointerClick, Package, Server, Sparkles, Target } from "lucide-react";
 import { Link } from "react-router";
 import { api, keys } from "@/api/client";
 import { PHASES, SPEC_STATES, type ProjectSummary } from "@/api/contract";
@@ -90,6 +91,35 @@ function YouAreHereCard() {
   );
 }
 
+/** Notice of a v1 project (spec 0043): shown only when `GET /migration` says something would change. */
+function MigrationNotice() {
+  const migration = useQuery({ queryKey: keys.migration, queryFn: api.migration });
+  if (!migration.data?.needed) return null;
+  const plan = migration.data;
+  const pending = plan.specs.filter((spec) => spec.action === "create" || spec.action === "update").length;
+  return (
+    <Reveal className="xl:col-span-12">
+      <Card role="status" aria-label="Migração para a versão 2" className="border-warning/40 bg-warning-soft/50">
+        <div className="flex flex-col gap-3 p-5 md:flex-row md:items-center">
+          <ArrowUpCircle className="size-6 shrink-0 text-warning" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <div className="font-heading text-[15px] font-bold">Este projeto ainda está na versão 1 do Specsfy</div>
+            <p className="mt-1 text-[13px] text-muted">
+              {pending ? `${plural(pending, "spec ainda não tem", "specs ainda não têm")} o spec.json da v2. ` : ""}
+              O migrador cria os arquivos que faltam sem apagar nada e sem reescrever o spec.md. Rode no terminal para ver o plano:
+            </p>
+            <code className="mt-2 inline-block max-w-full overflow-x-auto rounded-lg border border-border bg-surface px-2.5 py-1 font-mono text-[12.5px]">{plan.command}</code>
+          </div>
+          <div className="flex shrink-0 gap-3 text-[12px] text-muted">
+            <span><strong className="tabular text-foreground">{plan.totals.create}</strong> a criar</span>
+            <span><strong className="tabular text-foreground">{plan.totals.update}</strong> a atualizar</span>
+          </div>
+        </div>
+      </Card>
+    </Reveal>
+  );
+}
+
 export function OverviewScreen() {
   const project = useQuery({ queryKey: keys.project, queryFn: api.project });
   const specs = useQuery({ queryKey: keys.specs, queryFn: api.specs });
@@ -128,6 +158,7 @@ export function OverviewScreen() {
       />
 
       <div className="grid gap-4 xl:grid-cols-12">
+        <MigrationNotice />
         <Reveal index={0} className="xl:col-span-8">
           <Card className="h-full">
             <CardHeader title={data.phase ? `Fase ${PHASE[data.phase].label}` : "Fluxo clássico"} description={data.nextPhase ? `O que falta para ${PHASE[data.nextPhase].label.toLowerCase()}` : "Sem fase seguinte"} icon={<Sparkles />} />
