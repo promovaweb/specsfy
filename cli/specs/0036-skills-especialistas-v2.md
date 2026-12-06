@@ -66,17 +66,17 @@ com React, Tailwind, shadcn, ReUI, Kokonut UI e Storybook.
 
 ## Tasks
 
-- [ ] Skills base com o fluxo da v2, o tempo, o status e os agentes.
-- [ ] Especialistas novos com referências e exemplos.
-- [ ] Laravel PHP, Go e Rust com o percurso da v2 e o campo `v2`.
-- [ ] `ui-components` com os três kits.
-- [ ] Recurso `Customers` em `example/`.
+- [x] Skills base com o fluxo da v2, o tempo, o status e os agentes.
+- [x] Especialistas novos com referências e exemplos.
+- [x] Laravel PHP, Go e Rust com o percurso da v2 e o campo `v2`.
+- [x] `ui-components` com os três kits.
+- [x] Recurso `Customers` em `example/`.
 
 ## Tests
 
-- [ ] `npm run validate:skills` e os contratos de `skills/tests/` e
+- [x] `npm run validate:skills` e os contratos de `skills/tests/` e
   `specialists/tests/`.
-- [ ] Teste que confere a presença de `examples/` com os seis arquivos do
+- [x] Teste que confere a presença de `examples/` com os seis arquivos do
   recurso em cada especialista de stack.
 - [x] `bun run embed:check`.
 

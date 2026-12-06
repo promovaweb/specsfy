@@ -28,6 +28,15 @@ skills do framework e os executa com o próprio runtime. As skills continuam
 trazendo os scripts `.mjs` como alternativa para quem ainda não instalou o
 binário.
 
+A versão 2 está em desenvolvimento na branch
+[`v2`](https://github.com/promovaweb/specsfy/tree/v2). O binário ganha os
+commands de fluxo e fase (`project`), status de tarefa, tempo (`time`,
+`timesheet`), agentes por papel, comentários, changelog e versões, mockup,
+Storybook, `compare`, agentes Hermes e o `serve`, que sobe o painel web e a
+API do projeto. A superfície completa está no [`CLISPEC.md`](CLISPEC.md) e o
+percurso do usuário na
+[jornada mockup-first](https://github.com/promovaweb/specsfy/blob/v2/docs/user/v2-journey.md).
+
 ## Instalação
 
 O executável de cada plataforma (Linux x64 e arm64, macOS x64 e arm64,

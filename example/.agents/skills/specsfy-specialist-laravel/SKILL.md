@@ -18,6 +18,7 @@ servidores MCP publicados por HTTP.
 | Rotas, controllers, models, policies, form requests, jobs, eventos, cache, migrations, Pest/PHPUnit, N+1, fila travada ou autorização quebrada | app | [Padrões e checklist por superfície](references/standards.md) |
 | URL do GitHub de um pacote Composer, ficha de uso ausente ou `composer.json`, `composer.lock` e `docs/packages/` fora de sincronia | packages | [Fichas, fontes e comandos Composer](references/packages.md) |
 | Servidor MCP por HTTP com `laravel/mcp`, `routes/ai.php` ou `Mcp::web` | mcp | [Servidor MCP em Laravel](references/mcp.md) |
+| Fase `backend` do fluxo `mockup-first`: controller que assume as props do mockup, `specsfy backend contract` e `specsfy compare` | app | [Laravel em PHP no mockup-first](references/mockup-first.md) |
 
 Não use para:
 
@@ -65,6 +66,32 @@ Não use para:
    subseções `Migrations` e `Models` da seção 8.
    No modo mcp, registre a rota HTTP, a revisão, o guard e as operações
    expostas.
+
+## Fase backend do mockup-first
+
+No fluxo `mockup-first`, as páginas Inertia com React e Tailwind em
+`resources/js/pages/`, os componentes com stories e os dados falsos de
+`mockup/data/` já foram aprovados quando o servidor começa. O servidor
+entrega as mesmas props; as páginas não são reescritas.
+
+1. Rode `specsfy backend contract <spec>` e use o mapa de props de cada
+   rota como contrato: mesma página, mesmas chaves, mesmos tipos.
+2. Responda cada rota com `Inertia::render('customers/index', [...])`, usando `inertiajs/inertia-laravel`.
+   Listas vazias saem como `[]` e `error` sai nulo quando deu certo.
+3. Escrita valida os campos do formulário do mockup, devolve os erros por
+   campo e redireciona com o flash declarado em `mockup/routes.json`.
+4. A variação `loading` corresponde à prop principal ausente: prop
+   adiada ou recarga parcial no servidor.
+5. Suba a aplicação com `php artisan serve --host={host} --port={port}` (campo `v2.server` do catálogo, usado
+   pelo `specsfy serve`), teste com `php artisan test` (campo `v2.test`) e rode
+   `specsfy compare --spec <spec>` até nenhuma rota mostrar diferença.
+
+Em produção o runtime segue o Octane com Open Swoole; o `artisan serve` atende o desenvolvimento e o `compare`.
+
+O exemplo completo do recurso `Customers` fica em `examples/`: página,
+componente, story, dados, `app/Http/Controllers/CustomerController.php` e `tests/Feature/CustomerTest.php`. O passo a passo, as
+variações e as fontes estão em
+[references/mockup-first.md](references/mockup-first.md).
 
 ## Fluxo
 
@@ -311,3 +338,5 @@ superfície (HTTP, domínio, Eloquent, filas, dados, segurança, operação),
 comandos de diagnóstico e fontes oficiais da versão instalada. Leia
 [references/packages.md](references/packages.md) para o contrato das fichas, a
 ordem das fontes e os comandos Composer aplicáveis.
+Leia [references/mockup-first.md](references/mockup-first.md) para a fase
+`backend` do fluxo `mockup-first`.

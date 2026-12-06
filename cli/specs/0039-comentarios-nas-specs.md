@@ -121,7 +121,7 @@ Eventos `comment.created` e `comment.changed`.
 - [x] Tarefa de revisão `R` criada e sincronizada com o comentário e com a
   sugestão, na seção `15. Comentários e revisão`.
 - [x] Commands, tools, rotas e eventos.
-- [ ] Margem de comentários, seleção de trecho e conversa no painel.
+- [x] Margem de comentários, seleção de trecho e conversa no painel.
 - [ ] `specsfy-update-spec` lê, responde e aplica os comentários.
 - [ ] Regra no gate de definição e contagem na TUI.
 

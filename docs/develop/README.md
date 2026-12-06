@@ -30,6 +30,7 @@ Para aprender a usar o produto em um projeto consumidor, siga o
 | módulos e ownership do monorepo | [Módulos](modules.md) |
 | como manter esta documentação | [Documentação](documentation.md) |
 | decisões transversais vigentes | [Roteador de contexto](context/README.md) |
+| arquivos, camadas, contrato da API e módulos gerados da v2 | [Contexto técnico da v2](context/v2.md) |
 | motivação histórica | [Decisões arquiteturais](decisions/README.md) |
 
 ## Para agentes

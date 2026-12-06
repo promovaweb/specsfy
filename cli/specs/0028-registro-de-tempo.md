@@ -1,6 +1,6 @@
 # 0028 Registro de tempo e folha de ponto
 
-Status: done
+Status: draft
 
 ## Goal
 

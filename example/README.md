@@ -32,7 +32,10 @@ em regras universais da metodologia.
 - alteração e remoção de membros conforme permissões.
 - diretório global e paginado de usuários, com busca por nome;
 - perfis públicos internos com participações e papéis por equipe;
-- diretório global de equipes e roster público interno de membros.
+- diretório global de equipes e roster público interno de membros;
+- cadastro de clientes (`Customers`) no fluxo `mockup-first`: páginas Inertia
+  servidas primeiro pelo mockup do Specsfy com dados falsos e depois pelo
+  servidor Laravel, com as mesmas props.
 
 ## Arquitetura
 
@@ -72,11 +75,31 @@ As jornadas principais usam rotas nomeadas verificáveis:
   `route:appearance.edit`;
 - equipes: `route:teams.index`, `route:teams.store`, `route:teams.edit`,
   `route:teams.switch`;
+- clientes: `route:customers.index`, `route:customers.create`,
+  `route:customers.store`, `route:customers.show`, `route:customers.edit`,
+  `route:customers.update`, `route:customers.destroy`;
 - membros e convites: `route:teams.members.update`,
   `route:teams.invitations.store`, `route:invitations.accept`,
   `route:invitations.decline`.
 
 Execute `php artisan route:list` para consultar o contrato completo de rotas.
+
+## Mockup e Storybook
+
+O recurso `Customers` foi feito primeiro como mockup. As
+rotas, os dados falsos com Faker e as variações (`default`, `empty`,
+`error`, `loading`) ficam em [`mockup/`](mockup/routes.json); as stories dos
+componentes ficam ao lado deles em `resources/js/components/`, com a
+configuração em [`.storybook/main.ts`](.storybook/main.ts).
+
+```bash
+specsfy mockup check
+specsfy storybook scan
+specsfy backend contract
+```
+
+O `CustomerController` entrega às páginas as mesmas chaves e tipos que o
+módulo de dados do mockup entregava.
 
 ## Preparar o ambiente
 
@@ -146,6 +169,8 @@ rotas e artefatos gerados.
 | Usuários e autenticação | [`app/Models/User.php`](app/Models/User.php) |
 | Equipes e associações | [`app/Models/Team.php`](app/Models/Team.php) |
 | Diretório global | [`app/Http/Controllers/Directory/`](app/Http/Controllers/Directory/) |
+| Clientes | [`app/Http/Controllers/CustomerController.php`](app/Http/Controllers/CustomerController.php) |
+| Mockup do Specsfy | [`mockup/routes.json`](mockup/routes.json) |
 | Persistência | [`database/migrations/`](database/migrations/) |
 | Páginas Inertia | [`resources/js/pages/`](resources/js/pages/) |
 | Testes automatizados | [`tests/`](tests/) |

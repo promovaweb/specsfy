@@ -4,8 +4,138 @@ Todas as mudanças relevantes do Specsfy CLI são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Adicionado
+
+Programa v2, em desenvolvimento na branch `v2` (specs 0026 a 0042). As
+regras novas entram pelos arquivos novos de `.specsfy/` e do `spec.json`:
+projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
+
+- Fluxo e fases (spec 0026): `.specsfy/project.json` (`specsfy.project/1`)
+  guarda fluxo (`classic` ou `mockup-first`), origem, stack e fase. Commands
+  `project init`, `project show` e `project phase`, com as tools
+  `project_init`, `project_show` e `project_phase`. No `mockup-first` as
+  fases são `mvp`, `specification`, `mockup`, `backend` e `delivered`;
+  `project phase --force --reason` registra a exceção no `history`. Na fase
+  `mockup`, `gate tasks` reprova tarefa de servidor.
+- `spec.json` e status de tarefa (spec 0027): cada spec ganha
+  `spec.json` (`specsfy.spec/1`) ao lado do `spec.md`. A tarefa tem quatro
+  status (`open`, `in_progress`, `done`, `error`), com os marcadores `[ ]`,
+  `[~]`, `[x]` e `[!]`, e uma flag curta. Commands `tasks status`,
+  `tasks flag`, `specs repair` e `specs review list|add`; tools
+  `tasks_status`, `tasks_flag`, `spec_reviews` e `spec_review_add`. O status
+  `error` exige flag.
+- Tempo e folha de ponto (spec 0028): entradas de tempo no `spec.json` e em
+  `.specsfy/time.json` (`specsfy.time/1`). Commands `time start|stop|add|fix|gaps|list`
+  e `timesheet`, com as tools correspondentes. `tasks status` abre a entrada
+  em `in_progress` e fecha em `done` ou `error` (`time.autoTrack`).
+  `time gaps` sugere o fim das entradas abertas pelo Git, pelos arquivos e
+  pela entrada seguinte. Chaves `time.timezone`, `time.maxEntryHours` e
+  `time.autoTrack`.
+- Agentes por papel (spec 0029): `.specsfy/agents.json`
+  (`specsfy.agents/1`) atribui agente, modelo e esforço aos sete papéis
+  (`orchestrator`, `specification`, `code`, `interface`, `documentation`,
+  `tests`, `review`), com exceção por spec ou tarefa. Commands
+  `agents init|show|set|unset|override|resolve`, tools `agents_*` e o
+  resource `specsfy://agents`. Os quatro agentes (Claude Code, Codex,
+  Antigravity CLI e OpenCode) valem em qualquer papel; `SPECSFY_AGENT` e
+  `SPECSFY_MODEL` identificam o agente em execução.
+- `serve` e API (spec 0030): `specsfy serve` sobe o painel, a API
+  `/api/v1` e os eventos SSE em `0.0.0.0`, sem autenticação, com endereços
+  de localhost, rede local e tailnet. Commands `serve status`, `serve stop` e
+  `servers list|start|stop|restart|logs`; tools `servers_status`,
+  `servers_start` e `servers_stop`. Os servidores ficam em
+  `.specsfy/servers.json` e o estado em `.specsfy/run/servers.json`. Porta
+  ocupada leva à próxima livre; o Specsfy só encerra processo que ele
+  abriu. Chaves `serve.host` e `serve.openBrowser`; exit code 11
+  (`SERVER_UNAVAILABLE`). Detalhes em `docs/serve.md`.
+- Painel web (spec 0031): módulo `web/` em React, Vite e Tailwind,
+  embutido no binário em `src/server/web.gen.ts` (`bun run embed:web`). Telas
+  de visão geral, specs, spec, backlog, milestones, linha do tempo, versões,
+  arquivos com editor, folha de ponto, agentes, mockup, Storybook,
+  servidores, agentes Hermes e achados.
+- Comentários (spec 0039): comentários em spec ou documento, inteiro, por
+  seção, por tarefa ou por trecho citado, com reancoragem e estado
+  `detached` quando o trecho some. Commands `comments list|show|add|reply|set`
+  e tools `comments_*`. Comentário na spec cria a tarefa de revisão `R` na
+  seção `15. Comentários e revisão`; fechar a tarefa marca o comentário como
+  `applied`. Comentário aberto reprova o `gate spec` no `mockup-first` e vira
+  aviso no `classic`. Chave `comments.author`.
+- Changelog e versões (spec 0040): `.specsfy/changelog.json`
+  (`specsfy.changelog/1`) gera o `CHANGELOG.md` do projeto entre os
+  marcadores `specsfy:changelog`. Commands
+  `changelog show|add|remove|check|import|build` e
+  `release plan|cut|list|show|target`, com as tools correspondentes.
+  `release cut` grava a versão no arquivo do projeto e registra `release`
+  nas specs; com `--tag` cria só a tag local. Chaves `release.versionFile` e
+  `release.tagPrefix`. Detalhes em `docs/releases.md`.
+- Linha do tempo (spec 0041): `timeline` mostra feito, agora e pela frente,
+  com MVP, milestones, specs, tarefas e versões ligadas. `trace map` mostra a
+  cadeia `MVP-NNN` → backlog → spec → tarefas → versão e os elos soltos;
+  `--check` sai com 10 quando há elo solto. Spec sem `history` aparece como
+  `estimated`, pela aproximação do Git.
+- Mockup e sugestões (spec 0033): `mockup init` cria o kit do servidor de
+  mockup e a pasta `mockup/`; `mockup/routes.json` liga rota, página
+  Inertia, dados com Faker, variações e spec. Commands
+  `mockup routes|check|approve`, `feedback list|show|add|set` e
+  `gate mockup`. A barra flutuante grava sugestões em `feedback.json` e cada
+  sugestão vira tarefa de revisão `R`. `mockup approve` grava
+  `mockup.approvedAt` e recusa com sugestão aberta. Detalhes em
+  `docs/mockup.md`.
+- Storybook (spec 0034): `storybook init|scan|scaffold|approve|revoke` e
+  `gate storybook`. A aprovação guarda o hash do componente e da story e se
+  reabre quando um dos dois muda. No `mockup-first`, `verify` e o gate de
+  entrega cobram a aprovação.
+- MVPfy e importação do MVP (spec 0032): `install` e `update` instalam as
+  skills do MVPfy junto com as do Specsfy e do Designfy; `--no-mvpfy`
+  dispensa. `doctor --project` ganha o check `mvpfy`. `milestones import-mvp`
+  lê o `MVP.md` estruturado (funcionalidades `MVP-NNN`, mapa de telas e mapa
+  de entidades) e, no `mockup-first`, grava as fases no `spec.json`.
+- Fase de servidor e `compare` (spec 0035): `backend contract` mostra o
+  contrato que o mockup fixou (rota, página, formato das props e ações de
+  escrita). `compare` confere a aplicação rodando contra o mockup, por rota,
+  com a mesma página Inertia e as mesmas chaves e tipos nas props, e grava
+  `.specsfy/compare.json`. Tools `backend_contract` e `compare_routes`. O
+  gate de entrega cobra o `compare` no `mockup-first`. Detalhes em
+  `docs/backend.md`.
+- TUI (spec 0037): telas Home (menu em cartões), Time, Agents e Servers;
+  trilha e fase do projeto no cabeçalho e na Overview; status, flag e
+  relógio das tarefas na tela Specs, com as teclas `s` e `f`. `tui --tab` e
+  `tui.initialTab` aceitam `time`, `agents`, `servers` e `home`.
+- Agentes Hermes e achados (spec 0042): pasta `hermes/` com sete agentes
+  (manifesto, `SOUL.md`, cron e skills de checklist). Commands
+  `hermes list|status|install|update|remove`, que detectam o Hermes e
+  mostram o plano antes de mexer. Achados em `.specsfy/findings.json`, com
+  `findings list|show|add|run|approve|dismiss|resolve`; o achado aprovado
+  vira captura em `specs/inbox/` ou comentário na spec. `herdr layout|sync|show`
+  sugerem e registram as abas do projeto no Herdr em `.specsfy/run/herdr.json`.
+  Detalhes em `docs/hermes.md`.
+- MCP gravado nos quatro agentes (spec 0026): `install` e `update` gravam o
+  servidor `specsfy mcp` em `.mcp.json`, `.codex/config.toml`,
+  `opencode.json` e `.agents/plugins/specsfy/mcp_config.json`, sem apagar os
+  outros servidores.
+- Skills e especialistas (spec 0036): skills `specsfy-00-mvp`,
+  `specsfy-changelog` e `specsfy-mockup-review`; especialistas
+  `specsfy-specialist-inertia`, `specsfy-specialist-storybook` e
+  `specsfy-specialist-mockup-data`. As skills base citam o fluxo
+  `mockup-first`, o tempo, o status das tarefas e os agentes por papel.
+
 ### Alterado
 
+- `tasks check` passa a atualizar o `spec.json` quando ele existe, e o
+  resumo de progresso ganha os totais `task_status` e `review` (spec 0027).
+- `tasks delivery` sai com 10 quando a spec tem tarefa de revisão `R`
+  aberta.
+- `gate spec`, `gate tasks`, `gate evidence --delivery` e `verify` somam as
+  regras da v2: comentário aberto, tarefa de servidor na fase `mockup`,
+  tarefa de revisão `R` aberta, Storybook e `compare`. Projeto sem
+  `.specsfy/project.json`, sem comentários e sem tarefas `R` recebe os
+  gates da v1 sem mudança.
+- `milestones import-mvp` virou command nativo do binário; a tool mantém o
+  nome `milestones_import_mvp`.
+- `specs transition` grava a passagem no `history` do `spec.json`.
+- Os testes do CLI recebem `SPECSFY_HC_BIN`, `SPECSFY_HERDR_BIN` e
+  `SPECSFY_HERMES_BIN` apontando para um caminho inexistente (`bun run test`),
+  para nenhum teste abrir terminais reais no Herdr nem mexer no Hermes.
 - As skills, os especialistas, os templates, o `Spec.md`, as mensagens da TUI
   e a documentação citam outra skill pelo nome entre crases ("use a skill
   `specsfy-03-specify`"), sem a menção `$specsfy-*`, que só o Codex

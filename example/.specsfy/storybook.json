@@ -1,0 +1,42 @@
+{
+  "schema": "specsfy.storybook/1",
+  "components": {
+    "resources/js/components/customer-card.tsx": {
+      "story": "resources/js/components/customer-card.stories.tsx",
+      "stories": [
+        "Default",
+        "Inactive",
+        "Empty",
+        "Loading",
+        "Error"
+      ],
+      "hash": "sha256:48f9a9d6990a3d0bfcf11774aec740b6e5b7dd6cd2544c8017c1434a9b482ef2",
+      "approvedAt": "2026-12-06T13:38:01Z",
+      "approvedBy": "claude-code",
+      "spec": null
+    },
+    "resources/js/components/customer-form.tsx": {
+      "story": "resources/js/components/customer-form.stories.tsx",
+      "stories": [
+        "Default",
+        "Editing",
+        "Error",
+        "Submitting"
+      ],
+      "hash": "sha256:c325ce18d860430c046ecef2834a5abd0baf4097e84183021271dc2baa02d709",
+      "approvedAt": "2026-12-06T13:38:01Z",
+      "approvedBy": "claude-code",
+      "spec": null
+    },
+    "resources/js/components/ui/breadcrumb.tsx": {
+      "story": "resources/js/components/ui/breadcrumb.stories.tsx",
+      "stories": [
+        "Default"
+      ],
+      "hash": "sha256:e50a17f329b5354a6a5c45eec5227b2b00c54552b815fa2ef42e5599bee0f908",
+      "approvedAt": "2026-12-06T13:38:01Z",
+      "approvedBy": "claude-code",
+      "spec": null
+    }
+  }
+}

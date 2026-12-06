@@ -18,6 +18,7 @@ Nenhuma API de Laravel em PHP nem de outro framework Go vale como fonte.
 | Rota, handler, middleware, validação, model, relação, migration, policy, job, workflow, evento, comando agendado ou teste em projeto com `go.laravel.com` | [Padrões por superfície](references/standards.md) |
 | Dúvida de API, assinatura ou comportamento do framework | [Como localizar a documentação instalada](references/standards.md#documentação-instalada) |
 | Teste que grava no banco, `tests/tests.go` ou `migrate:fresh` | [Banco de testes e migrations](references/standards.md#banco-de-testes) |
+| Fase `backend` do fluxo `mockup-first`: handler que assume as props do mockup, `specsfy backend contract` e `specsfy compare` | [Laravel for Go no mockup-first](references/mockup-first.md) |
 
 Não use para:
 
@@ -63,6 +64,32 @@ Não use para:
    `database/migrations/` e a entrada em `migrations.All`. Na linha de
    runtime da spec, registre o binário Go compilado e os processos que ele
    exige (servidor HTTP, `queue:work`, agendador).
+
+## Fase backend do mockup-first
+
+No fluxo `mockup-first`, as páginas Inertia com React e Tailwind em
+`resources/js/pages/`, os componentes com stories e os dados falsos de
+`mockup/data/` já foram aprovados quando o servidor começa. O servidor
+entrega as mesmas props; as páginas não são reescritas.
+
+1. Rode `specsfy backend contract <spec>` e use o mapa de props de cada
+   rota como contrato: mesma página, mesmas chaves, mesmos tipos.
+2. Responda cada rota com `inertia.Render("customers/index", inertia.Props{...})`, usando o adaptador Inertia do próprio framework (`go.laravel.com/inertia`).
+   Listas vazias saem como `[]` e `error` sai nulo quando deu certo.
+3. Escrita valida os campos do formulário do mockup, devolve os erros por
+   campo e redireciona com o flash declarado em `mockup/routes.json`.
+4. A variação `loading` corresponde à prop principal ausente: prop
+   adiada ou recarga parcial no servidor.
+5. Suba a aplicação com `go run .` (campo `v2.server` do catálogo, usado
+   pelo `specsfy serve`), teste com `go test ./...` (campo `v2.test`) e rode
+   `specsfy compare --spec <spec>` até nenhuma rota mostrar diferença.
+
+O que falta em relação ao Laravel em PHP está listado na referência: não há Wayfinder nem Pest, e o exemplo pede o Go declarado no `go.mod` do esqueleto.
+
+O exemplo completo do recurso `Customers` fica em `examples/`: página,
+componente, story, dados, `handlers/customers/customers.go` e `tests/feature/customers_test.go`. O passo a passo, as
+variações e as fontes estão em
+[references/mockup-first.md](references/mockup-first.md).
 
 ## Fluxo
 
@@ -218,3 +245,5 @@ Não use para:
 Leia [references/standards.md](references/standards.md) para a estrutura do
 projeto, os comandos, o banco de testes, o checklist por superfície e as
 fontes oficiais.
+Leia [references/mockup-first.md](references/mockup-first.md) para a fase
+`backend` do fluxo `mockup-first`.

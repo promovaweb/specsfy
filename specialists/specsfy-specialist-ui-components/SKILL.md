@@ -17,6 +17,7 @@ referências copiáveis para interfaces com ou sem essa base.
 | Comparar ou adaptar variantes TSX de marketing, navegação, formulários, dados, feedback ou tipografia | components | [Padrões de adaptação](references/components-standards.md) e [catálogo TSX](references/catalog.md) |
 | Compor CRUD ou dashboard com itens gratuitos do registry ReUI em uma stack compatível | reui | [Setup ReUI](references/reui-setup.md) e [mapa CRUD](references/reui-catalog-free.md) |
 | Preparar ou auditar `components.json`, aliases, tema e primitives, ou compor Data Table, Sidebar, Dialog, Form ou Chart | shadcn | [Identificação de primitives](references/shadcn-primitives.md) e [padrões shadcn/ui](references/shadcn-standards.md) |
+| Peças de destaque com movimento do registry Kokonut UI, ou escolher entre shadcn/ui, ReUI e Kokonut UI com um único tema Tailwind | kokonut | [Os três kits](references/three-kits.md) |
 
 Não use para:
 
@@ -160,6 +161,24 @@ a interação. (regra da casa)
 4. Adapte tokens e variantes `cva` preservando semântica, foco e teclado.
    Combine com reui para composições de CRUD e dashboard compatíveis.
 
+### Modo kokonut
+
+1. Leia [references/three-kits.md](references/three-kits.md) e confirme que
+   a peça pede movimento ou destaque que shadcn/ui e ReUI não cobrem. Em
+   telas de operação densas, prefira os modos shadcn e reui.
+2. Confirme Tailwind CSS v4, a CLI do shadcn já iniciada e `motion` aceito
+   na stack. Registre a escolha da peça na spec ou no `INTERFACE.md`.
+3. Na execução autorizada da tarefa, acrescente
+   `"@kokonutui": "https://kokonutui.com/r/{name}.json"` em `registries`
+   do `components.json`, instale `https://kokonutui.com/r/utils.json` só se
+   `@/lib/utils` ainda não existir, e o componente com
+   `npx shadcn@latest add @kokonutui/<item>`. Confira antes com `--dry-run`
+   e `--diff`.
+4. Troque cores fixas do código copiado pelos papéis do tema único
+   (`bg-primary`, `text-muted-foreground`), mantenha a versão parada em
+   `prefers-reduced-motion` e escreva a story com `Default`, `Empty`,
+   `Loading` e `Error`, como em `examples/three-kits/`.
+
 ## Padrões
 
 - Use `assets/components/` como referências versionadas e copiáveis. Código
@@ -243,3 +262,6 @@ a interação. (regra da casa)
   `resources/js/components/` e de `resources/js/components/ui/` em stories.
 - `specsfy-specialist-inertia` compõe os componentes nas páginas Inertia de
   `resources/js/pages/`.
+Leia [references/three-kits.md](references/three-kits.md) para escolher entre
+shadcn/ui, ReUI e Kokonut UI, instalar pela CLI do shadcn e manter um único
+tema Tailwind.

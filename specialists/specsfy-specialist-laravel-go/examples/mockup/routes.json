@@ -1,0 +1,15 @@
+{
+  "schema": "specsfy.mockup/1",
+  "seed": 20261206,
+  "routes": [
+    {
+      "path": "/customers",
+      "page": "customers/index",
+      "data": "customers.index",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Customer created." } }
+      ]
+    }
+  ]
+}

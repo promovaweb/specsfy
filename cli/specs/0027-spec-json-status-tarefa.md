@@ -1,6 +1,6 @@
 # 0027 JSON de apoio da spec, status de tarefa e flag
 
-Status: done
+Status: draft
 
 ## Goal
 

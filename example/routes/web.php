@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Directory\TeamDirectoryController;
 use App\Http\Controllers\Directory\UserDirectoryController;
@@ -22,6 +23,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('teams', [TeamDirectoryController::class, 'index'])->name('teams.index');
         Route::get('teams/{team}', [TeamDirectoryController::class, 'show'])->name('teams.show');
     });
+
+    Route::resource('customers', CustomerController::class);
 
     Route::get('invitations/{invitation}/accept', [TeamInvitationController::class, 'accept'])->name('invitations.accept');
     Route::delete('invitations/{invitation}', [TeamInvitationController::class, 'decline'])->name('invitations.decline');

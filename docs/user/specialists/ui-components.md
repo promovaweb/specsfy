@@ -1,7 +1,8 @@
 # Componentes de UI
 
 O especialista Componentes de UI ajuda você a montar telas React e Tailwind com
-exemplos TSX, componentes gratuitos do ReUI e primitives do shadcn/ui.
+exemplos TSX, componentes gratuitos do ReUI, primitives do shadcn/ui e peças
+com movimento do Kokonut UI.
 Primitives são os controles básicos usados para compor a tela, como botões,
 campos e diálogos.
 
@@ -13,6 +14,8 @@ campos e diálogos.
   itens gratuitos do registry em uma stack compatível.
 - Use **shadcn/ui** para preparar `components.json`, aliases e tema, identificar
   a base de primitives ou compor tabelas, formulários e overlays.
+- Use **Kokonut UI** para destaques com movimento em páginas públicas, no
+  mesmo tema Tailwind dos outros dois kits.
 
 Para escolher jornada, composição ou densidade, comece por
 [Interface](interface.md). Correções de estado, effects e concorrência ficam
@@ -104,6 +107,49 @@ descrição, teclado e retorno de foco são preservados. Cada tabela recebe
 as colunas, filtros e ações que a tarefa exige. A Sidebar mostra a rota
 ativa e se recolhe em telas pequenas. O formulário preserva os valores
 após falha, associa o erro ao campo e valida a entrada no servidor.
+
+## Kokonut UI
+
+Kokonut UI é uma coleção de peças com movimento, como botões e cartões
+animados, boas para páginas públicas e vitrines. O agente só usa Kokonut UI
+quando a tela pede esse destaque e a escolha fica registrada na spec ou no
+`INTERFACE.md`. Em telas de trabalho, com muita informação, ele fica com
+shadcn/ui e ReUI.
+
+Os três kits entram do mesmo jeito: a CLI do shadcn copia o código para o
+projeto. Para Kokonut UI, o agente acrescenta o registry no
+`components.json` e instala a peça:
+
+```json
+{
+  "registries": {
+    "@kokonutui": "https://kokonutui.com/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add https://kokonutui.com/r/utils.json
+npx shadcn@latest add @kokonutui/particle-button
+```
+
+O primeiro comando só é preciso quando o projeto ainda não tem o helper
+`cn` em `@/lib/utils`. A CLI também instala `lucide-react` e `motion`.
+
+Como escolher entre os três:
+
+| Kit | Para quê |
+| --- | --- |
+| shadcn/ui | as peças básicas: botão, campo, diálogo, tabela, menu lateral |
+| ReUI | cadastros e painéis: tabela de dados, filtros, formulários e estados |
+| Kokonut UI | destaques com movimento em páginas públicas |
+
+Os três usam um único tema Tailwind: o mesmo `components.json` e o mesmo
+arquivo CSS com as cores do tema claro e do escuro. Cor fixa que vier no
+código copiado é trocada pela cor do tema, e todo movimento tem versão
+parada para quem prefere menos animação. O especialista traz um exemplo de
+cartão de destaque com a sua story nos estados normal, vazio, carregando e
+erro.
 
 ## Como conferir o resultado
 

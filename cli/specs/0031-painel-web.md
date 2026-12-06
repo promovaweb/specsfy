@@ -67,19 +67,19 @@ Telas, na ordem do menu:
 
 ## Tasks
 
-- [ ] Estrutura do módulo, tema, layout com menu e cliente da API com
+- [x] Estrutura do módulo, tema, layout com menu e cliente da API com
   eventos.
-- [ ] Visão geral, Specs e Spec.
-- [ ] Backlog, Milestones e Arquivos com editor.
-- [ ] Folha de ponto com gráficos e lacunas.
-- [ ] Agentes e Servidores.
-- [ ] Mockup e Storybook (frames, sugestões, comparação, aprovações).
+- [x] Visão geral, Specs e Spec.
+- [x] Backlog, Milestones e Arquivos com editor.
+- [x] Folha de ponto com gráficos e lacunas.
+- [x] Agentes e Servidores.
+- [x] Mockup e Storybook (frames, sugestões, comparação, aprovações).
 
 ## Tests
 
-- [ ] Testes de componente das telas com os dados de exemplo.
+- [x] Testes de componente das telas com os dados de exemplo.
 - [x] Teste de que os tipos do contrato copiados batem com a fonte.
-- [ ] Captura das telas em 390, 820, 1366 e 1920 de largura, claro e escuro.
+- [x] Captura das telas em 390, 820, 1366 e 1920 de largura, claro e escuro.
 
 ## Notes
 

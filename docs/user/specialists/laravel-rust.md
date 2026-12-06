@@ -71,6 +71,31 @@ o tráfego e verifica a execução da fila e da agenda.
   O `build.rs` inclui as migrations no binário. A spec registra o
   binário e os processos que o deploy precisa executar.
 
+## Fase de servidor no fluxo mockup-first
+
+No fluxo `mockup-first`, você aprova primeiro as telas com dados falsos: as
+páginas em `resources/js/pages/`, os componentes com stories e os dados de
+`mockup/data/`. Só depois o servidor Laravel for Rust é escrito, e ele precisa
+entregar às páginas exatamente os mesmos dados. Nada nas telas é refeito.
+
+1. `specsfy backend contract <spec>` mostra o que cada tela espera: os
+   nomes dos campos e o tipo de cada um.
+2. O agente escreve um handler que devolve `inertia::render` com a mesma página e os mesmos campos. Lista vazia vai como
+   lista vazia, e o campo `error` vai vazio quando deu tudo certo.
+3. Os formulários validam os mesmos campos do mockup e devolvem o erro de
+   cada campo.
+4. A aplicação sobe com `cargo run` e os testes rodam com `cargo test`, os
+   comandos que o Specsfy usa para essa stack.
+5. `specsfy compare --spec <spec>` pede cada tela à aplicação e aponta
+   campo faltando, sobrando ou com tipo diferente. A entrega só fecha sem
+   diferença.
+
+Diferente do Laravel em PHP, não há Wayfinder para gerar as rotas em TypeScript: as páginas usam os caminhos escritos (`/customers`). O exemplo pede a versão de Rust declarada no esqueleto.
+
+O especialista traz um exemplo completo, o cadastro de clientes
+(`Customers`): a página da lista, o cartão do cliente com a sua story, os
+dados falsos, o handler `customers.rs` e o teste `tests/customers.rs`.
+
 ## Testes sem perder o banco de desenvolvimento
 
 Antes de testar, rode `specsfy gate database --project .` e prossiga

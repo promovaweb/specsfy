@@ -133,6 +133,9 @@ A regra vale para cada spec do programa:
 - [x] Passagem de fase recusada sem as condições e aceita com `--force`,
   com o motivo no `history`.
 - [x] Gate de tarefas reprova tarefa de servidor na fase `mockup`.
+- [ ] Ensaio real nos quatro agentes (Claude Code, Codex, Antigravity CLI e
+  OpenCode): cada sessão chama uma tool do MCP e executa uma skill nova num
+  projeto de teste.
 
 ## Notes
 

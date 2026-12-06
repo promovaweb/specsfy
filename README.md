@@ -56,6 +56,14 @@ responsabilidades próprias.
 | TUI | `specsfy` | acompanhar specs, gates e tarefas |
 | MCP | `specsfy mcp` | agentes que acessam o projeto por ferramentas |
 
+A versão 2 está em desenvolvimento na branch
+[`v2`](https://github.com/promovaweb/specsfy/tree/v2). Ela acrescenta o fluxo
+`mockup-first`, com o mockup real antes do servidor, o status e o tempo das
+tarefas, os agentes por papel e o painel web aberto por `specsfy serve`.
+Projeto sem `.specsfy/project.json` continua igual à versão 1. Veja a
+[jornada mockup-first](docs/user/v2-journey.md) e o
+[guia de migração](docs/user/migration-v2.md).
+
 ## Instalação
 
 O pacote npm pede Node.js 18 ou superior e npm. O executável da GitHub Release

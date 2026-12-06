@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpen,
     Building2,
+    Contact,
     FolderGit2,
     LayoutGrid,
     Users,
@@ -46,6 +47,11 @@ export function AppSidebar() {
             title: 'Teams',
             href: teamsDirectory(),
             icon: Building2,
+        },
+        {
+            title: 'Customers',
+            href: '/customers',
+            icon: Contact,
         },
     ];
 

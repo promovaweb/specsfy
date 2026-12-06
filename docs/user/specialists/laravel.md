@@ -111,6 +111,31 @@ e o guia [MCP](mcp.md) para o contrato do protocolo.
 - `.specsfy/PACKAGES.md` continua como a relação completa, incluindo as
   dependências transitivas.
 
+## Fase de servidor no fluxo mockup-first
+
+No fluxo `mockup-first`, você aprova primeiro as telas com dados falsos: as
+páginas em `resources/js/pages/`, os componentes com stories e os dados de
+`mockup/data/`. Só depois o servidor Laravel em PHP é escrito, e ele precisa
+entregar às páginas exatamente os mesmos dados. Nada nas telas é refeito.
+
+1. `specsfy backend contract <spec>` mostra o que cada tela espera: os
+   nomes dos campos e o tipo de cada um.
+2. O agente escreve um controller que devolve `Inertia::render` com a mesma página e os mesmos campos. Lista vazia vai como
+   lista vazia, e o campo `error` vai vazio quando deu tudo certo.
+3. Os formulários validam os mesmos campos do mockup e devolvem o erro de
+   cada campo.
+4. A aplicação sobe com `php artisan serve` e os testes rodam com `php artisan test`, os
+   comandos que o Specsfy usa para essa stack.
+5. `specsfy compare --spec <spec>` pede cada tela à aplicação e aponta
+   campo faltando, sobrando ou com tipo diferente. A entrega só fecha sem
+   diferença.
+
+Em produção, o servidor continua sendo o Octane com Open Swoole.
+
+O especialista traz um exemplo completo, o cadastro de clientes
+(`Customers`): a página da lista, o cartão do cliente com a sua story, os
+dados falsos, o controller `CustomerController.php` e o teste Pest `CustomerTest.php`.
+
 ## Testes sem perder o banco de desenvolvimento
 
 Pest e PHPUnit só rodam quando o `.env.testing` existe, com `APP_ENV=testing` e

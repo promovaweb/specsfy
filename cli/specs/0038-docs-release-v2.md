@@ -43,9 +43,9 @@ na branch `v2` e a versão estável sincronizada com ebook, site e Hub.
 ## Tasks
 
 - [ ] Versão de pré-release aceita pelos validadores e pelo workflow.
-- [ ] `CLISPEC.md` e `cli/docs/` com a superfície da v2.
-- [ ] `docs/user/` e `docs/develop/` com o percurso e os contratos.
-- [ ] Guia de migração.
+- [x] `CLISPEC.md` e `cli/docs/` com a superfície da v2.
+- [x] `docs/user/` e `docs/develop/` com o percurso e os contratos.
+- [x] Guia de migração.
 - [ ] Ebook regenerado e release estável sincronizada.
 
 ## Tests

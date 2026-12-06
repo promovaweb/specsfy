@@ -39,6 +39,7 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Componente visual React, escolha ou reaproveitamento de blocos | `ui-components` | `components` |
 | Composições ou registry ReUI | `ui-components` | `reui` |
 | Primitives ou registry shadcn/ui | `ui-components` | `shadcn` |
+| Peças animadas ou registry Kokonut UI | `ui-components` | `kokonut` |
 | React em Laravel ou SPA, composição, hooks ou estado em React | `react` | `padrão` |
 | Página Inertia, layout persistente, useForm, props compartilhadas, recarga parcial ou protocolo X-Inertia | `inertia` | `padrão` |
 | Storybook, story de componente, variações e estados visuais, função play ou gate storybook | `storybook` | `padrão` |

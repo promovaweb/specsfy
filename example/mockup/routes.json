@@ -1,0 +1,49 @@
+{
+  "schema": "specsfy.mockup/1",
+  "seed": 20261206,
+  "routes": [
+    {
+      "path": "/",
+      "page": "welcome",
+      "data": "welcome.index",
+      "variants": ["default", "empty", "error"],
+      "actions": []
+    },
+    {
+      "path": "/customers",
+      "page": "customers/index",
+      "data": "customers.index",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Customer created." } }
+      ]
+    },
+    {
+      "path": "/customers/create",
+      "page": "customers/form",
+      "data": "customers.create",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Customer created." } }
+      ]
+    },
+    {
+      "path": "/customers/:id",
+      "page": "customers/show",
+      "data": "customers.show",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "delete", "path": "/customers/:id", "redirect": "/customers", "flash": { "success": "Customer deleted." } }
+      ]
+    },
+    {
+      "path": "/customers/:id/edit",
+      "page": "customers/form",
+      "data": "customers.edit",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "put", "path": "/customers/:id", "redirect": "/customers/:id", "flash": { "success": "Customer updated." } }
+      ]
+    }
+  ]
+}

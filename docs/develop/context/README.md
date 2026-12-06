@@ -68,6 +68,7 @@ apropriada.
 | Persistência, migrations ou privacidade | [data/README.md](data/README.md) | a organização do contexto de dados mudar |
 | Fluxo que atravessa módulos | [flows/README.md](flows/README.md) | um mapa transversal for criado ou sua rota mudar, inclusive publicação do CLI |
 | Design system e padrões de interface | [design/README.md](design/README.md) | a fonte macro, os cenários CRUD ou a relação com `INTERFACE.md` mudar |
+| Programa v2: arquivos de `.specsfy/`, `spec.json`, camadas `domain/v2`, `server` e `web`, contrato da API, módulos gerados, trava dos executáveis nos testes e os quatro agentes | [v2.md](v2.md) | um arquivo, schema, camada, módulo gerado ou agente da v2 mudar |
 
 ## Precedência das fontes
 

@@ -14,27 +14,27 @@
     "specsfy-02-backlog": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4a66b586eed05631f6ff82c55140ae36df04cc3910af27493006d65c8604c9ae"
+      "computedHash": "d8faf3f1c5b572efee606b346dab05368f3d3f4a4ffade91eba99a47cae5746d"
     },
     "specsfy-03-specify": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4995054f1c76b2e96867df027d4b4707bd34f6ca0591896a67c1b57d2e4bde64"
+      "computedHash": "a8ba98e5106a7c5e51d387eb48abec44ec0e2fab2c72924eadbcfc0507f2615b"
     },
     "specsfy-04-validate": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "54036bfc0cc538d10f6e1c76127f5c16eb7d2467a12550177f414a21301e8e80"
+      "computedHash": "93fa8c0295945c152180cce37f29e04d0bbb6ade1a56ff4ab30246d6d5ff9bb4"
     },
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4ab1188cb42d652bdc99e07b14280a5acabb29bbda08ed36cb9a4b92109a9c8e"
+      "computedHash": "4ad78b5dd9596f46f2d19b2f36d35b7c74738a43482093a1d3f8d7eded05207e"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "b2b2a6f72c10c34ce7ab70a53ef83ecc1c5862873ce73e5c264c9cf84cf01760"
+      "computedHash": "c3c30c58c0b5d57f7101d1baabeba79d93e407f7fb782d314e42f9b4b28a7a00"
     },
     "specsfy-changelog": {
       "source": "../skills",
@@ -109,7 +109,7 @@
     "specsfy-specialist-laravel": {
       "source": "../specialists",
       "sourceType": "local",
-      "computedHash": "6e2b72fdaf5ca5d6ce31410d0149d08968123d72b480c9aa3220fb81a35880c5"
+      "computedHash": "b4169091b3af8c5c579bcf09fbad742fed5e02168828b8dc7a545fc871d8bd24"
     },
     "specsfy-specialist-modeling": {
       "source": "../specialists",
@@ -139,12 +139,12 @@
     "specsfy-specialist-ui-components": {
       "source": "../specialists",
       "sourceType": "local",
-      "computedHash": "7791d2d40046ced302a439fa28791bf0dbb91f7c6f124f73a995e5f73c4f499f"
+      "computedHash": "439bc22b9808d0c6d33690ff4cb11556a327e0df293635b412b0917ef0556029"
     },
     "specsfy-update-spec": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "52ce51d5da718fa56b983124bd21fbe621ff7e80e1da9cab368283362b08183b"
+      "computedHash": "1b30b3223a94868dea64e79a6f77d881fbcbb38e4162616904536c2cbba3f029"
     }
   }
 }

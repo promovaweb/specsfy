@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-06T13:12:51Z",
-  "source_sha256": "c7e83fc26be0c6f7f29f4fda6929b710c42b2f5bc44e79deb884931d8f8a161e",
+  "generated_at": "2026-12-06T13:43:15Z",
+  "source_sha256": "04c696eca57d0e29ae9f4a89d2b79478db61da540022bd871b69f2ed726e98c1",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -73,6 +73,7 @@
     "docs/user/laravel.md",
     "docs/user/method-reference.md",
     "docs/user/method.md",
+    "docs/user/migration-v2.md",
     "docs/user/milestones.md",
     "docs/user/nextjs.md",
     "docs/user/panel.md",
@@ -167,11 +168,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "0f81683ba77545a9723b132648bf51c287d71129b52c394c630afc2f32f58d42"
+      "sha256": "c30df1a6bf2c006b9bb0cbf51acdf1632043d4afb183f909d144ad56ca7aa39b"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "05f9b433ceea9aa4388196cc3fef80a61cf10af661d5f84d77c646a5fd82ca81"
+      "sha256": "c416fcbd0ce3d0f81e29bbc1e99a847f96c623468d8aee737bea576f102516cb"
     }
   }
 }

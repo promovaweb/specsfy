@@ -17,6 +17,7 @@ Para Laravel, descreva módulos de domínio, fronteiras HTTP/console e use `data
 | Estrutura | Schema/migration | `database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php` |
 | Estrutura | Schema/migration | `database/migrations/2026_01_27_000001_create_teams_table.php` |
 | Estrutura | Schema/migration | `database/migrations/2026_01_27_000002_add_current_team_id_to_users_table.php` |
+| Estrutura | Schema/migration | `database/migrations/2026_12_06_132110_create_customers_table.php` |
 
 ## Estruturas detectadas
 
@@ -34,6 +35,7 @@ Para Laravel, descreva módulos de domínio, fronteiras HTTP/console e use `data
 | teams | Tabela | id, name, slug, is_personal, created_at, updated_at, deleted_at | Não detectadas | `database/migrations/2026_01_27_000001_create_teams_table.php` |
 | team_members | Tabela | id, team_id, user_id, role, created_at, updated_at | team_id → teams.id (CASCADE); user_id → users.id (CASCADE) | `database/migrations/2026_01_27_000001_create_teams_table.php` |
 | team_invitations | Tabela | id, code, team_id, email, role, invited_by, expires_at, accepted_at, created_at, updated_at | team_id → teams.id (CASCADE); invited_by → users.id (CASCADE) | `database/migrations/2026_01_27_000001_create_teams_table.php` |
+| customers | Tabela | id, name, email (único), company, status (indexado, padrão `active`), created_at, updated_at | Não detectadas | `database/migrations/2026_12_06_132110_create_customers_table.php` |
 <!-- specsfy:database:end -->
 
 ## Decisões, ownership e retenção
