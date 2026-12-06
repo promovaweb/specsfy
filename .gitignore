@@ -87,3 +87,8 @@ __pycache__/
 !/example/storage/framework/views/.gitkeep
 /example/storage/logs/*
 !/example/storage/logs/.gitkeep
+
+# web (painel)
+/web/node_modules/
+/web/dist/
+/web/.captures/

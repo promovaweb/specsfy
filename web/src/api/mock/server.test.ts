@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import { createMockServer } from "./server";
+
+const NOW = Date.parse("2026-12-06T15:00:00Z");
+const make = () => createMockServer({ now: () => NOW });
+const ok = <T,>(response: { status: number; body: unknown }) => {
+  expect(response.status).toBeLessThan(300);
+  return (response.body as { ok: true; data: T }).data;
+};
+
+describe("mock server", () => {
+  it("serves every GET route of the contract with an envelope", () => {
+    const server = make();
+    for (const path of ["/project", "/specs", "/specs/0004", "/backlog", "/inbox", "/milestones", "/tree", "/files?path=MVP.md", "/timesheet", "/time/gaps", "/agents", "/feedback", "/comments", "/changelog", "/releases", "/releases/0.2.0", "/timeline", "/trace", "/mockup/routes", "/storybook", "/servers"]) {
+      const response = server.handle("GET", `/api/v1${path}`);
+      expect(response.status, path).toBe(200);
+      expect((response.body as { ok: boolean }).ok, path).toBe(true);
+    }
+  });
+
+  it("answers an unknown route with not_found", () => {
+    const response = make().handle("GET", "/api/v1/nope");
+    expect(response.status).toBe(404);
+  });
+
+  it("turns a new comment into a review task R and syncs its state", () => {
+    const server = make();
+    const events: string[] = [];
+    server.subscribe((event) => events.push(event.type));
+    const comment = ok<{ id: string; reviewTask: string | null }>(
+      server.handle("POST", "/api/v1/comments", { spec: "0006", anchor: { type: "document", heading: null, task: null, quote: null, prefix: null, suffix: null }, text: "Falta o plano anual." }),
+    );
+    expect(comment.reviewTask).toMatch(/^R\d{3}$/);
+    expect(events).toContain("comment.created");
+    let spec = ok<{ reviewTasks: Array<{ id: string; status: string }>; markdown: string }>(server.handle("GET", "/api/v1/specs/0006"));
+    const task = spec.reviewTasks.find((item) => item.id === comment.reviewTask)!;
+    expect(task.status).toBe("open");
+    expect(spec.markdown).toContain("15. Comentários e revisão");
+    expect(spec.markdown).toContain(`[ ] ${comment.reviewTask}`);
+
+    ok(server.handle("POST", `/api/v1/specs/0006/tasks/${comment.reviewTask}/status`, { status: "done" }));
+    const after = ok<Array<{ id: string; status: string }>>(server.handle("GET", "/api/v1/comments?spec=0006")).find((item) => item.id === comment.id)!;
+    expect(after.status).toBe("applied");
+
+    ok(server.handle("PATCH", `/api/v1/comments/${comment.id}`, { status: "open" }));
+    spec = ok(server.handle("GET", "/api/v1/specs/0006"));
+    expect(spec.reviewTasks.find((item) => item.id === comment.reviewTask)!.status).toBe("open");
+  });
+
+  it("keeps the review total apart from the T tasks", () => {
+    const summary = ok<{ specs: Array<{ id: string; tasks: { total: number }; review: { total: number } }> }>(make().handle("GET", "/api/v1/specs")).specs.find((spec) => spec.id === "0004")!;
+    expect(summary.review.total).toBeGreaterThan(0);
+    expect(summary.tasks.total).toBe(5);
+  });
+
+  it("rejects a write with an old etag and returns the disk version", () => {
+    const server = make();
+    const file = ok<{ etag: string; content: string }>(server.handle("GET", "/api/v1/files?path=MVP.md"));
+    ok(server.handle("PUT", "/api/v1/files?path=MVP.md", { content: file.content + "\nnovo", etag: file.etag }));
+    const conflict = server.handle("PUT", "/api/v1/files?path=MVP.md", { content: "outra", etag: file.etag });
+    expect(conflict.status).toBe(409);
+    const error = (conflict.body as unknown as { error: { code: string; details: { content: string } } }).error;
+    expect(error.code).toBe("conflict");
+    expect(error.details.content).toContain("novo");
+  });
+
+  it("refuses to write outside the editable roots", () => {
+    const response = make().handle("PUT", "/api/v1/files?path=app/Models/User.php", { content: "x", etag: "W/\"0\"" });
+    expect(response.status).toBe(403);
+  });
+
+  it("cuts a release from Não lançado and emits release.changed", () => {
+    const server = make();
+    const events: string[] = [];
+    server.subscribe((event) => events.push(event.type));
+    const before = ok<{ suggested: { version: string } | null; releases: Array<{ status: string; items: unknown[] }> }>(server.handle("GET", "/api/v1/releases"));
+    expect(before.suggested?.version).toBe("0.3.0");
+    const cut = ok<{ version: string; status: string; items: unknown[] }>(server.handle("POST", "/api/v1/releases/cut", { tag: true }));
+    expect(cut.version).toBe("0.3.0");
+    expect(cut.status).toBe("released");
+    expect(cut.items.length).toBe(3);
+    expect(events).toContain("release.changed");
+    const after = ok<{ current: string; releases: Array<{ status: string; items: unknown[] }> }>(server.handle("GET", "/api/v1/releases"));
+    expect(after.current).toBe("0.3.0");
+    expect(after.releases.find((release) => release.status === "unreleased")?.items ?? []).toHaveLength(0);
+  });
+
+  it("never invents dates in the Pela frente zone", () => {
+    const timeline = ok<{ events: Array<{ zone: string; at: string | null; type: string; target?: string | null }> }>(make().handle("GET", "/api/v1/timeline"));
+    const next = timeline.events.filter((event) => event.zone === "next");
+    expect(next.length).toBeGreaterThan(0);
+    for (const event of next) if (event.at) expect(event.at.slice(0, 10)).toBe("2027-02-15");
+  });
+
+  it("splits the timesheet per local day and lists the open entries as gaps", () => {
+    const server = make();
+    const sheet = ok<{ timezone: string; groups: Array<{ key: string }> }>(server.handle("GET", "/api/v1/timesheet?group=day"));
+    expect(sheet.timezone).toBe("America/Sao_Paulo");
+    expect(sheet.groups.length).toBeGreaterThan(3);
+    const gaps = ok<Array<{ spec: string; task: string }>>(server.handle("GET", "/api/v1/time/gaps"));
+    expect(gaps.map((gap) => `${gap.spec} ${gap.task}`)).toEqual(expect.arrayContaining(["0003 T004", "0005 T002"]));
+  });
+});

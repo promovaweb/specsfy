@@ -1,0 +1,220 @@
+/*
+ * Specsfy panel theme. Tokens follow the brand (brand/global.css): teal
+ * primary, violet accent, deep ink neutrals, Manrope for headings and Inter
+ * for text, both served locally from /fonts. Light and dark modes switch by
+ * the `.dark` class on <html>, set from the system or the theme button.
+ */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("/fonts/manrope-latin.woff2") format("woff2"); }
+
+:root {
+  --background: #f5f8f9;
+  --surface: #ffffff;
+  --surface-2: #eef4f6;
+  --surface-3: #e2ebee;
+  --foreground: #001117;
+  --muted: #476370;
+  --subtle: #7d95a0;
+  --border: #d5e1e5;
+  --border-strong: #b2c6ce;
+  --primary: #15626a;
+  --primary-strong: #0e4a51;
+  --primary-soft: #ccfbf6;
+  --primary-foreground: #ffffff;
+  --accent: #6d28d9;
+  --accent-soft: #ede9fe;
+  --accent-foreground: #ffffff;
+  --ink: #021c26;
+  --ink-foreground: #e4ebee;
+  --success: #047857;
+  --success-soft: #d1fae5;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --info: #1d4ed8;
+  --info-soft: #dbeafe;
+  --focus: #15626a;
+  --chart-1: #23afa2;
+  --chart-2: #7c3aed;
+  --chart-3: #f59e0b;
+  --chart-4: #3b82f6;
+  --chart-5: #e11d48;
+  --chart-6: #64748b;
+  --shadow: 0 1px 2px rgb(2 28 38 / 0.05), 0 8px 24px -12px rgb(2 28 38 / 0.12);
+  --grid-line: rgb(2 28 38 / 0.045);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #000a0e;
+  --surface: #03161d;
+  --surface-2: #072029;
+  --surface-3: #0c2e3a;
+  --foreground: #f2f8f9;
+  --muted: #a3b8c0;
+  --subtle: #6f8a95;
+  --border: #12323d;
+  --border-strong: #2d4c58;
+  --primary: #37e1d0;
+  --primary-strong: #5eede1;
+  --primary-soft: #083a3c;
+  --primary-foreground: #00161e;
+  --accent: #c4b5fd;
+  --accent-soft: #241446;
+  --accent-foreground: #1b0b3a;
+  --ink: #00080b;
+  --ink-foreground: #d7e3e7;
+  --success: #6ee7b7;
+  --success-soft: #06302a;
+  --warning: #fcd34d;
+  --warning-soft: #3a2a06;
+  --danger: #fca5a5;
+  --danger-soft: #3d0f12;
+  --info: #93c5fd;
+  --info-soft: #0d2347;
+  --focus: #5eede1;
+  --chart-1: #37e1d0;
+  --chart-2: #a78bfa;
+  --chart-3: #fbbf24;
+  --chart-4: #60a5fa;
+  --chart-5: #fb7185;
+  --chart-6: #94a3b8;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 30px -14px rgb(0 0 0 / 0.7);
+  --grid-line: rgb(242 248 249 / 0.04);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Manrope", "Inter", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-focus: var(--focus);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --shadow-card: var(--shadow);
+  --radius-card: 14px;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  code, kbd, pre { font-family: var(--font-mono); }
+}
+
+@layer components {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .bg-grid {
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+  .live-dot { position: relative; }
+  .live-dot::after {
+    content: ""; position: absolute; inset: -3px; border-radius: 999px; border: 2px solid currentColor; opacity: 0;
+    animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .shimmer {
+    background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  .comment-mark {
+    background: color-mix(in oklab, var(--warning) 22%, transparent);
+    border-bottom: 2px solid color-mix(in oklab, var(--warning) 70%, transparent);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .comment-mark[data-active="true"] { background: color-mix(in oklab, var(--accent) 28%, transparent); border-color: var(--accent); }
+}
+
+@keyframes live-ping { 0% { transform: scale(0.8); opacity: 0.7; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .live-dot::after { display: none; }
+}
+
+/* Rendered Markdown (react-markdown output). */
+.prose-spec { color: var(--foreground); font-size: 15px; line-height: 1.7; }
+.prose-spec > * + * { margin-top: 0.9em; }
+.prose-spec h1 { font-size: 1.65rem; font-weight: 800; line-height: 1.25; margin: 0 0 0.6em; }
+.prose-spec h2 { font-size: 1.25rem; font-weight: 800; margin-top: 2em; padding-bottom: 0.35em; border-bottom: 1px solid var(--border); }
+.prose-spec h3 { font-size: 1.05rem; font-weight: 700; margin-top: 1.6em; }
+.prose-spec h4 { font-size: 0.95rem; font-weight: 700; margin-top: 1.2em; color: var(--muted); }
+.prose-spec a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.prose-spec ul { padding-left: 1.3em; list-style: disc; }
+.prose-spec ol { padding-left: 1.3em; list-style: decimal; }
+.prose-spec li + li { margin-top: 0.25em; }
+.prose-spec li > ul { margin-top: 0.3em; }
+.prose-spec ul.contains-task-list { list-style: none; padding-left: 0.2em; }
+.prose-spec ul.contains-task-list ul.contains-task-list { padding-left: 1.6em; }
+.prose-spec input[type="checkbox"] { accent-color: var(--primary); margin-right: 0.45em; transform: translateY(1px); }
+.prose-spec code { font-size: 0.86em; background: var(--surface-2); padding: 0.12em 0.4em; border-radius: 6px; border: 1px solid var(--border); }
+.prose-spec pre { background: var(--ink); color: var(--ink-foreground); padding: 14px 16px; border-radius: 12px; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+.prose-spec pre code { background: none; border: 0; padding: 0; color: inherit; }
+.prose-spec blockquote { border-left: 3px solid var(--accent); padding: 0.2em 0 0.2em 1em; color: var(--muted); }
+.prose-spec table { width: 100%; border-collapse: collapse; font-size: 0.9em; display: block; overflow-x: auto; }
+.prose-spec th, .prose-spec td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+.prose-spec th { background: var(--surface-2); font-weight: 600; }
+.prose-spec hr { border: 0; border-top: 1px solid var(--border); }
+
+/* Grid and flex children shrink below their content width, so a wide table
+   or board scrolls inside its own box instead of widening the page. */
+:where(.grid) > *,
+:where(main) :where(.flex-1) {
+  min-width: 0;
+}
+
+/* Absolutely positioned descendants (such as .sr-only labels) are clipped by
+   a scroll box only when it is their containing block. */
+:where(.overflow-x-auto, .overflow-auto, .overflow-y-auto) {
+  position: relative;
+}
