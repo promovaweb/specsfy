@@ -26,6 +26,23 @@ interface (spec 0033).
   cada um, altera o `spec.md` dentro das regras do método (mudança de
   comportamento reabre os gates) e marca `applied`. Ela não fecha
   comentário sem resposta.
+- Todo comentário de spec e toda sugestão da interface (spec 0033) vira uma
+  tarefa de revisão no `spec.md`, na seção `15. Comentários e revisão`,
+  criada pelo binário no momento em que o comentário nasce. A linha segue o
+  estilo das tarefas: `- [ ] R003 [comentário c-…] Prazo de cancelamento no
+  plano básico é de 48 horas`, ou `[sugestão f-…]` quando vem da interface,
+  com a rota e a resolução.
+- A tarefa de revisão usa os mesmos quatro marcadores da spec 0027 e segue
+  o estado do comentário: `open` é `[ ]`, `planned` é `[~]`, `applied` é
+  `[x]`, e `dismissed` é `[x]` com `(descartado: motivo)` no fim da linha.
+  Trocar o status da tarefa pelo CLI, pela TUI ou pelo painel muda o
+  comentário, e o contrário também.
+- Tarefas de revisão recebem status, flag, agente e entradas de tempo como
+  qualquer tarefa. No progresso elas contam num total próprio
+  (`review`), separado das tarefas `T`, e o gate de entrega reprova com
+  tarefa de revisão aberta.
+- O painel mostra a área Comentários e revisão na tela Spec, abaixo das
+  tarefas, com a mesma apresentação: status, flag, relógio e a conversa.
 - Quando o texto ancorado muda ou some, o comentário continua existindo,
   marcado como `detached`, com a citação original guardada.
 - Backlog, inbox, `MVP.md` e `PROJECT.md` também aceitam comentário, pelo
@@ -101,6 +118,8 @@ Eventos `comment.created` e `comment.changed`.
 ## Tasks
 
 - [ ] Módulo de comentários com âncora por citação e reancoragem.
+- [ ] Tarefa de revisão `R` criada e sincronizada com o comentário e com a
+  sugestão, na seção `15. Comentários e revisão`.
 - [ ] Commands, tools, rotas e eventos.
 - [ ] Margem de comentários, seleção de trecho e conversa no painel.
 - [ ] `specsfy-update-spec` lê, responde e aplica os comentários.
@@ -112,9 +131,13 @@ Eventos `comment.created` e `comment.changed`.
 - [ ] Trecho apagado marca `detached` e preserva a citação.
 - [ ] Resposta criada pelo MCP chega ao painel por evento.
 - [ ] Gate de definição com comentário aberto nos dois fluxos.
+- [ ] Comentário criado gera a linha `R`; marcar a linha como fechada muda o
+  comentário para `applied`; total `review` separado no progresso.
 
 ## Notes
 
 - 2026-12-06: pedido do Luiz: comentar as specs pela interface e comentar
   a interface pelo front-end. O segundo caso é a barra do mockup da spec
   0033; esta spec cobre o primeiro.
+- 2026-12-06: o Luiz pediu que comentários e revisões virem tarefa na spec,
+  numa área própria, no estilo das tarefas, gravados nos JSON de apoio.
