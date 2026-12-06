@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-06T15:51:42Z",
-  "source_sha256": "b406988c0cf8ab951aac068792da0ffce7a0681685d773d13c12bca79680a8ce",
+  "generated_at": "2026-12-06T17:45:13Z",
+  "source_sha256": "042f6ff8e6659891518b3486aaa00a981a9b2de27ac5273062559536d5a3e38f",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -145,7 +145,7 @@
       "natureza": "normativo"
     },
     "docs/user/installation.md": {
-      "autoridade": "interfaces públicas de `cli/` e `skills/`",
+      "autoridade": "interface pública do binário `specsfy` e de `skills/`",
       "escopo": "instalação do CLI e do framework em um projeto consumidor",
       "natureza": "normativo"
     },
@@ -155,12 +155,12 @@
       "natureza": "guia de uso"
     },
     "docs/user/reference.md": {
-      "autoridade": "contrato central de `skills/Spec.md` e interface pública de `cli/`",
+      "autoridade": "contrato central de `skills/Spec.md` e interface pública do binário `specsfy`",
       "escopo": "consulta rápida de arquivos, estados, gates, skills, comandos e termos",
       "natureza": "referência"
     },
     "docs/user/use-cases.md": {
-      "autoridade": "metodologia executável de `skills/` e interface pública de `cli/`",
+      "autoridade": "metodologia executável de `skills/` e interface pública do binário `specsfy`",
       "escopo": "situações recorrentes em projetos consumidores",
       "natureza": "guia de uso"
     }
@@ -168,11 +168,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "4f701cf4177b31faf518b279ee0c1ad45335a98e9073bdb4138fc25574ae6af9"
+      "sha256": "18e18e60d9fcf1938d1d45ac5021be2301efb69db7353bcb2f69525a425acb82"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "dbbfe07d229ec4e707228bd1be5457db650b9ae9911a41e7f99a5b37904323e0"
+      "sha256": "61411fd84b9e7687fae88abdbc308f49f7af36ae7e0282d904c07ca87a543564"
     }
   }
 }
