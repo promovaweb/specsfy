@@ -93,4 +93,4 @@ começa:
 
 - [Inertia.js Protocol](https://inertiajs.com/the-protocol)
 - [Inertia.js Client-Side Setup](https://inertiajs.com/client-side-setup)
-- Spec interna do Specsfy: `cli/specs/0033-mockup-real.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0033-mockup-real.md`, no repositório `promovaweb/specsfy-cli`

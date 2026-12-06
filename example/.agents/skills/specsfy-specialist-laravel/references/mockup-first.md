@@ -104,4 +104,4 @@ complementares:
 - [Testes de página Inertia](https://inertiajs.com/testing)
 - [Form Requests](https://laravel.com/docs/validation#form-request-validation)
 - [Testes de banco](https://laravel.com/docs/database-testing)
-- Documentação do Specsfy: `cli/docs/mockup.md` e `cli/docs/backend.md`, no repositório `promovaweb/specsfy`.
+- Documentação do Specsfy: `docs/mockup.md` e `docs/backend.md`, no repositório `promovaweb/specsfy-cli`.

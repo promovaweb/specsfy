@@ -69,6 +69,6 @@ objetos opacos que escondam o nome das variações.
 
 ## Fontes oficiais
 
-- Spec interna do Specsfy: `cli/specs/0034-storybook.md`
-- Spec interna do Specsfy: `cli/specs/0033-mockup-real.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0034-storybook.md`, no repositório `promovaweb/specsfy-cli`
+- Spec interna do Specsfy: `docs/legacy/specs/0033-mockup-real.md`, no repositório `promovaweb/specsfy-cli`
 - [Storybook CLI](https://storybook.js.org/docs/api/cli-options)

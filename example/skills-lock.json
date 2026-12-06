@@ -54,7 +54,7 @@
     "specsfy-milestones": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "2482acd221e1099d3b618432765a260b15ca20d06d2716061dc20728819cb492"
+      "computedHash": "bd498a839218cdbae4689166cac75291aeed6fe9da82c736c88e35fdfe02ed81"
     },
     "specsfy-mockup-review": {
       "source": "../skills",
@@ -109,7 +109,7 @@
     "specsfy-specialist-laravel": {
       "source": "../specialists",
       "sourceType": "local",
-      "computedHash": "2d9bfa4520f6b55db1b03ee115f38d83b711e25e6a59a1f2d0bf51120b2b3cf3"
+      "computedHash": "d4c246b334cb5c2960dee526909fb6373791c2a0f12050477df4499cd6abc271"
     },
     "specsfy-specialist-modeling": {
       "source": "../specialists",

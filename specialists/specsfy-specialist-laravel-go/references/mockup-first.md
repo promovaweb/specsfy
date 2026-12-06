@@ -165,4 +165,4 @@ não entram no `share`.
 - [Migrations](https://laravel.com/go/docs/migrations)
 - [Repositório do framework](https://github.com/laravel/go-framework)
 - [Protocolo Inertia v3](https://inertiajs.com/docs/v3)
-- Documentação do Specsfy: `cli/docs/mockup.md` e `cli/docs/backend.md`, no repositório `promovaweb/specsfy`.
+- Documentação do Specsfy: `docs/mockup.md` e `docs/backend.md`, no repositório `promovaweb/specsfy-cli`.

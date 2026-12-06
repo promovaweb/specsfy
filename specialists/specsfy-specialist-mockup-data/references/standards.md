@@ -67,5 +67,5 @@ Os arquivos em `examples/mockup/` demonstram um conjunto completo e compilável:
 - [Uso e instâncias customizadas com Locale](https://fakerjs.dev/guide/localization.html)
 - [Reprodutibilidade e `seed`](https://fakerjs.dev/guide/usage.html#reproducible-results)
 - [API `setDefaultRefDate`](https://fakerjs.dev/api/faker.html#setdefaultrefdate)
-- Spec interna do Specsfy: `cli/specs/0033-mockup-real.md`
-- Spec interna do Specsfy: `cli/specs/0036-skills-especialistas-v2.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0033-mockup-real.md`, no repositório `promovaweb/specsfy-cli`
+- Spec interna do Specsfy: `docs/legacy/specs/0036-skills-especialistas-v2.md`, no repositório `promovaweb/specsfy-cli`

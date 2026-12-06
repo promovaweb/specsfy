@@ -54,4 +54,4 @@ Antes de concluir um módulo em `mockup/data/`, confirme três invariantes:
 
 - [Inertia.js Shared Data](https://inertiajs.com/shared-data)
 - [Faker.js Reproducible Results](https://fakerjs.dev/guide/usage.html#reproducible-results)
-- Spec interna do Specsfy: `cli/specs/0033-mockup-real.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0033-mockup-real.md`, no repositório `promovaweb/specsfy-cli`

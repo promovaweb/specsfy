@@ -66,4 +66,4 @@ Os arquivos em `examples/` demonstram a configuração e um componente completo:
 - [Funções play e testes de interação](https://storybook.js.org/docs/writing-tests/interaction-testing)
 - [Testes de acessibilidade no Storybook](https://storybook.js.org/docs/writing-tests/accessibility-testing)
 - [Decorators, Parameters e GlobalTypes (Temas)](https://storybook.js.org/docs/writing-stories/decorators)
-- Spec interna do Specsfy: `cli/specs/0034-storybook.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0034-storybook.md`, no repositório `promovaweb/specsfy-cli`

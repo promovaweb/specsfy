@@ -35,7 +35,8 @@ Specs pertencem a cada projeto consumidor. A raiz do monorepo
 executa este catálogo. A identidade pertence a [`brand/`](../brand/).
 Conhecimento técnico opcional pertence a
 [`specialists/`](../specialists/) e é instalado
-por [`cli/`](../cli/).
+pelo binário `specsfy`, do repositório
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 ## Metodologia executável
 

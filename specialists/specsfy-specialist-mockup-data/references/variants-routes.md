@@ -72,6 +72,6 @@ No mockup, formulários não gravam em banco, mas o fluxo completo funciona:
 
 ## Fontes oficiais
 
-- Spec interna do Specsfy: `cli/specs/0033-mockup-real.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0033-mockup-real.md`, no repositório `promovaweb/specsfy-cli`
 - [Inertia.js Protocol](https://inertiajs.com/the-protocol)
 - [JSON Schema / Estrutura de dados](https://json-schema.org/)

@@ -381,7 +381,7 @@ async function createMilestone(root, source, content, developmentThemes) {
 
 /* ------------------------------------------------------------------------ */
 /* Formato estruturado da skill specsfy-00-mvp (igual a `specsfy milestones  */
-/* import-mvp`, em cli/src/domain/v2/mvp-import.ts).                          */
+/* import-mvp`, em src/domain/v2/mvp-import.ts do specsfy-cli).            */
 /* ------------------------------------------------------------------------ */
 
 const MVP_ID = /\bMVP-(\d{3,})\b/u;
@@ -492,7 +492,7 @@ function slugWord(word) {
  * Título do backlog e da spec: o título curto, quando o MVP.md tem um; sem
  * ele, a primeira oração até 60 caracteres, cortada numa palavra e sem
  * artigo nem preposição no fim. O número MVP-NNN não entra no título.
- * Igual a `featureTitle` de `cli/src/domain/v2/mvp-import.ts`.
+ * Igual a `featureTitle` de `src/domain/v2/mvp-import.ts` (promovaweb/specsfy-cli).
  */
 function featureTitle(feature) {
   if (feature.short) return feature.short;
@@ -514,7 +514,7 @@ function featureTitle(feature) {
 /**
  * Slug do backlog e da spec: o título curto inteiro ou, sem ele, no máximo
  * cinco palavras do título, sem artigo nem preposição nas pontas e sem o
- * prefixo mvp-NNN. Igual a `featureSlug` de `cli/src/domain/v2/mvp-import.ts`.
+ * prefixo mvp-NNN. Igual a `featureSlug` de `src/domain/v2/mvp-import.ts` (promovaweb/specsfy-cli).
  */
 function featureSlug(feature) {
   const words = featureTitle(feature).normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase().split(/[^a-z0-9]+/u).filter(Boolean);

@@ -63,4 +63,4 @@ Ao desenhar os tipos na fase de interface:
 - [TypeScript Handbook - Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
 - [TypeScript `satisfies` Operator](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator)
 - [TypeScript Type-Only Imports](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#type-only-imports-and-export)
-- Spec interna do Specsfy: `cli/specs/0036-skills-especialistas-v2.md`
+- Spec interna do Specsfy: `docs/legacy/specs/0036-skills-especialistas-v2.md`, no repositório `promovaweb/specsfy-cli`

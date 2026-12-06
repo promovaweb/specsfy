@@ -89,7 +89,7 @@ normativa paralela.
 | visão geral pública | `specsfy/` |
 | identidade visual e verbal | `brand/` |
 | especialistas técnicos opcionais | `specialists/` |
-| CLI, TUI e instalação | `cli/` |
+| CLI, TUI e instalação | [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli) |
 
 Links entre módulos usam caminhos relativos; links públicos usam
 `https://github.com/promovaweb/specsfy`. Commits transversais podem incluir os

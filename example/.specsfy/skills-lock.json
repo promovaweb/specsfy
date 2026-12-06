@@ -28,8 +28,8 @@
     "specsfy-specialist-laravel": {
       "source": "specialists",
       "installed_at": "2026-07-25T14:46:27.733870+00:00",
-      "content_sha256": "83d5a9bb7437ec7d7b1e0b5e6b779e7e3e978ff4f6fdbd6dc6996641e51f2ee5",
-      "updated_at": "2026-12-06T15:04:19.894Z"
+      "content_sha256": "e39af64d4aa6494dc36c553f0f226033fbaf96aef0f5f76187e67624e29ae3ae",
+      "updated_at": "2026-12-06T17:38:59.243Z"
     },
     "specsfy-specialist-application-security": {
       "source": "specialists",
@@ -94,8 +94,8 @@
     "specsfy-milestones": {
       "source": "base",
       "installed_at": "2026-11-20T15:15:48.207Z",
-      "content_sha256": "182dd86a034080a223121193f215b1590af9f122f0ebd82b65dcd4cab8be008e",
-      "updated_at": "2026-12-06T15:04:19.793Z"
+      "content_sha256": "5fefa496e3ec65d26a77de32249b7ed499e1385afd0ced6eb41185ad0ffee03b",
+      "updated_at": "2026-12-06T17:38:58.182Z"
     },
     "specsfy-06-implement": {
       "source": "base",

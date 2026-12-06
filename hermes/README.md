@@ -110,4 +110,5 @@ marcadores, monta a distribuição numa pasta temporária e instala com
 o padrão do Hermes da sua máquina.
 
 A referência dos commands está em
-[`cli/docs/hermes.md`](../cli/docs/hermes.md).
+[`docs/hermes.md`](https://github.com/promovaweb/specsfy-cli/blob/main/docs/hermes.md),
+no repositório do binário.
