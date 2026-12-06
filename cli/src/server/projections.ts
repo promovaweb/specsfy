@@ -383,6 +383,7 @@ export async function migrationView(root: string): Promise<MigrationView> {
   const plan = await planMigration(root);
   return {
     needed: plan.needed,
+    v1: plan.v1,
     flow: plan.flow,
     command: `${manifest.bin} migrate v2 --check`,
     totals: plan.totals,

@@ -9,7 +9,7 @@
  *
  * States: `open`, `planned`, `applied` (with the task that solved it) and
  * `dismissed` (with the reason). A suggestion of a spec gets the review
- * task `R<n>` in `15. Comentários e revisão` the moment it is born
+ * task `R<n>` in `Comentários e revisão` the moment it is born
  * (`suggestionReviewTask`, spec 0039), and every state change brings the
  * task marker in step.
  */

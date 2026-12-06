@@ -16,7 +16,7 @@
  * - 0034 `.specsfy/storybook.json`;
  * - 0035 the server contract deduced from the mockup and `.specsfy/compare.json`;
  * - 0039 comments (`spec.json` `comments` or `.specsfy/comments/`) and the
- *   review tasks `R<n>` of section "15. Comentários e revisão";
+ *   review tasks `R<n>` of section "Comentários e revisão";
  * - 0040 `.specsfy/changelog.json` and releases;
  * - 0041 timeline and trace map (computed on every read, no file);
  * - 0042 `.specsfy/findings.json`, `.specsfy/hermes.json` and the Hermes agents;
@@ -299,7 +299,7 @@ export interface SpecDetail extends SpecSummary {
   markdown: string;
   etag: string;
   taskList: Task[];
-  /** Review tasks of section "15. Comentários e revisão" (spec 0039). */
+  /** Review tasks of section "Comentários e revisão" (spec 0039). */
   reviewTasks: ReviewTask[];
   stages: Record<Stage, { time: TimeEntry[]; seconds: number }>;
   reviews: Review[];
@@ -1201,6 +1201,12 @@ export interface MigrationSpecEntry extends MigrationEntry {
  */
 export interface MigrationView {
   needed: boolean;
+  /**
+   * `true` only for a v1 project (no `.specsfy/project.json` and specs
+   * without `spec.json`). A native v2 project with something to complete has
+   * `needed` without `v1` and the panel does not call it "version 1".
+   */
+  v1: boolean;
   flow: Flow;
   /** Command to review the plan, such as `specsfy migrate v2 --check`. */
   command: string;

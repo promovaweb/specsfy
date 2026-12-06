@@ -3,7 +3,7 @@
  * `comments list|show|add|reply|set`. Native definitions shared with the
  * MCP tools `comments_list`, `comments_add`, `comments_reply` and
  * `comments_set`. A spec comment creates its review task `R<n>` in
- * `15. Comentários e revisão`, and `comments set` keeps that task in step.
+ * `Comentários e revisão`, and `comments set` keeps that task in step.
  */
 import { manifest } from "../../app/manifest.ts";
 import { ExitCode } from "../../app/exit-codes.ts";
@@ -75,7 +75,7 @@ export const commentsAddDef: NativeProjectCommandDef = {
   description: "Comment a spec or a document: whole, a section, a task or a quoted passage.",
   longDescription:
     "Anchor: --quote (with optional --prefix, --suffix and --heading) for a passage, --task for a task, --heading for a section, nothing for the whole document. " +
-    "A spec comment also creates the review task R<n> in 15. Comentários e revisão. The author is --author, the running agent, or comments.author for a person.",
+    "A spec comment also creates the review task R<n> in Comentários e revisão. The author is --author, the running agent, or comments.author for a person.",
   effect: "write",
   exitCodes: [ExitCode.NOT_FOUND],
   params: [

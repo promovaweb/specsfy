@@ -177,7 +177,7 @@ export const feedbackAddDef: NativeProjectCommandDef = {
   tool: "feedback_add",
   description: "Record a mockup suggestion; the floating bar calls it, and so can a person or agent.",
   longDescription:
-    "The spec comes from --spec or from the route in mockup/routes.json. With a spec the suggestion goes to its feedback.json and gets the review task R<n> in 15. Comentários e revisão; without one it goes to .specsfy/feedback.json. " +
+    "The spec comes from --spec or from the route in mockup/routes.json. With a spec the suggestion goes to its feedback.json and gets the review task R<n> in Comentários e revisão; without one it goes to .specsfy/feedback.json. " +
     "--payload takes the JSON sent by the bar (variant, viewport, target, url); the explicit options win.",
   effect: "write",
   exitCodes: [ExitCode.NOT_FOUND],

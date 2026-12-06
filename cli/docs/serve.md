@@ -168,7 +168,7 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 | `GET /backend/contract?spec=` | Contrato de servidor das rotas (spec 0035): props deduzidas e ações de escrita, o mesmo `data` do `backend contract`. |
 | `GET /compare` | Último resultado do `compare` de cada rota (`.specsfy/compare.json`), com as contagens. |
 | `POST /compare` | Roda a comparação (`route`, `spec`, `url` opcionais) e devolve rotas e contagens; sem endereço da aplicação responde `503` com `server_unavailable`. |
-| `GET /migration` | Plano do `migrate v2 --check` (spec 0043): `needed`, `command`, `totals`, arquivos, specs, skills ausentes e avisos. O painel mostra o aviso na Visão geral e nunca aplica a migração. |
+| `GET /migration` | Plano do `migrate v2 --check` (spec 0043): `needed`, `v1` (só projeto sem `project.json` e com spec sem `spec.json`; o painel só fala em "versão 1" com ele), `command`, `totals`, arquivos, specs, skills ausentes e avisos. O painel mostra o aviso na Visão geral e nunca aplica a migração. |
 | `GET /events` | Server-Sent Events. |
 
 As rotas de `/findings` e `/hermes` (spec 0042) estão em

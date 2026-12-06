@@ -202,6 +202,31 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   pendente no `install`, no `update` (o `--check` sai com 10) e no
   `doctor --project` (check `claude-skills`), para as skills base, os
   especialistas instalados, o Designfy e o MVPfy.
+- `migrate v2` num projeto nativo da v2: o `spec.json` gravado por
+  `specs new`, `transition` e `tasks status` deixa de aparecer como
+  `update`; registro ausente segue o `spec.md` e papéis, etapas, links e
+  versão contam como iguais. O plano ganha `v1`, critério único da rota
+  `/migration` (campo `v1` no contrato), do painel, da TUI e do `doctor`.
+  Sem terminal e sem `--yes`, sai com 2 e pede `--yes` ou `--check`, em vez
+  do 130 sem mensagem.
+- Nome do comando no MCP: a entrada dos quatro agentes usa a key nova
+  `mcp.command`, senão o command que cada arquivo já tem, senão o nome com
+  que o binário foi chamado (`specsfy2`); `install`, `update` e
+  `migrate v2` não trocam mais um nome ajustado, e o conselho `agy-mcp` usa
+  o mesmo nome.
+- `install --specialist` sem `--latest`: skill do inventário ausente na
+  fonte explica a tag e sugere `--latest`; especialista que entra como
+  requisito de outro sai em `data.required` e num aviso no stderr.
+- Settings do projeto: `config list|get|set|unset --project <dir>` usam
+  `.specsfy/settings.json`, que vence o arquivo do usuário; o
+  `time.timezone` do projeto vale para a folha de ponto, o painel e a TUI.
+- Tempo da tarefa `R`: `comments set` e `feedback set` fecham a entrada
+  aberta da tarefa de revisão, e `tasks status ... done` numa tarefa já
+  `done` com entrada aberta também fecha.
+- Seção de revisão: `comments add` e `feedback add` criam
+  `Comentários e revisão` com o número livre seguinte (19 no template), no
+  fim da spec, sem repetir o 15 de `Ordem de execução`; a leitura aceita
+  qualquer número, inclusive o `15.` das specs antigas.
 
 ## [0.42.2] - 2026-12-03
 

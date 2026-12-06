@@ -102,6 +102,13 @@ export interface MigrationPlan {
   flow: Flow;
   /** `true` when at least one file would be created or updated. */
   needed: boolean;
+  /**
+   * `true` only for a v1 project: no `.specsfy/project.json` and at least
+   * one spec without `spec.json`. The panel, the TUI and `doctor` say
+   * "version 1" only then; a native v2 project with something to complete
+   * has `needed` without `v1`.
+   */
+  v1: boolean;
   project: MigrationItem & { phase: Phase | null };
   agents: MigrationItem;
   specs: SpecMigration[];
@@ -124,6 +131,8 @@ export interface MigrationResult {
 const COMPLETED = "completed";
 const FOLDER_ORDER = ["draft", "defined", "planned", "in-progress", "review", "completed"];
 const PHASES_HEADING = "#### Fases do fluxo mockup-first";
+/** Phase headings of the v2 template; a spec with one of them already has the phases. */
+const TEMPLATE_PHASE_HEADING = /^#{3,4}\s+Fase de (?:interface|servidor)\b/mu;
 const TASKS_HEADING = "### 14. Tarefas";
 
 function portable(root: string, path: string): string {
@@ -343,18 +352,57 @@ export function migratedPhase(specs: ReadonlyArray<{ folder: string; definition_
   return "specification";
 }
 
+/**
+ * Number of specs without `spec.json` when the project is on v1, else `0`.
+ * The single criterion of "version 1" shared by `migrate v2`, the
+ * `/migration` route, the panel, the TUI and `doctor`: a project with
+ * `.specsfy/project.json` is never v1, nor one whose specs all have
+ * `spec.json`.
+ */
+export function v1SpecsWithoutJson(root: string, specPaths: readonly string[]): number {
+  if (existsSync(projectFilePath(root))) return 0;
+  return specPaths.filter((path) => !existsSync(specFilePath(path))).length;
+}
+
 /** Short line of the facts of a v1 project that has to be migrated, or `null`. */
 export async function migrationNotice(root: string): Promise<{ specs: number; message: string } | null> {
-  if (existsSync(projectFilePath(root))) return null;
   let specs: SpecProgress[] = [];
   try {
     specs = await scanSpecs(root);
   } catch {
     return null;
   }
-  const missing = specs.filter((spec) => !existsSync(specFilePath(spec.path))).length;
+  const missing = v1SpecsWithoutJson(root, specs.map((spec) => spec.path));
   if (!missing) return null;
   return { specs: missing, message: `${missing} spec(s) without spec.json and no .specsfy/project.json: this project is on v1. Review the migration with "${manifest.bin} migrate v2 --check".` };
+}
+
+/**
+ * `true` when the `spec.json` of a native v2 spec says the same as
+ * `spec.md` about task statuses: an absent task record (or an absent file)
+ * leaves the marker of `spec.md` in charge, which is how every reader
+ * counts it, and an `in_progress` or `error` record over an open marker is
+ * the v2 reading of `[ ]`. Only a record that contradicts the marker differs. Roles, stages, links and version are derived
+ * from `spec.md` and the Git history, so their absence is not a difference.
+ */
+export function equivalentSpecJson(currentJson: string | null, tasks: ReadonlyArray<{ id: string; status: TaskStatus }>): boolean {
+  let records: Record<string, SpecTaskRecord> = {};
+  if (currentJson !== null) {
+    try {
+      const parsed = JSON.parse(currentJson) as Partial<SpecFile>;
+      if (parsed.tasks && typeof parsed.tasks === "object" && !Array.isArray(parsed.tasks)) records = parsed.tasks;
+    } catch {
+      return false;
+    }
+  }
+  for (const task of tasks) {
+    const key = Object.keys(records).find((candidate) => taskKey(candidate) === taskKey(task.id));
+    const status = key ? records[key]?.status : undefined;
+    if (status === undefined || status === task.status) continue;
+    if (task.status === "open" && (status === "in_progress" || status === "error")) continue;
+    return false;
+  }
+  return true;
 }
 
 /** Builds the migration plan without writing anything. */
@@ -368,6 +416,10 @@ export async function planMigration(root: string, options: MigrationOptions = {}
     throw error.usage(`The project already runs the ${loadedProject.data.flow} flow; migrate v2 does not change it. Use "${manifest.bin} project phase" to move between phases of an existing flow.`, { flow: loadedProject.data.flow, requested });
   }
   const flow: Flow = loadedProject.exists ? loadedProject.data.flow : requested ?? "classic";
+  // Native v2 project: project.json already there. Its spec.json files are
+  // kept by the v2 commands, so only what is missing is completed and the
+  // fields derived from spec.md (roles, stages, links, version) count as equal.
+  const native = loadedProject.exists;
   const by = currentAgent(options.by);
   const writes: MigrationPlan["writes"] = [];
   const warnings: string[] = [];
@@ -381,7 +433,7 @@ export async function planMigration(root: string, options: MigrationOptions = {}
   const scanned = await scanSpecs(root);
   const sources = await collectSources(root);
   const milestones = await milestoneMentions(root);
-  const settings = timeSettings();
+  const settings = timeSettings(root);
   const release = releaseSettings();
   const facts = new Map(sources.specs.map((spec) => [spec.absolutePath, spec]));
 
@@ -521,7 +573,7 @@ export async function planMigration(root: string, options: MigrationOptions = {}
     }
 
     let phases = false;
-    if (flow === "mockup-first" && folder !== COMPLETED && !spec.content.includes(PHASES_HEADING)) {
+    if (flow === "mockup-first" && folder !== COMPLETED && !spec.content.includes(PHASES_HEADING) && !TEMPLATE_PHASE_HEADING.test(spec.content)) {
       const screens = (Array.isArray(file.screens) ? file.screens : []) as MvpScreen[];
       const next = insertAfterHeading(spec.content, TASKS_HEADING, phasesBlock(screens));
       if (next !== spec.content) {
@@ -537,10 +589,14 @@ export async function planMigration(root: string, options: MigrationOptions = {}
     }
 
     const next = json(file);
-    const base = item(jsonPath, currentJson, currentJson !== null && JSON.stringify(JSON.parse(currentJson)) === JSON.stringify(file) ? null : next, {
+    const unchanged = currentJson !== null && JSON.stringify(JSON.parse(currentJson)) === JSON.stringify(file);
+    const equivalent = native && !phases && equivalentSpecJson(currentJson, [...tasks, ...reviews]);
+    const base = item(jsonPath, currentJson, unchanged || equivalent ? null : next, {
       create: `${counts.total} tasks${reviews.length ? `, ${reviews.length} review tasks` : ""}, stages ${stages.join(", ") || "none"}`,
       update: "spec.json incomplete: tasks, stages, links or version added",
-      current: "spec.json complete",
+      current: equivalent && !unchanged
+        ? currentJson === null ? "no spec.json needed yet: spec.md is in charge and the v2 commands create it on the first change" : "spec.json kept by the v2 commands; roles, stages, links and version are read from spec.md"
+        : "spec.json complete",
     });
     specs.push({
       ...base,
@@ -599,6 +655,7 @@ export async function planMigration(root: string, options: MigrationOptions = {}
     root,
     flow,
     needed: all.some((entry) => entry.action === "create" || entry.action === "update"),
+    v1: v1SpecsWithoutJson(root, scanned.map((spec) => spec.path)) > 0,
     project,
     agents,
     specs,

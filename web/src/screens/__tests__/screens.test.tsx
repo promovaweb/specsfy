@@ -33,6 +33,14 @@ describe("Visão geral", () => {
     expect(within(notice).getByText("specsfy migrate v2 --check")).toBeInTheDocument();
     expect(within(notice).getByText(/a criar/)).toBeInTheDocument();
   });
+
+  it("does not call a native v2 project with a file to complete version 1", async () => {
+    const server = createMockServer({ now: () => NOW });
+    server.state.migrationPending = true;
+    renderRoute("/", server);
+    expect(await screen.findByText("Em desenvolvimento agora")).toBeInTheDocument();
+    expect(screen.queryByText(/ainda está na versão 1/)).not.toBeInTheDocument();
+  });
 });
 
 describe("Specs", () => {

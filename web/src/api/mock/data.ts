@@ -114,6 +114,8 @@ export interface MockState {
   findings: { runs: FindingRun[]; items: Finding[] };
   /** `true` simulates a v1 project: `GET /migration` then reports what migrate v2 would write (spec 0043). */
   v1: boolean;
+  /** `true` simulates a native v2 project with an MCP file to complete: `needed` without `v1`. */
+  migrationPending?: boolean;
   /** Server contract of each mockup route (spec 0035). */
   contracts: RouteContract[];
   /** Props the sample application returns per route; `null` for a route behind a login. */

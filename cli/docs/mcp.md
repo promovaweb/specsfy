@@ -50,8 +50,13 @@ Claude Code, ao lado de um `plugin.json` com `{ "name": "{{bin}}" }`.
 
 O `install` e o `update` do Specsfy gravam essas quatro entradas no
 projeto (spec 0026), sem apagar os outros servidores: `.mcp.json`,
-`.codex/config.toml`, `opencode.json` e o plugin do `agy`. O command é o
-`{{bin}}` do PATH, então os arquivos podem ser versionados.
+`.codex/config.toml`, `opencode.json` e o plugin do `agy`. O command é um
+nome do PATH, então os arquivos podem ser versionados: a key `mcp.command`
+quando definida (no projeto, com `config set --project`, ou no usuário);
+senão o command que a entrada já tem em cada arquivo, para que `install`,
+`update` e `migrate v2` não troquem um nome que a pessoa ajustou; senão o
+nome com que o binário foi chamado (`specsfy2` numa cópia instalada com
+esse nome). O conselho `agy-mcp` do `doctor` usa o mesmo nome.
 
 ### Aviso do `agy` e o arquivo global
 

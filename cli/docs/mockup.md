@@ -112,7 +112,7 @@ A barra aparece em toda página do mockup e não existe na aplicação real.
 Cada sugestão guarda rota, resolução, variação, o componente React mais próximo
 com o arquivo de origem, um seletor CSS, a posição e o texto. Quando a rota
 tem spec, a sugestão vai para o `feedback.json` da pasta da spec e nasce com a
-tarefa `R<n>` na seção `15. Comentários e revisão` do `spec.md`:
+tarefa `R<n>` na seção `Comentários e revisão` do `spec.md`:
 
 ```text
 - [ ] R004 [sugestão f-20261206-131500-k3] Os cartões estão colados na borda no celular. — rota /customers, phone 390x844

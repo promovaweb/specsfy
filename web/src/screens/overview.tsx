@@ -91,10 +91,10 @@ function YouAreHereCard() {
   );
 }
 
-/** Notice of a v1 project (spec 0043): shown only when `GET /migration` says something would change. */
+/** Notice of a v1 project (spec 0043): shown only when `GET /migration` says the project is on v1 and something would change. */
 function MigrationNotice() {
   const migration = useQuery({ queryKey: keys.migration, queryFn: api.migration });
-  if (!migration.data?.needed) return null;
+  if (!migration.data?.needed || !migration.data.v1) return null;
   const plan = migration.data;
   const pending = plan.specs.filter((spec) => spec.action === "create" || spec.action === "update").length;
   return (

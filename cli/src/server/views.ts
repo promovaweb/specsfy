@@ -228,7 +228,7 @@ export async function projectSummary(root: string): Promise<ProjectSummary> {
   }
   const zone = (() => {
     try {
-      return assertTimezone(timeSettings().timezone);
+      return assertTimezone(timeSettings(root).timezone);
     } catch {
       return Intl.DateTimeFormat().resolvedOptions().timeZone;
     }

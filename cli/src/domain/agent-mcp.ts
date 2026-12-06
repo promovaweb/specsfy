@@ -14,18 +14,83 @@
  *
  * Only the `specsfy` entry is written: every other server, key and table the
  * person had stays as it was. A file that cannot be parsed is left
- * untouched (listed in `skipped`), never overwritten. The command is the bare
- * `specsfy`, found on the PATH of each agent, so the files can be committed.
+ * untouched (listed in `skipped`), never overwritten. The command is a bare
+ * name found on the PATH of each agent, so the files can be committed:
+ * the project key `mcp.command` when set, else the command already in the
+ * file (a name the person adjusted stays), else the name the binary was
+ * called with (`specsfy2` for a copy installed under that name).
  */
 import { mkdir, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { writeTextAtomic } from "./filesystem.ts";
+import { manifest } from "../app/manifest.ts";
+import { settingFor } from "../config/project-settings.ts";
 
 /** Name of the server entry in every agent file. */
 export const SPECSFY_MCP_SERVER = "specsfy";
 /** Command and arguments that start the Specsfy MCP server. */
 export const SPECSFY_MCP_COMMAND = { command: "specsfy", args: ["mcp"] } as const;
+
+/**
+ * Name the binary was called with: the launcher name, the compiled
+ * executable name (`specsfy2`) or, from the sources and the npm wrapper,
+ * the manifest name.
+ */
+export function invokedCommandName(): string {
+  const launcher = process.env.SPECSFY_LAUNCHER?.trim();
+  if (launcher) return basename(launcher).replace(/\.(c?js|exe)$/iu, "") || manifest.bin;
+  if (process.env.SPECSFY_NPM_WRAPPER) return manifest.bin;
+  if (process.argv[1] && /\.(ts|js|mjs)$/u.test(process.argv[1])) return manifest.bin;
+  const name = basename(process.execPath).replace(/\.exe$/iu, "");
+  return !name || name === "bun" || name === "node" ? manifest.bin : name;
+}
+
+/** Command of the project key `mcp.command` (project file, then user file), or `null`. */
+export function configuredMcpCommand(project: string): string | null {
+  const value = settingFor("mcp.command", project);
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+/**
+ * Command the MCP entry of a project uses when nothing is written yet:
+ * `mcp.command`, else the command already in `.mcp.json`, else the name the
+ * binary was called with. `doctor` and the `agy` advice use it too.
+ */
+export async function mcpCommandFor(project: string): Promise<string> {
+  const configured = configuredMcpCommand(project);
+  if (configured) return configured;
+  for (const file of AGENT_MCP_FILES.filter((item) => !item.path.endsWith("plugin.json") && !item.path.endsWith(".toml"))) {
+    const existing = existingCommand(file, await readOptional(join(project, file.path)).catch(() => null));
+    if (existing) return existing;
+  }
+  return invokedCommandName();
+}
+
+/** Command of the `specsfy` entry already in an agent file, or `null`. */
+export function existingCommand(file: AgentMcpFile, text: string | null): string | null {
+  if (text === null) return null;
+  if (file.path.endsWith("config.toml")) {
+    let inside = false;
+    for (const line of text.split(/\r?\n/u)) {
+      const header = /^\s*\[\s*([^\]]+?)\s*\]\s*(?:#.*)?$/u.exec(line)?.[1]?.replace(/["']/gu, "");
+      if (header !== undefined) inside = header === CODEX_TABLE;
+      else if (inside) {
+        const match = /^\s*command\s*=\s*["']([^"']+)["']/u.exec(line);
+        if (match) return match[1]!.trim() || null;
+      }
+    }
+    return null;
+  }
+  if (file.path.endsWith("plugin.json")) return null;
+  const data = parseObject(text);
+  if (!data) return null;
+  const servers = data[file.path === "opencode.json" ? "mcp" : "mcpServers"];
+  if (!servers || typeof servers !== "object" || Array.isArray(servers)) return null;
+  const entry = (servers as Record<string, unknown>)[SPECSFY_MCP_SERVER] as { command?: unknown } | undefined;
+  const command = Array.isArray(entry?.command) ? entry.command[0] : entry?.command;
+  return typeof command === "string" && command.trim() ? command.trim() : null;
+}
 
 /** One agent configuration file. */
 export interface AgentMcpFile {
@@ -79,25 +144,25 @@ function child(parent: Record<string, unknown>, key: string): Record<string, unk
 }
 
 /** `.mcp.json` (Claude Code) and the `agy` plugin share the `mcpServers` shape. */
-function mcpServersJson(text: string | null): string | null {
+function mcpServersJson(text: string | null, command: string): string | null {
   const data = parseObject(text);
   if (!data) return null;
   const servers = child(data, "mcpServers");
   const previous = servers[SPECSFY_MCP_SERVER];
   const extra = previous && typeof previous === "object" && !Array.isArray(previous) ? previous as Record<string, unknown> : {};
-  servers[SPECSFY_MCP_SERVER] = { ...extra, command: SPECSFY_MCP_COMMAND.command, args: [...SPECSFY_MCP_COMMAND.args] };
+  servers[SPECSFY_MCP_SERVER] = { ...extra, command, args: [...SPECSFY_MCP_COMMAND.args] };
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 
 /** `opencode.json`: `mcp.specsfy` as a local server. */
-function opencodeJson(text: string | null): string | null {
+function opencodeJson(text: string | null, command: string): string | null {
   const data = parseObject(text);
   if (!data) return null;
   if (text === null || !text.trim()) data.$schema = "https://opencode.ai/config.json";
   const servers = child(data, "mcp");
   const previous = servers[SPECSFY_MCP_SERVER];
   const extra = previous && typeof previous === "object" && !Array.isArray(previous) ? previous as Record<string, unknown> : {};
-  servers[SPECSFY_MCP_SERVER] = { ...extra, type: "local", command: [SPECSFY_MCP_COMMAND.command, ...SPECSFY_MCP_COMMAND.args], enabled: extra.enabled ?? true };
+  servers[SPECSFY_MCP_SERVER] = { ...extra, type: "local", command: [command, ...SPECSFY_MCP_COMMAND.args], enabled: extra.enabled ?? true };
   return `${JSON.stringify(data, null, 2)}\n`;
 }
 
@@ -115,8 +180,8 @@ const CODEX_TABLE = `mcp_servers.${SPECSFY_MCP_SERVER}`;
  * `.codex/config.toml`: replaces only the `[mcp_servers.specsfy]` table
  * (and its `[mcp_servers.specsfy.*]` sub-tables) or appends it at the end.
  */
-export function codexToml(text: string | null): string {
-  const block = [`[${CODEX_TABLE}]`, `command = "${SPECSFY_MCP_COMMAND.command}"`, `args = [${SPECSFY_MCP_COMMAND.args.map((arg) => `"${arg}"`).join(", ")}]`];
+export function codexToml(text: string | null, command: string = SPECSFY_MCP_COMMAND.command): string {
+  const block = [`[${CODEX_TABLE}]`, `command = "${command}"`, `args = [${SPECSFY_MCP_COMMAND.args.map((arg) => `"${arg}"`).join(", ")}]`];
   const lines = (text ?? "").replace(/\r\n/gu, "\n").split("\n");
   if (lines.at(-1) === "") lines.pop();
   const header = (line: string) => /^\s*\[\[?\s*([^\]]+?)\s*\]\]?\s*(?:#.*)?$/u.exec(line)?.[1]?.replace(/["']/gu, "") ?? null;
@@ -146,23 +211,28 @@ export function codexToml(text: string | null): string {
   return `${out.join("\n")}\n`;
 }
 
-function render(file: AgentMcpFile, text: string | null): string | null {
-  if (file.path.endsWith("config.toml")) return codexToml(text);
-  if (file.path === "opencode.json") return opencodeJson(text);
+function render(file: AgentMcpFile, text: string | null, command: string): string | null {
+  if (file.path.endsWith("config.toml")) return codexToml(text, command);
+  if (file.path === "opencode.json") return opencodeJson(text, command);
   if (file.path.endsWith("plugin.json")) return agyManifest(text);
-  return mcpServersJson(text);
+  return mcpServersJson(text, command);
 }
 
 /**
  * Plans (`write = false`) or writes the Specsfy entry in the four agent
- * files. Returns the files that differ from the expected content.
+ * files. Returns the files that differ from the expected content. The
+ * command of each file is `mcp.command` when set, else the one the file
+ * already has, else the name the binary was called with.
  */
 export async function syncAgentMcp(project: string, write = true): Promise<AgentMcpResult> {
   const result: AgentMcpResult = { changed: [], skipped: [] };
+  const configured = configuredMcpCommand(project);
+  const fallback = await mcpCommandFor(project);
   for (const file of AGENT_MCP_FILES) {
     const path = join(project, file.path);
     const current = await readOptional(path);
-    const next = render(file, current);
+    const command = configured ?? existingCommand(file, current) ?? fallback;
+    const next = render(file, current, command);
     if (next === null) {
       result.skipped.push({ path, reason: `${file.path} is not a JSON object; the specsfy entry was not written` });
       continue;
@@ -234,15 +304,16 @@ export async function agyMcpNotice(project: string): Promise<AgyMcpNotice> {
   } catch {
     existing = undefined;
   }
+  const command = await mcpCommandFor(project);
   const same = (value: unknown) => {
     if (!value || typeof value !== "object" || Array.isArray(value)) return false;
     const entry = value as { command?: unknown; args?: unknown };
-    return entry.command === SPECSFY_MCP_COMMAND.command && JSON.stringify(entry.args) === JSON.stringify(SPECSFY_MCP_COMMAND.args);
+    return entry.command === command && JSON.stringify(entry.args) === JSON.stringify(SPECSFY_MCP_COMMAND.args);
   };
   const status: AgyMcpNotice["status"] = existing === undefined ? "missing" : same(existing) ? "configured" : "collision";
   const slug = basename(project).toLowerCase().replace(/[^a-z0-9]+/gu, "-").replace(/^-+|-+$/gu, "") || "project";
   const server = status === "collision" ? `${SPECSFY_MCP_SERVER}-${slug}` : SPECSFY_MCP_SERVER;
-  const snippet = JSON.stringify({ mcpServers: { [server]: { command: SPECSFY_MCP_COMMAND.command, args: [...SPECSFY_MCP_COMMAND.args] } } }, null, 2);
+  const snippet = JSON.stringify({ mcpServers: { [server]: { command, args: [...SPECSFY_MCP_COMMAND.args] } } }, null, 2);
   const base = `The Specsfy MCP for agy is in the project plugin ${plugin}; the current agy may only read the global file ${global}.`;
   const message = status === "configured"
     ? `${base} It already has the "${SPECSFY_MCP_SERVER}" server.`

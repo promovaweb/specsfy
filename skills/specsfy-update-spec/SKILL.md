@@ -68,7 +68,7 @@ exigindo autorização específica.
 ## Comentários e tarefas de revisão
 
 Quando o pedido vier de um comentário do painel, ou a spec tiver tarefa de
-revisão `R` aberta na seção `15. Comentários e revisão`, leia e siga
+revisão `R` aberta na seção `Comentários e revisão`, leia e siga
 [references/comentarios.md](references/comentarios.md). A regra vale também
 para spec concluída. Rode `specsfy comments list <spec> --status open` (tool
 `comments_list`) ao confirmar a entrada. Responda cada comentário antes de

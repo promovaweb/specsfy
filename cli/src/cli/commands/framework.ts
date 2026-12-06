@@ -94,6 +94,8 @@ export interface InstallData {
   skipped: string[];
   /** Specialists requested, detected and required, in install order. */
   specialists: string[];
+  /** Specialists that entered only as a requirement of another one, with who required them. */
+  required: Array<{ name: string; by: string[] }>;
   /** Advice about the global MCP file of agy when antigravity-cli is a target; null otherwise. */
   agy_mcp: AgyMcpNotice | null;
 }
@@ -104,6 +106,15 @@ export interface InstallData {
  */
 export async function agyNoticeFor(project: string): Promise<AgyMcpNotice | null> {
   return normalizeAgents(frameworkSettings().agents).includes("antigravity-cli") ? agyMcpNotice(project) : null;
+}
+
+/**
+ * Specialists of `resolved` that nobody asked for (`names`): they entered as
+ * a requirement, and `by` lists the specialists that require them.
+ */
+export function requiredOnly(names: readonly string[], resolved: ReadonlyArray<{ name: string; requires: readonly string[] }>): InstallData["required"] {
+  return resolved.filter((entry) => !names.includes(entry.name))
+    .map((entry) => ({ name: entry.name, by: resolved.filter((other) => other.requires.includes(entry.name)).map((other) => other.name) }));
 }
 
 /** Installs the framework and, optionally, specialists. */
@@ -119,18 +130,21 @@ export async function installFramework(
   const target = await installer(project, Boolean(options.force), Boolean(options.latest), options.mvpfy !== false);
   const changed = await target.installBase();
   let specialists: string[] = [];
+  const required: InstallData["required"] = [];
   if (options.detected || requested.length) {
     const catalog = await Catalog.fetch(target.repository);
     const names = [...requested];
     if (options.detected) names.push(...(await catalog.detect(project)).map((entry) => entry.name));
-    specialists = catalog.resolve([...new Set(names)]).map((entry) => entry.name);
+    const resolved = catalog.resolve([...new Set(names)]);
+    specialists = resolved.map((entry) => entry.name);
+    required.push(...requiredOnly(names, resolved));
   }
   // Installed specialists whose Claude Code copy is missing or differs are refreshed too.
   const refresh = (await target.staleClaudeSpecialists()).filter((name) => !specialists.includes(name));
   if (specialists.length || refresh.length) changed.push(...(await target.installSpecialists([...specialists, ...refresh])));
   const installed = rel(project, changed);
   const skipped = FRAMEWORK_SKILLS.filter((name) => !installed.includes(join(".agents", "skills", name)) && !installed.includes(join(".claude", "skills", name)));
-  return { project, installed, skipped, specialists, agy_mcp: await agyNoticeFor(project) };
+  return { project, installed, skipped, specialists, required, agy_mcp: await agyNoticeFor(project) };
 }
 
 /** Data of `update` and `skills update`. */
@@ -255,6 +269,7 @@ const installCommand: Command = {
       mvpfy: ctx.options["no-mvpfy"] !== true,
     });
     if (data.agy_mcp) ctx.stderr(data.agy_mcp.message);
+    for (const entry of data.required) ctx.stderr(`! ${entry.name} was installed as a requirement${entry.by.length ? ` of ${entry.by.join(", ")}` : ""}.`);
     return { data, text: pathsText(data.installed, "Specsfy is already installed and up to date.") };
   },
 };

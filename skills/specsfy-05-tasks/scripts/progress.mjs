@@ -2,7 +2,7 @@
 /**
  * Consolida o progresso do Specsfy sem alterar o estado do repositório. Spec
  * com marcadores da v2 (`[~]`, `[!]`) ganha `task_status`, e spec com a seção
- * `15. Comentários e revisão` ganha `review`, separado das tarefas `T`. Spec
+ * `Comentários e revisão` ganha `review`, separado das tarefas `T`. Spec
  * só com `[ ]` e `[x]` mantém o formato da v1.
  */
 import { existsSync } from "node:fs";

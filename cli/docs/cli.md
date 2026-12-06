@@ -244,7 +244,9 @@ Uma entrada é `{ id, start, end, agent, model, role, source, note }`, com
 fora de spec fica em `.specsfy/time.json` com `scope`. Abrir uma entrada
 fecha a entrada aberta do mesmo agente em outro alvo, com aviso. Com
 `time.autoTrack`, `tasks status ... in_progress` abre a entrada e `done` ou
-`error` fecha, salvo com `--no-time`.
+`error` fecha, salvo com `--no-time`; `done` numa tarefa que já estava
+`done` também fecha a entrada que ficou aberta. Fechar a tarefa de revisão
+`R` por `comments set` ou `feedback set` fecha a entrada aberta dela.
 
 `time gaps` sugere o fim de cada entrada aberta, nesta ordem: o próximo
 commit do Git que toca a pasta da spec ou cita a tarefa, a última
@@ -287,7 +289,9 @@ a citação original. Estados: `open`, `planned`, `applied` e `dismissed`;
 `applied` e `dismissed` exigem `--resolution`.
 
 Todo comentário de spec cria, no mesmo momento, uma tarefa de revisão na
-seção `15. Comentários e revisão` (criada no fim do `spec.md` quando falta):
+seção `Comentários e revisão` (criada no fim do `spec.md` quando falta, com o
+número livre seguinte ao da última seção, `19.` no template; specs antigas com
+`15. Comentários e revisão` continuam lidas):
 `- [ ] R001 [comentário c-…] texto`. A tarefa segue o comentário (`open` é
 `[ ]`, `planned` é `[~]`, `applied` é `[x]`, `dismissed` é `[x]` com
 `(descartado: motivo)`) e o contrário também: `tasks status` numa tarefa
@@ -520,8 +524,16 @@ migrado, o plano só tem `current` e nada é gravado.
 
 `--check` só mostra o plano e sai com 10 quando há algo a criar ou
 atualizar, e com 0 quando o projeto já está migrado. Sem terminal
-interativo, passe `--yes`; sem ele a operação é cancelada com exit code
-130. Pasta sem `specs/` nem `.specsfy/` sai com 6. Em `--json`, `data`
+interativo e sem `--yes`, o command imprime o plano no stderr e sai com 2,
+com a mensagem que pede `--yes` ou `--check`; recusar a confirmação num
+terminal sai com 130. Num projeto nativo da v2 (com `project.json`), o
+`spec.json` gravado pelos próprios commands (`specs new`, `transition`,
+`tasks status`) conta como `current`: registro de tarefa ausente segue o
+marcador do `spec.md`, e papéis, etapas, links e versão são lidos do
+`spec.md`, então só um registro que contradiz o marcador pede `update`. O
+`data.v1` vale `true` só sem `project.json` e com spec sem `spec.json`; é
+esse o critério da rota `/migration`, do painel, da TUI e do `doctor`.
+Pasta sem `specs/` nem `.specsfy/` sai com 6. Em `--json`, `data`
 traz `project`, `agents`, `specs`, `changelog`, `releases`, `mcp`,
 `skills`, `warnings`, `totals` e `needed`; depois de aplicar, também
 `applied`, `written` e `remaining`.
@@ -630,7 +642,9 @@ agente: `.mcp.json` (Claude Code), `.codex/config.toml` (Codex),
 `opencode.json` (OpenCode) e `.agents/plugins/specsfy/mcp_config.json` com
 `plugin.json` (Antigravity CLI). Só a entrada `specsfy` é escrita; os
 outros servidores e chaves ficam como estavam, e um JSON que não abre é
-deixado intacto. O `update --check` lista em `plan.files` os
+deixado intacto. O command da entrada segue `mcp.command`, depois o que o
+arquivo já tem, depois o nome com que o binário foi chamado ([mcp.md](mcp.md)).
+O `update --check` lista em `plan.files` os
 arquivos de agente que faltam ou divergem. As skills vão para
 `.agents/skills/` e `.claude/skills/`, para os quatro agentes
 (`skills.agents`, padrão `claude-code,codex,antigravity-cli,opencode`).
@@ -645,6 +659,11 @@ com o trecho pronto para colar ([mcp.md](mcp.md)).
 `upgrade` troca o binário em uso pela última release; `--check` apenas
 consulta a versão publicada. O grupo `skills` consulta o catálogo, detecta
 e instala especialistas, remove skills do Specsfy e atualiza o framework.
+Um especialista que entra só como requisito de outro aparece em
+`data.required` (`name` e `by`) e num aviso no stderr. Quando uma skill do
+inventário deste binário falta na fonte (a tag `v<versão>` ainda não existe
+no repositório e o ramo padrão foi usado, ou a tag é de uma linha mais
+antiga), o erro diz isso e sugere `--latest`.
 
 | Command | Função | Options principais |
 | --- | --- | --- |

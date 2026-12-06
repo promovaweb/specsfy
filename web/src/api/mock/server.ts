@@ -1343,7 +1343,7 @@ export function createMockServer(options: MockServerOptions = {}) {
       { path: ".specsfy/project.json", action, reason: state.v1 ? "classic flow, origin existing, backend laravel-php" : "already present (mockup-first flow); the flow is kept" },
       { path: ".specsfy/agents.json", action, reason: state.v1 ? "every role with claude-code, as agents init" : "already present" },
       { path: ".specsfy/changelog.json", action: "current", reason: "already present" },
-      { path: ".mcp.json", action: "current", reason: "specsfy MCP entry present" },
+      { path: ".mcp.json", action: state.migrationPending ? "update" : "current", reason: state.migrationPending ? "specsfy MCP entry" : "specsfy MCP entry present" },
     ];
     const specs: MigrationSpecEntry[] = state.specs.map((spec) => ({
       path: `specs/${spec.state}/${spec.slug}/spec.json`,
@@ -1356,7 +1356,7 @@ export function createMockServer(options: MockServerOptions = {}) {
     }));
     const totals = { create: 0, update: 0, current: 0, skip: 0 };
     for (const entry of [...files, ...specs]) totals[entry.action] += 1;
-    return { needed: state.v1, flow: state.project.flow, command: "specsfy migrate v2 --check", totals, files, specs, skills: [], warnings: [] };
+    return { needed: state.v1 || Boolean(state.migrationPending), v1: state.v1, flow: state.project.flow, command: "specsfy migrate v2 --check", totals, files, specs, skills: [], warnings: [] };
   };
   route("GET", "/migration", () => migrationView());
 

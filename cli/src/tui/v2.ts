@@ -123,9 +123,9 @@ function openEntry(entries: readonly TimeEntry[] | undefined): TimeEntry | undef
   return (entries ?? []).find((entry) => entry.end === null);
 }
 
-function zone(): string {
+function zone(root: string): string {
   try {
-    return assertTimezone(timeSettings().timezone);
+    return assertTimezone(timeSettings(root).timezone);
   } catch {
     return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
   }
@@ -185,7 +185,7 @@ export async function loadV2(root: string, now: number = Date.now(), options: { 
     }
   }
 
-  const tz = zone();
+  const tz = zone(root);
   const today = localDay(now, tz);
   const week = isoWeek(today);
   for (const { entry } of await safe(() => collectEntries(root), [])) {

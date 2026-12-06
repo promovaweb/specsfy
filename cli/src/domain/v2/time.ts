@@ -15,7 +15,7 @@
 import { readdir, stat } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { error } from "../../app/errors.ts";
-import { getPath, readSettings } from "../../config/settings.ts";
+import { settingFor } from "../../config/project-settings.ts";
 import { scanSpecPaths } from "../spec-paths.ts";
 import { readFile } from "node:fs/promises";
 import { nowIso, readJsonFile, stampId, toIso, writeJsonFile, type LoadedJson } from "./json-file.ts";
@@ -277,15 +277,17 @@ export interface TimeSettings {
   autoTrack: boolean;
 }
 
-/** Reads `time.*` from the settings, with the machine timezone as fallback. */
-export function timeSettings(): TimeSettings {
-  const settings = readSettings();
-  const zone = String(getPath(settings, "time.timezone") ?? "").trim();
-  const hours = Number(getPath(settings, "time.maxEntryHours"));
+/**
+ * Reads `time.*` with the machine timezone as fallback. With `root`, a key
+ * in the project settings (`.specsfy/settings.json`) wins over the user one.
+ */
+export function timeSettings(root?: string | null): TimeSettings {
+  const zone = String(settingFor("time.timezone", root) ?? "").trim();
+  const hours = Number(settingFor("time.maxEntryHours", root));
   return {
     timezone: zone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
     maxEntryHours: Number.isFinite(hours) && hours > 0 ? hours : 8,
-    autoTrack: getPath(settings, "time.autoTrack") !== false,
+    autoTrack: settingFor("time.autoTrack", root) !== false,
   };
 }
 
@@ -362,7 +364,7 @@ export interface GapSuggestion {
  * touched files, then the start of the next entry of the same agent. The
  * suggestion never passes `maxEntryHours` after the start nor the present.
  */
-export async function timeGaps(root: string, settings: TimeSettings = timeSettings(), now: string = nowIso()): Promise<GapSuggestion[]> {
+export async function timeGaps(root: string, settings: TimeSettings = timeSettings(root), now: string = nowIso()): Promise<GapSuggestion[]> {
   const all = await collectEntries(root);
   const out: GapSuggestion[] = [];
   for (const item of all.filter((candidate) => candidate.entry.end === null)) {
@@ -514,7 +516,7 @@ function assertDay(value: string | undefined, name: string): string | null {
  * days. Group seconds are raw sums; the agent breakdown of each group and of
  * the totals counts overlapping intervals of the same agent once.
  */
-export async function timesheet(root: string, options: TimesheetOptions = {}, settings: TimeSettings = timeSettings()) {
+export async function timesheet(root: string, options: TimesheetOptions = {}, settings: TimeSettings = timeSettings(root)) {
   const zone = assertTimezone(options.timezone || settings.timezone);
   const group = options.group ?? "day";
   if (!(GROUPS as readonly string[]).includes(group)) throw error.usage(`Invalid group: ${group}. Accepted: ${GROUPS.join(", ")}.`, { accepted: [...GROUPS] });
