@@ -70,6 +70,31 @@ opcional por projeto e entra por arquivo novo. O marcador de tarefa ganha
 dois valores (spec 0027); binário 0.x que lê uma spec escrita pela v2 conta
 essas tarefas como abertas, o que não quebra o projeto.
 
+### Compatibilidade com os agentes
+
+Tudo que a v2 entrega funciona igual no Claude Code, no Codex, no
+Antigravity CLI (`agy`) e no OpenCode, como a spec 0025 fixou para a v1.
+A regra vale para cada spec do programa:
+
+- Skill e especialista novos são instalados para os quatro agentes
+  (`.claude/skills/` e `.agents/skills/`) e citam outra skill pelo nome
+  entre crases, sem sintaxe de um agente só.
+- Nenhuma skill depende de ferramenta exclusiva de um agente (subagente
+  nativo, modo de plano, comando de barra). O que a skill precisa do
+  binário vem pelo MCP `specsfy mcp` ou pelo CLI, que os quatro alcançam.
+- O `install` e o `update` gravam a configuração do MCP do Specsfy no
+  formato de cada agente: `.mcp.json`, `.codex/config.toml`,
+  `opencode.json` e a configuração de MCP do `agy`, sem apagar o que a
+  pessoa já tinha.
+- O bloco gerenciado é gravado no `AGENTS.md` e no `CLAUDE.md`; o texto
+  essencial cabe nos primeiros 24.000 bytes, limite de leitura do `agy`.
+- `agents.json` (spec 0029) aceita os quatro agentes em qualquer papel, e a
+  detecção do agente em execução reconhece os quatro.
+- Os agentes Hermes (spec 0042) acionam qualquer um dos quatro pelo Herdr.
+- Cada spec só fecha com o ensaio real nos quatro agentes: uma sessão de
+  cada um chama uma tool do MCP e executa a skill nova num projeto de
+  teste. Validador verde não substitui esse ensaio.
+
 ### Mapa do programa
 
 | Spec | Entrega |
