@@ -42,7 +42,7 @@ monorepo.
 specsfy/ (tutorial) ─────► docs/ (documentação oficial)
          ├───────────────► skills/ (metodologia executável)
          └───────────────► specialists/ (contexto opcional)
-cli/ (instalação/TUI) ──► skills/ + specialists/ + projeto consumidor
+specsfy-cli (binário) ──► skills/ + specialists/ + hermes/ + projeto consumidor
 brand/ (identidade) ────► publicações
 raiz (integração) ──────► testes transversais + CI
 example/ (validação) ───► contratos do framework
@@ -87,7 +87,7 @@ repositório e baixa `skills/` e `specialists/` do mesmo checkout.
 - Módulos não contêm `.git`, gitlinks ou submódulos próprios.
 - `example/` valida. `docs/user/` orienta usuários e `docs/develop/` orienta
   contribuidores.
-- `cli/` instala somente em projetos consumidores.
+- O binário, do `specsfy-cli`, instala somente em projetos consumidores.
 
 ## Atualize quando
 

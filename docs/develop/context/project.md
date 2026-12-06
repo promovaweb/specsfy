@@ -43,9 +43,10 @@ O projeto é publicado como um único monorepo em
 preservam responsabilidades: `specsfy/` apresenta, `docs/` documenta em dois
 percursos governados pelo
 [contexto documental](documentation.md), `skills/`
-implementa a metodologia, `specialists/` oferece contexto opcional, `cli/`
-instala e projeta progresso, `brand/` governa a identidade, a raiz integra e
-`example/` valida.
+implementa a metodologia, `specialists/` oferece contexto opcional,
+`hermes/` guarda os agentes Hermes, `brand/` governa a identidade, a raiz
+integra e `example/` valida. O binário que instala e projeta progresso vive
+em [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 `example/` exercita o framework em um produto real, mas não redefine a
 metodologia nem sua documentação oficial para usuários.

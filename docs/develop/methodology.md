@@ -243,7 +243,7 @@ coordenadas em:
 - `skills/Spec.md`, template e exemplo.
 - skills responsáveis e suas referências.
 - validadores e testes de `skills/`.
-- instalador ou projeção do `cli/`, quando aplicável.
+- instalador ou projeção do binário, no `specsfy-cli`, quando aplicável.
 - documentação em `docs/user/` e `docs/develop/`.
 - contratos integrados em `tests/`.
 

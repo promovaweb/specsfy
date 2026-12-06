@@ -9,7 +9,8 @@ coerência entre metodologia, código, documentação e distribuição.
 | --- | --- |
 | método e skills base | `skills/` |
 | especialista técnico | `specialists/` |
-| CLI, TUI, instalador ou updater | `cli/` |
+| CLI, TUI, instalador ou updater | [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli) |
+| agentes Hermes | `hermes/` |
 | documentação de uso | `docs/user/` |
 | documentação técnica | `docs/develop/` |
 | identidade | `brand/` |

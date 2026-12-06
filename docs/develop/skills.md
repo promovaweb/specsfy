@@ -282,7 +282,7 @@ projeta `docs/` junto de `.specsfy/PACKAGES.md`.
 
 ## Instalação
 
-`cli/src/domain/installer.ts` define o conjunto instalado. O instalador:
+`skills/inventory.json` define o conjunto que o instalador do `specsfy-cli` usa:
 
 - clona somente o diretório necessário do monorepo.
 - delega materialização ao instalador `skills`.

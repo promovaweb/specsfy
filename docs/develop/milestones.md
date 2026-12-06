@@ -21,7 +21,8 @@ da spec. Backlog relacionado não integra o cálculo de entrega.
 
 ## Sincronização
 
-`syncMilestones()` em `cli/src/domain/milestones.ts` lê specs aceitas pelos layouts do
+`syncMilestones()`, em `src/domain/milestones.ts` do binário
+([`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli)), lê specs aceitas pelos layouts do
 ciclo de vida e arquivos Markdown em `specs/backlog/`. O comando público
 `specsfy milestones sync --project .` escreve somente blocos delimitados:
 
@@ -51,6 +52,7 @@ spec existente segue para `specsfy-update-spec`.
 
 ## Verificação
 
-Os contratos de filesystem estão em `cli/tests/domain/milestones.test.ts`. A cobertura
+Os contratos de filesystem estão em `tests/domain/milestones.test.ts` do
+`specsfy-cli`. A cobertura
 confere geração de `specs.md`, percentual por specs completas, preservação de
 texto humano e presença de backlog sem efeito indevido sobre a conclusão.

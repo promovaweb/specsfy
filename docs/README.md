@@ -21,7 +21,7 @@ Se esta é sua primeira vez, siga o [guia do usuário](user/README.md). Ele usa
 linguagem simples, mostra uma jornada completa e possui uma página com exemplos
 para cada skill base.
 
-Se você precisa entender decisões, arquitetura, testes, código do CLI ou como
+Se você precisa entender decisões, arquitetura, testes, integração com o CLI ou como
 alterar uma skill, siga o [guia de desenvolvimento](develop/README.md).
 
 ## Fonte da verdade
@@ -29,7 +29,9 @@ alterar uma skill, siga o [guia de desenvolvimento](develop/README.md).
 Os guias explicam o estado atual, mas não substituem as fontes executáveis:
 
 - `skills/` implementa a metodologia.
-- `cli/` implementa instalação, comandos e TUI.
+- o binário `specsfy`, no repositório
+  [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli),
+  implementa instalação, comandos, TUI e painel.
 - `specialists/` mantém o catálogo técnico opcional.
 - `docs/develop/context/` registra decisões transversais.
 - testes e manifests comprovam o comportamento implementado.

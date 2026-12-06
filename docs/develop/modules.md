@@ -26,7 +26,8 @@ Escolha o módulo pela responsabilidade e leia suas instruções antes de altera
 | [`docs/develop/`](./) | agentes e mantenedores | metodologia, contribuição e contexto transversal |
 | [`skills/`](../../skills/) | agentes e contribuidores | metodologia executável |
 | [`specialists/`](../../specialists/) | equipes técnicas | catálogo opcional |
-| [`cli/`](../../cli/) | usuários do terminal | instalação, TUI, progresso e atualização |
+| [`hermes/`](../../hermes/) | equipes que usam o Hermes | agentes opcionais do projeto |
+| [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli) | usuários do terminal | binário: instalação, TUI, progresso e atualização (repositório próprio) |
 | [`example/`](../../example/) | mantenedores | validação do framework em aplicação real |
 | [`brand/`](../../brand/) | comunicação e design | identidade e ativos oficiais |
 | [`tests/`](../../tests/) | mantenedores | contratos integrados |

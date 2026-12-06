@@ -6,7 +6,7 @@
 | --- | --- |
 | Natureza | guia de uso |
 | Escopo | situações recorrentes em projetos consumidores |
-| Autoridade | metodologia executável de `skills/` e interface pública de `cli/` |
+| Autoridade | metodologia executável de `skills/` e interface pública do binário `specsfy` |
 
 Este capítulo parte de situações reais do dia a dia e mostra qual caminho o
 Specsfy segue em cada uma. Você não precisa decorar a ordem das skills: basta

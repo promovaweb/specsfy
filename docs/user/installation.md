@@ -6,7 +6,7 @@
 | --- | --- |
 | Natureza | normativo |
 | Escopo | instalação do CLI e do framework em um projeto consumidor |
-| Autoridade | interfaces públicas de `cli/` e `skills/` |
+| Autoridade | interface pública do binário `specsfy` e de `skills/` |
 
 ## Instale o CLI
 
@@ -47,11 +47,11 @@ curl -fL get.specsfy.dev -o "$HOME/.local/bin/specsfy"
 chmod +x "$HOME/.local/bin/specsfy"
 ```
 
-Sem Node.js, baixe da [GitHub Release](https://github.com/promovaweb/specsfy/releases)
-o executável da plataforma (`specsfy-linux-x64`, `specsfy-linux-arm64`,
-`specsfy-darwin-x64`, `specsfy-darwin-arm64` ou `specsfy-windows-x64.exe`),
-confira o hash no `SHA256SUMS` e coloque-o em um diretório do `PATH`. O script
-`scripts/install-cli.sh` do repositório faz esse download e a conferência.
+Sem Node.js, baixe da
+[GitHub Release do binário](https://github.com/promovaweb/specsfy-cli/releases)
+o executável da plataforma (como `specsfy-linux-x64`), confira o hash no
+`SHA256SUMS` e coloque-o em um diretório do `PATH`. O script
+`scripts/install.sh` do `specsfy-cli` faz esse download e a conferência.
 
 ## Prepare o projeto consumidor
 

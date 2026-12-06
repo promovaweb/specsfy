@@ -28,7 +28,7 @@
   <a href="https://promovaweb.com/docs/specsfy/">Documentação</a> ·
   <a href="https://promovaweb.com/discord">Discord</a> ·
   <a href="https://promovaweb.com/planos?utm_source=github&utm_medium=readme&utm_campaign=specsfy">Planos da Promovaweb</a> ·
-  <a href="../cli/CHANGELOG.md">Changelog</a>
+  <a href="../CHANGELOG.md">Changelog</a>
 </p>
 
 Esta é a porta de entrada para o usuário final. O texto conduz a instalação e a
@@ -38,7 +38,8 @@ projeto em uma página. A documentação oficial fica em
 
 Specsfy é uma metodologia prática para desenvolver software a partir de uma
 especificação única, executável e rastreável. A metodologia vive em
-[`../skills/`](../skills/). O CLI e a TUI vivem em [`../cli/`](../cli/). A
+[`../skills/`](../skills/). O CLI e a TUI vivem em
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). A
 identidade visual vive em [`../brand/`](../brand/).
 
 ![Dashboard Home do Specsfy](../docs/user/assets/cli/cli-dash.png)
@@ -441,8 +442,9 @@ contrato é tornar o plano e a conclusão rastreáveis.
 - **Bugs e pedidos:** abra uma
   [issue](https://github.com/promovaweb/specsfy/issues) com a versão, o sistema
   operacional e o passo a passo para reproduzir.
-- **Novidades:** acompanhe o [CHANGELOG](../cli/CHANGELOG.md) e as
-  [releases](https://github.com/promovaweb/specsfy/releases).
+- **Novidades:** acompanhe o [CHANGELOG](../CHANGELOG.md) e as
+  [releases](https://github.com/promovaweb/specsfy/releases) do framework, e as
+  [releases do CLI](https://github.com/promovaweb/specsfy-cli/releases).
 
 ## Promovaweb
 

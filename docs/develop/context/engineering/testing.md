@@ -129,11 +129,12 @@ inválido para provar a recusa fora do checkout oficial. Ele também
 comprova a separação entre documentação oficial do Specsfy e documentação
 gerada em projetos consumidores.
 
-A skill local de release do CLI possui contrato focal em
-`promovaweb/specsfy`. O teste usa um checkout temporário sem rede para
-comprovar versão crescente, promoção do changelog e extração byte a byte das
-notas destinadas ao GitHub Release. A publicação real continua condicionada à
-regressão do owner `cli/`.
+Os contratos do binário (commands, TUI, MCP, inbox, release do CLI e
+instalador) vivem nos testes do
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). Aqui,
+`tests/framework-release.test.mjs` cobre a release do framework,
+`tests/version-alignment.test.mjs` a versão única e
+`npm run example:sync:check` a sincronia do `example/` com as skills locais.
 
 Validadores focais permanecem documentados no `AGENTS.md` do módulo responsável
 e na spec executada.
@@ -167,8 +168,9 @@ npm run build
 ```
 
 `composer ci:check` agrega as verificações declaradas pelos manifests do
-aplicativo. O job `example` do workflow Specsfy compila o CLI da revisão em
-teste e adiciona `cli/dist` ao `PATH` do Composer para executar
+aplicativo. O job `example` do workflow Specsfy baixa e compila o
+`promovaweb/specsfy-cli` e adiciona o `dist/` dele ao `PATH` do Composer para
+executar
 `specsfy gate database` antes da migration de teste. O mesmo job valida a
 documentação, as rotas e os comandos do exemplo e roda a suíte Pest.
 
@@ -200,13 +202,8 @@ Execute-a a partir da raiz:
 node --test skills/tests/github-regressions.test.mjs
 ```
 
-O teste `cli/tests/installer-real-cli.test.ts` usa a dependência `skills`
-instalada
-pelo lock do CLI para materializar especialistas de uma origem local. Ele
-compara
-os fingerprints e repete a instalação para conferir a idempotência. O teste de
-restauração em `installer.test.ts` simula uma falha após a gravação dos arquivos
-e confere a recuperação das instruções e dos locks anteriores.
+Os testes do instalador real (materialização de especialistas por `skills`,
+fingerprints, idempotência e restauração após falha) ficam no `specsfy-cli`.
 
 Os testes de resolução do Windows injetam a plataforma e os nomes dos arquivos.
 Eles exercitam caminhos com espaços e preservação de argumentos no processo

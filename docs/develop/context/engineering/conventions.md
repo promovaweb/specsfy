@@ -19,8 +19,9 @@ Consulte antes de criar arquivos, escolher nomes ou definir tratamento de erro.
 ## Organização
 
 - Metodologia vive em `skills/`. Especialistas vivem em `specialists/`.
-- CLI e TUI vivem em `cli/`. Guias oficiais vivem em `docs/user/` e documentação
-  técnica em `docs/develop/`.
+- CLI e TUI vivem no repositório próprio `promovaweb/specsfy-cli`. Guias
+  oficiais vivem em `docs/user/` e documentação técnica em `docs/develop/`.
+- Agentes Hermes vivem em `hermes/`.
 - Tutorial detalhado vive em `specsfy/`. Identidade vive em `brand/`.
 - Aplicação interna e documentação operacional vivem em `example/`.
 - Specs consumidoras vivem em

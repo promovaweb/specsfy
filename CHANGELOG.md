@@ -1,0 +1,43 @@
+# Changelog
+
+Todas as mudanças relevantes do framework Specsfy ficam registradas aqui:
+skills base, especialistas, agentes Hermes, guia do usuário, ebook e scripts
+do repositório. O formato segue o
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões
+seguem o [SemVer](https://semver.org/lang/pt-BR/), com o número de `VERSION`.
+
+O binário `specsfy` (CLI, TUI, servidor MCP e painel web) tem versão e
+changelog próprios no repositório
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). O
+histórico das versões publicadas até a 0.42.2, quando os dois viviam juntos,
+continua no `CHANGELOG.md` daquele repositório.
+
+## [Unreleased]
+
+### Alterado
+
+- O binário `specsfy` e o painel web saem deste repositório para o
+  [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli), com
+  versão, changelog, release e pacote npm próprios. As pastas `cli/` e `web/`,
+  os workflows `CLI` e `CLI Release` e o `scripts/install-cli.sh` (no
+  `specsfy-cli`, `scripts/install.sh`) deixam o framework.
+- `VERSION` passa a valer só para o framework: skills, especialistas, agentes
+  Hermes, guia e ebook. O `make verify-version` deixa de olhar para o CLI.
+- `scripts/release.mjs` prepara e publica só o framework: `VERSION`, sincronia
+  do `example/`, sinais dos especialistas, ebook, testes, tag e GitHub Release
+  com o PDF e o EPUB do ebook.
+- Guia, `README.md`, `CONTRIBUTING.md`, `AGENTS.md` e `docs/develop/` citam o
+  repositório do binário por link; a página de referência do CLI continua no
+  guia.
+
+### Adicionado
+
+- `npm run example:sync` e `npm run example:sync:check`
+  (`scripts/sync-example.mjs`): a sincronia das skills do `example/` em Node,
+  com o mesmo resultado do script do CLI.
+- `npm run cli:assets` e `npm run cli:assets:check`
+  (`scripts/sync-cli-assets.mjs`): copiam os prints da TUI do `specsfy-cli`
+  (`SPECSFY_CLI_DIR`, padrão `../specsfy-cli`) para `docs/user/assets/`; sem a
+  pasta do CLI, a conferência avisa e sai com 0.
+- Fixtures `laravel-go` e `laravel-rust` em `skills/tests/fixtures/`, usadas
+  pelos testes de segurança de banco e de stack.

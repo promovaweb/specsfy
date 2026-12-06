@@ -131,7 +131,8 @@ gates, transições, IDs, rastreabilidade, pesquisa, tarefas e progresso. Uma
 mudança nesses contratos atualiza essa página, os guias de jornada afetados,
 `reading-order.txt`, a edição do ebook e o contexto técnico correspondente.
 
-Na revisão, compare alterações em `skills/`, `cli/`, templates e testes com os
+Na revisão, compare alterações em `skills/`, `specialists/`, `hermes/`,
+templates e testes com os
 dois percursos. Se a documentação não permitir entender, aplicar e conferir o
 resultado de um item, o trabalho ainda não está pronto.
 
@@ -141,12 +142,13 @@ e não integra o catálogo instalado em consumidores. A skill
 [`specsfy-documentator`](../../skills/specsfy-documentator/) reconstrói
 `<projeto>/docs/` de uma aplicação consumidora.
 
-`specsfy-release-cli` também é local ao módulo
-[`cli/`](../../cli/), em
-[`cli/.agents/skills/specsfy-release-cli/`](../../cli/.agents/skills/specsfy-release-cli/).
-Ela versiona os artefatos em `cli/`,
-cria uma tag no commit do monorepo e publica a seção correspondente do
-`cli/CHANGELOG.md` no GitHub Release.
+A documentação do binário (`docs/`, `--skill` e a skill de release
+`specsfy-release-cli`) vive no
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). Este repositório
+mantém o guia do usuário, com a página de referência do CLI, e o ebook; os
+prints da TUI chegam por `npm run cli:assets`
+([fluxo](showcase.md)). A release do framework segue o
+[fluxo de release](context/flows/release.md).
 
 ## Atualize quando
 

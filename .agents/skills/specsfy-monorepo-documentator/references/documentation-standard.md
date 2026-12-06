@@ -87,7 +87,7 @@ implementam ou modificam o framework.
 | estados, atos, gates e rastreabilidade | `docs/develop/methodology.md` |
 | fluxo de contribuição e validação | `docs/develop/contributing.md` |
 | arquitetura das skills | `docs/develop/skills.md` |
-| arquitetura do CLI | `docs/develop/cli.md` |
+| integração com o CLI | `docs/develop/cli.md` |
 | módulos e ownership | `docs/develop/modules.md` |
 | manutenção documental | `docs/develop/documentation.md` |
 | contexto transversal | `docs/develop/context/README.md` |
@@ -113,7 +113,8 @@ de manifests, rotas, schemas ou testes.
 | `example/` | aplicação e documentação operacional |
 | `specsfy/` | apresentação pública |
 | `specialists/` | catálogo, skills e testes |
-| `cli/` | código, manifests, testes e interface pública |
+| `hermes/` | perfis, checklists e skills dos agentes Hermes |
+| `promovaweb/specsfy-cli` (repositório do binário) | código, docs, testes e interface pública do CLI |
 
 ## Reconciliação
 

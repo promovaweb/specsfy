@@ -34,9 +34,10 @@ Leia ao introduzir linguagem, runner, formato ou ferramenta transversal. Use
 ## Fonte da verdade e precedência
 
 Este arquivo explica escolhas. Manifests, lockfiles, workflows e comandos são
-fontes executáveis de versão e configuração. O CLI mantém manifest e lockfile
-Bun próprios (`cli/package.json` e `cli/bun.lock`). As automações da raiz usam
-Node.js, com dependências em `package.json` e `package-lock.json`.
+fontes executáveis de versão e configuração. As automações da raiz usam
+Node.js, com dependências em `package.json` e `package-lock.json`. O binário
+`specsfy` tem stack, manifest e lockfile próprios no
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 ## Stack vigente
 
@@ -44,7 +45,6 @@ Node.js, com dependências em `package.json` e `package-lock.json`.
 | --- | --- | --- |
 | Markdown | skills, specs e contexto legível | arquivos versionados |
 | Node.js 22.20 ou superior | validadores, testes de contrato e ebook | `package.json` da raiz e `.ebook/package.json` |
-| Bun e TypeScript | CLI, TUI, servidor MCP e executável compilado | `cli/package.json` e `cli/bun.lock` |
 | `node:test` | TDD, regressão e aceite Gherkin (`tests/bdd.mjs`) | `tests/*.test.mjs` e `tests/features/` |
 | GitHub Actions | verificação em CI | `.github/workflows/` |
 
@@ -63,22 +63,18 @@ não transforma PHP, JavaScript ou seu runtime em dependências do Specsfy.
 | Pest, linters e build | regressão da superfície de validação | scripts dos manifests do exemplo |
 <!-- markdownlint-enable MD013 -->
 
-## CLI e catálogos
+## Catálogos
 
 <!-- markdownlint-disable MD013 -->
 | Área | Responsabilidade | Fonte executável |
 | --- | --- | --- |
-| TypeScript sobre Bun, com registry próprio de commands | comandos, instalação, projeção, runners e detecção de versões | `cli/src/` |
-| OpenTUI (`@opentui/core`) | interface terminal | `cli/package.json` e `cli/bun.lock` |
-| MCP SDK e Zod | servidor MCP via stdio e schemas das tools | `cli/package.json` e `cli/bun.lock` |
-| `bun build --compile` | executáveis de linux-x64, linux-arm64, darwin-x64, darwin-arm64 e windows-x64 | `cli/scripts/build.ts` |
-| npm | wrapper que baixa o binário e publicação local desse wrapper | `cli/npm/package.json` |
 | Markdown/YAML | instruções e metadata das skills | `skills/` e `specialists/` |
 | JSON | catálogo detectável e lock de instalação | `specialists/catalog.json` e lock do consumidor |
 <!-- markdownlint-enable MD013 -->
 
-O CLI é ferramenta de distribuição. Suas dependências não passam a ser
-dependências dos projetos consumidores nem do workspace `promovaweb/specsfy`.
+O CLI (TypeScript sobre Bun, OpenTUI, MCP SDK e Zod) é ferramenta de
+distribuição e vive no [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). Suas dependências não passam a ser dependências
+dos projetos consumidores nem deste repositório.
 
 ## Condições de escolha
 

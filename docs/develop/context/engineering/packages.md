@@ -52,12 +52,10 @@ aplicativo, não um catálogo de pacotes obrigatórios para usar o Specsfy.
 | --- | --- | --- |
 | `node:test` | executar testes e aceite Gherkin (`tests/bdd.mjs`) | runtime do Node.js 22.20 ou superior |
 | `yaml` | validar metadata de skills | `devDependencies` do `package.json` da raiz |
-| Bun | executar, testar (`bun test`) e compilar (`bun build --compile`) o CLI | `engines` de `cli/package.json` e `cli/bun.lock` |
-| OpenTUI (`@opentui/core`) | renderizar a TUI do CLI | `cli/package.json` |
-| MCP SDK (`@modelcontextprotocol/sdk`) | servir `specsfy mcp` via stdio | `cli/package.json` |
-| Zod | declarar o `inputSchema` das tools MCP | `cli/package.json` |
-| TypeScript | verificar tipos do CLI (`bun run typecheck`) | `cli/package.json` |
-| `skills` | materializar skills nos projetos consumidores | `cli/package.json` e `src/domain/prerequisites.ts` |
+| `skills` (via `npx`) | materializar skills no `example/` em `npm run example:sync` | versão fixada em `scripts/sync-example.mjs` |
+
+Os pacotes do binário (Bun, OpenTUI, MCP SDK, Zod, TypeScript e o `skills`
+embutido) pertencem ao [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 ## Política de dependências
 
@@ -69,8 +67,8 @@ aplicativo, não um catálogo de pacotes obrigatórios para usar o Specsfy.
 - Não documentar pacote transitivo como escolha arquitetural.
 - Alterar pacote de `example/` somente com teste da capacidade exercitada e
   atualização de sua documentação operacional na mesma entrega.
-- Alterar pacote do CLI somente no repositório `cli/`, com lockfile,
-  teste da TUI e build da distribuição.
+- Alterar pacote do CLI somente no `specsfy-cli`, com lockfile, teste da TUI
+  e build da distribuição.
 
 ## Pacotes Laravel no projeto consumidor
 

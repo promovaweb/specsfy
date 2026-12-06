@@ -3,12 +3,13 @@
 Este guia serve para quem altera o monorepo. Para instalar e usar o Specsfy em
 um projeto, comece pelo [README](README.md).
 
-O Specsfy reúne a metodologia, o CLI e a documentação em um único monorepo. As
-skills base ficam em [`skills/`](skills/). O CLI e a TUI ficam em
-[`cli/`](cli/). Os guias ficam em [`docs/`](docs/). O CLI é escrito em
-TypeScript e compilado com [Bun](https://github.com/oven-sh/bun). Ele usa o
-[Termfy](https://github.com/promovaweb/termfy) como framework de CLI, TUI e
-MCP.
+Este repositório é o framework Specsfy: a metodologia, os especialistas, os
+agentes Hermes e a documentação, em um único monorepo. As skills base ficam em
+[`skills/`](skills/) e os guias em [`docs/`](docs/). O binário `specsfy`
+(CLI, TUI, MCP e painel web) vive em
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli), com
+guia de contribuição, validação e release próprios: mudanças no binário vão
+para lá.
 
 ## Antes de começar
 
@@ -25,7 +26,6 @@ Requisitos:
 
 - Node.js 22.20 ou superior, com npm.
 - Git.
-- Bun 1.4.4 para o CLI.
 - PHP 8.4 e Composer para a aplicação em [`example/`](example/).
 - `xmllint`, `pdftohtml` e `unzip` para conferir o ebook.
 - `shellcheck` para os testes dos especialistas de entrega.
@@ -38,12 +38,11 @@ cd specsfy
 npm ci --ignore-scripts
 ```
 
-Prepare o CLI:
-
-```bash
-cd cli
-bun install --frozen-lockfile
-```
+Para mexer no binário junto, clone o
+[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli) ao lado deste
+repositório (`../specsfy-cli`). Ele lê o framework da pasta irmã `../specsfy`,
+e os scripts daqui leem o CLI pela variável `SPECSFY_CLI_DIR`, com o mesmo
+padrão.
 
 Prepare o ebook quando for alterar a documentação do usuário:
 
@@ -63,7 +62,7 @@ de teste com `script` e não acessam servidores nem executam Ansible.
 | [`brand/`](brand/) | identidade visual e verbal |
 | [`skills/`](skills/) | metodologia executável e skills base |
 | [`specialists/`](specialists/) | skills técnicas opcionais |
-| [`cli/`](cli/) | CLI, TUI, instalação e atualização |
+| [`hermes/`](hermes/) | agentes Hermes opcionais do projeto |
 | [`docs/user/`](docs/user/) | documentação para usuários finais |
 | [`docs/develop/`](docs/develop/) | metodologia e contexto técnico |
 | [`specsfy/`](specsfy/) | visão geral pública detalhada |
@@ -100,7 +99,8 @@ O mapa completo de responsabilidades está em
 Exemplos de mudança transversal:
 
 - novo campo de spec: template, validador, skills consumidoras e documentação.
-- novo comando: parser, implementação, testes, README do CLI e guia do usuário.
+- novo comando do binário: implementação e testes no `specsfy-cli`, e página
+  do guia do usuário aqui.
 - nova regra de skill: `SKILL.md`, teste focal, metadata e referência.
 
 ## Regras do código
@@ -124,6 +124,9 @@ Na raiz:
 npm ci --ignore-scripts
 npm test
 npm run validate:skills
+npm run signals:check
+npm run example:sync:check
+npm run cli:assets:check
 make verify-version
 git diff --check
 ```
@@ -139,6 +142,8 @@ as sete tabelas de sinais e `npm run signals:check` para conferir a paridade.
 | `npm run test:specialists` | catálogo e utilitários opcionais |
 | `npm run test:example` | documentação e cenários Pest do exemplo |
 | `npm run validate:skills` | frontmatter e placeholders das skills |
+| `npm run example:sync` | leva as skills locais ao `example/` (`:check` só compara) |
+| `npm run cli:assets` | copia os prints da TUI do `specsfy-cli` para o guia (`:check` só compara) |
 | `make verify-version` | `VERSION` e todas as projeções publicáveis |
 | `make verify-ebook` | PDF, EPUB e manifesto da edição |
 | `make brand-guide` | manual de marca em PDF |
@@ -152,25 +157,11 @@ node scripts/validate-skills.mjs specialists/specsfy-specialist-delivery
 node scripts/validate-skills.mjs skills/specsfy-setup --json
 ```
 
-No CLI:
-
-```bash
-cd cli
-bun install --frozen-lockfile
-bun run validate
-./dist/specsfy --version
-```
-
-`bun run validate` cobre `embed:check`, `launcher:check`, `typecheck`,
-`bun test`, `skills:check`, `opencli:check`, `showcase:check`, `docs:check`,
-`build` e `smoke`. O `smoke` roda o binário compilado `dist/specsfy` sem rede
-(`--version`, `--skill tui`, `mcp --list`, `doctor --json`, `install` num
-projeto temporário a partir do próprio repositório e `update --check`) e pega
-falha que só aparece no binário compilado, antes da tag. Depois de alterar
-`skills/`, rode `bun run embed` para atualizar as skills embutidas no binário.
-Depois de mudar uma tela da TUI, rode `bun run showcase` para atualizar os
-prints de `docs/user/assets/showcase/`; o fluxo está em
-[`docs/develop/showcase.md`](docs/develop/showcase.md).
+Depois de alterar `skills/` ou `specialists/`, rode `npm run example:sync`
+para levar as skills ao `example/`; o `example:sync:check` falha até lá. O
+binário embute as skills na sua própria build, no `specsfy-cli`. Os prints da
+TUI usados no guia vêm do `specsfy-cli` por `npm run cli:assets`; o fluxo
+está em [`docs/develop/showcase.md`](docs/develop/showcase.md).
 
 Na aplicação de validação:
 
@@ -213,7 +204,7 @@ Descreva a responsabilidade e aponte para a fonte executável.
 ## Commits e pull requests
 
 Use o formato `tipo(escopo): resumo no imperativo`, por exemplo
-`fix(cli): corrige leitura do catálogo`. Tipos comuns: `feat`, `fix`, `docs`,
+`fix(skills): corrige leitura do catálogo`. Tipos comuns: `feat`, `fix`, `docs`,
 `test`, `refactor` e `chore`. Um commit trata de um tema.
 
 Um pull request deve trazer:
@@ -224,51 +215,44 @@ Um pull request deve trazer:
 - a documentação atualizada no mesmo diff;
 - capturas da TUI quando a mudança for visual.
 
-O CI executa os workflows `Specsfy` e `CLI`. Confira o resultado antes de pedir
+O CI executa o workflow `Specsfy`. Confira o resultado antes de pedir
 revisão.
 
 ## Releases
 
-`VERSION` na raiz é a fonte única da versão pública. O CLI, as skills, os
-especialistas, o ebook, a tag e a GitHub Release usam o mesmo SemVer.
+`VERSION` na raiz é a fonte única da versão do framework. As skills, os
+especialistas, os agentes Hermes, o guia, o ebook, a tag e a GitHub Release
+usam o mesmo SemVer. O binário tem versão e release próprios no
+[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
-Toda atualização do Specsfy sai 100% sincronizada: a publicação usa
-`node scripts/release.mjs X.Y.Z --publish` dentro de `specsfy/` e leva a versão
-nova ao CLI, às skills, ao ebook, à documentação do repositório, às páginas de
-`/docs/specsfy/` do site com o ebook e as imagens no R2, e aos gitlinks e à
-release do Hub; o registro na lista Website do ClickUp é feito em seguida.
+1. Registre a mudança na seção `[Unreleased]` do
+   [`CHANGELOG.md`](CHANGELOG.md), no formato Keep a Changelog.
+2. Prepare a versão:
 
-1. Atualize `VERSION` e repita o valor em `cli/package.json` e
-   `cli/npm/package.json`.
-2. Registre a mudança em [`cli/CHANGELOG.md`](cli/CHANGELOG.md), no formato
-   Keep a Changelog.
-3. Em `cli/`, regenere o lançador `cli/bin/specsfy` com `bun run launcher` e
-   a descrição `cli/docs/opencli.json` com `bun run opencli`. Os dois guardam a
-   versão; rode `bun run validate`, o mesmo gate do workflow de release.
-4. Reconstrua o ebook com `make ebook`.
-5. Rode `make verify-version`.
-6. Crie a tag `vX.Y.Z` e envie a branch e a tag.
+   ```bash
+   node scripts/release.mjs X.Y.Z
+   ```
 
-A tag dispara [`cli-release.yml`](.github/workflows/cli-release.yml). O workflow
-compila os cinco executáveis, gera o `SHA256SUMS` e cria a GitHub Release. O
-workflow não publica no npm. Depois que a release existe, quem mantém o
-projeto publica o wrapper pela máquina local:
+   O script grava `VERSION`, sincroniza o `example/` e os sinais dos
+   especialistas, confere os prints do CLI (quando `SPECSFY_CLI_DIR` existe),
+   reconstrói o ebook e roda `make verify-version`, os testes e os validadores.
+3. Revise o diff e troque `[Unreleased]` por `## [X.Y.Z] - AAAA-MM-DD`.
+4. Publique:
 
-```bash
-git switch --detach vX.Y.Z
-cd cli/npm
-npm pack
-npm publish promovaweb-specsfy-X.Y.Z.tgz --access public
-npm view @promovaweb/specsfy version license
-```
+   ```bash
+   node scripts/release.mjs X.Y.Z --publish
+   ```
 
-A publicação usa a conta `contatopromovaweb` do npm. Uma tag publicada não é
-movida. Correções recebem uma nova versão.
+   O script cria o commit `chore(release): vX.Y.Z`, a tag e a GitHub Release
+   com as notas da seção do changelog e o PDF e o EPUB do ebook. Uma versão com
+   sufixo, como `2.0.0-dev.1`, sai como pré-release de qualquer branch; uma
+   versão estável sai só da `main`.
 
-O passo a passo detalhado está em [`cli/docs/release.md`](cli/docs/release.md) e
-na skill local
-[`specsfy-release-cli`](cli/.agents/skills/specsfy-release-cli/). Publicar uma
-versão é uma operação de quem mantém o projeto.
+Dentro do Hub da Promovaweb, o `--publish` segue para as páginas de
+`/docs/specsfy/` do site, com o ebook e as imagens no R2, e para o gitlink e a
+release do Hub (`--no-site` e `--no-hub` pulam essas etapas). Uma tag
+publicada não é movida. Correções recebem uma nova versão. Publicar uma versão
+é uma operação de quem mantém o projeto.
 
 ## Licença
 

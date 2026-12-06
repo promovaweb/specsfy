@@ -33,7 +33,7 @@ specsfy --version
 O pacote npm e o lançador disponível em `get.specsfy.dev` exigem Node.js 18
 ou superior. Ambos baixam e conferem o binário na primeira execução.
 Para usar o CLI sem Node.js, baixe o executável da sua plataforma na
-[GitHub Release](https://github.com/promovaweb/specsfy/releases).
+[GitHub Release do binário](https://github.com/promovaweb/specsfy-cli/releases).
 
 Depois de instalar o programa, prepare o projeto consumidor:
 

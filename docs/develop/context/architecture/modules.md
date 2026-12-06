@@ -29,11 +29,14 @@ Consulte antes de criar ou mover arquivos entre módulos.
 | `example/` | aplicação interna e documentação operacional |
 | `specsfy/` | tutorial público detalhado |
 | `specialists/` | catálogo técnico opcional |
-| `cli/` | executável Bun com CLI, TUI e servidor MCP, instalação e progresso |
+| `hermes/` | agentes Hermes opcionais: perfis, checklists por cron e skills |
 
 Todos compartilham a raiz Git, remoto, branch, histórico, issues, tags e
 releases do monorepo
-[`promovaweb/specsfy`](https://github.com/promovaweb/specsfy).
+[`promovaweb/specsfy`](https://github.com/promovaweb/specsfy). O executável
+Bun com CLI, TUI, servidor MCP e painel web vive em repositório próprio,
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli), que
+embute `skills/`, `specialists/` e `hermes/` e usa `example/` como fixture.
 
 ## Componentes
 
@@ -44,9 +47,8 @@ releases do monorepo
 | `skills/specsfy-documentator/` | documentação técnica do consumidor |
 | `skills/specsfy-aux-*/` | stack, regras e persistência do consumidor |
 | `specialists/specsfy-specialist-*/` | padrões opcionais sob demanda |
-| `cli/src/` | comandos TypeScript, TUI, instalação e runners |
+| `scripts/` | release, versão, sinais, sincronia do `example/` e prints do CLI |
 | `.agents/skills/specsfy-monorepo-documentator/` | documentação oficial |
-| `cli/.agents/skills/specsfy-release-cli/` | publicação de versões do CLI |
 | `tests/` | contratos integrados |
 | `example/` | validação em aplicação Laravel |
 
@@ -60,8 +62,8 @@ releases do monorepo
 - O documentador local publica nos percursos `docs/user/` e `docs/develop/`.
 - A classificação e sincronização dos dois percursos seguem o
   [contexto documental](../documentation.md).
-- A release local altera artefatos em `cli/` e publica tag e release no
-  monorepo.
+- A release do framework (`scripts/release.mjs`) altera `VERSION` e o ebook
+  e publica tag e release no monorepo; a do binário pertence ao `specsfy-cli`.
 - `example/README.md` documenta o aplicativo. `docs/user/` orienta usuários do
   método.
 

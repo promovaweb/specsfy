@@ -33,7 +33,7 @@
   <a href="https://promovaweb.com/ferramentas/">Ferramentas</a> ·
   <a href="https://promovaweb.com/discord">Discord</a> ·
   <a href="https://promovaweb.com/planos?utm_source=github&utm_medium=readme&utm_campaign=specsfy">Planos da Promovaweb</a> ·
-  <a href="cli/CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 ## O que é
@@ -46,8 +46,10 @@ verificação.
 
 Esta apresentação mostra como instalar e usar o produto. O monorepo
 [`promovaweb/specsfy`](https://github.com/promovaweb/specsfy) reúne a
-metodologia, o CLI, os especialistas e a documentação em módulos com
-responsabilidades próprias.
+metodologia, os especialistas, os agentes Hermes e a documentação em módulos
+com responsabilidades próprias. O binário `specsfy` (CLI, TUI, MCP e painel
+web) vive no repositório
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 | Modo | Como se usa | Para quem |
 | --- | --- | --- |
@@ -84,10 +86,12 @@ curl -fL get.specsfy.dev -o "$HOME/.local/bin/specsfy"
 chmod +x "$HOME/.local/bin/specsfy"
 ```
 
-Cada [GitHub Release](https://github.com/promovaweb/specsfy/releases) publica os
+Cada [GitHub Release do CLI](https://github.com/promovaweb/specsfy-cli/releases) publica os
 cinco executáveis e o `SHA256SUMS`. O executável compilado não depende de
 Node.js nem de Bun. Baixe o da sua plataforma, confira o hash e coloque-o em um
-diretório do `PATH`.
+diretório do `PATH`. O script `scripts/install.sh` do
+[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli) faz esse download e
+a conferência.
 
 Para atualizar o CLI e as skills do projeto:
 
@@ -267,11 +271,8 @@ de `brand/` com `make brand-guide`.
 
 | Projeto | Para quê |
 | --- | --- |
-| [Bun](https://github.com/oven-sh/bun) | compilação do binário |
-| [Node.js](https://github.com/nodejs/node) | lançador do pacote npm e de `get.specsfy.dev` |
-| [Termfy](https://github.com/promovaweb/termfy) | framework de CLI, TUI e MCP da Promovaweb |
-| [OpenTUI](https://github.com/anomalyco/opentui) | componentes da TUI |
-| [Model Context Protocol SDK](https://github.com/modelcontextprotocol/typescript-sdk) | servidor MCP |
+| [Specsfy CLI](https://github.com/promovaweb/specsfy-cli) | binário `specsfy`: CLI, TUI, MCP e painel web |
+| [Node.js](https://github.com/nodejs/node) | scripts, testes e ebook deste repositório |
 | [skills](https://github.com/vercel-labs/skills) | instalação de skills no projeto |
 
 ## Comunidade e suporte
@@ -279,15 +280,16 @@ de `brand/` com `make brand-guide`.
 - **Discord:** [obter ajuda e conversar com a Comunidade](https://promovaweb.com/discord).
 - **Bugs e pedidos:** abra uma [issue](https://github.com/promovaweb/specsfy/issues)
   com a versão, o sistema operacional e o passo a passo para reproduzir.
-- **Novidades:** acompanhe o [CHANGELOG](cli/CHANGELOG.md) e as
-  [releases](https://github.com/promovaweb/specsfy/releases).
+- **Novidades:** acompanhe o [CHANGELOG](CHANGELOG.md) e as
+  [releases](https://github.com/promovaweb/specsfy/releases) do framework, e o
+  changelog e as [releases do CLI](https://github.com/promovaweb/specsfy-cli/releases).
 
 ## Contribuir
 
 Leia o [CONTRIBUTING.md](CONTRIBUTING.md) antes de alterar o código. Ele
-descreve o ambiente, os comandos de validação e o fluxo de release. A release
-do CLI segue a skill `specsfy-release-cli`, em
-`cli/.agents/skills/specsfy-release-cli/`.
+descreve o ambiente, os comandos de validação e o fluxo de release do
+framework. Mudanças no binário vão para o
+[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 ## Promovaweb
 

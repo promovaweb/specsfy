@@ -382,8 +382,8 @@ specsfy mcp --list
 | `10` | `GATE_FAILED` | gate ou validação do Specsfy reprovada |
 | `130` | `INTERRUPTED` | entrada cancelada ou processo interrompido (Ctrl+C) |
 
-A tabela segue `cli/src/app/exit-codes.ts`, a mesma fonte de `specsfy --help`
-e de `specsfy --skill exit-codes`.
+A tabela segue `src/app/exit-codes.ts` do `specsfy-cli`, a mesma fonte de
+`specsfy --help` e de `specsfy --skill exit-codes`.
 
 ## Confirmação e diagnóstico
 

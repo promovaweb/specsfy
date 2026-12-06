@@ -6,7 +6,7 @@
 | --- | --- |
 | Natureza | referência |
 | Escopo | consulta rápida de arquivos, estados, gates, skills, comandos e termos |
-| Autoridade | contrato central de `skills/Spec.md` e interface pública de `cli/` |
+| Autoridade | contrato central de `skills/Spec.md` e interface pública do binário `specsfy` |
 
 Use este capítulo como cola de consulta durante o trabalho. Ele resume o que
 os outros capítulos explicam em detalhe e aponta onde aprofundar cada assunto.

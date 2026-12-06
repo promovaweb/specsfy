@@ -21,7 +21,6 @@ independentes.
 | `example/` | aplicação interna de validação |
 | `specsfy/` | visão geral pública detalhada |
 | `specialists/` | skills técnicas opcionais |
-| `cli/` | instalação, TUI e progresso visual |
 | `hermes/` | agentes Hermes opcionais do projeto: perfis, checklists por cron e skills |
 <!-- markdownlint-enable MD013 -->
 
@@ -42,23 +41,28 @@ independentes.
   documentação do projeto.
 - Para documentar o próprio Specsfy, leia integralmente
   `.agents/skills/specsfy-monorepo-documentator/SKILL.md` e execute seu coletor.
-- Para lançar ou retomar uma versão do CLI, leia integralmente
-  `cli/.agents/skills/specsfy-release-cli/SKILL.md`. Essa operação pertence ao
-  módulo `cli/`; a tag e o GitHub Release pertencem ao monorepo e os artefatos
-  versionados do pacote ficam em `cli/`. O workflow `CLI Release` cria a
-  GitHub Release com os binários e não publica no npm; o wrapper
-  `@promovaweb/specsfy` é publicado só pela máquina local.
+- O binário `specsfy` (CLI, TUI, MCP e painel web) vive no repositório
+  próprio [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli),
+  com versão, changelog, release e pacote npm `@promovaweb/specsfy` próprios.
+  Ele embute skills, especialistas e agentes Hermes deste repositório e usa
+  `example/` como fixture. Não há código do binário aqui.
+- Para lançar uma versão do framework, use `node scripts/release.mjs X.Y.Z`
+  (prepara) e `--publish` (commit, tag e GitHub Release com o ebook), depois de
+  escrever `## [X.Y.Z]` no `CHANGELOG.md` da raiz.
 - Projetos consumidores mantêm sua fonte normativa em
   `specs/<estado>/<NNNN>-<slug>/spec.md`; capturas imediatas ficam em
   `specs/inbox/` e itens escolhidos para refinamento ficam em
   `specs/backlog/`.
 - A metodologia vive em `skills/`; siga também `skills/AGENTS.md`.
 - Especialistas vivem em `specialists/`; não os instale na raiz do monorepo.
-- O CLI vive em `cli/` e recusa esta raiz como projeto consumidor.
+- O CLI recusa esta raiz como projeto consumidor.
+- `example/` recebe as skills locais por `npm run example:sync`; os prints da
+  TUI no guia vêm do `specsfy-cli` por `npm run cli:assets`.
 - Detalhes operacionais da aplicação interna permanecem em `example/README.md`.
-- `VERSION` na raiz é a única fonte da versão pública do Specsfy. CLI, skills,
-  especialistas, ebook, manifests, tag e GitHub Release usam esse mesmo SemVer.
-  O Hub e o website ficam fora desse ciclo e mantêm versões próprias.
+- `VERSION` na raiz é a única fonte da versão do framework. Skills,
+  especialistas, agentes Hermes, guia, ebook, tag e GitHub Release usam esse
+  mesmo SemVer. O binário (`specsfy-cli`), o Hub e o website ficam fora desse
+  ciclo e mantêm versões próprias.
 
 Não crie `plan.md`, `tasks.md`, `research.md`, `data-model.md` ou outra fonte
 normativa paralela.
@@ -115,6 +119,9 @@ Na raiz:
 npm ci --ignore-scripts
 npm test
 npm run validate:skills
+npm run signals:check
+npm run example:sync:check
+npm run cli:assets:check
 make verify-version
 ```
 
@@ -132,7 +139,8 @@ node ../scripts/validate-skills.mjs <nome>
 - um único `.gitignore` central, com regras prefixadas pelo módulo;
 - ownership de diretório correto;
 - nenhuma referência ao antigo conjunto de repositórios;
-- endpoints do CLI e links públicos apontam para o monorepo;
+- links públicos apontam para o monorepo, e os do binário para
+  `promovaweb/specsfy-cli`;
 - BDD, TDD, regressão e rastreabilidade verdes;
 - nenhum cache, placeholder ou fonte normativa paralela.
 

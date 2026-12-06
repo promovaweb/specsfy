@@ -33,9 +33,10 @@ instalação, o intervalo de consulta ou a forma de publicação.
 
 ## Fonte da verdade e precedência
 
-O código e os testes de `cli/` implementam esta política, em
-`cli/src/domain/updater.ts` e `cli/tests/domain/updater.test.ts`. A última
-GitHub Release de `promovaweb/specsfy` define a versão distribuída. O cache
+O código e os testes do binário implementam esta política, em
+`src/domain/updater.ts` e `tests/domain/updater.test.ts` do
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). A
+última GitHub Release do `specsfy-cli` define a versão distribuída. O cache
 apenas reduz consultas e nunca autoriza uma troca.
 
 ## Fluxo
@@ -76,12 +77,13 @@ para o cache.
 
 ## Distribuição e publicação
 
-O workflow `CLI Release` compila, a partir da tag `v<versão>`, os executáveis
+O workflow de release do `specsfy-cli` compila, a partir da tag `v<versão>`,
+os executáveis
 de linux-x64, linux-arm64, darwin-x64, darwin-arm64 e windows-x64 com
 `bun build --compile` e publica a GitHub Release com `SHA256SUMS`. O pacote
-npm `@promovaweb/specsfy`, definido em `cli/npm/package.json`, é só um
-wrapper que baixa o binário da plataforma; a publicação no npm é feita
-depois, pela máquina local. O launcher `cli/bin/specsfy` servido por
+npm `@promovaweb/specsfy`, definido em `npm/package.json` do `specsfy-cli`, é
+só um wrapper que baixa o binário da plataforma; a publicação no npm é feita
+depois, pela máquina local. O launcher `bin/specsfy` servido por
 `get.specsfy.dev` é gerado a partir desse wrapper por `bun run launcher`.
 
 O executável compilado não depende de Bun nem de Node.js na máquina que o

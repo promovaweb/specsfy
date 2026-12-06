@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const REMOTE = 'https://github.com/promovaweb/specsfy';
-const MODULES = ['.', 'brand', 'skills', 'docs', 'example', 'specsfy', 'specialists', 'cli'];
+const MODULES = ['.', 'brand', 'skills', 'docs', 'example', 'specsfy', 'specialists', 'hermes'];
 const SOURCES = ['AGENTS.md', 'README.md', 'Spec.md', 'pyproject.toml', 'uv.lock', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json'];
 
 /** Normaliza os remotos HTTPS e SSH admitidos para o mesmo repositório. */

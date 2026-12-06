@@ -24,8 +24,9 @@ docs/ ──documenta uso───────► skills/
 brand/ ──governa identidade─► publicações
 raiz ──integra e testa──────► módulos
 example/ ──exercita─────────► metodologia + contratos
-cli/ ──instala──────────────► skills/ + specialists/
-cli/ ──consulta catálogo/releases autenticados──► GitHub + cache local
+specsfy-cli ──embute e instala──► skills/ + specialists/ + hermes/
+specsfy-cli ──consulta catálogo/releases autenticados──► GitHub + cache local
+specsfy-cli ──prints da TUI──► scripts/sync-cli-assets.mjs ──► docs/user/assets/
 
 AGENTS.md ──orienta──► skills ──executam──► spec.md
 input ─► inbox ─► backlog ─► spec.md
@@ -34,12 +35,14 @@ pedido tardio ─► update-spec ─► spec.md
 implement ─► documentator ─► <projeto>/docs/ + <projeto>/.specsfy/PACKAGES.md
 package-manager ─► Composer autorizado ─► <projeto>/docs/packages/
 fontes dos módulos ─► monorepo-documentator ─► docs/
-release-cli ─► cli/CHANGELOG.md + versão + binário ─► tag + GitHub Release ─► npm local
+release.mjs ─► VERSION + CHANGELOG.md + ebook ─► tag + GitHub Release
 ```
 
 - Links entre módulos usam caminhos relativos.
 - Commits e pull requests pertencem à raiz única.
-- O CLI clona o monorepo e seleciona `skills/` ou `specialists/`.
+- O CLI ([`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli))
+  clona o monorepo no `ref` de `framework.json` e seleciona `skills/` ou
+  `specialists/`.
 - A raiz oficial não é destino válido para instalação consumidora.
 - Catálogo e updater autenticam na API pela credencial `github.token`, pelo
   ambiente ou pela sessão do `gh`. Somente o updater grava metadados no
