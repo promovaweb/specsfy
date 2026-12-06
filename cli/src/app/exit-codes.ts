@@ -32,6 +32,8 @@ export const ExitCode = {
   MCP: 9,
   /** A Specsfy gate or validation found problems in the project. */
   GATE_FAILED: 10,
+  /** A port or a project server is unavailable (specsfy serve, spec 0030). */
+  SERVER_UNAVAILABLE: 11,
   /** User input cancelled or process interrupted (Ctrl+C). */
   INTERRUPTED: 130,
 } as const;
@@ -52,6 +54,7 @@ export const exitCodeDescriptions: ReadonlyArray<{ code: ExitCode; name: string;
     { code: ExitCode.NO_TTY, name: "NO_TTY", description: "The TUI requires an interactive terminal (TTY)." },
     { code: ExitCode.MCP, name: "MCP", description: "The MCP server failed to start or lost the stdio transport." },
     { code: ExitCode.GATE_FAILED, name: "GATE_FAILED", description: "A Specsfy gate or validation found problems in the project." },
+    { code: ExitCode.SERVER_UNAVAILABLE, name: "SERVER_UNAVAILABLE", description: "A port or a project server is unavailable." },
     { code: ExitCode.INTERRUPTED, name: "INTERRUPTED", description: "Input cancelled or process interrupted." },
   ]);
 

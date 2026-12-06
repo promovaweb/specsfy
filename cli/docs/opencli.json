@@ -4003,6 +4003,2250 @@
         ]
       },
       {
+        "name": "changelog",
+        "description": "Project changelog: .specsfy/changelog.json and the root CHANGELOG.md.",
+        "commands": [
+          {
+            "name": "show",
+            "description": "Show .specsfy/changelog.json: unreleased items, planned and released versions.",
+            "options": [
+              {
+                "name": "--version",
+                "description": "Only this version; unreleased for the open block.",
+                "arguments": [
+                  {
+                    "name": "version",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy changelog show",
+              "specsfy changelog show --version 0.2.0 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "add",
+            "description": "Add an item to the unreleased block and rewrite CHANGELOG.md.",
+            "options": [
+              {
+                "name": "--type",
+                "description": "Item type.",
+                "arguments": [
+                  {
+                    "name": "type",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "added",
+                      "changed",
+                      "removed",
+                      "fixed",
+                      "security"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--text",
+                "description": "Item text, in the language of the users.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--spec",
+                "description": "Spec of origin: number, folder name, slug or path.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--milestone",
+                "description": "Milestone, such as M01. Defaults to the first milestone of the spec.",
+                "arguments": [
+                  {
+                    "name": "id",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--mvp",
+                "description": "MVP items, such as MVP-012. Defaults to the mvp of the spec.json. Comma-separated list.",
+                "arguments": [
+                  {
+                    "name": "ids",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--breaking",
+                "description": "Incompatible change: the next version suggestion becomes major."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy changelog add --type added --text \"Cadastro de clientes com busca.\" --spec 0004"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "remove",
+            "description": "Remove an item of the unreleased block and rewrite CHANGELOG.md.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Item ID, such as i-0004-01.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy changelog remove i-0004-01"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "check",
+            "description": "Report divergence between .specsfy/changelog.json and CHANGELOG.md.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy changelog check",
+              "specsfy changelog check --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          },
+          {
+            "name": "import",
+            "description": "Build .specsfy/changelog.json from an existing CHANGELOG.md and add the specsfy:changelog markers.",
+            "options": [
+              {
+                "name": "--force",
+                "description": "Replace an existing .specsfy/changelog.json."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy changelog import"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "build",
+            "description": "Rewrite CHANGELOG.md from .specsfy/changelog.json, keeping the text outside the markers.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy changelog build"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "release",
+        "description": "Versions of the project: plan, cut, list, show and target. Never pushes or publishes.",
+        "commands": [
+          {
+            "name": "plan",
+            "description": "Show the unreleased items, the specs and milestones involved and the suggested SemVer version.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy release plan",
+              "specsfy release plan --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "cut",
+            "description": "Close a version: move the unreleased items, write the version file and record release in the specs.",
+            "arguments": [
+              {
+                "name": "version",
+                "description": "SemVer version; defaults to the suggested one.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--tag",
+                "description": "Create the local Git tag."
+              },
+              {
+                "name": "--summary",
+                "description": "One-line summary of the version.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--date",
+                "description": "Release day, YYYY-MM-DD; defaults to today (UTC).",
+                "arguments": [
+                  {
+                    "name": "date",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy release cut",
+              "specsfy release cut 0.2.0 --tag --summary \"Cadastro de clientes.\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "list",
+            "description": "List the versions with date, items, specs, milestones and time spent on their specs.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy release list",
+              "specsfy release list --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "show",
+            "description": "Show one version (unreleased for the open block) with items, specs, milestones and time.",
+            "arguments": [
+              {
+                "name": "version",
+                "description": "SemVer version or unreleased.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy release show 0.2.0",
+              "specsfy release show unreleased --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "target",
+            "description": "Link milestones to a future version, with an optional target day.",
+            "arguments": [
+              {
+                "name": "version",
+                "description": "Future SemVer version.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--milestone",
+                "description": "Milestones of the version, such as M01. Comma-separated list.",
+                "arguments": [
+                  {
+                    "name": "ids",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--date",
+                "description": "Target day, YYYY-MM-DD, or none.",
+                "arguments": [
+                  {
+                    "name": "date",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--summary",
+                "description": "One-line summary of the version.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--clear",
+                "description": "Replace the milestones instead of adding to them."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy release target 0.3.0 --milestone M02 --date 2027-02-01"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "timeline",
+        "description": "Timeline of the system: done, now and next, with MVP, milestones, specs, tasks and versions linked.",
+        "options": [
+          {
+            "name": "--zone",
+            "description": "Only one zone: done, now or next.",
+            "arguments": [
+              {
+                "name": "zone",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "done",
+                  "now",
+                  "next"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "--milestone",
+            "description": "Only events of this milestone, such as M01.",
+            "arguments": [
+              {
+                "name": "id",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--release",
+            "description": "Only events of this version.",
+            "arguments": [
+              {
+                "name": "version",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--project",
+            "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+            "arguments": [
+              {
+                "name": "dir",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          }
+        ],
+        "examples": [
+          "specsfy timeline",
+          "specsfy timeline --zone next --json",
+          "specsfy timeline --milestone M01"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "trace",
+        "description": "Chain of links MVP → backlog → spec → tasks → version.",
+        "commands": [
+          {
+            "name": "map",
+            "description": "Chain of links MVP item → backlog → spec → tasks → version, with the loose links.",
+            "options": [
+              {
+                "name": "--check",
+                "description": "Exit with code 10 when there is a loose link."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy trace map",
+              "specsfy trace map --check --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "serve",
+        "description": "Run the local panel, the /api/v1 API and live events of the project on 0.0.0.0, without authentication.",
+        "options": [
+          {
+            "name": "--host",
+            "description": "Address to listen on. Default: setting serve.host, servers.json host, then 0.0.0.0.",
+            "arguments": [
+              {
+                "name": "host",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--port",
+            "description": "Port to try first instead of servers.panel.port.",
+            "arguments": [
+              {
+                "name": "port",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "--only",
+            "description": "panel starts only the panel; all (default) also starts the mockup and Storybook.",
+            "arguments": [
+              {
+                "name": "what",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                },
+                "acceptedValues": [
+                  "panel",
+                  "all"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "--open",
+            "description": "Open the panel in the browser. Default: setting serve.openBrowser."
+          },
+          {
+            "name": "--no-open",
+            "description": "Do not open the browser, even with serve.openBrowser true."
+          },
+          {
+            "name": "--project",
+            "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+            "arguments": [
+              {
+                "name": "dir",
+                "required": true,
+                "arity": {
+                  "minimum": 1,
+                  "maximum": 1
+                }
+              }
+            ]
+          }
+        ],
+        "commands": [
+          {
+            "name": "status",
+            "description": "List the project servers (panel, mockup, storybook, app) with port, PID, state and addresses.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy serve status",
+              "specsfy serve status --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "stop",
+            "description": "Stop a server Specsfy opened, or every one when no name is given. Never stops a process Specsfy did not open.",
+            "arguments": [
+              {
+                "name": "name",
+                "description": "Server to stop; omit to stop every server Specsfy opened.",
+                "required": false,
+                "acceptedValues": [
+                  "panel",
+                  "mockup",
+                  "storybook",
+                  "app"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy serve stop",
+              "specsfy serve stop storybook"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          }
+        ],
+        "examples": [
+          "specsfy serve",
+          "specsfy serve --only panel --port 4400",
+          "specsfy serve status",
+          "specsfy serve stop"
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          },
+          {
+            "code": 11,
+            "description": "SERVER_UNAVAILABLE: A port or a project server is unavailable."
+          }
+        ]
+      },
+      {
+        "name": "servers",
+        "description": "Project servers (panel, mockup, storybook, app): list, start, stop, restart, logs.",
+        "commands": [
+          {
+            "name": "list",
+            "description": "List the project servers (panel, mockup, storybook, app) with port, PID, state and addresses.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy servers list",
+              "specsfy serve status --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "start",
+            "description": "Start a project server in the background on its preferred port or the next free one.",
+            "arguments": [
+              {
+                "name": "name",
+                "description": "Server: panel, mockup, storybook or app.",
+                "required": true,
+                "acceptedValues": [
+                  "panel",
+                  "mockup",
+                  "storybook",
+                  "app"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--port",
+                "description": "Port to try first instead of the preferred one.",
+                "arguments": [
+                  {
+                    "name": "port",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy servers start storybook",
+              "specsfy servers start app --port 8080 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 11,
+                "description": "SERVER_UNAVAILABLE: A port or a project server is unavailable."
+              }
+            ]
+          },
+          {
+            "name": "stop",
+            "description": "Stop a server Specsfy opened, or every one when no name is given. Never stops a process Specsfy did not open.",
+            "arguments": [
+              {
+                "name": "name",
+                "description": "Server to stop; omit to stop every server Specsfy opened.",
+                "required": false,
+                "acceptedValues": [
+                  "panel",
+                  "mockup",
+                  "storybook",
+                  "app"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy serve stop",
+              "specsfy servers stop mockup --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              }
+            ]
+          },
+          {
+            "name": "restart",
+            "description": "Stop and start a server Specsfy manages.",
+            "arguments": [
+              {
+                "name": "name",
+                "description": "Server: panel, mockup, storybook or app.",
+                "required": true,
+                "acceptedValues": [
+                  "panel",
+                  "mockup",
+                  "storybook",
+                  "app"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy servers restart storybook"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 11,
+                "description": "SERVER_UNAVAILABLE: A port or a project server is unavailable."
+              }
+            ]
+          },
+          {
+            "name": "logs",
+            "description": "Print the last lines of the log of a server Specsfy started (.specsfy/run/logs/<name>.log).",
+            "arguments": [
+              {
+                "name": "name",
+                "description": "Server: panel, mockup, storybook or app.",
+                "required": true,
+                "acceptedValues": [
+                  "panel",
+                  "mockup",
+                  "storybook",
+                  "app"
+                ]
+              }
+            ],
+            "options": [
+              {
+                "name": "--lines",
+                "description": "Number of lines (default 50).",
+                "arguments": [
+                  {
+                    "name": "n",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy servers logs storybook --lines 100"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "mockup",
+        "description": "Mockup of the application: kit, routes, validation and approval (spec 0033).",
+        "commands": [
+          {
+            "name": "init",
+            "description": "Create the mockup kit, the mockup/ folder and the missing Inertia files of resources/js/.",
+            "options": [
+              {
+                "name": "--dry-run",
+                "description": "Show the plan without writing anything."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy mockup init --dry-run",
+              "specsfy mockup init --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "routes",
+            "description": "List the routes of mockup/routes.json with page, data, variants, spec and actions.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Only the routes of this spec.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy mockup routes",
+              "specsfy mockup routes 0004 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "check",
+            "description": "Validate mockup/routes.json: schema, seed, pages, data functions, variants, specs and actions.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy mockup check",
+              "specsfy mockup check --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          },
+          {
+            "name": "approve",
+            "description": "Record the approval of the mockup in .specsfy/project.json (mockup.approvedAt).",
+            "options": [
+              {
+                "name": "--by",
+                "description": "Who approves. Defaults to the running agent.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--note",
+                "description": "Note recorded with the approval.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy mockup approve --by luiz --note \"Aprovado na reunião\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "feedback",
+        "description": "Suggestions collected by the mockup bar, with review tasks R in the spec.",
+        "commands": [
+          {
+            "name": "list",
+            "description": "List the mockup suggestions of the project, of a spec, of a route or in a state.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Only the suggestions of this spec.",
+                "required": false
+              }
+            ],
+            "options": [
+              {
+                "name": "--status",
+                "description": "Only suggestions in this state.",
+                "arguments": [
+                  {
+                    "name": "status",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "open",
+                      "planned",
+                      "applied",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--route",
+                "description": "Only suggestions of this route, as declared in mockup/routes.json.",
+                "arguments": [
+                  {
+                    "name": "path",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy feedback list",
+              "specsfy feedback list 0004 --status open --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "show",
+            "description": "Show one mockup suggestion with its route, resolution, element and review task.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Suggestion ID, such as f-20261206-131500-k3.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy feedback show f-20261206-131500-k3"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "add",
+            "description": "Record a mockup suggestion; the floating bar calls it, and so can a person or agent.",
+            "options": [
+              {
+                "name": "--route",
+                "description": "Route of the page, as declared in mockup/routes.json, such as /customers.",
+                "arguments": [
+                  {
+                    "name": "path",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--text",
+                "description": "What should change.",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--kind",
+                "description": "Kind of change. Default: other.",
+                "arguments": [
+                  {
+                    "name": "kind",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "color",
+                      "layout",
+                      "component",
+                      "style",
+                      "typography",
+                      "spacing",
+                      "text",
+                      "other"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--spec",
+                "description": "Spec owning the route, when it differs from mockup/routes.json.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--variant",
+                "description": "Data variant shown when the suggestion was made.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--viewport",
+                "description": "Frame resolution: full-hd, notebook, tablet, foldable-open, foldable-closed or phone.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--payload",
+                "description": "JSON of the bar with variant, viewport, target and url.",
+                "arguments": [
+                  {
+                    "name": "json",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--author",
+                "description": "Author name. Defaults to the running agent or comments.author.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy feedback add --route /customers --kind spacing --text \"Os cartões estão colados na borda no celular.\" --viewport phone"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "set",
+            "description": "Change the state of a mockup suggestion; its review task follows.",
+            "arguments": [
+              {
+                "name": "id",
+                "description": "Suggestion ID.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--status",
+                "description": "New state.",
+                "arguments": [
+                  {
+                    "name": "status",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    },
+                    "acceptedValues": [
+                      "open",
+                      "planned",
+                      "applied",
+                      "dismissed"
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "--resolution",
+                "description": "Summary of the change (applied) or the reason (dismissed).",
+                "arguments": [
+                  {
+                    "name": "text",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--task",
+                "description": "Task that solved the suggestion, such as T004.",
+                "arguments": [
+                  {
+                    "name": "id",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy feedback set f-20261206-131500-k3 --status planned",
+              "specsfy feedback set f-20261206-131500-k3 --status applied --task T004 --resolution \"Padding de 16px no celular\""
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
+        "name": "storybook",
+        "description": "Storybook of the components: setup, scan, scaffold and approval (spec 0034).",
+        "commands": [
+          {
+            "name": "init",
+            "description": "Configure Storybook for React with Vite and Tailwind: .storybook/main.ts, preview.tsx and package.json.",
+            "options": [
+              {
+                "name": "--dry-run",
+                "description": "Show the plan without writing anything."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy storybook init --dry-run",
+              "specsfy storybook init"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "scan",
+            "description": "List the components of resources/js/components/ with their stories, missing stories and approval state.",
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy storybook scan",
+              "specsfy storybook scan --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "scaffold",
+            "description": "Create the initial story of a component next to it (<name>.stories.tsx).",
+            "arguments": [
+              {
+                "name": "component",
+                "description": "Component path, file name or name, such as customer-card or CustomerCard.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy storybook scaffold customer-card"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "approve",
+            "description": "Approve the stories of a component; the hash of the component and of the story is recorded.",
+            "arguments": [
+              {
+                "name": "component",
+                "description": "Component path, file name or name.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--spec",
+                "description": "Spec that created or changed the component.",
+                "arguments": [
+                  {
+                    "name": "spec",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--by",
+                "description": "Who approves. Defaults to the running agent.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy storybook approve customer-card --spec 0004 --by luiz"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "revoke",
+            "description": "Remove the approval of a component, asking for a new review.",
+            "arguments": [
+              {
+                "name": "component",
+                "description": "Component path, file name or name.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy storybook revoke customer-card"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          }
+        ],
+        "exitCodes": [
+          {
+            "code": 0,
+            "description": "SUCCESS: Operation completed."
+          },
+          {
+            "code": 1,
+            "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+          },
+          {
+            "code": 2,
+            "description": "USAGE: Invalid arguments, options or subcommand."
+          }
+        ]
+      },
+      {
         "name": "gate",
         "description": "Run one Specsfy gate on a spec. Exit code 10 means the gate found problems.",
         "commands": [
@@ -4499,6 +6743,112 @@
             "examples": [
               "specsfy gate database",
               "specsfy gate database --command \"php artisan migrate:fresh\" --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          },
+          {
+            "name": "mockup",
+            "description": "Check that every screen of a spec has a mockup route, data and the variants default, empty and error.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy gate mockup 0004",
+              "specsfy gate mockup 0004 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              },
+              {
+                "code": 10,
+                "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+              }
+            ]
+          },
+          {
+            "name": "storybook",
+            "description": "Check that the components of a spec have a story, the minimum stories and a valid approval.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy gate storybook 0004",
+              "specsfy gate storybook 0004 --json"
             ],
             "exitCodes": [
               {
@@ -6938,6 +9288,10 @@
       {
         "code": 10,
         "description": "GATE_FAILED: A Specsfy gate or validation found problems in the project."
+      },
+      {
+        "code": 11,
+        "description": "SERVER_UNAVAILABLE: A port or a project server is unavailable."
       },
       {
         "code": 130,

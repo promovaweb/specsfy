@@ -108,19 +108,19 @@ estado de cada servidor.
 
 ## Tasks
 
-- [ ] Servidor, contrato e rotas de leitura.
-- [ ] Rotas de escrita com a regra de caminho e o `etag`.
-- [ ] Eventos SSE a partir do watcher.
-- [ ] Portas, processos filhos, estado e `stop`.
+- [x] Servidor, contrato e rotas de leitura.
+- [x] Rotas de escrita com a regra de caminho e o `etag`.
+- [x] Eventos SSE a partir do watcher.
+- [x] Portas, processos filhos, estado e `stop`.
 - [ ] Embutir o painel no binário e servir o estático.
 
 ## Tests
 
-- [ ] Cada rota contra um projeto temporário, com `Bun.serve` em porta 0.
-- [ ] Caminho fora da lista, `..` e link simbólico recusados.
-- [ ] Conflito de `etag` não sobrescreve.
-- [ ] Porta ocupada escolhe a próxima e registra.
-- [ ] Evento chega depois de editar um `spec.md`.
+- [x] Cada rota contra um projeto temporário, com `Bun.serve` em porta 0.
+- [x] Caminho fora da lista, `..` e link simbólico recusados.
+- [x] Conflito de `etag` não sobrescreve.
+- [x] Porta ocupada escolhe a próxima e registra.
+- [x] Evento chega depois de editar um `spec.md`.
 
 ## Notes
 

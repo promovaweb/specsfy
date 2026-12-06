@@ -29,13 +29,18 @@ import { projectV2Commands } from "./commands/project-v2.ts";
 import { timeCommands, timesheetCommand } from "./commands/time.ts";
 import { agentsCommands } from "./commands/agents.ts";
 import { commentsCommands } from "./commands/comments.ts";
-import { gateCommands, gateTopLevelCommands } from "./commands/gates.ts";
+import { serveCommand, serversCommands } from "./commands/serve.ts";
+import { gateCommands, gateTopLevelCommands, gateV2Commands } from "./commands/gates.ts";
+import { feedbackCommands, mockupCommands } from "./commands/mockup.ts";
+import { storybookCommands } from "./commands/storybook.ts";
 import { contextCommands } from "./commands/context.ts";
 import { testingTopLevelCommands } from "./commands/testing.ts";
 import { milestonesCommands } from "./commands/milestones.ts";
 import { projectDocsCommands } from "./commands/project-docs.ts";
 import { frameworkTopLevelCommands, skillsCommands } from "./commands/framework.ts";
 import { specialistSuggestCommand } from "./commands/specialists.ts";
+import { changelogCommands, releaseCommands } from "./commands/changelog.ts";
+import { timelineCommand, traceCommands } from "./commands/timeline.ts";
 import type { Command } from "./registry.ts";
 
 /**
@@ -70,8 +75,17 @@ export const root: Command = {
     ...group("time", "Time entries of tasks, stages and scopes.", timeCommands),
     timesheetCommand,
     ...group("agents", "Agent, model and effort by kind of work (.specsfy/agents.json).", agentsCommands),
+    ...group("changelog", "Project changelog: .specsfy/changelog.json and the root CHANGELOG.md.", changelogCommands),
+    ...group("release", "Versions of the project: plan, cut, list, show and target. Never pushes or publishes.", releaseCommands),
+    timelineCommand,
+    ...group("trace", "Chain of links MVP → backlog → spec → tasks → version.", traceCommands),
+    serveCommand,
+    ...group("servers", "Project servers (panel, mockup, storybook, app): list, start, stop, restart, logs.", serversCommands),
     ...legacyAliases(),
-    ...group("gate", "Run one Specsfy gate on a spec. Exit code 10 means the gate found problems.", gateCommands),
+    ...group("mockup", "Mockup of the application: kit, routes, validation and approval (spec 0033).", mockupCommands),
+    ...group("feedback", "Suggestions collected by the mockup bar, with review tasks R in the spec.", feedbackCommands),
+    ...group("storybook", "Storybook of the components: setup, scan, scaffold and approval (spec 0034).", storybookCommands),
+    ...group("gate", "Run one Specsfy gate on a spec. Exit code 10 means the gate found problems.", [...gateCommands, ...gateV2Commands]),
     ...gateTopLevelCommands,
     ...testingTopLevelCommands,
     ...group("context", "Project context files: setup, stack, rules, database, interface.", contextCommands),

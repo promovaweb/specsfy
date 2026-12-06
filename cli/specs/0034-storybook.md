@@ -70,17 +70,17 @@ avançar com as stories aprovadas.
 
 ## Tasks
 
-- [ ] `init`, `scan` e `scaffold`.
-- [ ] Aprovação com hash e reabertura.
-- [ ] Gate do Storybook e entrada no `verify`.
+- [x] `init`, `scan` e `scaffold`.
+- [x] Aprovação com hash e reabertura.
+- [x] Gate do Storybook e entrada no `verify`.
 - [ ] Processo do Storybook no `serve`.
 - [ ] Rotina de stories nas skills (spec 0036).
 
 ## Tests
 
-- [ ] `scan` em projeto de teste com componente com e sem story.
-- [ ] Aprovação reaberta depois de alterar o componente.
-- [ ] Gate reprova sem story, sem variação mínima e sem aprovação.
+- [x] `scan` em projeto de teste com componente com e sem story.
+- [x] Aprovação reaberta depois de alterar o componente.
+- [x] Gate reprova sem story, sem variação mínima e sem aprovação.
 
 ## Notes
 

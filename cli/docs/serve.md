@@ -1,0 +1,215 @@
+# Servidor local, API e portas (`specsfy serve`)
+
+O `specsfy serve` sobe um servidor HTTP local para o projeto: o painel web,
+a API `/api/v1` e o canal de eventos em tempo real. Ele também controla as
+portas dos outros servidores do projeto (mockup, Storybook e aplicação),
+sem nunca encerrar um processo que não abriu. A regra vem da spec 0030.
+
+O servidor escuta em `0.0.0.0` e **não tem autenticação**. Use-o na sua
+máquina, na rede local ou na tailnet. Ao subir, ele imprime o endereço em
+`localhost`, o IP da rede e, quando o `tailscale` existe na máquina, o nome
+da tailnet.
+
+## Commands
+
+| Command | Função |
+| --- | --- |
+| `specsfy serve` | Sobe o painel, a API e os eventos em primeiro plano; sobe também o mockup e o Storybook quando o `servers.json` define um `command` para eles. Ctrl+C encerra o painel e o que ele abriu. |
+| `specsfy serve status` | Lista cada servidor com porta, PID, estado e endereço (mesma definição de `servers list`). |
+| `specsfy serve stop [<name>]` | Encerra um servidor aberto pelo Specsfy, ou todos sem nome (mesma definição de `servers stop`). |
+| `specsfy servers list` | Lista os servidores `panel`, `mockup`, `storybook` e `app`. |
+| `specsfy servers start <name>` | Sobe um servidor em segundo plano na porta preferida ou na próxima livre. |
+| `specsfy servers stop [<name>]` | Encerra o que o Specsfy abriu; processo alheio na porta fica intocado. |
+| `specsfy servers restart <name>` | Encerra e sobe de novo um servidor gerenciado. |
+| `specsfy servers logs <name>` | Mostra as últimas linhas de `.specsfy/run/logs/<name>.log`. |
+
+### Options de `serve`
+
+| Option | Função |
+| --- | --- |
+| `--host <host>` | Endereço de escuta. Padrão: setting `serve.host`, depois `host` do `servers.json`, depois `0.0.0.0`. |
+| `--port <port>` | Porta tentada primeiro, no lugar de `servers.panel.port`. |
+| `--only <what>` | `panel` sobe só o painel; `all` (padrão) sobe também mockup e Storybook. |
+| `--open` | Abre o painel no navegador. Padrão: setting `serve.openBrowser`. |
+| `--no-open` | Não abre o navegador, mesmo com `serve.openBrowser` ligado. |
+| `--project <dir>` | Raiz do projeto. |
+
+### Options dos commands `servers`
+
+| Command | Option | Função |
+| --- | --- | --- |
+| `servers start` | `--port <port>` | Porta tentada primeiro, no lugar da preferida. |
+| `servers logs` | `--lines <n>` | Quantidade de linhas (padrão 50). |
+
+Exemplos:
+
+```bash
+specsfy serve
+specsfy serve --only panel --port 4400
+specsfy serve status --json
+specsfy servers start storybook
+specsfy servers logs storybook --lines 100
+specsfy serve stop
+```
+
+## Tools MCP
+
+| Tool | Função | Efeito |
+| --- | --- | --- |
+| `servers_status` | Servidores com porta, PID, estado e endereços. | leitura |
+| `servers_start` | Sobe um servidor pelo nome (`panel` sobe o painel em segundo plano). | execução |
+| `servers_stop` | Encerra um servidor aberto pelo Specsfy, ou todos. | execução |
+
+O `serve` em primeiro plano não é tool: um agente sobe o painel com
+`servers_start` e o nome `panel`.
+
+## Settings
+
+| Key | Tipo | Padrão | Função |
+| --- | --- | --- | --- |
+| `serve.host` | string | `""` | Endereço de escuta; vazio usa o `host` do `servers.json`, depois `0.0.0.0`. |
+| `serve.openBrowser` | boolean | `false` | O `serve` abre o painel no navegador depois de subir. |
+
+## Exit codes
+
+| Código | Nome | Quando |
+| --- | --- | --- |
+| 11 | `SERVER_UNAVAILABLE` | Nenhuma porta livre na faixa tentada (preferida mais 49), servidor sem `command` ou processo que morre antes de abrir a porta. |
+
+## Arquivos
+
+`.specsfy/servers.json` guarda as preferências e entra no Git:
+
+```json
+{
+  "schema": "specsfy.servers/1",
+  "host": "0.0.0.0",
+  "servers": {
+    "panel": { "port": 4310 },
+    "mockup": { "port": 4311 },
+    "storybook": { "port": 4312, "command": null },
+    "app": { "port": 8000, "url": null, "command": null }
+  }
+}
+```
+
+- `command` é um comando de shell. `{port}` e `{host}` são trocados pelos
+  valores em uso, e o processo recebe `PORT`, `HOST` e `SPECSFY_SERVER`.
+- Sem `command`, o `app` usa `php artisan serve --host={host} --port={port}`
+  quando o projeto tem `artisan`. Mockup e Storybook sem `command` não sobem.
+- `app.url` aponta uma aplicação servida fora do Specsfy; ela aparece com o
+  estado `external`.
+
+`.specsfy/run/servers.json` (`specsfy.servers-run/1`) guarda o estado em uso:
+porta, PID, início, estado, comando, `managed` e caminho do log de cada
+servidor. Ele não entra no Git: o primeiro registro acrescenta
+`.specsfy/run/` ao `.gitignore` do projeto. Os logs ficam em
+`.specsfy/run/logs/<name>.log`.
+
+## Portas
+
+Cada servidor tem uma porta preferida: painel 4310, mockup 4311, Storybook
+4312 e aplicação 8000. Porta ocupada leva à próxima livre; o estado grava a
+porta em uso e a saída avisa. O Specsfy só encerra um PID que ele mesmo
+registrou como `managed` e que ainda está vivo. Uma porta usada por outro
+processo aparece com o estado `external` e nunca é liberada à força.
+
+Estados: `running` e `starting` (aberto pelo Specsfy), `stopped`, `error`
+(o processo aberto morreu) e `external`.
+
+## API `/api/v1`
+
+Toda resposta usa o envelope do `--json` do CLI: `{ "ok": true, "data": … }`
+ou `{ "ok": false, "error": { "code", "message", "details" } }`. Os códigos de
+erro são `not_found` (404), `invalid_input` (400), `conflict` (409),
+`forbidden_path` (403), `precondition_failed` (412, condição de fase não
+atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
+`src/server/contract.ts`, cópia fiel de `web/src/api/contract.ts`.
+
+| Método e rota | Função |
+| --- | --- |
+| `GET /project` | Projeto, fluxo, fase, requisitos da próxima fase, progresso, tarefas ativas, tempo do dia e da semana, contadores de comentários e sugestões. |
+| `POST /project/phase` | Muda a fase (`phase`, `force`, `reason`), com a regra de `project phase`. |
+| `GET /specs` | Specs com estado, gates, totais por status, tempo e comentários abertos. |
+| `GET /specs/:id` | Spec com Markdown, `etag`, tarefas, tarefas de revisão, etapas, revisões e próximos estados. |
+| `POST /specs/:id/tasks/:task/status` | Troca o status (`status`, `flag`, `agent`, `noTime`), com o tempo automático. |
+| `POST /specs/:id/tasks/:task/flag` | Grava (`text`) ou limpa (`text: null`) a flag. |
+| `POST /specs/:id/transition` | Move a spec de estado (`to`). |
+| `GET /backlog`, `GET /inbox`, `GET /milestones` | Listas da v1, só leitura (`/milestones` não reescreve os arquivos). |
+| `POST /inbox` | Captura rápida (`title`, `text`), pelo mesmo script de `inbox capture`. |
+| `GET /files?path=` | Lê um Markdown ou JSON editável, com `etag`. |
+| `PUT /files?path=` | Grava com o `etag` lido; arquivo novo usa `etag` vazio. |
+| `GET /tree` | Árvore dos arquivos editáveis. |
+| `GET /timesheet?from=&to=&group=` | Folha de ponto (spec 0028). |
+| `GET /time/gaps`, `POST /time/fix`, `POST /time/add` | Lacunas, correção e entrada retroativa. |
+| `GET /agents`, `PUT /agents` | Agentes por papel e exceções (spec 0029). |
+| `GET /comments?spec=&file=&status=` | Comentários; `status=detached` filtra os soltos (spec 0039). |
+| `POST /comments`, `POST /comments/:id/replies`, `PATCH /comments/:id` | Cria, responde e muda estado, texto ou resolução. |
+| `GET /servers`, `POST /servers/:name/start`, `POST /servers/:name/stop` | Servidores; o painel não se encerra pela própria API. |
+| `GET /events` | Server-Sent Events. |
+
+Rotas do contrato que dependem de módulos de outras specs respondem `501`
+com `error.code: "not_implemented"` e o número da spec, até serem ligadas:
+`/feedback` e `/mockup/routes` (0033), `/storybook` (0034), `/changelog` e
+`/releases` (0040), `/timeline` e `/trace` (0041), `/findings` e `/hermes`
+(0042).
+
+### Regra de caminho e `etag`
+
+A API grava só dentro de `specs/`, `.specsfy/` e `docs/` e nos Markdown da
+raiz `PROJECT.md`, `MVP.md`, `INTERFACE.md`, `VIEWSPEC.md` e `specs.md`.
+Caminho absoluto, com `..`, fora da lista, em `.specsfy/run/` ou que sai do
+projeto por link simbólico recebe `forbidden_path`. O `etag` é o SHA-256 do
+conteúdo; gravação com `etag` diferente do disco devolve `conflict` com o
+conteúdo atual em `details` e não sobrescreve nada.
+
+### Eventos
+
+`GET /events` é um fluxo `text/event-stream`. Cada mensagem tem
+`event: <type>` e `data: { "type", "at", "payload" }`, com comentário de
+`ping` a cada 15 segundos. O vigia acompanha `specs/`, `.specsfy/`, `docs/` e
+os Markdown da raiz, espera 150 ms de calmaria e compara uma fotografia do
+projeto com a anterior. Por isso a mudança feita pela API, pelo CLI, pelo
+MCP ou num editor gera o mesmo evento.
+
+| Evento | Quando |
+| --- | --- |
+| `files.changed` | Qualquer arquivo acompanhado mudou (`paths`). |
+| `spec.changed` | Markdown, `spec.json` ou estado de uma spec mudou. |
+| `task.status` | Status ou flag de uma tarefa mudou. |
+| `time.changed` | Entrada de tempo aberta ou fechada. |
+| `project.changed` | Fase do projeto mudou. |
+| `comment.created`, `comment.changed` | Comentário novo, troca de estado ou resposta. |
+| `feedback.created`, `feedback.changed` | Sugestão nova do mockup ou troca de estado (`feedback.json`). |
+| `servers.changed` | Estado ou porta de um servidor mudou em `.specsfy/run/servers.json`. |
+
+Sem `fs.watch` disponível, o vigia compara a fotografia a cada segundo e
+emite os eventos tipados, sem `files.changed`.
+
+## Painel estático
+
+O painel compilado vem, nesta ordem, de `SPECSFY_WEB_DEV=<url>` (proxy para o
+Vite do painel), de `web/dist/` do checkout ou da pasta em
+`SPECSFY_WEB_DIST`, e do módulo embutido `src/server/web.gen.ts`. Sem nenhum
+deles, a raiz responde uma página simples dizendo que o painel não foi
+compilado, e a API segue disponível.
+
+O `web.gen.ts` é gerado pelo passo de embutir o painel (`scripts/embed-web.ts`)
+e exporta:
+
+```ts
+export const WEB_FILES: Record<string, { type: string; base64: string }> = {
+  "index.html": { type: "text/html; charset=utf-8", base64: "..." },
+};
+```
+
+As chaves são caminhos relativos a `web/dist/`. Caminho sem extensão cai no
+`index.html` (rotas do cliente).
+
+## Variáveis de ambiente
+
+| Variável | Função |
+| --- | --- |
+| `SPECSFY_WEB_DEV` | URL do Vite do painel; o `serve` faz proxy de tudo fora de `/api/`. |
+| `SPECSFY_WEB_DIST` | Pasta do painel compilado, no lugar de `web/dist/`. |
+| `SPECSFY_TAILSCALE` | `0` desliga a consulta ao `tailscale status`. |

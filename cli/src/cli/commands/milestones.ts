@@ -5,12 +5,16 @@
  * `specs/milestones/<ID>.md` and `specs.md` from the specs and backlog items
  * (`src/domain/milestones.ts`). `milestones import-mvp` passes the project
  * root to `importar_mvp.mjs`, which turns the development themes of
- * `MVP.md` into backlog items, Draft specs and milestone M01.
+ * `MVP.md` into backlog items, Draft specs and milestone M01. When `MVP.md` numbers its features
+ * (`MVP-001`…), the native step after the script records each number in the
+ * backlog item and in the `spec.json` of the created spec (spec 0041) and
+ * returns the links in `data.mvp_links`.
  */
 import { relative } from "node:path";
 import { manifest } from "../../app/manifest.ts";
 import { resolveProject } from "../../core/project.ts";
 import { syncMilestones } from "../../domain/milestones.ts";
+import { linkImportedMvp } from "../../domain/v2/mvp-items.ts";
 import { projectOption, toCommand, type ScriptCommandDef } from "../../engine/script-command.ts";
 import type { Command } from "../registry.ts";
 
@@ -28,6 +32,12 @@ export const milestonesImportMvpDef: ScriptCommandDef = {
   effect: "write",
   params: [],
   examples: [`${bin} milestones import-mvp --json`],
+  async augment(project, _values, data) {
+    const items = (data.result as { items?: unknown } | null)?.items;
+    if (!data.ok || !Array.isArray(items)) return null;
+    (data as typeof data & { mvp_links?: unknown }).mvp_links = await linkImportedMvp(project, items as Array<Record<string, unknown>>);
+    return null;
+  },
 };
 
 /** Milestone sync with paths relative to the project, shared with MCP. */

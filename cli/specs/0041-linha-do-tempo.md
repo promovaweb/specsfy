@@ -77,19 +77,19 @@ tarefas e versões ligados entre si.
 
 ## Tasks
 
-- [ ] `history` no `spec.json` e aproximação pelo Git para spec antiga.
-- [ ] Numeração `MVP-NNN` e vínculos no backlog, na spec e no changelog.
-- [ ] Cálculo da linha do tempo e do mapa de vínculos.
+- [x] `history` no `spec.json` e aproximação pelo Git para spec antiga.
+- [x] Numeração `MVP-NNN` e vínculos no backlog, na spec e no changelog.
+- [x] Cálculo da linha do tempo e do mapa de vínculos.
 - [ ] Commands, tools e rotas.
 - [ ] Telas Linha do tempo e Versões no painel; resumo na TUI.
 
 ## Tests
 
-- [ ] Projeto de exemplo com versão lançada, spec em andamento e backlog
+- [x] Projeto de exemplo com versão lançada, spec em andamento e backlog
   devolve os três trechos na ordem certa.
-- [ ] Nenhuma data no trecho Pela frente sem alvo definido.
-- [ ] `trace map --check` acusa cada tipo de elo solto.
-- [ ] Spec sem `history` aparece como `estimated`.
+- [x] Nenhuma data no trecho Pela frente sem alvo definido.
+- [x] `trace map --check` acusa cada tipo de elo solto.
+- [x] Spec sem `history` aparece como `estimated`.
 
 ## Notes
 

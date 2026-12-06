@@ -108,6 +108,30 @@ export const SETTINGS_SCHEMA: readonly SettingDefinition[] = Object.freeze([
     description: "Author name of comments made by a person (spec 0039). Empty uses the system user; agents sign with their own name.",
   },
   {
+    key: "release.versionFile",
+    type: "string",
+    default: "",
+    description: "Version file written by release cut (spec 0040), relative to the project. Empty detects composer.json, package.json, Cargo.toml or VERSION; versionFile in .specsfy/changelog.json wins.",
+  },
+  {
+    key: "release.tagPrefix",
+    type: "string",
+    default: "v",
+    description: "Prefix of the local Git tag created by release cut --tag (spec 0040).",
+  },
+  {
+    key: "serve.host",
+    type: "string",
+    default: "",
+    description: "Address specsfy serve listens on (spec 0030). Empty uses servers.json host, then 0.0.0.0 (local network and tailnet, no authentication).",
+  },
+  {
+    key: "serve.openBrowser",
+    type: "boolean",
+    default: false,
+    description: "specsfy serve opens the panel in the browser after starting.",
+  },
+  {
     key: "telemetry.enabled",
     type: "boolean",
     default: false,

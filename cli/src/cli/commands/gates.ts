@@ -13,6 +13,11 @@
  * (so the shim can fall back to the embedded scripts), otherwise only when
  * Node.js is missing. The MCP tool `verify` calls the same function.
  *
+ * `gateV2Commands` adds the native gates `gate mockup` (spec 0033) and
+ * `gate storybook` (spec 0034); their MCP tools come from the same
+ * definitions in `src/mcp/tools/mockup.ts`. In the `mockup-first` flow
+ * `verify` also runs the Storybook rule (`data.policy`).
+ *
  * Paths given to `--attestation` are resolved against the project root,
  * which is the working directory of every script. Specialist warnings are
  * added to the CLI response after the policy runs.
@@ -31,7 +36,10 @@ import { runScript, skillsRuntimeDir, type ScriptRun } from "../../engine/runner
 import { projectOption, toCommand, type ScriptCommandDef, type ScriptParam, projectFile } from "../../engine/script-command.ts";
 import type { Command } from "../registry.ts";
 import { loadSpecCatalog } from "./specialists.ts";
-import { definitionCommentsPolicy, deliveryReviewPolicy, mockupPhasePolicy } from "../../domain/v2/policies.ts";
+import { definitionCommentsPolicy, deliveryReviewPolicy, mockupPhasePolicy, storybookVerifyPolicy } from "../../domain/v2/policies.ts";
+import type { PolicyResult } from "../../engine/script-command.ts";
+import { gateMockupDef } from "./mockup.ts";
+import { gateStorybookDef } from "./storybook.ts";
 
 const bin = manifest.bin;
 
@@ -168,6 +176,9 @@ export const gateDefinitions: ScriptCommandDef[] = [
 /** `gate <name>` subcommands. */
 export const gateCommands: Command[] = gateDefinitions.map(toCommand);
 
+/** Native v2 gates (specs 0033 and 0034): `gate mockup` and `gate storybook`. */
+export const gateV2Commands: Command[] = [gateMockupDef, gateStorybookDef].map(toCommand);
+
 /** Script run by `verify`. */
 export const VERIFY_SCRIPT = "specsfy-04-validate/scripts/verify_repo.mjs";
 
@@ -199,6 +210,8 @@ export interface VerifyData {
   result: unknown;
   stderr: string;
   warnings: VerifyWarning[];
+  /** Native v2 rules added to the policy (Storybook in the mockup-first flow, spec 0034). */
+  policy?: PolicyResult[];
 }
 
 interface VerifyWarning {
@@ -254,7 +267,7 @@ export async function runVerify(options: VerifyOptions): Promise<{ data: VerifyD
       env: { SPECSFY_SKILLS_DIR: skillsRuntimeDir() },
       nodeShim: projectSkills ? "auto" : "always",
     });
-  const code = run.code === 0 ? ExitCode.SUCCESS : run.code === 2 ? ExitCode.USAGE : ExitCode.GATE_FAILED;
+  let code: ExitCode = run.code === 0 ? ExitCode.SUCCESS : run.code === 2 ? ExitCode.USAGE : ExitCode.GATE_FAILED;
   const payload = run.json as VerifyPayload | undefined;
   const data: VerifyData = {
     project,
@@ -268,6 +281,14 @@ export async function runVerify(options: VerifyOptions): Promise<{ data: VerifyD
     stderr: run.stderr.trim(),
     warnings: options.selfTest ? [] : await verifySpecialists(project, payload?.checks ?? []),
   };
+  const storybook = options.selfTest ? null : await storybookVerifyPolicy(project, spec);
+  if (storybook) {
+    data.policy = [storybook];
+    if (storybook.fail) {
+      data.ok = false;
+      if (code === ExitCode.SUCCESS) code = ExitCode.GATE_FAILED;
+    }
+  }
   return { data, run, code };
 }
 
@@ -328,6 +349,7 @@ export function renderVerify(data: VerifyData): string {
     if (check.status !== "passed" && check.detail) lines.push(...check.detail.split("\n").slice(0, 20).map((line) => `    ${line}`));
   }
   for (const canary of payload.canaries ?? []) lines.push(`- ${canary.passed ? "PASS" : "FAIL"} canary:${canary.name}`);
+  for (const item of data.policy ?? []) for (const message of item.messages) lines.push(`- ${item.fail ? "FAILED" : "WARNING"} ${item.rule}: ${message}`);
   if (data.stderr) lines.push(data.stderr);
   return lines.join("\n");
 }

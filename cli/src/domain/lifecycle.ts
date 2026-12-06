@@ -19,6 +19,8 @@ import { clickUpfyHandoff, type ClickUpfyHandoff } from "./clickupfy.ts";
 import { pathExists, resolvePath, writeTextAtomic } from "./filesystem.ts";
 import { syncMilestones } from "./milestones.ts";
 import { findLegacySpecPaths, resolveSpecPath, scanSpecPaths, SPEC_FOLDERS, type SpecFolder } from "./spec-paths.ts";
+import { recordSpecHistory, specFilePath } from "./v2/spec-file.ts";
+import { currentAgent } from "./v2/agents-file.ts";
 
 export { SPEC_FOLDERS, type SpecFolder } from "./spec-paths.ts";
 
@@ -123,9 +125,21 @@ export async function transitionSpec(
       );
     }
     const result = await relocateSpec(root, spec, to);
+    await recordTransition(root, result);
     await syncMilestones(root);
     return { ...result, clickupfy: await clickUpfyHandoff(root, result.path, "transition") };
   });
+}
+
+/**
+ * Records the transition in `spec.json` (spec 0041) when the project uses
+ * the v2 files: the spec already has `spec.json` or the project has
+ * `.specsfy/project.json`. A v1 project gains no new file.
+ */
+async function recordTransition(root: string, result: SpecTransition): Promise<void> {
+  if (result.from === result.to) return;
+  if (!(await pathExists(specFilePath(result.path))) && !(await pathExists(join(root, ".specsfy", "project.json")))) return;
+  await recordSpecHistory(result.path, { from: result.from, to: result.to, by: currentAgent() });
 }
 
 async function withProjectTransitionLock<T>(root: string, operation: () => Promise<T>): Promise<T> {

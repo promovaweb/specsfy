@@ -61,6 +61,15 @@ export interface SpecReview {
   [key: string]: unknown;
 }
 
+/** One state transition of the spec (spec 0041). */
+export interface SpecHistoryEntry {
+  at: string;
+  from: string | null;
+  to: string;
+  by: string;
+  [key: string]: unknown;
+}
+
 /** Content of `spec.json`. */
 export interface SpecFile {
   schema: string;
@@ -68,6 +77,12 @@ export interface SpecFile {
   tasks: Record<string, SpecTaskRecord>;
   stages: Record<string, { time: TimeEntry[]; [key: string]: unknown }>;
   reviews: SpecReview[];
+  /** Version in which the spec shipped (spec 0040). */
+  release?: string | null;
+  /** MVP items the spec serves, such as `MVP-012` (specs 0040 and 0041). */
+  mvp?: string[];
+  /** State transitions, oldest first (spec 0041). */
+  history?: SpecHistoryEntry[];
   [key: string]: unknown;
 }
 
@@ -254,4 +269,17 @@ export async function addReview(specPath: string, input: ReviewInput): Promise<S
 /** Reviews recorded in `spec.json`, oldest first. */
 export async function listReviews(specPath: string): Promise<SpecReview[]> {
   return (await readSpecFile(specPath)).data.reviews;
+}
+
+/**
+ * Appends a state transition to `spec.json` (spec 0041). Called by the
+ * lifecycle after the folder moved; `specPath` is the new location.
+ */
+export async function recordSpecHistory(specPath: string, entry: { from: string | null; to: string; by: string; at?: string }): Promise<SpecHistoryEntry> {
+  const loaded = await readSpecFile(specPath);
+  if (!Array.isArray(loaded.data.history)) loaded.data.history = [];
+  const record: SpecHistoryEntry = { at: entry.at ?? nowIso(), from: entry.from, to: entry.to, by: entry.by };
+  loaded.data.history.push(record);
+  await writeSpecFile(loaded);
+  return record;
 }

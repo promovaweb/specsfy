@@ -99,18 +99,18 @@ que entraram nela.
 
 ## Tasks
 
-- [ ] `changelog.json`, renderização, importação e conferência.
-- [ ] Sugestão de versão, corte, arquivo de versão e tag local.
+- [x] `changelog.json`, renderização, importação e conferência.
+- [x] Sugestão de versão, corte, arquivo de versão e tag local.
 - [ ] Commands, tools, rotas e evento.
 - [ ] Skill `specsfy-changelog` e chamada no fim da entrega.
 - [ ] Tela Versões no painel.
 
 ## Tests
 
-- [ ] JSON e Markdown gerados batem; edição manual do Markdown é acusada.
-- [ ] Importação de um `CHANGELOG.md` existente.
-- [ ] Versão sugerida para cada combinação de tipos.
-- [ ] Corte grava data, versão no arquivo certo e `release` nas specs.
+- [x] JSON e Markdown gerados batem; edição manual do Markdown é acusada.
+- [x] Importação de um `CHANGELOG.md` existente.
+- [x] Versão sugerida para cada combinação de tipos.
+- [x] Corte grava data, versão no arquivo certo e `release` nas specs.
 
 ## Notes
 

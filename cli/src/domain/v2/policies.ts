@@ -6,17 +6,20 @@
  * - `definitionCommentsPolicy` (`gate spec`): `open` or `planned` comments
  *   fail in the `mockup-first` flow and become a warning in `classic`.
  * - `deliveryReviewPolicy` (`tasks delivery`, `gate evidence --delivery`):
- *   an open review task (`R`) fails.
+ *   an open review task (`R`) fails; in the `mockup-first` flow the
+ *   Storybook rule of spec 0034 (`storybookDeliveryPolicy`) is added.
  *
  * A project without `.specsfy/project.json`, comments or review tasks gets
  * `null`: the gate behaves exactly as in v1.
  */
 import { readFile } from "node:fs/promises";
 import { resolveSpecPath } from "../spec-paths.ts";
+import { scanSpecs } from "../progress.ts";
 import type { PolicyResult } from "../../engine/script-command.ts";
 import { blockingComments } from "./comments.ts";
 import { readProjectFile, serverTaskViolations } from "./project-file.ts";
 import { readSpecFile, taskViews } from "./spec-file.ts";
+import { storybookGate } from "./storybook.ts";
 
 async function specPathOf(project: string, values: Record<string, unknown>): Promise<string | null> {
   if (!values.spec) return null;
@@ -58,8 +61,36 @@ export async function definitionCommentsPolicy(project: string, values: Record<s
   };
 }
 
-/** Delivery: an open review task fails. `active` tells whether the command runs in delivery mode. */
+/**
+ * Delivery: an open review task fails, and in the `mockup-first` flow the
+ * components of the spec need approved stories. `active` tells whether the
+ * command runs in delivery mode.
+ */
 export async function deliveryReviewPolicy(project: string, values: Record<string, unknown>, active: boolean): Promise<PolicyResult | null> {
+  const review = await reviewTasksPolicy(project, values, active);
+  const storybook = await storybookDeliveryPolicy(project, values, active);
+  if (!review || !storybook) return review ?? storybook;
+  return {
+    rule: `${review.rule}+${storybook.rule}`,
+    fail: review.fail || storybook.fail,
+    messages: [...review.messages, ...storybook.messages],
+    details: { [review.rule]: review.details, [storybook.rule]: storybook.details },
+  };
+}
+
+/** `mockup-first` delivery: the Storybook gate of the spec (spec 0034); `null` in `classic` or when it passes. */
+export async function storybookDeliveryPolicy(project: string, values: Record<string, unknown>, active: boolean): Promise<PolicyResult | null> {
+  if (!active) return null;
+  const loaded = await readProjectFile(project);
+  if (!loaded.exists || loaded.data.flow !== "mockup-first") return null;
+  const path = await specPathOf(project, values);
+  if (!path) return null;
+  const gate = await storybookGate(project, path);
+  if (gate.ok) return null;
+  return { rule: "storybook", fail: true, messages: gate.problems.map((item) => item.message), details: { problems: gate.problems } };
+}
+
+async function reviewTasksPolicy(project: string, values: Record<string, unknown>, active: boolean): Promise<PolicyResult | null> {
   if (!active) return null;
   const path = await specPathOf(project, values);
   if (!path) return null;
@@ -71,4 +102,24 @@ export async function deliveryReviewPolicy(project: string, values: Record<strin
     messages: [`Review task(s) not closed: ${open.map((task) => `${task.id} (${task.status})`).join(", ")}.`],
     details: { tasks: open.map((task) => ({ id: task.id, status: task.status, text: task.text })) },
   };
+}
+
+/**
+ * `verify` in the `mockup-first` flow: the Storybook gate of the given spec,
+ * or of every spec in Reviewing or Complete. `null` in `classic`, without
+ * those specs or when every component passes.
+ */
+export async function storybookVerifyPolicy(project: string, spec?: string): Promise<PolicyResult | null> {
+  const loaded = await readProjectFile(project);
+  if (!loaded.exists || loaded.data.flow !== "mockup-first") return null;
+  const paths = spec
+    ? [await resolveSpecPath(project, spec)]
+    : (await scanSpecs(project)).filter((item) => ["reviewing", "complete"].includes(item.status.toLowerCase())).map((item) => item.path);
+  const problems: Array<{ spec: string; component: string; reason: string; message: string }> = [];
+  for (const path of paths) {
+    const gate = await storybookGate(project, path);
+    for (const problem of gate.problems) problems.push({ spec: gate.spec, ...problem });
+  }
+  if (!problems.length) return null;
+  return { rule: "storybook", fail: true, messages: problems.map((item) => `${item.spec}: ${item.message}`), details: { problems } };
 }

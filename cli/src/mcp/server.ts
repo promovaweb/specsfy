@@ -28,6 +28,9 @@ import { specialistSuggestDef } from "../cli/commands/specialists.ts";
 import { registerCommandTools } from "../engine/script-command.ts";
 import { registerV2Tools } from "./tools/v2.ts";
 import { registerV2Resources } from "./resources/v2.ts";
+import { registerReleaseTools } from "./tools/releases.ts";
+import { registerServeTools } from "./tools/serve.ts";
+import { registerMockupTools } from "./tools/mockup.ts";
 
 /** Metadata collected during registration, for `mcp --list`. */
 export interface Catalog {
@@ -74,6 +77,9 @@ function registerAll(r: Registrar): void {
   registerFrameworkTools(r);
   registerCommandTools(r, [specialistSuggestDef]);
   registerV2Tools(r);
+  registerReleaseTools(r);
+  registerServeTools(r);
+  registerMockupTools(r);
   registerResources(r);
   registerV2Resources(r);
   registerPrompts(r);

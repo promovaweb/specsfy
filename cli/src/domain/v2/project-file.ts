@@ -20,6 +20,7 @@ import { scanSpecs } from "../progress.ts";
 import { parseTasks } from "../progress.ts";
 import { nowIso, readJsonFile, writeJsonFile, type LoadedJson } from "./json-file.ts";
 import { currentAgent } from "./agents-file.ts";
+import { openFeedback } from "./feedback.ts";
 
 /** Schema name and version written by this binary. */
 export const PROJECT_SCHEMA = "specsfy.project/1";
@@ -143,12 +144,18 @@ export async function phaseConditions(root: string, file: ProjectFile, from: Pha
       const defined = specs.filter((spec) => spec.definition_gate.toLowerCase() === "passed").length;
       return [{ id: "specs-defined", ok: defined > 0, message: defined ? `${defined} spec(s) with the Definition Gate passed.` : "No spec has the Definition Gate passed yet." }];
     }
-    case "mockup":
+    case "mockup": {
+      const open = await openFeedback(root);
       return [{
         id: "mockup-approved",
         ok: Boolean(file.mockup.approvedAt),
         message: file.mockup.approvedAt ? `Mockup approved at ${file.mockup.approvedAt}${file.mockup.approvedBy ? ` by ${file.mockup.approvedBy}` : ""}.` : "The mockup has no recorded approval (mockup.approvedAt).",
+      }, {
+        id: "no-open-suggestions",
+        ok: open.length === 0,
+        message: open.length ? `${open.length} mockup suggestion(s) open or planned: ${open.map((item) => item.id).join(", ")}.` : "No mockup suggestion open or planned.",
       }];
+    }
     case "backend": {
       const specs = await scanSpecs(root);
       const open = specs.filter((spec) => spec.status.toLowerCase() !== "complete").map((spec) => spec.slug);
