@@ -365,8 +365,10 @@ futuro. A página de conceito é [releases.md](releases.md) (specs 0040 e
 | `timeline` | Linha do tempo em `done`, `now` e `next`, com o resumo "você está aqui". | `--zone <zone>`, `--milestone <id>`, `--release <version>`, `--project <dir>` |
 | `trace map` | Cadeia MVP → backlog → spec → tarefas → versão e os elos soltos; `--check` sai com 10 quando há elo solto. | `--check`, `--project <dir>` |
 
-A versão sugerida é major com item `removed`, item `breaking` ou spec com
-`breaking: true`; minor com item `added`; patch nos demais. O arquivo de
+A versão sugerida é major com item `breaking` ou spec com
+`breaking: true`; minor com item `added` ou `removed`; patch nos demais. Com
+`--tag`, o `release cut` faz o commit `release: <versão>` com os arquivos do
+corte antes de criar a tag. O arquivo de
 versão vem do `versionFile` do `changelog.json`, da setting
 `release.versionFile` ou do primeiro que existir entre `composer.json`,
 `package.json`, `Cargo.toml` e `VERSION`.
@@ -452,7 +454,7 @@ arquivos se comporta como antes. A página de conceito é
 | `findings dismiss` | Descarta com o motivo. | `<id>`, `--resolution <motivo>`, `--project <dir>` |
 | `findings resolve` | Marca como resolvido. | `<id>`, `--resolution`, `--project <dir>` |
 | `herdr` | Grupo do padrão de abas do projeto no Herdr. | — |
-| `herdr layout` | Mostra o padrão de abas; `--apply` abre só as que faltam no espaço atual. | `--apply`, `--project <dir>` |
+| `herdr layout` | Mostra o padrão de abas; `--apply` abre só as que faltam no espaço atual e, fora do Herdr ou sem resposta do `hc`/`herdr`, grava o arquivo de layout, avisa e sai com 11. | `--apply`, `--project <dir>` |
 | `herdr sync` | Lê as abas no Herdr e grava `.specsfy/run/herdr.json`. | `--project <dir>` |
 | `herdr show` | Mostra o estado gravado, sem chamar o Herdr. | `--project <dir>` |
 
@@ -764,7 +766,9 @@ verificação com `fail` sai com 3.
 dados com 0700, leitura de settings.json, origem da master key, decifragem do
 cofre, versão e plataforma. Cada linha usa ✓, ! ou ✗. Em JSON, `data` contém
 `{ checks, ok }`; cada check tem `name`, `status` e `detail`. Ausência de TTY
-ou de arquivos ainda não criados gera `warn`. Uma verificação com `fail`
+ou de arquivos ainda não criados gera `warn`. Com a pasta de dados noutro
+modo, o detalhe cita o modo encontrado, o esperado e o comando
+(`Mode 0775 found, 0700 expected: run chmod 700 <pasta>`). Uma verificação com `fail`
 produz exit code 3; as demais retornam 0. O diagnóstico não cria arquivos nem
 mostra segredos. Com `--project`, o check `inventory` compara os nomes do
 `skills-lock.json` com o inventário de skills do binário e avisa quando falta

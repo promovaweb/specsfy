@@ -271,7 +271,7 @@ export function releaseReason(suggested: { cause: "breaking" | "removed" | "adde
   const item = suggested.item ? ` (${suggested.item})` : "";
   switch (suggested.cause) {
     case "breaking": return `mudança incompatível declarada${item}`;
-    case "removed": return `item removido${item}`;
+    case "removed": return `item removido${item}; major só com --breaking`;
     case "added": return `funcionalidade nova${item}`;
     case "patch": return "só mudanças, correções ou segurança";
     default: return "nada em Não lançado";

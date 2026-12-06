@@ -68,8 +68,8 @@ lançada (ou `0.0.0`):
 
 | Itens no bloco aberto | Versão sugerida |
 | --- | --- |
-| algum `removed`, item com `breaking` ou spec com `breaking: true` no `spec.json` | major |
-| algum `added` | minor |
+| item com `breaking` (`changelog add --breaking`) ou spec com `breaking: true` no `spec.json` | major |
+| algum `added` ou `removed` | minor |
 | só `changed`, `fixed` ou `security` | patch |
 
 `release cut [<versão>]` fecha a versão: move os itens para ela com a data,
@@ -85,10 +85,19 @@ o corte cria `VERSION`. Em JSON o campo `version` entra logo depois de
 `name`, com a indentação do arquivo; no `Cargo.toml` muda a linha `version`
 da seção `[package]`; nos demais o arquivo recebe só a versão.
 
-Com `--tag`, o corte cria a tag local `<release.tagPrefix><versão>` no
-`HEAD`. A conferência (repositório Git com commit e tag livre) acontece antes
-de qualquer gravação. A tag aponta para o commit atual: os arquivos do corte
-ficam no worktree para a pessoa revisar e commitar. Tags não são movidas.
+Um item `removed` sozinho pede minor: remover algo que ninguém usava não
+quebra quem depende do projeto. Para pedir major, marque o item com
+`changelog add --breaking` ou a spec com `breaking: true`.
+
+Com `--tag`, o corte grava os arquivos, faz um commit só com eles (arquivo
+de versão, `CHANGELOG.json`, `CHANGELOG.md` e os `spec.json` das specs) com a
+mensagem `release: <versão>` e cria a tag local `<release.tagPrefix><versão>`
+nesse commit, então a tag carrega a versão e o changelog. Outros arquivos
+modificados ou já preparados no índice ficam fora do commit. A conferência
+(repositório Git com commit e tag livre) acontece antes de qualquer gravação.
+O resultado traz `commit` com o hash. Se o commit falhar (sem identidade Git,
+por exemplo), os arquivos já estão gravados e a mensagem pede o commit e a
+tag manuais. Tags não são movidas.
 
 `release target <versão> --milestone M02 [--date 2027-02-01]` liga
 milestones a uma versão futura. A linha do tempo usa esse alvo.
@@ -168,7 +177,7 @@ no título, vale o item do `MVP.md` com o mesmo título.
 | `changelog import [--force]` | escrita | Monta o JSON a partir de um `CHANGELOG.md` existente e acrescenta os marcadores. |
 | `changelog build` | escrita | Regrava o `CHANGELOG.md` a partir do JSON. |
 | `release plan` | leitura | Itens não lançados, specs, milestones, versão sugerida e arquivo de versão. |
-| `release cut [<versão>] [--tag] [--summary <texto>] [--date <AAAA-MM-DD>]` | escrita | Fecha a versão; `--tag` cria a tag local. |
+| `release cut [<versão>] [--tag] [--summary <texto>] [--date <AAAA-MM-DD>]` | escrita | Fecha a versão; `--tag` faz o commit `release: <versão>` com os arquivos do corte e cria a tag local nele. |
 | `release list` | leitura | Versões com data, itens, specs, milestones e tempo gasto nas specs. |
 | `release show <versão>` | leitura | Uma versão (ou `unreleased`) com itens, specs e tempo. |
 | `release target <versão> [--milestone <ids>] [--date <AAAA-MM-DD\|none>] [--summary <texto>] [--clear]` | escrita | Liga milestones a uma versão futura, com dia-alvo opcional. |

@@ -163,7 +163,7 @@ export const releasePlanDef: NativeProjectCommandDef = {
   name: "plan",
   tool: "release_plan",
   description: "Show the unreleased items, the specs and milestones involved and the suggested SemVer version.",
-  longDescription: "removed or an incompatible change (item --breaking or breaking: true in spec.json) asks for major, added for minor, the rest for patch.",
+  longDescription: "An incompatible change (item --breaking or breaking: true in spec.json) asks for major; added or removed asks for minor, the rest for patch. A removed item asks for major only when marked --breaking.",
   effect: "read",
   exitCodes: [],
   params: [],
@@ -188,7 +188,7 @@ export const releaseCutDef: NativeProjectCommandDef = {
   description: "Close a version: move the unreleased items, write the version file and record release in the specs.",
   longDescription:
     "Without <version>, uses the suggested one. Writes the version in release.versionFile, composer.json, package.json, Cargo.toml or VERSION. " +
-    "--tag creates the local Git tag <release.tagPrefix><version> on HEAD. Specsfy never pushes, publishes or deploys.",
+    "--tag first commits only the files the cut wrote (version file, changelog, spec.json) as \"release: <version>\" and creates the local Git tag <release.tagPrefix><version> on that commit, so the tag carries the version and the changelog. Specsfy never pushes, publishes or deploys.",
   effect: "write",
   exitCodes: [],
   params: [
@@ -207,6 +207,7 @@ export const releaseCutDef: NativeProjectCommandDef = {
         `Released\t${data.release.version}\t${data.release.date}\t${data.release.items.length} items`,
         `Version file\t${data.version_file.path}\t${data.version_file.previous ?? "-"} → ${data.release.version}`,
         `Specs\t${data.specs_updated.join(", ") || "-"}`,
+        ...(data.commit ? [`Commit\t${data.commit.slice(0, 12)} release: ${data.release.version}`] : []),
         ...(data.tag ? [`Tag\t${data.tag} (local; push it yourself)`] : []),
       ].join("\n"),
     };

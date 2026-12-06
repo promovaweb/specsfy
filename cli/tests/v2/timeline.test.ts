@@ -80,6 +80,11 @@ describe("timeline", () => {
     expect(timeline.done.find((item) => item.type === "spec.delivered")).toMatchObject({ spec: "0001", at: "2026-11-20T10:00:00Z", estimated: false, seconds: 7200, release: "0.1.0", mvp: ["MVP-001"] });
     expect(timeline.now.map((item) => item.type)).toEqual(["spec.active", "task.active"]);
     expect(timeline.now[1]).toMatchObject({ running: true, ref: "T001", spec: "0007" });
+    // The task ID appears once in the title of task events.
+    for (const item of [...timeline.done, ...timeline.now].filter((event) => event.type.startsWith("task."))) {
+      expect(item.title.startsWith(`${item.ref} ${item.ref} `)).toBe(false);
+      expect(item.title.startsWith(`${item.ref} `)).toBe(true);
+    }
     expect(timeline.next.map((item) => [item.type, item.milestone])).toEqual([
       ["milestone.planned", "M02"],
       ["spec.planned", "M02"],

@@ -251,6 +251,20 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   falta; o especialista sugerido segue a stack do projeto
   (`laravel-go` em Go, `laravel-rust` em Rust), e um caminho de módulo como
   `go.laravel.com/db/sqlite` no STACK.md não declara mais o Laravel PHP.
+- `release plan` não sugere mais major para item `removed` sem
+  `--breaking` (pede minor), e `release cut --tag` faz o commit
+  `release: <versão>` só com o arquivo de versão, o changelog e os
+  `spec.json` antes de criar a tag, então a tag carrega a versão e o
+  changelog.
+- `timeline` (CLI, painel e TUI) não repete mais o ID da tarefa nos eventos
+  `task.done`, `task.active` e `review.open`.
+- `herdr layout --apply` fora do Herdr, ou com o `hc`/`herdr` sem resposta,
+  avisa, sai com 11 (`SERVER_UNAVAILABLE`) e grava `.specsfy/herdr.json`
+  mesmo assim; `herdr show` sem estado gravado não mostra mais a hora de
+  sincronização inventada.
+- `doctor` cita o modo encontrado e o esperado da pasta de dados, com o
+  `chmod 700` que resolve, em vez de "Unreadable, invalid or incorrectly
+  configured".
 
 ## [0.42.2] - 2026-12-03
 

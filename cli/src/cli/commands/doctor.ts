@@ -30,6 +30,9 @@ import { normalizeAgents, staleClaudeCopies } from "../../domain/installer.ts";
 import { inSync, inventoryDrift } from "../../domain/inventory.ts";
 import type { Command } from "../registry.ts";
 
+/** A failed check with a message that explains it, shown as is. */
+class DoctorDetail extends Error {}
+
 export interface DoctorCheck {
   name: string;
   status: "ok" | "warn" | "fail";
@@ -50,11 +53,13 @@ export function collectDoctorChecks(runtime = { version: Bun.version, stdin: Boo
       return;
     }
     try { check(); add(name, "ok", detail); }
-    catch { add(name, "fail", "Unreadable, invalid or incorrectly configured"); }
+    catch (e) { add(name, "fail", e instanceof DoctorDetail ? e.message : "Unreadable, invalid or incorrectly configured"); }
   };
   inspect("directory", paths.base(), () => {
     const stat = statSync(paths.base());
-    if (!stat.isDirectory() || (stat.mode & 0o777) !== 0o700) throw new Error("Invalid directory mode");
+    if (!stat.isDirectory()) throw new DoctorDetail(`${paths.base()} is not a directory`);
+    const mode = stat.mode & 0o777;
+    if (mode !== 0o700) throw new DoctorDetail(`Mode ${mode.toString(8).padStart(4, "0")} found, 0700 expected: run chmod 700 ${paths.base()}`);
   }, "Directory exists; mode 0700");
   inspect("settings", paths.settings(), () => {
     const data: unknown = JSON.parse(readFileSync(paths.settings(), "utf8"));

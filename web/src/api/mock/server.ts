@@ -841,7 +841,7 @@ export function createMockServer(options: MockServerOptions = {}) {
     if (!unreleased?.items.length) return null;
     const [major, minor, patch] = (currentVersion() ?? "0.0.0").split(".").map(Number) as [number, number, number];
     const removed = unreleased.items.find((item) => item.type === "removed");
-    if (removed) return { version: `${major + 1}.0.0`, bump: "major", reason: `removed item (${removed.id})`, cause: "removed", item: removed.id };
+    if (removed) return { version: `${major}.${minor + 1}.0`, bump: "minor", reason: `removed item (${removed.id}); mark it --breaking for major`, cause: "removed", item: removed.id };
     const added = unreleased.items.find((item) => item.type === "added");
     if (added) return { version: `${major}.${minor + 1}.0`, bump: "minor", reason: `added item (${added.id})`, cause: "added", item: added.id };
     return { version: `${major}.${minor}.${patch + 1}`, bump: "patch", reason: "only changed, fixed or security items", cause: "patch", item: null };

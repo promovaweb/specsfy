@@ -24,7 +24,7 @@ O nome da tarefa, do arquivo ou da tabela não é texto de changelog.
 | `added` | funcionalidade que não existia | minor |
 | `changed` | comportamento que mudou sem quebrar o uso | patch |
 | `fixed` | defeito corrigido | patch |
-| `removed` | algo que deixou de existir | major |
+| `removed` | algo que deixou de existir | minor (major com `--breaking`) |
 | `security` | correção de segurança | patch |
 
 Use `--breaking` no item que obriga quem usa a mudar algo (dado que precisa

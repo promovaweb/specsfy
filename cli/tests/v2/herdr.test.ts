@@ -1,6 +1,6 @@
 /**
  * Herdr tab layout (spec 0042): default layout, `layout --apply` outside
- * Herdr (exit zero, nothing written), and on herdr-core with a fake `hc` on
+ * Herdr or with `hc` missing (warning, exit 11, layout file recorded), and on herdr-core with a fake `hc` on
  * the PATH: missing tabs opened without touching the person's tabs, state
  * recorded by `sync` and read back by `show`.
  */
@@ -68,15 +68,21 @@ describe("herdr: outside Herdr", () => {
     expect(shown.exists).toBe(false);
   });
 
-  test("layout --apply and sync outside Herdr exit zero, explain and write nothing", async () => {
+  test("layout --apply outside Herdr warns, exits 11 and records the layout; sync writes nothing; show has no sync time", async () => {
     const env = { ...cliEnv(project.home), SPECSFY_HC_BIN: join(project.home, "no-hc"), SPECSFY_HERDR_BIN: join(project.home, "no-herdr") } as Record<string, string>;
     delete env.HC_TERMINAL_ID;
     delete env.HERDR_ENV;
     const proc = Bun.spawn(["bun", "run", join(CLI_DIR, "src/main.ts"), "herdr", "layout", "--apply", "--project", project.root], { cwd: CLI_DIR, env, stdout: "pipe", stderr: "pipe" });
-    const stdout = await new Response(proc.stdout).text();
-    expect(await proc.exited).toBe(0);
-    expect(stdout).toContain("Outside Herdr");
-    expect(existsSync(layoutFilePath(project.root))).toBe(false);
+    const stderr = await new Response(proc.stderr).text();
+    expect(await proc.exited).toBe(11);
+    expect(stderr).toContain("Outside Herdr");
+    expect(stderr).toContain("layout was recorded");
+    expect(existsSync(layoutFilePath(project.root))).toBe(true);
+    const show = Bun.spawn(["bun", "run", join(CLI_DIR, "src/main.ts"), "herdr", "show", "--project", project.root], { cwd: CLI_DIR, env, stdout: "pipe", stderr: "pipe" });
+    const shown = await new Response(show.stdout).text();
+    expect(await show.exited).toBe(0);
+    expect(shown).toContain("No state recorded yet");
+    expect(shown).not.toContain("Synced");
     const synced = await syncState(project.root);
     expect(synced).toMatchObject({ written: false, state: { surface: "none" } });
     expect(existsSync(stateFilePath(project.root))).toBe(false);
@@ -109,5 +115,16 @@ describe("herdr: herdr-core with a fake hc", () => {
     const shown = await showState(project.root);
     expect(shown).toMatchObject({ exists: true, surface: "desktop" });
     expect(shown.state.tabs.find((tab) => tab.name === "orquestrador")!.terminals[0]!.agent).toBe("claude-code");
+  });
+});
+
+describe("herdr: herdr-core without hc", () => {
+  test("apply with a missing hc records the layout and reports Herdr as unavailable", async () => {
+    process.env.SPECSFY_HC_BIN = join(project.home, "no-hc");
+    process.env.HC_TERMINAL_ID = "t1";
+    const applied = await layoutCommand(project.root, { apply: true });
+    expect(applied).toMatchObject({ surface: "desktop", unavailable: true, applied: false, exists: true });
+    expect(applied.message).toContain("Herdr did not answer");
+    expect(existsSync(layoutFilePath(project.root))).toBe(true);
   });
 });

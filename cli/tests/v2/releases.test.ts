@@ -29,10 +29,15 @@ describe("suggested version", () => {
     [["fixed"], "1.2.4", "patch"],
     [["changed", "security"], "1.2.4", "patch"],
     [["added", "fixed"], "1.3.0", "minor"],
-    [["removed"], "2.0.0", "major"],
-    [["added", "removed"], "2.0.0", "major"],
+    [["removed"], "1.3.0", "minor"],
+    [["added", "removed"], "1.3.0", "minor"],
   ] as const)("%p from 1.2.3 → %s", (types, version, bump) => {
     expect(suggestVersion("1.2.3", types.map((type) => item(type)))).toMatchObject({ version, bump });
+  });
+
+  test("a removed item asks for major only when marked breaking", () => {
+    expect(suggestVersion(null, [item("removed")])).toMatchObject({ version: "0.1.0", bump: "minor", cause: "removed" });
+    expect(suggestVersion(null, [item("removed", { breaking: true })])).toMatchObject({ version: "1.0.0", bump: "major", cause: "breaking" });
   });
 
   test("a declared incompatible change asks for major, on the item or in the spec", () => {
@@ -111,9 +116,18 @@ describe("cut", () => {
     git("init", "-q");
     git("add", ".");
     git("commit", "-qm", "init");
+    Object.assign(process.env, { GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.com", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.com" });
+    writeFileSync(join(project.root, "other.txt"), "work in progress");
+    git("add", "other.txt");
     const result = await cutRelease(project.root, { tag: true });
     expect(result.tag).toBe("v0.1.0");
     expect(git("tag", "--list")).toBe("v0.1.0");
+    // The tag carries the version file and the changelog of the release, and
+    // the person's other staged work stays out of the release commit.
+    expect(git("log", "-1", "--format=%s", "v0.1.0")).toBe("release: 0.1.0");
+    expect(git("show", "v0.1.0:VERSION").trim()).toBe("0.1.0");
+    expect(git("show", "--name-only", "--format=", "v0.1.0")).not.toContain("other.txt");
+    expect(git("diff", "--cached", "--name-only")).toBe("other.txt");
     writeSettings(project.home, { release: { tagPrefix: "release-" } });
     await addChangelogItem(project.root, { type: "fixed", text: "y" });
     expect((await cutRelease(project.root, { tag: true })).tag).toBe("release-0.1.1");

@@ -1,12 +1,12 @@
 /**
  * Releases of the consumer project (spec 0040).
  *
- * Suggests the next version from the unreleased items (SemVer: `removed` or
- * a declared incompatible change asks for major, `added` for minor, the
+ * Suggests the next version from the unreleased items (SemVer: a declared
+ * incompatible change asks for major, `added` or `removed` for minor, the
  * rest for patch), cuts a release (moves the unreleased items to the
  * version with the date, writes the version file of the project, records
  * `release` in the `spec.json` of the specs that shipped and, with `tag`,
- * creates the local Git tag), lists and shows releases with the time spent
+ * commits those files and creates the local Git tag on that commit), lists and shows releases with the time spent
  * on their specs and sets a target version for milestones. Specsfy never
  * pushes, publishes or deploys.
  */
@@ -74,12 +74,12 @@ export function suggestVersion(base: string | null, items: readonly ChangelogIte
   const from = base ?? "0.0.0";
   const parsed = parseSemver(from) ?? { major: 0, minor: 0, patch: 0, pre: null };
   const breaking = items.find((item) => item.breaking || (item.spec && breakingSpecs.has(item.spec)));
+  if (breaking) return { base: from, version: `${parsed.major + 1}.0.0`, bump: "major", reason: `incompatible change declared (${breaking.id})`, cause: "breaking", item: breaking.id };
+  // A removed item is not incompatible by itself (a header nobody used, a
+  // dead option): it asks for minor, and `changelog add --breaking` (or
+  // `breaking: true` in spec.json) is the way to ask for major.
   const removed = items.find((item) => item.type === "removed");
-  if (breaking || removed) {
-    return breaking
-      ? { base: from, version: `${parsed.major + 1}.0.0`, bump: "major", reason: `incompatible change declared (${breaking.id})`, cause: "breaking", item: breaking.id }
-      : { base: from, version: `${parsed.major + 1}.0.0`, bump: "major", reason: `removed item (${removed!.id})`, cause: "removed", item: removed!.id };
-  }
+  if (removed) return { base: from, version: `${parsed.major}.${parsed.minor + 1}.0`, bump: "minor", reason: `removed item (${removed.id}); mark it --breaking for major`, cause: "removed", item: removed.id };
   const added = items.find((item) => item.type === "added");
   if (added) return { base: from, version: `${parsed.major}.${parsed.minor + 1}.0`, bump: "minor", reason: `added item (${added.id})`, cause: "added", item: added.id };
   return { base: from, version: `${parsed.major}.${parsed.minor}.${parsed.patch + 1}`, bump: "patch", reason: items.length ? "only changed, fixed or security items" : "no unreleased item", cause: items.length ? "patch" : "empty", item: null };
@@ -339,6 +339,20 @@ function assertTagPossible(root: string, tag: string): void {
   if (git(root, ["rev-parse", "--verify", "--quiet", `refs/tags/${tag}`]).code === 0) throw error.usage(`The tag ${tag} already exists; tags are not moved.`);
 }
 
+/**
+ * Commits only the files the cut wrote (version file, changelog, spec.json),
+ * so the tag carries the version and the changelog of the release. Other
+ * staged or modified files of the person are left out of the commit.
+ */
+function commitRelease(root: string, files: readonly string[], version: string, tag: string): string {
+  const paths = [...new Set(files.map((file) => (isAbsolute(file) ? file : join(root, file))).filter((file) => existsSync(file)).map((file) => relative(root, file)))];
+  const add = git(root, ["add", "--", ...paths]);
+  if (add.code !== 0) throw new AppError(ExitCode.GENERIC_ERROR, `git add failed before the tag ${tag}: ${add.stderr || add.stdout}. The release files are written; commit them and create the tag yourself.`);
+  const commit = git(root, ["commit", "--only", "-m", `release: ${version}`, "--", ...paths]);
+  if (commit.code !== 0) throw new AppError(ExitCode.GENERIC_ERROR, `git commit of the release failed before the tag ${tag}: ${commit.stderr || commit.stdout}. The release files are written; commit them and create the tag yourself.`);
+  return git(root, ["rev-parse", "HEAD"]).stdout;
+}
+
 // ---------------------------------------------------------------- cut and target
 
 /** Input of `cutRelease`. */
@@ -357,6 +371,8 @@ export interface CutResult {
   specs_updated: string[];
   specs_missing: string[];
   tag: string | null;
+  /** Commit `release: <version>` created before the tag, or `null` without `--tag`. */
+  commit: string | null;
   json: string;
   markdown: string;
 }
@@ -409,6 +425,7 @@ export async function cutRelease(root: string, input: CutInput = {}, settings: R
   loaded.data.releases.push(release);
 
   const versionFile = await writeProjectVersion(root, loaded.data, version, settings);
+  const written: string[] = [versionFile.path];
   const updated: string[] = [];
   const missing: string[] = [];
   for (const spec of specsOfItems(release.items)) {
@@ -420,14 +437,17 @@ export async function cutRelease(root: string, input: CutInput = {}, settings: R
     const file = await readSpecFile(path);
     file.data.release = version;
     await writeSpecFile(file);
+    written.push(file.path);
     updated.push(spec);
   }
   const paths = await writeChangelog(root, loaded);
+  let commit: string | null = null;
   if (tag) {
-    const run = git(root, ["tag", tag]);
+    commit = commitRelease(root, [...written, paths.json, paths.markdown], version, tag);
+    const run = git(root, ["tag", tag, commit]);
     if (run.code !== 0) throw new AppError(ExitCode.GENERIC_ERROR, `git tag ${tag} failed: ${run.stderr || run.stdout}`);
   }
-  return { release: await viewOf(root, release), suggested, version_file: versionFile, specs_updated: updated, specs_missing: missing, tag, ...paths };
+  return { release: await viewOf(root, release), suggested, version_file: versionFile, specs_updated: updated, specs_missing: missing, tag, commit, ...paths };
 }
 
 /**
