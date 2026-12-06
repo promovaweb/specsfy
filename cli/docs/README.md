@@ -33,6 +33,9 @@ rodar `node scripts/<arquivo>.mjs` de uma skill.
 - [mcp.md](mcp.md): tools, resources, prompts e configuração nos clientes.
 - [configuration.md](configuration.md): settings.json, credentials.json, master key e variáveis de ambiente.
 - [exit-codes.md](exit-codes.md): tabela de exit codes e como tratá-los.
+- [serve.md](serve.md): servidor local, painel web embutido, API `/api/v1`, eventos e portas (spec 0030).
+- [releases.md](releases.md): changelog, versões, linha do tempo e mapa de vínculos (specs 0040 e 0041).
+- [mockup.md](mockup.md): mockup real com dados falsos, sugestões e Storybook (specs 0033 e 0034).
 - [architecture.md](architecture.md): pastas, camadas e fluxo de execução.
 - [release.md](release.md): versão, changelog, tag, GitHub Release e binários.
 - [opencli.json](opencli.json): descrição OpenCLI gerada por `bun run opencli`.

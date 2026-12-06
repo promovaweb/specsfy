@@ -58,7 +58,12 @@ export interface VersionSuggestion {
   base: string;
   version: string;
   bump: "major" | "minor" | "patch";
+  /** Message in English for the CLI. */
   reason: string;
+  /** Stable code of the reason, translated by the panel. */
+  cause: "breaking" | "removed" | "added" | "patch" | "empty";
+  /** Item that decided the bump, when one did. */
+  item: string | null;
 }
 
 /**
@@ -71,11 +76,13 @@ export function suggestVersion(base: string | null, items: readonly ChangelogIte
   const breaking = items.find((item) => item.breaking || (item.spec && breakingSpecs.has(item.spec)));
   const removed = items.find((item) => item.type === "removed");
   if (breaking || removed) {
-    return { base: from, version: `${parsed.major + 1}.0.0`, bump: "major", reason: breaking ? `incompatible change declared (${breaking.id})` : `removed item (${removed!.id})` };
+    return breaking
+      ? { base: from, version: `${parsed.major + 1}.0.0`, bump: "major", reason: `incompatible change declared (${breaking.id})`, cause: "breaking", item: breaking.id }
+      : { base: from, version: `${parsed.major + 1}.0.0`, bump: "major", reason: `removed item (${removed!.id})`, cause: "removed", item: removed!.id };
   }
   const added = items.find((item) => item.type === "added");
-  if (added) return { base: from, version: `${parsed.major}.${parsed.minor + 1}.0`, bump: "minor", reason: `added item (${added.id})` };
-  return { base: from, version: `${parsed.major}.${parsed.minor}.${parsed.patch + 1}`, bump: "patch", reason: items.length ? "only changed, fixed or security items" : "no unreleased item" };
+  if (added) return { base: from, version: `${parsed.major}.${parsed.minor + 1}.0`, bump: "minor", reason: `added item (${added.id})`, cause: "added", item: added.id };
+  return { base: from, version: `${parsed.major}.${parsed.minor}.${parsed.patch + 1}`, bump: "patch", reason: items.length ? "only changed, fixed or security items" : "no unreleased item", cause: items.length ? "patch" : "empty", item: null };
 }
 
 async function breakingSpecs(root: string, items: readonly ChangelogItem[]): Promise<Set<string>> {

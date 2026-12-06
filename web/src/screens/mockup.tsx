@@ -89,7 +89,7 @@ function SuggestionList({ items }: { items: Feedback[] }) {
                   </div>
                   <p className="mt-1.5 text-[13.5px] leading-snug">{item.text}</p>
                   <div className="mt-1.5 flex flex-wrap gap-x-2 font-mono text-[11px] text-subtle">
-                    <span>{item.route}</span><span>{item.viewport.width}px</span><span>{item.variant}</span><span>{item.target.component}</span>
+                    <span>{item.route}</span>{item.viewport ? <span>{item.viewport.width}px</span> : null}{item.variant ? <span>{item.variant}</span> : null}{item.target?.component ? <span>{item.target.component}</span> : null}
                   </div>
                   {item.resolution ? <p className="mt-1.5 text-[12px] text-muted">{item.resolution}</p> : null}
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">

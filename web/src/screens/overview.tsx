@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Progress, StackedBar } from "@/components/ui/progress";
-import { COMMENT_STATUS, FEEDBACK_KIND, FEEDBACK_STATUS, PHASE, SERVER, SERVER_STATE, SPEC_STATE, TONE_DOT } from "@/lib/labels";
+import { COMMENT_STATUS, FEEDBACK_KIND, FEEDBACK_STATUS, PHASE, SERVER, SERVER_STATE, SPEC_STATE, TONE_DOT, mvpItemsText, requirementText } from "@/lib/labels";
 import { cn, formatDate, formatDuration, formatHours, formatRelative, plural, taskTitle } from "@/lib/utils";
 
 function PhaseStepper({ project }: { project: ProjectSummary }) {
@@ -60,7 +60,7 @@ function YouAreHereCard() {
         </div>
         <div className="mt-3 flex items-end gap-3">
           <span className="font-heading text-[44px] font-extrabold leading-none tabular">{here.mvpPercent}%</span>
-          <span className="pb-1.5 text-[13px] text-muted">do MVP entregue · {here.mvp.delivered} de {here.mvp.total} itens</span>
+          <span className="pb-1.5 text-[13px] text-muted">do MVP entregue · {mvpItemsText(here.mvp)}</span>
         </div>
         <Progress value={here.mvpPercent} tone="accent" className="mt-3 h-2" label="MVP entregue" />
         <dl className="mt-4 grid gap-3 text-[13px] sm:grid-cols-2">
@@ -139,8 +139,8 @@ export function OverviewScreen() {
                     <li key={item.id} className={cn("flex items-start gap-2.5 rounded-xl border px-3 py-2.5", item.met ? "border-success/25 bg-success-soft/40" : "border-border bg-surface-2/60")}>
                       {item.met ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" /> : <Circle className="mt-0.5 size-4 shrink-0 text-subtle" />}
                       <div className="min-w-0">
-                        <div className="text-[13.5px] font-medium">{item.label}</div>
-                        {item.detail ? <div className="text-[12px] text-muted">{item.detail}</div> : null}
+                        <div className="text-[13.5px] font-medium">{requirementText(item).label}</div>
+                        {requirementText(item).detail ? <div className="text-[12px] text-muted">{requirementText(item).detail}</div> : null}
                       </div>
                     </li>
                   ))}
@@ -251,7 +251,7 @@ export function OverviewScreen() {
                           <span className="ml-auto text-subtle">{formatRelative(item.createdAt)}</span>
                         </div>
                         <p className="mt-1.5 text-[13px] leading-snug">{item.text}</p>
-                        <div className="mt-1 truncate font-mono text-[11px] text-subtle">{item.route} · {item.viewport.width}px · {item.target.component}</div>
+                        <div className="mt-1 truncate font-mono text-[11px] text-subtle">{[item.route, item.viewport ? `${item.viewport.width}px` : null, item.target?.component].filter(Boolean).join(" · ")}</div>
                       </li>
                     ))}
                   </ul>

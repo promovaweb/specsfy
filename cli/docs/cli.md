@@ -303,6 +303,100 @@ tarefa de revisão aberta. O autor de um comentário feito pelo CLI ou pelo
 MCP é o agente em execução; uma pessoa assina com `comments.author` ou com
 o usuário do sistema.
 
+### Servidor local, painel e portas
+
+`serve` sobe o painel web, a API `/api/v1` e o canal de eventos
+(`/api/v1/events`) do projeto, e controla as portas do mockup, do Storybook
+e da aplicação. O servidor escuta em `0.0.0.0` e **não tem autenticação**:
+use-o na sua máquina, na rede local ou na tailnet. O painel vem embutido no
+binário; nenhuma instalação extra é necessária. A página de conceito, com a
+API, os eventos, o `.specsfy/servers.json` e o supervisor, é
+[serve.md](serve.md) (spec 0030).
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `serve` | Sobe painel, API e eventos em primeiro plano; sobe também o mockup (quando existe `mockup/routes.json`) e o Storybook (quando existe `.storybook/`). Ctrl+C encerra o painel e o que ele abriu. | `--host <host>`, `--port <port>`, `--only panel\|all`, `--open`, `--no-open`, `--project <dir>` |
+| `serve status` | Lista cada servidor com porta, PID, estado e endereço (mesma definição de `servers list`). | `--project <dir>` |
+| `serve stop` | Encerra um servidor aberto pelo Specsfy, ou todos sem nome (mesma definição de `servers stop`). | `[name]`, `--project <dir>` |
+| `servers list` | Lista os servidores `panel`, `mockup`, `storybook` e `app`. | `--project <dir>` |
+| `servers start` | Sobe um servidor em segundo plano na porta preferida ou na próxima livre. | `<name>`, `--port <port>`, `--project <dir>` |
+| `servers stop` | Encerra o que o Specsfy abriu; processo alheio na porta fica intocado. | `[name]`, `--project <dir>` |
+| `servers restart` | Encerra e sobe de novo um servidor gerenciado. | `<name>`, `--project <dir>` |
+| `servers logs` | Mostra as últimas linhas de `.specsfy/run/logs/<name>.log`. | `<name>`, `--lines <n>`, `--project <dir>` |
+
+A porta preferida de cada servidor fica em `.specsfy/servers.json`; quando
+ela está ocupada, o supervisor tenta as 49 seguintes e grava a escolhida em
+`.specsfy/run/servers.json`. Sem porta livre, sem comando para o servidor ou
+com processo que morre antes de abrir a porta, o command sai com 11
+(`SERVER_UNAVAILABLE`). O mockup sobe com o Vite do kit
+(`.specsfy/run/mockup/vite.config.ts`, regravado antes de cada partida) e o
+Storybook com `storybook dev`; os dois recebem `SPECSFY_BIN` no ambiente,
+para a barra do mockup gravar sugestões pelo mesmo binário.
+
+### Versões, changelog e linha do tempo
+
+O changelog do projeto vive em `.specsfy/changelog.json`
+(`specsfy.changelog/1`) e o `CHANGELOG.md` da raiz é gerado dele, entre os
+marcadores `<!-- specsfy:changelog:start -->` e `<!-- specsfy:changelog:end -->`.
+`release cut` fecha o bloco aberto numa versão SemVer, grava o arquivo de
+versão do projeto e registra `release` no `spec.json` das specs envolvidas;
+nunca faz push nem publica. A linha do tempo junta MVP, milestones, specs,
+tarefas e versões em Feito, Agora e Pela frente, sem inventar data no
+futuro. A página de conceito é [releases.md](releases.md) (specs 0040 e
+0041).
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `changelog show` | Bloco aberto, versões planejadas e lançadas. | `--version <v>\|unreleased`, `--project <dir>` |
+| `changelog add` | Acrescenta um item ao bloco aberto e regrava o `CHANGELOG.md`; com `--spec`, milestone e MVP vêm da spec. | `--type added\|changed\|removed\|fixed\|security`, `--text <text>`, `--spec <spec>`, `--milestone <id>`, `--mvp <ids>`, `--breaking`, `--project <dir>` |
+| `changelog remove` | Remove um item do bloco aberto; item lançado é histórico (sai com 2). | `<id>`, `--project <dir>` |
+| `changelog check` | Acusa divergência entre o JSON e o Markdown (sai com 10). | `--project <dir>` |
+| `changelog import` | Monta o JSON a partir de um `CHANGELOG.md` existente e acrescenta os marcadores. | `--force`, `--project <dir>` |
+| `changelog build` | Regrava o `CHANGELOG.md` a partir do JSON. | `--project <dir>` |
+| `release plan` | Itens não lançados, specs, milestones, versão sugerida e arquivo de versão. | `--project <dir>` |
+| `release cut` | Fecha a versão (sugerida quando omitida); `--tag` cria a tag local. | `[version]`, `--tag`, `--summary <text>`, `--date <YYYY-MM-DD>`, `--project <dir>` |
+| `release list` | Versões com data, itens, specs, milestones e tempo gasto nas specs. | `--project <dir>` |
+| `release show` | Uma versão, ou `unreleased`, com itens, specs e tempo. | `<version>`, `--project <dir>` |
+| `release target` | Liga milestones a uma versão futura, com dia-alvo opcional. | `<version>`, `--milestone <ids>`, `--date <YYYY-MM-DD\|none>`, `--summary <text>`, `--clear`, `--project <dir>` |
+| `timeline` | Linha do tempo em `done`, `now` e `next`, com o resumo "você está aqui". | `--zone <zone>`, `--milestone <id>`, `--release <version>`, `--project <dir>` |
+| `trace map` | Cadeia MVP → backlog → spec → tarefas → versão e os elos soltos; `--check` sai com 10 quando há elo solto. | `--check`, `--project <dir>` |
+
+A versão sugerida é major com item `removed`, item `breaking` ou spec com
+`breaking: true`; minor com item `added`; patch nos demais. O arquivo de
+versão vem do `versionFile` do `changelog.json`, da setting
+`release.versionFile` ou do primeiro que existir entre `composer.json`,
+`package.json`, `Cargo.toml` e `VERSION`.
+
+### Mockup, sugestões e Storybook
+
+No fluxo `mockup-first`, o mockup é a própria interface React da aplicação
+servida por um Vite com dados falsos (`mockup/routes.json`,
+`mockup/data/`), com uma barra flutuante para trocar resolução, variação e
+tema e para registrar sugestões presas a um elemento da tela. Cada sugestão
+fica no `feedback.json` da spec e cria a tarefa de revisão `R`. O Storybook
+documenta os componentes, e a aprovação de cada um guarda o hash do
+componente e da story. A página de conceito é [mockup.md](mockup.md) (specs
+0033 e 0034).
+
+| Command | Função | Options principais |
+| --- | --- | --- |
+| `mockup init` | Grava o kit em `.specsfy/run/mockup/`, cria `mockup/` e o que falta em `resources/js/` e acrescenta as dependências ao `package.json`. Não instala nada. | `--dry-run`, `--project <dir>` |
+| `mockup routes` | Lista as rotas com página, dados, variações, spec e ações. | `[spec]`, `--project <dir>` |
+| `mockup check` | Valida `mockup/routes.json` (sai com 10 quando reprova). | `--project <dir>` |
+| `mockup approve` | Registra a aprovação do mockup no `project.json`; recusa com sugestão aberta, tarefa de interface aberta ou componente sem aprovação. | `--by <name>`, `--note <text>`, `--project <dir>` |
+| `feedback list` | Lista as sugestões. | `[spec]`, `--status open\|planned\|applied\|dismissed`, `--route <path>`, `--project <dir>` |
+| `feedback show` | Mostra uma sugestão. | `<id>`, `--project <dir>` |
+| `feedback add` | Grava uma sugestão e a tarefa `R`; a barra do mockup usa este command. | `--route <path>`, `--text <text>`, `--kind <kind>`, `--spec <spec>`, `--variant <name>`, `--viewport <name>`, `--payload <json>`, `--author <name>`, `--project <dir>` |
+| `feedback set` | Muda o estado da sugestão; a tarefa `R` acompanha. | `<id>`, `--status`, `--resolution <text>`, `--task <id>`, `--project <dir>` |
+| `storybook init` | Cria `.storybook/main.ts` e `preview.tsx` e acrescenta as dependências. | `--dry-run`, `--project <dir>` |
+| `storybook scan` | Lista componentes, stories, stories faltando e estado da aprovação. | `--project <dir>` |
+| `storybook scaffold` | Cria a story inicial ao lado do componente. | `<component>`, `--project <dir>` |
+| `storybook approve` | Aprova o componente com o hash atual. | `<component>`, `--spec <spec>`, `--by <name>`, `--project <dir>` |
+| `storybook revoke` | Remove a aprovação do componente. | `<component>`, `--project <dir>` |
+
+`gate mockup` e `gate storybook`, na seção [Gates](#gates), conferem o
+mockup e as stories de uma spec.
+
 ### Gates
 
 Cada gate sai com 0 quando aprova e com 10 quando encontra problemas. O
@@ -321,6 +415,8 @@ aparecem quando o projeto usa os arquivos da v2.
 | `gate evidence` | Confere as provas materiais das tarefas no Evidence Contract 1. | `<spec>`, `--delivery`, `--task <id>`, `--attestation <file>`, `--project <dir>` |
 | `gate findings` | Valida os achados de produto, arquitetura e segurança registrados na spec. | `<spec>`, `--project <dir>` |
 | `gate database` | Confere que os testes usam um banco separado e que um comando não apaga dados. | `--command <command>`, `--project <dir>` |
+| `gate mockup` | Confere rota, dados e as variações `default`, `empty` e `error` de cada tela da spec em `mockup/routes.json` (spec 0033). | `<spec>`, `--project <dir>` |
+| `gate storybook` | Confere story, stories mínimas e aprovação válida de cada componente citado na spec (spec 0034). | `<spec>`, `--project <dir>` |
 | `verify` | Roda a política do projeto ou diagnostica uma spec. | `--spec <id>`, `--boundary local\|git\|ci`, `--attestation <file>`, `--timeout-seconds <seconds>`, `--max-output-bytes <bytes>`, `--self-test`, `--project <dir>` |
 
 `gate interface` exige `Especialista: specsfy-specialist-ui-components (components)`

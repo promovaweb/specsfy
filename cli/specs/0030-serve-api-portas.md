@@ -112,7 +112,7 @@ estado de cada servidor.
 - [x] Rotas de escrita com a regra de caminho e o `etag`.
 - [x] Eventos SSE a partir do watcher.
 - [x] Portas, processos filhos, estado e `stop`.
-- [ ] Embutir o painel no binário e servir o estático.
+- [x] Embutir o painel no binário e servir o estático.
 
 ## Tests
 

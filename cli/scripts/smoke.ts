@@ -13,7 +13,9 @@
  * - `install` materializes the framework in a temporary project from this
  *   repository and the Designfy test fixture through the embedded `skills` CLI,
  *   in `.agents/skills/` and in the Claude Code copy under `.claude/skills/`;
- * - `update --check` then reports the project in sync with the inventory.
+ * - `update --check` then reports the project in sync with the inventory;
+ * - `serve --only panel` on a high port answers `/api/v1/project` and
+ *   serves the `index.html` of the panel embedded in `web.gen.ts`.
  *
  * Usage: bun run smoke (after bun run build).
  */
@@ -40,6 +42,53 @@ let designfyEnv: Record<string, string>;
 mkdirSync(home);
 mkdirSync(project);
 writeFileSync(join(home, "settings.json"), JSON.stringify({ catalog: { repository: REPOSITORY }, update: { check: false } }));
+
+/**
+ * Starts `serve --only panel` on a high port, waits for `/api/v1/project`,
+ * fetches the root and stops the server. `SPECSFY_WEB_DIST` points to a
+ * missing folder so the embedded panel is the one served.
+ */
+async function serveCheck(): Promise<{ api: boolean; page: boolean; detail: string }> {
+  const port = 47000 + Math.floor(Math.random() * 2000);
+  const child = Bun.spawn([binary, "serve", "--only", "panel", "--host", "127.0.0.1", "--port", String(port), "--no-open", "--project", project], {
+    cwd: root,
+    env: { ...process.env, [`${manifest.envPrefix}_HOME`]: home, NO_COLOR: "1", SPECSFY_TAILSCALE: "0", SPECSFY_WEB_DIST: join(root, "no-web-dist") },
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  let output = "";
+  const decoder = new TextDecoder();
+  void (async () => {
+    for await (const chunk of child.stdout) output += decoder.decode(chunk);
+  })();
+  try {
+    const deadline = Date.now() + 15000;
+    let base: string | null = null;
+    while (!base && Date.now() < deadline) {
+      base = output.match(/http:\/\/(?:localhost|127\.0\.0\.1):(\d+)/u)?.[0] ?? null;
+      if (!base) await Bun.sleep(100);
+    }
+    if (!base) return { api: false, page: false, detail: `serve did not print its address:\n${output}` };
+    base = base.replace("localhost", "127.0.0.1");
+    let api = false;
+    let body = "";
+    while (!api && Date.now() < deadline) {
+      try {
+        const response = await fetch(`${base}/api/v1/project`);
+        body = await response.text();
+        api = response.ok && JSON.parse(body).ok === true;
+      } catch {
+        await Bun.sleep(150);
+      }
+    }
+    const page = await fetch(`${base}/`).then((response) => response.text()).catch(() => "");
+    return { api, page: page.includes("<div id=\"root\"") && !page.includes("não foi compilado"), detail: `${body.slice(0, 300)}\n${page.slice(0, 300)}` };
+  } finally {
+    child.kill("SIGTERM");
+    await Promise.race([child.exited, Bun.sleep(3000)]);
+    if (child.exitCode === null) child.kill("SIGKILL");
+  }
+}
 
 /** Runs the binary and returns exit code and output. */
 function run(args: string[]): { code: number; stdout: string; stderr: string } {
@@ -91,6 +140,10 @@ try {
 
   const update = run(["update", "--check", "--latest", "--project", project, "--json"]);
   check("update --check after install", update.code === 0 && update.stdout.includes('"in_sync": true'), () => update.stdout + update.stderr);
+
+  const served = await serveCheck();
+  check("serve answers /api/v1/project", served.api, () => served.detail);
+  check("serve delivers the embedded panel", served.page, () => served.detail);
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

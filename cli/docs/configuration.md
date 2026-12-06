@@ -30,6 +30,10 @@ Keys em notação de ponto. O schema do Specsfy:
 | `time.maxEntryHours` | number | `8` | limite, em horas depois do início, do fim sugerido pelo `time gaps` |
 | `time.autoTrack` | boolean | `true` | `tasks status` abre a entrada de tempo em `in_progress` e fecha em `done` ou `error` |
 | `comments.author` | string | vazio | nome de quem comenta como pessoa; vazio usa o usuário do sistema; agentes assinam com o próprio nome |
+| `release.versionFile` | string | vazio | arquivo de versão gravado pelo `release cut`, relativo ao projeto; vazio detecta `composer.json`, `package.json`, `Cargo.toml` ou `VERSION`, e o `versionFile` do `.specsfy/changelog.json` vence ([releases.md](releases.md)) |
+| `release.tagPrefix` | string | `v` | prefixo da tag local criada por `release cut --tag` |
+| `serve.host` | string | vazio | endereço de escuta do `serve`; vazio usa o `host` do `.specsfy/servers.json`, depois `0.0.0.0` ([serve.md](serve.md)) |
+| `serve.openBrowser` | boolean | `false` | o `serve` abre o painel no navegador depois de subir |
 | `telemetry.enabled` | boolean | `false` | reservado; nada é enviado |
 
 Commands:
@@ -109,6 +113,10 @@ resposta de tool MCP.
 | `NO_COLOR` | desliga cores na saída de texto |
 | `SPECSFY_AGENT` | nome do agente em execução (`claude-code`, `codex`, `antigravity-cli`, `opencode`), usado nas entradas de tempo, no histórico de fase, nos comentários e no `agents resolve` |
 | `SPECSFY_MODEL` | modelo do agente em execução, gravado nas entradas de tempo |
+| `SPECSFY_WEB_DEV` | URL do Vite do painel em desenvolvimento; o `serve` faz proxy de tudo fora de `/api/` ([serve.md](serve.md)) |
+| `SPECSFY_WEB_DIST` | pasta de um painel compilado, no lugar do painel embutido |
+| `SPECSFY_TAILSCALE` | `0` desliga a consulta ao `tailscale status` no `serve` |
+| `SPECSFY_BIN` | caminho do binário usado pela barra do mockup para gravar sugestões; o supervisor passa o executável atual ([mockup.md](mockup.md)) |
 
 ## Rotação da master key
 

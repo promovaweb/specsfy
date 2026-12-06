@@ -196,3 +196,72 @@ export const TONE_DOT: Record<Tone, string> = {
   danger: "bg-danger",
   info: "bg-info",
 };
+
+/* -------------------------------------------------------------------------- */
+/* Codes sent by the API in English, translated here (lote G, divergence 7).  */
+/* -------------------------------------------------------------------------- */
+
+/** Phase conditions by stable code; `count` fills the detail line. */
+export const PHASE_REQUIREMENT: Record<string, { label: string; detail?: (count: number) => string }> = {
+  "mvp-done": { label: "MVP concluído ou dispensado" },
+  "specs-defined": { label: "Ao menos uma spec com o Definition Gate aprovado", detail: (n) => `${n} ${n === 1 ? "spec definida" : "specs definidas"}` },
+  "mockup-approved": { label: "Aprovação do mockup registrada" },
+  "no-open-suggestions": { label: "Nenhuma sugestão aberta ou planejada", detail: (n) => (n ? `${n} ${n === 1 ? "sugestão aberta ou planejada" : "sugestões abertas ou planejadas"}` : "nenhuma pendente") },
+  "interface-tasks-done": { label: "Tarefas de interface fechadas", detail: (n) => `${n} ${n === 1 ? "tarefa de interface em aberto" : "tarefas de interface em aberto"}` },
+  "stories-approved": { label: "Todo componente com story aprovada", detail: (n) => `${n} ${n === 1 ? "componente sem aprovação válida" : "componentes sem aprovação válida"}` },
+  "specs-complete": { label: "Todas as specs completas", detail: (n) => (n ? `${n} ${n === 1 ? "spec ainda aberta" : "specs ainda abertas"}` : "todas completas") },
+};
+
+/** Pt-BR text of a phase condition, falling back to the binary message for an unknown code. */
+export function requirementText(item: { id: string; label: string; count: number | null }): { label: string; detail: string | null } {
+  const known = PHASE_REQUIREMENT[item.id];
+  if (!known) return { label: item.label, detail: null };
+  return { label: known.label, detail: item.count !== null && known.detail ? known.detail(item.count) : null };
+}
+
+/** Where the suggested end of an open time entry came from. */
+export const GAP_SOURCE: Record<"git-commit" | "file-mtime" | "next-entry" | "max-hours", string> = {
+  "git-commit": "Próximo commit que toca a spec ou cita a tarefa",
+  "file-mtime": "Última modificação dos arquivos da spec depois do início",
+  "next-entry": "Início da entrada seguinte do mesmo agente",
+  "max-hours": "Teto de horas por entrada (time.maxEntryHours)",
+};
+
+/** Pt-BR explanation of a time gap suggestion. */
+export function gapReason(suggestion: { source: keyof typeof GAP_SOURCE; capped: boolean }): string {
+  return GAP_SOURCE[suggestion.source] + (suggestion.capped && suggestion.source !== "max-hours" ? ", limitada ao teto de horas" : "");
+}
+
+/** Pt-BR label of a timesheet group key (day, week, spec, task, agent or role). */
+export function timesheetGroupLabel(group: string, key: string): string {
+  if (group === "agent") return agentLabel(key);
+  if (group === "role") return key === "none" ? "Sem papel" : ROLE[key as Role]?.label ?? key;
+  if (group === "day" && /^\d{4}-\d{2}-\d{2}$/u.test(key)) {
+    const [y, m, d] = key.split("-");
+    return `${d}/${m}/${y}`;
+  }
+  if (group === "week") {
+    const match = key.match(/^(\d{4})-W(\d{2})$/u);
+    if (match) return `Semana ${Number(match[2])} de ${match[1]}`;
+  }
+  if (group === "task") return key.replace("/", " · ");
+  return key;
+}
+
+/** Reason of the suggested version, from the stable code of the API. */
+export function releaseReason(suggested: { cause: "breaking" | "removed" | "added" | "patch" | "empty"; item: string | null }): string {
+  const item = suggested.item ? ` (${suggested.item})` : "";
+  switch (suggested.cause) {
+    case "breaking": return `mudança incompatível declarada${item}`;
+    case "removed": return `item removido${item}`;
+    case "added": return `funcionalidade nova${item}`;
+    case "patch": return "só mudanças, correções ou segurança";
+    default: return "nada em Não lançado";
+  }
+}
+
+/** Line about the MVP items delivered; MVP.md without MVP-NNN items gets its own text. */
+export function mvpItemsText(mvp: { delivered: number; total: number }): string {
+  if (!mvp.total) return "nenhum item MVP-NNN no MVP.md";
+  return `${mvp.delivered} de ${mvp.total} ${mvp.total === 1 ? "item" : "itens"}`;
+}

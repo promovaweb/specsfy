@@ -75,6 +75,13 @@ e o índice do `CLISPEC.md` e mude o status da spec.
 - A árvore de `../skills/` é embutida em `src/engine/skills.gen.ts`. Depois de
   mudar qualquer arquivo de `../skills/`, rode `bun run embed` e inclua o
   módulo gerado.
+- O painel web de `../web/` é embutido em `src/server/web.gen.ts`, versionado
+  como o `skills.gen.ts`. Depois de mudar o painel, rode `bun run embed:web`
+  (compila `web/` e regrava o módulo) e inclua o módulo gerado; o
+  `embed:web:check` compara o digest das fontes do painel gravado no módulo.
+- O contrato da API vive em `../web/src/api/contract.ts` e é copiado sem
+  edição para `src/server/contract.ts`; um teste acusa diferença entre as
+  duas cópias.
 - Documente código novo ou alterado com cabeçalho explicando o propósito do
   arquivo e JSDoc em funções exportadas, em inglês.
 - Não edite `.agents/skills/termfy-*`. Mudança de skill acontece no
@@ -88,12 +95,13 @@ bun install
 bun run validate
 ```
 
-`validate` encadeia `embed:check`, `launcher:check`, `typecheck`, `bun test`,
+`validate` encadeia `embed:check`, `embed:web:check`, `launcher:check`, `typecheck`, `bun test`,
 `skills:check`, `opencli:check`, `showcase:check`, `docs:check`, `build` e
 `smoke`. O `smoke` roda o binário compilado `dist/specsfy` sem rede
 (`--version`, `--skill tui`,
 `mcp --list`, `doctor --json`, `install` num projeto temporário a partir deste
-repositório e `update --check`) e pega falha que só aparece no binário
+repositório, `update --check` e `serve` numa porta alta servindo a API e o
+painel embutido) e pega falha que só aparece no binário
 compilado, antes da tag. `docs:check` exige que todo command, screen, tool,
 resource, prompt, key e exit code do código apareça em `docs/`.
 Quando o registry de commands mudar, rode `bun run opencli` antes e revise o

@@ -54,7 +54,7 @@ function ServerCard({ server, index }: { server: ServerStatus; index: number }) 
           <div className="flex flex-wrap gap-x-4 text-[12px] text-subtle">
             {server.pid ? <span>PID {server.pid}</span> : null}
             {server.startedAt ? <span>desde {formatRelative(server.startedAt)}</span> : null}
-            <span>{server.managed ? "aberto pelo Specsfy" : "processo externo"}</span>
+            <span>{server.managed ? "aberto pelo Specsfy" : server.state === "external" ? "processo externo" : "não iniciado"}</span>
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-border bg-surface-2/40 px-5 py-3">

@@ -113,14 +113,22 @@ export interface ProjectFile {
   history: PhaseChange[];
 }
 
+/**
+ * Stable codes of the phase conditions. The panel translates them; the
+ * binary keeps its messages in English.
+ */
+export const PHASE_REQUIREMENT_IDS = ["mvp-done", "specs-defined", "mockup-approved", "no-open-suggestions", "interface-tasks-done", "stories-approved", "specs-complete"] as const;
+export type PhaseRequirementId = (typeof PHASE_REQUIREMENT_IDS)[number];
+
 /** One condition to move to the next phase. */
 export interface PhaseRequirement {
+  /** Stable code (`PHASE_REQUIREMENT_IDS`); the panel shows its translation. */
   id: string;
-  /** Human sentence, in the project language. */
+  /** Message of the binary, in English: fallback for an unknown `id`. */
   label: string;
   met: boolean;
-  /** Extra context, such as "2 sugestões abertas". */
-  detail: string | null;
+  /** Count behind the condition (open suggestions, defined specs), when there is one. */
+  count: number | null;
 }
 
 /** `GET /project`. */
@@ -466,9 +474,8 @@ export interface TimesheetEntry extends TimeEntry {
 
 /** One group of the timesheet. */
 export interface TimesheetGroup {
-  /** Day `YYYY-MM-DD`, week `YYYY-Www`, spec id, `spec/task`, agent or role. */
+  /** Day `YYYY-MM-DD`, week `YYYY-Www`, spec id, `spec/task`, agent or role: a code the panel formats. */
   key: string;
-  label: string;
   seconds: number;
   entries: number;
   /** Seconds per agent inside this group. */
@@ -495,9 +502,10 @@ export interface TimeGap {
   entry: TimeEntry;
   suggestion: {
     end: IsoDate;
+    /** Code of the source; the panel explains it in words. */
     source: "git-commit" | "file-mtime" | "next-entry" | "max-hours";
-    /** Human explanation, e.g. "commit a1b2c3 cita T003". */
-    reason: string;
+    /** True when the source pointed past `time.maxEntryHours` and the end was cut to the limit. */
+    capped: boolean;
   };
 }
 
@@ -603,16 +611,19 @@ export interface Feedback {
   createdAt: IsoDate;
   source: "mockup" | "app";
   route: string;
-  variant: string;
-  viewport: Viewport;
+  /** Data variant shown when the suggestion was made; `null` when the CLI recorded it without one. */
+  variant: string | null;
+  /** Frame size; `null` when unknown (suggestion recorded by the CLI). */
+  viewport: Viewport | null;
   kind: FeedbackKind;
   text: string;
+  /** Element picked in the bar; `null` for a suggestion about the whole route. */
   target: {
     component: string | null;
     file: string | null;
-    selector: string;
-    rect: { x: number; y: number; width: number; height: number };
-  };
+    selector: string | null;
+    rect: { x: number; y: number; width: number; height: number } | null;
+  } | null;
   status: FeedbackStatus;
   spec: string | null;
   task: string | null;
@@ -632,7 +643,6 @@ export type FeedbackCreateRequest = Omit<Feedback, "id" | "createdAt" | "status"
 /** `PATCH /feedback/:id` body. */
 export interface FeedbackPatchRequest {
   status?: FeedbackStatus;
-  spec?: string | null;
   task?: string | null;
   resolution?: string | null;
 }
@@ -818,8 +828,12 @@ export interface ReleaseView extends Release {
 /** `GET /releases`. */
 export interface ReleasesView {
   current: string | null;
-  /** SemVer suggestion for the next cut, from the unreleased items. */
-  suggested: { version: string; bump: "major" | "minor" | "patch"; reason: string } | null;
+  /**
+   * SemVer suggestion for the next cut, from the unreleased items. `cause`
+   * and `item` are stable codes the panel translates; `reason` is the
+   * message of the binary in English, a fallback only.
+   */
+  suggested: { version: string; bump: "major" | "minor" | "patch"; reason: string; cause: "breaking" | "removed" | "added" | "patch" | "empty"; item: string | null } | null;
   versionFile: string | null;
   /** `false` when `CHANGELOG.md` and `changelog.json` diverge (`changelog check`). */
   inSync: boolean;
@@ -830,6 +844,8 @@ export interface ReleasesView {
 export interface ReleaseCutRequest {
   version?: string;
   summary?: string;
+  /** Release day `YYYY-MM-DD`; today (UTC) when omitted. */
+  date?: string;
   /** Create the local Git tag `v<version>`. Specsfy never pushes. */
   tag?: boolean;
 }

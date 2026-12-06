@@ -73,7 +73,7 @@ avançar com as stories aprovadas.
 - [x] `init`, `scan` e `scaffold`.
 - [x] Aprovação com hash e reabertura.
 - [x] Gate do Storybook e entrada no `verify`.
-- [ ] Processo do Storybook no `serve`.
+- [x] Processo do Storybook no `serve`.
 - [ ] Rotina de stories nas skills (spec 0036).
 
 ## Tests

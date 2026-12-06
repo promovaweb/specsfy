@@ -78,7 +78,7 @@ Telas, na ordem do menu:
 ## Tests
 
 - [ ] Testes de componente das telas com os dados de exemplo.
-- [ ] Teste de que os tipos do contrato copiados batem com a fonte.
+- [x] Teste de que os tipos do contrato copiados batem com a fonte.
 - [ ] Captura das telas em 390, 820, 1366 e 1920 de largura, claro e escuro.
 
 ## Notes

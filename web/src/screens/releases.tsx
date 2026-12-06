@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Input, Label } from "@/components/ui/input";
-import { CHANGE_TYPE } from "@/lib/labels";
+import { CHANGE_TYPE, releaseReason } from "@/lib/labels";
 import { cn, formatDate, formatDuration, plural } from "@/lib/utils";
 
 function Items({ release }: { release: ReleaseView }) {
@@ -82,7 +82,7 @@ function CutDialog({ view }: { view: ReleasesView }) {
           <div>
             <Label htmlFor="cut-version">Versão</Label>
             <Input id="cut-version" value={version} onChange={(event) => setVersion(event.target.value)} className="font-mono" />
-            {view.suggested ? <p className="mt-1 text-[12px] text-muted">Sugestão: <strong>{view.suggested.version}</strong> ({view.suggested.bump}) · {view.suggested.reason}</p> : null}
+            {view.suggested ? <p className="mt-1 text-[12px] text-muted">Sugestão: <strong>{view.suggested.version}</strong> ({view.suggested.bump}) · {releaseReason(view.suggested)}</p> : null}
           </div>
           <div>
             <Label htmlFor="cut-summary">Resumo (opcional)</Label>
@@ -162,7 +162,7 @@ export default function ReleasesScreen() {
                     <div className="flex flex-wrap items-center gap-3">
                       <h2 className="font-heading text-lg font-extrabold">Não lançado</h2>
                       <Badge tone="accent">{plural(unreleased.items.length, "item", "itens")}</Badge>
-                      {data.suggested ? <span className="text-[13px] text-muted">Próxima sugerida: <strong className="font-mono text-foreground">v{data.suggested.version}</strong> ({data.suggested.bump}) · {data.suggested.reason}</span> : null}
+                      {data.suggested ? <span className="text-[13px] text-muted">Próxima sugerida: <strong className="font-mono text-foreground">v{data.suggested.version}</strong> ({data.suggested.bump}) · {releaseReason(data.suggested)}</span> : null}
                     </div>
                     <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
                       <Items release={unreleased} />

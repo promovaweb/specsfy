@@ -161,10 +161,10 @@ export function TaskRow({ task, specId, comment, feedback, defaultOpen }: { task
                     <div className="flex flex-wrap gap-2 text-[12px] text-muted">
                       <Badge tone="info">{FEEDBACK_KIND[feedback.kind]}</Badge>
                       <span className="font-mono">{feedback.route}</span>
-                      <span>{feedback.viewport.width}px · {feedback.variant}</span>
+                      <span>{[feedback.viewport ? `${feedback.viewport.width}px` : null, feedback.variant].filter(Boolean).join(" · ")}</span>
                     </div>
                     <p className="mt-1.5">{feedback.text}</p>
-                    <p className="mt-1 font-mono text-[11.5px] text-subtle">{feedback.target.component} · {feedback.target.file}</p>
+                    {feedback.target ? <p className="mt-1 font-mono text-[11.5px] text-subtle">{[feedback.target.component, feedback.target.file].filter(Boolean).join(" · ")}</p> : null}
                   </div>
                 </div>
               ) : null}

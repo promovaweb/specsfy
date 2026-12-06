@@ -18,7 +18,7 @@ import { Card } from "@/components/ui/card";
 import { Select } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Segmented } from "@/components/ui/segmented";
-import { PHASE, SPEC_STATE, TIMELINE_TYPE, ZONE } from "@/lib/labels";
+import { PHASE, SPEC_STATE, TIMELINE_TYPE, ZONE, mvpItemsText } from "@/lib/labels";
 import { cn, formatDate, formatDuration, plural } from "@/lib/utils";
 
 const ZONE_STYLE: Record<TimelineZone, { dot: string; text: string; bg: string }> = {
@@ -54,7 +54,7 @@ function HereMarker({ here, vertical }: { here: YouAreHere; vertical?: boolean }
         <div>
           <div className="text-subtle">MVP entregue</div>
           <div className="font-heading text-2xl font-extrabold tabular">{here.mvpPercent}%</div>
-          <div className="text-[12px] text-muted">{here.mvp.delivered} de {here.mvp.total} itens</div>
+          <div className="text-[12px] text-muted">{mvpItemsText(here.mvp)}</div>
         </div>
         <div>
           <div className="text-subtle">Fase</div>
@@ -184,7 +184,7 @@ function EventItem({ event, position }: { event: TimelineEvent; position?: numbe
   return link ? <Link to={link}>{body}</Link> : body;
 }
 
-function ListView({ data, showHere }: { data: Timeline; showHere: boolean }) {
+function ListView({ data, showHere, filtered }: { data: Timeline; showHere: boolean; filtered: boolean }) {
   const zones = TIMELINE_ZONES.map((zone) => ({ zone, events: data.events.filter((event) => event.zone === zone) }));
   return (
     <div className="mx-auto max-w-4xl">
@@ -203,7 +203,7 @@ function ListView({ data, showHere }: { data: Timeline; showHere: boolean }) {
                 <EventItem event={event} position={index + 1} />
               </li>
             ))}
-            {!events.length ? <li className="py-3 text-[13px] text-subtle">Nada com esses filtros.</li> : null}
+            {!events.length ? <li className="py-3 text-[13px] text-subtle">{filtered ? "Nada com esses filtros." : zone === "now" ? "Nenhuma spec ou tarefa em andamento." : zone === "next" ? "Nada planejado pela frente." : "Nada entregue ainda."}</li> : null}
           </ol>
         </section>
       ))}
@@ -249,7 +249,7 @@ export default function TimelineScreen() {
               <LanesView data={data} />
             </div>
           ) : (
-            <ListView data={data} showHere />
+            <ListView data={data} showHere filtered={Object.values(filters).some(Boolean)} />
           )
         }
       </QueryView>

@@ -19,6 +19,7 @@ import { readSpecFile, specNumber, taskViews } from "../domain/v2/spec-file.ts";
 import { readProjectFile } from "../domain/v2/project-file.ts";
 import { collectEntries, targetKey } from "../domain/v2/time.ts";
 import { listComments } from "../domain/v2/comments.ts";
+import { readChangelog } from "../domain/v2/changelog.ts";
 import { folderOf } from "../core/overview.ts";
 import { nowIso } from "../domain/v2/json-file.ts";
 import { WRITABLE_ROOT_FILES, type EventPayloads, type EventType, type ServerEvent, type ServerName, type ServerState, type SpecState } from "./contract.ts";
@@ -110,6 +111,20 @@ export interface Snapshot {
   comments: Map<string, { status: string; replies: number; spec: string | null; file: string | null; reviewTask: string | null }>;
   feedback: Map<string, { status: string; route: string; kind: string }>;
   servers: Map<string, { state: string; port: number | null }>;
+  /** Releases of `.specsfy/changelog.json` by version (`unreleased` for the open block). */
+  releases: Map<string, { version: string | null; status: string; items: number; digest: string }>;
+}
+
+async function releasesSnapshot(root: string): Promise<Snapshot["releases"]> {
+  const out: Snapshot["releases"] = new Map();
+  try {
+    for (const release of (await readChangelog(root)).data.releases) {
+      out.set(release.version ?? "unreleased", { version: release.version, status: release.status, items: release.items.length, digest: String(Bun.hash(JSON.stringify(release))) });
+    }
+  } catch {
+    // Unreadable changelog this round.
+  }
+  return out;
 }
 
 async function specsSnapshot(root: string): Promise<Map<string, SpecSnapshot>> {
@@ -162,7 +177,7 @@ export async function takeSnapshot(root: string, previous?: Snapshot): Promise<S
     // Comments unreadable this round.
   }
   const feedback = new Map((await feedbackItems(root)).map((item) => [item.id, { status: item.status, route: item.route, kind: item.kind }]));
-  return { fingerprint, specs, phase, time, comments, feedback, servers: await serversSnapshot(root) };
+  return { fingerprint, specs, phase, time, comments, feedback, servers: await serversSnapshot(root), releases: await releasesSnapshot(root) };
 }
 
 /** Events produced by the difference between two snapshots, in emission order. */
@@ -199,6 +214,10 @@ export function diffSnapshots(before: Snapshot, after: Snapshot): ServerEvent[] 
     const old = before.feedback.get(id);
     if (!old) push("feedback.created", { id, route: item.route, kind: item.kind as EventPayloads["feedback.created"]["kind"] });
     else if (old.status !== item.status) push("feedback.changed", { id, status: item.status as EventPayloads["feedback.changed"]["status"] });
+  }
+  for (const [key, release] of after.releases) {
+    const old = before.releases?.get(key);
+    if (!old || old.digest !== release.digest) push("release.changed", { version: release.version, status: release.status as EventPayloads["release.changed"]["status"] });
   }
   for (const [name, server] of after.servers) {
     const old = before.servers.get(name);

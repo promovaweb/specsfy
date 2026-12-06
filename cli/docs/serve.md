@@ -14,7 +14,7 @@ da tailnet.
 
 | Command | Função |
 | --- | --- |
-| `specsfy serve` | Sobe o painel, a API e os eventos em primeiro plano; sobe também o mockup e o Storybook quando o `servers.json` define um `command` para eles. Ctrl+C encerra o painel e o que ele abriu. |
+| `specsfy serve` | Sobe o painel, a API e os eventos em primeiro plano; sobe também o mockup (quando existe `mockup/routes.json`) e o Storybook (quando existe `.storybook/`), ou os que têm `command` no `servers.json`. Ctrl+C encerra o painel e o que ele abriu. |
 | `specsfy serve status` | Lista cada servidor com porta, PID, estado e endereço (mesma definição de `servers list`). |
 | `specsfy serve stop [<name>]` | Encerra um servidor aberto pelo Specsfy, ou todos sem nome (mesma definição de `servers stop`). |
 | `specsfy servers list` | Lista os servidores `panel`, `mockup`, `storybook` e `app`. |
@@ -94,9 +94,17 @@ O `serve` em primeiro plano não é tool: um agente sobe o painel com
 ```
 
 - `command` é um comando de shell. `{port}` e `{host}` são trocados pelos
-  valores em uso, e o processo recebe `PORT`, `HOST` e `SPECSFY_SERVER`.
-- Sem `command`, o `app` usa `php artisan serve --host={host} --port={port}`
-  quando o projeto tem `artisan`. Mockup e Storybook sem `command` não sobem.
+  valores em uso, e o processo recebe `PORT`, `HOST`, `SPECSFY_SERVER` e
+  `SPECSFY_BIN` (o caminho do binário compilado, para a barra do mockup
+  gravar sugestões pelo mesmo executável).
+- Sem `command`, cada servidor usa o comando padrão quando está ativo:
+  o mockup roda `npx vite --config .specsfy/run/mockup/vite.config.ts --port {port} --strictPort`
+  quando existe `mockup/routes.json`, e o kit de `.specsfy/run/mockup/` é
+  regravado antes de cada partida, para acompanhar a versão do binário; o
+  Storybook roda `npx storybook dev -p {port} --no-open --ci` quando existe
+  `.storybook/`; o `app` usa `php artisan serve --host={host} --port={port}`
+  quando o projeto tem `artisan`. Sem comando e sem os arquivos, mockup e
+  Storybook não sobem.
 - `app.url` aponta uma aplicação servida fora do Specsfy; ela aparece com o
   estado `external`.
 
@@ -146,13 +154,28 @@ atendida), `server_unavailable` (503) e `internal` (500). Os tipos ficam em
 | `GET /comments?spec=&file=&status=` | Comentários; `status=detached` filtra os soltos (spec 0039). |
 | `POST /comments`, `POST /comments/:id/replies`, `PATCH /comments/:id` | Cria, responde e muda estado, texto ou resolução. |
 | `GET /servers`, `POST /servers/:name/start`, `POST /servers/:name/stop` | Servidores; o painel não se encerra pela própria API. |
+| `GET /changelog` | `.specsfy/changelog.json` (spec 0040); vazio quando o arquivo não existe. |
+| `GET /releases` | Versões, a última lançada, a versão sugerida e se o `CHANGELOG.md` está em sincronia. |
+| `GET /releases/:version` | Uma versão, ou `unreleased`, com itens por tipo, specs e tempo. |
+| `POST /releases/cut` | Fecha a versão (`version`, `summary`, `date`, `tag`), com a regra de `release cut`; nunca faz push. |
+| `GET /timeline?zone=&milestone=&release=&spec=&type=` | Linha do tempo com o bloco "você está aqui", os eventos de Feito, Agora e Pela frente e as faixas por milestone e versão (spec 0041). |
+| `GET /trace` | Cadeia MVP → backlog → spec → tarefas → versão e os elos soltos. |
+| `GET /feedback?status=&route=&spec=` | Sugestões do mockup (spec 0033). |
+| `POST /feedback`, `PATCH /feedback/:id` | Cria a sugestão (com a tarefa `R`) e muda estado, tarefa ou resolução. |
+| `GET /mockup/routes` | Rotas de `mockup/routes.json`; vazio quando o mockup não existe. |
+| `GET /storybook` | Componentes, stories, estado da aprovação e totais (spec 0034). |
+| `POST /storybook/approve` | Aprova um componente (`file`, `by`); com `revoke: true`, remove a aprovação. |
 | `GET /events` | Server-Sent Events. |
 
-Rotas do contrato que dependem de módulos de outras specs respondem `501`
-com `error.code: "not_implemented"` e o número da spec, até serem ligadas:
-`/feedback` e `/mockup/routes` (0033), `/storybook` (0034), `/changelog` e
-`/releases` (0040), `/timeline` e `/trace` (0041), `/findings` e `/hermes`
-(0042).
+As rotas de `/findings` e `/hermes` (spec 0042) respondem `501` com
+`error.code: "not_implemented"` e o número da spec, até serem ligadas.
+
+Textos para pessoas não saem da API: os requisitos de fase vão com o código
+estável em `id` (e a contagem em `count`), as lacunas de tempo com
+`suggestion.source` e `suggestion.capped`, e os grupos da folha de ponto só
+com `key`. O painel traduz esses códigos para o português; `label` dos
+requisitos é a mensagem do binário em inglês, usada só para um código que o
+painel ainda não conhece.
 
 ### Regra de caminho e `etag`
 
@@ -182,6 +205,7 @@ MCP ou num editor gera o mesmo evento.
 | `comment.created`, `comment.changed` | Comentário novo, troca de estado ou resposta. |
 | `feedback.created`, `feedback.changed` | Sugestão nova do mockup ou troca de estado (`feedback.json`). |
 | `servers.changed` | Estado ou porta de um servidor mudou em `.specsfy/run/servers.json`. |
+| `release.changed` | O bloco aberto ou uma versão de `.specsfy/changelog.json` mudou (item novo, corte, alvo). |
 
 Sem `fs.watch` disponível, o vigia compara a fotografia a cada segundo e
 emite os eventos tipados, sem `files.changed`.
@@ -194,11 +218,21 @@ Vite do painel), de `web/dist/` do checkout ou da pasta em
 deles, a raiz responde uma página simples dizendo que o painel não foi
 compilado, e a API segue disponível.
 
-O `web.gen.ts` é gerado pelo passo de embutir o painel (`scripts/embed-web.ts`)
-e exporta:
+O `web.gen.ts` é gerado por `bun run embed:web` (`scripts/embed-web.ts`),
+que roda `bun install` e `bun run build` em `web/` e grava cada arquivo de
+`web/dist` em base64. O módulo é versionado no Git, como o
+`src/engine/skills.gen.ts`: o CLI compila e testa sem precisar compilar o
+painel, e o `bun build --compile` o embute porque o `static.ts` o importa de
+forma estática. O módulo guarda em `WEB_SOURCE_DIGEST` o digest das fontes
+do painel (`index.html`, `public/`, `src/` sem os testes, `package.json`,
+`bun.lock` e as configurações do Vite e do TypeScript); o
+`bun run embed:web:check`, parte do `validate`, recalcula esse digest sem
+compilar e falha quando o painel mudou e o módulo não foi regerado. Ele
+exporta:
 
 ```ts
-export const WEB_FILES: Record<string, { type: string; base64: string }> = {
+export const WEB_SOURCE_DIGEST = "…";
+export const WEB_FILES: Readonly<Record<string, { type: string; base64: string }>> = {
   "index.html": { type: "text/html; charset=utf-8", base64: "..." },
 };
 ```

@@ -21,18 +21,20 @@ que ele deixou e para a publicação feita sem o script.
    bun run validate
    ```
 
-   O encadeamento cobre `embed:check`, `launcher:check`, `typecheck`,
+   O encadeamento cobre `embed:check`, `embed:web:check`, `launcher:check`, `typecheck`,
    `bun test`, `skills:check`, `opencli:check`, `showcase:check`,
    `docs:check`, `build` e `smoke`. O `smoke` roda o binário compilado
    `dist/specsfy` sem rede (`--version`,
    `--skill tui`, `mcp --list`, `doctor --json`, `install` num projeto
-   temporário a partir do próprio repositório e `update --check`) e pega
+   temporário a partir do próprio repositório, `update --check` e `serve`
+   numa porta alta respondendo `/api/v1/project` e o painel embutido) e pega
    falha que só aparece no binário compilado, antes da tag. Se a TUI mudou
    desde a última release, rode `bun run showcase -- --all` para que os
    prints de `docs/user/assets/showcase/` mostrem a versão nova. Para rodar o
    `smoke` sozinho, use `bun run build` e depois `bun run smoke`.
-5. Confira que `src/engine/skills.gen.ts` está atualizado. Depois de mudar
-   `../skills/`, rode `bun run embed`.
+5. Confira que `src/engine/skills.gen.ts` e `src/server/web.gen.ts` estão
+   atualizados. Depois de mudar `../skills/`, rode `bun run embed`; depois
+   de mudar o painel em `../web/`, rode `bun run embed:web`.
 6. Revise o diff e o `git status --short`. Mudanças que já existiam ficam
    preservadas.
 

@@ -147,6 +147,27 @@ grava apenas quando uma option pede.
 | `comments_add` | Cria um comentário com âncora; na spec, cria também a tarefa de revisão `R`. | altera |
 | `comments_reply` | Responde a um comentário. | altera |
 | `comments_set` | Muda estado, texto ou resolução; a tarefa de revisão acompanha. | altera |
+| `servers_status` | Servidores do projeto (`panel`, `mockup`, `storybook`, `app`) com porta, PID, estado e endereços (spec 0030). | só lê |
+| `servers_start` | Sobe um servidor pelo nome em segundo plano; `panel` sobe o painel e a API. Sem porta livre ou sem comando, devolve `isError` com `SERVER_UNAVAILABLE`. | executa processos |
+| `servers_stop` | Encerra um servidor aberto pelo Specsfy, ou todos; processo alheio na porta fica intocado. | executa processos |
+| `changelog_show` | Bloco aberto, versões planejadas e lançadas de `.specsfy/changelog.json` (spec 0040). | só lê |
+| `changelog_add` | Acrescenta um item ao bloco aberto e regrava o `CHANGELOG.md`. | altera |
+| `changelog_check` | Divergência entre `.specsfy/changelog.json` e `CHANGELOG.md`; `isError` quando há. | só lê |
+| `release_plan` | Itens não lançados, specs e milestones envolvidas e a versão SemVer sugerida. | só lê |
+| `release_cut` | Fecha a versão: move os itens, grava o arquivo de versão e registra `release` nas specs; `tag` cria a tag local. Nunca faz push. | altera |
+| `release_list` | Versões com data, itens, specs, milestones e tempo gasto nas specs. | só lê |
+| `timeline` | Linha do tempo em `done`, `now` e `next`, com MVP, milestones, specs, tarefas e versões ligadas (spec 0041). | só lê |
+| `trace_map` | Cadeia MVP → backlog → spec → tarefas → versão e os elos soltos; `isError` com `check: true` e elo solto. | só lê |
+| `mockup_routes` | Rotas de `mockup/routes.json` com página, dados, variações, spec e ações (spec 0033). | só lê |
+| `mockup_check` | Valida `mockup/routes.json`. | só lê |
+| `mockup_approve` | Registra a aprovação do mockup; recusa com sugestão aberta, tarefa de interface aberta ou componente sem aprovação. | altera |
+| `gate_mockup` | Rota, dados e variações `default`, `empty` e `error` de cada tela da spec. | só lê |
+| `feedback_list` | Sugestões do mockup, por spec, estado ou rota. | só lê |
+| `feedback_set` | Muda o estado de uma sugestão; a tarefa de revisão `R` acompanha. | altera |
+| `storybook_scan` | Componentes, stories, stories faltando e estado da aprovação (spec 0034). | só lê |
+| `storybook_scaffold` | Cria a story inicial ao lado do componente. | altera |
+| `storybook_approve` | Aprova um componente com o hash atual do componente e da story. | altera |
+| `gate_storybook` | Story, stories mínimas e aprovação válida de cada componente da spec. | só lê |
 
 As tools `framework_install`, `framework_update`, `skills_list`,
 `skills_detect`, `skills_install`, `skills_remove` e `update_check` pertencem
@@ -161,6 +182,8 @@ no Claude Code, no Codex, no Antigravity CLI e no OpenCode; passe `agent`
 quando o processo pai não identificar o agente. Os gates `gate_spec`,
 `gate_tasks` e `gate_evidence` e a tool `delivery_render` devolvem as regras
 nativas da v2 em `policy`, quando alguma se aplica.
+
+As tools do servidor local (`servers_*`), das versões (`changelog_*`, `release_*`, `timeline`, `trace_map`), do mockup (`mockup_*`, `feedback_*`, `gate_mockup`) e do Storybook (`storybook_*`, `gate_storybook`) também nascem das definições dos commands e devolvem o mesmo `data` do `--json`. O `serve` em primeiro plano não é tool: um agente sobe o painel com `servers_start` e o nome `panel`. Ficam só no CLI `changelog remove`, `changelog import`, `changelog build`, `release show`, `release target`, `mockup init`, `feedback show`, `feedback add`, `storybook init`, `storybook revoke`, `servers restart` e `servers logs`. Os conceitos estão em [serve.md](serve.md), [releases.md](releases.md) e [mockup.md](mockup.md).
 
 `specialists_suggest` recebe `spec` (número, slug, nome da pasta ou caminho)
 e `project` opcional. Retorna os dados de `specialists suggest --json`. Só

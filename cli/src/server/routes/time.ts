@@ -49,7 +49,7 @@ export const timeRoutes: Route[] = [
         timezone: data.timezone,
         group: data.group as Timesheet["group"],
         totals: { seconds: data.totals.seconds, entries: data.totals.entries, byAgent: data.totals.agents, byRole },
-        groups: data.groups.map((group) => ({ key: group.key, label: group.key, seconds: group.seconds, entries: group.entries, byAgent: group.agents })),
+        groups: data.groups.map((group) => ({ key: group.key, seconds: group.seconds, entries: group.entries, byAgent: group.agents })),
         entries: data.entries.map((entry) => entryOf(entry as unknown as Described, entry.seconds, entry.overlap)),
         open: data.open.map((entry) => entryOf(entry as unknown as Described)),
       };
@@ -62,13 +62,8 @@ export const timeRoutes: Route[] = [
       const entry = gap.entry as unknown as Described;
       const { spec, task, stage, scope } = located(entry);
       const { seconds: _s, overlap: _o, spec: _a, task: _b, stage: _c, scope: _d, ...time } = entryOf(entry);
-      const reasons: Record<string, string> = {
-        "git-commit": "next commit that touches the spec or cites the task",
-        "file-mtime": "last change of the touched files",
-        "next-entry": "start of the next entry of the same agent",
-        "max-hours": "limit of time.maxEntryHours",
-      };
-      return { spec, task, stage, scope, entry: time, suggestion: { end: gap.suggestion.end, source: gap.suggestion.basis, reason: reasons[gap.suggestion.basis] + (gap.suggestion.capped ? " (capped)" : "") } };
+      // The source and the cap go as codes; the panel explains them in Portuguese.
+      return { spec, task, stage, scope, entry: time, suggestion: { end: gap.suggestion.end, source: gap.suggestion.basis, capped: Boolean(gap.suggestion.capped) } };
     }),
   },
   {

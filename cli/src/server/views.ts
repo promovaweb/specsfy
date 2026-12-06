@@ -260,7 +260,7 @@ export async function projectSummary(root: string): Promise<ProjectSummary> {
     flow: project.flow,
     phase: project.phase,
     nextPhase: project.next.phase,
-    requirements: project.next.conditions.map((condition) => ({ id: condition.id, label: condition.message, met: condition.ok, detail: null })),
+    requirements: project.next.conditions.map((condition) => ({ id: condition.id, label: condition.message, met: condition.ok, count: condition.count ?? null })),
     progress: { specs: list.totals.byState, tasks: totals(summary.task_status), percent: summary.percent },
     active,
     time: { todaySeconds, weekSeconds },

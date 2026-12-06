@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Segmented } from "@/components/ui/segmented";
-import { ROLE, agentColor, agentLabel } from "@/lib/labels";
+import { ROLE, agentColor, agentLabel, gapReason, timesheetGroupLabel } from "@/lib/labels";
 import { cn, formatDateTime, formatDayMonth, formatDuration, formatHours, formatWeekday, plural } from "@/lib/utils";
 
 const RANGES = { "7": 7, "14": 14, "30": 30 } as const;
@@ -130,7 +130,7 @@ function GapRow({ gap }: { gap: TimeGap }) {
             <AgentChip agent={gap.entry.agent} model={gap.entry.model} />
           </div>
           <div className="mt-1.5 text-[13px] text-muted">Início {formatDateTime(gap.entry.start)} · sugestão de fim <strong className="text-foreground">{formatDateTime(gap.suggestion.end)}</strong></div>
-          <div className="mt-1 flex items-center gap-1.5 text-[12px] text-subtle"><SourceIcon className="size-3.5" />{gap.suggestion.reason}</div>
+          <div className="mt-1 flex items-center gap-1.5 text-[12px] text-subtle"><SourceIcon className="size-3.5" />{gapReason(gap.suggestion)}</div>
         </div>
         {adjusting ? (
           <form className="flex flex-wrap items-center gap-2" onSubmit={(event) => { event.preventDefault(); fix.mutate({ end: new Date(Date.parse(`${value}:00Z`) - TZ_OFFSET_HOURS * 3600_000).toISOString(), source: "manual" }); }}>
@@ -226,7 +226,7 @@ export default function TimesheetScreen() {
                   <tbody className="divide-y divide-border">
                     {(grouped.data?.groups ?? []).map((row) => (
                       <tr key={row.key} className="hover:bg-surface-2/50">
-                        <td className="px-5 py-2.5 font-medium">{group === "agent" ? agentLabel(row.label) : group === "role" ? ROLE[row.label as keyof typeof ROLE]?.label ?? row.label : row.label}</td>
+                        <td className="px-5 py-2.5 font-medium">{timesheetGroupLabel(group, row.key)}</td>
                         <td className="px-3 py-2.5">
                           <div className="flex h-2 w-40 overflow-hidden rounded-full bg-surface-3">
                             {Object.entries(row.byAgent).map(([agent, seconds]) => <span key={agent} title={`${agentLabel(agent)}: ${formatDuration(seconds)}`} style={{ width: `${(seconds / row.seconds) * 100}%`, background: agentColor(agent) }} />)}

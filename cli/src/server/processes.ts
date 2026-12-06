@@ -22,6 +22,7 @@ import { AppError, error } from "../app/errors.ts";
 import { ExitCode } from "../app/exit-codes.ts";
 import { getPath, readSettings } from "../config/settings.ts";
 import { readJsonFile, writeJsonFile, nowIso } from "../domain/v2/json-file.ts";
+import { mockupServerCommand, storybookServerCommand, writeMockupKit } from "../domain/v2/mockup.ts";
 import { SERVER_NAMES, type ServerName, type ServerState, type ServerStatus, type ServersView } from "./contract.ts";
 import { findFreePort, isPortFree, serverUrls } from "./ports.ts";
 
@@ -159,10 +160,27 @@ export function isAlive(pid: number | null | undefined): boolean {
   }
 }
 
-/** Default command of a server when `servers.json` has none: `php artisan serve` for a Laravel app. */
+/**
+ * Default command of a server when `servers.json` has none: the Vite of the
+ * mockup kit when `mockup/routes.json` exists, `storybook dev` when
+ * `.storybook/` exists (both from `domain/v2/mockup.ts`) and
+ * `php artisan serve` for a Laravel app.
+ */
 export function defaultCommand(root: string, name: ServerName): string | null {
+  if (name === "mockup" && existsSync(join(root, "mockup", "routes.json"))) return mockupServerCommand("{port}").join(" ");
+  if (name === "storybook" && existsSync(join(root, ".storybook"))) return storybookServerCommand("{port}").join(" ");
   if (name === "app" && existsSync(join(root, "artisan"))) return "php artisan serve --host={host} --port={port}";
   return null;
+}
+
+/**
+ * Path of this executable for `SPECSFY_BIN` (the mockup bar spawns it
+ * without a shell, so it must be one file): the compiled binary, or `null`
+ * when running from the sources, where the kit falls back to `specsfy`.
+ */
+export function selfCommand(): string | null {
+  const fromSources = Boolean(process.argv[1] && /\.(ts|js|mjs)$/u.test(process.argv[1]));
+  return fromSources ? null : process.execPath;
 }
 
 /** Command that starts the panel in the background: this same binary with `serve --only panel`. */
@@ -256,17 +274,20 @@ export async function startServer(root: string, nameValue: unknown, options: Sta
     if (!template) {
       throw new AppError(ExitCode.SERVER_UNAVAILABLE, `The ${name} server has no command. Set servers.${name}.command in .specsfy/servers.json.`, { name, file: ".specsfy/servers.json" });
     }
+    // The mockup kit follows the binary version: rewrite it before every start.
+    if (name === "mockup" && existsSync(join(root, "mockup", "routes.json"))) await writeMockupKit(root);
     label = substitute(template, port, host);
     argv = process.platform === "win32" ? ["cmd", "/c", label] : ["sh", "-c", label];
   }
   const log = logPath(root, name);
   mkdirSync(join(root, ".specsfy", "run", "logs"), { recursive: true });
   const fd = openSync(log, "a");
+  const bin = process.env.SPECSFY_BIN || selfCommand();
   const child = spawn(argv[0]!, argv.slice(1), {
     cwd: root,
     detached: true,
     stdio: ["ignore", fd, fd],
-    env: { ...process.env, PORT: String(port), HOST: host, SPECSFY_SERVER: name },
+    env: { ...process.env, PORT: String(port), HOST: host, SPECSFY_SERVER: name, ...(bin ? { SPECSFY_BIN: bin } : {}) },
   });
   closeSync(fd);
   let exited = false;
@@ -342,7 +363,7 @@ export async function serverLogs(root: string, nameValue: unknown, lines = 50): 
   return { name, path: `.specsfy/run/logs/${name}.log`, lines: all.slice(Math.max(0, all.length - Math.max(1, lines))) };
 }
 
-/** Servers `serve` starts besides the panel: mockup and Storybook, when the project configures a command for them. */
+/** Servers `serve` starts besides the panel: mockup and Storybook, when they are active (`mockup/routes.json`, `.storybook/`) or `servers.json` gives a command. */
 export async function autoStartNames(root: string): Promise<ServerName[]> {
   const file = (await readServersFile(root)).data;
   return (["mockup", "storybook"] as const).filter((name) => Boolean(preference(file, name).command ?? defaultCommand(root, name)));

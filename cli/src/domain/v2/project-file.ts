@@ -122,6 +122,8 @@ export interface PhaseCondition {
   id: string;
   ok: boolean;
   message: string;
+  /** Number behind the condition (defined specs, open suggestions, open specs), when there is one. */
+  count?: number;
 }
 
 /** Phase after `phase` in the `mockup-first` order, or `null` at the end. */
@@ -142,7 +144,7 @@ export async function phaseConditions(root: string, file: ProjectFile, from: Pha
     case "specification": {
       const specs = await scanSpecs(root);
       const defined = specs.filter((spec) => spec.definition_gate.toLowerCase() === "passed").length;
-      return [{ id: "specs-defined", ok: defined > 0, message: defined ? `${defined} spec(s) with the Definition Gate passed.` : "No spec has the Definition Gate passed yet." }];
+      return [{ id: "specs-defined", ok: defined > 0, count: defined, message: defined ? `${defined} spec(s) with the Definition Gate passed.` : "No spec has the Definition Gate passed yet." }];
     }
     case "mockup": {
       const open = await openFeedback(root);
@@ -153,13 +155,14 @@ export async function phaseConditions(root: string, file: ProjectFile, from: Pha
       }, {
         id: "no-open-suggestions",
         ok: open.length === 0,
+        count: open.length,
         message: open.length ? `${open.length} mockup suggestion(s) open or planned: ${open.map((item) => item.id).join(", ")}.` : "No mockup suggestion open or planned.",
       }];
     }
     case "backend": {
       const specs = await scanSpecs(root);
       const open = specs.filter((spec) => spec.status.toLowerCase() !== "complete").map((spec) => spec.slug);
-      return [{ id: "specs-complete", ok: specs.length > 0 && open.length === 0, message: !specs.length ? "The project has no spec." : open.length ? `Specs not complete: ${open.join(", ")}.` : "Every spec is complete." }];
+      return [{ id: "specs-complete", ok: specs.length > 0 && open.length === 0, count: open.length, message: !specs.length ? "The project has no spec." : open.length ? `Specs not complete: ${open.join(", ")}.` : "Every spec is complete." }];
     }
     default:
       return [];

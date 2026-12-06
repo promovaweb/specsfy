@@ -101,9 +101,9 @@ que entraram nela.
 
 - [x] `changelog.json`, renderização, importação e conferência.
 - [x] Sugestão de versão, corte, arquivo de versão e tag local.
-- [ ] Commands, tools, rotas e evento.
+- [x] Commands, tools, rotas e evento.
 - [ ] Skill `specsfy-changelog` e chamada no fim da entrega.
-- [ ] Tela Versões no painel.
+- [x] Tela Versões no painel.
 
 ## Tests
 

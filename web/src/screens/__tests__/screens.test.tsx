@@ -19,6 +19,8 @@ describe("Visão geral", () => {
     expect(await screen.findByText(/você está aqui/i)).toBeInTheDocument();
     expect(screen.getByText("Comentários abertos")).toBeInTheDocument();
     expect(await screen.findByText("Em desenvolvimento agora")).toBeInTheDocument();
+    expect(await screen.findByText("Nenhuma sugestão aberta ou planejada")).toBeInTheDocument();
+    expect(screen.queryByText(/mockup suggestion open or planned/)).not.toBeInTheDocument();
   });
 });
 
@@ -118,6 +120,7 @@ describe("Folha de ponto", () => {
     expect(await screen.findAllByRole("button", { name: /Aceitar/ })).toHaveLength(2);
     expect(screen.getAllByRole("button", { name: /Ajustar/ })).toHaveLength(2);
     expect(screen.getByRole("table", { name: /Mapa de calor/ })).toBeInTheDocument();
+    expect(screen.getByText("Próximo commit que toca a spec ou cita a tarefa")).toBeInTheDocument();
   });
 });
 

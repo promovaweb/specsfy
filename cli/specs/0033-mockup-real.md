@@ -146,7 +146,7 @@ O arquivo é `{ "schema": "specsfy.feedback/1", "items": [] }`; cada item:
 - [x] `mockup init`, `routes.json` e validação (`mockup check`).
 - [x] Servidor do mockup com o protocolo do Inertia e os dados com Faker.
 - [x] Plugin de origem do elemento e barra flutuante.
-- [ ] Sugestões: arquivo, API, commands, tools e eventos.
+- [x] Sugestões: arquivo, API, commands, tools e eventos.
 - [ ] Skill de revisão das sugestões e gate do mockup.
 - [x] Aprovação do mockup com as condições.
 
@@ -154,7 +154,7 @@ O arquivo é `{ "schema": "specsfy.feedback/1", "items": [] }`; cada item:
 
 - [x] Visita, navegação e envio de formulário respondidos pelo middleware.
 - [x] Mesma semente gera os mesmos dados.
-- [ ] Sugestão criada pela API aparece no arquivo e no evento.
+- [x] Sugestão criada pela API aparece no arquivo e no evento.
 - [x] `mockup approve` recusado com sugestão aberta.
 - [ ] Projeto de exemplo (`example/`) com três rotas no mockup.
 

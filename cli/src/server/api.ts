@@ -7,8 +7,10 @@ import { agentsRoutes } from "./routes/agents.ts";
 import { commentsRoutes } from "./routes/comments.ts";
 import { filesRoutes } from "./routes/files.ts";
 import { listsRoutes } from "./routes/lists.ts";
+import { mockupRoutes } from "./routes/mockup.ts";
 import { pendingRoutes } from "./routes/pending.ts";
 import { projectRoutes } from "./routes/project.ts";
+import { releasesRoutes } from "./routes/releases.ts";
 import { serversRoutes } from "./routes/servers.ts";
 import { specsRoutes } from "./routes/specs.ts";
 import { timeRoutes } from "./routes/time.ts";
@@ -26,6 +28,8 @@ export const apiRoutes: readonly Route[] = [
   ...agentsRoutes,
   ...commentsRoutes,
   ...serversRoutes,
+  ...releasesRoutes,
+  ...mockupRoutes,
   eventsRoute,
   ...pendingRoutes,
 ];

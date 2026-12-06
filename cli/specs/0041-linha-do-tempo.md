@@ -80,7 +80,7 @@ tarefas e versões ligados entre si.
 - [x] `history` no `spec.json` e aproximação pelo Git para spec antiga.
 - [x] Numeração `MVP-NNN` e vínculos no backlog, na spec e no changelog.
 - [x] Cálculo da linha do tempo e do mapa de vínculos.
-- [ ] Commands, tools e rotas.
+- [x] Commands, tools e rotas.
 - [ ] Telas Linha do tempo e Versões no painel; resumo na TUI.
 
 ## Tests

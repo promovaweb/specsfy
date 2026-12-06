@@ -33,7 +33,7 @@ src/
     project-testing.ts    runner da suíte do projeto
     milestones.ts         milestones e índice de specs.md
     clickupfy.ts          ponte com o ClickUpfy
-    v2/                   dados da v2: project.json, spec.json, tempo, agentes e comentários
+    v2/                   dados da v2: project.json, spec.json, tempo, agentes, comentários, versões, mockup e Storybook
       json-file.ts        leitura e gravação atômica dos JSON com schema versionado
       project-file.ts     fluxo, fases e regra da fase mockup (spec 0026)
       spec-file.ts        spec.json: status, flag, revisões e reparo (spec 0027)
@@ -42,6 +42,15 @@ src/
       agents-file.ts      agents.json, detecção do agente e resolução (spec 0029)
       comments.ts         comentários, âncoras, tarefas R e sugestões do mockup (spec 0039)
       policies.ts         regras da v2 somadas aos gates
+      changelog.ts        changelog.json, SemVer e o CHANGELOG.md gerado entre marcadores (spec 0040)
+      releases.ts         sugestão de versão, plan, list, show, corte, arquivo de versão e tag local (spec 0040)
+      mvp-items.ts        itens MVP-NNN do MVP.md e vínculo do backlog (spec 0041)
+      trace-map.ts        leitura única das fontes, mapa de vínculos e elos soltos (spec 0041)
+      timeline.ts         linha do tempo em done, now e next e o resumo "você está aqui" (spec 0041)
+      mockup.ts           mockup/routes.json, kit do servidor, gate, aprovação e comandos do supervisor (spec 0033)
+      feedback.ts         sugestões do mockup em feedback.json, com a tarefa R (spec 0033)
+      storybook.ts        varredura, stories mínimas, hash e aprovação dos componentes (spec 0034)
+      mockup-kit/         modelos .tpl do servidor do mockup, da barra e do Storybook, importados como texto
   engine/
     script-command.ts     ScriptCommandDef, toCommand e registerScriptTools
     runner.ts             materializa skills/ e executa os scripts .mjs
@@ -62,6 +71,21 @@ src/
     tools/                uma função de registro por grupo de tools
     resources/            resources e templates
     prompts.ts            prompts
+  server/                 specsfy serve (spec 0030): painel, API /api/v1 e eventos
+    index.ts              startPanelServer (Bun.serve) e runServe, o serve em primeiro plano
+    contract.ts           cópia fiel de ../web/src/api/contract.ts: rotas, eventos e tipos
+    router.ts             roteador de /api/v1 com :param, 404 e 405
+    http.ts               envelopes { ok, data } e { ok: false, error } e mapa exit code → erro HTTP
+    api.ts                tabela de rotas (reais antes, pendentes no fim)
+    routes/               um arquivo por grupo de rotas; pending.ts responde 501 (spec 0042)
+    views.ts              projeção domínio → contrato das rotas da spec 0030
+    projections.ts        projeção domínio → contrato de versões, linha do tempo, trace, mockup e Storybook
+    files.ts              regra de caminho, etag e gravação com conflito
+    events.ts             vigia do disco, fotografia do projeto e eventos SSE
+    ports.ts              porta livre, IP da rede e tailnet
+    processes.ts          supervisor de painel, mockup, Storybook e app (.specsfy/servers.json)
+    static.ts             painel: proxy de desenvolvimento, web/dist ou o módulo embutido
+    web.gen.ts            painel compilado de ../web/dist em base64 (gerado, versionado)
   tui/
     index.ts              montagem: header, tabs, content, status bar
     theme.ts              paletas terminal, night e day
@@ -73,6 +97,7 @@ src/
 docs/                     documentação do binário; entra no --skill
 scripts/
   embed-skills.ts         gera src/engine/skills.gen.ts a partir de ../skills/
+  embed-web.ts            compila ../web/ e gera src/server/web.gen.ts
   check-docs.ts           confere a cobertura de commands, screens, tools e keys
   build.ts                compila o executável com bun build --compile
 template/                 stubs de command, screen, tool e banco SQLite opcional
@@ -153,6 +178,32 @@ campo `augment` de `ScriptCommandDef`: a função roda depois do script e
 grava o resultado em `data.policy`; quando reprova, o exit code vira
 `GATE_FAILED`.
 
+## Servidor local e painel
+
+`src/server/` é a camada do `specsfy serve` (spec 0030). Ela importa de
+`app/`, `config/`, `core/` e `domain/`, como `cli/` e `mcp/`, e nenhuma
+outra camada importa dela, salvo o command `serve` e as tools `servers_*`.
+As rotas não guardam regra de negócio: cada uma chama a mesma função do
+domínio usada pelo command e pela tool, e `views.ts` e `projections.ts`
+só renomeiam e somam campos para o formato de `contract.ts`. O contrato é
+escrito em `../web/src/api/contract.ts` e copiado sem edição; um teste
+compara as duas cópias.
+
+As rotas não emitem eventos. O vigia de `events.ts` observa `specs/`,
+`.specsfy/`, `docs/` e os Markdown da raiz, compara uma fotografia do
+projeto antes e depois de cada mudança e emite os eventos tipados
+(`spec.changed`, `task.status`, `comment.*`, `feedback.*`,
+`release.changed`, `servers.changed` e os demais). Assim uma mudança feita
+pelo painel, pelo CLI, pelo MCP ou num editor chega igual ao painel.
+
+O painel compilado entra no binário por `web.gen.ts`, gerado por
+`bun run embed:web` e importado de forma estática pelo `static.ts`; o
+`embed:web:check` do `validate` confere o digest das fontes de `../web`.
+O supervisor de `processes.ts` sobe o mockup e o Storybook com os comandos
+de `domain/v2/mockup.ts` quando `mockup/routes.json` e `.storybook/`
+existem, regrava o kit do mockup antes de subir e passa `SPECSFY_BIN` no
+ambiente.
+
 ## Fluxo de execução
 
 1. `main.ts` lê `argv`. Sem argumentos e com TTY, chama `runCli(["tui"])`.
@@ -180,6 +231,8 @@ transporte ou o renderer fechar.
 - `engine/` importa de `core/` e usa os tipos de `cli/registry.ts` e
   `mcp/server.ts` para gerar command e tool da mesma definição.
 - `skill/` importa de `cli/registry.ts` para gerar a referência.
+- `server/` importa de `app/`, `config/`, `core/` e `domain/`; só o command
+  `serve` e as tools `servers_*` importam de `server/`.
 
 ## Idioma do código
 
@@ -194,4 +247,4 @@ português do Brasil com os termos técnicos em inglês.
 com `bun build --compile`. `bun run build:all` gera linux-x64, linux-arm64,
 darwin-x64, darwin-arm64 e windows-x64. O OpenTUI embute a biblioteca nativa
 no executável; o `docs/` entra como texto; o `package.json` entra como JSON;
-`skills.gen.ts` carrega a árvore de skills.
+`skills.gen.ts` carrega a árvore de skills; `web.gen.ts` carrega o painel web.

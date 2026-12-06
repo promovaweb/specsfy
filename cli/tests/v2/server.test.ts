@@ -80,9 +80,9 @@ describe("serve: read routes", () => {
 
   test("unknown route is not_found; pending route answers 501 with its spec", async () => {
     expect((await call("GET", "/nothing")).status).toBe(404);
-    const pending = await call("GET", "/timeline");
+    const pending = await call("GET", "/findings");
     expect(pending.status).toBe(501);
-    expect(pending.json).toMatchObject({ ok: false, error: { code: "not_implemented" }, spec: "0041" });
+    expect(pending.json).toMatchObject({ ok: false, error: { code: "not_implemented" }, spec: "0042" });
   });
 
   test("the root answers the page of a panel not built", async () => {

@@ -455,7 +455,7 @@ export function createMockServer(options: MockServerOptions = {}) {
         byRole: Object.fromEntries(Object.entries(byRole).map(([key, value]) => [key, Math.round(value)])),
       },
       groups: [...groups.values()]
-        .map((item) => ({ key: item.key, label: item.label, seconds: Math.round(item.seconds), entries: item.entries.size, byAgent: item.byAgent }))
+        .map((item) => ({ key: item.key, seconds: Math.round(item.seconds), entries: item.entries.size, byAgent: item.byAgent }))
         .sort((a, b) => (group === "day" || group === "week" ? a.key.localeCompare(b.key) : b.seconds - a.seconds)),
       entries: entries.sort((a, b) => b.start.localeCompare(a.start)),
       open,
@@ -476,8 +476,8 @@ export function createMockServer(options: MockServerOptions = {}) {
           scope: item.scope,
           entry: item.entry,
           suggestion: commit
-            ? { end: iso(end), source: "git-commit" as const, reason: `Commit 3f9a2c1 cita ${item.task} ("fix: avatar do mock do WhatsApp")` }
-            : { end: iso(end), source: "file-mtime" as const, reason: "Última modificação de docs/clientes.md depois do início" },
+            ? { end: iso(end), source: "git-commit" as const, capped: false }
+            : { end: iso(end), source: "file-mtime" as const, capped: false },
         };
       });
 
@@ -535,10 +535,10 @@ export function createMockServer(options: MockServerOptions = {}) {
       requirements:
         phase === "mockup"
           ? [
-              { id: "feedback", label: "Nenhuma sugestão aberta ou planejada", met: openFeedback + plannedFeedback === 0, detail: `${openFeedback} abertas, ${plannedFeedback} planejadas` },
-              { id: "interface-tasks", label: "Tarefas de interface fechadas", met: interfaceOpen === 0, detail: `${interfaceOpen} tarefas de interface em aberto` },
-              { id: "stories", label: "Todo componente com story aprovada", met: storiesPending === 0, detail: `${storiesPending} componentes sem aprovação válida` },
-              { id: "approval", label: "Aprovação do mockup registrada", met: Boolean(state.project.mockup.approvedAt), detail: state.project.mockup.approvedAt ? `por ${state.project.mockup.approvedBy}` : "rode specsfy mockup approve" },
+              { id: "no-open-suggestions", label: "No mockup suggestion open or planned.", met: openFeedback + plannedFeedback === 0, count: openFeedback + plannedFeedback },
+              { id: "interface-tasks-done", label: "Interface tasks closed.", met: interfaceOpen === 0, count: interfaceOpen },
+              { id: "stories-approved", label: "Every component has an approved story.", met: storiesPending === 0, count: storiesPending },
+              { id: "mockup-approved", label: "The mockup has no recorded approval (mockup.approvedAt).", met: Boolean(state.project.mockup.approvedAt), count: null },
             ]
           : [],
       progress: { specs, tasks: totals(allTasks), percent: allTasks.length ? Math.round((done / allTasks.length) * 100) : 0 },
@@ -824,9 +824,11 @@ export function createMockServer(options: MockServerOptions = {}) {
     const unreleased = state.changelog.releases.find((release) => release.status === "unreleased");
     if (!unreleased?.items.length) return null;
     const [major, minor, patch] = (currentVersion() ?? "0.0.0").split(".").map(Number) as [number, number, number];
-    if (unreleased.items.some((item) => item.type === "removed")) return { version: `${major + 1}.0.0`, bump: "major", reason: "Há item removido em Não lançado." };
-    if (unreleased.items.some((item) => item.type === "added")) return { version: `${major}.${minor + 1}.0`, bump: "minor", reason: "Há funcionalidade nova (added) em Não lançado." };
-    return { version: `${major}.${minor}.${patch + 1}`, bump: "patch", reason: "Só correções e mudanças em Não lançado." };
+    const removed = unreleased.items.find((item) => item.type === "removed");
+    if (removed) return { version: `${major + 1}.0.0`, bump: "major", reason: `removed item (${removed.id})`, cause: "removed", item: removed.id };
+    const added = unreleased.items.find((item) => item.type === "added");
+    if (added) return { version: `${major}.${minor + 1}.0`, bump: "minor", reason: `added item (${added.id})`, cause: "added", item: added.id };
+    return { version: `${major}.${minor}.${patch + 1}`, bump: "patch", reason: "only changed, fixed or security items", cause: "patch", item: null };
   };
 
   const releasesView = (): ReleasesView => ({
