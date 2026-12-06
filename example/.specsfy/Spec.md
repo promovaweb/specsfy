@@ -237,7 +237,8 @@ fluxos. No `classic`, eles são o único acréscimo à v1.
 
 A linha da tarefa aceita quatro marcadores: `[ ]` aberta, `[~]` em
 desenvolvimento, `[x]` fechada e `[!]` com erro. As tarefas de revisão
-`R001`, `R002`... ficam na seção `15. Comentários e revisão`, nascem de um
+`R001`, `R002`... ficam na seção `Comentários e revisão` (`19.` no template,
+`15.` em specs antigas), nascem de um
 comentário da spec ou de uma sugestão do mockup e seguem o estado da origem.
 
 Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,

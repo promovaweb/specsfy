@@ -2769,6 +2769,20 @@
                 ]
               },
               {
+                "name": "--name",
+                "description": "Display name of the project in the panel and in project show. Defaults to the folder name.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
                 "name": "--project",
                 "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
                 "arguments": [
@@ -2785,7 +2799,8 @@
             ],
             "examples": [
               "specsfy project init --flow mockup-first --backend laravel-php",
-              "specsfy project init --origin existing --mvp code --json"
+              "specsfy project init --origin existing --mvp code --json",
+              "specsfy project init --name \"Clínica Bem-Estar\""
             ],
             "exitCodes": [
               {
@@ -5840,6 +5855,10 @@
               {
                 "code": 2,
                 "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 11,
+                "description": "SERVER_UNAVAILABLE: A port or a project server is unavailable."
               }
             ]
           },
@@ -6691,7 +6710,7 @@
           },
           {
             "name": "approve",
-            "description": "Record the approval of the mockup in .specsfy/project.json (mockup.approvedAt).",
+            "description": "Record the approval of the mockup, or of one round with --spec, in .specsfy/project.json (mockup.approvedAt, rounds and specs).",
             "options": [
               {
                 "name": "--by",
@@ -6722,6 +6741,20 @@
                 ]
               },
               {
+                "name": "--spec",
+                "description": "Specs of the round, separated by commas (0001,0002). Without it the whole mockup is checked.",
+                "arguments": [
+                  {
+                    "name": "specs",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
+              {
                 "name": "--project",
                 "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
                 "arguments": [
@@ -6737,7 +6770,8 @@
               }
             ],
             "examples": [
-              "specsfy mockup approve --by luiz --note \"Aprovado na reunião\""
+              "specsfy mockup approve --by luiz --note \"Aprovado na reunião\"",
+              "specsfy mockup approve --spec 0001,0002,0003 --by luiz --note \"Rodada 1\""
             ],
             "exitCodes": [
               {
@@ -7403,7 +7437,7 @@
           },
           {
             "name": "revoke",
-            "description": "Remove the approval of a component, asking for a new review.",
+            "description": "Revoke the approval of a component, asking for a new review; the state becomes revoked, with who and when.",
             "arguments": [
               {
                 "name": "component",
@@ -7412,6 +7446,20 @@
               }
             ],
             "options": [
+              {
+                "name": "--by",
+                "description": "Who revokes. Defaults to the running agent.",
+                "arguments": [
+                  {
+                    "name": "name",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              },
               {
                 "name": "--project",
                 "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
@@ -7428,7 +7476,8 @@
               }
             ],
             "examples": [
-              "specsfy storybook revoke customer-card"
+              "specsfy storybook revoke customer-card",
+              "specsfy storybook revoke customer-card --by luiz"
             ],
             "exitCodes": [
               {
@@ -9943,9 +9992,26 @@
               "ls",
               "show"
             ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Use the project settings (<dir>/.specsfy/settings.json), which win over the user file for commands run on that project.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
             "examples": [
               "specsfy config list",
-              "specsfy config list --json"
+              "specsfy config list --json",
+              "specsfy config list --project ."
             ],
             "exitCodes": [
               {
@@ -9984,8 +10050,25 @@
                 "required": true
               }
             ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Use the project settings (<dir>/.specsfy/settings.json), which win over the user file for commands run on that project.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
             "examples": [
-              "specsfy config get tui.initialTab"
+              "specsfy config get tui.initialTab",
+              "specsfy config get time.timezone --project ."
             ],
             "exitCodes": [
               {
@@ -10029,9 +10112,26 @@
                 "required": false
               }
             ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Use the project settings (<dir>/.specsfy/settings.json), which win over the user file for commands run on that project.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
             "examples": [
               "specsfy config set output.format json",
-              "specsfy config set output.colors false"
+              "specsfy config set output.colors false",
+              "specsfy config set time.timezone America/Sao_Paulo --project ."
             ],
             "exitCodes": [
               {
@@ -10073,8 +10173,25 @@
                 "required": true
               }
             ],
+            "options": [
+              {
+                "name": "--project",
+                "description": "Use the project settings (<dir>/.specsfy/settings.json), which win over the user file for commands run on that project.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
             "examples": [
-              "specsfy config unset telemetry.enabled"
+              "specsfy config unset telemetry.enabled",
+              "specsfy config unset time.timezone --project ."
             ],
             "exitCodes": [
               {

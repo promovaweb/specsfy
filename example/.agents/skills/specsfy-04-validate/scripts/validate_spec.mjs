@@ -192,7 +192,8 @@ if (!input || !existsSync(input)) {
   if (field(body, "Formato") !== "Specsfy/2.0") errors.push("O cabeçalho tabular deve declarar Formato como Specsfy/2.0.");
   if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) errors.push("Slug deve ser kebab-case na linha Slug do cabeçalho.");
   if (!['Draft', 'Defined', 'Planned', 'Implementing', 'Reviewing', 'Complete'].includes(status)) errors.push("Status deve ser Draft, Defined, Planned, Implementing, Reviewing ou Complete.");
-  if (!draft && (status === "Draft" || gates.definition !== "Passed")) errors.push("Definition Gate precisa estar Passed para validação estrita.");
+  if (!draft && gates.definition !== "Passed") errors.push("Definition Gate precisa estar Passed para validação estrita.");
+  else if (!draft && status === "Draft") errors.push("Status Draft: com o Definition Gate em Passed, a spec precisa sair de Draft para a validação estrita. Rode `specsfy specs transition <spec> defined` (ou a tool `spec_transition`).");
   for (const name of ["definition", "plan"]) if (!['Pending', 'Failed', 'Passed'].includes(gates[name])) errors.push(`${name} Gate inválido.`);
   if (!['Pending', 'In Progress', 'Failed', 'Passed'].includes(gates.delivery)) errors.push("Delivery Gate inválido.");
   for (const title of sections) if (!new RegExp(`^###\\s+(?:\\d+\\.\\s+)?${escape(title)}\\s*$`, "im").test(body) && !(title === "Dependências, riscos e suposições" && /^###\s+(?:16\.\s+)?Dependências, falhas possíveis e suposições\s*$/imu.test(body))) errors.push(`Heading obrigatório ausente: ${title}.`);

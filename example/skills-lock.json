@@ -24,22 +24,22 @@
     "specsfy-04-validate": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "86ef7ffc4e520a659c701f28f601de7b0380a14b72b96fa14afa797ec0b95e01"
+      "computedHash": "e9d491180a30db3e5bee84847ecda720afd5fc098c8f6ea7bf5a0171f706402d"
     },
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "56345fa3ea2affe4bcd51ab1b9530f39ac8bee6575326de1991ebb1e7607326f"
+      "computedHash": "9f613de2fb7e7af4ddb74ede677ea173bfcebfd6d87bbd66a8480e4e933c9b74"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "c3c30c58c0b5d57f7101d1baabeba79d93e407f7fb782d314e42f9b4b28a7a00"
+      "computedHash": "577d875ec37da2ebea2ab2a5881d27023950ec7d034508e8e1d31e301c395c19"
     },
     "specsfy-changelog": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "2ae6aed912ca05c4e2fbbbde84dd8d66f514e02f8d847df5265b954c96622834"
+      "computedHash": "00add64cc1e0445f12bffd509aa029762883b646f088bb34b61a614354164c6d"
     },
     "specsfy-documentator": {
       "source": "../skills",
@@ -59,12 +59,12 @@
     "specsfy-mockup-review": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "946e017cd698a08c206758982979cc2e50d4ca4ba8409369dc93676532af5b43"
+      "computedHash": "8ee6ffeebc472e106af9a52743257425d787b79b7724fa8225b8ecb4b0f8c566"
     },
     "specsfy-setup": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "7cc09e31363db3f55d53f25dd0c1620c85ef005a810d4886abeb326b542cfa33"
+      "computedHash": "0030eec323df3e964106c3b79369d2a8c60548bcf97d465b5aa150d0e1d5cc06"
     },
     "specsfy-specialist-application-security": {
       "source": "../specialists",
@@ -144,7 +144,7 @@
     "specsfy-update-spec": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "1b30b3223a94868dea64e79a6f77d881fbcbb38e4162616904536c2cbba3f029"
+      "computedHash": "2cc2924cba8682155f0fb9384a76546969306c268a0f3e2d8313d79cb01cbac6"
     }
   }
 }

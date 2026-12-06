@@ -9,7 +9,7 @@ No fluxo `mockup-first`, a pessoa revisa o sistema navegando no mockup e
 lendo as specs no painel. O que ela escreve chega por dois caminhos: a barra
 flutuante do mockup grava sugestões em `feedback.json`, e o painel grava
 comentários no `spec.json`. Os dois viram tarefa de revisão `R` na seção
-`15. Comentários e revisão` da spec. Esta skill leva cada um até o fim.
+`Comentários e revisão` da spec. Esta skill leva cada um até o fim.
 
 ## Preparação obrigatória
 

@@ -1,7 +1,7 @@
 # Comentários e tarefas de revisão
 
 Leia esta referência quando a spec tiver comentário aberto no painel ou
-tarefa de revisão `R` na seção `15. Comentários e revisão`, inclusive em
+tarefa de revisão `R` na seção `Comentários e revisão`, inclusive em
 spec já concluída.
 
 A pessoa comenta a spec pelo painel (`specsfy serve`) ou pelo CLI: na spec

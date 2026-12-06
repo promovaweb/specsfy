@@ -3,7 +3,7 @@
  * Seleciona tarefas prontas na seção 14 do spec.md integrado. Reconhece os
  * marcadores da v2 (`[~]` em desenvolvimento e `[!]` com erro, ambos abertos),
  * retoma primeiro a tarefa em desenvolvimento e resume as tarefas R da seção
- * `15. Comentários e revisão`. Spec só com `[ ]` e `[x]` mantém a saída da v1.
+ * `Comentários e revisão`. Spec só com `[ ]` e `[x]` mantém a saída da v1.
  */
 
 import { existsSync } from "node:fs";

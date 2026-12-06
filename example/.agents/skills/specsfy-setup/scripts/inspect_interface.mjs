@@ -7,6 +7,23 @@ import { pathToFileURL } from "node:url";
 
 const ignored = new Set([".git", "node_modules", "dist", "build", ".next", ".astro", "coverage"]);
 
+/** Dependências de package.json que entram no STACK.md: pacote, camada e tecnologia. */
+export const STACK_PACKAGES = [["next", "Framework", "Next.js"], ["astro", "Framework", "Astro"], ["react", "Biblioteca", "React"], ["@inertiajs/react", "Front-end", "Inertia"], ["@inertiajs/vue3", "Front-end", "Inertia"], ["tailwindcss", "Estilo", "Tailwind CSS"], ["vite-plus", "Build", "Vite Plus"], ["vite", "Build", "Vite"], ["storybook", "Componentes", "Storybook"], ["@faker-js/faker", "Dados falsos", "Faker"], ["typescript", "Linguagem", "TypeScript"], ["vitest", "Testes", "Vitest"], ["prisma", "Persistência", "Prisma"], ["@prisma/client", "Persistência", "Prisma Client"], ["drizzle-orm", "Persistência", "Drizzle ORM"]];
+export const DRIVER_LABELS = { sqlite: "SQLite", postgres: "PostgreSQL", pgsql: "PostgreSQL", mysql: "MySQL", mariadb: "MariaDB", sqlsrv: "SQL Server" };
+/** Drivers de banco do Laravel for Go importados nos arquivos Go da raiz, de bootstrap/ e de config/. */
+export async function goDatabaseDrivers(directory) {
+  const found = new Map();
+  for (const folder of ["", "bootstrap", "config"]) {
+    const base = join(directory, folder);
+    if (!existsSync(base)) continue;
+    for (const entry of await readdir(base, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(".go")) continue;
+      const text = await readFile(join(base, entry.name), "utf8").catch(() => "");
+      for (const match of text.matchAll(/"go\.laravel\.com\/db\/(\w+)"/gu)) if (!found.has(match[1])) found.set(match[1], (folder ? `${folder}/` : "") + entry.name);
+    }
+  }
+  return [...found];
+}
 /** Lê os manifests Go e Rust para a descoberta de stack, interface e banco. */
 export async function readLaravelManifests(project) {
   const [go, rust] = await Promise.all([

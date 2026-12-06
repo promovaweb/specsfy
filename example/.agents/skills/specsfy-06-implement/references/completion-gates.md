@@ -18,7 +18,11 @@
   interface, mesmo sem pedido específico.
 - O pai foi concluído somente depois dos seis itens.
 - Toda tarefa `[MIGRATION]` possui arquivo versionado, comando de aplicação com
-  saída zero e consulta de estado com saída zero.
+  saída zero e consulta de estado com saída zero. O Evidence Contract
+  reconhece `php artisan migrate`/`migrate:status`, Prisma, Supabase, Flyway,
+  Liquibase, os do Laravel for Go (`go run . migrate`, `laravel migrate` e
+  `migrate:status`) e os do Laravel for Rust (`cargo run -- migrate` e
+  `migrate:status`); outro runner vai em `.specsfy/migrations.json`.
 - A micro-retrospectiva registrou melhoria aplicada ou ausência justificada.
 
 ## Por história
