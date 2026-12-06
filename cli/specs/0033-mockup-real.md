@@ -38,6 +38,10 @@ voltam para a especificação.
 - A sugestão grava a rota, a resolução, a variação, o componente React mais
   próximo com o arquivo de origem, um seletor do elemento, a posição e o
   texto. O painel web lista todas e avisa em tempo real.
+- As sugestões ficam no JSON de apoio da spec dona da rota
+  (`specs/<estado>/<NNNN>-<slug>/feedback.json`) e acompanham a pasta nas
+  transições de estado. Sugestão de rota sem spec fica em
+  `.specsfy/feedback.json`.
 - A skill `specsfy-mockup-review` lê as sugestões abertas, agrupa por spec e
   por componente, altera a spec na seção de interface, cria ou reabre a
   tarefa correspondente e marca a sugestão como `planned`. Aplicada a
@@ -56,7 +60,8 @@ mockup/
   routes.json            rotas → página, dados, variações, respostas de formulário
   data/<rota>.ts         dados falsos com Faker e semente
   shared.ts              props compartilhadas (usuário, flash, menu)
-.specsfy/feedback/<id>.json
+specs/<estado>/<NNNN>-<slug>/feedback.json   sugestões das rotas da spec
+.specsfy/feedback.json                       sugestões de rota sem spec
 ```
 
 ### `mockup/routes.json`
@@ -80,11 +85,12 @@ mockup/
 }
 ```
 
-### Sugestão (`.specsfy/feedback/<id>.json`)
+### Sugestão (item de `feedback.json`)
+
+O arquivo é `{ "schema": "specsfy.feedback/1", "items": [] }`; cada item:
 
 ```json
 {
-  "schema": "specsfy.feedback/1",
   "id": "f-20261206-131500-k3",
   "createdAt": "2026-12-06T13:15:00Z",
   "source": "mockup",
