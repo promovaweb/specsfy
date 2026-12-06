@@ -1,19 +1,17 @@
 # Showcase da TUI
 
 Prints de todas as telas da TUI do Specsfy ficam em
-`docs/user/assets/showcase/`, gerados a partir do projeto de demonstração de
-[`cli/tests/fixtures/showcase-project/`](../../cli/tests/fixtures/showcase-project/),
-nos temas `night` e `day`, numa tela de 140×40, em 20 prints. O projeto é uma
-loja online com 8 specs em todos os estados, itens de backlog, capturas de
-inbox, os milestones M01 e M02 e os arquivos de contexto (`PROJECT.md`,
-`.specsfy/STACK.md` e `.specsfy/RULES.md`), construído por
-[`cli/scripts/build-demo-project.ts`](../../cli/scripts/build-demo-project.ts)
-a partir de uma spec real do [`example/`](../../example/). A raiz desse projeto
-aparece nos prints como `~/projects/loja-online`.
-As imagens saem do próprio código da TUI. Quando uma tela muda, o
-`bun run validate` do CLI falha até que esta pasta seja atualizada. Pode
-usar as imagens em material de divulgação: elas mostram sempre a TUI da versão
-atual.
+`docs/user/assets/showcase/`, nos temas `night` e `day`, numa tela de
+140×40. Eles mostram um projeto de demonstração, uma loja online com specs em
+todos os estados, itens de backlog, capturas de inbox, milestones e os
+arquivos de contexto, cuja raiz aparece nos prints como
+`~/projects/loja-online`.
+
+O binário e a TUI vivem no repositório
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). É lá
+que os prints nascem, a partir do próprio código da TUI, junto com os quadros
+em texto que a verificação do CLI compara. Este repositório só guarda a cópia
+que o guia e o ebook usam. Pode usar as imagens em material de divulgação.
 
 ## Telas
 
@@ -35,54 +33,25 @@ abre a TUI. Por isso ele não tem print fixo aqui.
 
 ## Como atualizar
 
-```bash
-cd cli
-bun run demo:build
-bun run showcase
-```
+1. No `specsfy-cli`, gere os prints com o fluxo descrito no repositório do
+   CLI (`bun run showcase`). Eles saem em `docs/assets/showcase/` daquele
+   repositório.
+2. Aqui, copie os prints para o guia:
 
-O `demo:build` regrava `tests/fixtures/showcase-project/` de forma
-determinística, com as specs, o backlog e o inbox do projeto de demonstração.
-O `showcase` monta a TUI no renderer de teste do OpenTUI, abre cada aba e o
-help e grava duas coisas por tela:
+   ```bash
+   npm run cli:assets
+   ```
 
-| Arquivo | Conteúdo |
+O script [`scripts/sync-cli-assets.mjs`](../../scripts/sync-cli-assets.mjs)
+lê a pasta do CLI em `SPECSFY_CLI_DIR`, com padrão `../specsfy-cli` (o clone
+irmão deste repositório), e grava:
+
+| Destino | Conteúdo |
 | --- | --- |
-| `docs/user/assets/showcase/<tema>-<tela>.png` | a imagem, em resolução 2x |
-| `cli/tests/showcase-frames/<tema>-<tela>.txt` | o quadro em texto, usado pela verificação |
+| `docs/user/assets/showcase/<tema>-<tela>.png` | todos os prints, com a remoção dos que o CLI deixou de gerar |
+| `docs/user/assets/cli/` | os prints night de Overview, Backlog, Specs e Skills com os nomes usados pelo guia do CLI e pelo site (`cli-dash.png`, `cli-backlogs.png`, `cli-specs.png` e `cli-skills.png`) |
 
-Os prints night de Overview, Backlog, Specs e Skills também são copiados para
-[`docs/user/assets/cli/`](../user/assets/cli/) com os nomes usados pelo guia do CLI e pelo site
-(`cli-dash.png`, `cli-backlogs.png`, `cli-specs.png` e `cli-skills.png`).
-
-Só as telas cujo quadro mudou ganham PNG novo, para não regravar todas as
-imagens no histórico do Git a cada ajuste. Use `bun run showcase -- --all`
-para gerar todas de novo, como antes de uma release.
-
-`bun run showcase:check` compara a TUI atual com os quadros de `cli/tests/showcase-frames/` e
-roda dentro de `bun run validate`. Versão, plataforma e runtime ficam de fora
-da comparação, então uma release sozinha não exige prints novos.
-
-Os prints não mostram nada da máquina de quem gerou: a raiz do projeto de
-demonstração aparece como `~/projects/loja-online`, a pasta de dados como
-`~/.specsfy` e o PID como `4242`. O catálogo de especialistas vem de
-[`specialists/catalog.json`](../../specialists/catalog.json), sem rede.
-
-As imagens usam o Playwright instalado para o ebook. Na primeira vez, na raiz
-do monorepo:
-
-```bash
-cd .ebook
-npm ci
-npx playwright install chromium
-```
-
-O script fica em [`cli/scripts/showcase.ts`](../../cli/scripts/showcase.ts).
-
-O showcase também não depende das portas da máquina. Os servidores do
-projeto de demonstração são lidos sem sondar as portas preferidas
-(`withoutPortProbe` em `cli/src/tui/services.ts`), então um processo de
-outro projeto escutando na porta do mockup (47311 no
-`.specsfy/servers.json` do fixture) não troca `○ Mockup stopped` por
-`↗ Mockup external`. Um teste de `cli/tests/tui/v2.test.ts` desenha a aba
-Servers com a porta livre e ocupada e exige o mesmo quadro.
+`npm run cli:assets:check` compara as duas pastas e falha quando a cópia do
+guia está atrasada. Sem a pasta do CLI, a conferência avisa e sai com 0, para
+que a validação do framework rode numa máquina que só tem este repositório.
+Depois de copiar, recompile o ebook com `make ebook`.
