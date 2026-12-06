@@ -6,7 +6,12 @@ import { join } from 'node:path';
 import { ROOT, read } from '../../tests/helpers.mjs';
 
 const base = join(ROOT, 'specialists');
-const expected = JSON.parse(read('tests/fixtures/specialist-catalog.json')).sort();
+const v2Specialists = [
+  'specsfy-specialist-inertia',
+  'specsfy-specialist-mockup-data',
+  'specsfy-specialist-storybook',
+];
+const expected = [...new Set([...JSON.parse(read('tests/fixtures/specialist-catalog.json')), ...v2Specialists])].sort();
 const catalog = JSON.parse(read('specialists/catalog.json')).skills;
 const content = name => read(`specialists/${name}/SKILL.md`);
 const headings = ['Quando usar', 'Fluxo', 'Padrões', 'Antipadrões', 'Validação', 'Skills relacionadas'];
@@ -61,8 +66,8 @@ test('referências entre especialistas possuem correspondência recíproca', () 
 });
 test('metadados permitem descobrir e instalar as dependências', () => {
   const stackNames = [
-    'cloudflare', 'docker', 'laravel', 'laravel-go', 'laravel-rust', 'mcp', 'mongodb', 'mysql', 'n8n', 'nextjs',
-    'postgres', 'react', 'redis', 'supabase', 'tailwind-css', 'testing', 'typescript',
+    'cloudflare', 'docker', 'inertia', 'laravel', 'laravel-go', 'laravel-rust', 'mcp', 'mockup-data', 'mongodb', 'mysql', 'n8n', 'nextjs',
+    'postgres', 'react', 'redis', 'storybook', 'supabase', 'tailwind-css', 'testing', 'typescript',
     'ui-components',
   ].map(name => `specsfy-specialist-${name}`);
   assert.deepEqual(catalog.filter(item => item.stack).map(item => item.name).sort(), stackNames);

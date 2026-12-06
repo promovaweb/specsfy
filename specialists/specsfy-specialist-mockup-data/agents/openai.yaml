@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Mockup Data"
+  short_description: "Dados deterministas com Faker, variações e coerência entre telas"
+  default_prompt: "Use $specsfy-specialist-mockup-data para orientar esta tarefa com padrões e validação especializados."

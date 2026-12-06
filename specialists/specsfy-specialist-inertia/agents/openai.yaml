@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Inertia"
+  short_description: "Páginas, protocolo, formulários e mockup com Inertia e React"
+  default_prompt: "Use $specsfy-specialist-inertia para orientar esta tarefa com padrões e validação especializados."

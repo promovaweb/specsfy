@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Storybook"
+  short_description: "Stories com Vite, Tailwind, interação, a11y e gate do Specsfy"
+  default_prompt: "Use $specsfy-specialist-storybook para orientar esta tarefa com padrões e validação especializados."

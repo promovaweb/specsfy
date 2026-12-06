@@ -49,13 +49,13 @@ telas e o nome da equipe ativa visível. Primitives shadcn/ui e
 blocos gratuitos ReUI podem acelerar a composição; o registro local de
 componentes e telas continua em `INTERFACE.md`.
 
-O catálogo reúne 29 especialistas: Laravel, Laravel for Go, Laravel for Rust,
+O catálogo reúne 32 especialistas: Laravel, Laravel for Go, Laravel for Rust,
 MCP, Supabase, PostgreSQL, MySQL, MongoDB, Redis, Modelagem, Arquitetura,
-Interface, Componentes de UI, React, Tailwind CSS, Next.js, TypeScript, Docker,
-Servidor, Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de
-Aplicações, Code Review, Debugging e Pesquisa. Ele cobre a stack Promovaweb,
-design de interfaces, qualidade, arquitetura, operação e disciplinas de
-engenharia. A referência completa de
+Interface, Componentes de UI, React, Inertia, Storybook, Mockup Data, Tailwind
+CSS, Next.js, TypeScript, Docker, Servidor, Cloudflare, Entrega, n8n, Git,
+Observabilidade, Testes, Segurança de Aplicações, Code Review, Debugging e
+Pesquisa. Ele cobre a stack Promovaweb, design de interfaces, qualidade,
+arquitetura, operação e disciplinas de engenharia. A referência completa de
 instalação e uso pertence à
 [`documentação do Specsfy`](../docs/), com um guia por especialista em
 [`docs/user/specialists`](../docs/user/specialists.md).
