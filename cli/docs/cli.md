@@ -605,9 +605,9 @@ política de verificação.
 | `context inspect` | Resume as fontes relevantes por grupo: instruções, manifests, rotas, persistência e testes. | `--project <dir>` |
 | `context interface` | Resume a stack de interface e as rotas e componentes atuais. | `--project <dir>` |
 | `context monitor` | Aponta os documentos de contexto que precisam de revisão para os arquivos alterados. | `--check`, `--paths <paths>`, `--acknowledge-project-no-change`, `--acknowledge-rules-no-change`, `--project <dir>` |
-| `context stack` | Atualiza o bloco de stack detectada em `.specsfy/STACK.md`, preservando linhas e notas humanas. | `--project <dir>` |
+| `context stack` | Atualiza o bloco de stack detectada em `.specsfy/STACK.md`, preservando linhas e notas humanas. Detecta também Inertia, Tailwind CSS, Vite, Vite Plus, Storybook e Faker no `package.json` e, no Laravel for Go, o driver do banco importado (`go.laravel.com/db/<driver>`). | `--project <dir>` |
 | `context rule` | Acrescenta uma regra confirmada a uma seção de `.specsfy/RULES.md`. | `--section <title>`, `--rule <text>`, `--project <dir>` |
-| `context database` | Atualiza o bloco de estruturas detectadas em `.specsfy/DATABASE.md` a partir de migrations, SQL e schemas Prisma. | `--project <dir>` |
+| `context database` | Atualiza o bloco de estruturas detectadas em `.specsfy/DATABASE.md` a partir de migrations (Laravel PHP e Laravel for Go), SQL e schemas Prisma; o banco principal vem de `DB_CONNECTION` ou do esquema de `DATABASE_URL` no `.env.example`. | `--project <dir>` |
 | `context data` | Registra no mapa de dados uma informação confirmada em conversa, uma linha por nome. | `--name <text>`, `--purpose`, `--store`, `--format`, `--links`, `--access`, `--lifecycle`, `--sources`, `--project <dir>` |
 | `context usage` | Estima o tamanho do contexto de uma spec por seção ou ingere o uso de tokens medido em JSON. | `<spec>`, `--usage-json <file>`, `--compare <file>`, `--project <dir>` |
 

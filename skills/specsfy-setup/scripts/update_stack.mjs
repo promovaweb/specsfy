@@ -2,7 +2,7 @@
 /** Atualiza a stack detectada preservando linhas e complementos humanos. */
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { readLaravelManifests } from "./inspect_interface.mjs";
+import { DRIVER_LABELS, STACK_PACKAGES, goDatabaseDrivers, readLaravelManifests } from "./inspect_interface.mjs";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 
@@ -33,7 +33,7 @@ const composerPackages = { ...(composer.require ?? {}), ...(composer["require-de
 for (const [dependency, kind, label] of [["laravel/framework", "Framework", "Laravel"], ["php", "Linguagem", "PHP"], ["pestphp/pest", "Testes", "Pest"], ["phpunit/phpunit", "Testes", "PHPUnit"]]) if (dependency in composerPackages) add(kind, label, `\`${prefix}composer.json\` (\`${dependency}\`)`);
 if (Object.keys(composer).length && !rows.some((row) => row[1] === "PHP")) add("Linguagem", "PHP", prefix + "composer.json");
 const packages = { ...(packageJson.dependencies ?? {}), ...(packageJson.devDependencies ?? {}) };
-for (const [dependency, kind, label] of [["next", "Framework", "Next.js"], ["astro", "Framework", "Astro"], ["react", "Biblioteca", "React"], ["typescript", "Linguagem", "TypeScript"], ["vitest", "Testes", "Vitest"], ["prisma", "Persistência", "Prisma"], ["@prisma/client", "Persistência", "Prisma Client"], ["drizzle-orm", "Persistência", "Drizzle ORM"]]) if (dependency in packages) add(kind, label, `\`${prefix}package.json\` (\`${dependency}\`)`);
+for (const [dependency, kind, label] of STACK_PACKAGES) if (dependency in packages) add(kind, label, `\`${prefix}package.json\` (\`${dependency}\`)`);
 if (Object.keys(packageJson).length) add("Runtime", "Node.js", prefix + "package.json");
 if (existsSync(join(directory, "docker-compose.yml")) || existsSync(join(directory, "compose.yaml"))) add("Infraestrutura", "Containers", "arquivo Compose");
 
@@ -44,6 +44,7 @@ if (existsSync(join(directory, "docker-compose.yml")) || existsSync(join(directo
     const source = `\`${prefix}go.mod\` (\`go.laravel.com\`)`;
     add("Framework", "Laravel for Go", source);
     add("Testes", "go test", source);
+    for (const [driver, file] of await goDatabaseDrivers(directory)) add("Banco", DRIVER_LABELS[driver] ?? driver, `\`${prefix}${file}\` (\`go.laravel.com/db/${driver}\`)`);
   }
   if (rust.exists) add("Linguagem", "Rust", prefix + "Cargo.toml");
   if (rust.laravel) {

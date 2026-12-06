@@ -265,6 +265,12 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
 - `doctor` cita o modo encontrado e o esperado da pasta de dados, com o
   `chmod 700` que resolve, em vez de "Unreadable, invalid or incorrectly
   configured".
+- `context stack` detecta Inertia, Tailwind CSS, Vite, Vite Plus,
+  Storybook, Faker e, no Laravel for Go, o driver do banco; `context
+  database` lê as migrations Go (`schema.Create`/`schema.Table`) e o banco de
+  `DATABASE_URL`; o Evidence Contract reconhece `go run . migrate`,
+  `laravel migrate` e `cargo run -- migrate`, com os `migrate:status`
+  correspondentes.
 
 ## [0.42.2] - 2026-12-03
 

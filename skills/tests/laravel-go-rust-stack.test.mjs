@@ -56,3 +56,34 @@ for (const [fixture, framework, route] of [
     assert.ok(report.current_components.includes('resources/js/components/Card.tsx'));
   });
 }
+
+test('Laravel for Go: stack com Inertia, Tailwind, Vite Plus, Storybook, Faker e driver do banco; database lê as migrations Go', t => {
+  const root = temporary(t);
+  put(root, 'go.mod', 'module example.com/clinica\n\nrequire go.laravel.com v0.2.0\n');
+  put(root, 'bootstrap/app.go', 'package bootstrap\n\nimport (\n\t"go.laravel.com/db"\n\t"go.laravel.com/db/sqlite"\n)\n');
+  put(root, 'package.json', JSON.stringify({ dependencies: { '@inertiajs/react': '3', react: '19', tailwindcss: '4' }, devDependencies: { 'vite-plus': '1', storybook: '9', '@faker-js/faker': '9' } }));
+  put(root, '.env.example', 'APP_NAME=Clinica\nDATABASE_URL=sqlite:storage/database.sqlite\n');
+  put(root, 'database/migrations/2026_12_06_120000_create_clinic_tables.go', [
+    'package migrations', '',
+    'func createClinicTables(ctx context.Context) error {',
+    '\terr := schema.Create(ctx, "patients", func(table *schema.Blueprint) {',
+    '\t\ttable.ID()', '\t\ttable.String("name").Index()', '\t\ttable.Date("birth_date")', '\t\ttable.Timestamps()', '\t})',
+    '\tif err != nil {', '\t\treturn err', '\t}',
+    '\treturn schema.Create(ctx, "appointments", func(table *schema.Blueprint) {',
+    '\t\ttable.ID()', '\t\ttable.ForeignID("patient_id").Constrained()', '\t\ttable.Timestamp("starts_at").Index()', '\t\ttable.Index("patient_id", "starts_at")', '\t})',
+    '}', '',
+  ].join('\n'));
+  for (const script of ['setup_context', 'update_stack']) {
+    run(script, root);
+    const stack = readFileSync(join(root, '.specsfy', 'STACK.md'), 'utf8');
+    for (const row of ['| Front-end | Inertia |', '| Estilo | Tailwind CSS |', '| Build | Vite Plus |', '| Componentes | Storybook |', '| Dados falsos | Faker |', '| Banco | SQLite | `bootstrap/app.go` (`go.laravel.com/db/sqlite`) |']) {
+      assert.ok(stack.includes(row), `${script}: ${row}\n${stack}`);
+    }
+  }
+  run('update_database', root);
+  const database = readFileSync(join(root, '.specsfy', 'DATABASE.md'), 'utf8');
+  assert.ok(database.includes('| Principal | SQLite | `.env.example` (`DATABASE_URL`) |'), database);
+  assert.ok(database.includes('| patients | Tabela | id:ID, name:String, birth_date:Date, created_at:Timestamp, updated_at:Timestamp | Não detectadas |'), database);
+  assert.ok(database.includes('| appointments | Tabela | id:ID, patient_id:ForeignID, starts_at:Timestamp | patient_id |'), database);
+  assert.ok(!database.includes('Nenhuma estrutura reconhecida'), database);
+});
