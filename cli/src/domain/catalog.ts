@@ -56,6 +56,8 @@ export interface CatalogV2 {
   pages?: string;
   adapter?: string;
   test?: string;
+  /** Props the Inertia adapter adds to every response, left out of `compare`. */
+  adapterProps?: string[];
 }
 
 /** Normalized entry of the specialist catalog. */
@@ -146,7 +148,8 @@ export class Catalog {
       }
       const v2 = value.v2;
       if (v2 !== undefined && (!isRecord(v2) || typeof v2.backend !== "string" || !v2.backend.trim() ||
-        (["server", "pages", "adapter", "test"] as const).some((key) => v2[key] !== undefined && typeof v2[key] !== "string"))) {
+        (["server", "pages", "adapter", "test"] as const).some((key) => v2[key] !== undefined && typeof v2[key] !== "string") ||
+        (v2.adapterProps !== undefined && !isMarkerList(v2.adapterProps)))) {
         throw new AppError(ExitCode.NETWORK_OR_API, `invalid v2 in specialist catalog: ${value.name}`);
       }
       const modes = value.modes ?? [];

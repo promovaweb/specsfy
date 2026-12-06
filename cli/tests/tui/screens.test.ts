@@ -63,7 +63,8 @@ describe("example project", () => {
       const tui = await mount({ project: EXAMPLE, initialTab: id });
       try {
         const wanted = expectations[id]!;
-        await tui.waitFor(wanted[wanted.length - 1]!);
+        // Catalog and installed skills load separately: wait for every text, not only the last.
+        for (const text of wanted) await tui.waitFor(text);
         const frame = tui.frame();
         for (const text of wanted) expect(frame).toContain(text);
         expect(frame).toContain("quit");

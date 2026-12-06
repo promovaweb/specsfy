@@ -183,6 +183,7 @@ grava apenas quando uma option pede.
 | `tasks_flag` | Grava ou remove (`clear`) a flag de uma tarefa, até 160 caracteres. | altera |
 | `spec_reviews` | Revisões registradas no `spec.json`. | só lê |
 | `spec_review_add` | Registra uma revisão: `kind`, `result`, `summary`, `task` e `by`. | altera |
+| `spec_rename` | Troca o slug da pasta da spec, mantendo o número, e atualiza backlog, milestones, `specs.md` e os demais arquivos que citam o nome antigo; `dry-run` só lista. | altera |
 | `time_start` | Abre uma entrada de tempo numa tarefa, etapa ou escopo; fecha a entrada aberta do mesmo agente em outro alvo. | altera |
 | `time_stop` | Fecha a entrada aberta de um alvo. | altera |
 | `time_add` | Lança uma entrada retroativa com `start` e `end`. | altera |

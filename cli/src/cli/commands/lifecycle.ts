@@ -26,6 +26,7 @@ import { manifest } from "../../app/manifest.ts";
 import { ExitCode } from "../../app/exit-codes.ts";
 import { error } from "../../app/errors.ts";
 import { resolveProject, resolveSpecPath } from "../../core/project.ts";
+import { renameSpec, renameText } from "../../domain/v2/spec-rename.ts";
 import { migrateSpecs, SPEC_FOLDERS, transitionSpec, updateSpecEffort, type SpecFolder, type SpecTransition } from "../../domain/lifecycle.ts";
 import { processInboxCapture } from "../../domain/inbox.ts";
 import { nextRedTask } from "../../domain/red-tasks.ts";
@@ -490,6 +491,29 @@ export const specsRepairDef: NativeProjectCommandDef = {
   },
 };
 
+/** `specs rename`: new slug for a spec folder, keeping its number (lote R of spec 0032). */
+export const specsRenameDef: NativeProjectCommandDef = {
+  name: "rename",
+  tool: "spec_rename",
+  description: "Change the slug of a spec folder, keeping its number, and update every file that cites the old folder name.",
+  longDescription:
+    "Moves specs/<state>/<NNNN>-<old>/ and the backlog item specs/backlog/<NNNN>-<old>.md to the new slug and replaces the old folder name, as a whole name, " +
+    "in the text files under specs/, in specs.md, in the JSON files of .specsfy/ and in mockup/routes.json. spec.json and the other JSON files refer to the spec by number, which stays. " +
+    "An invalid or unchanged slug, or an existing destination, exits with code 2. --dry-run lists the changes without writing.",
+  effect: "write",
+  exitCodes: [ExitCode.NOT_FOUND],
+  params: [
+    { name: "spec", kind: "spec", required: true, description: SPEC_ARG },
+    { name: "slug", kind: "positional", required: true, description: "New slug in ASCII kebab-case, without the number (cadastro-de-pacientes)." },
+    { name: "dry-run", kind: "flag", description: "List what would change without writing." },
+  ],
+  examples: [`${bin} specs rename 0001 cadastro-de-pacientes`, `${bin} specs rename 0001 cadastro-de-pacientes --dry-run --json`],
+  async execute(project, values) {
+    const data = await renameSpec(project, String(values.spec), String(values.slug), { dryRun: flagValue(values["dry-run"]) });
+    return { data: { ...data }, text: () => renameText(data) };
+  },
+};
+
 /** `specs review add`: records a review in spec.json (spec 0027). */
 export const specsReviewAddDef: NativeProjectCommandDef = {
   name: "add",
@@ -530,9 +554,10 @@ export const specsReviewListDef: NativeProjectCommandDef = {
 };
 
 /** v2 lifecycle definitions exposed as MCP tools. */
-export const lifecycleV2ToolDefs: readonly NativeProjectCommandDef[] = [tasksStatusDef, tasksFlagDef, specsReviewListDef, specsReviewAddDef];
+export const lifecycleV2ToolDefs: readonly NativeProjectCommandDef[] = [tasksStatusDef, tasksFlagDef, specsReviewListDef, specsReviewAddDef, specsRenameDef];
 export const tasksV2Commands: Command[] = [toCommand(tasksStatusDef), toCommand(tasksFlagDef)];
 export const specsV2Commands: Command[] = [
   toCommand(specsRepairDef),
+  toCommand(specsRenameDef),
   { name: "review", description: "Reviews recorded in spec.json: list and add.", subcommands: [toCommand(specsReviewListDef), toCommand(specsReviewAddDef)] },
 ];

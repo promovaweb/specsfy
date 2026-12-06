@@ -107,7 +107,11 @@ func Store(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	inertia.Flash(r, "success", "Customer created.")
+	// Session flash, read by the share function of bootstrap/app.go into
+	// props.flash, where the mockup (mockup/shared.ts) puts it. inertia.Flash
+	// would send it to the page.flash field instead, which the mockup does
+	// not read.
+	r.Session().Flash("success", "Customer created.")
 
 	return web.RedirectRoute("customers.index")
 }

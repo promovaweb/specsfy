@@ -418,6 +418,9 @@ function parseTable(body) {
 const listOf = (value) => (value ?? "").replace(/`/gu, "").split(/,|;|\s+e\s+/u).map((item) => item.trim()).filter(Boolean);
 const plain = (value) => (value ?? "").replace(/`/gu, "").trim();
 
+/** Título curto: `**Cadastro de pacientes**:` logo depois do número e da situação. */
+const SHORT_TITLE = /^\*\*([^*]+?)\*\*\s*[:—–-]?\s*([\s\S]*)$/u;
+
 /** Itens da lista de `## Funcionalidades`, com situação, marca `[negócio]` e fontes. */
 function parseFeatures(body) {
   const items = [];
@@ -439,7 +442,9 @@ function parseFeatures(body) {
       .replace(/^\s*`?(existente|parcial|planejada)`?\s*/iu, "")
       .replace(/\s+/gu, " ")
       .trim();
-    return { id: idMatch ? `MVP-${idMatch[1]}` : null, text: clean, situation, business, sources };
+    const titled = SHORT_TITLE.exec(clean);
+    const short = titled ? titled[1].trim() : null;
+    return { id: idMatch ? `MVP-${idMatch[1]}` : null, short, text: titled ? titled[2].trim().charAt(0).toUpperCase() + titled[2].trim().slice(1) : clean, situation, business, sources };
   });
 }
 
@@ -476,15 +481,47 @@ function parseStructuredMvp(content) {
   return { problem, roles, features, screens, entities, patterns };
 }
 
-/** Título do backlog e da spec: número mais a primeira oração, até 60 caracteres. */
+/** Artigos e preposições que nunca abrem nem fecham o slug de uma spec. */
+const SLUG_STOPWORDS = new Set(["a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos", "num", "numa", "por", "para", "pra", "com", "sem", "e", "ou", "ao", "aos", "pelo", "pela", "pelos", "pelas", "sob", "sobre", "entre", "ate", "que"]);
+
+function slugWord(word) {
+  return word.normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]/gu, "");
+}
+
+/**
+ * Título do backlog e da spec: o título curto, quando o MVP.md tem um; sem
+ * ele, a primeira oração até 60 caracteres, cortada numa palavra e sem
+ * artigo nem preposição no fim. O número MVP-NNN não entra no título.
+ * Igual a `featureTitle` de `cli/src/domain/v2/mvp-import.ts`.
+ */
 function featureTitle(feature) {
+  if (feature.short) return feature.short;
   const first = feature.text.split(/(?<=[.;])\s/u)[0].replace(/[.;]$/u, "");
   let short = "";
   for (const word of first.split(/\s+/u)) {
     if ((short + " " + word).trim().length > 60) break;
     short = `${short} ${word}`.trim();
   }
-  return `${feature.id ?? "MVP"} ${short || first.slice(0, 60)}`.trim();
+  if (short.length < first.length) {
+    const kept = short.split(" ");
+    while (kept.length > 1 && SLUG_STOPWORDS.has(slugWord(kept[kept.length - 1]))) kept.pop();
+    short = kept.join(" ").replace(/[,;:]$/u, "");
+  }
+  const title = (short || first.slice(0, 60)).trim();
+  return title ? title.charAt(0).toUpperCase() + title.slice(1) : (feature.id ?? "MVP");
+}
+
+/**
+ * Slug do backlog e da spec: o título curto inteiro ou, sem ele, no máximo
+ * cinco palavras do título, sem artigo nem preposição nas pontas e sem o
+ * prefixo mvp-NNN. Igual a `featureSlug` de `cli/src/domain/v2/mvp-import.ts`.
+ */
+function featureSlug(feature) {
+  const words = featureTitle(feature).normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase().split(/[^a-z0-9]+/u).filter(Boolean);
+  while (words.length && SLUG_STOPWORDS.has(words[0])) words.shift();
+  const kept = feature.short ? words : words.slice(0, 5);
+  while (kept.length > 1 && SLUG_STOPWORDS.has(kept[kept.length - 1])) kept.pop();
+  return kept.join("-") || (feature.id ?? "mvp").toLowerCase();
 }
 
 /** Entidades do mapa cujo nome (ou plural) aparece no texto da funcionalidade. */
@@ -644,12 +681,13 @@ async function importStructured(root, source, content) {
   const pending = build.map((feature) => ({
     feature,
     title: featureTitle(feature),
+    slug: featureSlug(feature),
     screens: mvp.screens.filter((screen) => screen.features.includes(feature.id)),
     entities: entitiesOf(feature, mvp.entities),
   }));
   const milestone = await createStructuredMilestone(root, source, content, mvp, pending.map(({ feature }) => ({ mvp: feature.id })), skipped, business, phases);
   const items = [];
-  for (const { feature, title, screens, entities } of pending) {
+  for (const { feature, title, slug, screens, entities } of pending) {
     const roles = [...new Set(screens.flatMap((screen) => screen.roles))];
     const person = roles.length
       ? roles.map((role) => {
@@ -659,6 +697,7 @@ async function importStructured(root, source, content) {
       : "Lacuna: o Mapa de telas não indica o papel desta funcionalidade.";
     const backlog = resolve(root, await run(backlogScript, [
       "--title", title,
+      "--slug", slug,
       "--idea", `${feature.id} ${feature.text}`,
       "--problem", mvp.problem ?? "Lacuna: o MVP não declara o problema.",
       "--person", person,
@@ -666,7 +705,7 @@ async function importStructured(root, source, content) {
       "--context", `Funcionalidade ${feature.id} (${feature.situation}) importada de MVP.md e vinculada à milestone M01.`,
       "--root", root,
     ]));
-    const spec = resolve(root, await run(specScript, ["--title", title, "--root", root]));
+    const spec = resolve(root, await run(specScript, ["--title", title, "--slug", slug, "--root", root]));
     await writeFile(spec, renderImportedSpec(await readFile(spec, "utf8"), { feature, mvp, screens, entities, phases }), "utf8");
     const specRelative = relative(root, spec);
     let backlogContent = await readFile(backlog, "utf8");

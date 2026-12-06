@@ -179,6 +179,7 @@ vem de `--model` ou de `SPECSFY_MODEL`.
 | `tasks status` | Troca o status da tarefa (`T`) ou da tarefa de revisão (`R`): `open`, `in_progress`, `done`, `error`. | `<spec>`, `<task>`, `<status>`, `--flag <text>`, `--parallel`, `--no-time`, `--dismiss <reason>`, `--agent <agent>`, `--model <model>`, `--project <dir>` |
 | `tasks flag` | Grava (ou com `--clear` remove) a flag da tarefa, de até 160 caracteres. | `<spec>`, `<task>`, `--text <text>`, `--clear`, `--project <dir>` |
 | `specs repair` | Alinha os marcadores do `spec.md` com os status do `spec.json`. | `<spec>`, `--project <dir>` |
+| `specs rename` | Troca o slug da pasta da spec, mantendo o número, e atualiza os arquivos que citam o nome antigo. | `<spec>`, `<slug>`, `--dry-run`, `--project <dir>` |
 | `specs review list` | Lista as revisões registradas no `spec.json`. | `<spec>`, `--project <dir>` |
 | `specs review add` | Registra uma revisão: quem, tipo, resultado, resumo e tarefa. | `<spec>`, `--kind spec\|code\|interface\|mockup\|storybook`, `--result approved\|changes\|rejected`, `--summary <text>`, `--task <id>`, `--by <agent>`, `--project <dir>` |
 | `time start` | Abre uma entrada de tempo numa tarefa, numa etapa da spec ou num escopo fora de spec. | `[spec]`, `[task]`, `--stage <stage>`, `--scope mvp\|setup\|mockup\|project`, `--agent`, `--model`, `--note`, `--project <dir>` |
@@ -226,6 +227,23 @@ em desenvolvimento, `[x]` fechada e `[!]` com erro; os itens da checklist
 seguem só com `[ ]` e `[x]`. Quando marcador e JSON divergem, o Markdown
 vale para `open` e `done` e o JSON distingue `in_progress` e `error`;
 `specs repair` grava o status efetivo nos dois.
+
+#### Renomear uma spec
+
+`specs rename <spec> <slug>` dá um slug novo à pasta da spec e mantém o
+número: `specs rename 0001 cadastro-de-pacientes` move
+`specs/<estado>/0001-<antigo>/` para `specs/<estado>/0001-cadastro-de-pacientes/`
+e o item `specs/backlog/0001-<antigo>.md` para
+`specs/backlog/0001-cadastro-de-pacientes.md`. Em seguida troca o nome
+antigo da pasta, como nome inteiro, nos arquivos de texto que o citam: tudo
+em `specs/` (spec, backlog, milestones, inbox e pesquisa), `specs.md`, os
+JSON de `.specsfy/` (fora `.specsfy/run/`) e `mockup/routes.json`. O
+`spec.json`, a folha de ponto, as sugestões e os comentários apontam a spec
+pelo número, que não muda. Slug fora do kebab-case ASCII, igual ao atual ou
+com destino já existente sai com 2 (`USAGE`); `--dry-run` lista a mudança
+sem gravar. O uso típico é encurtar o nome das specs importadas de um
+`MVP.md` sem título curto (`0001-mvp-001-a-recepcao-cadastra-...`). Os
+movimentos aparecem no Git como arquivos renomeados.
 
 `tasks status ... error` exige flag. Só uma tarefa por spec fica
 `in_progress` por agente; outra pede o fechamento da anterior ou

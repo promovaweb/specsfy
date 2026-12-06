@@ -57,12 +57,18 @@ como sugestão do mockup.
    `Inertia::flash('success', '...')`, como declarado em `actions[].flash`.
 6. Registre as rotas com os caminhos de `mockup/routes.json`
    (`Route::resource('customers', CustomerController::class)`) sob o
-   middleware de autenticação aplicável.
+   middleware de autenticação aplicável. Rota atrás de login pede sessão
+   no `compare`: configure `servers.app.login` no `.specsfy/servers.json`
+   (uma rota de login de desenvolvimento, só no ambiente `local`) ou um
+   cabeçalho `Cookie` em `.specsfy/run/app-cookie`. Sem isso, o
+   redirecionamento para o login deixa a rota `skipped`, com o motivo.
 7. Teste com Pest e `assertInertia`: componente, chaves e tipos. Use
    `DatabaseTransactions`; `RefreshDatabase` é recusado pelo Specsfy.
 8. `specsfy compare --spec <spec>` pede cada rota à aplicação como visita
-   Inertia e lista chave faltando, chave sobrando ou tipo diferente. O gate
-   de entrega exige todas as rotas da spec sem diferença.
+   Inertia e lista chave faltando, chave sobrando ou tipo diferente. `errors`
+   e as props compartilhadas ficam fora da comparação, e os tipos que a
+   página declara valem em profundidade. O gate de entrega exige todas as
+   rotas da spec sem diferença.
 
 ## Variações do mockup no servidor
 

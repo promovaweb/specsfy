@@ -47,6 +47,8 @@ export type MvpSituation = (typeof MVP_SITUATIONS)[number];
 export interface MvpFeature {
   /** `MVP-001`, or `null` for an unnumbered item (usually `[negócio]`). */
   id: string | null;
+  /** Short title written as `**Título curto**:` right after the number, or `null`. */
+  short: string | null;
   text: string;
   situation: MvpSituation;
   /** Item marked `[negócio]`: stays only in `MVP.md`. */
@@ -157,6 +159,12 @@ export function parseTable(body: string): Array<Record<string, string>> {
 const list = (value: string | undefined) => (value ?? "").replace(/`/gu, "").split(/,|;|\s+e\s+/u).map((item) => item.trim()).filter(Boolean);
 const clean = (value: string | undefined) => (value ?? "").replace(/`/gu, "").trim();
 
+/**
+ * Short title of a feature: `**Cadastro de pacientes**:` (or `—`, `-`)
+ * right after the number and the situation, before the description.
+ */
+export const SHORT_TITLE = /^\*\*([^*]+?)\*\*\s*[:—–-]?\s*([\s\S]*)$/u;
+
 /** Parses the list items of `## Funcionalidades`, joining wrapped lines. */
 export function parseFeatures(body: string, offset = 0): MvpFeature[] {
   const items: Array<{ text: string; line: number }> = [];
@@ -172,13 +180,17 @@ export function parseFeatures(body: string, offset = 0): MvpFeature[] {
     const situation = (/`?\b(existente|parcial|planejada)\b`?/iu.exec(text.slice(0, 60))?.[1]?.toLowerCase() ?? "planejada") as MvpSituation;
     const [main, ...rest] = text.split(/\s+Fonte:\s+/u);
     const sources = rest.join(" ").split(/,\s*/u).map((item) => item.replace(/`/gu, "").replace(/\.$/u, "").trim()).filter(Boolean);
-    const body = (main ?? text)
+    const cleaned = (main ?? text)
       .replace(MVP_ID, "")
       .replace(/`?\[\s*neg[oó]cio\s*\]`?/iu, "")
       .replace(/^\s*`?(existente|parcial|planejada)`?\s*/iu, "")
       .replace(/\s+/gu, " ")
       .trim();
-    return { id: idMatch ? `MVP-${idMatch[1]!}` : null, text: body, situation, business, sources, line };
+    const titled = SHORT_TITLE.exec(cleaned);
+    const short = titled ? titled[1]!.trim() : null;
+    const described = titled ? titled[2]!.trim() : cleaned;
+    const body = titled ? described.charAt(0).toUpperCase() + described.slice(1) : described;
+    return { id: idMatch ? `MVP-${idMatch[1]!}` : null, short, text: body, situation, business, sources, line };
   });
 }
 
@@ -217,8 +229,14 @@ export function parseStructuredMvp(content: string): StructuredMvp {
   return { title, problem, roles, features, screens, entities, patterns };
 }
 
-/** Title of the backlog item and spec of a feature: number plus the first clause, single line. */
+/**
+ * Title of the backlog item and spec of a feature: the short title when
+ * `MVP.md` has one, otherwise the first clause of the text, single line,
+ * up to 60 characters, cut at a word and without an article or preposition
+ * at the end. The MVP number is not part of the title.
+ */
 export function featureTitle(feature: MvpFeature): string {
+  if (feature.short) return feature.short;
   const first = feature.text.split(/(?<=[.;])\s/u)[0]!.replace(/[.;]$/u, "");
   const words = first.split(/\s+/u);
   let short = "";
@@ -226,7 +244,35 @@ export function featureTitle(feature: MvpFeature): string {
     if ((short + " " + word).trim().length > 60) break;
     short = `${short} ${word}`.trim();
   }
-  return `${feature.id ?? "MVP"} ${short || first.slice(0, 60)}`.trim();
+  if (short.length < first.length) {
+    const kept = short.split(" ");
+    while (kept.length > 1 && SLUG_STOPWORDS.has(slugWord(kept[kept.length - 1]!))) kept.pop();
+    short = kept.join(" ").replace(/[,;:]$/u, "");
+  }
+  const title = (short || first.slice(0, 60)).trim();
+  return title ? title.charAt(0).toUpperCase() + title.slice(1) : (feature.id ?? "MVP");
+}
+
+/** A word folded for the stopword list: no accents, lower case, letters and digits only. */
+function slugWord(word: string): string {
+  return word.normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]/gu, "");
+}
+
+/** Articles and prepositions that never open or close a spec slug. */
+const SLUG_STOPWORDS = new Set(["a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "da", "do", "das", "dos", "em", "na", "no", "nas", "nos", "num", "numa", "por", "para", "pra", "com", "sem", "e", "ou", "ao", "aos", "pelo", "pela", "pelos", "pelas", "sob", "sobre", "entre", "ate", "que"]);
+
+/**
+ * Slug of the backlog item and spec of a feature: the short title in full,
+ * or, without it, at most five words of the title. Articles and
+ * prepositions are dropped from both ends; no \`mvp-NNN\` prefix (the link
+ * to the MVP lives in `spec.json` and in the backlog).
+ */
+export function featureSlug(feature: MvpFeature): string {
+  const words = featureTitle(feature).normalize("NFKD").replace(/\p{Diacritic}/gu, "").toLowerCase().split(/[^a-z0-9]+/u).filter(Boolean);
+  while (words.length && SLUG_STOPWORDS.has(words[0]!)) words.shift();
+  const kept = feature.short ? words : words.slice(0, 5);
+  while (kept.length > 1 && SLUG_STOPWORDS.has(kept[kept.length - 1]!)) kept.pop();
+  return kept.join("-") || (feature.id ?? "mvp").toLowerCase();
 }
 
 /** Entities of the map whose name (or plural) appears in the feature text. */
@@ -386,16 +432,17 @@ export async function importStructuredMvp(root: string, input?: { content: strin
   const unnumbered = mvp.features.filter((feature) => !feature.business && feature.situation !== "existente" && !feature.id);
   for (const feature of unnumbered) skipped.push({ mvp: null, title: feature.text, reason: "no MVP-NNN number: number the feature to import it" });
   const items: ImportedItem[] = [];
-  const pending: Array<{ feature: MvpFeature; title: string; screens: MvpScreen[]; entities: MvpEntity[] }> = build.map((feature) => ({
+  const pending: Array<{ feature: MvpFeature; title: string; slug: string; screens: MvpScreen[]; entities: MvpEntity[] }> = build.map((feature) => ({
     feature,
     title: featureTitle(feature),
+    slug: featureSlug(feature),
     screens: mvp.screens.filter((screen) => screen.features.includes(feature.id!)),
     entities: entitiesOf(feature, mvp.entities),
   }));
   const milestone = await createMilestone(root, source, content, mvp, pending.map(({ feature, title, screens, entities }) => ({
     title, mvp: feature.id!, situation: feature.situation, backlog: "", spec: "", screens: screens.map((screen) => screen.route), entities: entities.map((entity) => entity.name), reason: "",
   })), skipped, business, phases);
-  for (const { feature, title, screens, entities } of pending) {
+  for (const { feature, title, slug, screens, entities } of pending) {
     const roles = [...new Set(screens.flatMap((screen) => screen.roles))];
     const person = roles.length
       ? roles.map((role) => {
@@ -405,13 +452,14 @@ export async function importStructuredMvp(root: string, input?: { content: strin
       : "Lacuna: o Mapa de telas não indica o papel desta funcionalidade.";
     const backlog = await runCreator(root, "specsfy-02-backlog/scripts/iniciar_backlog.mjs", [
       "--title", title,
+      "--slug", slug,
       "--idea", `${feature.id} ${feature.text}`,
       "--problem", mvp.problem ?? "Lacuna: o MVP não declara o problema.",
       "--person", person,
       "--result", feature.text,
       "--context", `Funcionalidade ${feature.id} (${feature.situation}) importada de MVP.md e vinculada à milestone M01.`,
     ]);
-    const spec = await runCreator(root, "specsfy-03-specify/scripts/iniciar_spec.mjs", ["--title", title]);
+    const spec = await runCreator(root, "specsfy-03-specify/scripts/iniciar_spec.mjs", ["--title", title, "--slug", slug]);
     await writeTextAtomic(spec, renderImportedSpec(await readFile(spec, "utf8"), { feature, mvp, screens, entities, phases }));
     const specRelative = relative(root, spec);
     let backlogContent = await readFile(backlog, "utf8");

@@ -10,8 +10,10 @@
  *   variant, in a child process of this binary acting as Bun, from the
  *   project folder (so `@faker-js/faker` resolves from its `node_modules`);
  * - the props declared by the page itself (`interface …Props` or
- *   `type …Props` of `resources/js/pages/<Page>.tsx`), used when the data
- *   module cannot run and recorded as `declared` otherwise;
+ *   `type …Props` of `resources/js/pages/<Page>.tsx`), resolved in depth
+ *   with the types the page imports from the project (`ts-shape.ts`), used
+ *   when the data module cannot run and recorded as `declared` otherwise
+ *   (`compare` accepts the declared types besides the ones the data showed);
  * - the write routes: each form action becomes a route with validation of
  *   the fields named in its `errors`.
  *
@@ -33,6 +35,7 @@ import { dataTarget, pageFile, readRoutes, routesFilePath, type MockupAction, ty
 import { readProjectFile } from "./project-file.ts";
 import { specNumber } from "./spec-file.ts";
 import { projectBackend, stackInfo } from "./stacks.ts";
+import { declaredPropsShape } from "./ts-shape.ts";
 
 /** JSON types a prop can have. */
 export type ShapeType = "string" | "number" | "boolean" | "null" | "array" | "object";
@@ -157,6 +160,11 @@ export function pagePropsShape(source: string): Shape {
   return shape;
 }
 
+/** A declared shape without its `<path>.*` markers of open keys. */
+export function withoutOpenKeys(shape: Shape): Shape {
+  return Object.fromEntries(Object.entries(shape).filter(([key]) => !key.endsWith(".*")));
+}
+
 /** One write route of the contract (a form action). */
 export interface ContractAction {
   method: string;
@@ -176,7 +184,11 @@ export interface RouteContract {
   variants: string[];
   /** Props the controller must return (union of the variants). */
   props: Shape;
-  /** Props declared by the page types. */
+  /**
+   * Props declared by the page types, in depth (nested keys and array
+   * items). A `<path>.*` key marks a path whose keys are open
+   * (`Record<…>`, index signature, unknown named type).
+   */
   declared: Shape;
   /** `data` when the data module ran, `types` when only the page types were read, `none` otherwise. */
   source: "data" | "types" | "none";
@@ -276,10 +288,10 @@ function actionContract(action: MockupAction): ContractAction {
 export async function routeContract(root: string, route: MockupRoute, seed: number): Promise<RouteContract> {
   const variants = Array.isArray(route.variants) && route.variants.length ? route.variants.map(String) : ["default"];
   const file = typeof route.page === "string" ? pageFile(root, route.page) : null;
-  const declared = file ? pagePropsShape(await readFile(join(root, file), "utf8").catch(() => "")) : {};
+  const declared = file ? declaredPropsShape(await readFile(join(root, file), "utf8").catch(() => ""), root, join(root, file)) : {};
   const ran = typeof route.data === "string" ? await runDataFunction(root, route.data, variants, seed) : { variants: {}, shared: null, errors: ["route has no data"] };
   const values = Object.values(ran.variants);
-  const props = values.length ? mergeShapes(...values.map((value) => shapeOf(value))) : declared;
+  const props = values.length ? mergeShapes(...values.map((value) => shapeOf(value))) : withoutOpenKeys(declared);
   return {
     path: route.path,
     page: route.page,

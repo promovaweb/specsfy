@@ -49,7 +49,10 @@ describe("backend contract (spec 0035)", () => {
       customers: ["array"], "customers[]": ["object"], "customers[].id": ["string"], "customers[].name": ["string"], "customers[].active": ["boolean"], "customers[].seed": ["number"],
       total: ["number"], error: ["null", "string"],
     });
-    expect(route.declared).toEqual({ customers: ["array"], total: ["number"], error: ["null", "string"] });
+    expect(route.declared).toEqual({
+      customers: ["array"], "customers[]": ["object"], "customers[].id": ["string"], "customers[].name": ["string"], "customers[].active": ["boolean"],
+      total: ["number"], error: ["null", "string"],
+    });
     expect(route.actions).toEqual([{ method: "post", path: "/customers", redirect: "/customers", validates: ["name", "email"] }]);
     expect(Object.keys(contract.shared)).toContain("auth.user.name");
     const text = (await backendContractDef.execute(project.root, { spec: "0007" })).text;
@@ -72,7 +75,9 @@ describe("backend contract (spec 0035)", () => {
 
   test("stack defaults and the v2 field of a catalog entry", async () => {
     expect(stackFromCatalog("laravel-php")?.command).toBe("php artisan serve --host={host} --port={port}");
-    expect(stackFromCatalog("laravel-go", { v2: { server: "laravel serve --port={port}", test: "go test ./..." } })).toEqual({ command: "laravel serve --port={port}", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Go", test: "go test ./..." });
+    expect(stackFromCatalog("laravel-go", { v2: { server: "laravel serve --port={port}", test: "go test ./..." } })).toEqual({ command: "laravel serve --port={port}", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Go", test: "go test ./...", adapterProps: ["head"] });
+    expect(stackFromCatalog("laravel-go", { v2: { adapterProps: [] } })?.adapterProps).toEqual([]);
+    expect(stackFromCatalog("laravel-go", { v2: { adapterProps: "head" } })?.adapterProps).toEqual(["head"]);
     expect(stackFromCatalog("rails")).toBeNull();
     projectJson(project.root, "backend");
     expect(await appServer(project.root)).toMatchObject({ source: "stack", backend: "laravel-php", port: 8000 });
@@ -96,7 +101,8 @@ describe("backend contract (spec 0035)", () => {
   });
 
   test("the catalog v2 gives the serve command of the three stacks", async () => {
-    expect(stackInfo("laravel-php")).toEqual({ command: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test" });
+    expect(stackInfo("laravel-php")).toEqual({ command: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test", adapterProps: [] });
+    expect(stackInfo("laravel-go")?.adapterProps).toEqual(["head"]);
     expect(stackInfo("laravel-go")).toMatchObject({ command: "go run .", test: "go test ./..." });
     expect(stackInfo("laravel-rust")).toMatchObject({ command: "cargo run", test: "cargo test" });
     expect(stackInfo("rails")).toBeNull();

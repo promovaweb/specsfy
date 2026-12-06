@@ -8,7 +8,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { featureTitle, importStructuredMvp, isStructuredMvp, parseFeatures, parseStructuredMvp } from "../../src/domain/v2/mvp-import.ts";
+import { featureSlug, featureTitle, importStructuredMvp, isStructuredMvp, parseFeatures, parseStructuredMvp } from "../../src/domain/v2/mvp-import.ts";
 import { milestonesImportMvpDef } from "../../src/cli/commands/milestones.ts";
 import { isolate, makeProject } from "./helpers.ts";
 
@@ -31,7 +31,8 @@ Clínicas pequenas marcam consultas por telefone e caderno.
   Fonte: \`routes/web.php:12\`.
 - MVP-002 \`parcial\` A recepção cadastra um cliente com nome, telefone e
   e-mail e o encontra depois pela busca. Fonte: \`routes/web.php:30\`.
-- MVP-003 A recepção vê a agenda da semana e marca um horário livre.
+- MVP-003 **Agenda da semana**: a recepção vê a agenda da semana e marca um
+  horário livre.
 - MVP-004 O sistema envia o lembrete um dia antes, por e-mail.
 - \`[negócio]\` Definir o preço do plano pago.
 
@@ -88,7 +89,14 @@ describe("structured MVP.md (spec 0032)", () => {
     expect(mvp.screens[1]!.variants).toEqual(["padrão", "vazia", "erro"]);
     expect(mvp.entities.map((entity) => entity.name)).toEqual(["Cliente", "Agendamento"]);
     expect(mvp.patterns.map((pattern) => pattern.subject)).toEqual(["Entrada", "Listagens"]);
-    expect(featureTitle(mvp.features[2]!)).toBe("MVP-003 A recepção vê a agenda da semana e marca um horário livre");
+    expect(mvp.features[2]!.short).toBe("Agenda da semana");
+    expect(mvp.features[2]!.text).toBe("A recepção vê a agenda da semana e marca um horário livre.");
+    expect(featureTitle(mvp.features[2]!)).toBe("Agenda da semana");
+    expect(featureSlug(mvp.features[2]!)).toBe("agenda-da-semana");
+    expect(featureTitle(mvp.features[1]!)).toBe("A recepção cadastra um cliente com nome, telefone e e-mail");
+    expect(featureSlug(mvp.features[1]!)).toBe("recepcao-cadastra-um-cliente");
+    expect(featureSlug(parseFeatures("- MVP-001 A recepção cadastra um paciente com nome, data de nascimento, telefone, e-mail e convênio.\n")[0]!)).toBe("recepcao-cadastra-um-paciente");
+    expect(featureSlug(parseFeatures("- MVP-007 `parcial` **Cadastro de pacientes** — a recepção cadastra.\n")[0]!)).toBe("cadastro-de-pacientes");
     expect(isStructuredMvp(MVP)).toBe(true);
     expect(isStructuredMvp("# MVP\n\n## MVP-001 Pedidos\n\n## MVP-002 Estoque\n")).toBe(false);
     expect(parseFeatures("- MVP-009 `planejada` Algo.\n")[0]!.situation).toBe("planejada");
@@ -103,6 +111,9 @@ describe("structured MVP.md (spec 0032)", () => {
     const backlog = readdirSync(join(project.root, "specs", "backlog"));
     expect(backlog).toHaveLength(3);
     expect(backlog.some((name) => name.includes("mvp-001"))).toBe(false);
+    expect(backlog.sort()).toEqual(["0001-recepcao-cadastra-um-cliente.md", "0002-agenda-da-semana.md", "0003-sistema-envia-o-lembrete.md"]);
+    expect(result.items.map((entry) => entry.spec.split("/").slice(-2, -1)[0])).toEqual(["0008-recepcao-cadastra-um-cliente", "0009-agenda-da-semana", "0010-sistema-envia-o-lembrete"]);
+    expect(result.items[1]!.title).toBe("Agenda da semana");
     const milestone = readFileSync(join(project.root, result.milestone), "utf8");
     expect(milestone).toContain("Funcionalidades importadas: 3 (MVP-002, MVP-003, MVP-004)");
     expect(milestone).toContain("sem backlog nem spec de construção: MVP-001");

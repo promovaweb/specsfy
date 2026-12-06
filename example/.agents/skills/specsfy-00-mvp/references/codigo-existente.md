@@ -28,10 +28,10 @@ Cada funcionalidade recebe a situação:
 | `planejada` | não há código; veio da resposta da pessoa |
 
 ```markdown
-- MVP-004 `existente` A recepcionista vê a agenda da semana por profissional.
-  Fonte: `routes/web.php:41`, `resources/js/pages/schedule/index.tsx`.
-- MVP-005 `parcial` O cliente cancela pelo link do lembrete. Existe a rota,
-  falta a tela. Fonte: `routes/web.php:58`.
+- MVP-004 `existente` **Agenda da semana**: a recepcionista vê a agenda da
+  semana por profissional. Fonte: `routes/web.php:41`, `resources/js/pages/schedule/index.tsx`.
+- MVP-005 `parcial` **Cancelamento pelo cliente**: o cliente cancela pelo
+  link do lembrete. Existe a rota, falta a tela. Fonte: `routes/web.php:58`.
 ```
 
 - Funcionalidade `existente` não pede construção: `specsfy milestones

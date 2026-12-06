@@ -76,6 +76,12 @@ entidades`, `Padrões adotados`, `Problema` e `Público e papéis` e cria:
 
 Regras da importação:
 
+- o título e o nome da pasta de cada backlog e spec saem do título curto
+  (`MVP-003 **Cadastro de clientes**: ...` cria
+  `specs/draft/0003-cadastro-de-clientes/`), sem o número `MVP-NNN`, que
+  fica no backlog e no `spec.json`; sem título curto, o título é a primeira
+  oração da frase (até 60 caracteres) e o nome da pasta fica com no máximo
+  cinco palavras dela, sem artigo nem preposição nas pontas;
 - funcionalidade `existente` não gera backlog nem spec de construção: fica
   só listada na `M01`;
 - item marcado `[negócio]` fica só no `MVP.md`, sem backlog nem spec;

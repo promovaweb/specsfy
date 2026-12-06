@@ -77,12 +77,21 @@ entrega as mesmas props; as páginas não são reescritas.
 2. Responda cada rota com `inertia.Render("customers/index", inertia.Props{...})`, usando o adaptador Inertia do próprio framework (`go.laravel.com/inertia`).
    Listas vazias saem como `[]` e `error` sai nulo quando deu certo.
 3. Escrita valida os campos do formulário do mockup, devolve os erros por
-   campo e redireciona com o flash declarado em `mockup/routes.json`.
+   campo e redireciona com o flash declarado em `mockup/routes.json`,
+   gravado com `r.Session().Flash` e copiado pelo `share` do
+   `bootstrap/app.go` para `props.flash`, onde o mockup o lê.
 4. A variação `loading` corresponde à prop principal ausente: prop
    adiada ou recarga parcial no servidor.
 5. Suba a aplicação com `go run .` (campo `v2.server` do catálogo, usado
    pelo `specsfy serve`), teste com `go test ./...` (campo `v2.test`) e rode
-   `specsfy compare --spec <spec>` até nenhuma rota mostrar diferença.
+   `specsfy compare --spec <spec>` até nenhuma rota mostrar diferença. A
+   prop `head` do adaptador e `errors` ficam fora da comparação. Rota
+   atrás de `auth.Authenticate{}` pede `servers.app.login` no
+   `.specsfy/servers.json`; sem ele a rota sai `skipped`.
+
+Antes do primeiro comando `go`, confira a linha `toolchain go1.27.0` no
+`go.mod`: o `laravel new --go` (v0.2.0) grava só `go 1.27`, e um Go local
+anterior falha ao tentar baixar `go1.27`.
 
 O que falta em relação ao Laravel em PHP está listado na referência: não há Wayfinder nem Pest, e o exemplo pede o Go declarado no `go.mod` do esqueleto.
 
@@ -142,8 +151,9 @@ variações e as fontes estão em
 - Declarar as regras com `validation.For(f, rule.Field(&f.Campo, ...))` em
   receiver de ponteiro, para que um nome de campo errado não compile.
 - Autorizar toda ação protegida com `auth.Authorize(r, ...)` e uma ability
-  `auth.Ability[models.User]` que confere o dono do registro. Middleware de
-  autenticação e validação não autorizam. Entre tenants, responder `404`.
+  `auth.Ability[models.User]` que confere o dono do registro (desde a
+  v0.2.0, a função interna recebe `ctx context.Context` antes do
+  usuário). Middleware de autenticação e validação não autorizam. Entre tenants, responder `404`.
 - Manter `json:"-"` em `Password`, `RememberToken` e em todo campo secreto
   do model de usuário, para que não cheguem às props do Inertia nem ao JSON.
 - Carregar relações com `.With(...)` em toda listagem que as usa. O

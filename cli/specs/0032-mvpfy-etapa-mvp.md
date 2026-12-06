@@ -73,6 +73,41 @@ do código.
 - [x] `import-mvp` a partir de um `MVP.md` de exemplo com mapas.
 - [x] Contrato da skill nos testes de `skills/tests/`.
 
+## Adendo: lote R (2026-12-06)
+
+As specs importadas saíam com a pasta
+`0001-mvp-001-a-recepcao-cadastra-um-paciente-com-nome-data-de`.
+
+- O `MVP.md` aceita um título curto por funcionalidade, em negrito logo
+  depois do número e da situação: `- MVP-001 **Cadastro de pacientes**: a
+  recepção cadastra...` (separador `:`, `—` ou `-`).
+- Com título curto, título e slug saem dele (`0001-cadastro-de-pacientes`).
+  Sem título curto, o título é a primeira oração até 60 caracteres, sem
+  artigo nem preposição no fim, e o slug tem no máximo cinco palavras desse
+  título, sem artigo nem preposição nas pontas. O prefixo `mvp-NNN` sai do
+  título e do slug; o vínculo fica no backlog e no `spec.json`.
+- O binário (`featureTitle`, `featureSlug`) e o script
+  `importar_mvp.mjs` aplicam a mesma regra e criam os mesmos arquivos.
+- A skill `specsfy-00-mvp` pede o título curto, e o exemplo de `MVP.md`
+  traz um em cada funcionalidade.
+- Command `specs rename <spec> <slug>` e tool `spec_rename` renomeiam
+  specs já importadas: movem a pasta e o backlog e trocam o nome antigo nos
+  arquivos que o citam.
+
+### Tasks do adendo
+
+- [x] Título curto e slug no binário e no script.
+- [x] Skill, exemplo e documentação.
+- [x] `specs rename` com `--dry-run`.
+
+### Tests do adendo
+
+- [x] `tests/v2/mvp-import.test.ts`: título curto, slug curto sem título e
+  nomes das pastas criadas.
+- [x] `skills/tests/mvp-import.test.mjs`: o mesmo pelo script.
+- [x] `tests/v2/spec-rename.test.ts`: pasta, backlog, citações, `--dry-run`
+  e recusas.
+
 ## Notes
 
 - 2026-12-06: o Luiz pediu o MVPfy embutido como dependência, conversa

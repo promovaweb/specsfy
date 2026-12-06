@@ -155,6 +155,20 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   npm, site e Hub, e recusa versão estável fora de `main`. O
   `compareVersions` do `update` coloca a pré-release antes da estável.
 
+- Título curto no `MVP.md` (lote R, spec 0032): `- MVP-001 **Cadastro de
+  pacientes**: a recepção cadastra...` dá título e slug às specs e aos
+  itens de backlog importados (`0001-cadastro-de-pacientes`), sem o prefixo
+  `mvp-NNN`. Sem título curto, o slug fica com no máximo cinco palavras,
+  sem artigo nem preposição nas pontas. O binário e o script
+  `importar_mvp.mjs` seguem a mesma regra; a skill `specsfy-00-mvp` pede o
+  título curto.
+- Command `specs rename <spec> <slug>` e tool `spec_rename`: trocam o slug
+  da pasta da spec, mantendo o número, movem o item de backlog e atualizam
+  os arquivos que citam o nome antigo; `--dry-run` só lista.
+- Campo `adapterProps` no `v2` do catálogo de especialistas: props que o
+  adaptador do Inertia acrescenta em toda resposta (`head` em `laravel-go` e
+  `laravel-rust`), deixadas fora do `compare`.
+
 ### Alterado
 
 - O showcase da TUI lê os servidores sem sondar as portas da máquina
@@ -194,6 +208,26 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
 
 ### Corrigido
 
+- `compare` (lote R, spec 0035): a prop `head` do Laravel for Go aparecia
+  como `extra` em todas as rotas; `errors` só ficava de fora quando o
+  contrato não tinha a chave, então a variação `invalid` reprovava o GET;
+  e os tipos comparados eram só os vistos nos dados de exemplo, então um
+  campo declarado `string | null` reprovava quando o mockup só mostrava
+  `null`. Agora as props do adaptador e `errors` ficam sempre fora e
+  aparecem na linha `ignored`, e os tipos declarados pelas páginas valem em
+  profundidade, com os tipos importados de `resources/js/types/`.
+- `compare` com o build do Vite em `public/build`: a visita ia sem
+  `X-Inertia-Version`, recebia `409`, e o recuo para o HTML lia o atributo
+  (`app`) do `<script data-page="app" type="application/json">` do Inertia
+  v3, então todas as rotas saíam `error`. Agora o `409` leva à página HTML
+  (em `X-Inertia-Location`, quando vem), a versão é lida dela e a visita
+  Inertia se repete com `X-Inertia-Version`; o leitor de HTML aceita o
+  script do Inertia v3 e o atributo `data-page` do elemento raiz. A resposta `401`
+  ou `419` de rota protegida passa a ser `skipped`, com o motivo.
+- Especialista `laravel-go` conferido na `go.laravel.com` v0.2.0: linha
+  `toolchain go1.27.0` no `go.mod`, flash pela sessão lido no `share` em
+  `props.flash`, assinatura nova de `auth.Ability` e aviso de rotas atrás
+  de login no `compare` (também em `laravel` e `laravel-rust`).
 - Cópia das skills para o Claude Code: o `install` e o `update` decidiam
   o que faltava só por `.agents/skills/<nome>`, então um projeto que já
   tinha as skills ali ficava com poucas em `.claude/skills/`. Com

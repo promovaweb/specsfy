@@ -47,12 +47,18 @@ padrão, registre e siga.
 
 ## Escrever as funcionalidades
 
-Cada funcionalidade é uma frase de uso, com o papel e o resultado:
+Cada funcionalidade tem um título curto em negrito, de duas a quatro
+palavras, e uma frase de uso, com o papel e o resultado:
 
 ```markdown
-- MVP-003 A recepcionista cadastra um cliente com nome, telefone e e-mail e
-  o encontra depois pela busca.
+- MVP-003 **Cadastro de clientes**: a recepcionista cadastra um cliente com
+  nome, telefone e e-mail e o encontra depois pela busca.
 ```
+
+- O título curto vira o título e o nome da pasta da spec importada
+  (`0003-cadastro-de-clientes`). Escreva-o como um nome de assunto, sem
+  verbo nem número. Quando a pessoa não sugerir um, proponha você e
+  pergunte se serve.
 
 - Uma funcionalidade cabe em uma spec. Frase com "e também" costuma ser
   duas.

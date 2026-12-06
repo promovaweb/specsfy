@@ -74,6 +74,57 @@ pessoa vê o mockup e a aplicação lado a lado e confere se batem.
   chave faltando e com tipo trocado.
 - [x] Fase `backend` recusada sem a aprovação do mockup.
 
+## Adendo: lote R (2026-12-06)
+
+O projeto de exemplo em Laravel for Go revelou três defeitos do `compare`
+e um quarto no caminho HTML.
+
+- Props do adaptador: o Laravel for Go acrescenta `head` em toda resposta
+  Inertia. O `v2` do catálogo ganha `adapterProps` (padrão `["head"]` em
+  `laravel-go` e `laravel-rust`, `[]` em `laravel-php`), e o `compare`
+  deixa essas props de fora.
+- `errors` fica sempre fora da comparação, tenha o contrato a chave ou não
+  (a variação `invalid` punha `errors.*` no contrato e o GET reprovava).
+- Tipos declarados: `RouteContract.declared` passa a ser o tipo `…Props` da
+  página em profundidade, com os tipos importados do projeto
+  (`src/domain/v2/ts-shape.ts`). O `compare` aceita o tipo declarado além
+  do tipo visto nos dados, aceita a ausência de prop opcional e não acusa
+  como sobrando uma chave declarada ou sob caminho aberto (`<caminho>.*`).
+- Cada rota lista em `ignored` as props deixadas de fora, com o motivo
+  (`shared`, `errors`, `adapter`).
+- Com o build do Vite em `public/build`, a visita sem `X-Inertia-Version`
+  recebe `409`. `fetchInertiaPage` passa a pedir a página HTML (em
+  `X-Inertia-Location`, quando vem), ler a versão do objeto da página e
+  repetir a visita com `X-Inertia-Version`. `pageFromHtml` lê o
+  `<script data-page="app" type="application/json">` do Inertia v3 e o
+  atributo `data-page` do elemento raiz.
+- Resposta `401` ou `419` vira `skipped` com o motivo, como o
+  redirecionamento para o login (o Laravel for Go responde `401` quando a
+  aplicação não tem rota `login`).
+- O especialista `laravel-go` foi conferido na `go.laravel.com` v0.2.0:
+  linha `toolchain go1.27.0`, flash pela sessão lido no `share` em
+  `props.flash` e aviso de rotas atrás de login (`servers.app.login`), este
+  também em `laravel` e `laravel-rust`.
+
+### Tasks do adendo
+
+- [x] `adapterProps` no catálogo, em `stacks.ts` e no `compare`.
+- [x] `errors` sempre ignorado e linha `ignored` na saída.
+- [x] Tipos declarados em profundidade no contrato e na comparação.
+- [x] `<script data-page>` do Inertia v3 e `401` como `skipped`.
+- [x] Especialista `laravel-go` na v0.2.0 e aviso de login nas três stacks.
+
+### Tests do adendo
+
+- [x] `tests/v2/compare-declared.test.ts`: ficha do paciente com
+  `history[].notes` declarado `string | null`, sem tipo declarado e com tipo
+  fora da união; `head` e `errors` ignorados.
+- [x] `tests/v2/compare.test.ts`: `<script data-page>`, resposta `401` e
+  `409` repetido com a versão lida do HTML, nas duas formas de HTML.
+- [x] Ensaio contra a aplicação Go do exemplo, com `public/build`
+  presente e sem proxy: `/patients`, `/patients/create`,
+  `/patients/:patient` e `/schedule` saem `match`.
+
 ## Notes
 
 - 2026-12-06: o Luiz pediu o back-end só depois do mockup aprovado e a

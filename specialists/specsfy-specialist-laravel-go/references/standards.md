@@ -1,9 +1,11 @@
 # Padrões e referências Laravel for Go
 
-Revisado em 2026-12-03 contra: `laravel/go` v0.1.1 (esqueleto, `AGENTS.md` e
+Revisado em 2026-12-03 contra `laravel/go` v0.1.1 (esqueleto, `AGENTS.md` e
 skills de `.agents/skills/`), `laravel/go-framework` na branch `0.x`
 (módulo `go.laravel.com`, pasta `docs/` e `UPGRADE.md`) e a documentação
-publicada em `laravel.com/go/docs`.
+publicada em `laravel.com/go/docs`. Conferido de novo em 2026-12-06 contra
+`go.laravel.com` v0.2.0, a versão que o `laravel new --go` instala hoje,
+com a pasta `docs/` e o `upgrade.md` do módulo instalado.
 
 O framework está em `0.x`. Até a 1.0, uma versão menor pode mudar a API
 pública. A versão do `go.mod` do projeto e a documentação do módulo instalado
@@ -153,7 +155,9 @@ recusa a suíte quando o projeto tem banco (`DATABASE_URL` ou migrations em
 ### Autorização
 
 - Ability como função que devolve `auth.Ability[models.User]`, logo abaixo
-  do model.
+  do model. Desde a v0.2.0 a função interna recebe o contexto:
+  `func(ctx context.Context, user *models.User) error`, e `auth.Allows` e
+  `auth.AuthorizeFor` recebem `r` antes do registro.
 - `auth.Allow(condição)` para o caso comum e `auth.Deny("...")` quando a
   recusa precisa de mensagem.
 - Um middleware de sessão para um tipo `User`. Papel fica no `User` e é
@@ -202,6 +206,8 @@ recusa a suíte quando o projeto tem banco (`DATABASE_URL` ou migrations em
 - [Deploy](https://laravel.com/go/docs/deployment)
 - [Inertia v3, lado do cliente](https://inertiajs.com/docs/v3)
 
-Versões em 03/12/2026: esqueleto `laravel/go` v0.1.1, módulo
-`go.laravel.com` v0.1.1 e Go 1.27 no `go.mod` do esqueleto. Confira o
+Versões em 06/12/2026: módulo `go.laravel.com` v0.2.0, instalado pelo
+`laravel new --go`, e `go 1.27` no `go.mod` do esqueleto, sem a linha
+`toolchain`. Acrescente `toolchain go1.27.0` ao `go.mod`: sem ela, um Go
+local anterior tenta baixar `go1.27`, que não existe, e falha. Confira o
 `go.mod` do projeto antes de assumir qualquer uma delas.

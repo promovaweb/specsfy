@@ -23,26 +23,36 @@ export interface StackInfo {
   adapter: string;
   /** Command of the server tests. */
   test: string;
+  /**
+   * Props the Inertia adapter of the stack adds to every response (the
+   * `head` of Laravel for Go and Laravel for Rust). `compare` leaves them
+   * out of the comparison and lists them as ignored.
+   */
+  adapterProps: string[];
 }
 
 /** Defaults by `stack.backend`, used when the catalog entry has no `v2` field. */
 export const STACK_DEFAULTS: Readonly<Record<string, StackInfo>> = {
-  "laravel-php": { command: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test" },
-  "laravel-go": { command: "go run .", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Go", test: "go test ./..." },
-  "laravel-rust": { command: "cargo run", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Rust", test: "cargo test" },
+  "laravel-php": { command: "php artisan serve --host={host} --port={port}", pages: "resources/js/pages", adapter: "inertiajs/inertia-laravel", test: "php artisan test", adapterProps: [] },
+  "laravel-go": { command: "go run .", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Go", test: "go test ./...", adapterProps: ["head"] },
+  "laravel-rust": { command: "cargo run", pages: "resources/js/pages", adapter: "Inertia adapter of Laravel for Rust", test: "cargo test", adapterProps: ["head"] },
 };
 
 /**
  * Reads the optional `v2` field of a specialist catalog entry
- * (`{ server, pages, adapter, test }`) over the defaults of the stack.
- * Unknown or missing values keep the default.
+ * (`{ server, pages, adapter, test, adapterProps }`) over the defaults of
+ * the stack. Unknown or missing values keep the default; an empty
+ * `adapterProps` list is kept (no adapter prop is ignored).
  */
 export function stackFromCatalog(backend: string, entry?: { v2?: unknown } | null): StackInfo | null {
   const base = STACK_DEFAULTS[backend];
   if (!base) return null;
   const v2 = entry?.v2 && typeof entry.v2 === "object" ? entry.v2 as Record<string, unknown> : {};
   const text = (value: unknown, fallback: string) => (typeof value === "string" && value.trim() ? value.trim() : fallback);
-  return { command: text(v2.server ?? v2.command, base.command), pages: text(v2.pages, base.pages), adapter: text(v2.adapter, base.adapter), test: text(v2.test, base.test) };
+  const adapterProps = Array.isArray(v2.adapterProps) && v2.adapterProps.every((item) => typeof item === "string")
+    ? (v2.adapterProps as string[]).map((item) => item.trim()).filter(Boolean)
+    : base.adapterProps;
+  return { command: text(v2.server ?? v2.command, base.command), pages: text(v2.pages, base.pages), adapter: text(v2.adapter, base.adapter), test: text(v2.test, base.test), adapterProps };
 }
 
 /** Catalog entry whose `v2.backend` is `backend`, from the given or the embedded catalog. */

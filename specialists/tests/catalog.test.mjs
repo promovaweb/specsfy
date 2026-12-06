@@ -156,7 +156,8 @@ test('as três stacks Laravel publicam o campo v2 da fase de servidor (spec 0035
   assert.deepEqual(catalog.filter(item => item.v2).map(item => item.name).sort(), Object.keys(stacks).sort());
   for (const [name, [backend, server, testCommand]] of Object.entries(stacks)) {
     const { v2 } = entry(name);
-    assert.deepEqual(Object.keys(v2).sort(), ['adapter', 'backend', 'pages', 'server', 'test']);
+    assert.deepEqual(Object.keys(v2).sort(), ['adapter', 'adapterProps', 'backend', 'pages', 'server', 'test']);
+    assert.deepEqual(v2.adapterProps, backend === 'laravel-php' ? [] : ['head']);
     assert.equal(v2.backend, backend);
     assert.equal(v2.server, server);
     assert.equal(v2.pages, 'resources/js/pages');

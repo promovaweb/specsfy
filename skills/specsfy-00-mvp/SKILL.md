@@ -56,7 +56,10 @@ mapa de entidades, a numeração das funcionalidades e a importação.
 3. Mostre à pessoa a seção `Padrões adotados` e pergunte se ela quer trocar
    algum. Cada troca altera o `MVP.md` antes da importação.
 4. Monte os mapas e numere as funcionalidades conforme
-   [references/mapas.md](references/mapas.md).
+   [references/mapas.md](references/mapas.md). Cada funcionalidade leva um
+   título curto em negrito depois do número
+   (`MVP-003 **Cadastro de clientes**: a recepção cadastra...`); ele dá o
+   nome da spec importada. Proponha o título quando a pessoa não der um.
 5. Importe: `specsfy milestones import-mvp --project <raiz>` (tool
    `milestones_import_mvp`). Confira na saída os vínculos `mvp_links`: cada
    funcionalidade de desenvolvimento precisa de um item de backlog e de uma

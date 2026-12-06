@@ -72,7 +72,9 @@ test('MVP estruturado: uma spec por funcionalidade, [negócio] só no MVP.md e M
  assert.ok(!existsSync(join(root,'specs/backlog')) || readdirSync(join(root,'specs/backlog')).every(name=>!read(`specs/backlog/${name}`).includes('preço do plano')));
  const customers=output.items.find(item=>item.mvp==='MVP-003');
  assert.deepEqual(customers.screens,['/customers','/customers/create']);assert.deepEqual(customers.entities,['Cliente']);
- assert.ok(customers.title.length<=68,customers.title);
+ assert.equal(customers.title,'Cadastro de clientes');
+ assert.match(customers.spec,/specs\/draft\/0003-cadastro-de-clientes\/spec\.md$/u);assert.match(customers.backlog,/specs\/backlog\/0003-cadastro-de-clientes\.md$/u);
+ assert.ok(output.items.every(item=>!/mvp-\d/u.test(item.spec)&&!/mvp-\d/u.test(item.backlog)),'slug sem o prefixo mvp-NNN');
  includes(read(customers.backlog),['| MVP | MVP-003 |','| Milestones | M01 |','| Status | Promoted |','## Registros confirmados no MVP']);
  const spec=read(customers.spec);
  includes(spec,['**Lista de clientes** — rota `/customers`','**Cliente** (Mapa de entidades do `MVP.md`)','Padrões adotados no `MVP.md`','MVP-003: A recepção cadastra um cliente','| Milestones | M01 |']);
@@ -85,8 +87,8 @@ test('MVP estruturado: uma spec por funcionalidade, [negócio] só no MVP.md e M
 });
 test('MVP estruturado: existente não gera backlog nem spec; parcial registra o contexto; mockup-first separa as fases',t=>{
  const text=structured
-  .replace('- MVP-001 O dono','- MVP-001 `existente` O dono')
-  .replace('- MVP-003 A recepção','- MVP-003 `parcial` A recepção')
+  .replace('- MVP-001 **Conta','- MVP-001 `existente` **Conta')
+  .replace('- MVP-003 **Cadastro','- MVP-003 `parcial` **Cadastro')
   .replace('encontra depois pela busca.','encontra depois pela busca. Fonte: `routes/web.php:41`.');
  const {root,output,read}=runStructured(t,text,'mockup-first');
  assert.equal(output.flow,'mockup-first');assert.equal(output.phases,true);
@@ -103,4 +105,11 @@ test('MVP estruturado: existente não gera backlog nem spec; parcial registra o 
  assert.deepEqual(json.phases,{interface:{phase:'mockup',routes:['/customers','/customers/create']},backend:{phase:'backend',requires:'mockup.approvedAt'}});
  const routine=output.items.find(item=>item.mvp==='MVP-009');
  assert.deepEqual(routine.screens,[]);includes(read(routine.backlog),['Telas: nenhuma no Mapa de telas']);
+});
+test('MVP estruturado sem título curto: slug com no máximo cinco palavras, sem artigo nem preposição nas pontas',t=>{
+ const text=structured.replace(/- MVP-003 \*\*Cadastro de clientes\*\*: a recepção/u,'- MVP-003 A recepção');
+ const {output}=runStructured(t,text);
+ const customers=output.items.find(item=>item.mvp==='MVP-003');
+ assert.equal(customers.title,'A recepção cadastra um cliente com nome, telefone e e-mail');
+ assert.match(customers.spec,/0003-recepcao-cadastra-um-cliente\/spec\.md$/u);
 });

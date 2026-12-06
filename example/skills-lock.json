@@ -4,7 +4,7 @@
     "specsfy-00-mvp": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "3877314d90c4482bdd875dab8880b73bfbbc3cd11a38786f9b43ff6e75ebd71e"
+      "computedHash": "ff0d8744ee6c4d6c0995755de25dbf60a8ff6bfb3302c0a06276c6e4ba8e990b"
     },
     "specsfy-01-inbox": {
       "source": "../skills",
@@ -54,7 +54,7 @@
     "specsfy-milestones": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "bed016adf333b4e781dd7ee6c2419b2ba4784c850e2fa0d861a594721db966fc"
+      "computedHash": "2482acd221e1099d3b618432765a260b15ca20d06d2716061dc20728819cb492"
     },
     "specsfy-mockup-review": {
       "source": "../skills",
@@ -109,7 +109,7 @@
     "specsfy-specialist-laravel": {
       "source": "../specialists",
       "sourceType": "local",
-      "computedHash": "b4169091b3af8c5c579bcf09fbad742fed5e02168828b8dc7a545fc871d8bd24"
+      "computedHash": "2d9bfa4520f6b55db1b03ee115f38d83b711e25e6a59a1f2d0bf51120b2b3cf3"
     },
     "specsfy-specialist-modeling": {
       "source": "../specialists",

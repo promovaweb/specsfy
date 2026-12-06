@@ -40,6 +40,26 @@ A escolha de índices e planos de consulta fica com [PostgreSQL](postgres.md).
 3. Cria o teste de feature em `tests/feature/` com `tests.New(t)`. Depois da
    falha esperada, implementa a menor mudança que faz o teste passar.
 
+## Versão conferida e a linha `toolchain`
+
+O especialista foi conferido em 06/12/2026 com `go.laravel.com` v0.2.0,
+a versão que o `laravel new --go` instala hoje. Numa versão diferente, o
+agente lê o `upgrade.md` da documentação instalada antes de escrever
+código. Na v0.2.0, por exemplo, as abilities de autorização passaram a
+receber o contexto e o cache trocou `cache.Named` por `cache.Use`.
+
+O `laravel new --go` grava só `go 1.27` no `go.mod`. Se o seu Go local
+for mais antigo, todo comando `go` falha ao tentar baixar `go1.27`, que
+não existe. Acrescente a versão exata logo abaixo da linha `go`:
+
+```text
+go 1.27
+
+toolchain go1.27.0
+```
+
+Com ela, o Go baixa o `go1.27.0` sozinho na primeira vez.
+
 ## Documentação do módulo
 
 Você pode localizar a pasta de documentação da versão que o projeto usa:
@@ -80,14 +100,28 @@ entregar às páginas exatamente os mesmos dados. Nada nas telas é refeito.
 2. O agente escreve um handler que devolve `inertia.Render` com a mesma página e os mesmos campos. Lista vazia vai como
    lista vazia, e o campo `error` vai vazio quando deu tudo certo.
 3. Os formulários validam os mesmos campos do mockup e devolvem o erro de
-   cada campo.
+   cada campo. A mensagem de sucesso vai para a sessão
+   (`r.Session().Flash`), e a função `share` do `bootstrap/app.go` a
+   entrega em `props.flash`, onde as telas do mockup procuram. O
+   `inertia.Flash` manda a mensagem para outro lugar da página, que o
+   mockup não lê.
 4. A aplicação sobe com `go run .` e os testes rodam com `go test ./...`, os
    comandos que o Specsfy usa para essa stack.
 5. `specsfy compare --spec <spec>` pede cada tela à aplicação e aponta
    campo faltando, sobrando ou com tipo diferente. A entrega só fecha sem
-   diferença.
+   diferença. O campo `head`, que o Laravel for Go acrescenta em toda
+   resposta, e o campo `errors` ficam de fora e aparecem na linha
+   `ignored`. Os tipos escritos nas telas valem: um campo declarado
+   `string | null` aceita texto e vazio, mesmo que os dados falsos só
+   tenham mostrado um deles.
+6. Se as rotas ficam atrás de login (`auth.Authenticate{}`), o `compare`
+   precisa de uma sessão: aponte uma rota de login de desenvolvimento em
+   `servers.app.login`, no `.specsfy/servers.json`. Sem isso, a tela sai
+   como `skipped`. Um projeto sem tela de login não coloca as rotas atrás
+   de `auth.Authenticate{}`: sem rota `login`, ele responde `401`.
 
-Diferente do Laravel em PHP, não há Wayfinder para gerar as rotas em TypeScript: as páginas usam os caminhos escritos (`/customers`). O exemplo pede a versão de Go do esqueleto (1.27).
+Diferente do Laravel em PHP, não há Wayfinder para gerar as rotas em TypeScript: as páginas usam os caminhos escritos (`/customers`). O exemplo pede a versão de Go do esqueleto (1.27) e foi compilado e
+testado com `go.laravel.com` v0.2.0.
 
 O especialista traz um exemplo completo, o cadastro de clientes
 (`Customers`): a página da lista, o cartão do cliente com a sua story, os

@@ -45,8 +45,13 @@ func TestCustomerStoreValidatesAndRedirects(t *testing.T) {
 	client.AssertDatabaseHas("customers", db.Values{"email": "diana@example.com"})
 }
 
-func TestGuestsAreSentToTheLogin(t *testing.T) {
+// The skeleton of `laravel new --go` (go.laravel.com v0.2.0) has no route
+// named login, so auth.Authenticate answers 401 to a guest. Once the
+// application has a login route, it redirects instead:
+// client.Get("/customers").AssertRedirect("/login"). Either way `specsfy
+// compare` needs servers.app.login to read the page.
+func TestGuestsAreRefused(t *testing.T) {
 	client := tests.New(t)
 
-	client.Get("/customers").AssertRedirect("/login")
+	client.Get("/customers").AssertUnauthorized()
 }

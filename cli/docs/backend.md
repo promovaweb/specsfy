@@ -38,6 +38,24 @@ formato, o `milestones import-mvp` faz a importação pelo próprio binário:
 | `planejada` (ou sem situação) | Backlog e spec Draft. |
 | item `[negócio]` | Fica só no `MVP.md`. |
 
+Cada funcionalidade pode ter um título curto em negrito logo depois do
+número e da situação (`- MVP-003 **Cadastro de clientes**: a recepção
+cadastra...`; o separador pode ser `:`, `—` ou `-`). Com ele, o título do
+backlog e da spec é o título curto, e o slug da pasta sai dele inteiro
+(`specs/draft/0003-cadastro-de-clientes/`). Sem título curto, o título é a
+primeira oração da frase, até 60 caracteres, cortada numa palavra e sem
+artigo nem preposição no fim; o slug fica com no máximo cinco palavras
+desse título, sem artigo nem preposição nas pontas
+(`0001-recepcao-cadastra-um-paciente`). O número `MVP-NNN` não entra no
+título nem no slug: o vínculo com o MVP fica no backlog e no `spec.json`. O
+script `importar_mvp.mjs` da skill `specsfy-milestones` aplica a mesma
+regra, então o binário e o script criam os mesmos arquivos.
+
+Specs importadas antes, com slug longo (`0001-mvp-001-a-recepcao-...`),
+mudam de nome com `specs rename <spec> <slug>`: o command move a pasta e o
+item de backlog e troca o nome antigo nos arquivos que o citam (veja
+[`cli.md`](cli.md)).
+
 Cada spec criada recebe as telas do mapa que atendem a funcionalidade (rota,
 papel e variações), as entidades citadas no texto e os padrões adotados. No
 fluxo `mockup-first`, a seção de tarefas ganha a separação entre a fase de
@@ -86,22 +104,55 @@ adaptador do Inertia e o comando de teste de cada stack (`laravel-php`,
 especialistas (`backend`, `server`, `pages`, `adapter`, `test`) substitui
 esses valores. O catálogo publica esse campo para `laravel`
 (`php artisan serve --host={host} --port={port}`), `laravel-go` (`go run .`)
-e `laravel-rust` (`cargo run`).
+e `laravel-rust` (`cargo run`). O campo `adapterProps` do mesmo `v2` lista
+as props que o adaptador do Inertia acrescenta em toda resposta e que o
+`compare` deixa de fora: `head` em `laravel-go` e `laravel-rust`, nenhuma em
+`laravel` (lista vazia). Sem o campo, valem esses padrões.
 
 ### Comparação com a aplicação
 
 O `compare` pede cada rota à aplicação como visita Inertia
-(`X-Inertia: true`; numa resposta HTML, lê o objeto da página em
-`data-page`) e confere, sem navegador, se o componente é a página do mockup
-e se as props têm as mesmas chaves e tipos do contrato. Props compartilhadas
-(`mockup/shared.ts`) e `errors` ficam de fora. Diferença de chave (faltando
-ou sobrando) ou de tipo é listada por rota.
+(`X-Inertia: true`). Com o build do Vite em `public/build`, a aplicação
+responde `409` à visita sem `X-Inertia-Version`: o `compare` pede então a
+página como visita comum (no endereço de `X-Inertia-Location`, quando vem),
+lê a versão no objeto da página do HTML e repete a visita Inertia com
+`X-Inertia-Version`. Se a repetição falhar, vale o objeto da página do HTML.
+No HTML, o objeto é lido no `<script data-page="app" type="application/json">`
+do Inertia v3 ou no atributo `data-page` do elemento raiz, do protocolo
+anterior e confere, sem
+navegador, se o componente é a página do mockup e se as props têm as mesmas
+chaves e tipos do contrato. Diferença de chave (faltando ou sobrando) ou de
+tipo é listada por rota.
+
+Ficam fora da comparação, e aparecem na linha `ignored` de cada rota (campo
+`ignored` no `--json`, com `key` e `reason`):
+
+- as props compartilhadas (`mockup/shared.ts`), motivo `shared`;
+- `errors`, sempre, mesmo quando uma variação do mockup (como `invalid`)
+  põe `errors.<campo>` no contrato: o GET não traz erros de validação,
+  motivo `errors`;
+- as props do adaptador da stack (`adapterProps`), como o `head` que o
+  Laravel for Go acrescenta em toda resposta, motivo `adapter`.
+
+Os tipos que a página declara também valem. O contrato guarda em
+`declared` as props do tipo `…Props` da página em profundidade: campos
+aninhados e itens de lista, com os tipos que ela importa de arquivos do
+projeto (`@/types/…` vira `resources/js/types/…`; caminhos relativos partem
+do arquivo que importa), interfaces com `extends`, aliases, uniões e
+interseções. Na comparação, um tipo declarado é aceito além dos tipos que
+os dados de exemplo mostraram: `history[].notes` declarado `string | null`
+aceita texto mesmo quando o mockup só gerou `null`. Uma prop opcional ou
+anulável pode faltar, uma chave declarada não conta como sobrando, e
+`Record<…>`, assinatura de índice ou tipo desconhecido marcam o caminho como
+aberto (`<caminho>.*` em `declared`), sem cobrar as chaves de baixo. Sem
+tipo declarado, a comparação segue só os dados de exemplo.
 
 Rota protegida precisa de sessão: `servers.app.login` aponta uma rota de
 login de desenvolvimento visitada antes, ou o arquivo
 `.specsfy/run/app-cookie` (não versionado) guarda um cabeçalho `Cookie`.
-Sem isso, o redirecionamento para o login deixa a rota como `skipped`, com
-o motivo.
+Sem isso, o redirecionamento para o login, ou uma resposta `401` ou `419`,
+deixa a rota como `skipped`, com o motivo. O Laravel for Go responde `401`
+em vez de redirecionar quando a aplicação não tem rota chamada `login`.
 
 O último resultado de cada rota fica em `.specsfy/compare.json`
 (`specsfy.compare/1`). No fluxo `mockup-first`, nas fases `backend` e
@@ -139,6 +190,7 @@ A tool `milestones_import_mvp` mantém o nome e o formato de retorno; com o
 | `.specsfy/run/app-cookie` | não | Cabeçalho `Cookie` de uma sessão de desenvolvimento para rotas protegidas. |
 | `.specsfy/run/contract-runner.mjs` | não | Executor gerado que roda os módulos de dados do mockup. |
 | `servers.app.login` em `.specsfy/servers.json` | sim | Rota de login de desenvolvimento visitada antes da comparação. |
+| `v2.adapterProps` no catálogo de especialistas | sim | Props do adaptador Inertia da stack que o `compare` ignora. |
 | `spec.json`: `screens`, `entities`, `phases` | sim | Telas, entidades e fases gravadas pela importação do MVP. |
 
 ## API do painel

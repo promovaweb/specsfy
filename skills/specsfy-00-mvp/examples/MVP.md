@@ -26,20 +26,26 @@ Kokonut UI, documentados no Storybook.
 
 ## Funcionalidades
 
-- MVP-001 O dono cria a conta da clínica com e-mail e senha e confirma o
-  e-mail.
-- MVP-002 O administrador convida a equipe por e-mail e define o papel de
-  cada pessoa.
-- MVP-003 A recepção cadastra um cliente com nome, telefone e e-mail e o
-  encontra depois pela busca.
-- MVP-004 A recepção vê a agenda da semana por profissional e marca um
-  horário livre para um cliente.
-- MVP-005 A recepção remarca ou cancela um agendamento, com o motivo.
-- MVP-006 O profissional vê a própria agenda do dia no celular.
-- MVP-007 O cliente escolhe um horário pelo link público da clínica.
-- MVP-008 O cliente cancela pelo link do lembrete até o prazo do plano.
-- MVP-009 O sistema envia o lembrete um dia antes, por e-mail.
-- MVP-010 O administrador vê a ocupação da semana por profissional.
+- MVP-001 **Conta da clínica**: o dono cria a conta da clínica com e-mail e
+  senha e confirma o e-mail.
+- MVP-002 **Convite da equipe**: o administrador convida a equipe por e-mail e
+  define o papel de cada pessoa.
+- MVP-003 **Cadastro de clientes**: a recepção cadastra um cliente com nome,
+  telefone e e-mail e o encontra depois pela busca.
+- MVP-004 **Agenda da semana**: a recepção vê a agenda da semana por
+  profissional e marca um horário livre para um cliente.
+- MVP-005 **Remarcação e cancelamento**: a recepção remarca ou cancela um
+  agendamento, com o motivo.
+- MVP-006 **Agenda do profissional**: o profissional vê a própria agenda do
+  dia no celular.
+- MVP-007 **Agendamento pelo link**: o cliente escolhe um horário pelo link
+  público da clínica.
+- MVP-008 **Cancelamento pelo cliente**: o cliente cancela pelo link do
+  lembrete até o prazo do plano.
+- MVP-009 **Lembrete por e-mail**: o sistema envia o lembrete um dia antes,
+  por e-mail.
+- MVP-010 **Ocupação da semana**: o administrador vê a ocupação da semana por
+  profissional.
 - `[negócio]` Definir o preço do plano pago.
 
 ## Padrões adotados

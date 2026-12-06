@@ -115,6 +115,7 @@ specsfy progress --watch
 | `specsfy specs show` | Mostra metadados, gates, tarefas e checklist de uma spec. `--content` inclui o Markdown completo. |
 | `specsfy specs new` | Cria `specs/draft/<NNNN>-<slug>/spec.md` a partir do template resolvido. Aceita `--title`, `--slug` e `--project`. O comando aloca o próximo identificador local e imprime o caminho absoluto. |
 | `specsfy specs effort` | Registra a pontuação inteira de 1 a 10 e sua justificativa na spec. O identificador, a pontuação e `--reason <texto>` são obrigatórios. Pontuação fora do intervalo ou spec ambígua é recusada. |
+| `specsfy specs rename` | Troca o nome (slug) da pasta de uma spec e mantém o número, como `specsfy specs rename 0001 cadastro-de-pacientes`. Move a pasta e o item de backlog de mesmo nome e troca o nome antigo nas milestones, no `specs.md`, nas outras specs e nos JSON de `.specsfy/`. `--dry-run` só lista; nome fora de `letras-minusculas-com-hifen`, igual ao atual ou já existente sai com código `2`. Serve para encurtar specs importadas de um `MVP.md` antigo. Tool MCP: `spec_rename`. |
 | `specsfy specs research` | Carrega e confere a pesquisa indexada da spec. O identificador é obrigatório e aceita número, nome da pasta, slug ou caminho. |
 | `specsfy specs change` | Projeta o impacto de uma mudança tardia sem editar a spec. `--base <ref>` escolhe a referência de comparação e `--mode impact\|changelog` escolhe a leitura. `changelog` lista IDs adicionados, removidos e alterados. |
 | `specsfy specs migrate` | Converte os layouts anteriores `specs/<slug>/` e `specs/specs/<slug>/` e alinha o campo `Status`. Quando não há fonte legada, a execução não altera arquivos. |
@@ -138,9 +139,8 @@ são obrigatórios. Uma transição fora da ordem do método sai com código `2`
 explica os destinos aceitos.
 
 O comando reescreve os vínculos do campo `Spec promovida` no backlog e
-atualiza os painéis de milestones e o índice derivado em `specs.md`. Repetir
-a transição para o estado atual também repara vínculos que ficaram com o
-caminho antigo.
+atualiza as milestones e o índice `specs.md`. Repetir a transição para o
+estado atual também repara vínculos que ficaram com o caminho antigo.
 
 ```bash
 specsfy specs transition 0001 defined

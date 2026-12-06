@@ -71,7 +71,7 @@ export const root: Command = {
   subcommands: [
     tuiCommand,
     statusCommand,
-    ...group("specs", "Read and change specs: list, show, create, transition, effort, repair, review.", [...specsReadCommands, ...specsWriteCommands, ...specsV2Commands]),
+    ...group("specs", "Read and change specs: list, show, create, transition, effort, repair, rename, review.", [...specsReadCommands, ...specsWriteCommands, ...specsV2Commands]),
     ...group("tasks", "Next task, checklist items, status and flag of the tasks of a spec.", [...tasksCommands, ...tasksV2Commands]),
     ...group("comments", "Comments on specs and documents, with review tasks R in the spec.", commentsCommands),
     ...group("inbox", "Captures in specs/inbox/: list, capture and process.", [...inboxReadCommands, ...inboxWriteCommands]),

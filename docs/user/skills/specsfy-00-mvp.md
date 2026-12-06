@@ -50,8 +50,15 @@ Use a skill specsfy-00-mvp para montar o MVP a partir do código atual.
    listagens, ela adota sozinha e registra na seção `Padrões adotados`, com
    o motivo.
 4. Mostra a lista de padrões adotados e pergunta se você quer trocar algum.
-5. Numera cada funcionalidade (`MVP-001`, `MVP-002`...), monta o mapa de
-   telas e o mapa de entidades:
+5. Numera cada funcionalidade (`MVP-001`, `MVP-002`...) e dá a cada uma um
+   título curto em negrito, que vira o nome da spec:
+
+   ```text
+   - MVP-003 **Cadastro de clientes**: a recepção cadastra um cliente com
+     nome, telefone e e-mail e o encontra depois pela busca.
+   ```
+
+   Depois monta o mapa de telas e o mapa de entidades:
 
    ```text
    | Tela | Rota | Papel | Funcionalidades | Variações |
@@ -63,7 +70,12 @@ Use a skill specsfy-00-mvp para montar o MVP a partir do código atual.
    `planejada`, na milestone `M01`. O que já existe (`existente`) fica só
    listado na `M01`, e o que é decisão de negócio (`[negócio]`) fica só no
    `MVP.md`. No `mockup-first`, cada spec já nasce com as telas, as
-   entidades e as fases de interface e de servidor separadas.
+   entidades e as fases de interface e de servidor separadas. A pasta da
+   spec recebe o título curto (`specs/draft/0003-cadastro-de-clientes/`),
+   sem o número `MVP-003`, que fica registrado no backlog e no
+   `spec.json`. Sem título curto, o nome fica com no máximo cinco palavras
+   da frase. Para encurtar o nome de uma spec importada antes, use
+   `specsfy specs rename <spec> <nome>`.
 7. Confere os vínculos com `specsfy trace map --check` e passa o projeto
    para a fase `specification` com `specsfy project phase specification`.
 

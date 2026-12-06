@@ -44,12 +44,19 @@ HTTP, `queue:work` e `schedule:run`.
 6. Escrita com `create!(Customer { ..form })`, flash com
    `inertia::flash("success", "...")?` e `redirect!(index)`.
 7. Rotas com `resource!(customers::{index, store})` dentro de
-   `route.middleware(Authenticate).group(...)`.
+   `route.middleware(Authenticate).group(...)` quando o mockup tem login.
+   Rota atrás de login pede sessão no `compare`: configure
+   `servers.app.login` no `.specsfy/servers.json` (uma rota de login de
+   desenvolvimento) ou um cabeçalho `Cookie` em `.specsfy/run/app-cookie`.
+   Sem isso, o redirecionamento para o login ou a resposta `401` deixam a
+   rota `skipped`, com o motivo.
 8. Testes em `tests/` com `#[laravel::test]`, `acting_as`,
    `assert_inertia().component(...).has_count(...).equals(...)`. O
    `src/testing.rs` precisa de `.refresh_database()`.
 9. `specsfy compare --spec <spec>` compara a aplicação rodando com o
-   contrato.
+   contrato. A prop `head` que o adaptador acrescenta em toda resposta
+   (`adapterProps` da stack no catálogo) e `errors` ficam fora da
+   comparação e aparecem na linha `ignored`.
 
 ## Variações do mockup no servidor
 

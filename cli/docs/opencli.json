@@ -196,7 +196,7 @@
       },
       {
         "name": "specs",
-        "description": "Read and change specs: list, show, create, transition, effort, repair, review.",
+        "description": "Read and change specs: list, show, create, transition, effort, repair, rename, review.",
         "commands": [
           {
             "name": "list",
@@ -725,6 +725,64 @@
             "examples": [
               "specsfy specs repair 0007",
               "specsfy specs repair 0007 --json"
+            ],
+            "exitCodes": [
+              {
+                "code": 0,
+                "description": "SUCCESS: Operation completed."
+              },
+              {
+                "code": 1,
+                "description": "GENERIC_ERROR: Unexpected failure without a specific classification."
+              },
+              {
+                "code": 2,
+                "description": "USAGE: Invalid arguments, options or subcommand."
+              },
+              {
+                "code": 6,
+                "description": "NOT_FOUND: Requested resource does not exist."
+              }
+            ]
+          },
+          {
+            "name": "rename",
+            "description": "Change the slug of a spec folder, keeping its number, and update every file that cites the old folder name.",
+            "arguments": [
+              {
+                "name": "spec",
+                "description": "Spec number, folder name, slug or path.",
+                "required": true
+              },
+              {
+                "name": "slug",
+                "description": "New slug in ASCII kebab-case, without the number (cadastro-de-pacientes).",
+                "required": true
+              }
+            ],
+            "options": [
+              {
+                "name": "--dry-run",
+                "description": "List what would change without writing."
+              },
+              {
+                "name": "--project",
+                "description": "Project root. Defaults to the nearest directory above the current one with specs/, .specsfy/ or skills-lock.json.",
+                "arguments": [
+                  {
+                    "name": "dir",
+                    "required": true,
+                    "arity": {
+                      "minimum": 1,
+                      "maximum": 1
+                    }
+                  }
+                ]
+              }
+            ],
+            "examples": [
+              "specsfy specs rename 0001 cadastro-de-pacientes",
+              "specsfy specs rename 0001 cadastro-de-pacientes --dry-run --json"
             ],
             "exitCodes": [
               {

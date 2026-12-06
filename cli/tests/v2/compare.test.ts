@@ -16,7 +16,9 @@ import { writeMockup } from "./backend-fixture.ts";
 import { startPanelServer } from "../../src/server/index.ts";
 import { API_BASE } from "../../src/server/contract.ts";
 
-let mode: "equal" | "missing" | "type" | "login" | "html" = "equal";
+let mode: "equal" | "missing" | "type" | "login" | "html" | "unauthorized" | "versioned" | "versioned-v2" = "equal";
+/** Inertia requests seen by the test server in the versioned modes. */
+const seen: Array<string | null> = [];
 let server: ReturnType<typeof Bun.serve>;
 
 function props(): Record<string, unknown> {
@@ -32,7 +34,20 @@ beforeAll(() => {
     hostname: "127.0.0.1",
     fetch(request) {
       if (mode === "login") return new Response(null, { status: 302, headers: { Location: "/login" } });
+      if (mode === "unauthorized") return Response.json({ component: "Error", props: { error: { status: 401 } }, url: "/customers", version: "1" }, { status: 401, headers: { "X-Inertia": "true" } });
       const page = { component: "Customers/Index", props: props(), url: new URL(request.url).pathname, version: "1" };
+      if (mode === "versioned" || mode === "versioned-v2") {
+        // Vite build present: the version is "1"; a visit without it gets 409.
+        if (request.headers.get("X-Inertia") === "true") {
+          seen.push(request.headers.get("X-Inertia-Version"));
+          if (request.headers.get("X-Inertia-Version") !== "1") return new Response(null, { status: 409, headers: { "X-Inertia-Location": page.url } });
+          return Response.json(page, { headers: { "X-Inertia": "true" } });
+        }
+        const html = mode === "versioned"
+          ? `<script data-page="app" type="application/json">${JSON.stringify(page)}</script><div id="app"></div>`
+          : `<div id="app" data-page="${JSON.stringify(page).replaceAll("&", "&amp;").replaceAll("\"", "&quot;")}"></div>`;
+        return new Response(`<html><body>${html}</body></html>`, { headers: { "Content-Type": "text/html" } });
+      }
       if (mode === "html") {
         const encoded = JSON.stringify(page).replaceAll("&", "&amp;").replaceAll("\"", "&quot;");
         return new Response(`<html><body><div id="app" data-page="${encoded}"></div></body></html>`, { headers: { "Content-Type": "text/html" } });
@@ -90,10 +105,28 @@ describe("compare (spec 0035)", () => {
     expect((await compareRoutes(project.root, { url: base })).routes[0]!.status).toBe("match");
   });
 
+  test("a 409 version conflict (Vite build present) repeats the visit with the version read from the HTML", async () => {
+    for (const kind of ["versioned", "versioned-v2"] as const) {
+      mode = kind;
+      seen.length = 0;
+      const route = (await compareRoutes(project.root, { url: base })).routes[0]!;
+      expect(route.status).toBe("match");
+      expect(seen).toEqual([null, "1"]);
+    }
+  });
+
   test("a protected route without session is skipped with the reason", async () => {
     mode = "login";
     const route = (await compareRoutes(project.root, { url: base })).routes[0]!;
     expect(route.status).toBe("skipped");
+    expect(route.reason).toContain("servers.app.login");
+  });
+
+  test("an HTTP 401 answer (no login route in Laravel for Go) is skipped with the reason", async () => {
+    mode = "unauthorized";
+    const route = (await compareRoutes(project.root, { url: base })).routes[0]!;
+    expect(route.status).toBe("skipped");
+    expect(route.reason).toContain("HTTP 401");
     expect(route.reason).toContain("servers.app.login");
   });
 
@@ -107,6 +140,8 @@ describe("compare (spec 0035)", () => {
     expect(concretePath({ path: "/customers/:id/edit" })).toBe("/customers/1/edit");
     expect(concretePath({ path: "/booking/{clinic}", example: { params: { clinic: "acme" } } })).toBe("/booking/acme");
     expect(pageFromHtml(`<div data-page="{&quot;component&quot;:&quot;X&quot;}"></div>`)?.component).toBe("X");
+    expect(pageFromHtml(`<script data-page="app" type="application/json">{"component":"patients/index","props":{"error":null}}</script><div id="app"></div>`)?.component).toBe("patients/index");
+    expect(pageFromHtml(`<script data-page="app" type="application/json">not json</script>`)).toBeNull();
   });
 
   test("delivery gate requires the comparison without difference in the backend phase", async () => {
