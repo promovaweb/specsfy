@@ -127,7 +127,7 @@ export async function collectProjectChecks(project: string, options: ProjectChec
         if (!mvpfy.missing.length && !mvpfy.outdated.length) add("mvpfy", "ok", `${mvpfy.installed.length} MVPfy skills at ${mvpfy.tag}`);
         else if (!mvpfy.installed.length && !mvpfy.outdated.length) add("mvpfy", "warn", `MVPfy skills not installed; run "${manifest.bin} update" (skipped with --no-mvpfy)`);
         else add("mvpfy", "warn", `MVPfy ${mvpfy.tag}: ${mvpfy.installed.length} current, ${mvpfy.missing.length} missing, ${mvpfy.outdated.length} outdated; run "${manifest.bin} update"`);
-        const agents = normalizeAgents(options.agents ?? frameworkSettings().agents);
+        const agents = normalizeAgents(options.agents ?? frameworkSettings(project).agents);
         if (agents.includes("claude-code")) {
           // The Claude Code copy in .claude/skills/ must follow .agents/skills/ for every managed skill.
           const managed = managedSkillNames(project);

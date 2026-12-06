@@ -315,6 +315,7 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
 - `project init --name` grava o nome do projeto em `project.json`; `project
   show`, a Visão geral e o menu do painel usam esse nome, com a pasta como
   padrão.
+- `install`, `update`, o catálogo de especialistas e a TUI leem `catalog.repository` e `skills.agents` também de `.specsfy/settings.json` do projeto, que vence o arquivo do usuário.
 
 ## [0.42.2] - 2026-12-03
 

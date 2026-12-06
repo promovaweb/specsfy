@@ -20,7 +20,7 @@ import { join, relative, resolve } from "node:path";
 import { manifest } from "../../app/manifest.ts";
 import { error } from "../../app/errors.ts";
 import { ExitCode } from "../../app/exit-codes.ts";
-import { readSettings, getPath } from "../../config/settings.ts";
+import { settingFor } from "../../config/project-settings.ts";
 import { resolveProject } from "../../core/project.ts";
 import { projectOption } from "../../engine/script-command.ts";
 import { Catalog, DEFAULT_REPOSITORY, type CatalogEntryValue } from "../../domain/catalog.ts";
@@ -34,11 +34,13 @@ import { agyMcpNotice, type AgyMcpNotice } from "../../domain/agent-mcp.ts";
 
 const bin = manifest.bin;
 
-/** Repository and agent targets from settings.json. */
-export function frameworkSettings(): { repository: string; agents: string } {
-  const settings = readSettings();
-  const repository = String(getPath(settings, "catalog.repository") ?? "").trim() || DEFAULT_REPOSITORY;
-  const agents = String(getPath(settings, "skills.agents") ?? "").trim() || DEFAULT_SKILL_AGENTS;
+/**
+ * Repository and agent targets. With a project root, the keys of
+ * `<root>/.specsfy/settings.json` win over the user file.
+ */
+export function frameworkSettings(root?: string | null): { repository: string; agents: string } {
+  const repository = String(settingFor("catalog.repository", root) ?? "").trim() || DEFAULT_REPOSITORY;
+  const agents = String(settingFor("skills.agents", root) ?? "").trim() || DEFAULT_SKILL_AGENTS;
   return { repository, agents };
 }
 
@@ -68,7 +70,7 @@ export function splitNames(value: unknown): string[] {
  */
 async function installer(project: string, force: boolean, latest = false, mvpfy = true): Promise<SkillInstaller> {
   assertPrerequisites(await checkPrerequisites(project), ["git", "skills", "project"]);
-  const { repository, agents } = frameworkSettings();
+  const { repository, agents } = frameworkSettings(project);
   return SkillInstaller.create(project, force, { repository, agents, ref: latest ? undefined : releaseRef(), mvpfy });
 }
 
@@ -105,7 +107,7 @@ export interface InstallData {
  * Only reads the global file of agy; never writes it.
  */
 export async function agyNoticeFor(project: string): Promise<AgyMcpNotice | null> {
-  return normalizeAgents(frameworkSettings().agents).includes("antigravity-cli") ? agyMcpNotice(project) : null;
+  return normalizeAgents(frameworkSettings(project).agents).includes("antigravity-cli") ? agyMcpNotice(project) : null;
 }
 
 /**
@@ -189,7 +191,7 @@ export async function listCatalog(): Promise<{ count: number; skills: CatalogIte
 /** Detects the specialists that match the project's technologies. */
 export async function detectSpecialists(projectOptionValue?: string | boolean): Promise<{ project: string; count: number; skills: CatalogItem[] }> {
   const project = frameworkProject(projectOptionValue);
-  const catalog = await Catalog.fetch(frameworkSettings().repository);
+  const catalog = await Catalog.fetch(frameworkSettings(project).repository);
   const skills = (await catalog.detect(project)).map(item);
   return { project, count: skills.length, skills };
 }

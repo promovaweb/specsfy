@@ -17,7 +17,7 @@ import { addComment, setComment, specTarget } from "../../src/domain/v2/comments
 import { agyMcpNotice, AGY_MCP_CONFIG_VARIABLE, existingCommand, syncAgentMcp } from "../../src/domain/agent-mcp.ts";
 import { writeProjectSettings } from "../../src/config/project-settings.ts";
 import { explainMissingSkill } from "../../src/domain/installer.ts";
-import { requiredOnly } from "../../src/cli/commands/framework.ts";
+import { frameworkSettings, requiredOnly } from "../../src/cli/commands/framework.ts";
 import { AppError } from "../../src/app/errors.ts";
 import { ExitCode } from "../../src/app/exit-codes.ts";
 import { allowedHosts, defaultCommand, serveHost } from "../../src/server/processes.ts";
@@ -127,6 +127,16 @@ describe("project timezone (item 13)", () => {
     const get = await runCli(["config", "get", "time.timezone", "--project", project.root, "--json"], project.home);
     expect(get.json.data.value).toBe("America/Sao_Paulo");
     expect(existsSync(join(project.home, "settings.json"))).toBe(false);
+  });
+});
+
+describe("framework source of the project", () => {
+  test("catalog.repository and skills.agents of the project win over the user ones", () => {
+    writeSettings(project.home, { catalog: { repository: "/user/source" }, skills: { agents: "codex" } });
+    expect(frameworkSettings(project.root)).toEqual({ repository: "/user/source", agents: "codex" });
+    writeProjectSettings(project.root, { catalog: { repository: "/project/source" } });
+    expect(frameworkSettings(project.root)).toEqual({ repository: "/project/source", agents: "codex" });
+    expect(frameworkSettings().repository).toBe("/user/source");
   });
 });
 

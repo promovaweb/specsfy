@@ -55,7 +55,9 @@ Commands:
 para `<dir>/.specsfy/settings.json`, com as mesmas keys e a mesma notação
 de ponto. Nos commands que rodam nesse projeto, a key do projeto vence a do
 usuário. É assim que o fuso da folha de ponto fica no projeto, igual para
-toda a equipe:
+toda a equipe. O `install` e o `update` também leem do projeto
+`catalog.repository` e `skills.agents`, o que fixa a fonte do framework
+de um projeto sem mudar a dos outros:
 
 ```bash
 {{bin}} config set time.timezone America/Sao_Paulo --project .
