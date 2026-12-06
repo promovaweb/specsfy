@@ -152,15 +152,17 @@ Os próximos guias são opcionais. Consulte-os quando a entrega exigir uma
 integração ou tecnologia específica:
 
 - [Especialistas](specialists.md), para conhecimento técnico adicional, com
-  um guia para cada um dos 29 especialistas do catálogo:
+  um guia para cada um dos 32 especialistas do catálogo:
   - [Arquitetura](specialists/architecture.md)
   - [Cloudflare](specialists/cloudflare.md)
   - [Code Review](specialists/code-review.md)
   - [Componentes de UI](specialists/ui-components.md)
   - [Debugging](specialists/debugging.md)
+  - [Dados do mockup](specialists/mockup-data.md)
   - [Docker](specialists/docker.md)
   - [Entrega](specialists/delivery.md)
   - [Git](specialists/git.md)
+  - [Inertia](specialists/inertia.md)
   - [Interface](specialists/interface.md)
   - [Laravel](specialists/laravel.md)
   - [Laravel for Go](specialists/laravel-go.md)
@@ -178,6 +180,7 @@ integração ou tecnologia específica:
   - [Redis](specialists/redis.md)
   - [Segurança de Aplicações](specialists/application-security.md)
   - [Servidor](specialists/server.md)
+  - [Storybook](specialists/storybook.md)
   - [Supabase](specialists/supabase.md)
   - [Tailwind CSS](specialists/tailwind-css.md)
   - [Testes](specialists/testing.md)

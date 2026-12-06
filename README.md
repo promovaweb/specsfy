@@ -166,9 +166,9 @@ specsfy install --project . --detected
 specsfy skills install specsfy-specialist-laravel --project .
 ```
 
-O catálogo tem 29 especialistas: Laravel, Laravel for Go, Laravel for Rust, MCP,
+O catálogo tem 32 especialistas: Laravel, Laravel for Go, Laravel for Rust, MCP,
 Supabase, PostgreSQL, MySQL, MongoDB, Redis, Modelagem, Arquitetura,
-Interface, Componentes de UI, React, Tailwind CSS, Next.js, TypeScript, Docker,
+Interface, Componentes de UI, React, Tailwind CSS, Inertia, Storybook, Dados do mockup, Next.js, TypeScript, Docker,
 Servidor, Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de
 Aplicações, Code Review, Debugging e Pesquisa. O guia de cada um está em
 [docs/user/specialists.md](docs/user/specialists.md).

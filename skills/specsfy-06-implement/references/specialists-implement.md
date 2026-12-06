@@ -40,6 +40,9 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Composições ou registry ReUI | `ui-components` | `reui` |
 | Primitives ou registry shadcn/ui | `ui-components` | `shadcn` |
 | React em Laravel ou SPA, composição, hooks ou estado em React | `react` | `padrão` |
+| Página Inertia, layout persistente, useForm, props compartilhadas, recarga parcial ou protocolo X-Inertia | `inertia` | `padrão` |
+| Storybook, story de componente, variações e estados visuais, função play ou gate storybook | `storybook` | `padrão` |
+| Dados falsos de mockup com Faker, semente fixa, variações de tela, mockup/data ou mockup/shared | `mockup-data` | `padrão` |
 | Rota, cache, runtime ou fronteira server/client no Next.js | `nextjs` | `padrão` |
 | Contrato de tipos, erro do compilador ou configuração TypeScript | `typescript` | `padrão` |
 | Tailwind CSS, utilitários, variantes ou tema | `tailwind-css` | `padrão` |

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-06T10:51:05Z",
-  "source_sha256": "8260955e859396e64d1c17d1ffc44401a81dd856be535cb5d97518fdd4be1408",
+  "generated_at": "2026-12-06T11:23:31Z",
+  "source_sha256": "2fc0761d749e06c030dff4308474ad7172bdab2aa228270051466936c5cc203f",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -87,11 +87,13 @@
     "docs/user/specialists/delivery.md",
     "docs/user/specialists/docker.md",
     "docs/user/specialists/git.md",
+    "docs/user/specialists/inertia.md",
     "docs/user/specialists/interface.md",
     "docs/user/specialists/laravel-go.md",
     "docs/user/specialists/laravel-rust.md",
     "docs/user/specialists/laravel.md",
     "docs/user/specialists/mcp.md",
+    "docs/user/specialists/mockup-data.md",
     "docs/user/specialists/modeling.md",
     "docs/user/specialists/mongodb.md",
     "docs/user/specialists/mysql.md",
@@ -103,6 +105,7 @@
     "docs/user/specialists/redis.md",
     "docs/user/specialists/research.md",
     "docs/user/specialists/server.md",
+    "docs/user/specialists/storybook.md",
     "docs/user/specialists/supabase.md",
     "docs/user/specialists/tailwind-css.md",
     "docs/user/specialists/testing.md",
@@ -147,11 +150,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "91ecc13a6c977ba9e3d35a2d3877bd4ff2c0d929fe3fea2c4fa58aa3e3f6f019"
+      "sha256": "33b9fb3ced18206f984a5b393e5a7808fbde42d5f650b9231c6db8da98dff67d"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "0fa6fa85fd81722f0aed343c7db4c55209093b8762cd7bc8dc047b4395e065c3"
+      "sha256": "dd0dc9cfed83207efb7802dffb8a9557b1f8d9f9135f86d4aeff4e80149ebfae"
     }
   }
 }

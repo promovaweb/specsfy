@@ -185,7 +185,7 @@ orientações de todo o catálogo.
 
 ## Guia de cada especialista
 
-Esta é a referência de entrada para os 29 especialistas distribuídos pelo
+Esta é a referência de entrada para os 32 especialistas distribuídos pelo
 Specsfy, com um guia do usuário para cada um. Use o nome de comando na
 instalação. O setup instala o núcleo e os especialistas detectados; os demais
 permanecem disponíveis para instalação manual quando a entrega pedir aquele
@@ -208,6 +208,9 @@ domínio.
 | [Componentes de UI](specialists/ui-components.md) | Modos `components`, `reui` e `shadcn`: catálogo copiável de blocos React, composições gratuitas do ReUI e primitives com theming. |
 | [React](specialists/react.md) | Sem modos: componentes, estado, efeitos, acessibilidade e testes de interface. |
 | [Tailwind CSS](specialists/tailwind-css.md) | Sem modos: tokens, responsividade, variantes e CSS do design system. |
+| [Inertia](specialists/inertia.md) | Sem modos: protocolo, páginas, layouts persistentes, formulários e o mockup servido pelo Specsfy. |
+| [Storybook](specialists/storybook.md) | Sem modos: stories por variação e estado, interação, acessibilidade e aprovação dos componentes. |
+| [Dados do mockup](specialists/mockup-data.md) | Sem modos: dados falsos com Faker e semente fixa, variações de tela e coerência entre páginas. |
 | [Next.js](specialists/nextjs.md) | Sem modos: App Router, fronteiras server/client, cache, dados e deploy. |
 | [TypeScript](specialists/typescript.md) | Sem modos: modelagem de tipos, strictness, módulos e contratos de API. |
 | [Docker](specialists/docker.md) | Modos `compose`, `swarm` e `proxy`: imagens e ambiente local, stack Swarm com rollout e recuperação, e Traefik como reverse proxy. |

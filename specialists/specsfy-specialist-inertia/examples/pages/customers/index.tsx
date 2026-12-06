@@ -135,7 +135,7 @@ export default function CustomersIndex({
           <div className="rounded-lg border border-dashed border-slate-300 p-10 text-center dark:border-slate-700">
             <p className="text-sm font-medium">No customers found</p>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Adjust your filters or add the first customer to this team.
+              Adjust the filters or add the first customer.
             </p>
             <Link
               href="/customers/create"

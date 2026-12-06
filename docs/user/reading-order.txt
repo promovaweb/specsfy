@@ -37,6 +37,9 @@ docs/user/specialists/docker.md
 docs/user/specialists/delivery.md
 docs/user/specialists/react.md
 docs/user/specialists/ui-components.md
+docs/user/specialists/inertia.md
+docs/user/specialists/storybook.md
+docs/user/specialists/mockup-data.md
 docs/user/specialists/nextjs.md
 docs/user/specialists/typescript.md
 docs/user/specialists/interface.md

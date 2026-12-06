@@ -56,7 +56,7 @@ export default function CustomerFormPage({
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="block text-sm font-medium">
-                Full name
+                Name
               </label>
               <input
                 id="name"

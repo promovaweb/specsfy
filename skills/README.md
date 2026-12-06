@@ -200,9 +200,9 @@ npx skills add https://github.com/promovaweb/specsfy \
   --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
-O catálogo reúne 29 especialistas: Laravel, Laravel for Go, Laravel for Rust,
+O catálogo reúne 32 especialistas: Laravel, Laravel for Go, Laravel for Rust,
 MCP, Supabase, PostgreSQL, MySQL, MongoDB, Redis, Modelagem, Arquitetura,
-Interface, Componentes de UI, React, Tailwind CSS, Next.js, TypeScript, Docker,
+Interface, Componentes de UI, React, Tailwind CSS, Inertia, Storybook, Dados do mockup, Next.js, TypeScript, Docker,
 Servidor, Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de
 Aplicações, Code Review, Debugging e Pesquisa. O guia de cada um está em
 [docs/user/specialists.md](../docs/user/specialists.md).

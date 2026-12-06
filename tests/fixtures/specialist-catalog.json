@@ -27,5 +27,8 @@
   "specsfy-specialist-cloudflare",
   "specsfy-specialist-n8n",
   "specsfy-specialist-testing",
-  "specsfy-specialist-mcp"
+  "specsfy-specialist-mcp",
+  "specsfy-specialist-inertia",
+  "specsfy-specialist-storybook",
+  "specsfy-specialist-mockup-data"
 ]
