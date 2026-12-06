@@ -59,7 +59,7 @@ describe("instalador", () => {
         "const lp=p.join(process.cwd(),'skills-lock.json');const l=fs.existsSync(lp)?JSON.parse(fs.readFileSync(lp,'utf8')):{version:1,skills:{}};\n" +
         "if(a[0]==='remove'){for(const n of a.slice(1,a.indexOf('--agent'))){delete l.skills[n];}fs.writeFileSync(lp,JSON.stringify(l));process.exit(0);}\n" +
         "if(a[0]!=='add')process.exit(0);const s=a[1];const d=p.join(process.cwd(),'.agents','skills');fs.mkdirSync(d,{recursive:true});\n" +
-        "for(let i=0;i<a.length;i++){if(a[i]!=='--skill')continue;const n=a[i+1];fs.cpSync(p.join(s,n),p.join(d,n),{recursive:true,force:true});l.skills[n]={source:s,sourceType:'local',computedHash:'test'};}\n" +
+        "for(let i=0;i<a.length;i++){if(a[i]!=='--skill')continue;const n=a[i+1];fs.cpSync(p.join(s,n),p.join(d,n),{recursive:true,force:true});if(a.includes('claude-code')){const c=p.join(process.cwd(),'.claude','skills',n);fs.rmSync(c,{recursive:true,force:true});fs.cpSync(p.join(s,n),c,{recursive:true});}l.skills[n]={source:s,sourceType:'local',computedHash:'test'};}\n" +
         "fs.writeFileSync(lp,JSON.stringify(l));\n",
     );
     await chmod(command, 0o755);

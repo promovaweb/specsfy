@@ -8,7 +8,8 @@
  * the project, the tasks in progress (with the open time entry, when there
  * is one, so the screens can run the clock), per-spec counters of comments,
  * review tasks and flags, the time totals, the agents file, the servers and
- * the mockup and Storybook counters.
+ * the mockup and Storybook counters, and the short timeline digest of
+ * spec 0041 (version in preparation, done, in progress, ahead, you are here).
  *
  * Every read is read-only: a project without `.specsfy/` (classic flow)
  * yields an empty snapshot and no file is created. `v2Fingerprint` stats the
@@ -27,6 +28,7 @@ import { hasStorybook, scanStorybook } from "../domain/v2/storybook.ts";
 import { feedbackItems, secondsOf } from "../server/views.ts";
 import { serversStatus } from "../server/processes.ts";
 import type { ServerStatus } from "../server/contract.ts";
+import { buildTimeline } from "../domain/v2/timeline.ts";
 
 /** One task in progress, with the open time entry when it has one. */
 export interface ActiveWork {
@@ -56,6 +58,25 @@ export interface SpecCounters {
   activeTask: string | null;
 }
 
+/** Short form of the timeline (spec 0041) shown on the Overview. */
+export interface TimelineDigest {
+  /** Version in preparation (planned or unreleased), or `null`. */
+  version: string | null;
+  status: "planned" | "unreleased" | null;
+  /** Target date of the version, when one was set. */
+  target: string | null;
+  /** Open specs and tasks of the version. */
+  remaining: { specs: number; tasks: number } | null;
+  /** Events of the three zones. */
+  done: number;
+  now: number;
+  next: number;
+  /** "You are here": phase, current milestone and MVP coverage. */
+  phase: string | null;
+  milestone: { id: string; title: string; specs: number; done: number } | null;
+  mvp: { total: number; delivered: number; percent: number | null };
+}
+
 /** v2 data of the project, as the TUI shows it. */
 export interface V2Snapshot {
   /** `project show`, or `null` when `.specsfy/project.json` does not exist. */
@@ -69,6 +90,8 @@ export interface V2Snapshot {
   feedback: { open: number; planned: number };
   /** Storybook approvals, or `null` when the project has no Storybook. */
   storybook: { approved: number; pending: number; stale: number; missing: number; total: number } | null;
+  /** Timeline digest, or `null` in a project without `.specsfy/project.json` (classic flow). */
+  timeline: TimelineDigest | null;
 }
 
 /** Snapshot of a project with no v2 data. */
@@ -82,6 +105,7 @@ export function emptyV2(): V2Snapshot {
     servers: null,
     feedback: { open: 0, planned: 0 },
     storybook: null,
+    timeline: null,
   };
 }
 
@@ -117,6 +141,7 @@ export async function loadV2(root: string, now: number = Date.now()): Promise<V2
   const out = emptyV2();
   const project = await safe(() => showProject(root), null);
   out.project = project?.exists ? project : null;
+  if (out.project) out.timeline = await safe(async () => timelineDigest(await buildTimeline(root, {}, undefined, { git: false })), null);
 
   for (const spec of await safe(() => scanSpecs(root), [])) {
     const loaded = await safe(() => readSpecFile(spec.path), null);
@@ -190,6 +215,23 @@ export async function loadV2(root: string, now: number = Date.now()): Promise<V2
   return out;
 }
 
+/** Reduces a timeline to the counters and the "you are here" block of the Overview. */
+export function timelineDigest(timeline: Awaited<ReturnType<typeof buildTimeline>>): TimelineDigest {
+  const release = timeline.summary.next_release;
+  return {
+    version: release?.version ?? null,
+    status: release?.status ?? null,
+    target: release?.target ?? null,
+    remaining: release ? { ...release.remaining } : null,
+    done: timeline.done.length,
+    now: timeline.now.length,
+    next: timeline.next.length,
+    phase: timeline.summary.phase,
+    milestone: timeline.summary.milestone ? { ...timeline.summary.milestone } : null,
+    mvp: { ...timeline.summary.mvp },
+  };
+}
+
 /** Files whose change reloads the v2 snapshot, relative to the project root. */
 const V2_FILES = [
   ".specsfy/project.json",
@@ -198,6 +240,7 @@ const V2_FILES = [
   ".specsfy/servers.json",
   ".specsfy/feedback.json",
   ".specsfy/storybook.json",
+  ".specsfy/changelog.json",
   ".specsfy/run/servers.json",
 ];
 

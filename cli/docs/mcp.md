@@ -53,6 +53,47 @@ projeto (spec 0026), sem apagar os outros servidores: `.mcp.json`,
 `.codex/config.toml`, `opencode.json` e o plugin do `agy`. O command é o
 `{{bin}}` do PATH, então os arquivos podem ser versionados.
 
+### Aviso do `agy` e o arquivo global
+
+O Antigravity CLI 1.5.25 não descobre o plugin do projeto (`agy plugin list`
+responde "No plugins installed") e lê só o arquivo global do usuário,
+`~/.gemini/config/mcp_config.json`. O Specsfy continua gravando apenas o
+plugin do projeto e nunca grava no arquivo global. Quando
+`antigravity-cli` está em `skills.agents`, o `install`, o `update` e o
+`doctor --project` avisam onde está o MCP do projeto e trazem o trecho
+pronto para colar em `mcpServers` do arquivo global:
+
+```json
+{
+  "mcpServers": {
+    "{{bin}}": { "command": "{{bin}}", "args": ["mcp"] }
+  }
+}
+```
+
+O command só lê o arquivo global, para saber se já existe um servidor
+`{{bin}}` lá. O resultado vai no campo `agy_mcp` do `--json` do `install`
+e do `update` (no `update`, só quando o framework é planejado) e no check
+`agy-mcp` do `doctor --project`. O aviso também sai no stderr.
+
+| Campo de `agy_mcp` | Conteúdo |
+| --- | --- |
+| `project_plugin` | pasta do plugin no projeto, `.agents/plugins/{{bin}}/` |
+| `global_config` | arquivo global lido para detectar colisão |
+| `status` | `configured` (a mesma entrada já está lá, check `ok`), `missing` (sem entrada) ou `collision` (outro servidor `{{bin}}` já está lá) |
+| `server` | nome a usar; na colisão, `{{bin}}-<pasta do projeto>`, como `{{bin}}-meu-app` |
+| `snippet` | JSON pronto para colar em `mcpServers` |
+| `message` | o aviso em uma frase, com o trecho |
+
+Se já houver um servidor `{{bin}}` diferente no arquivo global, troque o nome
+da entrada colada (o aviso já sugere `{{bin}}-<pasta>`). A variável
+`SPECSFY_AGY_MCP_CONFIG` troca o caminho do arquivo global; os testes a
+apontam para um arquivo temporário.
+
+| Variável | Uso |
+| --- | --- |
+| `SPECSFY_AGY_MCP_CONFIG` | caminho do arquivo global de MCP do `agy` lido pelo aviso; padrão `~/.gemini/config/mcp_config.json` |
+
 Para desenvolvimento, sem compilar, use
 `"command": "bun", "args": ["run", "src/main.ts", "mcp"]`.
 

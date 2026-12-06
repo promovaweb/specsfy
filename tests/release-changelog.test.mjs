@@ -78,3 +78,10 @@ test('compara exatamente o corpo remoto, incluindo newline', t => {
   writeFileSync(remote, '{}');
   assert.throws(() => verifyReleaseBody(f.changelog, '1.2.3', remote), /body textual/);
 });
+
+test('extrai as notas de uma versão de pré-release para o workflow CLI Release', t => {
+  const f = fixture(t);
+  writeFileSync(f.changelog, '# Changelog\n\n## [Unreleased]\n\n## [2.0.0-dev.1] - 2026-12-06\n\n### Adicionado\n\n- Pré-release.\n\n## [1.2.3] - 2026-10-01\n\nAnterior.\n');
+  assert.equal(releaseNotes(f.changelog, '2.0.0-dev.1'), '### Adicionado\n\n- Pré-release.\n');
+  assert.throws(() => releaseNotes(f.changelog, '2.0.0+build'), /SemVer/);
+});

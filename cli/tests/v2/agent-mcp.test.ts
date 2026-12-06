@@ -9,15 +9,17 @@ import { chmod, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { codexToml, syncAgentMcp } from "../../src/domain/agent-mcp.ts";
-import { DEFAULT_SKILL_AGENTS, FRAMEWORK_SKILLS, SkillInstaller } from "../../src/domain/installer.ts";
+import { AGY_MCP_CONFIG_VARIABLE, agyMcpNotice, codexToml, syncAgentMcp } from "../../src/domain/agent-mcp.ts";
+import { DEFAULT_SKILL_AGENTS, FRAMEWORK_SKILLS, planInSync, SkillInstaller, skillDigest, staleClaudeCopies } from "../../src/domain/installer.ts";
+import { DESIGNFY_SKILLS } from "../../src/domain/designfy.ts";
+import { collectProjectChecks } from "../../src/cli/commands/doctor.ts";
 import { MVPFY_SKILLS } from "../../src/domain/mvpfy.ts";
 import { Catalog } from "../../src/domain/catalog.ts";
 import { HOME_VARIABLE } from "../../src/config/paths.ts";
 import { prepareDesignfyFixture } from "../designfy-fixture.ts";
 import { temporaryDirectory } from "../domain/helpers.ts";
 
-const KEYS = ["SPECSFY_NPX_COMMAND", "SPECSFY_SKILLS_LOG", HOME_VARIABLE, "GIT_CONFIG_COUNT", "GIT_CONFIG_KEY_0", "GIT_CONFIG_VALUE_0", "GIT_CONFIG_KEY_1", "GIT_CONFIG_VALUE_1"];
+const KEYS = [AGY_MCP_CONFIG_VARIABLE, "SPECSFY_NPX_COMMAND", "SPECSFY_SKILLS_LOG", HOME_VARIABLE, "GIT_CONFIG_COUNT", "GIT_CONFIG_KEY_0", "GIT_CONFIG_VALUE_0", "GIT_CONFIG_KEY_1", "GIT_CONFIG_VALUE_1"];
 const AGENTS = ["claude-code", "codex", "antigravity-cli", "opencode"];
 
 async function writeFramework(source: string, skills: readonly string[]): Promise<void> {
@@ -169,5 +171,80 @@ describe("agents compatibility (spec 0026)", () => {
     expect(replaced).toBe('[mcp_servers.specsfy]\ncommand = "specsfy"\nargs = ["mcp"]\n\n[mcp_servers.other]\ncommand = "o"\n');
     expect(codexToml(replaced)).toBe(replaced);
     expect(codexToml(null)).toBe('[mcp_servers.specsfy]\ncommand = "specsfy"\nargs = ["mcp"]\n');
+  });
+
+  test("skills already in .agents/skills without .claude/skills are pending for Claude Code in install and update", async () => {
+    const source = join(root, "source");
+    const project = join(root, "consumer");
+    await mkdir(project);
+    await writeFramework(source, FRAMEWORK_SKILLS);
+    const specialists = join(root, "specialists");
+    const specialist = "specsfy-specialist-x";
+    await mkdir(join(specialists, specialist), { recursive: true });
+    await writeFile(join(specialists, specialist, "SKILL.md"), `---\nname: ${specialist}\ndescription: fixture\n---\n`);
+    // Before: the project had the skills only in .agents/skills (Claude Code was not a target).
+    const before = await SkillInstaller.create(project, false, { agents: "universal" });
+    await before.installBaseFromCheckout(source, FRAMEWORK_SKILLS, true);
+    await before.installFromCheckout(specialists, [specialist], "specialists");
+    expect(existsSync(join(project, ".claude", "skills"))).toBe(false);
+    const managed = [...FRAMEWORK_SKILLS, ...DESIGNFY_SKILLS, ...MVPFY_SKILLS, specialist];
+    expect(await staleClaudeCopies(project, managed)).toEqual(managed);
+    // The example keeps only .agents/skills: without claude-code nothing is pending.
+    const repo = join(root, "repo");
+    await mkdir(repo);
+    await Bun.$`cp -r ${source} ${join(repo, "skills")} && cp -r ${specialists} ${join(repo, "specialists")}`.quiet();
+    expect(planInSync((await before.reconcileFromCheckout(repo, true, true)).plan)).toBe(true);
+    // doctor --project reports the missing copies.
+    const doctor = await collectProjectChecks(project, { agents: "universal,claude-code", updateCheck: false });
+    expect(doctor.find((check) => check.name === "claude-skills")).toMatchObject({ status: "warn" });
+    // update --check plans every copy; update writes them.
+    const after = await SkillInstaller.create(project, false);
+    const check = await after.reconcileFromCheckout(repo, true, true);
+    expect([...check.plan.update].sort()).toEqual([...FRAMEWORK_SKILLS, specialist].sort());
+    for (const name of [...DESIGNFY_SKILLS, ...MVPFY_SKILLS]) expect(check.plan.files).toContain(join(project, ".agents", "skills", name));
+    expect(check.changed).toEqual([]);
+    expect(existsSync(join(project, ".claude", "skills"))).toBe(false);
+    const update = await after.reconcileFromCheckout(repo, false, true);
+    expect(update.changed).toContain(join(project, ".claude", "skills", "specsfy-setup"));
+    expect(await staleClaudeCopies(project, managed)).toEqual([]);
+    for (const name of managed) {
+      expect(await skillDigest(join(project, ".claude", "skills", name))).toBe(await skillDigest(join(project, ".agents", "skills", name)));
+    }
+    expect(planInSync((await after.reconcileFromCheckout(repo, true, true)).plan)).toBe(true);
+    expect((await collectProjectChecks(project, { agents: "universal,claude-code", updateCheck: false })).find((check) => check.name === "claude-skills")).toMatchObject({ status: "ok" });
+    // install takes the same path, and a divergent copy also counts as pending.
+    await writeFile(join(project, ".claude", "skills", "specsfy-setup", "SKILL.md"), "changed\n");
+    await rm(join(project, ".claude", "skills", "mvpfy"), { recursive: true });
+    await rm(join(project, ".claude", "skills", specialist), { recursive: true });
+    expect(await after.staleClaudeSpecialists()).toEqual([specialist]);
+    const installed = await after.installBaseFromCheckout(source, FRAMEWORK_SKILLS, true);
+    expect(installed).toEqual(expect.arrayContaining([join(project, ".claude", "skills", "specsfy-setup"), join(project, ".claude", "skills", "mvpfy")]));
+    await after.installFromCheckout(specialists, await after.staleClaudeSpecialists(), "specialists");
+    expect(await staleClaudeCopies(project, managed)).toEqual([]);
+  }, 60_000);
+
+  test("the agy advice reads the global file only to detect a specsfy server already in use", async () => {
+    const project = join(root, "My App");
+    await mkdir(project);
+    const global = join(root, "gemini", "mcp_config.json");
+    process.env[AGY_MCP_CONFIG_VARIABLE] = global;
+    const missing = await agyMcpNotice(project);
+    expect(missing).toMatchObject({ project_plugin: ".agents/plugins/specsfy/", global_config: global, status: "missing", server: "specsfy" });
+    expect(JSON.parse(missing.snippet)).toEqual({ mcpServers: { specsfy: { command: "specsfy", args: ["mcp"] } } });
+    expect(missing.message).toContain(".agents/plugins/specsfy/");
+    expect(missing.message).toContain("rename it");
+    expect(existsSync(global)).toBe(false);
+    await mkdir(join(root, "gemini"));
+    const other = JSON.stringify({ mcpServers: { specsfy: { command: "node", args: ["/elsewhere/specsfy.js"] }, keep: { command: "x" } } });
+    await writeFile(global, other);
+    const collision = await agyMcpNotice(project);
+    expect(collision).toMatchObject({ status: "collision", server: "specsfy-my-app" });
+    expect(JSON.parse(collision.snippet).mcpServers["specsfy-my-app"]).toEqual({ command: "specsfy", args: ["mcp"] });
+    expect(await readFile(global, "utf8")).toBe(other);
+    await writeFile(global, JSON.stringify({ mcpServers: { specsfy: { command: "specsfy", args: ["mcp"] } } }));
+    expect((await agyMcpNotice(project)).status).toBe("configured");
+    await writeFile(global, "{ not json");
+    expect((await agyMcpNotice(project)).status).toBe("missing");
+    expect(await readFile(global, "utf8")).toBe("{ not json");
   });
 });

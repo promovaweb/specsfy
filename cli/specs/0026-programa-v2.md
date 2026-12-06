@@ -125,7 +125,7 @@ A regra vale para cada spec do programa:
 - [x] Commands e tools de projeto, com as condições de cada passagem de fase.
 - [x] Regra da fase `mockup` no gate de tarefas (só quando o fluxo é
   `mockup-first`).
-- [ ] `specsfy-setup` pergunta a origem e grava o fluxo.
+- [x] `specsfy-setup` pergunta a origem e grava o fluxo.
 
 ## Tests
 

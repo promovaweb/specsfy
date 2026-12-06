@@ -74,7 +74,7 @@ avançar com as stories aprovadas.
 - [x] Aprovação com hash e reabertura.
 - [x] Gate do Storybook e entrada no `verify`.
 - [x] Processo do Storybook no `serve`.
-- [ ] Rotina de stories nas skills (spec 0036).
+- [x] Rotina de stories nas skills (spec 0036).
 
 ## Tests
 

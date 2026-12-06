@@ -19,17 +19,17 @@
     "specsfy-03-specify": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "a8ba98e5106a7c5e51d387eb48abec44ec0e2fab2c72924eadbcfc0507f2615b"
+      "computedHash": "a9f29723956c206b847221d47137794d7f738183d6acc14602a58e9398c38f9f"
     },
     "specsfy-04-validate": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "93fa8c0295945c152180cce37f29e04d0bbb6ade1a56ff4ab30246d6d5ff9bb4"
+      "computedHash": "86ef7ffc4e520a659c701f28f601de7b0380a14b72b96fa14afa797ec0b95e01"
     },
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4ad78b5dd9596f46f2d19b2f36d35b7c74738a43482093a1d3f8d7eded05207e"
+      "computedHash": "56345fa3ea2affe4bcd51ab1b9530f39ac8bee6575326de1991ebb1e7607326f"
     },
     "specsfy-06-implement": {
       "source": "../skills",

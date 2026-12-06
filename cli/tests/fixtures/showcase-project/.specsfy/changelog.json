@@ -1,0 +1,27 @@
+{
+  "schema": "specsfy.changelog/1",
+  "versionFile": null,
+  "releases": [
+    {
+      "version": null,
+      "status": "unreleased",
+      "date": null,
+      "target": null,
+      "summary": null,
+      "milestones": ["M01"],
+      "items": [
+        { "id": "C-0001-01", "type": "added", "text": "Catálogo de produtos com busca e filtros.", "spec": "0001", "milestone": "M01", "mvp": [], "at": "2026-11-18T14:00:00Z" },
+        { "id": "C-0002-01", "type": "added", "text": "Carrinho com cálculo de frete.", "spec": "0002", "milestone": "M01", "mvp": [], "at": "2026-11-20T16:30:00Z" }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "status": "planned",
+      "date": null,
+      "target": "2026-12-20",
+      "summary": "MVP da loja",
+      "milestones": ["M01"],
+      "items": []
+    }
+  ]
+}

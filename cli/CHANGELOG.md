@@ -119,6 +119,28 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   `specsfy-specialist-mockup-data`. As skills base citam o fluxo
   `mockup-first`, o tempo, o status das tarefas e os agentes por papel.
 
+- Resumo da linha do tempo na TUI (spec 0041): a Overview ganha o painel
+  `Timeline` com a versão em preparo, o medidor `Done`, os itens feitos,
+  em andamento e pela frente e o `You are here` com fase, milestone e MVP.
+  Abaixo de 170 colunas o resumo vira uma linha no painel `Project phase`.
+  Projeto `classic` sem os arquivos da v2 não muda. A leitura não consulta
+  o Git (`buildTimeline` com `git: false`).
+- Aviso do MCP do `agy`: com `antigravity-cli` em `skills.agents`, o
+  `install`, o `update` e o `doctor --project` (check `agy-mcp`) avisam
+  que o MCP do projeto fica em `.agents/plugins/specsfy/` e que o `agy`
+  atual pode exigir a entrada no arquivo global
+  `~/.gemini/config/mcp_config.json`, com o trecho JSON pronto para colar e
+  outro nome (`specsfy-<pasta>`) quando já há um servidor `specsfy` lá. O
+  arquivo global só é lido. Campo `agy_mcp` no `--json` e variável
+  `SPECSFY_AGY_MCP_CONFIG` para trocar o caminho.
+- Pré-release (spec 0038): `make verify-version`, `make ebook`, a retenção
+  das edições, `scripts/release.mjs`, `scripts/install-cli.sh --version`, a
+  extração das notas da release e o workflow `CLI Release` aceitam
+  `2.0.0-dev.N`. A tag com sufixo gera a GitHub Release marcada como
+  pré-release; o `release.mjs` publica a pré-release da branch atual, sem
+  npm, site e Hub, e recusa versão estável fora de `main`. O
+  `compareVersions` do `update` coloca a pré-release antes da estável.
+
 ### Alterado
 
 - `tasks check` passa a atualizar o `spec.json` quando ele existe, e o
@@ -151,6 +173,17 @@ projeto sem esses arquivos continua no fluxo `classic`, igual à v1.
   `validate_interface_tasks.mjs` aceitam também a forma antiga com `$`.
 - Todo `npx skills add` documentado leva
   `--agent claude-code --agent codex --agent antigravity-cli --agent opencode`.
+
+### Corrigido
+
+- Cópia das skills para o Claude Code: o `install` e o `update` decidiam
+  o que faltava só por `.agents/skills/<nome>`, então um projeto que já
+  tinha as skills ali ficava com poucas em `.claude/skills/`. Com
+  `claude-code` em `skills.agents`, a skill cuja cópia em
+  `.claude/skills/<nome>/SKILL.md` falta ou diverge passa a contar como
+  pendente no `install`, no `update` (o `--check` sai com 10) e no
+  `doctor --project` (check `claude-skills`), para as skills base, os
+  especialistas instalados, o Designfy e o MVPfy.
 
 ## [0.42.2] - 2026-12-03
 

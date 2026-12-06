@@ -6,6 +6,7 @@ import {existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT,read} from './helpers.mjs';
 import {verifyNavigation} from '../.ebook/verify-artifacts.mjs';
+import {SEMVER} from '../scripts/check-version-alignment.mjs';
 const version=read('VERSION').trim(),stem=join(ROOT,`ebook/Specsfy-Guia-do-Usuario-v${version}`);
 const run=(command,args)=>execFileSync(command,args,{encoding:'utf8',maxBuffer:64*1024*1024});
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
@@ -25,7 +26,7 @@ test('retenção ocorre depois da conferência de integridade',()=>{
  const build=read('.ebook/build-ebook.sh');assert.ok(build.includes('check_manifest\nnode "$RETENTION_SCRIPT" \\\n  --ebook-root "$EBOOK_ROOT" \\\n  --keep 2 \\\n  --protect-version "$VERSION"'));
 });
 test('SemVer controla os dois formatos publicados',()=>{
- assert.match(version,/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);for(const ext of ['pdf','epub'])assert.ok(existsSync(stem+'.'+ext));
+ assert.match(version,SEMVER);for(const ext of ['pdf','epub'])assert.ok(existsSync(stem+'.'+ext));
 });
 test('ordem editorial contém cada página exatamente uma vez',()=>{
  const ordered=read('docs/user/reading-order.txt').split(/\r?\n/).filter(line=>line&&!line.startsWith('#'));

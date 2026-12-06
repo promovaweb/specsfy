@@ -14,6 +14,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { formatClock, formatDuration, hasPhase, loadV2 } from "../../src/tui/v2.ts";
+import { buildTimeline } from "../../src/domain/v2/timeline.ts";
+import { addComment, setComment, specTarget } from "../../src/domain/v2/comments.ts";
 import { homeColumns, homeNextStep } from "../../src/tui/screens/home.ts";
 import { taskLine } from "../../src/tui/screens/specs.ts";
 import { tailnetUrl } from "../../src/tui/screens/servers.ts";
@@ -61,6 +63,76 @@ describe("read model and helpers", () => {
     const classic = await loadV2(EXAMPLE);
     expect(hasPhase(classic)).toBe(false);
     expect(classic.active).toEqual([]);
+    expect(classic.timeline).toBeNull();
+  });
+
+  test("timeline digest (spec 0041): version in preparation, the three zones and you are here", async () => {
+    const { timeline } = await loadV2(SHOWCASE);
+    expect(timeline).toMatchObject({ version: "1.0.0", status: "planned", target: "2026-12-20", remaining: { specs: 3, tasks: 4 }, phase: "mockup", milestone: { id: "M01", specs: 5, done: 2 } });
+    const full = await buildTimeline(SHOWCASE);
+    expect([timeline!.done, timeline!.now, timeline!.next]).toEqual([full.done.length, full.now.length, full.next.length]);
+    expect(timeline!.done).toBeGreaterThan(0);
+    expect(timeline!.next).toBeGreaterThan(0);
+  });
+
+  test("a v2 project without the phase panel shows the Timeline panel beside In development", async () => {
+    const copy = showcaseCopy();
+    try {
+      const file = join(copy.path, ".specsfy", "project.json");
+      writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), flow: "classic" }, null, 2));
+      const tui = await mount({ project: copy.path, initialTab: "overview", width: 100, height: 30 });
+      try {
+        await tui.waitFor("Version 1.0.0");
+        const frame = tui.frame();
+        expect(frame).toContain("Timeline");
+        expect(frame).toContain("In development · 1");
+        expect(frame).not.toContain("Project phase");
+      } finally {
+        await tui.close();
+      }
+    } finally {
+      copy.cleanup();
+    }
+  });
+
+  test("comment count (spec 0039): open and planned comments of the spec reach the read model and the Overview", async () => {
+    const copy = showcaseCopy();
+    try {
+      const before = await loadV2(copy.path);
+      const work = before.active[0]!;
+      const baseline = before.specs[work.specPath]!.comments;
+      expect(work.comments).toBe(baseline);
+      const target = specTarget(work.specPath);
+      const add = async (text: string) => (await addComment(copy.path, target, { text, author: "luiz" })).id;
+      await add("Aberto.");
+      await setComment(copy.path, await add("Planejado."), { status: "planned" });
+      await setComment(copy.path, await add("Aplicado."), { status: "applied", resolution: "feito" });
+      await setComment(copy.path, await add("Descartado."), { status: "dismissed", resolution: "fora do escopo" });
+      const after = await loadV2(copy.path);
+      expect(after.specs[work.specPath]!.comments).toBe(baseline + 2);
+      expect(after.active[0]!.comments).toBe(baseline + 2);
+      const tui = await mount({ project: copy.path, initialTab: "overview", width: 200, height: 60 });
+      try {
+        await tui.waitFor(`${baseline + 2} comments`);
+        expect(tui.frame()).toContain(`${work.spec} ${work.task}`);
+      } finally {
+        await tui.close();
+      }
+    } finally {
+      copy.cleanup();
+    }
+  });
+
+  test("a classic project without the v2 files keeps the Overview without the timeline", async () => {
+    const tui = await mount({ project: EXAMPLE, initialTab: "overview", width: 130, height: 40 });
+    try {
+      await tui.waitFor("Progress");
+      const frame = tui.frame();
+      expect(frame).not.toContain("Timeline");
+      expect(frame).not.toContain("You are here");
+    } finally {
+      await tui.close();
+    }
   });
 
   test("task line: four statuses, clock only in progress, flag replaces the text", () => {
@@ -101,7 +173,7 @@ describe("frames at the reference sizes", () => {
     time: () => ["Totals", "16h30", "By agent", "codex", "Open entries · 0"],
     agents: () => ["Roles · 7/7 set", "orchestrator", "Exceptions · 1"],
     servers: () => ["Reviews waiting", "Servers · 0/4 running", "Panel", "2 open"],
-    overview: () => ["Project phase", "◉ mockup", "You are here: mockup", "In development · 1", "0004 T004"],
+    overview: (width) => ["Project phase", "◉ mockup", "You are here: mockup", "In development · 1", ...(width >= 170 ? ["Timeline", "Version 1.0.0 • planned", "◉ You are here: phase mockup", "7 ahead"] : ["◉ v1.0.0  ✓8 done  …4 now  ○7 ahead"]), "0004 T004"],
   };
 
   for (const [width, height] of SIZES) {
@@ -111,7 +183,9 @@ describe("frames at the reference sizes", () => {
         const tui = await mount({ project: project.path, initialTab: id, width, height, services });
         try {
           const texts = wanted[id]!(width);
-          await tui.waitFor(texts[texts.length - 1]!);
+          // The screen and the header phase load separately: wait for both.
+          for (const text of texts) await tui.waitFor(text);
+          await tui.waitFor("◉ mockup → backend");
           const frame = tui.frame();
           for (const text of texts) expect(frame).toContain(text);
           expect(frame).toContain("◉ mockup → backend");

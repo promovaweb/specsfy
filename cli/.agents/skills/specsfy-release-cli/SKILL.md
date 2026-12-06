@@ -225,6 +225,22 @@ equivalência exata das notas. Se as notas divergirem, corrija com
 falha, preservar o estado e reclassificar.
 Nunca crie uma tag compensatória.
 
+### Pré-release
+
+Uma versão com sufixo, como `2.0.0-dev.1`, segue os mesmos passos 2 a 4 a
+partir da branch de trabalho (por exemplo, `v2`). O `release.mjs` faz push
+da branch atual e da tag, o workflow `CLI Release` cria a GitHub Release
+marcada como pré-release e o script confere a marca (`isPrerelease`). O
+wrapper npm, o site e o Hub ficam de fora; o passo 5 não se aplica. Uma
+versão estável só sai de `main`. Os detalhes estão em
+`docs/release.md`, seção "Pré-release".
+
+```bash
+node scripts/release.mjs 2.0.0-dev.1
+node scripts/release.mjs 2.0.0-dev.1 --publish
+gh release view v2.0.0-dev.1 --repo promovaweb/specsfy --json isPrerelease,assets
+```
+
 ## 5. Publicar o wrapper no npm pela máquina local
 
 Só depois de o `CLI Release` terminar verde e a GitHub Release ter os seis

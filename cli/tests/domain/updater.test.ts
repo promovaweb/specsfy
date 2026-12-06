@@ -32,6 +32,11 @@ describe("updater", () => {
   test("compares versions and names the asset of each platform", () => {
     expect(compareVersions("0.27.0", "0.26.9")).toBeGreaterThan(0);
     expect(compareVersions("v1.0.0", "1.0.0")).toBe(0);
+    // Spec 0038: a pre-release comes before its release and after the previous one.
+    expect(compareVersions("2.0.0-dev.1", "0.42.2")).toBeGreaterThan(0);
+    expect(compareVersions("2.0.0-dev.1", "2.0.0")).toBeLessThan(0);
+    expect(compareVersions("v2.0.0-dev.10", "2.0.0-dev.2")).toBeGreaterThan(0);
+    expect(() => compareVersions("2.0.0+build", "2.0.0")).toThrow(AppError);
     expect(assetName("linux", "x64")).toBe("specsfy-linux-x64");
     expect(assetName("darwin", "arm64")).toBe("specsfy-darwin-arm64");
     expect(assetName("win32", "x64")).toBe("specsfy-windows-x64.exe");

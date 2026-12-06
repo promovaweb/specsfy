@@ -13,6 +13,12 @@ import { startPanelServer, type PanelServer } from "../../src/server/index.ts";
 import { API_BASE } from "../../src/server/contract.ts";
 import { addChangelogItem } from "../../src/domain/v2/changelog.ts";
 import { defaultCommand } from "../../src/server/processes.ts";
+import { addComment, specTarget } from "../../src/domain/v2/comments.ts";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { registerV2Tools } from "../../src/mcp/tools/v2.ts";
+import type { Catalog as McpCatalog } from "../../src/mcp/server.ts";
 
 let project: ReturnType<typeof makeProject>;
 let restore: () => void;
@@ -143,6 +149,34 @@ describe("serve: feedback event", () => {
       return id;
     });
     expect(event).toMatchObject({ type: "feedback.created", payload: { id, route: "/orders", kind: "color" } });
+  });
+});
+
+describe("serve: comment event (spec 0039)", () => {
+  test("a reply created through the MCP tool comments_reply reaches the panel as comment.changed", async () => {
+    let id = "";
+    // The panel sees the new comment first, so the reply below is a change of a known comment.
+    const first = await nextEvent("comment.created", async () => {
+      id = (await addComment(project.root, specTarget(project.spec), { text: "Faltou o prazo de cancelamento.", author: "luiz" })).id;
+      return id;
+    });
+    expect(first).toMatchObject({ type: "comment.created", payload: { id, spec: "0007" } });
+    const server = new McpServer({ name: "t", version: "0" });
+    const catalog: McpCatalog = { name: "t", version: "0", tools: [], resources: [], prompts: [] };
+    registerV2Tools({ server, catalog });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "c", version: "0" });
+    await Promise.all([server.connect(a), client.connect(b)]);
+    try {
+      const event = await nextEvent("comment.changed", async () => {
+        const reply = await client.callTool({ name: "comments_reply", arguments: { id: id, text: "Incluí o prazo na RN-04.", project: project.root } });
+        expect(reply.isError).toBeFalsy();
+        return id;
+      });
+      expect(event).toMatchObject({ type: "comment.changed", payload: { id: id, spec: "0007", replies: 1 } });
+    } finally {
+      await client.close();
+    }
   });
 });
 

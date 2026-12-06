@@ -123,6 +123,33 @@ gitlinks, cria a tag, faz push e cria a GitHub Release do Hub.
 O registro na lista Website do ClickUp continua manual, pelo MCP `website`,
 depois que a etapa do site termina.
 
+## Pré-release
+
+Uma versão com sufixo SemVer, como `2.0.0-dev.1`, é uma pré-release (spec
+0038). `make verify-version`, `make ebook`, os testes da raiz, o
+`scripts/release.mjs`, o `scripts/install-cli.sh --version` e o workflow
+`CLI Release` aceitam o sufixo, que entra no nome dos arquivos do ebook
+(`Specsfy-Guia-do-Usuario-v2.0.0-dev.1.pdf`) e na tag (`v2.0.0-dev.1`).
+
+```bash
+node scripts/release.mjs 2.0.0-dev.1
+node scripts/release.mjs 2.0.0-dev.1 --publish
+```
+
+A preparação é a mesma da versão estável. Na publicação de uma pré-release,
+o script commita e faz push da branch atual (por exemplo, `v2`), não de
+`main`; o workflow cria a GitHub Release marcada como pré-release, então a
+`releases/latest` da API continua na última estável e nem o `update` nem o
+instalador sem `--version` oferecem a pré-release a quem não pediu. O
+wrapper npm, o site e o Hub ficam de fora (`--site` e `--hub` continuam
+disponíveis a pedido). Uma versão estável só é publicada a partir de
+`main`; o script recusa outra branch.
+
+Na comparação de versões do CLI, a pré-release fica antes da estável de
+mesmo número: `2.0.0-dev.1` < `2.0.0-dev.2` < `2.0.0`. O `releaseRef()`
+do instalador usa a tag da própria versão do binário, então um binário
+`2.0.0-dev.1` instala as skills da tag `v2.0.0-dev.1`.
+
 ## Tag e GitHub Release
 
 O CLI fica no monorepo `promovaweb/specsfy`, e a tag pertence ao monorepo.
@@ -139,7 +166,8 @@ A tag dispara o workflow `cli-release.yml`, que:
    darwin-arm64 e windows-x64;
 2. gera `SHA256SUMS`;
 3. publica a GitHub Release `vX.Y.Z` com os cinco binários, os checksums e as
-   notas do `CHANGELOG.md`.
+   notas do `CHANGELOG.md`, marcada como pré-release quando a tag tem sufixo
+   (`v2.0.0-dev.1`).
 
 Uma tag publicada nunca é movida. Correção posterior recebe nova versão.
 

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
-import {read,temporary,put} from './helpers.mjs';
+import {read,temporary,put,ROOT} from './helpers.mjs';
 import {prepare,releaseNotes,verifyReleaseBody} from '../cli/.agents/skills/specsfy-release-cli/scripts/release-changelog.mjs';
 const feature=read('tests/features/cli_release_skill.feature');
 const skill=read('cli/.agents/skills/specsfy-release-cli/SKILL.md');
@@ -27,4 +27,13 @@ test('BDD: Publicar commit tag e GitHub Release',()=>{
  includes(skill,['git remote get-url origin','git status --porcelain','git rev-parse origin/main','git tag -a vX.Y.Z','git push --atomic origin main vX.Y.Z','gh release create vX.Y.Z','--notes-file /caminho/release-notes.md','não recriar commit, tag ou versão']);
  const commit=skill.indexOf('git commit -m');for(const command of ['bun run build:all','bun test']){assert.ok(skill.indexOf(command)>=0);assert.ok(skill.indexOf(command)<commit);}
  includes(read('docs/develop/context/flows/cli-release.md'),['mesma seção do changelog','não cria outra']);
+});
+
+test('o workflow CLI Release marca a tag com sufixo como pré-release e o release.mjs aceita a pré-release', () => {
+  const workflow = readFileSync(join(ROOT, '.github/workflows/cli-release.yml'), 'utf8');
+  assert.ok(workflow.includes('*-*) prerelease=(--prerelease) ;;'));
+  assert.ok(workflow.includes('--verify-tag "${prerelease[@]}"'));
+  const release = readFileSync(join(ROOT, 'scripts/release.mjs'), 'utf8');
+  assert.ok(release.includes('const prerelease = Boolean(version?.includes("-"));'));
+  assert.ok(release.includes('A stable version is published only from main'));
 });

@@ -33,8 +33,8 @@ relative_path() {
 
 [ -f "$VERSION_FILE" ] || fail "VERSION ausente na raiz."
 VERSION="$(tr -d '[:space:]' < "$VERSION_FILE")"
-[[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] \
-  || fail "VERSION deve conter SemVer estável, por exemplo 1.0.0."
+[[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] \
+  || fail "VERSION deve conter SemVer estável ou de pré-release, por exemplo 1.0.0 ou 2.0.0-dev.1."
 
 STEM="Specsfy-Guia-do-Usuario-v$VERSION"
 PDF_OUT="$EBOOK_ROOT/$STEM.pdf"

@@ -14,6 +14,7 @@
  ╭─ Project phase ─────────────────────────────────────────────────╮╭─ In development · 1 ────────────────────────────────────────────────╮ 
  │ ✓ mvp › ✓ specification › ◉ mockup › ○ backend › ○ delivered    ││ … 0004 T004 claude-code  ◷ clock off  1 comment • 0 reviews  ⚑ …    │ 
  │ ◉ You are here: mockup  → next: backend ! missing               ││                                                                     │ 
+ │ ◉ v1.0.0  ✓8 done  …4 now  ○7 ahead                             ││                                                                     │ 
  │ ✗ The mockup has no recorded approval (mockup.approvedAt).      ││                                                                     │ 
  │ ✗ 3 mockup suggestion(s) open or planned: S001, S002, S003.     ││                                                                     │ 
  ╰─────────────────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────────────────────╯ 
@@ -29,7 +30,6 @@
  │                                                                                          ││ 2/3 gates   ██████████████████   4 specs   │ 
  │                                                                                          ││ 1/3 gates   █████░░░░░░░░░░░░░   1 spec    │ 
  │                                                                                          ││ 0/3 gates   █████░░░░░░░░░░░░░   1 spec    │ 
- │                                                                                          ││                                            │ 
  │                                                                                          ││                                            │ 
  │                                                                                          ││                                            │ 
  │                                                                                          ││                                            │ 

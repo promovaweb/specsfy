@@ -18,7 +18,8 @@
  * `specsfy`, found on the PATH of each agent, so the files can be committed.
  */
 import { mkdir, readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { homedir } from "node:os";
+import { basename, dirname, join } from "node:path";
 import { writeTextAtomic } from "./filesystem.ts";
 
 /** Name of the server entry in every agent file. */
@@ -179,4 +180,74 @@ export async function syncAgentMcp(project: string, write = true): Promise<Agent
 /** Absolute paths of every agent file, for rollback snapshots. */
 export function agentMcpPaths(project: string): string[] {
   return AGENT_MCP_FILES.map((file) => join(project, file.path));
+}
+
+/**
+ * Variable that points to the global MCP file of the Antigravity CLI. Tests
+ * set it to a temporary file; without it the path is
+ * `~/.gemini/config/mcp_config.json`.
+ */
+export const AGY_MCP_CONFIG_VARIABLE = "SPECSFY_AGY_MCP_CONFIG";
+
+/** Global MCP file the current `agy` reads (only read here, never written). */
+export function agyGlobalMcpConfigPath(): string {
+  const override = process.env[AGY_MCP_CONFIG_VARIABLE]?.trim();
+  if (override) return override;
+  return join(homedir(), ".gemini", "config", "mcp_config.json");
+}
+
+/** Advice about the `agy` MCP entry, shown by `install`, `update` and `doctor --project`. */
+export interface AgyMcpNotice {
+  /** Plugin folder of the project, relative to the project root. */
+  project_plugin: string;
+  /** Global file of the user that the current `agy` reads. */
+  global_config: string;
+  /**
+   * `configured`: the global file already has an equal `specsfy` entry;
+   * `missing`: no entry; `collision`: another `specsfy` server is there and
+   * the snippet uses a different name.
+   */
+  status: "configured" | "missing" | "collision";
+  /** Server name to use in the global file. */
+  server: string;
+  /** JSON ready to merge into `mcpServers` of the global file. */
+  snippet: string;
+  /** One paragraph for people, in English like every message of the binary. */
+  message: string;
+}
+
+/**
+ * Builds the `agy` advice for a project (spec 0026, v2 closing batch). The
+ * Antigravity CLI 1.5.25 does not discover project plugins and reads only
+ * the global file, so the person may need to paste the entry there. This
+ * function only reads that file to detect a `specsfy` server already in
+ * use; it never writes it.
+ */
+export async function agyMcpNotice(project: string): Promise<AgyMcpNotice> {
+  const global = agyGlobalMcpConfigPath();
+  const plugin = ".agents/plugins/specsfy/";
+  let existing: unknown;
+  try {
+    const data = parseObject(await readOptional(global));
+    const servers = data?.mcpServers;
+    if (servers && typeof servers === "object" && !Array.isArray(servers)) existing = (servers as Record<string, unknown>)[SPECSFY_MCP_SERVER];
+  } catch {
+    existing = undefined;
+  }
+  const same = (value: unknown) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+    const entry = value as { command?: unknown; args?: unknown };
+    return entry.command === SPECSFY_MCP_COMMAND.command && JSON.stringify(entry.args) === JSON.stringify(SPECSFY_MCP_COMMAND.args);
+  };
+  const status: AgyMcpNotice["status"] = existing === undefined ? "missing" : same(existing) ? "configured" : "collision";
+  const slug = basename(project).toLowerCase().replace(/[^a-z0-9]+/gu, "-").replace(/^-+|-+$/gu, "") || "project";
+  const server = status === "collision" ? `${SPECSFY_MCP_SERVER}-${slug}` : SPECSFY_MCP_SERVER;
+  const snippet = JSON.stringify({ mcpServers: { [server]: { command: SPECSFY_MCP_COMMAND.command, args: [...SPECSFY_MCP_COMMAND.args] } } }, null, 2);
+  const base = `The Specsfy MCP for agy is in the project plugin ${plugin}; the current agy may only read the global file ${global}.`;
+  const message = status === "configured"
+    ? `${base} It already has the "${SPECSFY_MCP_SERVER}" server.`
+    : status === "collision"
+      ? `${base} It already has another "${SPECSFY_MCP_SERVER}" server, so use a different name: add "${server}" under mcpServers:\n${snippet}`
+      : `${base} If agy does not list the specsfy tools, add this entry under mcpServers (rename it if you already have a "${SPECSFY_MCP_SERVER}" server):\n${snippet}`;
+  return { project_plugin: plugin, global_config: global, status, server, snippet, message };
 }

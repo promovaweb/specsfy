@@ -63,8 +63,9 @@ const lp = p.join(process.cwd(), "skills-lock.json");
 const l = fs.existsSync(lp) ? JSON.parse(fs.readFileSync(lp, "utf8")) : { version: 1, skills: {} };
 if (a[0] === "remove") { for (const n of a.slice(1).filter((x) => !x.startsWith("-"))) delete l.skills[n]; fs.writeFileSync(lp, JSON.stringify(l)); process.exit(0); }
 if (a[0] !== "add") process.exit(0);
-const s = a[1]; const d = p.join(process.cwd(), ".agents", "skills"); fs.mkdirSync(d, { recursive: true });
-for (let i = 0; i < a.length; i++) { if (a[i] !== "--skill") continue; const n = a[i + 1]; fs.cpSync(p.join(s, n), p.join(d, n), { recursive: true, force: true }); l.skills[n] = { source: s, sourceType: "local" }; }
+const s = a[1]; const ag = a.filter((v, i) => a[i - 1] === "--agent");
+const ds = [p.join(process.cwd(), ".agents", "skills")]; if (ag.includes("claude-code")) ds.push(p.join(process.cwd(), ".claude", "skills"));
+for (let i = 0; i < a.length; i++) { if (a[i] !== "--skill") continue; const n = a[i + 1]; for (const d of ds) { fs.mkdirSync(d, { recursive: true }); fs.rmSync(p.join(d, n), { recursive: true, force: true }); fs.cpSync(p.join(s, n), p.join(d, n), { recursive: true, force: true }); } l.skills[n] = { source: s, sourceType: "local" }; }
 fs.writeFileSync(lp, JSON.stringify(l));
 `);
   chmodSync(stub, 0o755);
@@ -151,6 +152,67 @@ describe("install and update", () => {
     expect(update.json?.data.updated).toContain(skill);
     expect(existsSync(join(project, skill, "SKILL.md"))).toBe(true);
   }, 60_000);
+
+  test("a project with .agents/skills complete and no .claude/skills is pending for Claude Code", async () => {
+    // Field report of the v2 closing batch: only 4 of 32 skills reached .claude/skills/.
+    rmSync(join(project, ".claude"), { recursive: true, force: true });
+    const before = snapshot(project);
+    const doctor = await run(["doctor", "--project", project]);
+    const claude = doctor.json!.data.checks.find((c: { name: string }) => c.name === "claude-skills");
+    expect(claude.status).toBe("warn");
+    expect(claude.detail).toContain("missing or different in .claude/skills/");
+    const check = await run(["update", "--check", "--project", project]);
+    expect(check.code).toBe(ExitCode.GATE_FAILED);
+    expect(check.json!.data.plan.update).toEqual(expect.arrayContaining([...FRAMEWORK_SKILLS]));
+    expect(check.json!.data.plan.files).toEqual(expect.arrayContaining([join(".agents", "skills", "designfy-viewspec")]));
+    expect(snapshot(project)).toEqual(before);
+    const update = await run(["update", "--project", project]);
+    expect(update.code).toBe(0);
+    for (const name of [...FRAMEWORK_SKILLS, "designfy-viewspec"]) {
+      const copy = join(project, ".claude", "skills", name);
+      expect(existsSync(join(copy, "SKILL.md"))).toBe(true);
+      expect(await skillDigest(copy)).toBe(await skillDigest(join(project, ".agents", "skills", name)));
+    }
+    const again = await run(["update", "--check", "--project", project]);
+    expect(again.code).toBe(0);
+    expect(again.json!.data.in_sync).toBe(true);
+    const healthy = await run(["doctor", "--project", project]);
+    expect(healthy.json!.data.checks.find((c: { name: string }) => c.name === "claude-skills").status).toBe("ok");
+    // install takes the same path: a removed copy comes back, the rest stays.
+    rmSync(join(project, ".claude", "skills", "specsfy-setup"), { recursive: true, force: true });
+    const install = await run(["install", "--project", project]);
+    expect(install.code).toBe(0);
+    expect(install.json!.data.installed).toEqual([join(".claude", "skills", "specsfy-setup")]);
+    expect(existsSync(join(project, ".claude", "skills", "specsfy-setup", "SKILL.md"))).toBe(true);
+  }, 120_000);
+
+  test("with antigravity-cli among the agents, install and update give the agy MCP advice and never write the global file", async () => {
+    const settings = join(home, "settings.json");
+    const original = readFileSync(settings, "utf8");
+    const global = join(root, "agy-mcp_config.json");
+    const content = JSON.stringify({ mcpServers: { specsfy: { command: "/opt/other/specsfy", args: ["mcp"] } } });
+    writeFileSync(global, content);
+    writeFileSync(settings, JSON.stringify({ ...JSON.parse(original), skills: { agents: "universal,claude-code,antigravity-cli" } }));
+    try {
+      const env = { SPECSFY_AGY_MCP_CONFIG: global };
+      const update = await run(["update", "--check", "--project", project], env);
+      expect(update.json!.data.agy_mcp).toMatchObject({ project_plugin: ".agents/plugins/specsfy/", global_config: global, status: "collision", server: "specsfy-project" });
+      expect(JSON.parse(update.json!.data.agy_mcp.snippet)).toEqual({ mcpServers: { "specsfy-project": { command: "specsfy", args: ["mcp"] } } });
+      expect(update.stderr).toContain(".agents/plugins/specsfy/");
+      expect(update.stderr).toContain(global);
+      const doctor = await run(["doctor", "--project", project], env);
+      expect(doctor.json!.data.checks.find((c: { name: string }) => c.name === "agy-mcp").status).toBe("warn");
+      rmSync(global);
+      const install = await run(["install", "--project", project], env);
+      expect(install.json!.data.agy_mcp.status).toBe("missing");
+      expect(install.stderr).toContain('"specsfy"');
+      expect(existsSync(global)).toBe(false);
+      writeFileSync(global, content);
+      expect(readFileSync(global, "utf8")).toBe(content);
+    } finally {
+      writeFileSync(settings, original);
+    }
+  }, 120_000);
 
   test("skills remove of a skill outside Specsfy exits with 2", async () => {
     const r = await run(["skills", "remove", "external-skill", "--project", project]);

@@ -249,6 +249,10 @@ Quando o binário estiver instalado, abra a entrada de tempo da etapa ao
 começar, `specsfy time start <spec> --stage specify` (tool `time_start`), e
 feche ao relatar, `specsfy time stop <spec> --stage specify` (tool
 `time_stop`), conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
+Antes de abrir, consulte quem deve executar a etapa com
+`specsfy agents resolve <spec>` (tool `agents_resolve`), que resolve o papel
+`specification`; quando o papel aponta outro agente, siga o passo 1 do
+`Registro de trabalho`.
 
 ## Respeitar specs já aprovadas
 

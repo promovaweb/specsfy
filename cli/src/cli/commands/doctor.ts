@@ -6,6 +6,8 @@
  * the framework commands need: Git, the skills CLI, the project folder,
  * `skills-lock.json`, a GitHub token (source only, never the value) and,
  * when the `update.check` setting is on, the cached daily release check.
+ * With the framework installed it also compares the Claude Code copies in
+ * `.claude/skills/` with `.agents/skills/` and gives the agy MCP advice.
  */
 import { statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -21,7 +23,9 @@ import { resolveGithubToken } from "../../domain/github.ts";
 import { dailyUpdateCheck } from "../../domain/updater.ts";
 import { projectOption } from "../../engine/script-command.ts";
 import { mvpfyStatus } from "../../domain/mvpfy.ts";
-import { frameworkProject } from "./framework.ts";
+import { frameworkProject, frameworkSettings } from "./framework.ts";
+import { agyMcpNotice } from "../../domain/agent-mcp.ts";
+import { normalizeAgents, staleClaudeCopies } from "../../domain/installer.ts";
 import { inSync, inventoryDrift } from "../../domain/inventory.ts";
 import type { Command } from "../registry.ts";
 
@@ -74,6 +78,18 @@ export interface ProjectCheckOptions {
   updateCheck?: boolean;
   /** Daily check implementation. */
   checkUpdate?: typeof dailyUpdateCheck;
+  /** Overrides the `skills.agents` setting. */
+  agents?: string;
+}
+
+/** Skills the Specsfy installer manages in the project, from `.specsfy/skills-lock.json`. */
+function managedSkillNames(project: string): string[] {
+  try {
+    const lock = JSON.parse(readFileSync(join(project, ".specsfy", "skills-lock.json"), "utf8")) as { skills?: unknown };
+    return lock.skills && typeof lock.skills === "object" && !Array.isArray(lock.skills) ? Object.keys(lock.skills).sort() : [];
+  } catch {
+    return [];
+  }
 }
 
 /** Checks a project for the framework commands, without writing files or exposing the token. */
@@ -105,6 +121,19 @@ export async function collectProjectChecks(project: string, options: ProjectChec
         if (!mvpfy.missing.length && !mvpfy.outdated.length) add("mvpfy", "ok", `${mvpfy.installed.length} MVPfy skills at ${mvpfy.tag}`);
         else if (!mvpfy.installed.length && !mvpfy.outdated.length) add("mvpfy", "warn", `MVPfy skills not installed; run "${manifest.bin} update" (skipped with --no-mvpfy)`);
         else add("mvpfy", "warn", `MVPfy ${mvpfy.tag}: ${mvpfy.installed.length} current, ${mvpfy.missing.length} missing, ${mvpfy.outdated.length} outdated; run "${manifest.bin} update"`);
+        const agents = normalizeAgents(options.agents ?? frameworkSettings().agents);
+        if (agents.includes("claude-code")) {
+          // The Claude Code copy in .claude/skills/ must follow .agents/skills/ for every managed skill.
+          const managed = managedSkillNames(project);
+          const stale = await staleClaudeCopies(project, managed);
+          if (!stale.length) add("claude-skills", "ok", `.claude/skills/ matches .agents/skills/ for ${managed.length} managed skill${managed.length === 1 ? "" : "s"}`);
+          else add("claude-skills", "warn", `${stale.length} of ${managed.length} managed skills missing or different in .claude/skills/ (${stale.slice(0, 3).join(", ")}${stale.length > 3 ? ", …" : ""}); run "${manifest.bin} update"`);
+        }
+        if (agents.includes("antigravity-cli")) {
+          // agy 1.5.25 reads only the global file; the project plugin may not be enough.
+          const notice = await agyMcpNotice(project);
+          add("agy-mcp", notice.status === "configured" ? "ok" : "warn", notice.message.replace(/\n/gu, " ").replace(/\s+/gu, " "));
+        }
       }
     } catch (e) {
       add("lock", "fail", e instanceof Error ? e.message : String(e));
@@ -130,7 +159,7 @@ export async function collectProjectChecks(project: string, options: ProjectChec
 export const doctorCommand: Command = {
   name: "doctor",
   description: "Check runtime, terminal, settings, key source and vault readability without changing files; --project adds the project checks.",
-  options: [{ ...projectOption, description: "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, GitHub token and the daily release check." }],
+  options: [{ ...projectOption, description: "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, the Claude Code copies, the agy MCP advice, GitHub token and the daily release check." }],
   exitCodes: [ExitCode.CONFIG, ExitCode.NOT_FOUND],
   run: async (ctx) => {
     const data = collectDoctorChecks();

@@ -172,6 +172,7 @@ A Overview é o painel de estatísticas do projeto:
 | Backlog and inbox, Guide | Itens do backlog, capturas pendentes, os dois primeiros próximos passos e uma linha com o bloco MCP (`{"command": "{{bin}}", "args": ["mcp"]}`). |
 
 | Project phase | Só em projetos `mockup-first`: a trilha das fases com `✓` nas concluídas, `◉` na atual e `○` nas seguintes, a linha `You are here` com a próxima fase (`✓ ready` ou `! missing`) e as condições que faltam, cada uma com `✓` ou `✗`. |
+| Timeline | Só em projetos com os arquivos da v2 (`.specsfy/project.json` ou `.specsfy/changelog.json`): a versão em preparo com estado, data-alvo e o que falta (`N specs, M tasks open`), ou `No version in preparation`; o medidor `Done`; a linha `✓ N done  … N in progress  ○ N ahead`, com as cores de feito, em andamento e pendente; e `◉ You are here` com a fase, a milestone atual (`M01 a/b specs`) e o MVP (`MVP a/b`). Vem da mesma linha do tempo do `{{bin}} timeline` (spec 0041), sem consultar o Git. |
 | In development | As tarefas `in_progress` de todas as specs, com o agente, o relógio `◷` da entrada de tempo aberta (`clock off` quando não há entrada), os comentários abertos e as tarefas de revisão da spec, e a flag. |
 
 As barras acompanham a largura do terminal. Em terminais com menos de 38
@@ -183,6 +184,13 @@ quando o projeto tem fase ou alguma tarefa em andamento; projetos no fluxo
 `classic` sem tarefa em andamento mantêm a Overview de antes. Com essa linha
 visível e menos de 50 linhas de terminal, a linha de backlog e guia sai da
 Overview. Os relógios avançam a cada segundo só enquanto a aba está visível.
+
+O painel `Timeline` divide a linha com `Project phase` quando o terminal tem
+170 colunas ou mais, ou ocupa o lugar dela quando o projeto não tem fase.
+Abaixo de 170 colunas, com a fase visível, o resumo vira uma linha dentro de
+`Project phase`, logo depois de `You are here`:
+`◉ v1.0.0  ✓8 done  …4 now  ○7 ahead`. Projeto `classic` sem os arquivos da
+v2 não mostra a linha do tempo.
 
 ## Gráficos e medidores
 

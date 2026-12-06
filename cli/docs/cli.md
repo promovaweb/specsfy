@@ -560,6 +560,14 @@ deixado intacto. O `update --check` lista em `plan.files` os
 arquivos de agente que faltam ou divergem. As skills vão para
 `.agents/skills/` e `.claude/skills/`, para os quatro agentes
 (`skills.agents`, padrão `claude-code,codex,antigravity-cli,opencode`).
+Com `claude-code` na lista, uma skill gerenciada cuja cópia em
+`.claude/skills/<nome>/SKILL.md` falta ou difere de `.agents/skills/<nome>`
+conta como pendente: o `install` refaz a cópia, o `update` a coloca em
+`plan.update` e o `update --check` sai com 10. Vale para as skills base, os
+especialistas instalados, o Designfy e o MVPfy. Com `antigravity-cli` na
+lista, o `install` e o `update` devolvem o campo `agy_mcp` e avisam no
+stderr que o `agy` atual pode exigir a entrada no arquivo global do usuário,
+com o trecho pronto para colar ([mcp.md](mcp.md)).
 `upgrade` troca o binário em uso pela última release; `--check` apenas
 consulta a versão publicada. O grupo `skills` consulta o catálogo, detecta
 e instala especialistas, remove skills do Specsfy e atualiza o framework.
@@ -661,7 +669,11 @@ ou de arquivos ainda não criados gera `warn`. Uma verificação com `fail`
 produz exit code 3; as demais retornam 0. O diagnóstico não cria arquivos nem
 mostra segredos. Com `--project`, o check `inventory` compara os nomes do
 `skills-lock.json` com o inventário de skills do binário e avisa quando falta
-skill ou sobra nome renomeado ou aposentado.
+skill ou sobra nome renomeado ou aposentado. Quando `claude-code` está em
+`skills.agents`, o check `claude-skills` avisa quantas skills do lock não têm
+a cópia igual em `.claude/skills/`; com `antigravity-cli`, o check
+`agy-mcp` fica `ok` quando o arquivo global do `agy` já tem a entrada
+`specsfy` e avisa com o trecho para colar nos outros casos.
 
 `{{bin}} completion <shell>` imprime o script em stdout. O argument `shell`
 aceita `bash`, `zsh` ou `fish`; subcommands, options locais e globais e

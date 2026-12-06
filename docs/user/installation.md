@@ -99,6 +99,23 @@ nesses arquivos ficam como estavam. Se um desses arquivos estiver com o JSON
 quebrado, o instalador não mexe nele. O comando gravado é o
 `specsfy` do PATH, então você pode versionar os arquivos junto com o projeto.
 
+### Antigravity CLI: o MCP pode precisar do arquivo global
+
+O `agy` atual (1.5.25) não lê o plugin `.agents/plugins/specsfy/`: só lê o
+arquivo global `~/.gemini/config/mcp_config.json`, onde o Specsfy não grava.
+O `install`, o `update` e o `doctor --project .` avisam isso e mostram o
+trecho para colar em `mcpServers`:
+
+```json
+{ "mcpServers": { "specsfy": { "command": "specsfy", "args": ["mcp"] } } }
+```
+
+Se já houver outro servidor `specsfy` no arquivo, troque o nome da entrada
+(o aviso sugere um com a pasta do projeto, como `specsfy-meu-app`). Com a
+entrada certa no arquivo, o item `agy-mcp` do `doctor` fica `ok`. Para o
+Claude Code, o item `claude-skills` confere as cópias em `.claude/skills/`;
+se faltar alguma, o `specsfy update` as refaz.
+
 O instalador publica as etapas numeradas a partir de
 `.agents/skills/specsfy-01-inbox`, grava o contrato central em
 `.specsfy/Spec.md` e adiciona templates, exemplos e registros técnicos em

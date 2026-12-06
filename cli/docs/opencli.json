@@ -10378,7 +10378,7 @@
         "options": [
           {
             "name": "--project",
-            "description": "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, GitHub token and the daily release check.",
+            "description": "Also check this project: Git, skills CLI, skills-lock.json, the skills inventory, the MVPfy skills, the Claude Code copies, the agy MCP advice, GitHub token and the daily release check.",
             "arguments": [
               {
                 "name": "dir",

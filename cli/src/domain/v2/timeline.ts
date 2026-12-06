@@ -69,6 +69,17 @@ export interface TimelineFilter {
   release?: unknown;
 }
 
+/** Options of `buildTimeline`. */
+export interface TimelineOptions {
+  /**
+   * `false` skips `git log --follow` for specs without history and dates
+   * them by the file modification time. The zones and counters do not
+   * change; the TUI digest uses it so a synchronous Git call never holds
+   * the screen.
+   */
+  git?: boolean;
+}
+
 /** Result of `buildTimeline`. */
 export interface Timeline {
   summary: TimelineSummary;
@@ -86,10 +97,10 @@ function dayStart(day: string): string {
 }
 
 /** Date the spec entered its current folder: history, else Git, else the file time (estimated). */
-async function enteredAt(root: string, spec: SpecFacts): Promise<{ at: string | null; estimated: boolean }> {
+async function enteredAt(root: string, spec: SpecFacts, useGit = true): Promise<{ at: string | null; estimated: boolean }> {
   const recorded = [...spec.history].reverse().find((entry) => entry.to === spec.folder);
   if (recorded) return { at: recorded.at, estimated: false };
-  const dates = gitDates(root, spec.path);
+  const dates = useGit ? gitDates(root, spec.path) : [];
   if (dates.length) return { at: dates[0]!, estimated: true };
   return { at: await modifiedAt(spec.absolutePath), estimated: true };
 }
@@ -113,7 +124,7 @@ function matches(item: TimelineEvent, filter: { milestone: string | null; releas
  * Builds the timeline of the project. Used by `timeline`, the MCP tool and
  * `GET /timeline`. `sources` lets a caller reuse a scan already made.
  */
-export async function buildTimeline(root: string, filter: TimelineFilter = {}, sources?: TraceSources): Promise<Timeline> {
+export async function buildTimeline(root: string, filter: TimelineFilter = {}, sources?: TraceSources, options: TimelineOptions = {}): Promise<Timeline> {
   const zone = filter.zone === undefined || filter.zone === "" ? null : String(filter.zone);
   if (zone && !(ZONES as readonly string[]).includes(zone)) throw error.usage(`Invalid zone: ${zone}. Accepted: ${ZONES.join(", ")}.`, { accepted: [...ZONES] });
   const milestoneFilter = typeof filter.milestone === "string" && filter.milestone ? filter.milestone.toUpperCase() : null;
@@ -130,7 +141,7 @@ export async function buildTimeline(root: string, filter: TimelineFilter = {}, s
 
   // Specs: delivered, state changes, tasks, active work and planned specs.
   for (const spec of src.specs) {
-    const entered = await enteredAt(root, spec);
+    const entered = await enteredAt(root, spec, options.git !== false);
     const base = { spec: spec.spec, milestone: spec.milestones[0] ?? null, release: spec.release, mvp: spec.mvp };
     const delivered = spec.folder === "completed" ? entered : null;
     if (delivered) {

@@ -65,7 +65,7 @@ do código.
 - [x] Dependência do MVPfy no instalador, no update e no doctor.
 - [x] Skill `specsfy-00-mvp` com referências e exemplos.
 - [x] `import-mvp` com os mapas e as fases.
-- [ ] `specsfy-setup` encaminha para a etapa de MVP em projeto novo.
+- [x] `specsfy-setup` encaminha para a etapa de MVP em projeto novo.
 
 ## Tests
 

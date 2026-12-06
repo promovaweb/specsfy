@@ -14,12 +14,17 @@
  * draws the phase track with `◉` on the current phase (`you are here`) and
  * the conditions of the next one, and `In development` lists the tasks in
  * progress with the clock of the open time entry and the open comments and
- * review tasks of their spec. Projects in the classic flow without tasks in
- * progress keep the Overview as before.
+ * review tasks of their spec. `Timeline` (spec 0041, when
+ * `.specsfy/project.json` exists) sums up the timeline: the version in
+ * preparation, a meter of done events against the whole timeline, the done,
+ * in progress and ahead counters and the "you are here" line; below 170
+ * columns a `mockup-first` project gets it as one line of the phase panel,
+ * right after "You are here". Projects in
+ * the classic flow without tasks in progress keep the Overview as before.
  */
 import { BoxRenderable, TextRenderable, type Renderable } from "@opentui/core";
 import { PHASES } from "../../domain/v2/project-file.ts";
-import { formatClock, hasPhase, type ActiveWork, type V2Snapshot } from "../v2.ts";
+import { formatClock, hasPhase, type ActiveWork, type TimelineDigest, type V2Snapshot } from "../v2.ts";
 import { manifest } from "../../app/manifest.ts";
 import type { ProjectOverview, SpecSummary } from "../../core/overview.ts";
 import type { SpecFolder } from "../../domain/lifecycle.ts";
@@ -306,6 +311,57 @@ export function activeRows(renderer: CliRenderer, theme: Theme, v2: V2Snapshot, 
   return nodes;
 }
 
+/**
+ * Rows of the `Timeline` panel (spec 0041): version in preparation, meter of
+ * done events, the three zones with symbol, color and word, and "you are here".
+ */
+export function timelineRows(renderer: CliRenderer, theme: Theme, timeline: TimelineDigest, width: number): Renderable[] {
+  const total = timeline.done + timeline.now + timeline.next;
+  const version: Segment[] = timeline.version
+    ? [
+      ["Version ", theme.textDim],
+      [timeline.version, theme.textStrong],
+      [` ${glyphs.bullet} ${timeline.status === "unreleased" ? "suggested from the unreleased items" : "planned"}`, timeline.status === "unreleased" ? theme.warn : theme.accentSecondary],
+      [timeline.target ? ` ${glyphs.bullet} target ${timeline.target}` : "", theme.textDim],
+      [timeline.remaining ? ` ${glyphs.bullet} ${timeline.remaining.specs} specs, ${timeline.remaining.tasks} tasks open` : "", theme.textDim],
+    ]
+    : [["No version in preparation", theme.textDim], [` ${glyphs.bullet} release plan <version>`, theme.textDim]];
+  const here: string[] = [];
+  if (timeline.phase) here.push(`phase ${timeline.phase}`);
+  if (timeline.milestone) here.push(`${timeline.milestone.id} ${timeline.milestone.done}/${timeline.milestone.specs} specs`);
+  if (timeline.mvp.total) here.push(`MVP ${timeline.mvp.delivered}/${timeline.mvp.total}`);
+  return [
+    segments(renderer, version.map(([text, color]) => [text, color] as Segment)),
+    meter(renderer, theme, { label: "Done", labelWidth: 6, value: timeline.done, total, width: Math.max(6, Math.min(30, width - 6 - 16)), color: ratioColor(theme, timeline.done, total) }),
+    segments(renderer, [
+      [`${glyphs.ok} ${timeline.done} done`, timeline.done ? theme.ok : theme.textDim],
+      [`  ${glyphs.running} ${timeline.now} in progress`, timeline.now ? theme.warn : theme.textDim],
+      [`  ${glyphs.pending} ${timeline.next} ahead`, timeline.next ? theme.accent : theme.textDim],
+    ]),
+    segments(renderer, [[fit(`${glyphs.here} You are here: ${here.length ? here.join(` ${glyphs.bullet} `) : "nothing recorded yet"}`, width), theme.accent]]),
+  ];
+}
+
+/**
+ * Narrowest terminal that shows the `Timeline` panel next to `Project
+ * phase` and `In development`. Below it, a `mockup-first` project gets
+ * `timelineLine` inside the phase panel; a project without the phase panel
+ * keeps the `Timeline` panel beside `In development`.
+ */
+export const TIMELINE_PANEL_WIDTH = 170;
+
+/** One-line digest of the timeline: version, then done, now and ahead. */
+export function timelineLine(theme: Theme, timeline: TimelineDigest): Segment[] {
+  // Fits the phase panel at 80 columns (about 40 cells).
+  return [
+    [`${glyphs.here} `, theme.accent],
+    [timeline.version ? `v${timeline.version}  ` : "no version  ", timeline.version ? (timeline.status === "unreleased" ? theme.warn : theme.accentSecondary) : theme.textDim],
+    [`${glyphs.ok}${timeline.done} done`, timeline.done ? theme.ok : theme.textDim],
+    [`  ${glyphs.running}${timeline.now} now`, timeline.now ? theme.warn : theme.textDim],
+    [`  ${glyphs.pending}${timeline.next} ahead`, timeline.next ? theme.accent : theme.textDim],
+  ];
+}
+
 /** Creates the Overview screen bound to a project store. */
 export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {}): Screen {
   let selected = 0;
@@ -344,8 +400,10 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
       const v2Row = new BoxRenderable(renderer, { flexDirection: "row", flexShrink: 0, visible: false });
       const phasePanel = panel(renderer, theme, { title: "Project phase", flexGrow: 1 });
       const activePanel = panel(renderer, theme, { title: "In development", flexGrow: 1 });
+      const timelinePanel = panel(renderer, theme, { title: "Timeline", flexGrow: 1 });
       v2Row.add(phasePanel);
       v2Row.add(activePanel);
+      v2Row.add(timelinePanel);
       rootBox.add(topRow);
       rootBox.add(v2Row);
       rootBox.add(middleRow);
@@ -353,17 +411,25 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
       const drawV2 = (v2: V2Snapshot | undefined) => {
         const showPhase = hasPhase(v2);
         const showActive = Boolean(v2 && (v2.active.length || showPhase));
-        v2Row.visible = Boolean(v2) && (showPhase || showActive);
+        const showTimeline = Boolean(v2?.timeline) && (renderer.width >= TIMELINE_PANEL_WIDTH || !showPhase);
+        const inlineTimeline = Boolean(v2?.timeline) && !showTimeline;
+        v2Row.visible = Boolean(v2) && (showPhase || showActive || showTimeline);
         if (!v2 || !v2Row.visible) return;
         const limit = renderer.height >= 40 ? 3 : 2;
         phasePanel.visible = showPhase;
         activePanel.visible = showActive;
-        replaceChildren(phasePanel, showPhase ? phaseRows(renderer, theme, v2) : []);
+        timelinePanel.visible = showTimeline;
+        const phase = showPhase ? phaseRows(renderer, theme, v2) : [];
+        // Spec 0041: below TIMELINE_PANEL_WIDTH the digest goes right after "You are here".
+        if (inlineTimeline && v2.timeline) phase.splice(2, 0, segments(renderer, timelineLine(theme, v2.timeline)));
+        replaceChildren(phasePanel, phase);
         activePanel.title = ` In development · ${v2.active.length} `;
-        const width = Math.max(20, (showPhase ? Math.floor(renderer.width / 2) : renderer.width) - 6);
+        const panels = [showPhase, showActive, showTimeline].filter(Boolean).length;
+        const width = Math.max(20, Math.floor(renderer.width / Math.max(1, panels)) - 6);
         replaceChildren(activePanel, activeRows(renderer, theme, v2, width, limit));
-        const lines = Math.max(showPhase ? phaseRows(renderer, theme, v2).length : 0, Math.min(v2.active.length, limit) + (v2.active.length > limit ? 1 : 0), 1);
-        v2Row.height = Math.min(lines, limit + 2) + 2;
+        replaceChildren(timelinePanel, v2.timeline ? timelineRows(renderer, theme, v2.timeline, width) : []);
+        const lines = Math.max(phase.length, showTimeline ? 4 : 0, Math.min(v2.active.length, limit) + (v2.active.length > limit ? 1 : 0), 1);
+        v2Row.height = Math.min(lines, Math.max(limit + 2, showTimeline ? 4 : 0)) + 2;
       };
       redrawActive = () => {
         const state = store.state();
@@ -371,7 +437,7 @@ export function createOverviewScreen(store: ProjectStore, focus: SpecFocus = {})
         if (v2?.active.some((work) => work.since)) drawV2(v2);
       };
 
-      for (const box of [progress, states, specs, gates, queue, steps, phasePanel, activePanel]) box.overflow = "hidden";
+      for (const box of [progress, states, specs, gates, queue, steps, phasePanel, activePanel, timelinePanel]) box.overflow = "hidden";
       let last = store.state();
       const draw = (state: StoreState) => {
         last = state;

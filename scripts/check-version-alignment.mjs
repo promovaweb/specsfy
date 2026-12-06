@@ -10,13 +10,24 @@ import { readFileSync, statSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/**
+ * SemVer estável (`1.2.3`) ou de pré-release (`2.0.0-dev.1`, spec 0038 do
+ * CLI), sem metadados de build: o sufixo entra no nome dos arquivos do ebook.
+ */
+export const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
+
+/** True quando a versão tem sufixo de pré-release. */
+export function isPrerelease(version) {
+  return SEMVER.test(version) && version.includes('-');
+}
+
 /** Retorna divergências de versão, edição e nomes dos arquivos publicados. */
 export function checkVersionAlignment(root) {
   const read = path => readFileSync(join(root, path), 'utf8');
   const json = path => JSON.parse(read(path));
   const expected = read('VERSION').trim();
-  if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(expected)) {
-    throw new Error('VERSION não contém uma versão SemVer estável');
+  if (!SEMVER.test(expected)) {
+    throw new Error('VERSION não contém uma versão SemVer estável ou de pré-release (X.Y.Z ou X.Y.Z-dev.N)');
   }
   const ebook = json('ebook/build.json');
   const versions = {

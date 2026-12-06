@@ -128,7 +128,9 @@ Antes de classificar os achados, execute a conferência da seção Especialistas
 - Com o binário instalado, abra a entrada de tempo da etapa ao começar,
   `specsfy time start <spec> --stage validate` (tool `time_start`), e feche
   ao registrar o gate, `specsfy time stop <spec> --stage validate`, conforme
-  o `Registro de trabalho` de `.specsfy/Spec.md`.
+  o `Registro de trabalho` de `.specsfy/Spec.md`. Antes de abrir, consulte
+  quem deve executar a etapa com `specsfy agents resolve <spec>` (tool
+  `agents_resolve`), que resolve o papel `specification`.
 - Rode `specsfy comments list <spec> --status open` (tool `comments_list`).
   No fluxo `mockup-first`, comentário `open` ou `planned` reprova o
   `gate spec`: carregue a skill `specsfy-update-spec` para tratá-lo antes de

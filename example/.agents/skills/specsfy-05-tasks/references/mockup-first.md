@@ -24,6 +24,9 @@ seção 10:
 - Mantenha a regra TDD: cada tarefa `[CODE]` de interface depende de um
   `[TEST] [TDD]` que exercita a tela ou o componente com os dados falsos,
   por teste de componente no runner do projeto ou por interação da story.
+- Cada tarefa de story leva no `EXECUTE` a geração da story inicial com
+  `specsfy storybook scaffold <componente>` (tool `storybook_scaffold`),
+  completada com uma story por variação e estado do componente.
 - A última tarefa da fase confere a interface inteira: no `VERIFY`,
   `specsfy gate mockup <spec>` (tool `gate_mockup`) e
   `specsfy gate storybook <spec>` (tool `gate_storybook`) precisam passar.

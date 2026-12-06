@@ -71,7 +71,7 @@ e no MCP.
 - [x] Leitura, validação e gravação do `agents.json`.
 - [x] Resolução por papel, com exceção de spec e de tarefa.
 - [x] Commands, tools e resource.
-- [ ] Skills base consultam a resolução antes de executar (spec 0036).
+- [x] Skills base consultam a resolução antes de executar (spec 0036).
 
 ## Tests
 

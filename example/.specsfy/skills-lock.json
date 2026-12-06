@@ -10,20 +10,20 @@
     "specsfy-03-specify": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886219+00:00",
-      "content_sha256": "45533897bb7ecaaf40f8ed1e82764998642dffbbc4dd227cd9418c83cd22e78b",
-      "updated_at": "2026-12-06T13:35:28.773Z"
+      "content_sha256": "76e17ccf68d6b55a5d756a49f65bba8e993194f338b5831b01eb5080c0f77099",
+      "updated_at": "2026-12-06T13:56:38.147Z"
     },
     "specsfy-04-validate": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886960+00:00",
-      "content_sha256": "77db20e87330a0edac9a6bcdec5e739498a28eefa2d03697b87b274f26498741",
-      "updated_at": "2026-12-06T13:35:28.773Z"
+      "content_sha256": "64aa672ed2ae4d8798e9508255c0a7a352cc92184b8b61e0d5ad426271a8736a",
+      "updated_at": "2026-12-06T13:56:38.148Z"
     },
     "specsfy-05-tasks": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.887557+00:00",
-      "content_sha256": "db513d9e305f258dbaa44f256dba3020e0c66923d44ed4e8cda5709050461fad",
-      "updated_at": "2026-12-06T13:35:28.774Z"
+      "content_sha256": "95ae27ccf23a63dd6fc3e4a7f0b7f07cbb12a5bae9ec762783a3f9799a4b27a7",
+      "updated_at": "2026-12-06T13:56:38.148Z"
     },
     "specsfy-specialist-laravel": {
       "source": "specialists",

@@ -48,3 +48,19 @@ test('recusa parâmetros inválidos sem remover artefatos', t => {
   assert.throws(() => pruneEditions(root, 2, '2.0.0'), /ausente/);
   assert.equal(readdirSync(root).length, 1);
 });
+
+test('a retenção ordena pré-releases antes da versão estável e preserva a vigente', async t => {
+  const { mkdtempSync, writeFileSync, readdirSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { planEditions } = await import('../.ebook/prune-editions.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'specsfy-prerelease-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const version of ['0.42.2', '0.42.1', '2.0.0-dev.1', '2.0.0-dev.2']) {
+    for (const extension of ['pdf', 'epub']) writeFileSync(join(root, `Specsfy-Guia-do-Usuario-v${version}.${extension}`), 'x');
+  }
+  const plan = planEditions(root, 2, '2.0.0-dev.2');
+  assert.deepEqual(plan.retained, ['2.0.0-dev.2', '2.0.0-dev.1']);
+  assert.deepEqual(plan.removed.sort(), ['0.42.1', '0.42.2']);
+  assert.equal(readdirSync(root).length, 8);
+});

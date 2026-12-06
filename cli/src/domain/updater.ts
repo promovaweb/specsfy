@@ -44,7 +44,8 @@ export const RELEASES_API_URL = "https://api.github.com/repos/promovaweb/specsfy
 export const DEFAULT_DOWNLOAD_BASE_URL = "https://github.com/promovaweb/specsfy/releases/download";
 export const NPM_PACKAGE_NAME = "@promovaweb/specsfy";
 export const CHECK_INTERVAL_SECONDS = 86_400;
-const SEMVER = /^v?(\d+)\.(\d+)\.(\d+)$/;
+/** `1.2.3`, `v1.2.3` or a pre-release such as `2.0.0-dev.1` (spec 0038). */
+const SEMVER = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
 const REQUEST_TIMEOUT_MS = 10_000;
 const DOWNLOAD_TIMEOUT_MS = 120_000;
 
@@ -62,14 +63,17 @@ export interface UpdateCheck {
   available: boolean;
 }
 
-/** Normalizes `v1.2.3` or `1.2.3` to a tuple; throws for anything else. */
+/** Normalizes `v1.2.3`, `1.2.3` or `1.2.3-dev.1` to the core tuple; throws for anything else. */
 export function versionTuple(version: string): [number, number, number] {
   const match = SEMVER.exec(version.trim());
   if (!match) throw new AppError(ExitCode.NETWORK_OR_API, `invalid semantic version: ${version}`);
   return [Number(match[1]), Number(match[2]), Number(match[3])];
 }
 
-/** Compares two versions; positive when `left` is newer. */
+/**
+ * Compares two versions by SemVer precedence; positive when `left` is
+ * newer. A pre-release comes before its release (`2.0.0-dev.1` < `2.0.0`).
+ */
 export function compareVersions(left: string, right: string): number {
   const a = versionTuple(left);
   const b = versionTuple(right);
@@ -77,7 +81,7 @@ export function compareVersions(left: string, right: string): number {
     const difference = a[index]! - b[index]!;
     if (difference) return difference;
   }
-  return 0;
+  return Bun.semver.order(left.trim().replace(/^v/u, ""), right.trim().replace(/^v/u, ""));
 }
 
 /** Release asset name for a platform, as produced by `scripts/build.ts --all`. */

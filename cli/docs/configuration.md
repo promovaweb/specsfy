@@ -120,6 +120,7 @@ resposta de tool MCP.
 | `SPECSFY_HERMES_BIN` | executável do Hermes; padrão `hermes` no PATH ([hermes.md](hermes.md)) |
 | `SPECSFY_HC_BIN` | executável do `hc` (herdr-core, Herdr Desktop); padrão `hc` no PATH |
 | `SPECSFY_HERDR_BIN` | executável do `herdr` (Herdr TUI); padrão `herdr` no PATH |
+| `SPECSFY_AGY_MCP_CONFIG` | arquivo global de MCP do `agy` lido (nunca gravado) pelo aviso do `install`, do `update` e do `doctor --project`; padrão `~/.gemini/config/mcp_config.json` ([mcp.md](mcp.md)) |
 
 O `bun run test` do repositório roda com as três últimas apontando para um
 caminho inexistente, e o preload `tests/preload.ts` põe no PATH sentinelas

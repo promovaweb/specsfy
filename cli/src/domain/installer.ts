@@ -195,6 +195,33 @@ export function normalizeAgents(agents: readonly string[] | string | undefined):
   return [...new Set(["universal", ...clean])];
 }
 
+/** True when the agent list targets Claude Code, which reads `.claude/skills/`. */
+export function targetsClaudeCode(agents: readonly string[] | string | undefined): boolean {
+  return normalizeAgents(agents).includes("claude-code");
+}
+
+/**
+ * True when `.agents/skills/<name>` holds the skill but the Claude Code copy
+ * in `.claude/skills/<name>` is missing or differs from it. A project that
+ * already had the skills in `.agents/skills/` before Claude Code became a
+ * target ends up with only part of them in `.claude/skills/`; the installer
+ * treats such a skill as pending (spec 0025, fixed in the v2 closing batch).
+ */
+export async function claudeCopyStale(project: string, name: string): Promise<boolean> {
+  const source = join(project, ".agents", "skills", name);
+  if (!(await isFile(join(source, "SKILL.md")))) return false;
+  const copy = join(project, ".claude", "skills", name);
+  if (!(await isFile(join(copy, "SKILL.md")))) return true;
+  return (await skillDigest(source)) !== (await skillDigest(copy));
+}
+
+/** Names whose Claude Code copy is missing or differs, in the given order. */
+export async function staleClaudeCopies(project: string, names: Iterable<string>): Promise<string[]> {
+  const stale: string[] = [];
+  for (const name of names) if (await claudeCopyStale(project, name)) stale.push(name);
+  return stale;
+}
+
 /** Installer of an explicitly selected consumer project. */
 export class SkillInstaller {
   readonly project: string;
@@ -468,6 +495,30 @@ export class SkillInstaller {
     return { plan, changed };
   }
 
+  /** True when Claude Code is a target and the copy of `name` in `.claude/skills/` is missing or differs. */
+  private async claudeStale(name: string): Promise<boolean> {
+    return this.agents.includes("claude-code") && (await claudeCopyStale(this.project, name));
+  }
+
+  /**
+   * Installed specialists whose Claude Code copy is missing or differs while
+   * `.agents/skills/<name>` is what the installer last wrote; `install`
+   * refreshes them without touching specialists with local changes.
+   */
+  async staleClaudeSpecialists(): Promise<string[]> {
+    if (!this.agents.includes("claude-code")) return [];
+    const lock = await this.readLock();
+    const registered = await installedSkillNames(this.project);
+    const stale: string[] = [];
+    for (const name of [...registered].sort()) {
+      if (!name.startsWith("specsfy-specialist-")) continue;
+      const path = join(this.project, ".agents", "skills", name);
+      if (!(await pathExists(path)) || lock.skills[name]?.content_sha256 !== (await skillDigest(path))) continue;
+      if (await claudeCopyStale(this.project, name)) stale.push(name);
+    }
+    return stale;
+  }
+
   private designfySkillPath(name: string): string {
     return join(this.project, ".agents", "skills", name);
   }
@@ -479,7 +530,7 @@ export class SkillInstaller {
     const pending: string[] = [];
     for (const name of DESIGNFY_SKILLS) {
       const path = this.designfySkillPath(name);
-      if (lock.skills[name]?.source !== source || !(await isFile(join(path, "SKILL.md")))) pending.push(path);
+      if (lock.skills[name]?.source !== source || !(await isFile(join(path, "SKILL.md"))) || (await this.claudeStale(name))) pending.push(path);
     }
     if (!(await hasDesignfyBinary())) pending.push(designfyBinaryPath());
     return pending;
@@ -510,7 +561,7 @@ export class SkillInstaller {
     const pending: string[] = [];
     for (const name of MVPFY_SKILLS) {
       const path = join(this.project, ".agents", "skills", name);
-      if (lock.skills[name]?.source !== MVPFY_SOURCE || !(await isFile(join(path, "SKILL.md")))) pending.push(path);
+      if (lock.skills[name]?.source !== MVPFY_SOURCE || !(await isFile(join(path, "SKILL.md"))) || (await this.claudeStale(name))) pending.push(path);
     }
     return pending;
   }
@@ -544,7 +595,10 @@ export class SkillInstaller {
         return;
       }
       if (!(await pathExists(skillPath(name)))) return void plan.install.push(name);
-      if ((await skillDigest(source)) === (await skillDigest(skillPath(name)))) return void plan.current.push(name);
+      if ((await skillDigest(source)) === (await skillDigest(skillPath(name)))) {
+        // The Claude Code copy can lag behind .agents/skills; refresh it as an update.
+        return void ((await this.claudeStale(name)) ? plan.update.push(name) : plan.current.push(name));
+      }
       if (!this.force && (await modified(name))) {
         plan.kept.push({ name, reason: "has local changes; use --force to replace" });
         return;
@@ -618,7 +672,7 @@ export class SkillInstaller {
     await mkdir(destination, { recursive: true });
     const lock = await this.readLock();
     const operations: Array<{
-      action: "install" | "current" | "replace";
+      action: "install" | "current" | "replace" | "copy";
       source: string;
       target: string;
       digest: string;
@@ -636,7 +690,8 @@ export class SkillInstaller {
       }
       const targetDigest = await skillDigest(target);
       if (targetDigest === digest) {
-        operations.push({ action: "current", source, target, digest });
+        // Same content in .agents/skills, but the Claude Code copy is missing or differs.
+        operations.push({ action: (await this.claudeStale(name)) ? "copy" : "current", source, target, digest });
         continue;
       }
       const recorded = lock.skills[name]?.content_sha256;
@@ -672,7 +727,13 @@ export class SkillInstaller {
               `skills CLI did not materialize ${name} correctly at ${operation.target}`,
             );
           }
-          installed.push(operation.target);
+          if (operation.action === "copy") {
+            const copy = join(this.project, ".claude", "skills", name);
+            if (await claudeCopyStale(this.project, name)) {
+              throw fail(`skills CLI did not materialize the Claude Code copy of ${name} at ${copy}`);
+            }
+            installed.push(copy);
+          } else installed.push(operation.target);
         }
         if (
           previous.source === sourceName &&

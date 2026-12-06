@@ -6,6 +6,8 @@ name: CLI Release
 # SHA256SUMS already attached (so "latest" never points to a release without
 # assets). The npm wrapper in cli/npm/ is not published here: it is published
 # from the maintainer machine after this release exists (see the release skill).
+# A tag with a pre-release suffix (v2.0.0-dev.1, spec 0038) creates the
+# GitHub Release marked as a pre-release, so "latest" keeps the stable one.
 
 on:
   push:
@@ -63,10 +65,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
+          prerelease=()
+          case "${GITHUB_REF_NAME}" in
+            *-*) prerelease=(--prerelease) ;;
+          esac
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" dist/specsfy-*-* dist/SHA256SUMS --clobber
+            if [ "${#prerelease[@]}" -gt 0 ]; then gh release edit "${GITHUB_REF_NAME}" --prerelease; fi
           else
-            gh release create "${GITHUB_REF_NAME}" --verify-tag \
+            gh release create "${GITHUB_REF_NAME}" --verify-tag "${prerelease[@]}" \
               --title "Specsfy CLI ${GITHUB_REF_NAME}" \
               --notes-file "${RUNNER_TEMP}/release-notes.md" \
               dist/specsfy-*-* dist/SHA256SUMS

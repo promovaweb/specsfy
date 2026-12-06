@@ -21,6 +21,18 @@ function stableVersion(version) {
   return version.split('.').map(BigInt);
 }
 
+/**
+ * Aceita a versão estável ou de pré-release (`2.0.0-dev.1`, spec 0038 do CLI).
+ * Só a extração e a conferência das notas usam esta forma: o workflow
+ * `CLI Release` também roda nas tags de pré-release.
+ */
+function releaseVersion(version) {
+  if (typeof version !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/.test(version)) {
+    throw new Error(`versão SemVer inválida: ${version}`);
+  }
+  return version;
+}
+
 /** Valida todas as fontes antes de gravar a versão e promover as notas. */
 export function prepare(cli, version, date, notesFile) {
   const next = stableVersion(version);
@@ -60,7 +72,7 @@ export function prepare(cli, version, date, notesFile) {
 
 /** Extrai uma única seção, preservando o contrato de newline das notas remotas. */
 export function releaseNotes(changelog, version) {
-  stableVersion(version);
+  releaseVersion(version);
   const escaped = version.replaceAll('.', '\\.');
   const pattern = new RegExp(`^## \\[${escaped}\\] - \\d{4}-\\d{2}-\\d{2}\\r?\\n\\r?\\n(.*?)(?=^## \\[|(?![\\s\\S]))`, 'gms');
   const matches = [...readFileSync(changelog, 'utf8').matchAll(pattern)];

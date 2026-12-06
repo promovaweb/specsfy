@@ -122,14 +122,14 @@ Eventos `comment.created` e `comment.changed`.
   sugestão, na seção `15. Comentários e revisão`.
 - [x] Commands, tools, rotas e eventos.
 - [x] Margem de comentários, seleção de trecho e conversa no painel.
-- [ ] `specsfy-update-spec` lê, responde e aplica os comentários.
-- [ ] Regra no gate de definição e contagem na TUI.
+- [x] `specsfy-update-spec` lê, responde e aplica os comentários.
+- [x] Regra no gate de definição e contagem na TUI.
 
 ## Tests
 
 - [x] Comentário de seleção reencontrado depois de editar outro parágrafo.
 - [x] Trecho apagado marca `detached` e preserva a citação.
-- [ ] Resposta criada pelo MCP chega ao painel por evento.
+- [x] Resposta criada pelo MCP chega ao painel por evento.
 - [x] Gate de definição com comentário aberto nos dois fluxos.
 - [x] Comentário criado gera a linha `R`; marcar a linha como fechada muda o
   comentário para `applied`; total `review` separado no progresso.

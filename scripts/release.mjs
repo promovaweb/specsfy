@@ -47,6 +47,13 @@
  *   3. commits only VERSION, CHANGELOG.md and the specsfy gitlink, tags,
  *      pushes and creates the Hub GitHub Release.
  *
+ * Pre-release (spec 0038 of the CLI) — a version with a suffix, such as
+ * `2.0.0-dev.1`, follows the same prepare and publish steps from any branch
+ * (a stable version is published only from `main`). The push goes to the
+ * current branch, the CLI Release workflow marks the GitHub Release as a
+ * pre-release, and the npm wrapper, the site and the Hub are skipped
+ * (`--site` and `--hub` still run them on request).
+ *
  * Commit the feature work before `--publish`: everything left in the
  * working tree goes into the release commit.
  */
@@ -70,16 +77,19 @@ const HUB_PRESENT = (() => {
     return false;
   }
 })();
-const hub = flags.includes("--hub") || (publish && HUB_PRESENT && !flags.includes("--no-hub"));
-const site = flags.includes("--site") || (publish && HUB_PRESENT && !flags.includes("--no-site"));
+/** SemVer stable (`1.2.3`) or pre-release (`2.0.0-dev.1`), without build metadata. */
+const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
+const prerelease = Boolean(version?.includes("-"));
+const hub = flags.includes("--hub") || (publish && !prerelease && HUB_PRESENT && !flags.includes("--no-hub"));
+const site = flags.includes("--site") || (publish && !prerelease && HUB_PRESENT && !flags.includes("--no-site"));
 /** Website commit published by the site step, for the Hub gitlink. */
 let websiteCommit;
 const noteIndex = flags.indexOf("--hub-note");
 const hubNote = noteIndex >= 0 ? flags[noteIndex + 1] : undefined;
 const HUB = resolve(ROOT, "..");
 
-if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
-  console.error("Usage: node scripts/release.mjs <X.Y.Z> [--publish]");
+if (!version || !SEMVER.test(version)) {
+  console.error("Usage: node scripts/release.mjs <X.Y.Z|X.Y.Z-pre.N> [--publish]");
   process.exit(2);
 }
 
@@ -153,10 +163,15 @@ function publishRelease() {
     console.error(`VERSION is not ${version}. Run the prepare step first.`);
     process.exit(1);
   }
+  const branch = output("git", ["rev-parse", "--abbrev-ref", "HEAD"]);
+  if (!prerelease && branch !== "main") {
+    console.error(`A stable version is published only from main (current branch: ${branch}). Use a pre-release such as ${version}-dev.1.`);
+    process.exit(1);
+  }
   step("commit", "git", ["add", "-A"]);
   step("commit", "git", ["commit", "-q", "-m", `chore(release): ${tag}`]);
   step("tag", "git", ["tag", tag]);
-  step("push main", "git", ["push", "-q", "origin", "main"]);
+  step(`push ${branch}`, "git", ["push", "-q", "origin", branch]);
   step("push tag", "git", ["push", "-q", "origin", tag]);
   waitForWorkflows();
   const assets = Number(output("gh", ["release", "view", tag, "--json", "assets", "-q", ".assets|length"]));
@@ -165,6 +180,12 @@ function publishRelease() {
     process.exit(1);
   }
   console.log(`✓ GitHub Release ${tag} with ${assets} assets`);
+  if (prerelease) {
+    const marked = output("gh", ["release", "view", tag, "--json", "isPrerelease", "-q", ".isPrerelease"]);
+    console.log(marked === "true" ? `✓ ${tag} is marked as a pre-release` : `! ${tag} is not marked as a pre-release; check the CLI Release workflow`);
+    console.log(`\n✓ Specsfy ${version} published as a pre-release. The npm wrapper, the site and the Hub were skipped.`);
+    return;
+  }
   step("npm wrapper", "npm", ["publish", "--access", "public"], join(CLI, "npm"));
   console.log(`\n✓ Specsfy ${version} published.${hub ? "" : " Next: the Hub gitlink, version and release (--hub)."}${site ? "" : " The site was not updated (--site)."}`);
 }

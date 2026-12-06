@@ -23,12 +23,13 @@ import { readSettings, getPath } from "../../config/settings.ts";
 import { resolveProject } from "../../core/project.ts";
 import { projectOption } from "../../engine/script-command.ts";
 import { Catalog, DEFAULT_REPOSITORY, type CatalogEntryValue } from "../../domain/catalog.ts";
-import { DEFAULT_SKILL_AGENTS, FRAMEWORK_SKILLS, isSpecsfySkillName, planInSync, releaseRef, SkillInstaller, type UpdatePlan } from "../../domain/installer.ts";
+import { DEFAULT_SKILL_AGENTS, FRAMEWORK_SKILLS, isSpecsfySkillName, normalizeAgents, planInSync, releaseRef, SkillInstaller, type UpdatePlan } from "../../domain/installer.ts";
 import { assertPrerequisites, checkPrerequisites } from "../../domain/prerequisites.ts";
 import { compareVersions, upgrade, type UpgradeResult } from "../../domain/updater.ts";
 import { color } from "../format.ts";
 import type { Command, Context } from "../registry.ts";
 import { hermesOutdatedWarning } from "../../domain/v2/hermes.ts";
+import { agyMcpNotice, type AgyMcpNotice } from "../../domain/agent-mcp.ts";
 
 const bin = manifest.bin;
 
@@ -92,6 +93,16 @@ export interface InstallData {
   skipped: string[];
   /** Specialists requested, detected and required, in install order. */
   specialists: string[];
+  /** Advice about the global MCP file of agy when antigravity-cli is a target; null otherwise. */
+  agy_mcp: AgyMcpNotice | null;
+}
+
+/**
+ * The agy advice of a project when `antigravity-cli` is in `skills.agents`.
+ * Only reads the global file of agy; never writes it.
+ */
+export async function agyNoticeFor(project: string): Promise<AgyMcpNotice | null> {
+  return normalizeAgents(frameworkSettings().agents).includes("antigravity-cli") ? agyMcpNotice(project) : null;
 }
 
 /** Installs the framework and, optionally, specialists. */
@@ -112,11 +123,13 @@ export async function installFramework(
     const names = [...requested];
     if (options.detected) names.push(...(await catalog.detect(project)).map((entry) => entry.name));
     specialists = catalog.resolve([...new Set(names)]).map((entry) => entry.name);
-    if (specialists.length) changed.push(...(await target.installSpecialists(specialists)));
   }
+  // Installed specialists whose Claude Code copy is missing or differs are refreshed too.
+  const refresh = (await target.staleClaudeSpecialists()).filter((name) => !specialists.includes(name));
+  if (specialists.length || refresh.length) changed.push(...(await target.installSpecialists([...specialists, ...refresh])));
   const installed = rel(project, changed);
-  const skipped = FRAMEWORK_SKILLS.filter((name) => !installed.includes(join(".agents", "skills", name)));
-  return { project, installed, skipped, specialists };
+  const skipped = FRAMEWORK_SKILLS.filter((name) => !installed.includes(join(".agents", "skills", name)) && !installed.includes(join(".claude", "skills", name)));
+  return { project, installed, skipped, specialists, agy_mcp: await agyNoticeFor(project) };
 }
 
 /** Data of `update` and `skills update`. */
@@ -130,6 +143,8 @@ export interface UpdateData {
   updated: string[];
   /** What separated the project from the inventory. */
   plan: UpdatePlan;
+  /** Advice about the global MCP file of agy when antigravity-cli is a target and the project has the framework; null otherwise. */
+  agy_mcp: AgyMcpNotice | null;
 }
 
 /**
@@ -146,7 +161,8 @@ export async function updateFramework(
   const check = Boolean(options.check);
   const { plan, changed } = await target.reconcile(check);
   const relativeFiles = { ...plan, files: rel(project, plan.files) };
-  return { project, check, in_sync: planInSync(plan), updated: rel(project, changed), plan: relativeFiles };
+  const agy_mcp = plan.framework ? await agyNoticeFor(project) : null;
+  return { project, check, in_sync: planInSync(plan), updated: rel(project, changed), plan: relativeFiles, agy_mcp };
 }
 
 /** Lists the specialist catalog. */
@@ -237,6 +253,7 @@ const installCommand: Command = {
       latest: Boolean(ctx.options.latest),
       mvpfy: ctx.options["no-mvpfy"] !== true,
     });
+    if (data.agy_mcp) ctx.stderr(data.agy_mcp.message);
     return { data, text: pathsText(data.installed, "Specsfy is already installed and up to date.") };
   },
 };
@@ -274,6 +291,7 @@ const updateRun = async (ctx: Context) => {
   // Spec 0042: installed Hermes profiles behind the framework are reported, never updated here.
   const hermes = await hermesOutdatedWarning(frameworkProject(ctx.options.project)).catch(() => null);
   if (hermes) ctx.stderr(hermes);
+  if (data.agy_mcp) ctx.stderr(data.agy_mcp.message);
   return { data, text: planText(data), code: data.check && !data.in_sync ? ExitCode.GATE_FAILED : ExitCode.SUCCESS };
 };
 

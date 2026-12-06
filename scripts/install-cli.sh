@@ -19,7 +19,7 @@ Uso: ./scripts/install-cli.sh [--version X.Y.Z] [--dir DIRETORIO]
 Instala ou atualiza o executável specsfy para o usuário atual, baixando o
 binário da plataforma no GitHub Release e conferindo o SHA256SUMS.
 
---version X.Y.Z  versão a instalar; sem ela, a última release publicada.
+--version X.Y.Z  versão a instalar (aceita pré-release, como 2.0.0-dev.1); sem ela, a última release estável.
 --dir DIRETORIO  destino do executável; padrão: ~/.local/bin.
 
 Variáveis:
@@ -100,7 +100,7 @@ if [[ -z "${version}" ]]; then
     [[ -n "${version}" ]] || fail 'a última release não informa uma versão.' 5
 fi
 version="${version#v}"
-[[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "versão inválida: ${version}" 2
+[[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || fail "versão inválida: ${version}" 2
 
 base="${SPECSFY_DOWNLOAD_URL:-${DEFAULT_BASE}}"
 base="${base%/}"
