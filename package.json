@@ -15,7 +15,9 @@
     "validate:skills": "node scripts/validate-skills.mjs",
     "release": "node scripts/release.mjs",
     "signals": "node scripts/specialist-signals.mjs",
-    "signals:check": "node scripts/specialist-signals.mjs --check"
+    "signals:check": "node scripts/specialist-signals.mjs --check",
+    "example:sync": "node scripts/sync-example.mjs",
+    "example:sync:check": "node scripts/sync-example.mjs --check"
   },
   "devDependencies": {
     "yaml": "2.9.0"
