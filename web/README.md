@@ -1,5 +1,14 @@
 # Painel web do Specsfy
 
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <picture>
+    <source srcset="../brand/logo/icon.svg" type="image/svg+xml">
+    <img src="../brand/logo/icon.png" alt="Logo do Specsfy" width="128">
+  </picture>
+</p>
+<!-- markdownlint-enable MD033 -->
+
 Painel do [Specsfy](https://github.com/promovaweb/specsfy) para acompanhar o
 projeto no navegador: fases, specs e tarefas ao vivo, comentários, linha do
 tempo, versões, arquivos, folha de ponto, agentes, mockup, Storybook e
