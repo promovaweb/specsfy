@@ -100,8 +100,8 @@
     "specsfy-06-implement": {
       "source": "base",
       "installed_at": "2026-11-20T15:22:56.149Z",
-      "content_sha256": "4d330331e3563cad8e4ed0372794ca51cb3a52805bdd5253f928635a4404ef28",
-      "updated_at": "2026-12-06T21:54:33.770Z"
+      "content_sha256": "f8997b10b5842aeef17cb0ec9ae96442dd90a795d582eaf150b374e900521210",
+      "updated_at": "2026-12-07T01:22:21.471Z"
     },
     "specsfy-specialist-ui-components": {
       "source": "specialists",
@@ -166,8 +166,8 @@
     "specsfy-mockup-review": {
       "source": "base",
       "installed_at": "2026-12-06T12:40:57.381Z",
-      "content_sha256": "dcc340f3da016879298fab7f628fc408ace0e8b34fed0eb468a5105eb59eaf80",
-      "updated_at": "2026-12-06T21:54:33.770Z"
+      "content_sha256": "bbe3db3c4c300fce2ef6e5022358ef0bd9f414a2aa4d05122ad593f9281e7d1c",
+      "updated_at": "2026-12-07T01:22:21.471Z"
     },
     "specsfy-changelog": {
       "source": "base",

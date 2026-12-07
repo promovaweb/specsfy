@@ -164,6 +164,27 @@ Ao atualizar a stack, `specsfy-setup` no modo `stack` registra a presença
 dessa configuração em `.specsfy/STACK.md` e preserva o conteúdo de
 `migrations.json`.
 
+## Implementar pelo painel
+
+Você também pode entregar a spec a um agente pelo painel: na tela da spec,
+clique em **Implementar com Claude Code** (a seta ao lado troca por Codex,
+Antigravity ou OpenCode). O agente abre numa aba nova do Herdr já com o
+pedido de implementar aquela spec por esta skill, e o painel mostra a marca
+**Em implementação** até o terminal fechar ou você clicar em **Parar**.
+
+Nessa sessão, o agente se comporta como no pedido escrito, com três
+diferenças:
+
+- você acompanha o terminal pelo painel e pode mandar mensagens a qualquer
+  momento; o agente trata cada uma como um pedido seu;
+- quando você marca um elemento do mockup como Reprovado ou Revisar, o agente
+  recebe `Verifique as correções da spec NNNN`, aplica a correção pela skill
+  [`specsfy-mockup-review`](specsfy-mockup-review.md) e retoma a entrega;
+- as perguntas do agente aparecem numa janela do painel, com as opções em
+  cartões numerados.
+
+O passo a passo está na [tela Herdr](../herdr.md).
+
 ## O que esperar
 
 No modo `tests`:

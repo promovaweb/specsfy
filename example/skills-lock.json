@@ -34,7 +34,7 @@
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "01e2a8324425636cc4c6db31ea74090533d5832fcb9ef9c5033636a09125b707"
+      "computedHash": "6cf2cd0bf3db3ef918f8d7ef3e0eab9f1a5a5a83e3544bac16db7fa0f62aaaff"
     },
     "specsfy-changelog": {
       "source": "../skills",
@@ -59,7 +59,7 @@
     "specsfy-mockup-review": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "d8591d27aa50b42b077ecae190f63a05759ca1602aa0190f2e5c760dcc5b7e94"
+      "computedHash": "da55c3af46dd725df21b5e3072ae44460ceb67eff25ffe75b650c125a0772efc"
     },
     "specsfy-setup": {
       "source": "../skills",

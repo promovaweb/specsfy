@@ -70,6 +70,13 @@ pela pessoa ao marcar o elemento:
 | `rejected` | `open` | sim | o elemento deve ser refeito; o texto diz por quê |
 | `review` | `open` | sim | o elemento precisa de ajuste; o texto diz o quê |
 
+Quando a spec tem um agente implementando, aberto pelo botão Implementar do
+painel, uma marcação `rejected` ou `review` também chega a esse agente no
+terminal, com `Verifique as correções da spec NNNN`, a rota, o componente,
+o resumo e o id da sugestão. Quem recebe a mensagem trata a sugestão nesta
+skill, no modo `aplicar`, que executa a tarefa `R` criada pela marcação;
+`approved` não avisa.
+
 Item sem `verdict`, gravado antes do campo, vale como `review`. O
 `approved` não aparece em `feedback list --status open` e não segura a
 aprovação do mockup. Use-o como registro do que a pessoa já aceitou: não

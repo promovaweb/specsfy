@@ -91,6 +91,29 @@ ou RED em um plano antes aprovado, e depois do RED do passo `prepare`;
 para o aceite final. Quando a entrega exigir comportamento não descrito na
 spec, carregue automaticamente a skill `specsfy-update-spec`.
 
+## Sessão aberta pelo painel
+
+O botão Implementar da spec, no painel (`specsfy serve`), abre um agente numa
+aba nova do Herdr com a tarefa inicial `Você é o orquestrador do Specsfy neste
+projeto. Implemente a spec NNNN ... até a entrega.` Nessa sessão:
+
+- trate a tarefa inicial como o pedido do modo `implement`: carregue a
+  `specsfy-setup`, siga esta skill e, sem plano de tarefas, comece pela
+  `specsfy-05-tasks`. O registro de trabalho continua igual;
+- a pessoa acompanha o terminal pelo painel e pode escrever nele a qualquer
+  momento. Uma mensagem nova é pedido da pessoa, com a mesma autoridade de
+  uma pergunta respondida;
+- uma mensagem que começa por `Verifique as correções da spec NNNN` vem da
+  barra do mockup: a pessoa marcou um elemento como Reprovado ou Revisar.
+  Termine o passo em curso, rode `specsfy feedback list NNNN --status open` e
+  `specsfy comments list NNNN --status open`, anuncie
+  `Transição automática: specsfy-06-implement → specsfy-mockup-review` no modo
+  `aplicar` para as tarefas `R` criadas e retome a entrega depois;
+- quando precisar de resposta, pergunte no terminal pelo
+  `Contrato de perguntas numeradas`: o painel mostra a pergunta à pessoa;
+- o Parar do painel encerra o terminal. Antes de pausar por conta própria,
+  grave a flag da tarefa aberta, porque a sessão pode terminar sem aviso.
+
 ## Proteção obrigatória do banco
 
 Testes nunca rodam contra o banco de desenvolvimento. Nos dois modos, confira

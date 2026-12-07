@@ -144,6 +144,8 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina:
 - [Migração para a versão 2](migration-v2.md): o command `specsfy migrate v2`, o que muda para quem vem da
   versão 1 e como adotar o status, o tempo e o fluxo `mockup-first`.
 - [Painel web](panel.md): o projeto no navegador com `specsfy serve`.
+- [Agentes no painel com o Herdr](herdr.md): os terminais do Herdr no painel,
+  as perguntas dos agentes e o botão Implementar da spec.
 - [Folha de ponto](timesheet.md): o tempo de cada tarefa, etapa e agente.
 - [Agentes por papel](agents.md): qual agente faz cada tipo de trabalho.
 - [Comentários e revisão](comments.md): comentários nas specs e tarefas de

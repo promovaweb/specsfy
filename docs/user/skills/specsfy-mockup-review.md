@@ -76,6 +76,12 @@ Um agente também marca pelo terminal com
 `specsfy feedback add --route <rota> --verdict <veredito> --text <texto>`.
 Os detalhes da barra estão no [painel](../panel.md#a-barra-flutuante-do-mockup).
 
+Quando a spec tem um agente implementando, aberto pelo botão **Implementar**
+do painel, Reprovado e Revisar também mandam a esse agente a mensagem
+`Verifique as correções da spec NNNN`. Ele aplica a correção por esta skill,
+no modo `aplicar`, e depois volta à entrega. Veja a
+[tela Herdr](../herdr.md).
+
 ## O que esperar
 
 - cada sugestão e cada comentário com resposta e resolução escrita.

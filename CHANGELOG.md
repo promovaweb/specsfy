@@ -57,6 +57,34 @@ continua no `CHANGELOG.md` daquele repositório.
   skill `specsfy-mockup-review`: `specsfy feedback add --verdict`, o campo
   `verdict` do `feedback.json` e a regra de que o aprovado nasce `applied`,
   sem tarefa `R`.
+- Página nova do guia, `docs/user/herdr.md` (Agentes no painel com o Herdr),
+  com a tela Herdr do painel do
+  [`specsfy-cli`](https://github.com/promovaweb/specsfy-cli): espaço do
+  projeto (escolher ou criar), abas e sub-abas, terminal ao vivo, modo
+  Painéis, tela cheia e `/herdr/terminal/<id>`, Digitar no terminal, caixa
+  de mensagem com rascunho, recolher e posição Abaixo ou Ao lado, barra de
+  teclas, Encerrar terminal só no que o Specsfy abriu, menu Novo agente
+  (Claude Code, Codex, Antigravity, OpenCode), janela da pergunta do agente
+  com o limite do Codex, botão Implementar da spec com Em implementação,
+  Parar e `.specsfy/run/herdr-control.json`, e o aviso
+  `Verifique as correções da spec NNNN` ao agente nos vereditos Reprovado e
+  Revisar. Entra na ordem de leitura logo depois do painel.
+- Guia do painel com o topo (ícones dos agentes ativos e aviso de versão
+  nova do painel), a Visão geral nova (indicadores, horas por dia e por
+  agente, specs por estado, tarefas e portões, marcações, em
+  desenvolvimento agora e servidores com Ativar, Desativar e abrir), as abas
+  Ato I, II e III da spec, a aba Editar de Markdown na spec, no backlog e no
+  inbox, o Apresentar do quadro e o botão Painel ao lado ou Painel no topo
+  da prévia do mockup.
+- `docs/develop/context/v2.md` registra `.specsfy/run/herdr-control.json`
+  (`specsfy.herdr-control/1`, `domain/v2/herdr-space.ts`) e o aviso de
+  correção do `feedback add`.
+- Skill `specsfy-06-implement`: seção Sessão aberta pelo painel, para o
+  agente aberto pelo Implementar (tarefa inicial do orquestrador, mensagens
+  da pessoa no terminal, aviso de correção levado ao modo `aplicar` da
+  `specsfy-mockup-review`, perguntas pelo contrato numerado e flag antes de
+  pausar). Skill `specsfy-mockup-review` e as páginas das duas skills no
+  guia explicam o aviso ao agente.
 - Atualização de projetos existentes: `specsfy mockup init` reescreve o kit
   do mockup com a barra nova, citado no guia do painel, na migração para a
   v2 e na referência de mockup da `specsfy-06-implement`.
