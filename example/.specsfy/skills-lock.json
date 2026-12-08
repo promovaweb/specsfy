@@ -4,26 +4,26 @@
     "specsfy-02-backlog": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.885521+00:00",
-      "content_sha256": "8bc1790d78731a8864d68576f0bc1d9f1c35d233366fbfcda59d7df41b1a9d80",
-      "updated_at": "2026-12-06T13:35:28.772Z"
+      "content_sha256": "d8cdd36418b446c7003b3ea22d70659ee162e1bec8613f1a0af5998ffeaaad57",
+      "updated_at": "2026-12-08T02:08:48.653Z"
     },
     "specsfy-03-specify": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886219+00:00",
-      "content_sha256": "76e17ccf68d6b55a5d756a49f65bba8e993194f338b5831b01eb5080c0f77099",
-      "updated_at": "2026-12-06T13:56:38.147Z"
+      "content_sha256": "0df765779c27d96fa85ba24c9dd502d00495e3d66d0526fa0845ad6e424730a4",
+      "updated_at": "2026-12-08T16:15:01.215Z"
     },
     "specsfy-04-validate": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886960+00:00",
-      "content_sha256": "42e0645d8a13767cb9fba37709ef48983619e632b564ca938072dcf0a36f2161",
-      "updated_at": "2026-12-06T15:51:02.532Z"
+      "content_sha256": "2387051d856d22a13fab15b7ca7304d386db55544059de40a151824c596df8f4",
+      "updated_at": "2026-12-08T16:15:01.215Z"
     },
     "specsfy-05-tasks": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.887557+00:00",
-      "content_sha256": "ab9ead29be681698b1d3cd46afb26d2679f254660d100a1857b31cc315a509dd",
-      "updated_at": "2026-12-06T15:51:02.532Z"
+      "content_sha256": "373ba1c7c03a2ab5f1ef4d60ce58015e345e26f02fa32651cb1b7516945079cc",
+      "updated_at": "2026-12-08T14:58:19.655Z"
     },
     "specsfy-specialist-laravel": {
       "source": "specialists",
@@ -64,26 +64,26 @@
     "specsfy-setup": {
       "source": "base",
       "installed_at": "2026-07-27T16:06:43.315970+00:00",
-      "content_sha256": "5b191af68676a12c3d8c27450b08f2e7424b25570a3b58d83814eef189a1fe8b",
-      "updated_at": "2026-12-06T15:51:02.531Z"
+      "content_sha256": "53c022b081bcb232ed9292d5b8704214d991bbb26878f46f402f240f1ce04f6f",
+      "updated_at": "2026-12-08T14:58:19.655Z"
     },
     "specsfy-documentator": {
       "source": "base",
       "installed_at": "2026-07-27T16:06:43.317488+00:00",
-      "content_sha256": "92d9e139e71f9852280c38f87e6395f301faa5c041411dfef5c70c0f68e42db2",
-      "updated_at": "2026-12-06T12:40:57.383Z"
+      "content_sha256": "bf6784fbaa8c0eb90c723715301815aa352fcead16074aecb96472e2ef508c11",
+      "updated_at": "2026-12-08T02:08:48.653Z"
     },
     "specsfy-01-inbox": {
       "source": "base",
       "installed_at": "2026-07-28T22:38:58.461526+00:00",
-      "content_sha256": "5868edc8128d6519b4d29a94949c1a5ebed966afd700fd27aeeb362711fd16fc",
-      "updated_at": "2026-11-20T17:29:42.914Z"
+      "content_sha256": "724df29aaf84918f652a1e7998abbbb80a4c8a3636677ca346502381fb7016b5",
+      "updated_at": "2026-12-08T02:08:48.653Z"
     },
     "specsfy-update-spec": {
       "source": "base",
       "installed_at": "2026-07-28T22:38:58.466104+00:00",
-      "content_sha256": "6624c47baada2c5f8b8c4506c4e4e3fe536c8d0c36165fa9314523b0618fa0bc",
-      "updated_at": "2026-12-06T15:51:02.533Z"
+      "content_sha256": "dd00b2d8a1b24ddf37cab99c1787918f9e3924a1c96d1bb7ffc1f25e5db7aae3",
+      "updated_at": "2026-12-08T16:15:01.215Z"
     },
     "specsfy-interviewer": {
       "source": "base",
@@ -100,8 +100,8 @@
     "specsfy-06-implement": {
       "source": "base",
       "installed_at": "2026-11-20T15:22:56.149Z",
-      "content_sha256": "f8997b10b5842aeef17cb0ec9ae96442dd90a795d582eaf150b374e900521210",
-      "updated_at": "2026-12-07T01:22:21.471Z"
+      "content_sha256": "735624c2ed27d2f4e55d057e9221fbac49813d518cf4764700c7c188122668d1",
+      "updated_at": "2026-12-08T14:58:19.655Z"
     },
     "specsfy-specialist-ui-components": {
       "source": "specialists",
@@ -160,14 +160,14 @@
     "specsfy-00-mvp": {
       "source": "base",
       "installed_at": "2026-12-06T12:40:57.380Z",
-      "content_sha256": "2dd30c91aef63546960456e67ac6897a92e962c3744b3c1b0100f848af1aa1df",
-      "updated_at": "2026-12-06T15:04:19.793Z"
+      "content_sha256": "e7c2c0c4c09983d642f2a228cadad35edaed233f969054c0e799a93fe96ba6af",
+      "updated_at": "2026-12-08T00:58:18.098Z"
     },
     "specsfy-mockup-review": {
       "source": "base",
       "installed_at": "2026-12-06T12:40:57.381Z",
-      "content_sha256": "bbe3db3c4c300fce2ef6e5022358ef0bd9f414a2aa4d05122ad593f9281e7d1c",
-      "updated_at": "2026-12-07T01:22:21.471Z"
+      "content_sha256": "d860a0845c22a7dd5172c92eaaae2b3b0a6f61b13863deb577f646c98fb21a28",
+      "updated_at": "2026-12-08T00:58:18.098Z"
     },
     "specsfy-changelog": {
       "source": "base",
@@ -178,12 +178,12 @@
   },
   "framework": {
     "source": "base",
-    "spec_sha256": "cee99e5aa7c1bfd8e6a73c429981c36bccf50be007c75a4842022aa221abb63c",
-    "template_sha256": "5f803bb1a86a947519f6419a0c29e695919d174efbc45bb4d31dba09313a397b",
+    "spec_sha256": "31b382ac5b39e23f5ba8ea175e4911d44a8679da8330a0251ca4dac0e142e6fe",
+    "template_sha256": "06416bb9eb8febc9f90269278b5115e32823039bdc78bd6c6f3c78b676253cb6",
     "templates_sha256": {
       "Inbox.md": "a3651a304cafc09c074b556f69f98fa539b0617201d55c6ce81a2128c1c0e89b",
       "Backlog.md": "6579ade9637e1d96fe5c6dd95b8f2e7f47387b3006236aba0f2a97f75ea6005e",
-      "Spec.md": "5f803bb1a86a947519f6419a0c29e695919d174efbc45bb4d31dba09313a397b",
+      "Spec.md": "06416bb9eb8febc9f90269278b5115e32823039bdc78bd6c6f3c78b676253cb6",
       "Tasks.md": "b9c63397aa248a13f5d7f9d95bfc83b08c1c98274018f74a395d151d5bb9381e",
       "Project.md": "13a1d10d8cac322ce2dc26931696e99b4586d6c7265f4beb7adf77d315aeda1c",
       "Stack.md": "15e716554aabd183a18dd1752fcb1b57e931ef285d398e1ac6ee9c33571e476d",
@@ -193,7 +193,7 @@
       "Interface.md": "8cc306a3e40c91a156b3f71f517a186a46e81772535474c842ebfa3488b309f9",
       "DESIGNSYSTEM.MD": "1bc65bdcc0317f682bcd051ef5b73278eb89439f54d7efb43c70a9e82a1885b2"
     },
-    "example_sha256": "8dfa2cf359b80e7ba37de7c75d45b16caca698cf80b02bd61f4225f7f764f525",
+    "example_sha256": "bb44d93f7d6ccbf8b94b0f4c674eb011230a4dac310bf126e97c8e603426c3e0",
     "agents_sha256": "43919000ed326b14a26cec0319fe85c21203fe93e60c53bc258fcca84ebec29b",
     "claude_sha256": "ddd02f4166dbe49fce5e0444bd0ab9fac8dabbf47fd9d38c1539a56efc8bec28"
   }

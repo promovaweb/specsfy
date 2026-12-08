@@ -212,7 +212,28 @@ tests/
 
 | Entidade | Identidade | Atributos e regras | Relações |
 | --- | --- | --- | --- |
-| [Entidade] | [chave] | [campos, validações] | [cardinalidade] |
+| [Entidade] | [`tabela.id`] | [campos, validações] | [cardinalidade] |
+
+#### Banco de dados
+
+- [“Não aplicável: a spec não cria nem altera tabela, campo, índice ou
+  relação.” Ou preencha as duas tabelas e apague as linhas de modelo.]
+- Ação descreve a mudança sobre o que já está aplicado no cache
+  (`specsfy database show`, tool `database_show`): `Criar` tabela nova,
+  `Adicionar`, `Alterar`, `Remover` ou `Renomear` campo de tabela existente.
+- Em `Renomear`, o Campo (ou o Índice) leva `antigo → novo`; `antigo -> novo`
+  também vale.
+- Chave é `pk`, `uq`, `ix`, `fk:tabela.coluna` ou `—`, e várias vão separadas
+  por vírgula (`ix, fk:users.id`). As formas longas `primary`, `unique` e
+  `index` são equivalentes.
+
+| Tabela | Campo | Tipo | Nulo | Padrão | Chave | Ação |
+| --- | --- | --- | --- | --- | --- | --- |
+| [tabela] | [campo, ou antigo → novo em Renomear] | [`id`, `string(20)`, `decimal(8,2)`, `enum(a,b)`, `foreignId`, `timestamp`] | [sim ou não] | [valor ou —] | [`pk`, `uq`, `ix`, `fk:tabela.coluna` ou —] | [Criar, Adicionar, Alterar, Remover ou Renomear] |
+
+| Tabela | Índice | Colunas | Tipo | Ação |
+| --- | --- | --- | --- | --- |
+| [tabela] | [nome_do_indice, ou antigo → novo em Renomear] | [coluna, coluna] | [índice, único ou primária] | [Criar, Remover ou Renomear] |
 
 #### Estados e transições
 
@@ -332,8 +353,9 @@ tests/
 - **Unidade**: [regras e componentes].
 - **Integração/contrato**: [fronteiras].
 - **BDD/aceite**: [Gherkin de referência que orienta o entendimento e o desenho dos testes TDD].
-- **Runner TDD**: [PHP = Pest; Node = decisão confirmada com o usuário e
-  materializada em `test:tdd`; outra stack = runner existente ou decisão explícita].
+- **Runner TDD**: [PHP = Pest; Node = runner declarado no pedido, no backlog ou
+  em `scripts.test` do `package.json`, ou decisão confirmada com o usuário
+  quando ausente; outra stack = runner existente ou decisão explícita].
 - **E2E**: [jornadas essenciais ou “Não aplicável”.]
 - **Verificação manual**: [somente o inevitável, com motivo].
 

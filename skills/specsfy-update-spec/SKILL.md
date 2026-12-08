@@ -89,6 +89,13 @@ pedido puder alterar comportamento, plano ou fronteira entre specs.
 | mudança de comportamento, aceite, escopo, dados, segurança ou interface | reabra desde o Ato I |
 | mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato II |
 
+Quando a mudança tocar dados guardados, atualize na mesma edição a Identidade
+das Entidades e o bloco `#### Banco de dados` da seção 9, com a Ação medida
+contra `specsfy database show` (tool `database_show`), e rode
+`specsfy database sync` (tool `database_sync`) depois de gravar a spec. Um
+campo ou índice renomeado leva `antigo → novo` no Campo ou no Índice, com a
+Ação `Renomear` e o nome antigo igual ao do cache.
+
 Quando uma mudança reabrir a definição de uma tela web, leve o ViewSpec já
 vinculado para a skill `specsfy-03-specify`. Revise a rota, a checklist e os critérios
 afetados e preserve o identificador enquanto a tela for a mesma.

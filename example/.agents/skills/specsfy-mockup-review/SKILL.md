@@ -43,7 +43,7 @@ sem item aberto e com `R` pendente, `aplicar`; sem nenhum dos dois,
 | --- | --- | --- |
 | listar sugestões | `specsfy feedback list [<spec>] [--status <estado>] [--route <rota>]` | `feedback_list` |
 | ver uma sugestão | `specsfy feedback show <id>` | só CLI |
-| registrar uma marcação | `specsfy feedback add --route <rota> --text <texto> [--verdict approved\|rejected\|review] [--kind <tipo>]` | `feedback_add` |
+| registrar uma marcação | `specsfy feedback add --route <rota> --text <texto> [--verdict approved\|rejected\|review] [--kind <tipo>] [--viewport <viewport>] [--variant <variação>]` | `feedback_add` (mesmos campos) |
 | mudar o estado de uma sugestão | `specsfy feedback set <id> --status <estado> --resolution <texto>` | `feedback_set` |
 | listar comentários | `specsfy comments list [<spec>] [--status <estado>]` | `comments_list` |
 | responder um comentário | `specsfy comments reply <id> --text <texto>` | `comments_reply` |
@@ -58,6 +58,12 @@ sem item aberto e com `R` pendente, `aplicar`; sem nenhum dos dois,
 
 Estados de sugestão e de comentário: `open`, `planned`, `applied`,
 `dismissed`. Comentário cujo trecho sumiu da spec aparece como `detached`.
+Viewports aceitos em `--viewport` (e em `feedback_add`): `full-hd`,
+`notebook`, `tablet`, `foldable-open`, `foldable-closed` e `phone`.
+Rodar `specsfy feedback set <id> --status planned` (tool `feedback_set`) cria
+a tarefa `R` na seção `Comentários e revisão` sem abri-la (`open`, `[ ]`): ela
+só passa a `in_progress` quando o modo `aplicar` executar
+`specsfy tasks status <spec> <R> in_progress`.
 
 ## Veredito da marcação
 

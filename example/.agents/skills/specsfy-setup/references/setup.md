@@ -192,8 +192,8 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
   runtime ou de composição da UI foram registradas no diagnóstico de stack.
 - Os arquivos de contexto existem, nenhum arquivo existente foi substituído e
   os blocos reservados estão atualizados sem duplicação.
-- O núcleo e os especialistas detectados foram instalados ou a falha foi
-  relatada com a saída do comando.
+- Os especialistas sugeridos para a stack e aceitos pela pessoa foram
+  instalados, ou a falha ou dispensa foi registrada.
 - Na execução completa, `docs/` e `.specsfy/PACKAGES.md` foram reconstruídos
   pela skill `specsfy-documentator`.
 - Repetir o setup com as mesmas entradas não altera nada.
@@ -408,20 +408,19 @@ apresente estimativa como uso real.
 
 Depois de ler a stack:
 
-1. Instale o núcleo essencial do Specsfy (tabela abaixo).
-2. Execute `specsfy skills detect --project <raiz>`.
-3. Mostre a tabela de correspondência com o núcleo e os especialistas
-   detectados e avise quais serão instalados. Ao iniciar o setup, a pessoa já
-   autorizou essa instalação. Instale apenas o núcleo e os detectados, sem
-   especialistas genéricos extras:
+1. Execute `specsfy skills detect --project <raiz>`.
+2. Mostre a tabela de correspondência com os especialistas detectados e os do
+   núcleo aplicáveis à stack observada (por exemplo, `ui-components` apenas
+   quando houver interface React/Tailwind). Sugira a instalação e instale
+   somente com o aceite da pessoa, sem especialistas genéricos extras:
 
    ```bash
    npx skills add https://github.com/promovaweb/specsfy \
      --skill <especialista-detectado> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy -y --full-depth
    ```
 
-4. Carregue os especialistas instalados necessários à etapa atual.
-5. Se o comando falhar, informe nome, saída e a continuação possível. Não
+3. Carregue os especialistas instalados necessários à etapa atual.
+4. Se o comando falhar, informe nome, saída e a continuação possível. Não
    substitua a instalação por cópia manual. Especialistas instalados
    manualmente continuam válidos: não os remova nem reinstale sem necessidade.
 
@@ -445,7 +444,7 @@ Depois de ler a stack:
 | OpenTelemetry ou Prometheus | `specsfy-specialist-observability` |
 | CI/CD | `specsfy-specialist-delivery` |
 
-| Núcleo instalado em todo setup | Finalidade |
+| Núcleo sugerido conforme a stack (com aceite da pessoa) | Finalidade |
 | --- | --- |
 | `specsfy-specialist-modeling` | dados, entidades, linguagem, regras e limites de domínio |
 | `specsfy-specialist-architecture` | módulos, dependências e estrutura técnica |

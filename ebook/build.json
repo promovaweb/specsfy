@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-06T17:45:13Z",
-  "source_sha256": "042f6ff8e6659891518b3486aaa00a981a9b2de27ac5273062559536d5a3e38f",
+  "generated_at": "2026-12-08T16:16:21Z",
+  "source_sha256": "ae3ce9c246ccc4cc01ad18858261bb925abb21a8d1af062026cb81edffbf2c3e",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -62,12 +62,14 @@
     "docs/user/cli.md",
     "docs/user/comments.md",
     "docs/user/credits.md",
+    "docs/user/database.md",
     "docs/user/deploy-operations.md",
     "docs/user/deploy-vault.md",
     "docs/user/deploy.md",
     "docs/user/design-system.md",
     "docs/user/examples.md",
     "docs/user/getting-started.md",
+    "docs/user/herdr.md",
     "docs/user/inbox.md",
     "docs/user/installation.md",
     "docs/user/laravel.md",
@@ -168,11 +170,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "18e18e60d9fcf1938d1d45ac5021be2301efb69db7353bcb2f69525a425acb82"
+      "sha256": "a4b4238864d9529e665691184d76122324fc6725f36acd34e46d5a53b11bd803"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "61411fd84b9e7687fae88abdbc308f49f7af36ae7e0282d904c07ca87a543564"
+      "sha256": "ae7ba234ceeff7d2fabff9fa6a7c5139d7f1faba7dc9b56d58f41948dc690015"
     }
   }
 }

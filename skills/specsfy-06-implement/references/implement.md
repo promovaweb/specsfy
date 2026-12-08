@@ -119,9 +119,10 @@ são sequenciais.
 6. Confira o comando da suíte base com `specsfy gate database` e execute-a
    somente após `SAFE`. Registre falhas preexistentes para não atribuí-las à
    nova mudança.
-7. Antes da primeira alteração de produção, defina `Status: Implementing`,
-   `Delivery Gate: In Progress` e execute `specsfy specs transition <id> in-progress`,
-   equivalente a `specsfy specs transition <id> in-progress`. Com
+7. Antes da primeira alteração de produção, execute
+   `specsfy specs transition <id> in-progress` (tool MCP `specs_transition`),
+   que define `Status: Implementing` e `Delivery Gate: In Progress` (ou ajuste
+   o gate explicitamente com `specsfy specs gate <id> delivery "In Progress"`). Com
    `ClickUp Task` e ClickUpfy presentes, mova a tarefa remota para
    `em andamento` (`In Progress`) neste momento, porque um agente passa a
    executá-la. Antes disso ela permanece em próxima etapa.
@@ -196,7 +197,9 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
    - `[MIGRATION]`: crie primeiro o arquivo versionado no caminho planejado,
      passe o comando pelo `specsfy gate database`, aplique a migration no
      banco de teste e consulte o estado logo depois. Registre os dois comandos
-     com saída zero no comentário `specsfy:evidence` da tarefa.
+     com saída zero no comentário `specsfy:evidence` da tarefa usando
+     `specsfy tasks evidence <spec> <tarefa> --refs ... --files ... --command "<run>=<exit>"`
+     (tool MCP `tasks_evidence`).
    - `[DOC]` ou `[OPS]`: produza a comprovação específica pedida.
 5. **Contexto.** Depois de alterar produção, rode:
 
@@ -236,7 +239,12 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
 9. **VISUAL.** Aplique a revisão visual descrita acima.
 10. **EVIDENCE.** Registre comando, resultado e IDs nas seções 11 a 13. Com
     `Evidence Contract: 1`, grave também o comentário JSON `specsfy:evidence`
-    no bloco da tarefa e verifique:
+    no bloco da tarefa com
+    `specsfy tasks evidence <spec> <tarefa> --refs ... --files ... --command "<run>=<exit>"`
+    (tool MCP `tasks_evidence`), incluindo em `--refs` a `US` além dos `FR`,
+    `NFR` e `AC` cobertos pela tarefa `[CODE]`. Quando um comando espera código
+    de saída diferente de zero (por exemplo, erro de entrada inválida), passe
+    `--command "<run>=<exit>!<esperado>"`. Depois verifique:
 
     ```bash
     specsfy gate evidence <spec> --task TNNN
@@ -329,8 +337,8 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
    `specsfy-mockup-review`.
 
 Com tudo comprovado, altere `Delivery Gate` para `Passed`, defina
-`Status: Reviewing` e execute `specsfy specs transition <id> review`, equivalente a
-`specsfy specs transition <id> review`. O aceite final e a mudança para
+`Status: Reviewing` e execute `specsfy specs transition <id> review` (tool MCP
+`specs_transition`). O aceite final e a mudança para
 `completed` pertencem à skill `specsfy-04-validate`. Se alguma comprovação faltar,
 não declare conclusão.
 

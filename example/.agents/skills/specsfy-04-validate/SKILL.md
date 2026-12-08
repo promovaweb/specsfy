@@ -33,9 +33,9 @@ desta skill é qual spec validar quando houver várias e nenhum slug informado.
   mínima e os três achados mais importantes;
 - `Gate do Ato I — Definição` na seção 13 registra resultado, data e achados, e
   os campos de `Status` e gates refletem esse resultado;
-- em `READY`, a spec foi movida com `specsfy specs transition <id> defined`,
-  equivalente a `specsfy specs transition <id> defined`, as capturas esgotadas
-  saíram da fila e `specsfy-05-tasks` foi carregada.
+- em `READY`, a spec foi movida com `specsfy specs transition <id> defined`
+  (tool MCP `specs_transition`), as capturas esgotadas saíram da fila e
+  `specsfy-05-tasks` foi carregada.
 
 ## Orquestrar a conversa
 
@@ -103,6 +103,13 @@ sequenciais.
 7. Compare research, requisitos, BDD, plano técnico, modelo de dados,
    contratos, TDD, matriz e tarefas. Confirme no mínimo três `AC` distintos
    para a feature inteira e para cada `US`, `FR` e `NFR`.
+   O validador da spec também confere o bloco `#### Banco de dados` da seção
+   9: cabeçalhos das duas tabelas, vocabulário de Tipo, Nulo, Chave e Ação,
+   `fk` apontando para tabela do bloco, das entidades ou do cache, e Ação
+   coerente com `.specsfy/database.json` (sem `Criar` ou `Adicionar` sobre o
+   que outra migration já aplicou). Com cache ausente ou velho, rode antes
+   `specsfy database sync` (tool `database_sync`). Uma mudança de dados
+   descrita na spec sem o bloco preenchido é `BLOCKER`.
 8. Quando produto, arquitetura ou segurança forem materiais, leia
    `references/review-lenses.md`, registre os findings na seção 13 e execute
    `specsfy gate findings <spec>`. Pelo MCP, use a tool `gate_findings`. Um
@@ -213,8 +220,7 @@ captura e não apague capturas, porque o histórico serve à busca de duplicatas
 Use a mesma análise para o aceite final. Antes de concluir, chame
 `specsfy-interviewer` quando uma resposta puder mudar a entrega ou o Effort.
 Com Delivery Gate passado, `Status: Complete` e a DoD comprovada, execute
-`specsfy specs transition <id> completed`, equivalente a
-`specsfy specs transition <id> completed`.
+`specsfy specs transition <id> completed` (tool MCP `specs_transition`).
 
 Se o usuário pedir correções, edite as seções de origem, preserve IDs e
 revalide. Mantenha tudo na própria spec, sem criar outro arquivo de
@@ -250,9 +256,10 @@ node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . \
   `specsfy-specialist-*` instalada, sem impor um total máximo de especialistas.
 - O Gherkin BDD é referência exclusiva da `spec.md`, e o enforcement não
   executa `.feature`. Os testes derivados rodam com Pest em projetos PHP,
-  inclusive PHP + Node. Em projeto Node sem PHP, o runner exige um script
-  `test:tdd`; quando ele falta, a falha orienta a skill a perguntar ao usuário
-  e sugerir Vitest.
+  inclusive PHP + Node. Em projeto Node sem PHP, o runner declarado no pedido,
+  no backlog ou já presente em `scripts.test` do `package.json` vale como
+  escolha confirmada (sem exigir script `test:tdd` separado); pergunte ao
+  usuário e sugira Vitest apenas quando não houver runner declarado.
 
 ## Especialistas
 

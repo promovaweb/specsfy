@@ -1,0 +1,283 @@
+/** Cobre os ajustes do ensaio mockup-first no framework (Lote F). */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { ROOT, read, temporary, put, node } from '../../tests/helpers.mjs';
+
+const validateSpec = join(ROOT, 'skills/specsfy-04-validate/scripts/validate_spec.mjs');
+const validateTasks = join(ROOT, 'skills/specsfy-05-tasks/scripts/validate_tasks.mjs');
+const validateInterface = join(ROOT, 'skills/specsfy-05-tasks/scripts/validate_interface_tasks.mjs');
+const checkDatabase = join(ROOT, 'skills/specsfy-setup/scripts/check_database_safety.mjs');
+const interfaceFixtures = JSON.parse(read('tests/fixtures/interface-contract.json'));
+
+const CHECKLIST_OPEN = [
+  '  - [ ] **PREP**: Confirmar baseline.',
+  '  - [ ] **EXECUTE**: Produzir artefato.',
+  '  - [ ] **VERIFY**: Executar validação.',
+  '  - [ ] **VISUAL**: Não aplicável porque não há interface.',
+  '  - [ ] **EVIDENCE**: Registrar resultado.',
+  '  - [ ] **IMPROVE**: Revisar processo.',
+].join('\n');
+
+function crudSpec({ operations, controls, tasks = [], decisions = '' }) {
+  return [
+    '| Status | Defined |',
+    '| Plan Gate | Pending |',
+    '| Interface para pessoas | Sim |',
+    '',
+    '### 10. Interfaces e contratos',
+    '',
+    '#### Interface para pessoas',
+    '',
+    '- Há uma interface para pessoas.',
+    '',
+    interfaceFixtures.complete,
+    '',
+    '#### Contrato CRUD',
+    '',
+    `- **Operações**: ${operations}`,
+    controls,
+    '',
+    '### 14. Tarefas',
+    '',
+    '#### Fase de interface',
+    '',
+    ...tasks.map((description, index) =>
+      `- [ ] T00${index + 1} [CODE] ${description} em resources/js/pages/Books.tsx — Refs: FR-001 — Depends: none`),
+    '',
+    '### 17. Decisões',
+    '',
+    decisions,
+  ].join('\n');
+}
+
+function crudErrors(root, options) {
+  const spec = put(root, 'spec.md', crudSpec(options));
+  const result = node(validateSpec, [spec, '--allow-draft', '--json']);
+  assert.ok(result.stdout.trim(), result.stderr);
+  return JSON.parse(result.stdout).errors.filter((error) => error.includes('Contrato CRUD'));
+}
+
+test('Contrato CRUD informa termos esperados e aceita componente alternativo autorizado por DEC com coluna ID', (t) => {
+  const root = temporary(t);
+
+  const missingGrid = crudErrors(root, {
+    operations: 'listar, editar',
+    controls: [
+      'PageHeader.',
+      '- **listar**: Tabela simples com coluna ID — Tarefa: T001',
+      '- **editar**: Tela de alteração — Tarefa: T002',
+    ].join('\n'),
+    tasks: [
+      'Implementar lista de livros',
+      'Implementar alteração de livros',
+    ],
+  });
+  const listError = missingGrid.find((error) => error.includes('listar'));
+  const editError = missingGrid.find((error) => error.includes('editar'));
+  assert.ok(listError && listError.includes('DataGrid') && listError.includes('coluna ID'), missingGrid.join('\n'));
+  assert.ok(editError && editError.includes('edição'), missingGrid.join('\n'));
+
+  const withDec = crudErrors(root, {
+    operations: 'listar, editar',
+    controls: [
+      'PageHeader.',
+      '- **listar**: Table do shadcn/ui com coluna ID visível — Tarefa: T001',
+      '- **editar**: Formulário de edição — Tarefa: T002',
+    ].join('\n'),
+    tasks: [
+      'Implementar componente Table com lista de livros',
+      'Implementar formulário de edição de livro',
+    ],
+    decisions: '- **DEC-002**: No Contrato CRUD, substituir `DataGrid` por `Table` do shadcn/ui para manter a listagem enxuta.',
+  });
+  assert.deepEqual(withDec, []);
+
+  const withDecWithoutId = crudErrors(root, {
+    operations: 'listar',
+    controls: 'PageHeader.\n- **listar**: Table do shadcn/ui de livros — Tarefa: T001',
+    tasks: ['Implementar componente Table de livros'],
+    decisions: '- **DEC-002**: No Contrato CRUD, usar `Table` no lugar de DataGrid.',
+  });
+  assert.ok(withDecWithoutId.some((error) => error.includes('coluna ID')), withDecWithoutId.join('\n'));
+
+  const decWithoutContractRef = crudErrors(root, {
+    operations: 'listar',
+    controls: 'PageHeader.\n- **listar**: Table do shadcn/ui com coluna ID — Tarefa: T001',
+    tasks: ['Implementar componente Table de livros'],
+    decisions: '- **DEC-002**: Usar `Table` do shadcn/ui para renderizar os livros.',
+  });
+  assert.ok(decWithoutContractRef.some((error) => error.includes('DataGrid')), decWithoutContractRef.join('\n'));
+});
+
+test('validate_tasks não aciona regra de [MIGRATION] para coluna ID em componente de interface, mas aciona para contexto de banco', (t) => {
+  const base = [
+    '| Formato | Specsfy/2.0 |',
+    '| Status | Defined |',
+    '| Definition Gate | Passed |',
+    '| Plan Gate | Pending |',
+    '#### US-001 — Lista de livros',
+    '#### AC-001 — Lista',
+    '#### AC-002 — Vazio',
+    '#### AC-003 — Erro',
+    '- **FR-001**: Listar livros.',
+    '- **NFR-001**: Responder rápido.',
+    '### 14. Tarefas',
+  ].join('\n');
+
+  const checkMigrationError = (description) => {
+    const root = temporary(t);
+    const spec = put(
+      root,
+      'spec.md',
+      `${base}\n- [ ] T004 ${description} — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: none\n${CHECKLIST_OPEN}\n`,
+    );
+    const run = node(validateTasks, [spec, '--allow-draft', '--json']);
+    const errors = JSON.parse(run.stdout).errors;
+    return errors.some((error) => error.includes('sem uma tarefa [MIGRATION]'));
+  };
+
+  assert.equal(
+    checkMigrationError('[CODE] [US-001] Criar componente BooksTable com coluna ID em resources/js/components/BooksTable.tsx'),
+    false,
+  );
+  assert.equal(
+    checkMigrationError('[CODE] [US-001] Adicionar coluna rating no model Book em app/Models/Book.php'),
+    true,
+  );
+  assert.equal(
+    checkMigrationError('[CODE] [US-001] Alterar coluna status em database/schema.sql'),
+    true,
+  );
+  assert.equal(
+    checkMigrationError('[CODE] [US-001] Criar tabela books em app/Repositories/BookRepository.php'),
+    true,
+  );
+});
+
+test('validate_interface_tasks preserva subtítulos ##### na Fase de interface e avisa especialista não instalado sem reprovar', (t) => {
+  const baseWithSubheadings = [
+    '| Interface para pessoas | Sim |',
+    '### 10. Interfaces e contratos',
+    '#### Stack e convenções de interface',
+    'Inertia com React e Tailwind.',
+    '#### Telas e responsabilidades',
+    '- Lista de livros.',
+    '#### Blocos React e componentes selecionados',
+    '- BooksTable em resources/js/components/BooksTable.tsx.',
+    '### 14. Tarefas',
+    '#### Fase de interface',
+    '##### Componentes',
+    '- [ ] T001 [CODE] Criar componente BooksTable em resources/js/components/BooksTable.tsx — Refs: FR-001 — Depends: none',
+    '  - Especialista: specsfy-specialist-ui-components (components)',
+    '##### Telas e registro',
+    '- [ ] T002 [CODE] Criar tela de livros em resources/js/pages/Books.tsx e atualizar INTERFACE.md — Refs: FR-001 — Depends: T001',
+    '  - Especialista: specsfy-specialist-ui-components (components)',
+    '#### Fase de servidor',
+    '- [ ] T003 [CODE] Criar controller em app/Http/Controllers/BookController.php — Refs: FR-001 — Depends: T002',
+    '### 15. Ordem de execução',
+  ].join('\n');
+
+  const missingSkillRoot = temporary(t);
+  const spec1 = put(missingSkillRoot, 'specs/defined/0001-livros/spec.md', baseWithSubheadings);
+  const runMissing = node(validateInterface, [spec1]);
+  assert.equal(runMissing.status, 0, runMissing.stdout + runMissing.stderr);
+  assert.match(runMissing.stdout, /declarado e não instalado/i);
+  assert.match(runMissing.stdout, /npx skills add https:\/\/github\.com\/promovaweb\/specsfy --skill specsfy-specialist-ui-components/);
+
+  const installedSkillRoot = temporary(t);
+  put(installedSkillRoot, '.agents/skills/specsfy-specialist-ui-components/SKILL.md', '# ui-components\n');
+  const spec2 = put(installedSkillRoot, 'specs/defined/0001-livros/spec.md', baseWithSubheadings);
+  const runInstalled = node(validateInterface, [spec2]);
+  assert.equal(runInstalled.status, 0, runInstalled.stdout + runInstalled.stderr);
+  assert.doesNotMatch(runInstalled.stdout, /declarado e não instalado/i);
+
+  const cutByH4Root = temporary(t);
+  const cutSpec = put(
+    cutByH4Root,
+    'specs/defined/0001-livros/spec.md',
+    baseWithSubheadings.replace('##### Telas e registro', '#### Outra seção'),
+  );
+  const runCut = node(validateInterface, [cutSpec]);
+  assert.equal(runCut.status, 1, runCut.stdout + runCut.stderr);
+  assert.match(runCut.stderr, /INTERFACE\.md/);
+});
+
+test('check_database_safety leva a PENDING com arquivo e linha quando tests/ em Laravel PHP usa RefreshDatabase ou DatabaseMigrations', (t) => {
+  const makeLaravelProject = () => {
+    const root = temporary(t);
+    put(root, 'artisan', '<?php\n');
+    put(root, '.env', 'APP_ENV=local\nDB_CONNECTION=sqlite\nDB_DATABASE=database/database.sqlite\n');
+    put(root, '.env.testing', 'APP_ENV=testing\nDB_CONNECTION=sqlite\nDB_DATABASE=:memory:\n');
+    return root;
+  };
+
+  const pestRoot = makeLaravelProject();
+  put(pestRoot, 'tests/Pest.php', [
+    '<?php',
+    'pest()->extend(Tests\\TestCase::class)',
+    '    ->use(Illuminate\\Foundation\\Testing\\RefreshDatabase::class)',
+    "    ->in('Feature');",
+  ].join('\n'));
+
+  const pestJson = node(checkDatabase, ['--project', pestRoot, '--json']);
+  assert.equal(pestJson.status, 1, pestJson.stdout + pestJson.stderr);
+  const pestPayload = JSON.parse(pestJson.stdout);
+  assert.equal(pestPayload.status, 'pending');
+  assert.ok(pestPayload.errors.some((message) => message.includes('tests/Pest.php:3') && message.includes('RefreshDatabase')), pestJson.stdout);
+  assert.deepEqual(pestPayload.findings, [{ file: 'tests/Pest.php', line: 3, trait: 'RefreshDatabase' }]);
+
+  const pestText = node(checkDatabase, ['--project', pestRoot]);
+  assert.equal(pestText.status, 1, pestText.stdout + pestText.stderr);
+  assert.match(pestText.stdout, /Proteção do banco: PENDING/);
+  assert.match(pestText.stdout, /tests\/Pest\.php:3/);
+
+  const featureRoot = makeLaravelProject();
+  put(featureRoot, 'tests/Feature/BooksTest.php', [
+    '<?php',
+    'namespace Tests\\Feature;',
+    'use Illuminate\\Foundation\\Testing\\DatabaseMigrations;',
+    'class BooksTest {}',
+  ].join('\n'));
+  const featureJson = node(checkDatabase, ['--project', featureRoot, '--json']);
+  assert.equal(featureJson.status, 1, featureJson.stdout + featureJson.stderr);
+  const featurePayload = JSON.parse(featureJson.stdout);
+  assert.equal(featurePayload.status, 'pending');
+  assert.deepEqual(featurePayload.findings, [{ file: 'tests/Feature/BooksTest.php', line: 3, trait: 'DatabaseMigrations' }]);
+
+  const safeRoot = makeLaravelProject();
+  put(safeRoot, 'tests/Pest.php', [
+    '<?php',
+    '// Não usar RefreshDatabase nem DatabaseMigrations.',
+    'pest()->extend(Tests\\TestCase::class)',
+    '    ->use(Illuminate\\Foundation\\Testing\\DatabaseTransactions::class)',
+    "    ->in('Feature');",
+  ].join('\n'));
+  const safeJson = node(checkDatabase, ['--project', safeRoot, '--json']);
+  assert.equal(safeJson.status, 0, safeJson.stdout + safeJson.stderr);
+  const safePayload = JSON.parse(safeJson.stdout);
+  assert.equal(safePayload.status, 'safe');
+  assert.deepEqual(safePayload.findings, []);
+});
+
+test('skills atualizadas documentam feedback_add, viewports, reabertura direta, tasks evidence e import-mvp', () => {
+  const reviewSkill = read('skills/specsfy-mockup-review/SKILL.md');
+  assert.match(reviewSkill, /feedback_add/);
+  for (const viewport of ['full-hd', 'notebook', 'tablet', 'foldable-open', 'foldable-closed', 'phone']) {
+    assert.ok(reviewSkill.includes(viewport), `viewport ausente: ${viewport}`);
+  }
+  assert.match(reviewSkill, /feedback set <id> --status planned[\s\S]{0,120}sem abri-la/i);
+
+  const tasksSkill = read('skills/specsfy-05-tasks/SKILL.md');
+  assert.match(tasksSkill, /specsfy specs transition <id> defined[\s\S]{0,80}in-progress/i);
+  assert.match(tasksSkill, /specsfy tasks evidence <spec> <tarefa> --refs \.\.\. --files \.\.\. --command "<run>=<exit>"/);
+  assert.match(tasksSkill, /tasks_evidence/);
+
+  const implementRef = read('skills/specsfy-06-implement/references/implement.md');
+  assert.match(implementRef, /specsfy tasks evidence <spec> <tarefa> --refs \.\.\. --files \.\.\. --command "<run>=<exit>"/);
+  assert.match(implementRef, /tasks_evidence/);
+
+  const mvpSkill = read('skills/specsfy-00-mvp/SKILL.md');
+  assert.match(mvpSkill, /specsfy milestones import-mvp[\s\S]{0,120}conclui a etapa\s+de MVP/i);
+  assert.match(mvpSkill, /specsfy project phase specification[\s\S]{0,120}sem `--force`/i);
+});

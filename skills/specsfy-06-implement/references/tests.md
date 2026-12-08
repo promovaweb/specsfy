@@ -103,10 +103,11 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
      com `tests.New(t)` e aplique `laravel-go`;
    - projeto Laravel for Rust (`laravel-rust` no `Cargo.toml`): use
      `cargo test` com `#[laravel::test]` e aplique `laravel-rust`;
-   - projeto Node sem PHP: pergunte ao usuário qual runner adotar antes de
-     instalar ou configurar e recomende Vitest por padrão. Considere a decisão
-     materializada quando `package.json` expuser o script `test:tdd`; não
-     escolha nem instale dependência silenciosamente;
+   - projeto Node sem PHP: o runner declarado no pedido, no backlog ou já
+     presente em `scripts.test` do `package.json` vale como escolha confirmada,
+     sem exigir script `test:tdd` separado; pergunte ao usuário qual runner
+     adotar e recomende Vitest apenas quando não houver runner declarado, sem
+     escolher nem instalar dependência silenciosamente;
    - outra stack: preserve o runner existente ou pergunte quando não houver
      decisão reproduzível;
    - Playwright exige um plano automatizado de navegador com stack
@@ -156,7 +157,11 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
 4. Se falhar por sintaxe, fixture, importação ou ambiente, corrija o teste e
    repita.
 5. Se passar antes da mudança, o teste não demonstra o gap: refine-o ou prove
-   que a funcionalidade já existe.
+   que a funcionalidade já existe. Quando o `AC` expressa uma restrição já
+   satisfeita antes do código (por exemplo, ausência de dependências externas
+   ou execução no runner já configurado), registre o caso como **teste de
+   caracterização**, anotando a justificativa explícita na coluna `RED
+   observado` e no checklist no lugar do RED.
 
 Em uma rota nova, um `404` pode ser RED quando o teste chega à aplicação
 com URL, sessão, escopo e dados válidos e a rota ainda não existe. Mantenha a

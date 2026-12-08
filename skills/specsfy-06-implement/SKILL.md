@@ -136,6 +136,19 @@ Execute somente depois de `SAFE`. Com `PENDING`, corrija o ambiente de testes
 e confira de novo. Com `IGNORED`, descarte o comando. A lista de comandos
 sempre ignorados e as regras de cada modo estão na referência do modo.
 
+## Migration e spec
+
+Toda migration traz a spec em comentário, no formato `SPEC-NNNN`, para o
+cache ligar o arquivo à spec. Depois de aplicar a migration no banco de
+teste, rode `specsfy database sync --project <raiz>` (tool `database_sync`) e
+`specsfy database check --project <raiz>` (tool `database_check`). Confira
+em `specsfy database show` (tool `database_show`) se as linhas do bloco
+`#### Banco de dados` da seção 9 passaram a aplicadas. Aviso
+`type-mismatch`, `nullable-mismatch` ou `pending-drop` é divergência entre
+spec e migration: corrija a migration ou leve a mudança à skill
+`specsfy-update-spec` antes de fechar a tarefa. Sem o binário instalado,
+esses passos ficam de fora e a entrega avisa isso.
+
 ## Commands e scripts
 
 | Ação | Command | Tool MCP | Script alternativo |

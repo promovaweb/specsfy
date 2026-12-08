@@ -101,6 +101,40 @@ exigindo autorização específica.
    explicar o que o produto precisa lembrar, quem usa essas informações ou
    quando elas deixam de ser necessárias, carregue a skill `specsfy-setup` no modo
    `data-discovery` e retome esta skill depois do registro confirmado.
+9. Quando a fatia guardar ou mudar informações, siga
+   [Banco de dados da spec](#banco-de-dados-da-spec) antes de perguntar sobre
+   dados.
+
+## Banco de dados da spec
+
+1. Leia o cache do banco com `specsfy database show --project <raiz>` (tool
+   `database_show`). Se ele faltar ou `specsfy database check` (tool
+   `database_check`) apontar cache desatualizado, rode antes
+   `specsfy database sync --project <raiz>` (tool `database_sync`). O cache
+   mostra o que já está aplicado em migrations e o que outras specs preveem.
+2. Pergunte à pessoa só o que o cache, o `DATABASE.md` e o pedido não
+   respondem, em linguagem cotidiana: o que o produto precisa lembrar, se a
+   informação pode faltar, se ela se repete, a quem pertence. Não use termos
+   como tabela, coluna, chave ou índice na pergunta.
+3. Na seção 9, a coluna Identidade das Entidades leva `tabela.id`. Preencha
+   o bloco `#### Banco de dados` com as duas tabelas do template, apagando as
+   linhas de modelo. A Ação compara com o cache: `Criar` para tabela que não
+   existe, `Adicionar` para campo novo em tabela aplicada, `Alterar`,
+   `Remover` ou `Renomear` para campo que já existe. Em `Renomear`, o Campo
+   (ou o Índice) traz `antigo → novo` (`antigo -> novo` também vale), com o
+   nome antigo igual ao do cache. `Renomear` sem a seta gera aviso no
+   validador e no binário.
+4. Tipo segue o vocabulário das migrations (`id`, `string(20)`,
+   `decimal(8,2)`, `enum(a,b)`, `foreignId`, `timestamp`, `text`, `json`,
+   `date`); Nulo é `sim` ou `não`; Chave é `pk`, `uq`, `ix`,
+   `fk:tabela.coluna` ou `—`, com várias separadas por vírgula. As formas
+   longas `primary`, `unique` e `index` são equivalentes. Índices usam o
+   tipo `índice`, `único` ou `primária`, e a Ação `Criar`, `Remover` ou
+   `Renomear`.
+5. Spec que não toca o banco escreve no bloco “Não aplicável” com o motivo.
+6. Depois de gravar a spec, rode `specsfy database sync` e confira em
+   `specsfy database show --table <nome>` que tabelas, campos, índices e
+   relações aparecem como previstos.
 
 ## Aplicar o MCR-10
 

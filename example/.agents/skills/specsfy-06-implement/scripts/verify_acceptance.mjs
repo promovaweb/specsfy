@@ -54,8 +54,8 @@ async function analyze(text, attestationPath) {
   const missing = criteria.filter((criterion) => !rows[criterion] || !acceptedEvidence(rows[criterion].evidence));
   const errors = [];
   const hints = missing.map((criterion) => rows[criterion]
-    ? `${criterion}: a coluna Evidência da seção 12 diz "${rows[criterion].evidence}"; ela precisa trazer Passed (ou começar por Aprovado, Aprovada ou Passou) seguido do comando e do resultado.`
-    : `${criterion}: nenhuma linha da tabela da seção 12 cita este cenário na coluna Cenário BDD.`);
+    ? `${criterion}: a coluna Evidência da seção 12 diz "${rows[criterion].evidence}"; ela precisa começar por Passed, Passou ou Aprovado (ou Aprovada) seguido do comando e do resultado.`
+    : `${criterion}: nenhuma linha da tabela da seção 12 cita este cenário na coluna Cenário BDD (registre Evidência começando por Passed, Passou ou Aprovado).`);
   let attested = false;
   if (attestationPath) {
     attested = true;

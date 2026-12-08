@@ -159,7 +159,8 @@ Feature: Progresso consolidado
 
 #### Migrations
 
-- Não aplicável.
+- `migrations/0001_create_progress_readings.sql` cria `progress_readings`
+  e cita `SPEC-0001` em comentário.
 
 #### Models
 
@@ -175,7 +176,7 @@ Feature: Progresso consolidado
 
 #### Queries e repositórios
 
-- Não aplicável.
+- Grava a leitura de cada spec por `spec_path`, substituindo a anterior.
 
 #### Jobs e processamento assíncrono
 
@@ -188,6 +189,7 @@ specs/draft/0001-painel-progresso/
   spec.md
 cli/src/progress.ts
 cli/tests/progress.test.ts
+migrations/0001_create_progress_readings.sql
 ```
 
 ### 9. Modelo de dados
@@ -197,6 +199,25 @@ cli/tests/progress.test.ts
 | Entidade | Identidade | Atributos e regras | Relações |
 | --- | --- | --- | --- |
 | SpecProgress | caminho da spec | total, concluídas, pendentes | deriva de uma spec |
+| Leitura de progresso | `progress_readings.id` | caminho da spec, total, concluídas, lida em | uma por spec |
+
+#### Banco de dados
+
+- A tabela guarda a última leitura de cada spec para o painel abrir sem
+  reler todos os arquivos. A tabela não existe no cache, por isso a Ação é
+  `Criar`.
+
+| Tabela | Campo | Tipo | Nulo | Padrão | Chave | Ação |
+| --- | --- | --- | --- | --- | --- | --- |
+| progress_readings | id | id | não | — | pk | Criar |
+| progress_readings | spec_path | string(255) | não | — | uq | Criar |
+| progress_readings | total | integer | não | 0 | — | Criar |
+| progress_readings | done | integer | não | 0 | — | Criar |
+| progress_readings | read_at | timestamp | não | — | — | Criar |
+
+| Tabela | Índice | Colunas | Tipo | Ação |
+| --- | --- | --- | --- | --- |
+| progress_readings | progress_readings_read_at_index | read_at | índice | Criar |
 
 #### Estados e transições
 
@@ -206,7 +227,7 @@ cli/tests/progress.test.ts
 
 #### Migração e retenção
 
-- Não aplicável.
+- Tabela nova, sem dados a migrar. Cada spec mantém só a última leitura.
 
 ### 10. Interfaces e contratos
 
@@ -299,7 +320,7 @@ cli/tests/progress.test.ts
   - [ ] **EVIDENCE**: Registrar comando e causa do RED.
   - [ ] **IMPROVE**: Revisar a clareza da fixture.
 
-- [ ] T004 [CODE] [US-001] Implementar o cálculo em cli/src/progress.ts — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
+- [ ] T004 [CODE] [US-001] Implementar o cálculo em cli/src/progress.ts — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003, T005
   - [ ] **PREP**: Confirmar RED e contrato somente leitura.
   - [ ] **EXECUTE**: Implementar a menor mudança.
   - [ ] **VERIFY**: Executar teste focal e regressão.
@@ -307,9 +328,25 @@ cli/tests/progress.test.ts
   - [ ] **EVIDENCE**: Registrar GREEN e arquivos alterados.
   - [ ] **IMPROVE**: Registrar melhoria ou ausência justificada.
 
+- [ ] T005 [CODE] [MIGRATION] [US-001] Criar a tabela progress_readings em migrations/0001_create_progress_readings.sql — Refs: US-001, FR-001, AC-001 — Depends: T001, T002, T003
+  - [ ] **PREP**: Conferir o bloco Banco de dados da seção 9 e o cache com `specsfy database show`.
+  - [ ] **EXECUTE**: Escrever a migration com o comentário `SPEC-0001`.
+  - [ ] **VERIFY**: Aplicar no banco de teste, consultar o estado e rodar `specsfy database sync` e `specsfy database check`.
+  - [ ] **VISUAL**: Conferir bordas, espaçamentos, margens, padding e tipografia; registrar `Não aplicável` porque a tarefa só cria a tabela.
+  - [ ] **EVIDENCE**: Registrar os comandos de aplicação e de estado.
+  - [ ] **IMPROVE**: Registrar melhoria ou ausência justificada.
+
+- [ ] T006 [DOC] [US-001] Atualizar o quadro de persistência em .specsfy/DATABASE.md — Refs: US-001, FR-001 — Depends: T005
+  - [ ] **PREP**: Ler o quadro atual.
+  - [ ] **EXECUTE**: Registrar `progress_readings` com identificador puro na coluna Estrutura.
+  - [ ] **VERIFY**: Rodar `specsfy database check`.
+  - [ ] **VISUAL**: Conferir bordas, espaçamentos, margens, padding e tipografia; registrar `Não aplicável` porque a tarefa só altera documentação.
+  - [ ] **EVIDENCE**: Registrar o resultado do check.
+  - [ ] **IMPROVE**: Registrar melhoria ou ausência justificada.
+
 ### 15. Ordem de execução
 
-- Caminho crítico: T001/T002/T003 → T004.
+- Caminho crítico: T001/T002/T003 → T005 → T004; T006 depois de T005.
 - Tarefas paralelas: Nenhuma.
 - Estratégia de MVP: calcular e exibir o percentual de uma spec.
 

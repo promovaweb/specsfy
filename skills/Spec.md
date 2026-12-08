@@ -237,9 +237,10 @@ fluxos. No `classic`, eles são o único acréscimo à v1.
 
 A linha da tarefa aceita quatro marcadores: `[ ]` aberta, `[~]` em
 desenvolvimento, `[x]` fechada e `[!]` com erro. As tarefas de revisão
-`R001`, `R002`... ficam na seção `Comentários e revisão` (`19.` no template,
-`15.` em specs antigas), nascem de um
-comentário da spec ou de uma sugestão do mockup e seguem o estado da origem.
+`R001`, `R002`... ficam na seção `Comentários e revisão` (`19.`, ou `15.` em
+specs antigas), criada pelo binário no primeiro comentário ou sugestão (por
+isso não aparece no template), nascem de um comentário da spec ou de uma
+sugestão do mockup e seguem o estado da origem.
 
 Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,
 `time.json`, `feedback.json`, `changelog.json` ou outro JSON de
@@ -596,8 +597,11 @@ os Atos II–III. Gate posterior não permanece aprovado sobre entrada invalidad
   de bordas, espaçamentos, margens, padding e tipografia ou a justificativa
   concreta para uma tarefa sem interface.
 - Em projeto PHP, execute os testes derivados com Pest. Em projeto Node sem PHP,
-  pergunte qual runner de testes adotar e recomende Vitest; não instale nem
-  escolha silenciosamente. Em projeto misto PHP + Node, prevalece Pest.
+  o runner declarado no pedido, no backlog ou já presente em `scripts.test` do
+  `package.json` vale como escolha confirmada, sem exigir script `test:tdd`
+  separado; pergunte qual runner adotar e recomende Vitest apenas quando não
+  houver runner declarado, sem instalar nem escolher silenciosamente. Em projeto
+  misto PHP + Node, prevalece Pest.
 - Mantenha tarefas, checklists, gates e evidência na própria `spec.md`.
 - Preserve alterações preexistentes e instruções locais do projeto.
 - Instale especialistas somente sob demanda; eles orientam padrões técnicos e

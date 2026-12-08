@@ -154,6 +154,8 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina:
   do projeto.
 - [Informações permanentes do projeto](project-context.md): stack, banco e
   convenções confirmadas.
+- [Banco de dados na spec](database.md): o bloco de banco da seção 9 e a
+  tela Database do painel.
 - [Design system de interface](design-system.md): orientações gerais, padrões
   CRUD,
   estados e exceções com alcance.

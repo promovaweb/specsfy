@@ -32,8 +32,8 @@ desta skill é qual runner de testes adotar em projeto Node sem PHP.
 - todo `FR`, `NFR` e `AC` aplicável tem tarefa, e toda tarefa `[CODE]` depende
   de um predecessor TDD com RED registrado;
 - `Plan Gate: Passed`, `Status: Planned` e `Gate do Ato II — Plano` estão
-  registrados, e `specsfy specs transition <id> planned`, equivalente a
-  `specsfy specs transition <id> planned`, foi executado;
+  registrados, e `specsfy specs transition <id> planned` (tool MCP
+  `specs_transition`) foi executado;
 - `specsfy-06-implement` foi carregada no modo `implement`.
 
 ## Proteção do banco no plano
@@ -82,8 +82,10 @@ configurações do repositório. Depois siga a ordem:
 2. Execute a validação da especificação quando o gate ainda não estiver
    comprovado.
 3. Use a stack, os comandos e os caminhos reais do repositório. Em PHP, use
-   Pest para TDD; em Node sem PHP, pergunte qual runner adotar e recomende
-   Vitest antes de gerar caminhos ou comandos.
+   Pest para TDD; em Node sem PHP, o runner declarado no pedido, no backlog ou
+   já presente em `scripts.test` do `package.json` vale como escolha confirmada;
+   pergunte qual runner adotar e recomende Vitest apenas quando não houver
+   runner declarado antes de gerar caminhos ou comandos.
 4. Execute o monitor antes de planejar:
 
    ```bash
@@ -123,10 +125,11 @@ plano técnico e aplique as atualizações de status e gates descritas abaixo.
 
 ### Reabrir o plano antes de editar
 
-- Se a spec estiver `Planned` ou `Implementing`, anuncie a pendência, reabra o
-  Ato II e defina `Status: Defined`, `Plan Gate: Pending` e
-  `Delivery Gate: Pending` antes de editar. Gate e evidência posteriores perdem
-  a validade sobre um plano alterado.
+- Se a spec estiver `Planned` ou `Implementing` (`in-progress`), anuncie a
+  pendência, reabra o Ato II executando `specsfy specs transition <id> defined`
+  (tool MCP `specs_transition`) direto de `planned` ou `in-progress`, e defina
+  `Plan Gate: Pending` e `Delivery Gate: Pending` antes de editar. Gate e
+  evidência posteriores perdem a validade sobre um plano alterado.
 - Em uma spec já `Defined`, defina `Plan Gate: Pending` e
   `Delivery Gate: Pending` antes de editar.
 - Preserve IDs existentes ao atualizar e não renumere tarefas concluídas.
@@ -147,10 +150,14 @@ plano técnico e aplique as atualizações de status e gates descritas abaixo.
 
 ### Testes e código
 
-- Para cada `AC`, crie uma tarefa `[TEST] [TDD]` distinta cujo desenho usa como
-  referência o Gherkin mantido na spec. Em `Refs`, liste o `AC` principal
-  antes dos demais ACs. Os mínimos da feature, de cada `US`, `FR` e `NFR`
-  e dos predecessores de cada tarefa `[CODE]` contam ACs principais distintos.
+- Em entregas sem interface para pessoas, recomenda-se o agrupamento por requisito
+  nos testes TDD: uma tarefa `[TEST] [TDD]` pode cobrir todos os `AC` de um mesmo
+  requisito (`FR`, `NFR` ou `US`), desde que o arquivo de teste declare um
+  marcador `SPECSFY:` dedicado por `AC`. Quando houver interface para pessoas,
+  mantenha uma tarefa `[TEST] [TDD]` distinta por `AC`. Em `Refs`, liste o `AC`
+  principal antes dos demais ACs; sem marcadores dedicados no arquivo de teste,
+  os mínimos da feature, de cada `US`, `FR` e `NFR` e dos predecessores de cada
+  tarefa `[CODE]` contam apenas ACs principais distintos.
 - Use `[TEST] [TDD]` para predecessores e `[TEST]` para aceite e regressão
   pós-código. Em planos legados sem nenhuma tag `[TDD]`, o validador
   reconhece testes executáveis que antecedem o código correspondente e
@@ -158,7 +165,8 @@ plano técnico e aplique as atualizações de status e gates descritas abaixo.
 - O Gherkin da spec é contrato de referência: não crie tarefa para arquivo
   `.feature` ou step definition e não o execute.
 - Em PHP, a tarefa TDD aponta para teste Pest e exige marcador `SPECSFY`; em
-  Node, usa o runner confirmado pelo usuário e o script `test:tdd`.
+  Node, usa o runner confirmado (pedido, backlog ou `scripts.test` do
+  `package.json`), sem exigir um script `test:tdd` separado.
 - Para cada AC que depende de tabela nova, indique no checklist `VERIFY` quais
   asserções podem dar RED antes da migration e quais ficam como
   `pendente de schema`. Para cada pendência, indique o ID da tarefa
@@ -220,6 +228,10 @@ conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
   relação ou model persistente, crie uma tarefa `[CODE] [MIGRATION]` separada.
   Ela aponta para o arquivo versionado no diretório de migrations do projeto,
   depende dos testes TDD e precede o código que usa a nova estrutura.
+- Cada linha do bloco `#### Banco de dados` da seção 9 com Ação `Criar`,
+  `Adicionar`, `Alterar`, `Remover` ou `Renomear` entra numa tarefa
+  `[MIGRATION]`, e as tarefas que leem ou gravam essa estrutura dependem dela.
+  Uma migration pode reunir as linhas de uma mesma tabela.
 - Use a tag `[MIGRATION]` somente junto de `[CODE]` ou `[OPS]`, com caminho em
   `database/migrations/`, `migrations/`, `prisma/migrations/` ou
   `supabase/migrations/`, conforme a stack encontrada.
@@ -252,10 +264,12 @@ conforme o `Registro de trabalho` de `.specsfy/Spec.md`.
   nenhuma foi necessária, com justificativa.
 - Mantenha pai e itens abertos ao gerar tarefas; a skill de implementação marca
   cada item logo após sua evidência.
-- Quando a spec declarar `Evidence Contract: 1`, cada tarefa `[CODE]` concluída
-  contém um comentário `specsfy:evidence` JSON com `task`, `refs`, `files` e
-  `commands` (`run` e `exit`), gravado dentro do bloco da tarefa e não em
-  arquivo paralelo.
+- Quando a spec declarar `Evidence Contract: 1`, o item `EVIDENCE` de cada
+  tarefa `[CODE]` manda gravar a evidência com
+  `specsfy tasks evidence <spec> <tarefa> --refs ... --files ... --command "<run>=<exit>"`
+  (tool MCP `tasks_evidence`), que grava o comentário JSON `specsfy:evidence`
+  (`task`, `refs`, `files` e `commands` com `run` e `exit`) dentro do bloco da
+  tarefa e não em arquivo paralelo.
 
 ### Formato canônico
 
@@ -306,7 +320,7 @@ Pelo MCP, use `gate_spec`. Sem o binário, rode
 
 Corrija o que o validador apontar, em no máximo três ciclos: IDs duplicados,
 dependências inválidas ou cíclicas, referências inexistentes, itens sem três
-cenários BDD, AC sem tarefa TDD distinta, plano sem três predecessores ou
+cenários BDD, AC sem tarefa TDD ou marcador `SPECSFY:` dedicado, plano sem três predecessores ou
 casos TDD por feature, `US`, `FR` e `NFR`, código sem predecessor TDD,
 checklist ausente ou fora de ordem, pai e itens incoerentes, progresso em
 tarefa bloqueada ou tarefas vagas. No contrato de evidência, o mesmo validador

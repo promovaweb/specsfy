@@ -38,6 +38,7 @@ privada como a tailnet.
 | Projeto | Inbox | capturas ainda não tratadas, com o botão **Capturar** |
 | Projeto | Backlog | itens escolhidos para refinamento |
 | Projeto | Specs | quadro ou lista das specs; dentro de cada uma, progresso, tarefas, os três atos, histórico, edição e o botão **Implementar** |
+| Projeto | Database | tabelas, campos, relações, índices e views do projeto, com o que está aplicado, previsto ou divergente ([seção Database](#database)) |
 | Projeto | Milestones | marcos e as specs de cada um |
 | Projeto | Linha do tempo | o que foi feito, o que está em andamento e o que vem pela frente |
 | Projeto | Versões | changelog e versões lançadas ou planejadas |
@@ -118,8 +119,8 @@ quadro já apresentando.
 ### As abas da spec
 
 A spec tem as abas **Tarefas**, **Ato I · Definir**, **Ato II · Projetar e
-provar**, **Ato III · Entregar e validar**, **Histórico e tempo** e
-**Editar**. Cada aba de ato mostra no rótulo o portão daquele ato
+provar**, **Ato III · Entregar e validar**, **Histórico e tempo**, **Editar** e
+**Banco de dados**. Cada aba de ato mostra no rótulo o portão daquele ato
 (Definition, Plan e Delivery Gate), com símbolo, cor e palavra, e quantos
 comentários abertos ele tem.
 
@@ -137,6 +138,20 @@ O painel corta o `spec.md` pelos títulos `## Ato I`, `## Ato II` e
 texto inteiro. Cada ato tem **Comentar o documento**, o ícone de comentar em
 cada seção e o comentário de um trecho selecionado. A aba fica no endereço
 (`?tab=act-1`, `act-2`, `act-3`, `tasks`, `history` ou `edit`).
+
+A aba **Banco de dados** mostra o diagrama pequeno das tabelas que a spec
+toca e a lista do que ela cria ou muda, lida do bloco `#### Banco de dados`
+da seção 9 ([formato do bloco](database.md)).
+
+## Database
+
+A tela Database lê o cache `.specsfy/database.json`, que junta três fontes:
+as migrations do projeto (aplicado), o bloco `#### Banco de dados` de cada
+spec (previsto) e o `.specsfy/DATABASE.md`. Uma tabela ou um campo aparece
+como divergente quando a spec contradiz a migration, por exemplo com outro
+tipo ou com a remoção de um campo que a migration ainda cria. O botão
+**Atualizar** grava o cache de novo, como `specsfy database sync` (tool
+`database_sync`). O binário não abre conexão com o banco: ele lê os arquivos.
 
 ### Editar o Markdown
 

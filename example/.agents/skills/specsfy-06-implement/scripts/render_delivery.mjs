@@ -42,7 +42,7 @@ function markdown(payload) {
     `- Definition Gate: ${payload.gates.definition}`, `- Plan Gate: ${payload.gates.plan}`,
     `- Delivery Gate: ${payload.gates.delivery}`, "", "## IDs entregues", "",
     payload.delivered_ids.join(", ") || "Nenhum.", "", "## Tarefas", "",
-    ...payload.tasks.map((task) => `- [${task.complete ? "x" : " "}] ${task.id}${task.summary}`),
+    ...payload.tasks.map((task) => `- [${task.complete ? "x" : " "}] ${task.id}${task.summary ? ` ${task.summary}` : ""}`),
     "", "## Evidências", "",
     ...payload.evidence.map((item) => `- ${item.task ?? "sem task"}: ${(item.commands ?? []).filter((command) => command && typeof command === "object").map((command) => String(command.run ?? "")).join(", ")}`),
     "", "## Riscos e rollback", "", payload.risks_and_rollback || "Nenhum risco/rollback registrado.",

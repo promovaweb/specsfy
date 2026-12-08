@@ -281,6 +281,10 @@ recebe tarefa própria com caminho, testes de navegação, formulário, validaç
 feedback e teclado. O validador não aceita a fase ausente ou com menos tarefas
 do que as telas registradas.
 
+Na seção 9, a Identidade das Entidades usa `tabela.id` e o bloco
+`#### Banco de dados` lista campos e índices com a Ação de cada um, ou diz
+“Não aplicável”; veja [Banco de dados na spec](database.md).
+
 O modelo de dados descreve estados de domínio, não o estado da pasta da spec.
 Por exemplo, um pagamento pode transitar de pendente para confirmado ou
 cancelado, enquanto a spec que altera pagamentos pode estar em planned.

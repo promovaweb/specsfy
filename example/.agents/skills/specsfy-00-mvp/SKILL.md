@@ -61,14 +61,16 @@ mapa de entidades, a numeração das funcionalidades e a importação.
    (`MVP-003 **Cadastro de clientes**: a recepção cadastra...`); ele dá o
    nome da spec importada. Proponha o título quando a pessoa não der um.
 5. Importe: `specsfy milestones import-mvp --project <raiz>` (tool
-   `milestones_import_mvp`). Confira na saída os vínculos `mvp_links`: cada
-   funcionalidade de desenvolvimento precisa de um item de backlog e de uma
-   spec em rascunho.
+   `milestones_import_mvp`). Esse command importa o MVP e já conclui a etapa
+   de MVP em `.specsfy/project.json`. Confira na saída os vínculos `mvp_links`:
+   cada funcionalidade de desenvolvimento precisa de um item de backlog e de
+   uma spec em rascunho.
 6. Confira a cadeia: `specsfy trace map --check --project <raiz>` (tool
    `trace_map`). Elo solto apontado para item do MVP volta ao passo 4.
 7. Feche o tempo: `specsfy time stop --scope mvp --project <raiz>`.
 8. Passe a fase: `specsfy project phase specification --project <raiz>`
-   (tool `project_phase`). Se o command recusar, leia a condição que faltou
+   (tool `project_phase`), que segue sem `--force` após a conclusão da etapa
+   de MVP pelo `import-mvp`. Se o command recusar, leia a condição que faltou
    e resolva; não use `--force` sem a pessoa pedir.
 9. Encerre com o resumo: quantas funcionalidades, telas e entidades, quais
    padrões foram adotados e qual é a primeira spec a refinar com
