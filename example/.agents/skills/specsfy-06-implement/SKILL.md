@@ -185,6 +185,15 @@ update <id>` (tool `schedule_update`) ou `specsfy schedule cancel <id>` (tool
 `schedule_cancel`); para um novo agendamento, `specsfy schedule add <spec>`
 (tool `schedule_add`).
 
+## Rodada de bugs
+
+Antes de corrigir uma tarefa `RNNN [bug BUG-NNNN]`, leia o bug e os anexos
+com `specsfy bugs show <bug>` (tool `bugs_show`); logs e prints guiam o RED.
+Ao terminar, feche com `specsfy tasks status <spec> RNNN done` (tool
+`tasks_status`), que leva o bug a `fixed`. Para descartar, acrescente
+`--dismiss "<motivo>"`, que leva o bug a `wontfix`. Nunca mude o status do
+bug direto: ele segue a tarefa. Tarefa `R` aberta reprova o Delivery Gate.
+
 ## Limites
 
 - Não execute Gherkin nem arquivos `.feature` e não invente comportamento.

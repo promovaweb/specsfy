@@ -17,6 +17,9 @@ for (const [description, expected, present] of [
   ['[CODE] [US-001] Criar o ClientsTable com DataGrid em largura total, coluna ID e linha como link na tabela da tela em resources/js/components/clients-table.tsx', 'sem uma tarefa [MIGRATION]', false],
   ['[CODE] [US-001] Criar a página com PageHeader e DataGrid (coluna ID) usando o model Cliente em resources/js/pages/clients/index.tsx', 'sem uma tarefa [MIGRATION]', false],
   ['[CODE] [US-001] Criar a tabela clientes e o DataGrid com coluna ID em database/schema.sql e resources/js/components/clients-table.tsx', 'sem uma tarefa [MIGRATION]', true],
+  // Specs 0062 e 0063 do specsfy-cli (lote AD): a T013 original, com "Criar ... coluna ID", é interface.
+  ['[CODE] [US-001] Criar o mock dos bugs em web/src/api/mock/bugs.ts e web/src/api/mock/server.ts, o cliente em web/src/api/client.ts e a lista em web/src/screens/bugs.tsx com bug-counts, bug-filters, bug-list e bug-badges em web/src/components/bugs/; a lista é um DataGrid com coluna ID (BUG-NNNN) e o link de cada linha leva ao detalhe do bug', 'sem uma tarefa [MIGRATION]', false],
+  ['[CODE] [US-001] Criar o armazenamento specs/bugs/ com bug.md, bug.json e attachments/ em src/domain/v2/bugs.ts', 'sem uma tarefa [MIGRATION]', false],
 ]) {
   test('planejamento: ' + description, t => {
     const root = temporary(t);

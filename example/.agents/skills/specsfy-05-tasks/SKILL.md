@@ -186,6 +186,18 @@ update <id>` (tool `schedule_update`) ou `specsfy schedule cancel <id>`
   `specsfy-documentator` antes de `EXECUTE`, inclusive quando a documentação
   já existia.
 
+### Rodada de bugs
+
+Cada linha `RNNN [bug BUG-NNNN]` da seção `Rodada de bugs` é uma tarefa de
+revisão. Leia o bug com `specsfy bugs show <bug>` (tool `bugs_show`) e
+planeje:
+
+- as tarefas `T` que corrigem o bug, com `Refs: BUG-NNNN` junto dos `AC`;
+- um teste de regressão `[TEST] [TDD]` derivado dos passos para reproduzir.
+
+Nunca edite a linha `R`: ela entra e sai por `specsfy bugs assign|unassign`
+(tools `bugs_assign`, `bugs_unassign`).
+
 ### Interface para pessoas
 
 Quando `Interface para pessoas` for `Sim`:

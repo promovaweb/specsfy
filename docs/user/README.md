@@ -153,6 +153,7 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina:
 - [Agentes por papel](agents.md): qual agente faz cada tipo de trabalho.
 - [Comentários e revisão](comments.md): comentários nas specs e tarefas de
   revisão.
+- [Bug reports](bugs.md): bugs do repositório e a rodada de bugs da spec.
 - [Versões e linha do tempo](releases.md): changelog, versões e a história
   do projeto.
 - [Informações permanentes do projeto](project-context.md): stack, banco e

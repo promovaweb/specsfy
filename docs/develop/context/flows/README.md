@@ -104,6 +104,19 @@ Se o plano já estava aprovado,
 retomada automaticamente. Handoffs não autorizam instalação, deploy, publicação
 ou ação destrutiva, que continuam exigindo autorização específica.
 
+Bugs entram pelo binário: `specs/bugs/BUG-NNNN-<slug>/` guarda `bug.md`,
+`bug.json` (`specsfy.bug/1`) e os anexos, e `specsfy bugs assign|unassign`
+põe ou tira a linha `RNNN [bug BUG-NNNN]` da seção `Rodada de bugs`. O
+template de spec não traz a seção: o binário a cria no fim e a remove vazia,
+então template e validadores não conhecem texto de seção vazia. A numeração
+`R` é a de `Comentários e revisão`. `parseReviewTasks`
+(`skills/specsfy-05-tasks/scripts/parse_tasks.mjs`) e o `openReviewTasks`
+de `verify_evidence.mjs` leem as duas seções, e uma tarefa `R` aberta de
+qualquer uma reprova o Delivery Gate. `specify` usa o bug como origem dos
+AC, `tasks` planeja correção e regressão, `implement` fecha a tarefa e o bug
+segue o status dela, e `update-spec` muda a definição quando o bug a
+contradiz. Detalhes em `docs/bugs.md` do `specsfy-cli`.
+
 Dentro de `backlog`, cada resposta provoca nova análise do contexto completo.
 O ciclo faz no máximo oito perguntas por área. Cada rodada
 contém exatamente uma pergunta numerada, com três ou mais opções numeradas,

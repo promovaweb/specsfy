@@ -242,9 +242,21 @@ specs antigas), criada pelo binário no primeiro comentário ou sugestão (por
 isso não aparece no template), nascem de um comentário da spec ou de uma
 sugestão do mockup e seguem o estado da origem.
 
+Os bug reports ficam em `specs/bugs/BUG-NNNN-<slug>/` (`bug.md`, `bug.json`
+e `attachments/`). Um bug entra na spec só por
+`specsfy bugs assign <bug> <spec>` (tool `bugs_assign`) e sai só por
+`specsfy bugs unassign <bug>` (tool `bugs_unassign`). O binário cria a seção
+`Rodada de bugs` no fim da spec, com linhas
+`- [ ] RNNN [bug BUG-NNNN] <título> — severidade <nível>`, e a remove quando
+fica vazia; o template não traz a seção. As linhas usam a numeração `R` de
+`Comentários e revisão` e contam como tarefas de revisão: uma tarefa aberta
+reprova o Delivery Gate. O status do bug segue a tarefa e nenhuma skill o
+muda direto. Bug numa spec concluída não reabre a spec.
+
 Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,
-`time.json`, `feedback.json`, `changelog.json`, `schedule.json` ou outro
-JSON de `.specsfy/` à mão: tudo passa pelo CLI ou pelo MCP.
+`time.json`, `feedback.json`, `changelog.json`, `schedule.json`,
+`specs/bugs/*/bug.json` ou outro JSON de `.specsfy/` à mão: tudo passa pelo
+CLI ou pelo MCP.
 
 A linha `Agendamento` do cabeçalho da spec espelha `schedule.json` no
 formato `AAAA-MM-DD HH:MM ±HH:MM · <ação> · <status>`, ou diz

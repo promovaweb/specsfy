@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-09T01:28:12Z",
-  "source_sha256": "8c69026d4103ae2165ef3a9fc6b7dff2ee8165f2ef15d5727a8d47784625905b",
+  "generated_at": "2026-12-09T10:14:05Z",
+  "source_sha256": "2db5c5377476f75dc99e4bde295a1929ce7affa228914ef1a685dd0052de92e0",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -58,6 +58,7 @@
     "docs/user/assets/showcase/night-tests.png",
     "docs/user/assets/showcase/night-time.png",
     "docs/user/backlog.md",
+    "docs/user/bugs.md",
     "docs/user/cli-reference.md",
     "docs/user/cli.md",
     "docs/user/comments.md",
@@ -171,11 +172,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "fba043b961fc8165c80ba6d8d1ff5af14ebdeb62bd96c134b1dbdf8c61775a98"
+      "sha256": "a60e09fbaa70598a4ffbb380c2718dec6bec10e4fdbad3c6cce3aa5b281ee384"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "87140dc28b9495baf2730b15be78372f522a318fba0544ef49d0dab213427ea1"
+      "sha256": "a5a144f80867fa60256bba4a32101f896683486d17d21988f265914dd6794421"
     }
   }
 }

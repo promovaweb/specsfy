@@ -40,7 +40,7 @@ test('validate_spec avisa, sem reprovar, quando a linha foge do formato', t => {
 
 test('schedule.json entra na lista de JSON que nenhuma skill edita à mão', () => {
   const contract = read('skills/Spec.md');
-  assert.match(contract, /changelog\.json`, `schedule\.json` ou outro\s+JSON de\s+`\.specsfy\/` à mão/u);
+  assert.match(contract, /changelog\.json`, `schedule\.json`,\s+`specs\/bugs\/\*\/bug\.json` ou outro\s+JSON de\s+`\.specsfy\/` à mão/u);
   assert.ok(contract.includes('`Sem agendamento`'));
 });
 

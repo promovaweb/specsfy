@@ -104,6 +104,19 @@ exigindo autorização específica.
 9. Quando a fatia guardar ou mudar informações, siga
    [Banco de dados da spec](#banco-de-dados-da-spec) antes de perguntar sobre
    dados.
+10. Quando a origem trouxer bugs (`source.bugs` do painel ou IDs
+    `BUG-NNNN` citados no pedido), siga [Bugs na origem](#bugs-na-origem).
+
+## Bugs na origem
+
+1. Leia cada bug com `specsfy bugs show <bug> --project <raiz>` (tool
+   `bugs_show`), ou direto em `specs/bugs/BUG-NNNN-*/bug.md`, `bug.json` e
+   `attachments/`.
+2. Use o esperado e o obtido de cada bug como base dos AC; os passos para
+   reproduzir guiam o cenário Gherkin.
+3. Com a spec criada, coloque cada bug na rodada:
+   `specsfy bugs assign <bug> <spec>` (tool `bugs_assign`). O binário cria a
+   seção `Rodada de bugs`; não a escreva à mão nem edite `bug.json`.
 
 ## Banco de dados da spec
 

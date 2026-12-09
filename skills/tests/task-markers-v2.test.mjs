@@ -126,8 +126,45 @@ test('verify_evidence --delivery acusa tarefa de revisão aberta', t => {
   const path = put(root, 'specs/review/0001-a/spec.md', text);
   const result = node(script('specsfy-06-implement', 'verify_evidence'), [path, root, '--delivery', '--json']);
   const payload = JSON.parse(result.stdout);
-  assert.ok(payload.errors.some(error => error.includes('tarefas de revisão abertas na seção Comentários e revisão: R001, R002')), payload.errors.join('\n'));
+  assert.ok(payload.errors.some(error => error.includes('tarefas de revisão abertas (Comentários e revisão ou Rodada de bugs): R001, R002')), payload.errors.join('\n'));
   const clean = put(root, 'specs/review/0002-b/spec.md', '| Evidence Contract | 1 |\n' + spec({ second: 'x', third: 'x' }));
   const plain = JSON.parse(node(script('specsfy-06-implement', 'verify_evidence'), [clean, root, '--delivery', '--json']).stdout);
   assert.ok(!plain.errors.some(error => error.includes('revisão')));
+});
+
+/** Seção escrita pelo `specsfy bugs assign` (spec 0062 do binário), depois de `Comentários e revisão`. */
+const bugRound = (mark = ' ') => [
+  '### 16. Rodada de bugs', '',
+  `- [${mark}] R005 [bug BUG-0003] Botão salvar não responde — severidade alta`,
+  '- [x] R006 [bug BUG-0004] Data em UTC (descartado: comportamento esperado)',
+  '',
+].join('\n');
+
+test('parseReviewTasks lê a Rodada de bugs com a numeração de Comentários e revisão', () => {
+  const reviews = parseReviewTasks(spec({ review: reviewSection + '\n' + bugRound('~') }));
+  assert.deepEqual(reviews.slice(4).map(item => [item.id, item.status, item.ref?.type, item.ref?.id, item.dismissed]), [
+    ['R005', 'in_progress', 'bug', 'BUG-0003', null],
+    ['R006', 'done', 'bug', 'BUG-0004', 'comportamento esperado'],
+  ]);
+  const only = parseReviewTasks(spec({ review: bugRound() }));
+  assert.deepEqual(only.map(item => item.id), ['R005', 'R006']);
+  const { others } = parseTasks(spec({ review: bugRound() }));
+  assert.equal(others.length, 0, 'tarefas da rodada não entram em outros checkboxes');
+});
+
+test('tarefa R aberta da Rodada de bugs reprova o Delivery Gate', t => {
+  const root = temporary(t);
+  const open = put(root, 'specs/review/0001-a/spec.md', '| Evidence Contract | 1 |\n' + spec({ second: 'x', third: 'x', review: bugRound() }));
+  const payload = JSON.parse(node(script('specsfy-06-implement', 'verify_evidence'), [open, root, '--delivery', '--json']).stdout);
+  assert.ok(payload.errors.some(error => error.endsWith('Rodada de bugs): R005')), payload.errors.join('\n'));
+  const closed = put(root, 'specs/review/0002-b/spec.md', '| Evidence Contract | 1 |\n' + spec({ second: 'x', third: 'x', review: bugRound('x') }));
+  const clean = JSON.parse(node(script('specsfy-06-implement', 'verify_evidence'), [closed, root, '--delivery', '--json']).stdout);
+  assert.ok(!clean.errors.some(error => error.includes('revisão')), clean.errors.join('\n'));
+
+  const reviewing = spec({ second: 'x', third: 'x', review: bugRound() })
+    .replace('| Status | Implementing |', '| Status | Reviewing |')
+    .replace('| Delivery Gate | Pending |', '| Delivery Gate | Passed |');
+  const rendered = node(script('specsfy-06-implement', 'render_delivery'), [put(root, 'r/spec.md', reviewing), '--format', 'json']);
+  assert.notEqual(rendered.status, 0);
+  assert.match(rendered.stderr + rendered.stdout, /R005/);
 });

@@ -10,8 +10,8 @@
     "specsfy-03-specify": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886219+00:00",
-      "content_sha256": "e5b5e017202e9181469e945b162ccb71a06d104e1c843313f061f92460077050",
-      "updated_at": "2026-12-09T01:27:21.098Z"
+      "content_sha256": "986d7c2b67e416367c4fc7bfd62253908310e8380ffb20d48f97a74aaca2dab2",
+      "updated_at": "2026-12-09T10:11:43.476Z"
     },
     "specsfy-04-validate": {
       "source": "base",
@@ -22,8 +22,8 @@
     "specsfy-05-tasks": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.887557+00:00",
-      "content_sha256": "2b4f12999037cb1310b3b183add031022ea94638cdeba5969aa4d3ff75057805",
-      "updated_at": "2026-12-09T01:27:21.098Z"
+      "content_sha256": "a7f1ade5c9e154a2a96b58072c91d7592a72122f475ec96e39dfcebea9c9caac",
+      "updated_at": "2026-12-09T10:11:43.476Z"
     },
     "specsfy-specialist-laravel": {
       "source": "specialists",
@@ -82,8 +82,8 @@
     "specsfy-update-spec": {
       "source": "base",
       "installed_at": "2026-07-28T22:38:58.466104+00:00",
-      "content_sha256": "2b1f925ebff25a3008c882e0214745325e1d0918ee95b2697f684f15a138f133",
-      "updated_at": "2026-12-09T01:27:21.098Z"
+      "content_sha256": "cf12c57adc8c97ad8ca3071d855abab45781c1c9f697869564679ae87911248b",
+      "updated_at": "2026-12-09T10:11:43.476Z"
     },
     "specsfy-interviewer": {
       "source": "base",
@@ -100,8 +100,8 @@
     "specsfy-06-implement": {
       "source": "base",
       "installed_at": "2026-11-20T15:22:56.149Z",
-      "content_sha256": "f12a79c0d0d270c91cfc989f10acaa9950333ab45081d532417b0306ae607855",
-      "updated_at": "2026-12-09T01:27:21.098Z"
+      "content_sha256": "59f69d68a0acceaee9b6b68bb89fca1150343b75b40919920e0622e8d5c1f1ab",
+      "updated_at": "2026-12-09T10:11:43.476Z"
     },
     "specsfy-specialist-ui-components": {
       "source": "specialists",
@@ -178,7 +178,7 @@
   },
   "framework": {
     "source": "base",
-    "spec_sha256": "88d6e6a4d4958cc3558ce143632445c097e74c6849f867641b321f593a950e71",
+    "spec_sha256": "a65f1ff488b91ab26bcbba1897db8e505f6042862a941db4285691efee184ef6",
     "template_sha256": "733e9b44ac1cce4e7309c08427178a666d5741ba33cd1c51655b0f827b8cfd31",
     "templates_sha256": {
       "Inbox.md": "a3651a304cafc09c074b556f69f98fa539b0617201d55c6ce81a2128c1c0e89b",
