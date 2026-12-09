@@ -208,6 +208,14 @@ Quando `Interface para pessoas` for `Sim`:
 
 - crie tarefas explícitas para as telas, menus e navegação principal,
   formulário e ações descritos na seção 10, além da camada de dados ou API;
+- nas tarefas de tela, cite os itens e os exemplos da tabela `Componentes e
+  exemplos do Designfy` da spec (id do catálogo e caminho, como
+  `data-table` e `registry/react/data-table`) e a skill do Designfy que
+  executa a tarefa (`designfy-components`, `designfy-webapps` ou
+  `designfy-websites`). Item que falta na tabela é buscado com
+  `designfy catalog search <termo>` (tool `catalog_search`) e volta para a
+  spec. O item `VISUAL` confere os estados do item no catálogo e o `Tema do
+  projeto` do `DESIGNSYSTEM.MD`;
 - nas tarefas de tela web, cite o ViewSpec vinculado, os IDs de sua checklist
   e as skills Designfy que executam os itens. Use os critérios de aceite da
   spec para o TDD e planeje revisão visual com capturas em celular e desktop;

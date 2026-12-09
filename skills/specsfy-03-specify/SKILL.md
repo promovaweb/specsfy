@@ -272,6 +272,19 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
   10 as nove partes do template: stack e convenções locais, telas, fluxo de
   informação, menus e navegação principal, formulários e ações, composição,
   blocos React e componentes shadcn/ui/ReUI, estados e acessibilidade.
+- Para cada tela, consulte o Designfy e recomende componentes e exemplos:
+  carregue a skill `designfy-webapps` (ou `designfy-websites` para página
+  pública) e a `designfy-components`, busque no catálogo com
+  `designfy catalog search <termo>` e `designfy catalog show <id>` (tools
+  `catalog_search` e `catalog_show`) e nos exemplos com
+  `designfy components list` (tool `components_list`). Registre a tabela
+  `Componentes e exemplos do Designfy` da seção 10 com tela, item, caminho do
+  exemplo e por que serve, e acrescente os itens novos em `Componentes e
+  exemplos adotados` do `DESIGNSYSTEM.MD`. Comece pelos itens já adotados.
+  Tela que contraria o `DESIGNSYSTEM.MD` registra a exceção com alcance em
+  `Exceções da entrega`, com a confirmação da pessoa. Sem o Designfy
+  instalado, escreva `Designfy ausente` na tabela, siga com o
+  `DESIGNSYSTEM.MD` e avise que a recomendação ficou de fora.
 - Use `INTERFACE.md`, `.specsfy/STACK.md`, manifests, telas e código existente
   como fonte da stack e do sistema atual; registre o que será preservado e
   alterado. Sem esse exame, não proponha biblioteca incompatível nem

@@ -302,6 +302,18 @@ tests/
 - [A lista deve corresponder a `INTERFACE.md`; não usar somente nomes de
   bibliotecas sem informar os componentes selecionados.]
 
+#### Componentes e exemplos do Designfy
+
+| Tela | Item do catálogo | Exemplo no Designfy | Por que serve |
+| --- | --- | --- | --- |
+| [Tela] | [id, como `data-table`] | [caminho, como `registry/react/data-table`, ou “sem exemplo”] | [tarefa da tela que o item resolve] |
+
+- [Consulte o catálogo do Designfy com `designfy catalog search <termo>` e
+  `designfy components list` (tools `catalog_search` e `components_list`).
+  Cada item novo também entra em `Componentes e exemplos adotados` do
+  `DESIGNSYSTEM.MD`. Sem o Designfy instalado, escreva “Designfy ausente” e
+  siga com o `DESIGNSYSTEM.MD`.]
+
 #### Estados e acessibilidade
 
 - [Loading, vazio, erro, sucesso, permissão insuficiente, teclado, foco e tecnologia assistiva.]

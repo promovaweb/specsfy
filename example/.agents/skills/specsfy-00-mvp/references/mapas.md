@@ -28,6 +28,12 @@ ela atende e as variações de dados que o mockup precisa mostrar.
 
 - Toda funcionalidade de desenvolvimento aparece em pelo menos uma tela, ou
   está marcada `sem tela` (rotina, integração, e-mail).
+- Cada tela cita os itens principais do catálogo do Designfy (`data-table`,
+  `form-layout`, `stat-card`), escolhidos com a skill `designfy-webapps` (ou
+  `designfy-websites` para página pública) e `designfy catalog search
+  <termo>` (tool `catalog_search`). As variações seguem os estados desses
+  itens no catálogo (vazia, carregando, erro, sem permissão). Sem o Designfy,
+  as variações seguem os `Estados e mensagens` do `DESIGNSYSTEM.MD`.
 - Telas de entrada, recuperação de senha e convite entram no mapa.
 
 ## Mapa de entidades

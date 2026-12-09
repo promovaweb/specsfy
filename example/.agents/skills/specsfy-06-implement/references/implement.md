@@ -71,7 +71,11 @@ vem depois de `VERIFY` e precisa estar concluído antes de `EVIDENCE`.
   afetados. Inspecione a renderização ou o DOM nos viewports e estados
   relevantes. Confira bordas, espaçamentos, margens, padding e tipografia do
   sistema, além de alinhamento, largura, overflow, foco, zoom e quebra de
-  texto. Registre método, viewport, estados, ajustes e resultado na tarefa.
+  texto. Confira também os papéis do `Tema do projeto` (nenhuma cor, fonte ou
+  raio literal no componente) e os estados e a acessibilidade de cada item do
+  catálogo citado (`designfy catalog show <id>`, tool `catalog_show`), com a
+  skill `designfy-review` quando o Designfy estiver instalado. Registre
+  método, viewport, estados, ajustes e resultado na tarefa.
 - Sem interface: conclua `VISUAL` com `Não aplicável` e um motivo concreto.
 
 ## Gate inicial

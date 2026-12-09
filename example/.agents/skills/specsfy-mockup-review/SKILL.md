@@ -98,6 +98,10 @@ disse; sem a opção, o padrão é `review`.
   silêncio.
 - Mudança que altera regra de negócio passa pela spec antes de passar pela
   tela.
+- Toda tela é revisada com a skill `designfy-review` contra o tema do
+  `DESIGNSYSTEM.MD` e os componentes e exemplos do Designfy citados na spec
+  antes da aprovação; o roteiro está em
+  [references/aprovacao.md](references/aprovacao.md#revisão-contra-o-design-system).
 - Na fase `mockup`, nenhuma tarefa de servidor é criada: sugestão que pede
   servidor fica registrada na spec, na fase de servidor.
 - Não edite `feedback.json`, `spec.json` nem a seção 15 à mão.

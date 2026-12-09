@@ -113,7 +113,9 @@ Ação `Renomear` e o nome antigo igual ao do cache.
 
 Quando uma mudança reabrir a definição de uma tela web, leve o ViewSpec já
 vinculado para a skill `specsfy-03-specify`. Revise a rota, a checklist e os critérios
-afetados e preserve o identificador enquanto a tela for a mesma.
+afetados e preserve o identificador enquanto a tela for a mesma. Mudança que
+mexe em tela também revisa a tabela `Componentes e exemplos do Designfy` da
+seção 10, com `designfy catalog search <termo>` (tool `catalog_search`).
 | capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue a skill `specsfy-02-backlog` ou `specsfy-03-specify` conforme a maturidade do pedido |
 
 Quando opções plausíveis mudarem materialmente o resultado, faça handoff para

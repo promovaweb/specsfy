@@ -85,8 +85,15 @@ para próxima etapa com comentário do ponto onde parou. Na entrega, use
 - `INTERFACE.md`, na raiz, é o mapa canônico do design system: stack de
   interface, tokens, primitives shadcn/ui, composições ReUI, arquivos-fonte,
   componentes reutilizáveis e telas que os consomem.
-- `DESIGNSYSTEM.MD`, na raiz, mantém os defaults macro de interface, padrões
-  comuns de CRUD e dashboard, estados e exceções com alcance.
+- `DESIGNSYSTEM.MD`, na raiz, guarda o `Tema do projeto` (marca, cor,
+  fontes, raio, densidade e modo, preenchido no setup), os `Componentes e
+  exemplos adotados` e as regras de CRUD, dashboard, estados e exceções com
+  alcance. O conhecimento de design vem do
+  [Designfy](https://github.com/promovaweb/designfy): as skills leem as skills
+  `designfy*` e consultam o catálogo e os exemplos pelo binário `designfy`
+  (`catalog search`, `components list`) em vez de copiá-los.
+  `.agents/skills/specsfy-setup/scripts/check_design_system.mjs` confere o
+  arquivo, e o exemplo preenchido fica em `.specsfy/examples/DESIGNSYSTEM.MD`.
 - `.specsfy/PACKAGES.md` mantém o inventário npm e Composer derivado dos
   manifests, lockfiles e metadados locais, com uma finalidade curta por pacote.
 - `.specsfy/USER-PROFILE.md` mantém o nível de conhecimento confirmado, as
@@ -638,7 +645,8 @@ os Atos II–III. Gate posterior não permanece aprovado sobre entrada invalidad
 
 O CLI instala skills em `.agents/skills/`, publica este contrato em
 `.specsfy/Spec.md`, os templates gerenciados em `.specsfy/templates/` e o
-exemplo não normativo em `.specsfy/examples/Spec.md` (e `Bug.md`). A criação
+exemplo não normativo em `.specsfy/examples/Spec.md` (e `Bug.md` e
+`DESIGNSYSTEM.MD`). A criação
 de um artefato resolve seu template nesta ordem:
 
 1. `.specsfy/templates/custom/<Nome>.md`, customização do usuário.

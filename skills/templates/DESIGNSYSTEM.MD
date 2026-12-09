@@ -7,15 +7,83 @@ Ele orienta a composição de todas as telas antes do registro de componentes em
 `INTERFACE.md`. Uma tela nova deve consultar este arquivo, as regras do domínio,
 as permissões e as telas relacionadas.
 
+O conhecimento de design vem do
+[Designfy](https://github.com/promovaweb/designfy): fundamentos, componentes,
+padrões de tela, movimento, responsivo, conteúdo e acessibilidade ficam nas
+skills e no catálogo dele, e este arquivo cita esses itens em vez de repeti-los.
+Aqui ficam só o `Tema do projeto`, os componentes e exemplos adotados e as
+regras do produto. Este arquivo é só texto: não instala tokens, CSS nem
+biblioteca de componentes.
+
+## Sumário
+
+1. [Classificação](#classificação)
+2. [Conhecimento no Designfy](#conhecimento-no-designfy)
+3. [Política de direção](#política-de-direção)
+4. [Tema do projeto](#tema-do-projeto)
+5. [Componentes e exemplos adotados](#componentes-e-exemplos-adotados)
+6. [Linguagem visual SaaS](#linguagem-visual-saas)
+7. [Dashboard canônico](#dashboard-canônico)
+8. [Primitives e blocos comuns](#primitives-e-blocos-comuns)
+9. [Boas práticas de interface](#boas-práticas-de-interface)
+10. [Shell global](#shell-global)
+11. [CRUD canônico](#crud-canônico)
+12. [Estados e mensagens](#estados-e-mensagens)
+13. [Regras de negócio expostas na interface](#regras-de-negócio-expostas-na-interface)
+14. [Cenários canônicos](#cenários-canônicos)
+15. [Tokens e componentes](#tokens-e-componentes)
+16. [Revisão visual obrigatória](#revisão-visual-obrigatória)
+17. [Exceções da entrega](#exceções-da-entrega)
+18. [Histórico](#histórico)
+
 ## Classificação
 
 | Campo | Valor |
 | --- | --- |
 | Escopo | Produto inteiro |
 | Status | Ativo |
-| Versão | 1.0.0 |
+| Versão | 2.0.0 |
+| Base do Specsfy | 2.0.0 |
+| Designfy de referência | 0.3.1 |
 | Atualizado em | A preencher |
 | Responsável | A preencher |
+
+## Conhecimento no Designfy
+
+Para cada assunto, o agente carrega a skill do Designfy e consulta o catálogo
+pelo binário `designfy` (command e tool MCP lado a lado). Sem o binário, lê os
+arquivos das skills instaladas em `.agents/skills/`.
+
+| Assunto | Skill do Designfy | Command | Tool MCP |
+| --- | --- | --- | --- |
+| orquestração e ViewSpec da tela | `designfy`, `designfy-viewspec` | `designfy viewspec guide`, `designfy viewspec validate` | `viewspec_guide`, `viewspec_validate` |
+| cores por papel, tokens, tipografia, raios, claro e escuro | `designfy-design-system` | `designfy palette generate`, `designfy theme check` | `palette_generate`, `theme_check` |
+| componentes, estados e acessibilidade de cada um | `designfy-components` | `designfy catalog search <termo>`, `designfy catalog show <id>` | `catalog_search`, `catalog_show` |
+| exemplos de código dos componentes (React e Astro) | `designfy-components` | `designfy components list`, `designfy components show <nome>` | `components_list`, `components_show` |
+| padrões de tela de aplicação | `designfy-webapps` | `designfy catalog list` | `catalog_list` |
+| padrões de site | `designfy-websites` | `designfy catalog list` | `catalog_list` |
+| movimento | `designfy-motion` | ainda sem command | ainda sem tool |
+| responsivo | `designfy-responsive` | `designfy capture run` | `capture_run` |
+| conteúdo e microcopy | `designfy-content` | ainda sem command | ainda sem tool |
+| acessibilidade | `designfy-accessibility` | ainda sem command | ainda sem tool |
+| revisão da tela pronta | `designfy-review` | `designfy capture run` | `capture_run` |
+
+- Instale o Designfy no projeto com
+  `npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode`.
+  Sem ele, as skills do Specsfy seguem com este arquivo e avisam o que ficou
+  sem consulta: recomendação de componentes, exemplos de código e revisão pela
+  skill `designfy-review`.
+- `Base do Specsfy` diz qual versão do template este arquivo segue. Quando o
+  template gerenciado em `.specsfy/templates/DESIGNSYSTEM.MD` trouxer uma base
+  mais nova, a skill `specsfy-setup` reconcilia: acrescenta as seções que
+  faltam e preserva o `Tema do projeto`, os `Componentes e exemplos adotados`,
+  as `Exceções da entrega` e o `Histórico`.
+- O tema concreto (arquivo de tokens, CSS, componentes instalados) mora no
+  código e no `INTERFACE.md`. Este arquivo registra o tema escolhido; o código
+  o materializa.
+- O ViewSpec de cada tela (`viewspec/<id>-<slug>/VIEWSPEC.md`) detalha a tela
+  com as skills do Designfy e não pode contrariar este documento sem uma linha
+  em `Exceções da entrega`.
 
 ## Política de direção
 
@@ -29,25 +97,82 @@ as permissões e as telas relacionadas.
   o estado do dado ou o caminho de recuperação.
 - `INTERFACE.md` registra componentes, blocos, telas e composição local. Ele não
   duplica as escolhas macro deste arquivo.
+- Só o `Tema do projeto` muda entre projetos. Um pedido para mudar um padrão de
+  componente ou de tela vira exceção com alcance, não edição da base.
 
-## Revisão visual obrigatória
+## Tema do projeto
 
-A revisão visual acontece durante o desenvolvimento de toda interface, mesmo
-sem pedido da pessoa. Em cada tarefa, compare a tela renderizada ou
-inspecionada com este sistema e com `INTERFACE.md`.
+A skill `specsfy-setup` preenche este bloco no setup, a partir de perguntas
+curtas em linguagem cotidiana. Cada linha guarda o valor e de onde ele veio
+(resposta da pessoa, marca existente, código ou default do Designfy). Nenhuma
+linha fica com `A preencher` depois do setup; o que a pessoa não souber
+responder recebe o default da tabela de cores do Designfy e a origem
+`default`.
 
-- Conferir bordas, espaçamentos, margens e padding entre shell, regiões,
-  componentes, campos, ações e estados.
-- Conferir tipografia: família, peso, tamanho, altura de linha, espaçamento de
-  letras, hierarquia e quebra de texto.
-- Conferir alinhamento, largura, overflow, foco, zoom, conteúdo curto e
-  conteúdo longo nos viewports suportados.
-- Registrar método, viewport, estados, ajustes e resultado no item `VISUAL` da
-  tarefa. Para uma tarefa sem superfície visual, registrar `Não aplicável` e o
-  motivo concreto.
+| Campo | Valor | Origem |
+| --- | --- | --- |
+| Marca | A preencher | A preencher |
+| Tipo de produto | A preencher | A preencher |
+| Clima | A preencher | A preencher |
+| Cor base | A preencher | A preencher |
+| Harmonia | A preencher | A preencher |
+| Primária no claro | A preencher | A preencher |
+| Primária no escuro | A preencher | A preencher |
+| Neutros | A preencher | A preencher |
+| Estados | A preencher | A preencher |
+| Fonte de títulos | A preencher | A preencher |
+| Fonte de texto | A preencher | A preencher |
+| Fonte mono | A preencher | A preencher |
+| Raio base | A preencher | A preencher |
+| Densidade | A preencher | A preencher |
+| Modo | A preencher | A preencher |
+| Arquivo de tokens | A preencher | A preencher |
 
-Essa conferência é parte da entrega e não depende de a pessoa solicitar uma
-revisão visual.
+Como cada campo é preenchido:
+
+| Campo | Pergunta à pessoa | Valores aceitos |
+| --- | --- | --- |
+| Marca | Qual é o nome que aparece no sistema? | nome curto |
+| Tipo de produto | Para que tipo de negócio é o sistema? | uma linha da tabela de cores base do Designfy (`assets/paletas.md` da skill `designfy-design-system`) ou descrição livre |
+| Clima | Como você quer que o sistema pareça para quem usa? | duas ou três palavras (confiável, acolhedor, técnico) |
+| Cor base | A marca já tem uma cor? Se tiver, qual é o código ou um exemplo? | hex ou `oklch()`; sem marca, a cor base do tipo de produto |
+| Harmonia | Escolhida pelo agente pela roda de cores | `monochromatic`, `analogous`, `complementary`, `split-complementary`, `triadic`, `tetradic` |
+| Primária no claro e no escuro | Derivadas pela roda de cores | `oklch()` com contraste medido nos dois modos |
+| Neutros | Derivados da cor base | croma entre 0.004 e 0.02, com o matiz da base |
+| Estados | Derivados | sucesso, aviso, erro e informação, com par de texto |
+| Fonte de títulos e de texto | O texto deve parecer mais sério, mais amigável ou mais técnico? | um par da tabela de pares tipográficos do Designfy |
+| Fonte mono | Derivada | JetBrains Mono ou a mono do sistema |
+| Raio base | Os cantos devem ser mais retos, médios ou arredondados? | `0.25rem`, `0.625rem` (padrão) ou `1rem` |
+| Densidade | O sistema é usado de vez em quando, toda semana ou o dia inteiro? | arejada, média ou compacta |
+| Modo | Prefere o sistema claro, escuro, os dois ou seguir o aparelho da pessoa? | `claro`, `escuro`, `claro e escuro`, `segue o sistema` |
+| Arquivo de tokens | Lido do projeto | caminho do CSS do tema ou `A criar na primeira tarefa de interface` |
+
+Com o binário do Designfy, derive as cores com `designfy palette generate`
+(tool `palette_generate`) e confira o contraste com `designfy theme check`
+(tool `theme_check`). A skill `designfy-design-system` explica os papéis de cor
+e os pares tipográficos.
+
+## Componentes e exemplos adotados
+
+Cada linha registra um item do catálogo do Designfy que o produto usa, com o
+exemplo de código que serve de ponto de partida e o motivo. As skills
+`specsfy-03-specify` e `specsfy-05-tasks` acrescentam linhas quando uma tela
+pede um item novo; a spec cita o mesmo id. Estados, acessibilidade e variações
+de cada item ficam no catálogo (`designfy catalog show <id>`, tool
+`catalog_show`) e não são copiados aqui.
+
+| Item do catálogo | Exemplo no Designfy | Onde o produto usa | Motivo |
+| --- | --- | --- | --- |
+| `page-header` | `registry/react/page-header` | cabeçalho de todas as telas | `PageHeader` único do CRUD |
+| `data-table` | `registry/react/data-table` | listas com filtro | `DataGrid` em largura total |
+| `description-list` | `registry/react/description-list` | detalhes | `DetailLists` |
+| `form-layout` | `registry/react/form-layout` | criar e editar | seções em duas colunas |
+| `confirm-dialog` | sem exemplo no registro; primitive `alert-dialog` do shadcn/ui | ações destrutivas | confirmação com a consequência |
+| `empty-state` | `registry/react/empty-state` | listas e painéis vazios | próximo passo visível |
+| `stat-card` | `registry/react/stat-card` | painéis | indicador `KPI` |
+
+Troque a coluna `Exemplo no Designfy` quando a stack não for React (por
+exemplo, `registry/astro/...`) e apague as linhas que o produto não usa.
 
 ## Linguagem visual SaaS
 
@@ -82,6 +207,15 @@ coleção de cartões sem contexto.
 - Em telas pequenas, empilhe as informações na ordem da tarefa e evite
   overflow horizontal sem necessidade. A responsividade preserva leitura,
   controles e ações nos breakpoints suportados.
+
+```text
+┌ PageHeader: Resumo da semana · 01 a 07/12 · [Exportar] ───────┐
+│ [KPI Consultas 128 +12%] [KPI Faltas 6 −2] [KPI Ocupação 81%] │
+│ ┌ chart-card: ocupação por dia ─────────────────────────────┐ │
+│ └───────────────────────────────────────────────────────────┘ │
+│ DataGrid: consultas da semana (filtro, ordenação, paginação)  │
+└───────────────────────────────────────────────────────────────┘
+```
 
 ## Primitives e blocos comuns
 
@@ -227,6 +361,8 @@ revisão do registro previsível.
 | Sucesso | Resultado concreto, próximo passo e retorno ao contexto anterior. |
 | Parcial | Dados disponíveis, parte ausente e forma de atualizar. |
 | Não salvo | Alterações pendentes, saída protegida e opção clara de continuar ou descartar. |
+| Desabilitado | Controle visível com o motivo ao lado ou na dica; nunca some sem explicação. |
+| Foco | Anel `ring` visível em todo controle alcançado pelo teclado. |
 
 ## Regras de negócio expostas na interface
 
@@ -310,6 +446,16 @@ Então vê o estado de erro com causa compreensível
 E encontra uma ação para tentar novamente
 ```
 
+### Ação destrutiva
+
+```gherkin
+Dado que a pessoa pode apagar um registro
+Quando escolhe apagar
+Então vê a confirmação com o registro alvo e a consequência
+E o foco começa na opção de voltar
+E o registro só é apagado depois da confirmação
+```
+
 ## Tokens e componentes
 
 Tokens de cor, tipografia, espaçamento, raio, foco e movimento devem ser
@@ -318,6 +464,34 @@ composições de catálogo devem ser registrados em `INTERFACE.md` com origem,
 props, eventos, estados e consumidores reais. A revisão visual precisa
 confirmar bordas, espaçamentos, margens, padding e tipografia contra esses
 tokens antes do item `EVIDENCE` da tarefa.
+
+- Os valores dos tokens saem do `Tema do projeto`; o arquivo de tokens indicado
+  ali é o único lugar com cor, fonte e raio literais.
+- Componente que precisa de uma cor nova pede um papel novo no tema, com par
+  medido, e registra a mudança no `Histórico`.
+
+## Revisão visual obrigatória
+
+A revisão visual acontece durante o desenvolvimento de toda interface, mesmo
+sem pedido da pessoa. Em cada tarefa, compare a tela renderizada ou
+inspecionada com este sistema e com `INTERFACE.md`.
+
+- Conferir bordas, espaçamentos, margens e padding entre shell, regiões,
+  componentes, campos, ações e estados.
+- Conferir tipografia: família, peso, tamanho, altura de linha, espaçamento de
+  letras, hierarquia e quebra de texto.
+- Conferir alinhamento, largura, overflow, foco, zoom, conteúdo curto e
+  conteúdo longo nos viewports suportados.
+- Conferir que só papéis do tema aparecem nos componentes e que cada item
+  citado na tarefa segue os estados e a acessibilidade do catálogo do Designfy
+  (`designfy catalog show <id>`, tool `catalog_show`). Com o Designfy
+  instalado, revisar a tela com a skill `designfy-review`.
+- Registrar método, viewport, estados, ajustes e resultado no item `VISUAL` da
+  tarefa. Para uma tarefa sem superfície visual, registrar `Não aplicável` e o
+  motivo concreto.
+
+Essa conferência é parte da entrega e não depende de a pessoa solicitar uma
+revisão visual.
 
 ## Exceções da entrega
 
@@ -330,5 +504,6 @@ tokens antes do item `EVIDENCE` da tarefa.
 | Versão | Data | Alteração | Alcance |
 | --- | --- | --- | --- |
 | 1.0.0 | A preencher | Criação dos defaults de SaaS e dos cenários CRUD | Produto |
+| 2.0.0 | A preencher | Tema do projeto, componentes e exemplos adotados e consulta ao Designfy 0.3.1 | Produto |
 
 <!-- markdownlint-enable MD013 -->

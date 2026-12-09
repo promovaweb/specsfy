@@ -202,6 +202,11 @@ Delivery Gate.
   e com RED registrado na spec.
 - Não crie `tasks.md`, `plan.md`, `research.md` ou `data-model.md`; a spec é a
   fonte única.
+- Toda tarefa de tela parte do exemplo do Designfy citado na tarefa
+  (`designfy components show <nome>`, tool `components_show`), usa o `Tema do
+  projeto` do `DESIGNSYSTEM.MD` e é implementada com a skill do Designfy
+  citada. Antes de `EVIDENCE`, revise a tela com a skill `designfy-review`.
+  Sem o Designfy instalado, siga o `DESIGNSYSTEM.MD` e avise na entrega.
 - Para uma tarefa de tela com ViewSpec, carregue a skill `designfy` e execute os
   itens vinculados com as especialistas do ViewSpec durante GREEN e REFACTOR.
   Antes de fechar a entrega visual, rode as capturas de celular e desktop,

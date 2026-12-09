@@ -4,7 +4,7 @@
     "specsfy-00-mvp": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "c691bd8b6290283617c4341b4def9aa079b7181f16f8a5a1dd7f80bf99e269ab"
+      "computedHash": "f81d218f1780f3fe1a6cc673c5b7032bf133ad4bd76d38c68da6799429660555"
     },
     "specsfy-01-inbox": {
       "source": "../skills",
@@ -19,7 +19,7 @@
     "specsfy-03-specify": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4355b478ee84a38444fa0b75f84932361501a386207f2ee6d482e7f29dab6906"
+      "computedHash": "2b06ad408195580343ae39e1e84c74c8fcf3a8e1c408c6b09b8f9a96268a7a89"
     },
     "specsfy-04-validate": {
       "source": "../skills",
@@ -29,12 +29,12 @@
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4e1ac4ab0f73e4024e41266f3be64a9c535ecccc9f15ce97897d8e0bf67a9a50"
+      "computedHash": "d2026940a56c64c229d9bd3e4ffb43f10d55dfe1ed95a517a961c87f095d3484"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "97bca8a30692c6b91a49bc220d80049721e120ebc143b4b73242441a1acb7ef2"
+      "computedHash": "4a1bd8c6a84a9276fdc43a4be3bb68c3ea230efe319c3cc7519682dba5e5b373"
     },
     "specsfy-bug-fix": {
       "source": "../skills",
@@ -69,12 +69,12 @@
     "specsfy-mockup-review": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "a0e0ea06693db0ce837763fc8c105a0385fdbc506fbb5006902afcb9da26d18f"
+      "computedHash": "9138b1a1318c47850ebb19c68ed264be893c19cb3f262b099bbebf5ca19f8274"
     },
     "specsfy-setup": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "a6918e96242973a6aac210dee72a961ca2f0b94656511c313b1b8980e66f1d6f"
+      "computedHash": "010440490d53565080eedfb46c9c5876acce9255e0a27293a010d749d27b5ce8"
     },
     "specsfy-specialist-application-security": {
       "source": "../specialists",
@@ -154,7 +154,7 @@
     "specsfy-update-spec": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "91e8ac5968fc98dc943a2ececa42757449153eec021d3d84e471e9c3d9677ef3"
+      "computedHash": "5e2b58e9f47c6f551c2a2af210a4a0b4a555a728c267789c1596047ae54c77f1"
     }
   }
 }

@@ -20,6 +20,7 @@ escolha da pessoa.
 | datas e valores | fuso da conta, moeda em centavos | evita diferença de arredondamento |
 | interface | responsiva do celular ao Full HD, temas claro e escuro, navegação por teclado | o mockup é revisado em seis resoluções |
 | componentes | shadcn como base, ReUI e Kokonut UI para blocos prontos, todos com story | padrão da stack do Specsfy |
+| visual | componentes e exemplos do Designfy, com o tema do projeto do `DESIGNSYSTEM.MD` preenchido no setup | o mockup nasce com a mesma cara do sistema final |
 | auditoria | quem criou e quem alterou cada registro, com data | ajuda no suporte |
 
 ## Quando o modelo é SaaS

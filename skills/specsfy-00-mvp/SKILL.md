@@ -60,6 +60,13 @@ mapa de entidades, a numeração das funcionalidades e a importação.
    título curto em negrito depois do número
    (`MVP-003 **Cadastro de clientes**: a recepção cadastra...`); ele dá o
    nome da spec importada. Proponha o título quando a pessoa não der um.
+   Antes do mapa de telas, leia o `DESIGNSYSTEM.MD`: o `Tema do projeto`
+   precisa estar preenchido pelo setup (`check_design_system.mjs` em
+   `PASS`); sem isso, volte à skill `specsfy-setup`. Para cada tela, use a
+   skill `designfy-webapps` e o catálogo do Designfy
+   (`designfy catalog search <termo>`, tool `catalog_search`) para indicar os
+   componentes principais; o mockup das fases seguintes nasce com o tema e
+   esses componentes.
 5. Importe: `specsfy milestones import-mvp --project <raiz>` (tool
    `milestones_import_mvp`). Esse command importa o MVP e já conclui a etapa
    de MVP em `.specsfy/project.json`. Confira na saída os vínculos `mvp_links`:

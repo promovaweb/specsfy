@@ -123,7 +123,7 @@ para reconstruir a documentação técnica do sistema existente.
 | [`specsfy-06-implement`](specsfy-06-implement/SKILL.md) | no modo `tests`, usar o BDD da spec para criar TDD e provar RED/GREEN; no modo `implement`, executar tarefas prontas e evidenciar | não executa Gherkin, não inventa comportamento e não trabalha sem RED |
 | [`specsfy-update-spec`](specsfy-update-spec/SKILL.md) | incorporar pedido tardio e reabrir somente os atos afetados | não cria nova spec nem implementa |
 | [`specsfy-milestones`](specsfy-milestones/SKILL.md) | importar o MVP como `M01`, entrevistar a evolução pós-MVP e sincronizar a projeção de milestones | não planeja tarefas ou código, não altera o núcleo sem confirmação e não inventa condição de saída |
-| [`specsfy-setup`](specsfy-setup/SKILL.md) | no modo `setup`, detectar o stack, criar contexto ausente, preparar `DESIGNSYSTEM.MD`, manter o perfil de interação e reconciliar blocos de agentes; no modo `stack`, manter `.specsfy/STACK.md` a partir de evidência executável; no modo `rules`, ajudar a registrar regras confirmadas em `.specsfy/RULES.md`; no modo `database`, manter `.specsfy/DATABASE.md` após toda mudança persistente; no modo `data-discovery`, conversar sobre informações que o produto precisa guardar | não sobrescreve arquivos de contexto existentes, não inventa nem copia toda dependência, não decide regras pela pessoa, não copia dados ou segredos e não escolhe tecnologia ou implementação |
+| [`specsfy-setup`](specsfy-setup/SKILL.md) | no modo `setup`, detectar o stack, criar contexto ausente, preparar `DESIGNSYSTEM.MD` e preencher seu `Tema do projeto`, manter o perfil de interação e reconciliar blocos de agentes; no modo `stack`, manter `.specsfy/STACK.md` a partir de evidência executável; no modo `rules`, ajudar a registrar regras confirmadas em `.specsfy/RULES.md`; no modo `database`, manter `.specsfy/DATABASE.md` após toda mudança persistente; no modo `data-discovery`, conversar sobre informações que o produto precisa guardar | não sobrescreve arquivos de contexto existentes, não inventa nem copia toda dependência, não decide regras pela pessoa, não copia dados ou segredos e não escolhe tecnologia ou implementação |
 | [`specsfy-documentator`](specsfy-documentator/SKILL.md) | reconstruir `docs/` e o inventário `.specsfy/PACKAGES.md` | não inventa decisões, relações, finalidades ou referências |
 <!-- markdownlint-enable MD013 -->
 
@@ -243,8 +243,11 @@ specsfy-{base-<responsabilidade>|setup|documentator|aux-<responsabilidade>}/
 - Uma regra normativa possui uma única fonte. Outros arquivos apontam para ela.
 - O CLI publica os templates e o exemplo sob `.specsfy/`. Somente uma spec
   criada a partir do template se torna normativa para uma feature.
-- `DESIGNSYSTEM.MD` orienta regras macro de interface no projeto consumidor;
-  `INTERFACE.md` mantém o registro local de componentes e telas.
+- `DESIGNSYSTEM.MD` guarda o tema do projeto, os componentes e exemplos
+  adotados e as regras do produto; o conhecimento de design vem das skills e
+  do catálogo do Designfy, que as skills consultam. O exemplo preenchido fica
+  em `examples/DESIGNSYSTEM.MD`. `INTERFACE.md` mantém o registro local de
+  componentes e telas.
 
 ## Disponibilizar as skills
 

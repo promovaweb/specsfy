@@ -108,7 +108,7 @@ em paralelo; as etapas dependem do resultado da anterior.
    A saída orienta a leitura; não substitui as fontes.
 8. **Conversar sobre lacunas.** Siga as seções `Perfil de conhecimento e
    memória de respostas` e `Roteiro adaptativo do setup`. Em seguida, siga
-   a seção `Fluxo e agentes do projeto`.
+   as seções `Tema do design system` e `Fluxo e agentes do projeto`.
 9. **Instalar especialistas e diagnosticar stack.** Siga a seção `Stack e
    especialistas instalados pelo setup` e, em Laravel em PHP, registre as
    ausências conforme `Diagnóstico de stack para Laravel`.
@@ -194,6 +194,7 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
   os blocos reservados estão atualizados sem duplicação.
 - Os especialistas sugeridos para a stack e aceitos pela pessoa foram
   instalados, ou a falha ou dispensa foi registrada.
+- `check_design_system.mjs` retornou `PASS`, sem `RECONCILE` pendente.
 - Na execução completa, `docs/` e `.specsfy/PACKAGES.md` foram reconstruídos
   pela skill `specsfy-documentator`.
 - Repetir o setup com as mesmas entradas não altera nada.
@@ -210,8 +211,9 @@ detecta GitHub Spec Kit, o mesmo comando lê a constituição e todos os arquivo
 regulares em `specs/` e atualiza o bloco gerenciado de `.specsfy/SPECKIT.md`.
 
 - `PROJECT.md`, `INTERFACE.md` e `DESIGNSYSTEM.MD` ficam na raiz. O
-  `DESIGNSYSTEM.MD` nasce com defaults de interface comuns e só é criado
-  quando ainda não existe.
+  `DESIGNSYSTEM.MD` nasce do template, cita as skills e o catálogo do
+  Designfy, e só é criado quando ainda não existe. O bloco `Tema do projeto` é preenchido pela
+  conversa da seção `Tema do design system`.
 - `STACK.md`, `RULES.md`, `DATABASE.md`, `PACKAGES.md`, `USER-PROFILE.md` e a
   projeção opcional `SPECKIT.md` ficam em `.specsfy/`.
 - Esses documentos são contexto derivado do projeto, não spec, gate nem
@@ -283,6 +285,63 @@ mostrar experiência diferente em uma área, adapte só aquela área. Depois de
 cada resposta, registre área, assunto, resposta, fonte, data e alcance no
 perfil, retire o assunto do mapa de lacunas e só então escolha a próxima
 pergunta, dentro do limite de oito perguntas por área.
+
+## Tema do design system
+
+O Designfy é o conhecimento de design; o Specsfy conduz o processo. O
+`DESIGNSYSTEM.MD` guarda só o tema do projeto, os componentes e exemplos
+adotados e as regras do produto, e cita as skills e o catálogo do Designfy em
+vez de repeti-los.
+
+0. **Designfy no projeto.** Confira se as skills `designfy*` estão em
+   `.agents/skills/` (ou `.claude/skills/`) e se o binário responde
+   (`designfy doctor`, tool `doctor` do MCP `designfy`). Sem as skills,
+   explique para que servem (recomendar componentes e exemplos, derivar o
+   tema, revisar telas), peça autorização e só então rode
+   `npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode`.
+   Sem o aceite, siga com o `DESIGNSYSTEM.MD` e registre em
+   `.specsfy/USER-PROFILE.md` que o Designfy ficou de fora e o que as skills
+   deixam de fazer.
+1. **Conferir.** Rode o validador (o binário ainda não tem command para ele):
+
+   ```bash
+   node .agents/skills/specsfy-setup/scripts/check_design_system.mjs --project <raiz>
+   ```
+
+   `PASS` sem `RECONCILE` encerra esta seção.
+2. **Ler antes de perguntar.** Procure cor, fonte, raio e modo no arquivo de
+   tokens (`components.json`, CSS com `:root` e `.dark`, `tailwind.config.*`),
+   no logo e no `INTERFACE.md`. Valor encontrado no código entra com a origem
+   `código` e não vira pergunta.
+3. **Perguntar o que falta**, pelo `Contrato de perguntas numeradas`, em
+   linguagem cotidiana e sem jargão: nada de `oklch`, harmonia, token ou
+   densidade na pergunta. As perguntas de cada campo estão na tabela `Como
+   cada campo é preenchido` do próprio `DESIGNSYSTEM.MD`. Na cor, ofereça três
+   caminhos da tabela de cores base do Designfy para o tipo de produto, com a
+   recomendada primeiro, e aceite a cor da marca em hex. No máximo oito
+   perguntas; o que ficar sem resposta recebe o default do Designfy com a
+   origem `default`.
+4. **Derivar.** Harmonia, primária nos dois modos, neutros, estados e mono
+   saem da cor base pela roda de cores do Designfy, com a skill
+   `designfy-design-system`: `designfy palette generate` (tool
+   `palette_generate`) e `designfy theme check` (tool `theme_check`). Sem o
+   Designfy, escolha valores próximos da cor base e registre `contraste a
+   medir` na origem.
+5. **Gravar** só as linhas do bloco `Tema do projeto`, com valor e origem, e
+   a data em `Classificação`. Nada fora do bloco muda nesta etapa.
+6. **Reconciliar.** Com `RECONCILE` (base anterior à do template gerenciado
+   ou seção do template ausente), acrescente ao arquivo do projeto as seções
+   que faltam, na ordem do template, mostre à pessoa o que mudou e, com o
+   aceite dela, atualize as seções do framework. `Tema do projeto`,
+   `Componentes e exemplos adotados`, `Exceções da entrega` e `Histórico`
+   nunca são substituídos; acrescente uma linha ao `Histórico` e atualize
+   `Base do Specsfy`. Quando o Designfy mudar de versão, confira com
+   `designfy catalog show <id>` (tool `catalog_show`) se os itens adotados
+   ainda existem, troque os caminhos que mudaram e atualize `Designfy de
+   referência`.
+7. **Fechar** com o validador em `PASS`.
+
+O exemplo preenchido fica em `.specsfy/examples/DESIGNSYSTEM.MD`.
 
 ## Roteiro adaptativo do setup
 

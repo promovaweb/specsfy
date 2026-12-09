@@ -95,12 +95,67 @@ motivo concreto.
 - `INTERFACE.md` registra origem, estados, acessibilidade e consumidores de cada
   primitive ou bloco reaproveitado.
 
+## Relação com o Designfy
+
+O [Designfy](https://github.com/promovaweb/designfy) é o conhecimento de
+design; o Specsfy é o processo. O template `skills/templates/DESIGNSYSTEM.MD`
+não copia o Designfy: ele guarda o `Tema do projeto`, os `Componentes e
+exemplos adotados` e as regras de produto da v1, e a seção `Conhecimento no
+Designfy` aponta, por assunto, a skill e o command ou tool que o agente usa.
+
+| Etapa do Specsfy | O que lê no Designfy | Command | Tool MCP |
+| --- | --- | --- | --- |
+| `specsfy-setup` | presença das skills `designfy*`; `designfy-design-system` para o tema | `designfy doctor`, `designfy palette generate`, `designfy theme check` | `doctor`, `palette_generate`, `theme_check` |
+| `specsfy-00-mvp` | `designfy-webapps` e o catálogo, para os componentes de cada tela do mapa | `designfy catalog search` | `catalog_search` |
+| `specsfy-03-specify` e `specsfy-update-spec` | `designfy-webapps`, `designfy-websites`, `designfy-components`, catálogo e exemplos | `designfy catalog search\|show`, `designfy components list` | `catalog_search`, `catalog_show`, `components_list` |
+| `specsfy-05-tasks` | os itens que a spec recomendou e a skill que executa cada tarefa | `designfy catalog search` | `catalog_search` |
+| `specsfy-06-implement` | o exemplo citado e `designfy-review` | `designfy components show`, `designfy capture run` | `components_show`, `capture_run` |
+| `specsfy-mockup-review` | `designfy-review`, `designfy-responsive`, `designfy-accessibility` | `designfy catalog show`, `designfy capture run` | `catalog_show`, `capture_run` |
+
+Na spec, a tabela `Componentes e exemplos do Designfy` da seção 10 registra,
+por tela, o id do catálogo, o caminho do exemplo (`registry/react/<item>` ou
+`registry/astro/<item>`) e por que serve. Ela é opcional para o
+`validate_spec.mjs`; os itens novos sobem para `Componentes e exemplos
+adotados` do `DESIGNSYSTEM.MD`.
+
+Sem o Designfy no projeto, as skills seguem com o `DESIGNSYSTEM.MD`, escrevem
+`Designfy ausente` na tabela da spec e avisam o que ficou sem consulta.
+
+### Atualizar quando o Designfy mudar
+
+1. Leia o `CHANGELOG.md` do Designfy desde a versão em `Designfy de
+   referência` e procure skills renomeadas, commands e tools novos ou
+   removidos e itens do catálogo ou do registro que mudaram de nome.
+2. Atualize a tabela `Conhecimento no Designfy` do template, a tabela acima e
+   os commands citados nas skills (`grep -rn "designfy " skills/`).
+3. Confira os itens de `Componentes e exemplos adotados` do template e do
+   exemplo com `designfy catalog show <id>` e `ls registry/react/<item>`.
+4. Suba `Base do Specsfy` e `Designfy de referência` em `Classificação` e
+   acrescente uma linha ao `Histórico` do template. Campo novo no tema entra
+   também em `THEME_FIELDS` de
+   `skills/specsfy-setup/scripts/check_design_system.mjs` e no exemplo.
+5. Regenere o exemplo `skills/examples/DESIGNSYSTEM.MD` com o tema da Clínica
+   Bem Viver e rode `npm run example:sync`.
+6. Rode `npm test`: os contratos ficam em
+   `tests/interface-design-system.test.mjs` e
+   `skills/tests/design-system-contract.test.mjs`.
+
+No consumidor, o validador acusa `RECONCILE` quando a base do projeto é
+anterior à do template gerenciado, e a skill `specsfy-setup` acrescenta as
+seções novas preservando tema, componentes adotados, exceções e histórico.
+
+O exemplo `.specsfy/examples/DESIGNSYSTEM.MD` é espelhado no `example/` por
+`scripts/sync-example.mjs`. O instalador do binário (`promovaweb/specsfy-cli`)
+publica os exemplos pela mesma lista; enquanto ele não publicar esse arquivo,
+o exemplo existe só no repositório do framework e no `example/`.
+
 ## Owners
 
 | Fonte | Owner | Conteúdo |
 | --- | --- | --- |
-| `skills/templates/DESIGNSYSTEM.MD` | framework | defaults comuns de interface, CRUD, dashboards e cenários canônicos |
-| `specsfy-setup` | framework | criação do arquivo na raiz quando ausente e preservação do conteúdo local |
+| `skills/templates/DESIGNSYSTEM.MD` | framework | tema do projeto, componentes e exemplos adotados, consulta ao Designfy, CRUD, dashboards e cenários canônicos |
+| `skills/examples/DESIGNSYSTEM.MD` | framework | exemplo preenchido para a Clínica Bem Viver |
+| `specsfy-setup` | framework | criação do arquivo na raiz quando ausente, conferência do Designfy, preenchimento do `Tema do projeto`, validador e reconciliação da base |
 | `DESIGNSYSTEM.MD` | projeto consumidor | linguagem, exceções e regras macro locais |
 | `INTERFACE.md` | projeto consumidor | componentes, blocos, telas e consumidores |
 | `spec.md` | projeto consumidor | comportamento e aceite da entrega |
