@@ -1,5 +1,7 @@
 # {{BUG_ID}} — {{TITLE}}
 
+Tags: {{TAGS}}
+
 ## Descrição
 
 {{DESCRIPTION}}

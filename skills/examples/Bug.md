@@ -1,5 +1,7 @@
 # BUG-0001 — Agenda do dia quebra quando um horário está vago
 
+Tags: agenda, recepção
+
 ## Descrição
 
 A tela Agenda do dia fica em branco e mostra "Algo deu errado" quando o dia

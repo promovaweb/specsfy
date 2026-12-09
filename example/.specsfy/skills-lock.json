@@ -178,8 +178,8 @@
     "specsfy-bug-report": {
       "source": "base",
       "installed_at": "2026-12-09T10:34:41.408Z",
-      "content_sha256": "b1a3b6c9531150d925aa6bf2cffe3e6b5e8803befabd02238a15da787687573f",
-      "updated_at": "2026-12-09T10:45:30.995Z"
+      "content_sha256": "ff423e39cf34b8cff771143f926653fdff5149ef3eb47859e4f1552117c8559c",
+      "updated_at": "2026-12-09T11:08:40.643Z"
     },
     "specsfy-bug-fix": {
       "source": "base",
@@ -204,10 +204,10 @@
       "UserProfile.md": "fcc1c75b90328cd81b1be930147d4c9b4c5f7c83594836557dae2b19f076ab5a",
       "Interface.md": "8cc306a3e40c91a156b3f71f517a186a46e81772535474c842ebfa3488b309f9",
       "DESIGNSYSTEM.MD": "1bc65bdcc0317f682bcd051ef5b73278eb89439f54d7efb43c70a9e82a1885b2",
-      "Bug.md": "d4e2684abaf896e94f7f018037af151f2573295e29dca4af2c53a2478082a02b"
+      "Bug.md": "baf6467951c9da98f89ccfc3e61dac24b3ceaa1de252efc240b8b3a40044d95a"
     },
     "example_sha256": "4c15a3a75f32f586e9ece84592c87655f9128748cd222e2ca2d545120f015f70",
-    "bug_example_sha256": "b6de6c2e92d849ea003c4aad9a4e44c65ee7b7a90a81482609b2dc8b01abea9b",
+    "bug_example_sha256": "f9cb21647a92a04b9d5d87913c63be1164a7d88d3ca7d16ebef903cd73947975",
     "agents_sha256": "43919000ed326b14a26cec0319fe85c21203fe93e60c53bc258fcca84ebec29b",
     "claude_sha256": "ddd02f4166dbe49fce5e0444bd0ab9fac8dabbf47fd9d38c1539a56efc8bec28"
   }

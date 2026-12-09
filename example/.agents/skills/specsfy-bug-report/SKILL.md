@@ -1,6 +1,6 @@
 ---
 name: specsfy-bug-report
-description: Registra e trata bug reports em três modos. Modo reportar, transforma o relato da pessoa, um log ou um print num bug.md no padrão do projeto, pede só o que falta em linguagem cotidiana e anexa as evidências pelo binário. Modo triar, reproduz quando possível, confere duplicidade, define severidade, rótulos, hipótese de causa e área suspeita e leva o bug a triaged, duplicate ou wontfix com motivo. Modo encaminhar, sugere a spec aberta mais adequada e coloca o bug na rodada de bugs dela quando a pessoa confirma, ou indica o Especificar quando nenhuma spec serve. Use quando a pessoa contar um defeito, colar um erro, mandar um print, pedir para reportar, triar ou priorizar bugs, ou perguntar em que spec um bug deve entrar. Não use para corrigir o bug (use specsfy-bug-fix) nem para mudar comportamento definido de uma spec (use specsfy-update-spec).
+description: Registra e trata bug reports em três modos. Modo reportar, transforma o relato da pessoa, um log ou um print num bug.md no padrão do projeto, pede só o que falta em linguagem cotidiana e anexa as evidências pelo binário. Modo triar, reproduz quando possível, confere duplicidade, define severidade, tags, hipótese de causa e área suspeita e leva o bug a triaged, duplicate ou wontfix com motivo. Modo encaminhar, sugere a spec aberta mais adequada e coloca o bug na rodada de bugs dela quando a pessoa confirma, ou indica o Especificar quando nenhuma spec serve. Use quando a pessoa contar um defeito, colar um erro, mandar um print, pedir para reportar, triar ou priorizar bugs, ou perguntar em que spec um bug deve entrar. Não use para corrigir o bug (use specsfy-bug-fix) nem para mudar comportamento definido de uma spec (use specsfy-update-spec).
 ---
 
 # Bug reports: reportar, triar e encaminhar
@@ -87,8 +87,13 @@ o `bug.md` à mão só nelas ou para ajustar uma redação, e rode
      --frequency "Sempre: <detalhe>" --impact "<quem e o quanto>" \
      --browser "<navegador>" --os "<sistema>" --version "<versão>" \
      --evidence "<o que cada anexo mostra>" --fix-criterion "<...>" \
-     --attach <print.png> --attach <erro.log> --label <área>
+     --attach <print.png> --attach <erro.log> --tags "<área>, <tela>"
    ```
+
+   As tags ficam na linha `Tags: agenda, fuso`, logo abaixo do H1 do
+   `bug.md`, separadas por vírgula. Essa linha é a fonte: uma edição à mão
+   vale, e o binário a relê a cada leitura. Bug sem tags não tem a linha.
+   Use `--tag <tag>` repetido ou `--tags "a, b"` (campo `tags` na tool).
 
    Pelo MCP, use `bugs_new` com os mesmos campos (`attachments` com caminho
    ou com `name` e `content`). Um log colado na conversa vira anexo por
@@ -107,17 +112,17 @@ Leia [references/triagem.md](references/triagem.md). Em resumo:
 2. Reproduza quando o projeto permitir: siga os passos, rode o teste ou o
    comando citado. Registre o resultado como comentário. Sem como
    reproduzir, diga isso no comentário e siga com a leitura do código.
-3. Confira duplicidade com `bugs list --query` e pelos rótulos. Duplicado
+3. Confira duplicidade com `bugs list --query` e `bugs list --tag <tag>`. Duplicado
    fecha com `specsfy bugs close <bug> --as duplicate --duplicate-of <original>`
    (tool `bugs_close`).
 4. Defina a severidade pela tabela de [references/padrao.md](references/padrao.md)
-   e os rótulos da área.
+   e as tags da área.
 5. Escreva a hipótese de causa e a área suspeita a partir do código lido,
    com caminhos de arquivo, e revise o critério de correção.
 6. Grave tudo e leve a `triaged`:
 
    ```bash
-   specsfy bugs update <bug> --severity <nível> --label <área> \
+   specsfy bugs update <bug> --severity <nível> --tags "<área>, <tela>" \
      --cause "<hipótese>" --area "<arquivos>" --status triaged \
      --note "<resumo da triagem>"
    ```
@@ -132,7 +137,7 @@ Leia [references/triagem.md](references/triagem.md). Em resumo:
 1. Liste as specs abertas com `specsfy specs list` (tool `specs_list`) e
    leia a milestone atual em `specs/milestones/` quando o projeto tiver
    milestones. Nunca proponha spec em `completed/`.
-2. Sugira a spec da mesma área do bug (a área suspeita e os rótulos) e da
+2. Sugira a spec da mesma área do bug (a área suspeita e as tags) e da
    milestone atual. Mostre o motivo da sugestão e pergunte.
 3. Com a confirmação, rode `specsfy bugs assign <bug> <spec>` (tool
    `bugs_assign`). O binário cria a tarefa `RNNN` na seção `Rodada de bugs`
@@ -148,10 +153,10 @@ Leia [references/triagem.md](references/triagem.md). Em resumo:
 
 | Ação | Command | Tool MCP |
 | --- | --- | --- |
-| procurar bugs | `specsfy bugs list [--query <texto>] [--status <s>] [--label <r>]` | `bugs_list` |
+| procurar bugs | `specsfy bugs list [--query <texto>] [--status <s>] [--tag <tag>]` | `bugs_list` |
 | ler um bug | `specsfy bugs show <bug>` | `bugs_show` |
 | reportar | `specsfy bugs new --title <texto> ...` | `bugs_new` |
-| mudar texto, severidade, rótulos, status | `specsfy bugs update <bug> ...` | `bugs_update` |
+| mudar texto, severidade, tags, status | `specsfy bugs update <bug> ...` | `bugs_update` |
 | anexar print ou log | `specsfy bugs attach <bug> --file <caminho>` ou `--name <n> --content <texto>` | `bugs_attach` |
 | comentar | `specsfy bugs comment <bug> --text <texto>` | `bugs_comment` |
 | conferir o `bug.md` | `specsfy bugs lint <bug> [--stage triage]` | `bugs_lint` |

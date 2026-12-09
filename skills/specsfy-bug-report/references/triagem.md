@@ -14,7 +14,7 @@ duplicado ou ficar sem correção. Ela não corrige nada.
    Sem como reproduzir (dado de produção, aparelho que falta), comente o
    motivo e siga pela leitura do código.
 3. **Duplicidade.** `specsfy bugs list --query "<termos do título>"` e
-   `--label <área>`. Mesmo defeito com outras palavras é duplicado:
+   `--tag <área>`. Mesmo defeito com outras palavras é duplicado:
    `specsfy bugs close <bug> --as duplicate --duplicate-of <original>`, com
    um comentário no original citando o novo relato.
 4. **Severidade.** Use a tabela de [padrao.md](padrao.md). O impacto e a
@@ -24,7 +24,7 @@ duplicado ou ficar sem correção. Ela não corrige nada.
    a leitura não sustenta fica como "Desconhecida: <o que já foi olhado>".
 6. **Critério de correção.** Confira se uma condição concreta e testável
    descreve o conserto. Reescreva quando estiver vago.
-7. **Gravar.** Um único `specsfy bugs update` com `--severity`, `--label`,
+7. **Gravar.** Um único `specsfy bugs update` com `--severity`, `--tags`,
    `--cause`, `--area`, `--fix-criterion` (se mudou), `--status triaged` e
    `--note`.
 8. **Conferir.** `specsfy bugs lint <bug> --stage triage` passa.

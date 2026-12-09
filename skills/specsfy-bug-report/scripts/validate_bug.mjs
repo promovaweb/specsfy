@@ -8,7 +8,9 @@
  * `<bug>` aceita o número (`3`), o id (`BUG-0003`), o nome da pasta, o caminho
  * da pasta ou o caminho do `bug.md`. Sem `--project`, a raiz é o diretório
  * atual. O estágio `report` (padrão) cobra as seções de quem reporta; o
- * estágio `triage` cobra também `Hipótese de causa` e `Área suspeita`.
+ * estágio `triage` cobra também `Hipótese de causa` e `Área suspeita`. A
+ * linha opcional `Tags: a, b`, logo abaixo do H1, é conferida em todo estágio:
+ * uma só, sem tag vazia nem repetida; bug sem tags não tem a linha.
  *
  * Saída: 0 quando o bug segue o padrão, 1 quando há erro, 2 para uso
  * inválido. O script só lê: não grava nada.
@@ -31,10 +33,18 @@ const ATTACHMENT_EXTENSIONS = /\.(png|jpe?g|gif|webp|log|txt|json)$/iu;
 /** Files of the bug folder itself, never attachments. */
 const OWN_FILES = new Set(["bug.json", "bug.md"]);
 
-/** Divide o Markdown em título (H1) e seções (H2), na ordem. */
+/** Linha de tags do `bug.md`, logo abaixo do H1: `Tags: agenda, fuso`. */
+const TAGS_LINE = /^tags:\s*(.*?)\s*$/iu;
+
+/**
+ * Divide o Markdown em título (H1), linhas de tags (antes da primeira seção)
+ * e seções (H2), na ordem. Cada linha de tags guarda o valor e se veio antes
+ * do H1.
+ */
 export function parseBug(text) {
   let title = null;
   const sections = new Map();
+  const tags = [];
   let current = null;
   let fence = false;
   for (const line of text.split(/\r?\n/u)) {
@@ -44,11 +54,36 @@ export function parseBug(text) {
       if (h1 && title === null) { title = h1[1]; current = null; continue; }
       const h2 = /^##\s+(.+?)\s*$/u.exec(line);
       if (h2) { current = h2[1].trim(); sections.set(current, []); continue; }
+      const tagLine = current === null ? TAGS_LINE.exec(line) : null;
+      if (tagLine) { tags.push({ value: tagLine[1], beforeTitle: title === null }); continue; }
     }
     if (current) sections.get(current).push(line);
   }
   const body = new Map([...sections].map(([name, lines]) => [name, lines.join("\n").trim()]));
-  return { title, sections: body };
+  return { title, tags, sections: body };
+}
+
+/**
+ * Confere a linha `Tags:`: no máximo uma, logo abaixo do H1, com tags
+ * separadas por vírgula, sem tag vazia nem repetida (sem diferenciar
+ * maiúsculas). Bug sem tags não tem a linha.
+ */
+export function checkTags(tags) {
+  const errors = [];
+  if (tags.length > 1) errors.push("a linha `Tags:` aparece mais de uma vez: junte as tags numa só linha");
+  for (const line of tags) {
+    if (line.beforeTitle) errors.push("a linha `Tags:` fica logo abaixo do H1, não antes dele");
+    if (!line.value.trim()) { errors.push("a linha `Tags:` está vazia: bug sem tags não tem a linha"); continue; }
+    const items = line.value.split(",").map((item) => item.trim());
+    if (items.some((item) => !item)) errors.push("tag vazia na linha `Tags:`: separe as tags com uma vírgula só");
+    const seen = new Set();
+    for (const item of items.filter(Boolean)) {
+      const key = item.toLocaleLowerCase("pt-BR");
+      if (seen.has(key)) errors.push(`tag repetida na linha \`Tags:\`: ${item}`);
+      seen.add(key);
+    }
+  }
+  return errors;
 }
 
 function filled(value) {
@@ -64,10 +99,11 @@ function sectionOf(sections, name) {
 export function checkBug(text, { stage = "report", attachments = null } = {}) {
   const errors = [];
   const warnings = [];
-  const { title, sections } = parseBug(text);
+  const { title, tags, sections } = parseBug(text);
   const heading = title ? /^(BUG-\d{4,})\s+[—-]\s+(.+)$/u.exec(title) : null;
   if (!heading) errors.push("o H1 precisa ser `# BUG-NNNN — <título>`");
   else if (heading[2].length > 80) warnings.push(`título com ${heading[2].length} caracteres: prefira até 80, curto e observável`);
+  errors.push(...checkTags(tags));
   const required = stage === "triage" ? [...REPORT_SECTIONS, ...TRIAGE_SECTIONS] : REPORT_SECTIONS;
   for (const name of required) {
     const value = sectionOf(sections, name);

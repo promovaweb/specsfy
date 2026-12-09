@@ -15,6 +15,17 @@ estão.
 - Ruim: `Erro na agenda`, `Não funciona`, `Corrigir o null do HorarioLinha`
   (a causa vai na hipótese, não no título).
 
+## Tags
+
+- Ficam numa linha logo abaixo do H1, separada dele por uma linha em
+  branco: `Tags: agenda, recepção`. No painel aparecem como pills.
+- Separadas por vírgula. O binário apara os espaços e tira tag vazia e
+  tag repetida (sem diferenciar maiúsculas); a grafia da primeira fica.
+- A linha é a fonte: editar à mão vale. O `bug.json` guarda o espelho em
+  `tags`. Bug sem tags não tem a linha; `Tags:` vazia reprova no lint.
+- Nomeie a área ou a tela (`agenda`, `login`, `painel`), não o status nem a
+  severidade, que já têm campo próprio.
+
 ## Seções
 
 | Seção | O que vai nela |

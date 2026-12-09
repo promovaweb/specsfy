@@ -33,6 +33,7 @@ preenchido fica em `.specsfy/examples/Bug.md`.
 | Seção | O que escrever |
 | --- | --- |
 | Título | O que você vê, onde e em que condição, em até 80 caracteres. Ex.: "Agenda do dia quebra quando um horário está vago". |
+| Tags | Linha logo abaixo do título, com as tags separadas por vírgula: `Tags: agenda, recepção`. Bug sem tags não tem a linha. |
 | Descrição | Duas ou três frases sobre o defeito. |
 | Passos para reproduzir | Lista numerada, um gesto por passo, com os dados usados. |
 | Esperado | O que deveria acontecer. |
@@ -55,13 +56,31 @@ Você não precisa preencher tudo sozinho: conte o problema para o agente, com
 o print ou o log, e a skill `specsfy-bug-report` escreve o bug, pergunta só
 o que falta e anexa as evidências.
 
+## Tags
+
+As tags agrupam os bugs por área ou tela. No `bug.md` elas ficam numa
+linha logo abaixo do título, separadas por vírgula:
+
+```markdown
+# BUG-0001 — Agenda do dia quebra quando um horário está vago
+
+Tags: agenda, recepção
+```
+
+Essa linha é a fonte: se você editar à mão, o binário relê na próxima
+leitura. Ele apara os espaços e tira tag vazia e tag repetida, sem
+diferenciar maiúsculas. No terminal, use `--tag agenda` (repetível) ou
+`--tags "agenda, recepção"`; `specsfy bugs list --tag agenda` filtra. No
+painel, as tags aparecem como pills: digite e aperte Enter ou vírgula para
+criar, clique no × para tirar e clique numa pill da lista para filtrar.
+
 ## Reportar e consultar
 
 | Ação | Command | Tool MCP |
 | --- | --- | --- |
 | reportar | `specsfy bugs new --title "Botão salvar não responde" --frequency Sempre` | `bugs_new` |
 | conferir o padrão | `specsfy bugs lint 1` | `bugs_lint` |
-| listar | `specsfy bugs list --status open` | `bugs_list` |
+| listar | `specsfy bugs list --status open --tag agenda` | `bugs_list` |
 | ver um bug | `specsfy bugs show 1` | `bugs_show` |
 | anexar print ou log | `specsfy bugs attach 1 --file tela.png` | `bugs_attach` |
 | encerrar | `specsfy bugs close 1 --as wontfix --reason "<motivo>"` | `bugs_close` |

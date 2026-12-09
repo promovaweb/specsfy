@@ -97,3 +97,27 @@ test('skills de bug ficam no inventário, no catálogo do verify_repo e no contr
   const spec = read('skills/Spec.md');
   for (const term of ['template `Bug.md`', '`specsfy-bug-report`', '`specsfy-bug-fix`', '`bugs_lint`', '.specsfy/examples/Bug.md']) assert.ok(spec.includes(term), term);
 });
+
+test('a linha Tags: fica logo abaixo do H1 no template e no exemplo e o validador confere o formato', () => {
+  const template = read('skills/templates/Bug.md');
+  assert.match(template, /^# \{\{BUG_ID\}\} — \{\{TITLE\}\}\n\nTags: \{\{TAGS\}\}\n\n## Descrição/u);
+  const example = read('skills/examples/Bug.md');
+  assert.deepEqual(parseBug(example).tags, [{ value: 'agenda, recepção', beforeTitle: false }]);
+  assert.equal(checkBug(example).status, 'passed');
+  assert.equal(checkBug(example.replace('Tags: agenda, recepção\n\n', '')).status, 'passed', 'bug sem tags não tem a linha');
+  assert.ok(checkBug(example.replace('Tags: agenda, recepção', 'Tags:')).errors.some(e => e.includes('está vazia')));
+  assert.ok(checkBug(example.replace('Tags: agenda, recepção', 'Tags: agenda, , recepção')).errors.some(e => e.includes('tag vazia')));
+  assert.ok(checkBug(example.replace('Tags: agenda, recepção', 'Tags: agenda, Agenda')).errors.some(e => e.includes('tag repetida')));
+  assert.ok(checkBug(example.replace('Tags: agenda, recepção', 'Tags: agenda\nTags: fuso')).errors.some(e => e.includes('mais de uma vez')));
+  assert.ok(checkBug(`Tags: agenda\n\n${example.replace('Tags: agenda, recepção\n\n', '')}`).errors.some(e => e.includes('logo abaixo do H1')));
+  assert.equal(checkBug(example.replace('## Descrição\n\n', '## Descrição\n\nTags: texto da descrição, não é a linha\n\n')).status, 'passed', 'Tags: dentro de uma seção é texto');
+});
+
+test('skills de bug falam em tags, não em rótulos', () => {
+  for (const file of ['skills/specsfy-bug-report/SKILL.md', 'skills/specsfy-bug-report/references/triagem.md', 'skills/specsfy-bug-report/references/padrao.md', 'skills/specsfy-bug-fix/SKILL.md']) {
+    const text = read(file);
+    assert.ok(!/rótulo|--label\b/iu.test(text), `${file} ainda fala em rótulos`);
+  }
+  const report = read('skills/specsfy-bug-report/SKILL.md');
+  for (const term of ['--tags', 'Tags:', 'bugs list', '--tag']) assert.ok(report.includes(term), term);
+});
