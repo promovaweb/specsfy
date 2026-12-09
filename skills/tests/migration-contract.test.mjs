@@ -13,6 +13,10 @@ for (const [description, expected, present] of [
   ['[CODE] [US-001] Criar tabela de clientes em app/Models/Cliente.php', 'sem uma tarefa [MIGRATION]', true],
   ['[CODE] [US-001] Consultar clientes no banco em app/Queries/ListarClientes.php', 'sem uma tarefa [MIGRATION]', false],
   ['[CODE] [MIGRATION] [US-001] Criar tabela em app/Models/Cliente.php', 'diretório de migrations', true],
+  // Contrato CRUD: "coluna ID" e "tabela" da tela não são mudança de banco (lote AA do ensaio v2).
+  ['[CODE] [US-001] Criar o ClientsTable com DataGrid em largura total, coluna ID e linha como link na tabela da tela em resources/js/components/clients-table.tsx', 'sem uma tarefa [MIGRATION]', false],
+  ['[CODE] [US-001] Criar a página com PageHeader e DataGrid (coluna ID) usando o model Cliente em resources/js/pages/clients/index.tsx', 'sem uma tarefa [MIGRATION]', false],
+  ['[CODE] [US-001] Criar a tabela clientes e o DataGrid com coluna ID em database/schema.sql e resources/js/components/clients-table.tsx', 'sem uma tarefa [MIGRATION]', true],
 ]) {
   test('planejamento: ' + description, t => {
     const root = temporary(t);

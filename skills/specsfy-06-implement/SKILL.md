@@ -178,6 +178,13 @@ fim da entrega, depois da transição para `review`, a skill chama a
 `classic` quando `.specsfy/changelog.json` existir. Nunca edite `spec.json`
 nem outro JSON de `.specsfy/` à mão.
 
+A sessão pode ter sido aberta pelo agendador (`.specsfy/schedule.json`); o
+binário fecha a entrada quando o run termina. Não edite a linha
+`Agendamento` da spec. Para mudar a data ou cancelar, use `specsfy schedule
+update <id>` (tool `schedule_update`) ou `specsfy schedule cancel <id>` (tool
+`schedule_cancel`); para um novo agendamento, `specsfy schedule add <spec>`
+(tool `schedule_add`).
+
 ## Limites
 
 - Não execute Gherkin nem arquivos `.feature` e não invente comportamento.

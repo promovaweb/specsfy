@@ -18,7 +18,13 @@ const SCHEMA_CHANGE_TASK = pair(UNAMBIGUOUS_SCHEMA_TARGETS);
 const AMBIGUOUS_SCHEMA_CHANGE = pair(AMBIGUOUS_SCHEMA_TARGETS);
 /** Restringe alvos ambíguos (como "coluna" em tabela de UI) a tarefas que citam contexto de banco. */
 const SCHEMA_CONTEXT = new RegExp(`${word("migrations?|models?|schemas?|tabelas?")}|(?:^|[\\s\`"'(])database/`, "iu");
-const isSchemaChangeTask = (raw) => SCHEMA_CHANGE_TASK.test(raw) || (AMBIGUOUS_SCHEMA_CHANGE.test(raw) && SCHEMA_CONTEXT.test(raw));
+/** Reconhece tarefa de interface: termos do Contrato CRUD ou arquivo de componente e tela. */
+const INTERFACE_CONTEXT = new RegExp(`${word("DataGrid|PageHeader|DetailLists|coluna\\s+ID")}|\\.(?:tsx|jsx|vue|svelte|astro)\\b|\\.blade\\.php\\b|(?:^|[\\s\`"'(/])(?:components|pages|views)/`, "iu");
+/** Marcadores que confirmam persistência mesmo numa tarefa de interface. */
+const PERSISTENCE_CONTEXT = new RegExp(`${word("migrations?|schemas?|campo\\s+persistente|model\\s+persistente|chave\\s+estrangeira|foreign\\s+key|constraint|índice|indice|relação\\s+persistente")}|(?:^|[\\s\`"'(])database/`, "iu");
+/** Na tarefa de interface, "tabela" e "coluna" descrevem a tela; só contam como banco com marcador explícito de persistência. */
+const isSchemaChangeTask = (raw) => (SCHEMA_CHANGE_TASK.test(raw) || (AMBIGUOUS_SCHEMA_CHANGE.test(raw) && SCHEMA_CONTEXT.test(raw)))
+  && (!INTERFACE_CONTEXT.test(raw) || PERSISTENCE_CONTEXT.test(raw));
 /** Aceita os diretórios versionados usados pelos frameworks cobertos. */
 const MIGRATION_PATH = /(?:^|[\s`])(?:database\/migrations|migrations|prisma\/migrations|supabase\/migrations)\/[\w./-]+/i;
 const args = process.argv.slice(2);

@@ -147,6 +147,9 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina:
 - [Agentes no painel com o Herdr](herdr.md): os terminais do Herdr no painel,
   as perguntas dos agentes e o botão Implementar da spec.
 - [Folha de ponto](timesheet.md): o tempo de cada tarefa, etapa e agente.
+- [Agendamento de specs](scheduling.md): data e hora para o Specsfy rodar
+  uma etapa da spec sozinho, o serviço e o que acontece com a máquina
+  desligada.
 - [Agentes por papel](agents.md): qual agente faz cada tipo de trabalho.
 - [Comentários e revisão](comments.md): comentários nas specs e tarefas de
   revisão.

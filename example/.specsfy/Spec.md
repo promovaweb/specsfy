@@ -243,8 +243,15 @@ isso não aparece no template), nascem de um comentário da spec ou de uma
 sugestão do mockup e seguem o estado da origem.
 
 Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,
-`time.json`, `feedback.json`, `changelog.json` ou outro JSON de
-`.specsfy/` à mão: tudo passa pelo CLI ou pelo MCP. Quando o binário não
+`time.json`, `feedback.json`, `changelog.json`, `schedule.json` ou outro
+JSON de `.specsfy/` à mão: tudo passa pelo CLI ou pelo MCP.
+
+A linha `Agendamento` do cabeçalho da spec espelha `schedule.json` no
+formato `AAAA-MM-DD HH:MM ±HH:MM · <ação> · <status>`, ou diz
+`Sem agendamento`. Spec sem a linha segue válida. Nenhuma skill edita essa
+linha: agendar, mudar e cancelar passam por `specsfy schedule add`,
+`update` e `cancel` (tools `schedule_add`, `schedule_update` e
+`schedule_cancel`). Quando o binário não
 estiver instalado, os passos acima ficam de fora e a skill avisa isso na
 entrega.
 

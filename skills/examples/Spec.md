@@ -10,6 +10,7 @@
 | Plan Gate | Pending |
 | Delivery Gate | Pending |
 | Evidence Contract | 1 |
+| Agendamento | Sem agendamento |
 | Atualizada em | 2026-07-25 |
 
 > Exemplo não normativo. Ele demonstra a arquitetura do documento e serve como

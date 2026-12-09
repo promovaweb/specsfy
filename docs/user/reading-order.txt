@@ -28,6 +28,7 @@ docs/user/migration-v2.md
 docs/user/panel.md
 docs/user/herdr.md
 docs/user/timesheet.md
+docs/user/scheduling.md
 docs/user/agents.md
 docs/user/comments.md
 docs/user/releases.md

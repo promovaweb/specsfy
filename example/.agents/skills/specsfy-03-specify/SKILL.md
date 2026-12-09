@@ -187,6 +187,11 @@ Aplique a seção Especialistas ao preparar e escrever cada parte da spec.
 
 - Preserve o cabeçalho como uma tabela Markdown de duas colunas, `Campo` e
   `Valor`; não converta seus metadados em linhas `**Campo**: valor`.
+- Não edite a linha `Agendamento`: ela espelha `.specsfy/schedule.json` e é
+  escrita só pelo binário. Para agendar, mudar ou cancelar uma ação da spec,
+  use `specsfy schedule add <spec> --action <ação> --at <data>` (tool
+  `schedule_add`), `specsfy schedule update <id>` (tool `schedule_update`) ou
+  `specsfy schedule cancel <id>` (tool `schedule_cancel`).
 - Na tabela, declare `ID` como `SPEC-NNNN` e `Slug` como `<NNNN>-<slug>`, com
   o slug igual ao diretório pai.
 - Preserve exatamente os três atos e as 18 seções do template resolvido:

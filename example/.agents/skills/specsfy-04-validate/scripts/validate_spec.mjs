@@ -384,6 +384,18 @@ function databaseBlockErrors(body, { cache = null, root = null, spec = null, all
   return errors;
 }
 
+/**
+ * Confere a linha opcional `Agendamento`, escrita pelo binário a partir de
+ * `.specsfy/schedule.json`. Spec sem a linha é válida; formato fora do
+ * contrato gera aviso, porque `specsfy schedule sync` lê edições à mão.
+ */
+const SCHEDULE_ROW = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?: [+-]\d{2}:\d{2})? · (?:Especificar|Validar|Planejar tarefas|Implementar|Tirar dúvidas)(?: · (?:Agendado|Rodando|Concluído|Falhou|Perdido|Cancelado))?$/u;
+function scheduleWarnings(body) {
+  const value = field(body, "Agendamento");
+  if (!value || value === "Sem agendamento" || SCHEDULE_ROW.test(value)) return [];
+  return ["Agendamento fora do formato `AAAA-MM-DD HH:MM ±HH:MM · <ação> · <status>`; agende, mude ou cancele com `specsfy schedule add|update|cancel` (tools `schedule_add|schedule_update|schedule_cancel`)."];
+}
+
 if (!input || !existsSync(input)) {
   console.error(`ERRO: Arquivo não encontrado: ${input ?? ""}`);
   process.exitCode = 1;
@@ -412,6 +424,7 @@ if (!input || !existsSync(input)) {
   if (status === "Complete" && tasks.some(task => !task.complete)) errors.push("Status Complete não permite tarefas abertas na seção 14.");
   if ((/(?<![\p{L}\p{N}_])(?:TODO|TBD|FIXME)(?![\p{L}\p{N}_])/u.test(body) || /\[NEEDS CLARIFICATION/i.test(body)) && !(status === "Draft" && draft)) errors.push("Marcadores não resolvidos.");
   errors.push(...interfaceErrors(body, status, tasks));
+  warnings.push(...scheduleWarnings(body));
   const root = projectRoot(path);
   errors.push(...databaseBlockErrors(body, { cache: readDatabaseCache(root), root, spec: slug?.match(/^\d{4}/u)?.[0] ?? null, allowPending: status === "Draft" && draft, warnings }));
   const result = { path, format: field(body, "Formato"), slug, status, gates, counts: Object.fromEntries(Object.entries(ids).map(([key, value]) => [key, value.length])), errors, warnings };

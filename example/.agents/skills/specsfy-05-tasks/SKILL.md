@@ -122,6 +122,11 @@ Use `.specsfy/templates/custom/Tasks.md` como contrato quando existir e
 especialista ou modo novo, atualize pontualmente a linha `Especialistas` do
 cabeçalho e a subseção `#### Especialistas` da seção 8. Preserve o restante do
 plano técnico e aplique as atualizações de status e gates descritas abaixo.
+A linha `Agendamento` do cabeçalho é escrita só pelo binário: para agendar a
+implementação, mudar a data ou cancelar, use `specsfy schedule add <spec>
+--action implement --at <data>` (tool `schedule_add`), `specsfy schedule
+update <id>` (tool `schedule_update`) ou `specsfy schedule cancel <id>`
+(tool `schedule_cancel`).
 
 ### Reabrir o plano antes de editar
 

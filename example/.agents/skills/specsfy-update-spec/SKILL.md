@@ -77,6 +77,13 @@ fechá-lo, altere o `spec.md` pelas regras desta skill e feche com
 Abra e feche a tarefa `R` com `specsfy tasks status`, conforme o `Registro
 de trabalho` de `.specsfy/Spec.md`. Não edite `spec.json` à mão.
 
+Pedido para agendar, remarcar ou cancelar uma ação da spec não muda o
+`spec.md`: use `specsfy schedule add <spec> --action <ação> --at <data>`
+(tool `schedule_add`), `specsfy schedule update <id>` (tool
+`schedule_update`) ou `specsfy schedule cancel <id>` (tool
+`schedule_cancel`). A linha `Agendamento` do cabeçalho é escrita só pelo
+binário.
+
 ## Classificar antes de escrever
 
 Leia [a matriz de classificação](references/change-classification.md) quando o

@@ -19,22 +19,22 @@
     "specsfy-03-specify": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "3bd0ad3819f39305b75cbb6332c1b41dd3539d49e89b60e7de033a0fec278998"
+      "computedHash": "3f7167ff8eba8154d8846ed3f46fde1d58fb3023a06cbbd8aa37407ba4ed6163"
     },
     "specsfy-04-validate": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "aca5912992bbb09dd992a896ee925132ff665602d5ededa72e6308158cd82892"
+      "computedHash": "43a83b5bcb224dcdd1fc6321c96241a107cd9727b8a17724180822afd67dd840"
     },
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "9a5e1eb78bdd1128f488900fd311fbc6b65b34d2e8c40103aa848e8fd36b6f75"
+      "computedHash": "1c7a1eed67367ba3877ec8fba3fc21d5fbd16304d00075495098a8c688b90642"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "859497593ddea753c0c5c24b68b1d50651c5049d718caa9e95b0a17eba0424e4"
+      "computedHash": "de76896929348bb5f53933a80b6411e9a8325c043fa83a91e852cec5d0e9b7d6"
     },
     "specsfy-changelog": {
       "source": "../skills",
@@ -144,7 +144,7 @@
     "specsfy-update-spec": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "55248fd8558b60d051397a6682dff0dd39f8ebcd76736ca37ddbe6c3d1c5cb80"
+      "computedHash": "208c560f8464e9b7526f0e4834a0d3613aeec2dbba7c13f1c27e6a37f497d6c1"
     }
   }
 }

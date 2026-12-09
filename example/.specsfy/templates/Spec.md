@@ -17,6 +17,7 @@
 | Delivery Gate | Pending |
 | Evidence Contract | 1 |
 | Interface para pessoas | A definir |
+| Agendamento | Sem agendamento |
 | Atualizada em | {{CURRENT_DATE}} |
 
 ## Ato I — Definir
