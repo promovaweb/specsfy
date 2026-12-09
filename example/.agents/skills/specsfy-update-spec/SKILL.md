@@ -80,7 +80,8 @@ de trabalho` de `.specsfy/Spec.md`. Não edite `spec.json` à mão.
 Quando um bug da `Rodada de bugs` mostrar que o comportamento definido
 estava errado ou incompleto, leia-o com `specsfy bugs show <bug>` (tool
 `bugs_show`), incorpore a mudança à fonte normativa e reabra só os atos
-afetados. Bug numa spec concluída não reabre a spec: a pessoa escolhe outra
+afetados; depois a skill `specsfy-bug-fix` retoma a correção. Bug numa spec
+concluída não reabre a spec: a pessoa escolhe outra
 spec aberta, com `specsfy bugs assign <bug> <spec>` (tool `bugs_assign`), ou
 cria uma nova pelo Especificar.
 

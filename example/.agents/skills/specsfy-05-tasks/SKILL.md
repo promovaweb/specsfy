@@ -193,7 +193,11 @@ revisão. Leia o bug com `specsfy bugs show <bug>` (tool `bugs_show`) e
 planeje:
 
 - as tarefas `T` que corrigem o bug, com `Refs: BUG-NNNN` junto dos `AC`;
-- um teste de regressão `[TEST] [TDD]` derivado dos passos para reproduzir.
+- um teste de regressão `[TEST] [TDD]` derivado dos passos para reproduzir
+  e do critério de correção do `bug.md`.
+
+A execução da tarefa `R` é da skill `specsfy-bug-fix`, chamada pela
+`specsfy-06-implement`.
 
 Nunca edite a linha `R`: ela entra e sai por `specsfy bugs assign|unassign`
 (tools `bugs_assign`, `bugs_unassign`).

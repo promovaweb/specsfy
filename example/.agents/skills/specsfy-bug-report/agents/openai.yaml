@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Bug reports"
+  short_description: "Reporta, tria e encaminha bugs no padrão do projeto"
+  default_prompt: "Use $specsfy-bug-report para tratar bug reports: no modo reportar, escrever o bug.md no padrão do projeto a partir do relato, do log ou do print e anexar as evidências pelo binário; no modo triar, reproduzir, conferir duplicidade e definir severidade, hipótese de causa e área suspeita; no modo encaminhar, sugerir a spec aberta mais adequada e colocar o bug na rodada de bugs dela com a confirmação da pessoa."

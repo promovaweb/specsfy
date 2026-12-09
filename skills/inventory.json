@@ -14,7 +14,9 @@
     "specsfy-interviewer": "base",
     "specsfy-milestones": "base",
     "specsfy-mockup-review": "base",
-    "specsfy-changelog": "base"
+    "specsfy-changelog": "base",
+    "specsfy-bug-report": "base",
+    "specsfy-bug-fix": "base"
   },
   "renamed": {
     "specsfy-base-idea": "specsfy-01-inbox",

@@ -250,7 +250,7 @@ node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . \
   de arquivos; o digest cobre comandos, limites e os arquivos da política.
 - `--self-test` executa canários em diretório temporário e não produz binding
   probatório.
-- O contrato do catálogo exige as doze skills base, `specsfy-setup` e
+- O contrato do catálogo exige as catorze skills base, `specsfy-setup` e
   `specsfy-documentator`, e recusa pastas com os nomes anteriores
   `specsfy-aux-*`. Ele também valida cada
   `specsfy-specialist-*` instalada, sem impor um total máximo de especialistas.

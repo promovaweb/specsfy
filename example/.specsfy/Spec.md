@@ -253,6 +253,14 @@ fica vazia; o template não traz a seção. As linhas usam a numeração `R` de
 reprova o Delivery Gate. O status do bug segue a tarefa e nenhuma skill o
 muda direto. Bug numa spec concluída não reabre a spec.
 
+O texto do bug segue o template `Bug.md`, resolvido como os demais templates
+(veja Arquivos gerenciados), com o exemplo em `.specsfy/examples/Bug.md`:
+título curto e observável, descrição, passos numerados, esperado, obtido,
+frequência, impacto, ambiente, evidências, hipótese de causa, área suspeita,
+critério de correção e anexos gerados. Use `specsfy-bug-report` para
+reportar, triar e encaminhar, e `specsfy-bug-fix` para corrigir a tarefa da
+rodada. `specsfy bugs lint <bug>` (tool `bugs_lint`) confere o padrão.
+
 Nenhuma skill edita `project.json`, `agents.json`, `spec.json`,
 `time.json`, `feedback.json`, `changelog.json`, `schedule.json`,
 `specs/bugs/*/bug.json` ou outro JSON de `.specsfy/` à mão: tudo passa pelo
@@ -630,8 +638,8 @@ os Atos II–III. Gate posterior não permanece aprovado sobre entrada invalidad
 
 O CLI instala skills em `.agents/skills/`, publica este contrato em
 `.specsfy/Spec.md`, os templates gerenciados em `.specsfy/templates/` e o
-exemplo não normativo em `.specsfy/examples/Spec.md`. A criação de um artefato
-resolve seu template nesta ordem:
+exemplo não normativo em `.specsfy/examples/Spec.md` (e `Bug.md`). A criação
+de um artefato resolve seu template nesta ordem:
 
 1. `.specsfy/templates/custom/<Nome>.md`, customização do usuário.
 2. `.specsfy/templates/<Nome>.md`, cópia gerenciada pelo CLI.

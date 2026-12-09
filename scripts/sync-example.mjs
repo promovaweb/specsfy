@@ -12,7 +12,8 @@
  *
  * What it reconciles, in this order:
  *
- * 1. framework files: `.specsfy/Spec.md`, `.specsfy/examples/Spec.md`,
+ * 1. framework files: `.specsfy/Spec.md`, `.specsfy/examples/Spec.md` and
+ *    `Bug.md`,
  *    `.specsfy/templates/*` and the Specsfy blocks of `AGENTS.md` and
  *    `CLAUDE.md`, recorded in `.specsfy/skills-lock.json`;
  * 2. framework skills (install, update, rename, retire) and the installed
@@ -45,6 +46,7 @@ const FRAMEWORK_END = "<!-- specsfy:framework:end -->";
 const SPEC_PATH_TOKEN = "{{SPECSFY_SPEC_PATH}}";
 const CONSUMER_SPEC_PATH = ".specsfy/Spec.md";
 const CONSUMER_EXAMPLE_PATH = ".specsfy/examples/Spec.md";
+const CONSUMER_BUG_EXAMPLE_PATH = ".specsfy/examples/Bug.md";
 const CONSUMER_TEMPLATE_DIRECTORY = ".specsfy/templates";
 const CONSUMER_CUSTOM_TEMPLATE_DIRECTORY = ".specsfy/templates/custom";
 const FRAMEWORK_TEMPLATE_NAMES = [
@@ -59,6 +61,7 @@ const FRAMEWORK_TEMPLATE_NAMES = [
   "UserProfile.md",
   "Interface.md",
   "DESIGNSYSTEM.MD",
+  "Bug.md",
 ];
 const SPECIALIST_PREFIX = "specsfy-specialist-";
 const MCP_SERVER = "specsfy";
@@ -213,6 +216,7 @@ async function planManagedBlock(path, expected) {
 async function syncFrameworkFiles(project, checkout, write) {
   const specContent = await readFile(join(checkout, "Spec.md"), "utf8");
   const exampleContent = await readFile(join(checkout, "examples", "Spec.md"), "utf8");
+  const bugExampleContent = await readFile(join(checkout, "examples", "Bug.md"), "utf8");
   const templates = {};
   for (const name of FRAMEWORK_TEMPLATE_NAMES) templates[name] = await readFile(join(checkout, "templates", name), "utf8");
   const sourceAgents = join(checkout, "AGENTS.md");
@@ -224,6 +228,7 @@ async function syncFrameworkFiles(project, checkout, write) {
   const plans = [
     [join(project, CONSUMER_SPEC_PATH), await planManagedFile(join(project, CONSUMER_SPEC_PATH), specContent)],
     [join(project, CONSUMER_EXAMPLE_PATH), await planManagedFile(join(project, CONSUMER_EXAMPLE_PATH), exampleContent)],
+    [join(project, CONSUMER_BUG_EXAMPLE_PATH), await planManagedFile(join(project, CONSUMER_BUG_EXAMPLE_PATH), bugExampleContent)],
     [join(project, "AGENTS.md"), await planManagedBlock(join(project, "AGENTS.md"), agentsBlock)],
     [join(project, "CLAUDE.md"), await planManagedBlock(join(project, "CLAUDE.md"), claudeBlock)],
   ];
@@ -243,6 +248,7 @@ async function syncFrameworkFiles(project, checkout, write) {
     template_sha256: contentDigest(templates["Spec.md"]),
     templates_sha256: Object.fromEntries(FRAMEWORK_TEMPLATE_NAMES.map((name) => [name, contentDigest(templates[name])])),
     example_sha256: contentDigest(exampleContent),
+    bug_example_sha256: contentDigest(bugExampleContent),
     agents_sha256: contentDigest(agentsBlock),
     claude_sha256: contentDigest(claudeBlock),
   };

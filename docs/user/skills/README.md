@@ -13,12 +13,13 @@ As skills base dividem o método por responsabilidade. Você pode chamar uma
 delas pelo nome ou explicar o resultado esperado. O agente lê o estado da spec,
 seleciona a etapa responsável e anuncia cada transição necessária.
 
-O framework reúne doze skills base e duas de apoio.
+O framework reúne catorze skills base e duas de apoio.
 
 - **Base** inclui `specsfy-00-mvp`, `specsfy-01-inbox`, `specsfy-02-backlog`,
   `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`,
   `specsfy-06-implement`, `specsfy-update-spec`, `specsfy-interviewer`,
-  `specsfy-milestones`, `specsfy-mockup-review` e `specsfy-changelog`.
+  `specsfy-milestones`, `specsfy-mockup-review`, `specsfy-changelog`,
+  `specsfy-bug-report` e `specsfy-bug-fix`.
 - **Apoio** inclui `specsfy-setup`, que prepara e mantém o contexto, e
   `specsfy-documentator`, que reconstrói a documentação do projeto.
 
@@ -69,6 +70,8 @@ Para consultar o andamento da spec, use o comando `specsfy progress` do CLI.
 | definir o MVP, planejar a evolução e manter a projeção | [`specsfy-milestones`](specsfy-milestones.md) | milestones do MVP e pós-MVP, `specs.md` e progresso derivado |
 | tratar sugestões e aprovar o mockup | [`specsfy-mockup-review`](specsfy-mockup-review.md) | sugestões resolvidas e mockup aprovado |
 | registrar mudanças e fechar versões | [`specsfy-changelog`](specsfy-changelog.md) | `CHANGELOG.md`, `.specsfy/changelog.json` e versões |
+| reportar, triar e encaminhar um bug | [`specsfy-bug-report`](specsfy-bug-report.md) | `bug.md` no padrão, bug triado e na rodada de uma spec |
+| corrigir um bug da rodada | [`specsfy-bug-fix`](specsfy-bug-fix.md) | teste de regressão, tarefa `R` fechada e bug `fixed` |
 | descobrir o que o sistema precisa guardar | [`specsfy-setup` (modo `data-discovery`)](../project-context.md#conversar-sobre-os-dados) | respostas confirmadas em `DATABASE.md` |
 
 ## Encontre a skill pelo estado do trabalho
@@ -104,6 +107,11 @@ No fluxo `mockup-first`, a `specsfy-00-mvp` abre o projeto, a
 `specsfy-mockup-review` cuida das sugestões deixadas no mockup e da
 aprovação, e a `specsfy-changelog` registra o que cada entrega mudou. O
 percurso completo está na [jornada mockup-first](../v2-journey.md).
+
+Um defeito encontrado no sistema vai para a `specsfy-bug-report`, que
+escreve o bug report no padrão, faz a triagem e coloca o bug na rodada de
+uma spec aberta. A `specsfy-bug-fix` corrige a tarefa da rodada com um teste
+de regressão. O caminho todo está em [Bug reports](../bugs.md).
 
 Quando uma conversa revelar informações que o sistema precisa guardar, use
 a `specsfy-setup` no modo `data-discovery`. Ela pergunta em linguagem simples

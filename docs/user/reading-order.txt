@@ -21,6 +21,8 @@ docs/user/skills/specsfy-interviewer.md
 docs/user/skills/specsfy-milestones.md
 docs/user/skills/specsfy-mockup-review.md
 docs/user/skills/specsfy-changelog.md
+docs/user/skills/specsfy-bug-report.md
+docs/user/skills/specsfy-bug-fix.md
 docs/user/cli.md
 docs/user/cli-reference.md
 docs/user/v2-journey.md

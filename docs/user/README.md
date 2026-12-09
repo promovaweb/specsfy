@@ -110,23 +110,23 @@ Leia cada etapa do fluxo nesta ordem:
 10. [Cuidar dos milestones](skills/specsfy-milestones.md).
 11. [Revisar o mockup](skills/specsfy-mockup-review.md).
 12. [Manter o changelog](skills/specsfy-changelog.md).
-13. [Descobrir informações a guardar](project-context.md#conversar-sobre-os-dados).
+13. [Reportar, triar e encaminhar bugs](skills/specsfy-bug-report.md).
+14. [Corrigir um bug da rodada](skills/specsfy-bug-fix.md).
+15. [Descobrir informações a guardar](project-context.md#conversar-sobre-os-dados).
 
-Para consultar o progresso sem alterar nada, leia
-[Ver o progresso](reference.md#ver-o-progresso).
+Para consultar o progresso, leia [Ver o progresso](reference.md#ver-o-progresso).
 
 Essas páginas explicam quando usar cada skill, como descrever a tarefa em
-linguagem natural, o resultado esperado, os erros comuns e o próximo passo.
-O item 13 leva ao modo `data-discovery` da `specsfy-setup`, que conversa sobre
-os dados que o sistema precisa guardar.
-Quando uma delas precisar perguntar, você recebe uma pergunta numerada por
-rodada. Ela traz três ou mais opções numeradas,
+linguagem natural, o resultado esperado, os erros comuns e o próximo passo. O
+item 15 leva ao modo `data-discovery` da `specsfy-setup`, que conversa sobre os
+dados que o sistema precisa guardar. Quando uma delas precisar perguntar, você
+recebe uma pergunta numerada por rodada. Ela traz três ou mais opções numeradas,
 `Escrever outra resposta`, `Gere outras opções` e `Avançar` desde o início da
 conversa. Cada área aceita no máximo oito perguntas, salvo quando você solicita
-mais e informa quantas deseja responder.
-Depois de avançar, você informa se quer encerrar definitivamente as perguntas
-daquela área, responder depois ou retomar agora. O encerramento é respeitado
-até você reabrir a área; o adiamento preserva os pontos para retomada.
+mais e informa quantas deseja responder. Depois de avançar, você informa se quer
+encerrar definitivamente as perguntas daquela área, responder depois ou retomar
+agora. O encerramento é respeitado até você reabrir a área; o adiamento preserva
+os pontos para retomada.
 
 No setup, o perfil persistente em `.specsfy/USER-PROFILE.md` registra o nível
 de conhecimento e as respostas já confirmadas. O agente consulta esse arquivo,

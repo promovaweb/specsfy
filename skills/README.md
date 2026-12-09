@@ -21,7 +21,7 @@ está em [`docs/`](../docs/).
 
 Este módulo possui:
 
-- as instruções operacionais das doze skills base, do setup com seus cinco
+- as instruções operacionais das catorze skills base, do setup com seus cinco
   modos de contexto e do documentador.
 - os templates de ideia, backlog, spec, tarefas e interface em `templates/`.
 - um documento preenchido e não normativo em `examples/Spec.md`.

@@ -113,9 +113,19 @@ então template e validadores não conhecem texto de seção vazia. A numeraçã
 (`skills/specsfy-05-tasks/scripts/parse_tasks.mjs`) e o `openReviewTasks`
 de `verify_evidence.mjs` leem as duas seções, e uma tarefa `R` aberta de
 qualquer uma reprova o Delivery Gate. `specify` usa o bug como origem dos
-AC, `tasks` planeja correção e regressão, `implement` fecha a tarefa e o bug
-segue o status dela, e `update-spec` muda a definição quando o bug a
-contradiz. Detalhes em `docs/bugs.md` do `specsfy-cli`.
+AC, `tasks` planeja correção e regressão, `implement` entrega a tarefa à
+`bug-fix`, que fecha a tarefa e o bug segue o status dela, e `update-spec`
+muda a definição quando o bug a contradiz. `bug-report` escreve, tria e
+encaminha o bug antes da rodada.
+
+O texto do bug segue `skills/templates/Bug.md`, resolvido como os outros
+templates (`custom/`, gerenciado, embutido). O binário preenche os tokens
+`{{BUG_ID}}`, `{{TITLE}}` e um por seção, regrava o arquivo inteiro a cada
+mudança e preserva as seções que o template customizado acrescentar. O
+exemplo é `skills/examples/Bug.md`. A conferência é
+`skills/specsfy-bug-report/scripts/validate_bug.mjs`, servida pelo binário
+como `specsfy bugs lint` (tool `bugs_lint`). Detalhes em `docs/bugs.md` do
+`specsfy-cli`.
 
 Dentro de `backlog`, cada resposta provoca nova análise do contexto completo.
 O ciclo faz no máximo oito perguntas por área. Cada rodada

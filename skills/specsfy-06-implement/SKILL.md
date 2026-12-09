@@ -187,12 +187,13 @@ update <id>` (tool `schedule_update`) ou `specsfy schedule cancel <id>` (tool
 
 ## Rodada de bugs
 
-Antes de corrigir uma tarefa `RNNN [bug BUG-NNNN]`, leia o bug e os anexos
-com `specsfy bugs show <bug>` (tool `bugs_show`); logs e prints guiam o RED.
-Ao terminar, feche com `specsfy tasks status <spec> RNNN done` (tool
-`tasks_status`), que leva o bug a `fixed`. Para descartar, acrescente
-`--dismiss "<motivo>"`, que leva o bug a `wontfix`. Nunca mude o status do
-bug direto: ele segue a tarefa. Tarefa `R` aberta reprova o Delivery Gate.
+Ao chegar a uma tarefa `RNNN [bug BUG-NNNN]`, carregue a skill
+`specsfy-bug-fix`, que lê o bug e os anexos, escreve o teste de regressão a
+partir do critério de correção e fecha a tarefa com
+`specsfy tasks status <spec> RNNN done` (tool `tasks_status`) ou com
+`--dismiss "<motivo>"`. Retome a próxima tarefa quando ela fechar. Nunca mude
+o status do bug direto: ele segue a tarefa. Tarefa `R` aberta reprova o
+Delivery Gate.
 
 ## Limites
 

@@ -1,7 +1,7 @@
 # Guia de desenvolvimento da metodologia Specsfy
 
 Este `AGENTS.md` governa o módulo `skills/`. Ele contém a metodologia
-executável, as doze skills base, o setup com seus cinco modos de contexto e
+executável, as catorze skills base, o setup com seus cinco modos de contexto e
 o documentador. Seus testes e fixtures pertencem a este
 módulo. A raiz do monorepo não instala nem executa estas skills.
 

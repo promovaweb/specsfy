@@ -15,7 +15,7 @@ que muda na sua rotina.
 ```text
 specs/bugs/
 └── BUG-0001-botao-salvar-nao-responde/
-    ├── bug.md          título, descrição, passos, esperado e obtido
+    ├── bug.md          texto do bug, no padrão do template Bug.md
     ├── bug.json        estado, escrito só pelo binário
     └── attachments/    prints e logs
 ```
@@ -23,11 +23,44 @@ specs/bugs/
 Você pode corrigir o texto do `bug.md` à mão. O `bug.json` muda só pelo
 binário.
 
+## Como escrever um bom bug report
+
+O `bug.md` segue o template `.specsfy/templates/Bug.md`. Para mudar as
+seções do seu projeto, copie-o para `.specsfy/templates/custom/Bug.md`: o
+binário usa a cópia e preserva as seções que você acrescentar. O exemplo
+preenchido fica em `.specsfy/examples/Bug.md`.
+
+| Seção | O que escrever |
+| --- | --- |
+| Título | O que você vê, onde e em que condição, em até 80 caracteres. Ex.: "Agenda do dia quebra quando um horário está vago". |
+| Descrição | Duas ou três frases sobre o defeito. |
+| Passos para reproduzir | Lista numerada, um gesto por passo, com os dados usados. |
+| Esperado | O que deveria acontecer. |
+| Obtido | O que acontece, com a mensagem exata. |
+| Frequência | `Sempre`, `Às vezes` ou `Uma vez`, com o detalhe. |
+| Impacto | Quem é afetado, o quanto, e se existe contorno. |
+| Ambiente | Navegador, sistema e versão, mais o que importar (conta, dados). |
+| Evidências | O que cada print ou log mostra, citado pelo nome do anexo, e o trecho do log num bloco de código. |
+| Hipótese de causa | Preenchida na triagem: a causa provável. |
+| Área suspeita | Preenchida na triagem: os arquivos onde a correção deve ficar. |
+| Critério de correção | Como saber que está corrigido. Vira o teste de regressão. |
+| Anexos | Gerada pelo binário. |
+
+A severidade vai de `critical` (dados perdidos, segurança, sistema parado)
+a `low` (aparência ou texto). `specsfy bugs lint 1` (tool `bugs_lint`)
+confere se o bug segue o padrão; com `--stage triage`, cobra também a
+hipótese e a área.
+
+Você não precisa preencher tudo sozinho: conte o problema para o agente, com
+o print ou o log, e a skill `specsfy-bug-report` escreve o bug, pergunta só
+o que falta e anexa as evidências.
+
 ## Reportar e consultar
 
 | Ação | Command | Tool MCP |
 | --- | --- | --- |
-| reportar | `specsfy bugs new --title "Botão salvar não responde"` | `bugs_new` |
+| reportar | `specsfy bugs new --title "Botão salvar não responde" --frequency Sempre` | `bugs_new` |
+| conferir o padrão | `specsfy bugs lint 1` | `bugs_lint` |
 | listar | `specsfy bugs list --status open` | `bugs_list` |
 | ver um bug | `specsfy bugs show 1` | `bugs_show` |
 | anexar print ou log | `specsfy bugs attach 1 --file tela.png` | `bugs_attach` |
@@ -61,9 +94,11 @@ Delivery Gate não passa. Para tirar o bug da spec, use
 
 | Skill | O que faz |
 | --- | --- |
+| `specsfy-bug-report` | Escreve o bug no padrão a partir do seu relato, faz a triagem (severidade, duplicidade, hipótese e área) e coloca o bug na rodada da spec aberta que você confirmar. |
 | `specsfy-03-specify` | Lê os bugs escolhidos no Especificar, usa o esperado e o obtido nos AC e roda `bugs assign` depois de criar a spec. |
 | `specsfy-05-tasks` | Planeja as tarefas que corrigem o bug, com `Refs: BUG-NNNN`, e um teste de regressão feito a partir dos passos. |
-| `specsfy-06-implement` | Lê o bug e os anexos antes do RED e fecha com `specsfy tasks status <spec> RNNN done`. |
+| `specsfy-06-implement` | Ao chegar à tarefa da rodada, chama a `specsfy-bug-fix`. |
+| `specsfy-bug-fix` | Lê o bug e os anexos, escreve o teste de regressão pelo critério de correção, vê falhar, corrige e fecha com `specsfy tasks status <spec> RNNN done`, comentando no bug a causa e o teste. |
 | `specsfy-update-spec` | Quando o bug mostra que o comportamento definido estava errado, muda a spec e reabre só os atos afetados. |
 
 O status do bug acompanha a tarefa: aberta deixa o bug `assigned`, em

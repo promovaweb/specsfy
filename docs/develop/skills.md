@@ -212,7 +212,7 @@ conversacional.
 <!-- markdownlint-disable MD013 -->
 | Modo | Skills |
 | --- | --- |
-| perguntas | `specsfy-00-mvp`, `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`, `specsfy-06-implement`, `specsfy-interviewer`, `specsfy-milestones`, `specsfy-setup`, `specsfy-update-spec`, `specsfy-mockup-review`, `specsfy-changelog` |
+| perguntas | `specsfy-00-mvp`, `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`, `specsfy-06-implement`, `specsfy-interviewer`, `specsfy-milestones`, `specsfy-setup`, `specsfy-update-spec`, `specsfy-mockup-review`, `specsfy-changelog`, `specsfy-bug-report`, `specsfy-bug-fix` |
 | sem perguntas | `specsfy-01-inbox`, `specsfy-documentator` |
 
 A `specsfy-setup` pergunta nos modos `setup`, `rules` e `data-discovery` e não
@@ -275,10 +275,10 @@ inbox → backlog → specify → validate
                     update-spec
 ```
 
-`update-spec` pode reabrir definição, plano ou entrega. A etapa 06 tem os
-modos `tests` e `implement` na mesma skill. O progresso sai do command
-`specsfy progress`, somente leitura. `documentator` atua depois de mudanças implementadas no consumidor e
-projeta `docs/` junto de `.specsfy/PACKAGES.md`.
+`update-spec` pode reabrir definição, plano ou entrega; `bug-report` leva bugs à
+rodada de uma spec e `bug-fix` corrige a tarefa `R`. A etapa 06 tem os modos
+`tests` e `implement`. O progresso sai de `specsfy progress`, somente leitura.
+`documentator` reconstrói `docs/` e `.specsfy/PACKAGES.md` após implementar.
 
 ## Instalação
 
