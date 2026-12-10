@@ -116,44 +116,41 @@ entrada certa no arquivo, o item `agy-mcp` do `doctor` fica `ok`. Para o
 Claude Code, o item `claude-skills` confere as cópias em `.claude/skills/`;
 se faltar alguma, o `specsfy update` as refaz.
 
-O instalador publica as etapas numeradas a partir de
-`.agents/skills/specsfy-01-inbox`, grava o contrato central em
-`.specsfy/Spec.md` e adiciona templates, exemplos e registros técnicos em
-`.specsfy/`, inclusive `.specsfy/templates/DESIGNSYSTEM.MD` para as
-orientações gerais de interface. Ele também insere blocos gerenciados em `AGENTS.md` e
-`CLAUDE.md`, preservando o conteúdo que já existe fora desses blocos.
+O instalador publica as skills do framework (incluindo o fluxo principal de
+specs, MVP, marca, design e tema, `specsfy-setup` e `specsfy-documentator`),
+grava o contrato central em `.specsfy/Spec.md` e adiciona templates, exemplos e
+registros técnicos em `.specsfy/`. Ele também insere blocos gerenciados em
+`AGENTS.md` e `CLAUDE.md`, preservando o conteúdo que já existe fora desses
+blocos.
 
-O Designfy acompanha a instalação pelo CLI e pela aba **Skills** da TUI.
-O Specsfy instala as skills internas no projeto e usa um executável compatível
-no PATH. Quando precisa baixá-lo, confere o SHA-256 e grava o binário em
-`~/.specsfy/bin/v0.1.4/` ou em `SPECSFY_HOME/bin/v0.1.4/` quando
-`SPECSFY_HOME` está definido. Nesse caso, use o caminho do executável ou
-acrescente esse diretório ao PATH da sessão.
+No Specsfy 2.0, os recursos de MVP, marca, tema, interface e geração de PDF já
+vêm integrados ao próprio binário e às skills do framework. Você não precisa
+instalar dependências externas separadas para usar essas áreas.
 
-Para instalar a dependência, autentique-se no GitHub com uma conta que tenha
-acesso a `promovaweb/designfy`. O Specsfy usa `github.token` do seu cofre,
-`GH_TOKEN`, `GITHUB_TOKEN` ou a sessão de `gh auth login`, nessa ordem.
-Projetos existentes recebem o Designfy com `specsfy update` ou com a tecla
-`u` na aba **Skills**. Use `specsfy update --check` para conferir a
-pendência antes de aplicar.
+O setup do Specsfy 2.0 também prepara o **herdr-core**, usado para executar os
+agentes do projeto, as suítes de teste e o chat em abas dedicadas (veja
+[Agentes no painel com o Herdr](./herdr.md)). Para instalar o kit padrão de 12
+agentes no projeto, rode:
 
-Ao executar a skill `specsfy-setup`, o template também gera `DESIGNSYSTEM.MD` na raiz
-do projeto quando o arquivo ainda não existe. O setup preserva um arquivo local
-existente e deixa a aplicação pronta para registrar seus padrões de CRUD,
-dashboard e interface.
+```bash
+specsfy agents kit install
+```
 
-O mesmo setup gera `.specsfy/USER-PROFILE.md` quando esse arquivo ainda não
-existe. Na conversa, ele identifica o nível de conhecimento, consulta respostas
-já registradas e adapta a explicação das próximas perguntas. O arquivo local e
-as respostas confirmadas são preservados entre execuções.
+Para configurar o idioma do projeto (`pt-BR` ou `en`) e os idiomas do produto,
+consulte [Idiomas no Specsfy 2.0](./languages.md).
+
+Ao executar a skill `specsfy-setup`, o framework gera `.specsfy/USER-PROFILE.md`
+quando esse arquivo ainda não existe. Na conversa, ele identifica o nível de
+conhecimento, consulta respostas já registradas e adapta a explicação das
+próximas perguntas. O arquivo local e as respostas confirmadas são preservados
+entre execuções.
 
 Para personalizar um template sem impedir atualizações, copie-o para
 `.specsfy/templates/custom/` com o mesmo nome. Essa versão tem precedência e
 não é sobrescrita pelo instalador, inclusive com `--force`.
 
-A instalação inclui as 16 skills do framework: as catorze base, a
-`specsfy-setup` e a `specsfy-documentator`. Ela prepara os arquivos usados pelo
-agente, mas não cria uma spec de produto nem altera o código da aplicação.
+A instalação prepara os arquivos usados pelo agente e pelo painel, mas não cria
+uma spec de produto nem altera o código da aplicação.
 
 ## Instalação no Windows e recuperação após falha
 
@@ -244,7 +241,7 @@ descarta a customização protegida no arquivo indicado.
 - **Arquivo gerenciado customizado:** preserve sua versão ou compare as
   mudanças oficiais e só então repita o comando com `--force`.
 
-Com o ambiente conferido, siga o [primeiro projeto](getting-started.md) para
-criar uma entrega pequena e observar a primeira `spec.md`. O
-[guia do CLI e da TUI](cli.md) detalha os comandos de atualização, progresso,
-testes e configuração.
+Com o ambiente conferido, siga o [primeiro projeto](./getting-started.md) para
+criar uma entrega pequena, conheça as [áreas do painel](./areas.md) com
+`specsfy serve` ou consulte o [guia do CLI e da TUI](./cli.md). Para projetos
+criados em versões anteriores, veja [Migrar para o 2.0](./migration-v2.md).

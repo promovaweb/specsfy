@@ -9,16 +9,18 @@
 </p>
 <!-- markdownlint-enable MD033 -->
 
-Com o Specsfy, você transforma uma ideia em software testado sem espalhar
-requisitos, planos e tarefas por vários arquivos. Você conversa normalmente
-com o agente, enquanto as skills reúnem o trabalho em uma única especificação.
-Nesse arquivo, você consegue conferir o que será entregue, quais testes
-comprovam o comportamento e o que já foi concluído.
+Com o Specsfy 2.0, você gerencia o projeto inteiro em um único framework:
+planejamento de [MVP](./mvp.md), identidade de [Marca](./brand.md), specs,
+mockup com [Tema OKLCH](./theme.md), sistema, testes, documentação em
+[PDF](./pdf.md), [tarefas do dia a dia](./tasks.md),
+[colaboração em equipe](./collaboration.md) e uma equipe de
+[12 agentes](./agents.md). Tudo o que o Specsfy gera e lê permanece dentro do
+repositório do seu projeto.
 
 Este guia começa pela lógica da metodologia, prepara o ambiente e acompanha
-uma entrega completa. Os capítulos seguintes explicam a rotina com o CLI, as
-mudanças posteriores e os recursos avançados. Você não precisa conhecer a
-implementação do framework para seguir esse percurso.
+uma entrega completa. Os capítulos seguintes apresentam as 11 áreas do painel,
+o uso do CLI e os recursos avançados. Você não precisa conhecer a
+implementação interna do framework para seguir esse percurso.
 
 ::: {.online-only}
 
@@ -46,22 +48,24 @@ links para voltar diretamente à tarefa que precisa executar.
 
 ### 1. Entenda a metodologia
 
-Comece pela [Metodologia](method.md). Cada entrega mantém o problema, os
-requisitos, os exemplos de comportamento, o plano técnico, as tarefas, os
-testes e as evidências em uma única `spec.md`. O capítulo mostra como esse
-arquivo muda ao longo do trabalho e o que comprova a passagem entre os atos.
+Comece pela [Metodologia](./method.md). Cada entrega mantém os blocos
+estruturados do contrato em `spec.json` e o documento legível em `spec.md` com
+marcadores estáveis. O capítulo mostra como a spec evolui ao longo do trabalho,
+como funcionam as fases da milestone e o que comprova a passagem entre os atos.
 
-Os três atos ligam cada fase a uma evidência verificável na `spec.md`:
+Os quatro atos ligam cada fase a uma evidência verificável:
 
-1. **Ato I (Definir):** entender e validar o que deve ser entregue.
-2. **Ato II (Projetar e provar):** preparar tarefas e obter o RED, a falha
-   esperada enquanto o comportamento ainda não existe.
-3. **Ato III (Entregar e validar):** implementar, obter testes verdes e
-   registrar evidências.
+1. **Ato I (Definir):** entender o problema e fechar o contrato estruturado do
+   que muda.
+2. **Ato II (Mockup):** validar telas, tema e interações com dados falsos
+   (specs sem tela pulam automaticamente este ato).
+3. **Ato III (Planejar):** definir o plano do servidor, preparar tarefas e
+   obter o RED, a falha esperada enquanto o comportamento ainda não existe.
+4. **Ato IV (Entregar):** implementar, obter testes verdes, atualizar a
+   documentação e registrar evidências.
 
-Para interpretar cada campo da spec, consulte a [Referência do
-método](method-reference.md). Ela detalha Effort, estados, transições, gates,
-IDs, pesquisa, tarefas e progresso.
+Para interpretar cada campo da spec, os 10 blocos do contrato e as fases da
+milestone, consulte a [Referência do método](./method-reference.md).
 
 ### 2. Instale o Specsfy
 
@@ -97,7 +101,7 @@ original:
 O índice de [Skills base](skills/README.md) reúne as 14 skills do framework.
 Leia cada etapa do fluxo nesta ordem:
 
-1. [Definir o MVP](skills/specsfy-00-mvp.md), no fluxo `mockup-first`.
+1. [Definir o MVP](skills/specsfy-00-mvp.md).
 2. [Capturar uma entrada](skills/specsfy-01-inbox.md).
 3. [Refinar no backlog](skills/specsfy-02-backlog.md).
 4. [Criar a especificação](skills/specsfy-03-specify.md).
@@ -134,38 +138,57 @@ a conversa e as fontes do projeto antes de perguntar novamente.
 
 ### 5. Opere o projeto no dia a dia
 
-Depois da primeira entrega, escolha os guias ligados à sua rotina:
+Depois da primeira entrega, escolha os guias ligados à sua rotina no Specsfy 2.0:
 
-- [CLI e TUI](cli.md): interface visual e acompanhamento.
-- [Referência dos comandos](cli-reference.md): parâmetros, efeitos, saídas e
+- [Áreas do painel](./areas.md): as 11 áreas em abas no topo e a Caixa de
+  atenção única.
+- [Painel web](./panel.md): o projeto no navegador com `specsfy serve`.
+- [Colaboração, usuários e chat](./collaboration.md): contas no cofre global,
+  login no `specsfy serve`, participantes e papéis, chat por canais,
+  comentários e anexos no Git (com Git LFS acima de 5 MB).
+- [Tarefas do projeto](./tasks.md): quadro Kanban, lista, calendário, minhas
+  tarefas, conversão em spec e entrega para agentes.
+- [Agentes do Specsfy 2.0](./agents.md): kit padrão de 12 agentes, perfis no
+  projeto, execução pelo `herdr-core`, chat, rotinas proativas, propostas e
+  exportação para o Hermes.
+- [MVP no Specsfy 2.0](./mvp.md): jornada, entrevista em cartões, produto,
+  números, identidade em palavras, validação e `MVP.md` com 37 seções.
+- [Marca no Specsfy 2.0](./brand.md): estratégia, naming, voz e tom, editor
+  vetorial de logo, paleta e manual de marca em PDF.
+- [Tema OKLCH e Tailwind 4](./theme.md): escalas OKLCH, contraste WCAG 2.2 e
+  APCA, 12 conjuntos de fontes e gravação do CSS do Tailwind 4.
+- [Motor de PDF](./pdf.md): geração local de manual de marca e ebook em PDF.
+- [Área Código](./code.md): editor de código e Git integrado no painel (em
+  construção).
+- [Idiomas no Specsfy 2.0](./languages.md): idioma do binário e do projeto
+  (`pt-BR` e `en`) e idiomas do produto configurados à parte.
+- [Migrar para o 2.0](./migration-v2.md): o comando único `specsfy migrate`
+  com simulação, cópia de segurança e relatório.
+- [CLI e TUI](./cli.md): interface no terminal e acompanhamento.
+- [Referência dos comandos](./cli-reference.md): parâmetros, efeitos, saídas e
   exemplos do CLI.
-- [Jornada mockup-first](v2-journey.md): as fases do fluxo da versão 2, do
-  MVP à entrega.
-- [Migração para a versão 2](migration-v2.md): o command `specsfy migrate v2`, o que muda para quem vem da
-  versão 1 e como adotar o status, o tempo e o fluxo `mockup-first`.
-- [Painel web](panel.md): o projeto no navegador com `specsfy serve`.
-- [Agentes no painel com o Herdr](herdr.md): os terminais do Herdr no painel,
+- [Jornada mockup-first](./v2-journey.md): as fases da jornada do MVP à
+  entrega.
+- [Agentes no painel com o Herdr](./herdr.md): os terminais do Herdr no painel,
   as perguntas dos agentes e o botão Implementar da spec.
-- [Folha de ponto](timesheet.md): o tempo de cada tarefa, etapa e agente.
-- [Agendamento de specs](scheduling.md): data e hora para o Specsfy rodar
+- [Folha de ponto](./timesheet.md): o tempo de cada tarefa, etapa e agente.
+- [Agendamento de specs](./scheduling.md): data e hora para o Specsfy rodar
   uma etapa da spec sozinho, o serviço e o que acontece com a máquina
   desligada.
-- [Agentes por papel](agents.md): qual agente faz cada tipo de trabalho.
-- [Comentários e revisão](comments.md): comentários nas specs e tarefas de
+- [Comentários e revisão](./comments.md): comentários nas specs e tarefas de
   revisão.
-- [Bug reports](bugs.md): bugs do repositório e a rodada de bugs da spec.
-- [Versões e linha do tempo](releases.md): changelog, versões e a história
+- [Bug reports](./bugs.md): bugs do repositório e a rodada de bugs da spec.
+- [Versões e linha do tempo](./releases.md): changelog, versões e a história
   do projeto.
-- [Informações permanentes do projeto](project-context.md): stack, banco e
+- [Informações permanentes do projeto](./project-context.md): stack, banco e
   convenções confirmadas.
-- [Banco de dados na spec](database.md): o bloco de banco da seção 9 e a
-  tela Database do painel.
-- [Design system de interface](design-system.md): orientações gerais, padrões
-  CRUD,
-  estados e exceções com alcance.
-- [Documentação do sistema](system-documentation.md): documentação técnica
+- [Banco de dados na spec](./database.md): o bloco de banco e a tela Database
+  do painel.
+- [Design system de interface](./design-system.md): orientações gerais, padrões
+  CRUD, estados e exceções com alcance.
+- [Documentação do sistema](./system-documentation.md): documentação técnica
   derivada da aplicação.
-- [Mudanças posteriores](update-spec.md): como incorporar um novo requisito à
+- [Mudanças posteriores](./update-spec.md): como incorporar um novo requisito à
   mesma especificação.
 
 ### 6. Avance quando precisar

@@ -14,8 +14,11 @@ Este tutorial acompanha uma página de boas-vindas em um projeto Laravel que já
 usa Pest. A rota recebe um nome e mostra uma saudação, com `visitante` no lugar
 do nome quando ele não é informado.
 
-Você verá como uma ideia chega à implementação sem dividir a fonte normativa
-entre `plan.md`, `tasks.md` e outros arquivos. O exemplo mostra cada skill
+Você verá como uma ideia percorre os quatro atos do Specsfy 2.0 (Definir,
+Mockup, Planejar e Entregar) sem dividir a fonte normativa entre `plan.md`,
+`tasks.md` e outros arquivos. Em projetos novos, essa etapa costuma vir depois
+do [MVP](./mvp.md) e da [Marca](./brand.md); aqui vamos direto para uma entrega
+pequena para observar o ciclo completo. O exemplo mostra cada skill
 separadamente para facilitar a consulta, embora o agente consiga fazer as
 transições na mesma conversa.
 
@@ -115,9 +118,11 @@ Use a skill specsfy-03-specify para promover
 specs/backlog/0001-pagina-boas-vindas.md
 ```
 
-A skill cria o diretório numerado e mantém a fonte normativa neste caminho:
+A skill cria o diretório numerado e mantém o contrato estruturado em `spec.json`
+e o documento legível em `spec.md` (com marcadores estáveis):
 
 ```text
+specs/<estado>/0001-pagina-boas-vindas/spec.json
 specs/<estado>/0001-pagina-boas-vindas/spec.md
 ```
 
@@ -143,12 +148,27 @@ READY
 Definition Gate: Passed
 ```
 
-`READY` confirma que a spec possui as informações necessárias para planejar. O
+`READY` confirma que a spec possui as informações necessárias para avançar. O
 estado ainda não afirma que a página existe. Se houver contradição ou uma
 escolha importante em aberto, a validação retorna à skill responsável antes de
 aprovar o gate.
 
-## Organize as tarefas
+## Valide a tela no mockup (Ato II)
+
+Como esta entrega cria uma página visível (`/boas-vindas`), ela passa pelo Ato
+II antes do código de servidor. O agente monta o mockup com dados falsos
+gerados do modelo, aplica o [Tema](./theme.md) do projeto e permite revisar a
+tela no painel (`specsfy serve`):
+
+```text
+Mockup Gate: Passed
+```
+
+Se a sua entrega não tiver interface de usuário (por exemplo, um job de fundo
+ou uma rota interna de API), o Specsfy pula automaticamente o Ato II e marca a
+etapa como `skipped`.
+
+## Organize as tarefas (Ato III)
 
 Use a skill `specsfy-05-tasks` para manter o plano e as tarefas dentro da mesma
 `spec.md`. O arquivo deve mostrar os requisitos cobertos e a dependência entre
@@ -223,13 +243,14 @@ specs/<estado>/0001-pagina-boas-vindas/spec.md:
 o nome deve ter no máximo 80 caracteres.
 ```
 
-Essa skill preserva a nova instrução, atualiza a `spec.md` e invalida somente
-as provas afetadas. Como o limite muda comportamento, o fluxo reabre desde o
-Ato I e percorre validação, tarefas e o modo `tests` antes de retomar o modo
-`implement` da skill `specsfy-06-implement`. A skill de atualização não altera código de
+Essa skill preserva a nova instrução, atualiza `spec.json` e `spec.md` e
+invalida somente as provas afetadas. Como o limite muda comportamento, o fluxo
+reabre desde o Ato I somente nessa spec e percorre validação, mockup (se a
+interface mudar), tarefas e o modo `tests` antes de retomar o modo `implement`
+da skill `specsfy-06-implement`. A skill de atualização não altera código de
 produção automaticamente.
 
-Uma alteração restrita ao plano técnico reabre os Atos II e III. Uma correção
+Uma alteração restrita ao plano técnico reabre os Atos III e IV. Uma correção
 editorial comprovadamente sem mudança de significado preserva os gates. Em
 todos os casos, o histórico continua na mesma spec.
 
@@ -248,15 +269,18 @@ trabalho disponível. Você também pode consultar o mesmo estado pelo CLI:
 specsfy progress --project .
 specsfy progress --project . --json
 specsfy
+specsfy serve
 ```
 
-O último comando abre a TUI na pasta atual.
+`specsfy` abre a TUI na pasta atual, e `specsfy serve` abre o painel web com as
+[11 áreas do projeto](./areas.md).
 
 Depois do aceite final, a entrega pronta aparece como `Complete` em
-`completed/`, com os três gates aprovados e sem pendência documental. Capturas em `specs/inbox/` e itens em
-`specs/backlog/` não entram nesse cálculo.
+`completed/`, com todos os gates aplicáveis aprovados e sem pendência
+documental. Capturas em `specs/inbox/` e itens em `specs/backlog/` não entram
+nesse cálculo.
 
-## Converse sobre a próxima escolha — `specsfy-interviewer`
+## Converse sobre a próxima escolha com `specsfy-interviewer`
 
 Quando uma lacuna puder alterar escopo, plano, execução ou aceite, use
 `specsfy-interviewer` na mesma spec. Ele registra respostas confirmadas e
@@ -270,9 +294,9 @@ responsabilidade e retoma a etapa anterior quando necessário. A transição
 automática não amplia permissões para deploy, publicação, instalação de
 especialista ou ação destrutiva.
 
-Agora aprofunde os [comandos do CLI e da TUI](cli.md), consulte as
-[informações permanentes do projeto](project-context.md) ou conheça o
-[uso avançado](advanced-usage.md).
+Agora conheça as [áreas do painel](./areas.md), configure os
+[agentes do Specsfy 2.0](./agents.md), aprofunde os
+[comandos do CLI e da TUI](./cli.md) ou consulte [Idiomas](./languages.md).
 
 ## Justificativa de tamanho
 

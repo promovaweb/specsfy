@@ -1,242 +1,159 @@
 # Como a metodologia funciona
 
-Com o Specsfy, você transforma uma necessidade em uma entrega comprovada. Você
-descreve o que precisa e o agente reúne a definição, o plano, os testes e a
-implementação na mesma especificação.
+Com o Specsfy 2.0, você conduz o projeto inteiro em um único fluxo: do [MVP](./mvp.md) e da [Marca](./brand.md) até as especificações, o mockup com [Tema](./theme.md), o sistema, os testes e a documentação. Você descreve o que precisa em linguagem natural e o agente reúne definição, mockup, plano, testes e implementação na mesma especificação.
 
-A metodologia existe para responder, durante todo o trabalho, a três perguntas:
+A metodologia responde, durante todo o trabalho, a quatro perguntas:
 
 1. **O que será entregue?**
-2. **O que comprova que o plano está pronto?**
-3. **Qual evidência comprova que a entrega funciona?**
+2. **Como a experiência funciona na tela?** (quando há interface)
+3. **O que comprova que o plano e os testes estão prontos?**
+4. **Qual evidência comprova que a entrega funciona?**
 
-Você não precisa decorar comandos nem escolher cada skill. O agente identifica a
-etapa atual, anuncia as transições e mantém o trabalho na mesma conversa.
+Você não precisa decorar comandos nem escolher cada skill. O agente identifica a etapa atual, anuncia as transições e mantém o trabalho na mesma conversa.
 
-Antes de iniciar uma descoberta, o setup lê o sistema que já existe. Ele reúne
-as instruções do projeto, os manifests e a configuração, além do código, das
-rotas, do modelo de dados, das integrações, das interfaces, dos testes e da
-documentação. Essa leitura evita sugestões
-desconectadas da aplicação e registra o que precisa continuar igual antes de
-propor uma mudança.
+Antes de iniciar uma descoberta, o setup lê o sistema que já existe. Ele reúne instruções do projeto, manifests, configuração, código, rotas, modelo de dados, integrações, interfaces, testes e documentação. Essa leitura evita sugestões desconectadas da aplicação e registra o que precisa continuar igual antes de propor mudanças.
 
-## Uma única especificação
+## O fluxo completo no Specsfy 2.0
 
-Cada mudança escolhida possui uma única fonte normativa. O caminho permite que
-você reconheça a sequência e o assunto ao listar o diretório de specs:
+Em um projeto novo, o percurso segue cinco blocos conectados:
 
 ```text
-specs/<estado>/<NNNN>-<slug>/spec.md
+MVP -> Marca -> specs -> mockup e tema -> sistema
 ```
 
-`NNNN` é o número da spec (por exemplo, `0001`), enquanto o `slug` identifica
-o assunto da entrega, como `recuperar-senha`. Assim, o caminho `0001-recuperar-senha` pode ser localizado
-sem abrir o arquivo.
+Cada bloco gera artefatos salvos dentro do próprio repositório do projeto. Quando o projeto já tem código, você pode começar pelas specs ou importar o contexto existente antes de planejar novas entregas.
 
-A pasta também mostra o estado operacional da entrega:
+## Uma única especificação: `spec.json` e `spec.md`
+
+Cada entrega escolhida possui uma única pasta normativa. O caminho permite reconhecer a sequência e o assunto ao listar o diretório de specs:
 
 ```text
-draft → defined → planned → in-progress → review → completed
+specs/<estado>/<NNNN>-<slug>/
+  spec.json
+  spec.md
 ```
 
-O campo `Status` dentro da spec espelha essa pasta. Use
-`specsfy specs transition` para mover a pasta inteira da spec, em vez de mover
-arquivos à mão. A pasta `completed/` mantém o histórico das entregas
-finalizadas.
-
-Ao abrir a `spec.md`, você encontra o comportamento esperado, o plano e as
-provas que permitem conferir o estado atual:
-
-- o problema e o resultado esperado.
-- os atores afetados e as regras de negócio que precisam ser respeitadas.
-- histórias, requisitos e limites.
-- exemplos de comportamento escritos em BDD.
-- as escolhas registradas, as possíveis falhas e o plano técnico.
-- tarefas, testes e evidências da execução.
-- gates e estado atual da entrega.
-
-O plano e as tarefas ficam dentro da própria spec. O Specsfy não cria
-`plan.md` ou `tasks.md`, então a explicação da entrega não se divide entre
-arquivos com estados diferentes.
-
-## Effort e conversa contínua
-
-Cada spec inclui `Effort`, uma estimativa de 1 a 10 da capacidade de raciocínio
-e execução necessária. A pontuação não é prazo: 1–2 indica trabalho atômico,
-3–6 mudança local, 7–8 integração ou migração e 9–10 uma entrega com alta
-incerteza ou revisão humana frequente.
-
-O entrevistador do Specsfy conversa com você quando uma lacuna puder mudar a
-próxima etapa. Ele atualiza a justificativa de Effort conforme a definição, o
-plano e a execução ganham forma. A Inbox continua sem perguntas.
-
-A [Referência do método](method-reference.md) detalha a escala de Effort, os
-perfis exibidos pelo progresso, os estados e os gates apresentados neste guia.
-
-## Interfaces fazem parte da definição
-
-Quando a entrega cria ou muda uma tela do produto, o Specsfy pergunta como a
-experiência deve funcionar ainda na definição. A conversa cobre as telas,
-o fluxo de informação, os menus e a navegação principal, os campos e validações do formulário, a composição e o
-formato de cada ação, como página, painel lateral, modal ou outra alternativa.
-As opções usam texto completo. Em todas as perguntas, você pode escolher
-`Escrever outra resposta`, `Gere outras opções` ou `Avançar`.
-
-Antes das perguntas, o Specsfy analisa a stack e o sistema atual quando ele
-existe. Ele observa rotas, telas, componentes, conteúdo, permissões, estados e
-testes para preservar o que já funciona e sugerir uma continuação coerente. O
-agente não troca React, Tailwind, shadcn/ui ou outra tecnologia por suposição.
-
-Um CRUD com interface não é considerado pronto apenas por ter banco, serviço
-ou API. A spec registra telas, menus, formulário, navegação, estados de carregamento,
-vazio, erro e sucesso, além do uso por teclado. O plano gera tarefas e testes
-para essa interface já na fase de planejamento.
-
-Essas tarefas aparecem em uma `Fase de interface` própria na seção 14 da spec.
-Cada tela tem uma tarefa com caminho, comportamento e teste de interação.
-
-## Da ideia até o código
-
-Nem todo texto precisa virar uma entrega imediatamente. Você escolhe o destino
-de acordo com o quanto já definiu:
-
-- Uma **ideia** preserva seu texto em
-  `specs/inbox/` sem perguntas e sem autorizar implementação.
-- O **backlog** guarda uma proposta que merece organização e refinamento, mas
-  ainda não foi escolhida para entrega e fica registrada em `specs/backlog/`.
-- A **spec** representa uma entrega escolhida. A partir dela, definição, plano,
-  testes, código e evidências seguem o mesmo contrato.
-
-O percurso mais completo preserva a ideia original, aprofunda as definições da
-entrega e só chega
-ao código depois do plano e do RED:
+`NNNN` é o número da spec (por exemplo, `0001`), e o `slug` identifica o assunto da entrega (como `recuperar-senha`). A pasta mostra o estado operacional:
 
 ```text
-inbox → backlog → spec → plano e RED → código → validação
+draft -> defined -> planned -> in-progress -> review -> completed
 ```
 
-Você também pode começar com “implemente recuperação de senha”. O agente só
-altera o código depois de verificar as definições ausentes e conduzir as etapas
-correspondentes.
+O campo `Status` na spec espelha essa pasta. Use `specsfy specs transition` para mover a pasta inteira, em vez de mover arquivos à mão. A pasta `completed/` preserva o histórico das entregas finalizadas.
 
-## Os três atos
+No Specsfy 2.0, o contrato da spec funciona em dois arquivos complementares dentro da mesma pasta:
 
-Os atos são grupos de trabalho. Cada um termina com um **gate**, que é um ponto
-de controle baseado em evidência. Um **gate** aprovado não significa apenas
-“parece bom”: significa que as condições daquela etapa foram verificadas.
+- **`spec.json`:** guarda os blocos estruturados do contrato (regras de negócio `BR-NNN`, modelo de dados lógico tipado, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente e viewspec), além do estado dos quatro atos e do progresso das tarefas.
+- **`spec.md`:** apresenta a spec legível para pessoas. Os blocos estruturados são gerados a partir do `spec.json` dentro de marcadores estáveis (`<!-- specsfy:section:<id> -->`), enquanto o texto livre (contexto, decisões e justificativas) permanece editável diretamente no Markdown.
 
-### Escolha o destino da ideia
+Como o Specsfy lê os marcadores e nunca o texto dos títulos, você pode gerar a spec em português ou em inglês sem quebrar gates nem automações (veja [Idiomas](./languages.md)). O Specsfy não cria `plan.md` nem `tasks.md` paralelos.
 
-**Objetivo:** preservar a ideia sem transformá-la imediatamente em spec.
+## Effort e perguntas estruturadas
 
-**Sua participação:** você informa a ideia e escolhe quando vale refiná-la ou
-promovê-la. Se solicitar apenas a captura, o agente não inicia o refinamento.
+Cada spec inclui `Effort`, uma estimativa de 1 a 10 da capacidade de raciocínio e execução necessária. A pontuação não é prazo: 1 a 2 indica trabalho atômico, 3 a 6 mudança local, 7 a 8 integração ou migração e 9 a 10 uma entrega com alta incerteza ou revisão humana frequente.
 
-**Prova técnica:** a captura recebe um arquivo próprio em `specs/inbox/` e
-segue para o backlog quando você escolhe o refinamento. A `spec.md` normativa
-só aparece depois de uma promoção explícita.
+Quando uma lacuna puder mudar a próxima etapa, o agente faz perguntas estruturadas gravadas em `.specsfy/questions/` pelo protocolo de perguntas (disponível no painel e no terminal, igual nos quatro agentes de código). A Inbox continua sem perguntas.
 
-Essa separação mantém a caixa de entrada leve e impede que toda observação se
-transforme em código ou em uma especificação extensa.
+A [Referência do método](./method-reference.md) detalha a escala de Effort, os estados, os quatro gates, o contrato estruturado e a rastreabilidade.
 
-### Ato I — Definir o que precisa mudar
+## Da ideia até a spec
 
-**Objetivo:** entender o problema e transformar a intenção em comportamento
-que possa ser conferido.
+Nem todo texto precisa virar uma entrega imediatamente. Você escolhe o destino conforme o nível de definição:
 
-**Sua participação:** você responde apenas às dúvidas que realmente mudam a
-entrega. O agente reaproveita o que já foi informado e apresenta uma pergunta
-numerada por rodada. Ela inclui três ou mais opções, `Escrever outra resposta`,
-`Gere outras opções` e `Avançar` desde a primeira rodada. O ciclo faz no
-máximo oito perguntas por área: cada conjunto de respostas atualiza a análise.
-O avanço mantém
-uma confirmação para você encerrar a área, responder depois ou retomar agora.
-O encerramento é respeitado até uma reabertura explícita. O adiamento mantém os
-pontos registrados e o Definition Gate pendente até serem resolvidos.
+- Uma **ideia** preserva seu texto em `specs/inbox/` sem perguntas e sem autorizar implementação.
+- O **backlog** guarda uma proposta que merece organização e refinamento em `specs/backlog/`, ainda sem autorizar código.
+- A **spec** representa uma entrega escolhida, com contrato em `spec.json` e `spec.md`.
 
-**Prova técnica:** a spec registra a finalidade, os atores afetados, os
-requisitos, os limites e os cenários BDD. A validação procura contradições,
-definições em aberto e dúvidas que impedem o planejamento.
+```text
+inbox -> backlog -> spec (Atos I a IV) -> entrega comprovada
+```
 
-O Ato I termina quando a validação registra este gate na `spec.md`:
+Você também pode começar pedindo diretamente uma mudança (por exemplo, "implemente recuperação de senha"). O agente só altera código depois de passar pelas etapas obrigatórias.
+
+## Os quatro atos
+
+Os atos dividem cada spec em quatro etapas verificáveis. Cada ato termina com um **gate**, um ponto de controle baseado em evidência.
+
+### Ato I: Definir
+
+**Objetivo:** esclarecer o problema e registrar o contrato completo do que muda.
+
+**O que entra:** contexto, atores, escopo, histórias, requisitos, cenários BDD e os blocos estruturados do contrato em `spec.json` (regras `BR-NNN`, modelo de dados lógico tipado, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente e viewspec).
+
+**Gate:** o Ato I termina quando a validação confirma que não há contradições nem lacunas abertas e registra:
 
 ```text
 Definition Gate: Passed
 ```
 
-Esse estado permite que o agente monte o plano a partir dos requisitos e
-cenários já conferidos, sem nenhuma alteração no código e com o Plan Gate
-ainda pendente.
+### Ato II: Mockup
 
-### Ato II — Planejar e preparar o RED
+**Objetivo:** validar a experiência visual e interativa antes de construir o servidor.
 
-**Objetivo:** definir como a mudança será construída e demonstrar que os testes
-conseguem detectar a ausência do novo comportamento.
+**Quando se aplica:** toda spec que cria ou altera telas executa o Ato II. **Specs sem interface pulam automaticamente o Ato II** (marcadas como `skipped`).
 
-**Sua participação:** você confirma escolhas de produto ou estratégia que
-alteram o resultado. Os detalhes técnicos que o repositório consegue comprovar
-podem ser derivados do código, da stack e das convenções do projeto.
+**O que entra:** telas montadas com dados falsos gerados a partir do modelo de dados da spec, regras de negócio simuladas, seletor de papel para testar permissões, componentes do registro visual (React + Tailwind 4), aplicação do [Tema](./theme.md) e tarefas `[DESIGN]`.
 
-**Prova técnica:** o agente registra as tarefas, os contratos, as informações
-afetadas, as possíveis falhas e a reversibilidade na spec. Depois, transforma
-os cenários BDD em testes TDD executáveis e observa o **RED**, uma falha causada
-pela funcionalidade que ainda não existe.
+**Gate:** o Ato II termina quando as telas, os estados e as sugestões de revisão estão aprovados:
 
-O Ato II termina quando as tarefas e os testes permitem registrar:
+```text
+Mockup Gate: Passed
+```
+
+### Ato III: Planejar
+
+**Objetivo:** definir como o servidor e a aplicação serão construídos e provar que os testes detectam a ausência do comportamento.
+
+**O que entra:** migrations e plano do servidor derivados do contrato em `spec.json`, lista de tarefas com dependências, testes TDD derivados dos cenários BDD e a comprovação do **RED** (o teste falha exatamente porque o comportamento ainda não existe).
+
+**Gate:** o Ato III termina quando o plano, as tarefas e o RED válido permitem registrar:
 
 ```text
 Plan Gate: Passed
 ```
 
-O RED precisa falhar pelo motivo esperado. Erro de sintaxe, dependência ausente
-ou ambiente quebrado não prova que o teste protege o comportamento.
+Erro de sintaxe, dependência ausente ou ambiente quebrado não valem como RED.
 
-### Ato III — Entregar e conferir o resultado
+### Ato IV: Entregar
 
-**Objetivo:** implementar cada tarefa e reunir evidências atuais de que o
-resultado atende à definição.
+**Objetivo:** implementar cada tarefa e reunir evidências atuais de que o resultado atende ao contrato.
 
-**Sua participação:** você acompanha novas escolhas ou mudanças de escopo. O
-agente registra cada comando executado e apresenta o resultado verificável,
-sem exigir que você conduza os ciclos de teste.
+**O que entra:** cada tarefa de código segue o ciclo `RED -> GREEN -> REFACTOR`, com execução das suítes de teste em uma aba do [Herdr](./herdr.md), conferência de aceite, regressão completa, rastreabilidade entre requisitos e testes e atualização da documentação.
 
-**Prova técnica:** cada tarefa de código parte de um teste que falha pelo motivo
-esperado, recebe a menor implementação capaz de deixá-lo verde e termina com
-refatoração protegida pela suíte:
-
-```text
-RED → GREEN → REFACTOR
-```
-
-- **RED:** o teste falha pela razão esperada.
-- **GREEN:** a menor implementação faz o teste passar.
-- **REFACTOR:** o código é melhorado sem mudar o comportamento.
-
-Depois, o agente executa o aceite e a regressão completa, verifica a ligação
-entre cada requisito e seu teste, atualiza os registros permanentes do projeto
-e reconstrói a documentação aplicável.
-
-O Ato III termina quando o aceite, a regressão e a documentação permitem
-registrar:
+**Gate:** o Ato IV termina com:
 
 ```text
 Delivery Gate: Passed
 Status: Reviewing
 ```
 
-Depois do aceite final, a spec passa por `review/` para `completed/`, com
-`Status: Complete`. A entrega concluída possui código e evidência atual. Você pode
-abrir a spec e localizar os comandos, os resultados e os testes que comprovam
-esse estado.
+Depois do aceite final, a spec passa de `review/` para `completed/` com `Status: Complete`.
+
+## Fases da milestone
+
+O projeto trabalha em **uma milestone por vez**, registrada em `.specsfy/project.json`. Cada milestone percorre quatro fases:
+
+```text
+Definição -> Mockup -> Construção -> Lançamento
+```
+
+| Fase | O que acontece na milestone |
+| --- | --- |
+| **Definição** | As specs da milestone completam o Ato I e fecham o contrato estruturado |
+| **Mockup** | As specs com tela executam o Ato II; specs sem tela podem adiantar apenas o plano do Ato III, sem código de servidor |
+| **Construção** | As specs completam o Ato III (quando ainda não concluído) e o Ato IV, implementando servidor, testes e documentação |
+| **Lançamento** | Conferência final, changelog, versão escolhida livremente e encerramento da milestone |
+
+Regras importantes das milestones:
+
+- **Aprovação conjunta do mockup:** `specsfy mockup approve --milestone` aprova o mockup da milestone inteira e fixa o contrato antes de iniciar a fase de Construção.
+- **Spec tardia:** se uma demanda nova surgir depois de a milestone já estar em andamento, ela entra na próxima milestone.
+- **Hotfix:** correções urgentes em produção rodam como uma spec própria fora da milestone ativa e geram um lançamento patch.
+- **Mudança após aprovação:** se algo mudar no Ato I depois da aprovação, o Specsfy reabre apenas a spec afetada, sem invalidar o restante da milestone.
 
 ## Como BDD e TDD trabalham juntos
 
-O BDD (desenvolvimento orientado por comportamento) descreve o resultado que
-produto e desenvolvimento precisam discutir. O TDD (desenvolvimento orientado
-por testes) transforma esse comportamento em uma prova executável no projeto.
-
-O **BDD** descreve o comportamento em uma linguagem que produto,
-desenvolvimento e testes conseguem discutir. Por exemplo:
+O **BDD** descreve o comportamento esperado em cenários legíveis que produto e desenvolvimento conseguem revisar juntos:
 
 ```gherkin
 Cenário: cliente solicita recuperação de senha
@@ -245,96 +162,26 @@ Cenário: cliente solicita recuperação de senha
   Então o sistema confirma a solicitação sem revelar informações privadas
 ```
 
-Esse cenário mostra a regra de negócio e o resultado esperado, mas o texto
-Gherkin
-não é executado como uma suíte separada pelo Specsfy.
-
-O **TDD** transforma o comportamento em testes executáveis na ferramenta já
-usada pelo projeto. Primeiro o teste falha pelo motivo correto, para que em
-seguida a implementação faça esse teste passar. Em resumo:
-
-- BDD define **o comportamento que importa**.
-- TDD comprova **que o código apresenta esse comportamento**.
-
-Essa ligação evita uma descrição clara sem prova automática e também impede
-que um teste técnico seja aceito sem representar a necessidade registrada.
+O **TDD** transforma esses cenários em testes executáveis na ferramenta do projeto. Primeiro o teste falha pelo motivo correto (**RED**), depois a menor implementação o deixa verde (**GREEN**) e o código é refinado mantendo a suíte verde (**REFACTOR**).
 
 ## O agente conduz as transições
 
-As skills dividem responsabilidades, mas você não precisa operar o fluxo como
-uma lista de comandos. Quando uma etapa depende de outra, o agente:
-
-1. informa de qual skill está saindo e para qual está indo.
-2. explica a pendência que motivou a transição.
-3. resolve a pendência na skill responsável.
-4. retorna à etapa anterior quando necessário.
-
-Por exemplo, se a implementação encontrar um teste ausente, o agente volta ao
-planejamento e à preparação TDD, obtém um RED válido e só então retoma o código.
-Ele não aprova um gate apenas para contornar a pendência.
-
-Quando a entrega exige orientação técnica, o cabeçalho e a seção 8 da spec
-registram os [especialistas acionados durante o fluxo](specialists.md#especialistas-dentro-do-fluxo).
+As skills dividem responsabilidades, mas você não precisa operar o fluxo manualmente. Quando uma etapa depende de outra, o agente informa a transição, explica a pendência, resolve o que falta na etapa correta e retoma o ponto anterior.
 
 ## Mudanças durante o trabalho
 
-Se a necessidade mudar depois que a spec já existe, explique a alteração em
-linguagem normal. O novo requisito entra na mesma `spec.md`, sem criar uma
-segunda especificação.
+Se a necessidade mudar depois que a spec já existe, descreva a alteração em linguagem normal usando [`specsfy-update-spec`](./skills/specsfy-update-spec.md). O Specsfy reabre somente os atos cujas provas perderam validade:
 
-O Specsfy reabre somente as provas que perderam validade:
+- mudança de comportamento reabre desde o Ato I (somente na spec afetada);
+- mudança apenas no plano técnico reabre os Atos III e IV;
+- evidência desatualizada exige apenas repetir a verificação correspondente.
 
-- Uma mudança de comportamento reabre definição, plano e entrega.
-- Uma mudança apenas na estratégia técnica reabre plano e entrega.
-- Uma evidência desatualizada exige somente a repetição da validação
-  correspondente.
+## Visão permanente do projeto
 
-Use [`specsfy-update-spec`](skills/specsfy-update-spec.md) para
-incorporar a nova instrução. A skill informa quais gates perderam validade e
-retoma a primeira etapa afetada.
-
-## Informações que permanecem entre entregas
-
-Além da spec de cada entrega, o projeto mantém informações que valem para o
-sistema inteiro:
-
-- `PROJECT.md`: finalidade, capacidades e limites do projeto.
-- `.specsfy/STACK.md`: tecnologias estruturais e suas evidências.
-- `.specsfy/RULES.md`: convenções confirmadas para o trabalho.
-- `.specsfy/DATABASE.md`: visão da persistência e das relações.
-
-O agente consulta esses arquivos antes de planejar e os revisa durante a
-implementação. Assim, uma nova entrega começa com a arquitetura, as convenções
-e o banco já documentados.
-
-## O que você encontra ao final
-
-Uma mudança completa deixa na `spec.md` um caminho auditável entre requisito,
-teste, tarefa e evidência:
-
-- a intenção e as escolhas estão na spec.
-- cada requisito aponta para condições de aceite.
-- os cenários BDD explicam o comportamento.
-- os testes TDD demonstram o resultado no código.
-- as tarefas registram execução e evidências.
-- os gates mostram quais etapas foram realmente comprovadas.
-- a documentação reflete o sistema implementado.
-
-Para consultar esse estado sem alterar arquivos, rode `specsfy progress`,
-descrito em [Ver o progresso](reference.md#ver-o-progresso).
+Além das specs individuais, o Specsfy mantém arquivos consolidados por área em `.specsfy/<area>.json` (com Markdown gerado, como `PROJECT.md`, `.specsfy/STACK.md`, `.specsfy/RULES.md` e `.specsfy/DATABASE.md`). Cada item registra seu estado (`previsto`, `implementado` ou `divergente`) e a spec de origem.
 
 ## Limites do método
 
-O método não define requisitos importantes sem você, não transforma toda ideia
-em spec e não trata pesquisa como requisito aprovado. Também não aceita erro de
-ambiente como RED nem substitui os testes e as ferramentas do seu projeto.
+O método não define requisitos importantes sem você, não transforma toda ideia em spec e não trata pesquisa como requisito aprovado. Também não aceita erro de ambiente como RED nem substitui os testes da sua aplicação.
 
-## Justificativa de tamanho
-
-Este guia mantém os três atos, os gates e a relação entre BDD e TDD na mesma
-página para que você possa comparar o percurso completo sem alternar entre
-explicações parciais.
-
-O [guia de instalação](installation.md) prepara o CLI e o framework. Depois,
-o [primeiro projeto](getting-started.md) aplica os três atos a uma página de
-boas-vindas e mostra os gates na `spec.md`.
+Siga agora para a [Referência do método](./method-reference.md) ou para a [Instalação](./installation.md).
