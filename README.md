@@ -10,7 +10,7 @@
 <h1 align="center">Specsfy</h1>
 
 <p align="center">
-  Transforme uma ideia em software testado a partir de uma especificação única, conduzida por agentes de IA.
+  Gestor total do seu projeto de software com agentes de IA: do MVP à marca, ao mockup com tema OKLCH, ao sistema testado e à documentação em PDF.
 </p>
 
 <p align="center">Um projeto da <a href="https://promovaweb.com">Promovaweb</a></p>
@@ -38,33 +38,34 @@
 
 ## O que é
 
-Specsfy é uma metodologia executável para levar uma ideia até software testado.
-A pessoa conversa com o agente. As skills organizam requisitos, testes e tarefas
-em uma especificação única. Cada etapa entrega um resultado conferível antes da
-próxima. O mesmo identificador acompanha a história do pedido até a
-verificação.
+O Specsfy 2.0 é um framework executável que reúne o ciclo inteiro de um
+projeto de software dentro do próprio repositório do usuário: planejamento de
+MVP, estratégia e identidade de marca, especificações em quatro atos (Definir,
+Mockup, Planejar e Entregar), tema OKLCH e componentes React + Tailwind 4,
+sistema em Laravel (PHP, Go ou Rust), testes automatizados, documentação em
+PDF, tarefas do dia a dia, colaboração e uma equipe de 12 agentes de IA.
 
-Esta apresentação mostra como instalar e usar o produto. O monorepo
-[`promovaweb/specsfy`](https://github.com/promovaweb/specsfy) reúne a
-metodologia, os especialistas, os agentes Hermes e a documentação em módulos
-com responsabilidades próprias. O binário `specsfy` (CLI, TUI, MCP e painel
-web) vive no repositório
+Cada spec guarda os blocos estruturados do contrato em `spec.json` e o texto
+legível em `spec.md` com marcadores estáveis. Cada milestone avança por quatro
+fases verificáveis (Definição, Mockup, Construção e Lançamento), garantindo
+que a interface seja aprovada antes do código de servidor. O framework funciona
+em português (`pt-BR`) e inglês (`en`): as skills são escritas em inglês e
+produzem documentos e respostas no idioma configurado do projeto.
+
+Este repositório, [`promovaweb/specsfy`](https://github.com/promovaweb/specsfy),
+reúne o método, as 51 skills do inventário (incluindo as famílias fundidas de
+MVP, Marca e Design), os 32 especialistas, o kit padrão de 12 agentes em
+`agents/`, o guia do usuário e o ebook. O binário `specsfy` (CLI, TUI, MCP e
+painel web com 11 áreas) vive em
 [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 | Modo | Como se usa | Para quem |
 | --- | --- | --- |
-| Skills | `specsfy-*` dentro do agente | conduzir a especificação e a entrega |
+| Skills | `specsfy-*` dentro do agente | conduzir MVP, marca, specs, design, código, testes e docs |
+| Painel web | `specsfy serve` | operar as 11 áreas do projeto no navegador, com login opcional |
 | CLI | `specsfy <comando>` | terminal, scripts e CI |
-| TUI | `specsfy` | acompanhar specs, gates e tarefas |
-| MCP | `specsfy mcp` | agentes que acessam o projeto por ferramentas |
-
-A versão 2 está em desenvolvimento na branch
-[`v2`](https://github.com/promovaweb/specsfy/tree/v2). Ela acrescenta o fluxo
-`mockup-first`, com o mockup real antes do servidor, o status e o tempo das
-tarefas, os agentes por papel e o painel web aberto por `specsfy serve`.
-Projeto sem `.specsfy/project.json` continua igual à versão 1. Veja a
-[jornada mockup-first](docs/user/v2-journey.md) e o
-[guia de migração](docs/user/migration-v2.md).
+| TUI | `specsfy` | acompanhar specs, tarefas, chat, agentes, sistema, testes e docs |
+| MCP | `specsfy mcp` | agentes que acessam e atualizam o projeto por ferramentas |
 
 ## Instalação
 
@@ -77,31 +78,21 @@ specsfy --version
 ```
 
 O pacote npm baixa e confere o executável da plataforma na primeira execução.
-Para instalar sem npm, baixe de `get.specsfy.dev` o lançador em Node.js, que
-faz o mesmo download na primeira execução:
+Para instalar sem npm, use o script da release do
+[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli):
 
 ```bash
-mkdir -p "$HOME/.local/bin"
-curl -fL get.specsfy.dev -o "$HOME/.local/bin/specsfy"
-chmod +x "$HOME/.local/bin/specsfy"
+curl -fsSL https://raw.githubusercontent.com/promovaweb/specsfy-cli/main/scripts/install.sh | bash
 ```
 
-Cada [GitHub Release do CLI](https://github.com/promovaweb/specsfy-cli/releases) publica os
-cinco executáveis e o `SHA256SUMS`. O executável compilado não depende de
-Node.js nem de Bun. Baixe o da sua plataforma, confira o hash e coloque-o em um
-diretório do `PATH`. O script `scripts/install.sh` do
-[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli) faz esse download e
-a conferência.
-
-Para atualizar o CLI e as skills do projeto:
+Cada [GitHub Release do CLI](https://github.com/promovaweb/specsfy-cli/releases)
+publica os cinco executáveis (Linux x64/arm64, macOS x64/arm64 e Windows x64)
+e o `SHA256SUMS`. Para atualizar o binário e as skills do projeto:
 
 ```bash
 specsfy upgrade
 specsfy update --project .
 ```
-
-`upgrade` troca o próprio binário. `update` atualiza skills, templates e blocos
-gerenciados no projeto consumidor.
 
 ## Primeiros passos
 
@@ -109,137 +100,119 @@ gerenciados no projeto consumidor.
 cd caminho/do/projeto
 specsfy doctor --project .
 specsfy install --project .
-specsfy skills list
-specsfy progress --project .
+specsfy project language pt-BR
+specsfy agents kit install
+specsfy serve
 ```
 
-`doctor` confere o runtime, o terminal e as configurações. Com `--project`,
-ele também confere Git, o CLI de skills e o token do GitHub do projeto. `install` publica as skills base em `.agents/skills/`, grava
-`.specsfy/Spec.md` e reconcilia os blocos gerenciados de `AGENTS.md` e
-`CLAUDE.md`. Uma instalação nova pode mostrar zero specs. Isso confirma que o
-CLI lê o projeto.
+`install` publica as skills do inventário em `.agents/skills/` e
+`.claude/skills/`, grava `.specsfy/Spec.md`, configura o MCP dos quatro
+agentes e reconcilia os blocos gerenciados de `AGENTS.md` e `CLAUDE.md`.
+`agents kit install` instala os 12 perfis de agentes em `.specsfy/agents/`.
 
-A primeira spec nasce na conversa com o agente:
+O fluxo principal do 2.0 segue a ordem **MVP, Marca, specs, mockup e tema,
+sistema**:
 
 ```text
 Use a skill specsfy-setup para preparar este projeto.
-Use a skill specsfy-01-inbox para capturar: criar uma página /boas-vindas que cumprimente a pessoa pelo nome.
+Use a skill specsfy-00-mvp para planejar o MVP do produto.
+Use a skill specsfy-brand para definir a marca e gerar o manual.
+Use a skill specsfy-01-inbox para capturar: criar uma página /boas-vindas.
 ```
 
-O agente grava a captura em `specs/inbox/`. A skill `specsfy-setup` lê o
-projeto antes de perguntar e registra o perfil de interação em
-`.specsfy/USER-PROFILE.md`.
-
-Em um projeto iniciado com o [GitHub Spec Kit](https://github.com/github/spec-kit),
-`specsfy-setup` lê `.specify/memory/constitution.md` e os arquivos de
-`specs/`. A skill publica uma ponte de leitura em `.specsfy/SPECKIT.md` e
-preserva os artefatos originais nos mesmos caminhos.
+Em projetos iniciados com o [GitHub Spec Kit](https://github.com/github/spec-kit),
+`specsfy-setup` lê `.specify/memory/constitution.md` e publica uma ponte de
+leitura em `.specsfy/SPECKIT.md` sem alterar os arquivos originais.
 
 ## Uso
 
-Para abrir a TUI, rode `specsfy` sem argumentos dentro da pasta do projeto.
-Não é preciso escrever `tui`:
+### Skills fundidas e auxiliares (51 no inventário)
 
-```bash
-specsfy
-```
+MVP, Marca e Design foram fundidos no próprio Specsfy, sem precisar instalar
+repositórios externos:
 
-`specsfy tui` só é necessário para abrir outro projeto ou já numa aba
-específica: `specsfy tui --project ../api --tab specs`.
+- **Método e entrega:** `specsfy-setup`, `specsfy-00-mvp`, `specsfy-01-inbox`
+  a `specsfy-06-implement`, `specsfy-update-spec`, `specsfy-interviewer`,
+  `specsfy-milestones`, `specsfy-mockup-review`, `specsfy-changelog`,
+  `specsfy-bug-report`, `specsfy-bug-fix` e `specsfy-documentator`.
+- **MVP (10 skills):** `specsfy-mvp-problem`, `specsfy-mvp-audience`,
+  `specsfy-mvp-product`, `specsfy-mvp-market`, `specsfy-mvp-pricing`,
+  `specsfy-mvp-saas`, `specsfy-mvp-technology`, `specsfy-mvp-marketing`,
+  `specsfy-mvp-progress` e `specsfy-mvp-document`.
+- **Marca (9 skills):** `specsfy-brand` e as especialistas `strategy`,
+  `naming`, `voice`, `identity`, `logo`, `applications`, `manual` e `audit`.
+- **Design (10 skills):** `specsfy-design` e as especialistas `system` (com
+  regras OKLCH, contraste WCAG 2.2/APCA e 12 conjuntos de fontes),
+  `components` (React + Tailwind 4 com shadcn/ui, ReUI e Kokonut UI),
+  `screens`, `motion`, `responsive`, `accessibility`, `review`, `viewspec` e
+  `content`.
+- **Áreas do 2.0 (6 skills):** `specsfy-tasks`, `specsfy-git`, `specsfy-docs`,
+  `specsfy-system`, `specsfy-testing` e `specsfy-collab`.
 
-Consulte o estado e o progresso:
+### Especialistas por stack (32 no catálogo)
 
-```bash
-specsfy status
-specsfy progress --project .
-specsfy progress --project . --json
-specsfy progress --project . --watch
-```
-
-Trabalhe com specs, tarefas e gates:
-
-```bash
-specsfy specs list
-specsfy specs show 0001 --content
-specsfy tasks next 0001
-specsfy gate spec 0001
-specsfy gate tasks 0001
-specsfy verify --boundary local
-```
-
-`gate` aprova com código `0` e reprova com `10`. `verify` executa a política
-inteira, inclusive a verificação usada no CI. O progresso apenas lê: ele projeta
-checkboxes e gates sem alterar a fonte normativa da spec.
-
-Instale especialistas por stack quando precisar:
+Instale especialistas sob demanda conforme a tecnologia do projeto:
 
 ```bash
 specsfy install --project . --detected
 specsfy skills install specsfy-specialist-laravel --project .
 ```
 
-O catálogo tem 32 especialistas: Laravel, Laravel for Go, Laravel for Rust, MCP,
-Supabase, PostgreSQL, MySQL, MongoDB, Redis, Modelagem, Arquitetura,
-Interface, Componentes de UI, React, Tailwind CSS, Inertia, Storybook, Dados do mockup, Next.js, TypeScript, Docker,
-Servidor, Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de
-Aplicações, Code Review, Debugging e Pesquisa. O guia de cada um está em
-[docs/user/specialists.md](docs/user/specialists.md).
+O catálogo reúne 32 especialistas com paridade entre **Laravel PHP**,
+**Laravel for Go** e **Laravel for Rust**, além de React, Inertia, Tailwind
+CSS, Storybook, Dados do mockup, Componentes de UI, Interface, TypeScript,
+MCP, bancos de dados, Docker, Servidor, Cloudflare, Entrega, Observabilidade,
+Testes, Segurança de Aplicações, Code Review, Debugging, Git e Pesquisa. O
+guia completo está em [docs/user/specialists.md](docs/user/specialists.md).
 
-Uma recomendação do agente não instala o especialista. A pessoa confirma a
-instalação.
+### Comandos do dia a dia
+
+```bash
+specsfy                               # abre a TUI
+specsfy serve                         # abre o painel web com 11 áreas
+specsfy status                        # visão geral do projeto
+specsfy gate spec 0001                # confere o Ato I (contrato da spec)
+specsfy mockup approve --milestone    # aprova o mockup da milestone inteira
+specsfy verify --boundary local       # política inteira do projeto
+```
 
 ## Uso com agentes
 
-O `install` publica as skills em `.agents/skills/`, no formato universal.
+O `install` publica as skills em `.agents/skills/` e `.claude/skills/` e
+configura o servidor MCP para
 [Claude Code](https://github.com/anthropics/claude-code),
-[Codex](https://github.com/openai/codex) e
-[OpenCode](https://github.com/anomalyco/opencode) leem a mesma metodologia a
-partir do projeto. A key `skills.agents` aceita outros alvos separados por
-vírgula:
+[Codex](https://github.com/openai/codex), Antigravity CLI e
+[OpenCode](https://github.com/anomalyco/opencode).
 
-```bash
-specsfy config set skills.agents universal,claude-code,codex,opencode
-```
-
-O contrato fica em `.specsfy/Spec.md`. As skills ficam em `.agents/skills/`.
-
-Para expor o projeto por MCP, adicione o servidor ao cliente:
-
-```json
-{
-  "mcpServers": {
-    "specsfy": { "command": "specsfy", "args": ["mcp"] }
-  }
-}
-```
-
-No Claude Code, o caminho curto é `claude mcp add specsfy -- specsfy mcp`. As
-ferramentas de leitura consultam specs, gates e progresso. As ferramentas de
-escrita alteram arquivos do projeto e não pedem confirmação. Comece por
-`project_status` e confirme o efeito antes de alterar. `specsfy mcp --list`
-mostra todas as ferramentas, resources e prompts.
+O kit padrão de **12 agentes** vive em `agents/` (`coder`, `specs`, `produto`,
+`dados`, `interface`, `arquitetura`, `seguranca`, `revisor`, `gestor`,
+`geral`, `marca` e `docs`), com estrutura compatível com o Hermes (`SOUL.md`,
+`config.yaml`, `mcp.json`, `distribution.yaml`, `skills/`, `cron/` e
+`memory/`), rodando diretamente pelo `herdr-core` com limites de execução
+proativa, perguntas estruturadas via MCP (`questions_ask`) e propostas de
+mudança para aprovação humana. Veja [docs/user/agents.md](docs/user/agents.md).
 
 ## Saída para scripts
 
-Todos os comandos aceitam `--json`, com o envelope `{ ok, command, data }` ou
-`{ ok, command, error }`:
+Todos os comandos aceitam `--json` e `--lang <pt-BR|en>`, com envelope
+`{ ok, data }` ou `{ ok, error }`. `gate` aprova com código `0` e reprova com
+`10`. A [referência dos comandos](docs/user/cli-reference.md) detalha opções e
+códigos de saída.
+
+## Migração
+
+Projetos da v1, do fluxo `classic`, do `mockup-first` anterior, do
+[MVPFy](https://github.com/promovaweb/mvpfy), do
+[Designfy](https://github.com/promovaweb/designfy) ou com perfis Hermes
+migram para o 2.0 com um único comando:
 
 ```bash
-specsfy progress --project . --json
-specsfy gate spec 0001 --json
+specsfy migrate             # simulação (--dry-run), sem alterar arquivos
+specsfy migrate --apply     # backup, aplicação das 6 etapas e relatório
 ```
 
-| Código | Significado |
-| --- | --- |
-| `0` | sucesso |
-| `1` | falha geral, sem classificação específica |
-| `2` | uso inválido de argumentos, opções ou subcomando |
-| `3` | configuração inválida ou diagnóstico com requisito reprovado |
-| `6` | recurso não encontrado, como o projeto ou a spec |
-| `10` | gate ou validação reprovada |
-
-`specsfy --help` lista todos os códigos. A
-[referência dos comandos](docs/user/cli-reference.md) detalha as opções.
+Consulte o [guia de migração para o 2.0](docs/user/migration-v2.md) e o
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Documentação
 
@@ -248,32 +221,33 @@ A documentação publicada fica em
 repositório, [`docs/README.md`](docs/README.md) separa o percurso de uso do
 percurso de desenvolvimento.
 
-- [Guia do usuário](docs/user/README.md): instalação, primeira entrega e rotina
-  com o CLI.
-- [Referência dos comandos](docs/user/cli-reference.md): argumentos, opções e
-  códigos de saída.
-- [Casos de uso](docs/user/use-cases.md): receitas por situação, do bug ao MVP.
-- [Exemplos completos](docs/user/examples.md): os arquivos de uma entrega real e
-  mensagens prontas para cada etapa.
-- [Referência rápida](docs/user/reference.md): arquivos, estados, gates, IDs,
-  skills, comandos e glossário em uma página.
-- [Deploy](docs/user/deploy.md): release, servidores e produção em Docker Swarm
-  com o especialista `specsfy-specialist-delivery`.
-- [Edição em PDF e EPUB](ebook/): o mesmo guia do usuário em formato portátil.
-- [Tutorial completo](specsfy/README.md): uma primeira entrega passo a passo, da
-  captura à verificação.
-
-A aplicação interna em [`example/`](example/) valida o framework em um projeto
-real. O manual de marca em `brand/Specsfy-Manual-de-Marca.pdf` é gerado a partir
-de `brand/` com `make brand-guide`.
+- [Guia do usuário do 2.0](docs/user/README.md): percurso completo, instalação
+  e primeira entrega.
+- [As 11 áreas do painel](docs/user/areas.md): Projeto, Tarefas, Código, MVP,
+  Marca, Interface, Sistema, Testes, Docs, Agentes, Operação e Caixa de
+  atenção.
+- [Metodologia](docs/user/method.md) e
+  [Referência do método](docs/user/method-reference.md): quatro atos, contrato
+  em `spec.json` e fases da milestone.
+- [MVP](docs/user/mvp.md), [Marca](docs/user/brand.md),
+  [Tema OKLCH](docs/user/theme.md) e [PDF](docs/user/pdf.md): áreas fundidas
+  no 2.0.
+- [Colaboração](docs/user/collaboration.md), [Tarefas](docs/user/tasks.md),
+  [Código](docs/user/code.md), [Agentes](docs/user/agents.md) e
+  [Idiomas](docs/user/languages.md).
+- [Migrar para o 2.0](docs/user/migration-v2.md),
+  [Casos de uso](docs/user/use-cases.md),
+  [Referência dos comandos](docs/user/cli-reference.md) e
+  [Edição em PDF e EPUB](ebook/).
 
 ## Feito com
 
 | Projeto | Para quê |
 | --- | --- |
 | [Specsfy CLI](https://github.com/promovaweb/specsfy-cli) | binário `specsfy`: CLI, TUI, MCP e painel web |
-| [Node.js](https://github.com/nodejs/node) | scripts, testes e ebook deste repositório |
-| [skills](https://github.com/vercel-labs/skills) | instalação de skills no projeto |
+| [Node.js](https://github.com/nodejs/node) | scripts de validação do framework |
+| [skills](https://github.com/vercel-labs/skills) | instalação de skills nos agentes |
+| [Herdrfy](https://github.com/promovaweb/herdrfy) | integração com o `herdr-core` para os 12 agentes |
 
 ## Comunidade e suporte
 
@@ -288,7 +262,7 @@ de `brand/` com `make brand-guide`.
 
 Leia o [CONTRIBUTING.md](CONTRIBUTING.md) antes de alterar o código. Ele
 descreve o ambiente, os comandos de validação e o fluxo de release do
-framework. Mudanças no binário vão para o
+framework. Mudanças no binário e no painel vão para o
 [`specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
 
 ## Promovaweb

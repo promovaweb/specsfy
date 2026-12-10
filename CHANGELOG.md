@@ -14,24 +14,15 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ## [Unreleased]
 
-### Alterado
-
-- O binário `specsfy` e o painel web saem deste repositório para o
-  [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli), com
-  versão, changelog, release e pacote npm próprios. As pastas `cli/` e `web/`,
-  os workflows `CLI` e `CLI Release` e o `scripts/install-cli.sh` (no
-  `specsfy-cli`, `scripts/install.sh`) deixam o framework.
-- `VERSION` passa a valer só para o framework: skills, especialistas, agentes
-  Hermes, guia e ebook. O `make verify-version` deixa de olhar para o CLI.
-- `scripts/release.mjs` prepara e publica só o framework: `VERSION`, sincronia
-  do `example/`, sinais dos especialistas, ebook, testes, tag e GitHub Release
-  com o PDF e o EPUB do ebook.
-- Guia, `README.md`, `CONTRIBUTING.md`, `AGENTS.md` e `docs/develop/` citam o
-  repositório do binário por link; a página de referência do CLI continua no
-  guia.
-
 ### Adicionado
 
+- **Fusão das skills de MVP, Marca e Design no Specsfy 2.0 (29 skills novas no inventário):**
+  - Família `specsfy-mvp-*` (10 skills fundidas do MVPFy): `specsfy-mvp-problem`, `specsfy-mvp-audience`, `specsfy-mvp-product`, `specsfy-mvp-market`, `specsfy-mvp-pricing`, `specsfy-mvp-saas`, `specsfy-mvp-technology`, `specsfy-mvp-marketing`, `specsfy-mvp-progress` e `specsfy-mvp-document` (schema `.specsfy/mvp.json` e `MVP.md` com 37 seções e marcadores estáveis).
+  - Família `specsfy-brand*` (9 skills fundidas do Brandfy): orquestradora `specsfy-brand` e especialistas `specsfy-brand-strategy`, `specsfy-brand-naming`, `specsfy-brand-voice`, `specsfy-brand-identity`, `specsfy-brand-logo`, `specsfy-brand-applications`, `specsfy-brand-manual` e `specsfy-brand-audit`.
+  - Família `specsfy-design*` (10 skills fundidas do Designfy, voltadas exclusivamente a React + Tailwind 4 + shadcn/ui, ReUI e Kokonut UI): orquestradora `specsfy-design` e especialistas `specsfy-design-system`, `specsfy-design-components`, `specsfy-design-screens`, `specsfy-design-motion`, `specsfy-design-responsive`, `specsfy-design-accessibility`, `specsfy-design-review`, `specsfy-design-viewspec` e `specsfy-design-content`, mais os 6 arquivos JSON de regras como dados em `skills/specsfy-design-system/data/` (`color-rules.json`, `fonts.json`, `type-scale.json`, `radius.json`, `density.json`, `motion.json`).
+- **6 novas skills auxiliares do Specsfy 2.0** registradas em `skills/inventory.json` (total de 51 skills): `specsfy-tasks`, `specsfy-git`, `specsfy-docs`, `specsfy-system`, `specsfy-testing` e `specsfy-collab`.
+- **Kit padrão de 12 agentes em `agents/`:** `agents/catalog.json` (bilíngue `pt-BR`/`en`), `agents/README.md`, 3 skills compartilhadas em `agents/_shared/skills/` (`specsfy-agent-autonomy`, `specsfy-agent-findings`, `specsfy-agent-memory`) e os 12 perfis (`coder`, `specs`, `produto`, `dados`, `interface`, `arquitetura`, `seguranca`, `revisor`, `gestor`, `geral`, `marca`, `docs`) na estrutura compatível com o Hermes e prontos para execução direta pelo `herdr-core`.
+- **Guia do usuário do Specsfy 2.0 (`docs/user/`):** 9 páginas novas (`areas.md`, `collaboration.md`, `tasks.md`, `mvp.md`, `brand.md`, `theme.md`, `pdf.md`, `code.md`, `languages.md`) e 7 páginas reescritas ou atualizadas (`README.md`, `method.md`, `method-reference.md`, `agents.md`, `migration-v2.md`, `installation.md`, `getting-started.md`).
 - `npm run example:sync` e `npm run example:sync:check`
   (`scripts/sync-example.mjs`): a sincronia das skills do `example/` em Node,
   com o mesmo resultado do script do CLI.
@@ -88,3 +79,26 @@ continua no `CHANGELOG.md` daquele repositório.
 - Atualização de projetos existentes: `specsfy mockup init` reescreve o kit
   do mockup com a barra nova, citado no guia do painel, na migração para a
   v2 e na referência de mockup da `specsfy-06-implement`.
+
+### Alterado
+
+- **Skills do método atualizadas para o Specsfy 2.0:** `specsfy-01-inbox` a `specsfy-06-implement`, `specsfy-milestones`, `specsfy-mockup-review` e `specsfy-documentator` reescritas em inglês com saída no idioma configurado em `.specsfy/project.json`, alinhadas aos quatro atos (`I Definir`, `II Mockup`, `III Planejar`, `IV Entregar`), aos 10 blocos de `spec.json#contract` com marcadores estáveis no `spec.md`, às fases da milestone (`definition`, `mockup`, `construction`, `launch`), ao protocolo MCP de perguntas (`questions_ask`) e à paridade entre Laravel PHP, Laravel for Go e Laravel for Rust.
+- O binário `specsfy` e o painel web saem deste repositório para o
+  [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli), com
+  versão, changelog, release e pacote npm próprios. As pastas `cli/` e `web/`,
+  os workflows `CLI` e `CLI Release` e o `scripts/install-cli.sh` (no
+  `specsfy-cli`, `scripts/install.sh`) deixam o framework.
+- `VERSION` passa a valer só para o framework: skills, especialistas, agentes
+  Hermes, guia e ebook. O `make verify-version` deixa de olhar para o CLI.
+- `scripts/release.mjs` prepara e publica só o framework: `VERSION`, sincronia
+  do `example/`, sinais dos especialistas, ebook, testes, tag e GitHub Release
+  com o PDF e o EPUB do ebook.
+- Guia, `README.md`, `CONTRIBUTING.md`, `AGENTS.md` e `docs/develop/` citam o
+  repositório do binário por link; a página de referência do CLI continua no
+  guia.
+
+### Removido
+
+- Dependência externa do Designfy e do MVPfy nas skills do método e no guia de
+  instalação: as capacidades de MVP, Marca e Design passam a fazer parte do
+  próprio inventário do Specsfy.
