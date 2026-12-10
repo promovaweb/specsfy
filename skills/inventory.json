@@ -45,7 +45,13 @@
     "specsfy-design-accessibility": "auxiliary",
     "specsfy-design-review": "auxiliary",
     "specsfy-design-viewspec": "auxiliary",
-    "specsfy-design-content": "auxiliary"
+    "specsfy-design-content": "auxiliary",
+    "specsfy-tasks": "auxiliary",
+    "specsfy-git": "auxiliary",
+    "specsfy-docs": "auxiliary",
+    "specsfy-system": "auxiliary",
+    "specsfy-testing": "auxiliary",
+    "specsfy-collab": "auxiliary"
   },
   "renamed": {
     "specsfy-base-idea": "specsfy-01-inbox",
