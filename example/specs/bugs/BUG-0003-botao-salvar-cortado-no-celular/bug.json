@@ -1,0 +1,56 @@
+{
+  "schema": "specsfy.bug/1",
+  "id": "BUG-0003",
+  "number": 3,
+  "slug": "botao-salvar-cortado-no-celular",
+  "title": "Botão Salvar cortado no celular",
+  "status": "assigned",
+  "severity": "medium",
+  "environment": {
+    "browser": "Safari iOS 18",
+    "os": "iOS 18.2",
+    "version": "0.42.2"
+  },
+  "links": [],
+  "attachments": [],
+  "tags": [
+    "mobile",
+    "clientes"
+  ],
+  "reporter": "marina@agendaclara.com.br",
+  "createdAt": "2026-12-10T21:26:14Z",
+  "updatedAt": "2026-12-10T21:26:14Z",
+  "spec": {
+    "spec": "0007",
+    "folder": "review",
+    "slug": "0007-cadastro-clientes",
+    "task": "R003",
+    "assignedAt": "2026-12-10T21:26:14Z"
+  },
+  "duplicateOf": null,
+  "resolution": null,
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-12-10T21:26:14Z",
+      "by": "marina@agendaclara.com.br",
+      "from": null,
+      "to": "open",
+      "note": null
+    },
+    {
+      "at": "2026-12-10T21:26:14Z",
+      "by": "antigravity-cli",
+      "from": "open",
+      "to": "triaged",
+      "note": "Confirmado por Marina Costa no viewport 390 px."
+    },
+    {
+      "at": "2026-12-10T21:26:14Z",
+      "by": "antigravity-cli",
+      "from": "triaged",
+      "to": "assigned",
+      "note": "bug round of 0007-cadastro-clientes, task R003"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "specsfy": {
+      "type": "stdio",
+      "command": "specsfy",
+      "args": [
+        "mcp"
+      ],
+      "cwd": "/home/luizeof/hub/specsfy/example"
+    }
+  }
+}

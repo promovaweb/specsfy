@@ -1,0 +1,52 @@
+{
+  "schema": "specsfy.chat.channel/1",
+  "name": "clinicas-piloto",
+  "topic": "Retorno da Clínica Sorriso e da Clínica Vida",
+  "createdAt": "2026-12-10T20:01:48Z",
+  "updatedAt": "2026-12-10T20:02:15Z",
+  "messages": [
+    {
+      "id": "m-20261210-200215-a8",
+      "createdAt": "2026-12-10T20:02:15Z",
+      "author": {
+        "kind": "user",
+        "id": "carlos@agendaclara.com.br",
+        "name": "Carlos Mendes"
+      },
+      "text": "A Clínica Vida mandou a planilha com 1.240 clientes. Tem telefone repetido. @coder, pode testar a importação na TASK-0006?",
+      "mentions": [
+        "coder"
+      ],
+      "attachments": [
+        "att-20261210-200138-a9"
+      ],
+      "replyTo": null
+    },
+    {
+      "id": "m-20261210-200215-10",
+      "createdAt": "2026-12-10T20:02:15Z",
+      "author": {
+        "kind": "agent",
+        "id": "coder",
+        "name": "Agente Coder"
+      },
+      "text": "Na amostra, Ana Ribeiro e Iara Duarte têm o mesmo telefone. A importação da spec 0003 marca a segunda linha como duplicada e pede revisão; não descarta.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": "m-20261210-200215-a8"
+    },
+    {
+      "id": "m-20261210-200215-b7",
+      "createdAt": "2026-12-10T20:02:15Z",
+      "author": {
+        "kind": "user",
+        "id": "ana@agendaclara.com.br",
+        "name": "Ana Silva"
+      },
+      "text": "Clientes idosos da Clínica Sorriso pediram para confirmar por áudio no WhatsApp. Capturei na inbox para avaliarmos depois da M02.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": null
+    }
+  ]
+}

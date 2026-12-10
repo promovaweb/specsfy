@@ -1,0 +1,49 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0001",
+  "title": "Revisar texto de confirmação por WhatsApp",
+  "description": "Garantir que a mensagem enviada ao cliente traga o endereço da clínica, o nome da profissional e o botão de cancelamento.",
+  "assignee": {
+    "kind": "user",
+    "id": "ana@agendaclara.com.br"
+  },
+  "dueDate": "2026-12-12",
+  "priority": "high",
+  "status": "doing",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Validar variáveis do template",
+      "done": true
+    },
+    {
+      "id": "c2",
+      "text": "Aprovar a mensagem com a clínica piloto",
+      "done": false
+    }
+  ],
+  "specs": [
+    "0004",
+    "0005"
+  ],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [],
+  "comments": [
+    {
+      "id": "tc-20261210-200114-6b",
+      "at": "2026-12-10T20:01:14Z",
+      "author": "Ana Silva",
+      "text": "Enviei a primeira versão para a Dra. Camila validar."
+    },
+    {
+      "id": "tc-20261210-200114-fb",
+      "at": "2026-12-10T20:01:14Z",
+      "author": "Carlos Mendes",
+      "text": "Inclua o link do mapa; metade das faltas da Clínica Vida é gente que não acha a unidade Centro."
+    }
+  ],
+  "createdAt": "2026-12-10T20:01:11Z",
+  "updatedAt": "2026-12-10T20:01:14Z"
+}

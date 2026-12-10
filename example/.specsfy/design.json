@@ -1,0 +1,24 @@
+{
+  "schema": "specsfy.design/2",
+  "schema_version": "2.0.0",
+  "source": "DESIGNSYSTEM.MD",
+  "migratedAt": "2026-12-10T21:22:54Z",
+  "theme": {
+    "mode": "system",
+    "palette": "agenda-clara",
+    "primaryColor": "#0d9488"
+  },
+  "fonts": {
+    "display": "Manrope",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "radius": {
+    "preset": "friendly",
+    "value": "1rem"
+  },
+  "density": {
+    "preset": "comfortable"
+  },
+  "typeScale": "system-default"
+}

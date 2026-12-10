@@ -1,0 +1,14 @@
+{
+  "schema": "specsfy.spec/1",
+  "spec": "0010",
+  "tasks": {},
+  "stages": {},
+  "reviews": [],
+  "schedule": {
+    "id": "s-20261210-212023-a5",
+    "action": "spec",
+    "at": "2026-12-16T11:00:00-03:00",
+    "status": "scheduled",
+    "row": "2026-12-16 11:00 -03:00 · Especificar · Agendado"
+  }
+}

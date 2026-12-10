@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120">
+  <g id="layer-lockup">
+    <g id="layer-symbol">
+      <rect x="66" y="12" width="48" height="48" rx="12" fill="var(--brand-primary, #0d9488)" />
+      <circle cx="90" cy="36" r="12" fill="#ffffff" />
+      <circle cx="90" cy="36" r="4" fill="var(--brand-accent, #7c3aed)" />
+    </g>
+    <g id="layer-wordmark">
+      <text x="90" y="92" text-anchor="middle" font-family="Manrope, sans-serif" font-size="22" font-weight="700" fill="var(--brand-ink, #0f172a)">Agenda Clara</text>
+    </g>
+  </g>
+</svg>

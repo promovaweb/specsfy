@@ -1,0 +1,20 @@
+# Specsfy 2.0 agent profile: example-arquitetura
+runtime:
+  runner: "herdr-core"
+  agent: "claude-code"
+  model: "claude-sonnet-4-5"
+  effort: "medium"
+  cwd: "/home/luizeof/hub/specsfy/example"
+  writes: false
+memory:
+  git: false
+conversations:
+  git: false
+terminal:
+  backend: "local"
+  cwd: "/home/luizeof/hub/specsfy/example"
+mcp_servers:
+  specsfy:
+    command: "specsfy"
+    args: ["mcp"]
+    cwd: "/home/luizeof/hub/specsfy/example"

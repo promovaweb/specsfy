@@ -1,0 +1,44 @@
+{
+  "schema": "specsfy.spec/1",
+  "spec": "0011",
+  "tasks": {
+    "R001": {
+      "status": "open",
+      "role": "bug",
+      "updatedAt": "2026-12-10T21:26:13Z"
+    }
+  },
+  "stages": {},
+  "reviews": [
+    {
+      "at": "2026-12-10T21:25:22Z",
+      "by": "ana@agendaclara.com.br",
+      "kind": "mockup",
+      "result": "approved",
+      "summary": "Fluxo público /booking/clinica-sorriso aprovado em 344 px e 1280 px com a Dra. Paula Nogueira.",
+      "task": "T004"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-10T21:24:22Z",
+      "from": "draft",
+      "to": "defined",
+      "by": "antigravity-cli"
+    },
+    {
+      "at": "2026-12-10T21:24:23Z",
+      "from": "defined",
+      "to": "planned",
+      "by": "antigravity-cli"
+    }
+  ],
+  "bugs": [
+    {
+      "id": "BUG-0001",
+      "task": "R001",
+      "assignedAt": "2026-12-10T21:26:13Z",
+      "assignedBy": "antigravity-cli"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "specsfy.proposal/1",
+  "id": "p-20261210-200254-4e",
+  "agent": "dados",
+  "target": "database/migrations",
+  "spec": "0002",
+  "title": "Adicionar índice composto em appointments(professional_id, starts_at)",
+  "description": "Evita varrer a tabela inteira na grade semanal quando a clínica passa de 5 mil agendamentos. Em homologação, a grade da Clínica Vida caiu de 410 ms para 35 ms.",
+  "kind": "diff",
+  "diff": "--- /dev/null\n+++ b/database/migrations/2026_12_10_120000_add_professional_starts_at_index_to_appointments.php\n@@ -0,0 +1,12 @@\n+return new class extends Migration\n+{\n+    public function up(): void\n+    {\n+        Schema::table('appointments', function (Blueprint $table) {\n+            $table->index(['professional_id', 'starts_at']);\n+        });\n+    }\n+};",
+  "action": null,
+  "status": "approved",
+  "createdAt": "2026-12-10T20:02:54Z",
+  "updatedAt": "2026-12-10T20:02:54Z",
+  "decidedAt": "2026-12-10T20:02:54Z",
+  "decidedBy": "Carlos Mendes",
+  "decisionNote": "Aprovada; virou a TASK-0009 para o agente dados.",
+  "executionTerminal": null,
+  "executionSessionId": null
+}

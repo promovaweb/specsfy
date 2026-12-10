@@ -1,0 +1,27 @@
+{
+  "schema": "specsfy.agent-conversation/1",
+  "id": "conv-20261210-200253-0b",
+  "agent": "qa",
+  "title": "Lembretes no domingo",
+  "createdAt": "2026-12-10T20:02:53Z",
+  "updatedAt": "2026-12-10T20:02:53Z",
+  "terminal": null,
+  "sessionId": null,
+  "state": "active",
+  "messages": [
+    {
+      "id": "m-20261210-200253-02",
+      "role": "user",
+      "text": "Os testes de lembrete passam no domingo?",
+      "at": "2026-12-10T20:02:53Z",
+      "author": "Ana Silva"
+    },
+    {
+      "id": "m-20261210-200253-a0",
+      "role": "agent",
+      "text": "Ainda não há teste para domingo. A pergunta respondida da spec 0005 diz que o lembrete sai todos os dias; abri uma proposta de tarefa com o caso de véspera caindo no domingo.",
+      "at": "2026-12-10T20:02:53Z",
+      "author": "qa"
+    }
+  ]
+}

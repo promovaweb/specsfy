@@ -1,0 +1,42 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0009",
+  "title": "Criar índice composto em appointments (professional_id, starts_at)",
+  "description": "Proposta aprovada do agente dados: evita varrer a tabela inteira na grade semanal quando a clínica passa de 5 mil agendamentos.",
+  "assignee": {
+    "kind": "agent",
+    "id": "dados"
+  },
+  "dueDate": "2026-12-14",
+  "priority": "high",
+  "status": "doing",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Escrever a migration",
+      "done": true
+    },
+    {
+      "id": "c2",
+      "text": "Medir a grade semanal antes e depois",
+      "done": false
+    }
+  ],
+  "specs": [
+    "0002"
+  ],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [],
+  "comments": [
+    {
+      "id": "tc-20261210-200115-16",
+      "at": "2026-12-10T20:01:15Z",
+      "author": "dados",
+      "text": "Migration escrita. A grade semanal com 8 mil agendamentos caiu de 410 ms para 35 ms no banco de homologação."
+    }
+  ],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:15Z"
+}

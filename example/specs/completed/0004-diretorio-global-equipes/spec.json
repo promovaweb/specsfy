@@ -1,0 +1,14 @@
+{
+  "schema": "specsfy.spec/1",
+  "spec": "0004",
+  "tasks": {},
+  "stages": {},
+  "reviews": [],
+  "schedule": {
+    "id": "s-20261210-212022-9a",
+    "action": "validate",
+    "at": "2026-12-03T10:00:00-03:00",
+    "status": "done",
+    "row": "2026-12-03 10:00 -03:00 · Validar · Concluído"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "specsfy.question/1",
+  "id": "q-20261210-200323-74",
+  "source": {
+    "agent": "claude-code",
+    "skill": "specsfy-03-specify"
+  },
+  "spec": "0004",
+  "text": "Qual deve ser a antecedência mínima para o cliente cancelar pelo link público sem falar com a recepção?",
+  "options": [
+    {
+      "number": 1,
+      "label": "2 horas antes"
+    },
+    {
+      "number": 2,
+      "label": "12 horas antes"
+    },
+    {
+      "number": 3,
+      "label": "24 horas antes"
+    }
+  ],
+  "multi": false,
+  "freeText": true,
+  "status": "open",
+  "answer": null,
+  "cancelReason": null,
+  "createdAt": "2026-12-10T20:03:23Z",
+  "updatedAt": "2026-12-10T20:03:23Z"
+}

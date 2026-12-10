@@ -1,0 +1,43 @@
+{
+  "schema": "specsfy.bug/1",
+  "id": "BUG-0004",
+  "number": 4,
+  "slug": "horario-de-verao-antigo-na-exportacao-csv",
+  "title": "Horário de verão antigo na exportação CSV",
+  "status": "wontfix",
+  "severity": "low",
+  "environment": {
+    "browser": null,
+    "os": null,
+    "version": null
+  },
+  "links": [],
+  "attachments": [],
+  "tags": [
+    "csv",
+    "fuso"
+  ],
+  "reporter": "paula@clinicasorriso.com.br",
+  "createdAt": "2026-12-10T21:26:14Z",
+  "updatedAt": "2026-12-10T21:26:14Z",
+  "spec": null,
+  "duplicateOf": null,
+  "resolution": "Brasil não adota horário de verão desde 2019; datas seguem America/Sao_Paulo.",
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-12-10T21:26:14Z",
+      "by": "paula@clinicasorriso.com.br",
+      "from": null,
+      "to": "open",
+      "note": null
+    },
+    {
+      "at": "2026-12-10T21:26:14Z",
+      "by": "antigravity-cli",
+      "from": "open",
+      "to": "wontfix",
+      "note": "Brasil não adota horário de verão desde 2019; datas seguem America/Sao_Paulo."
+    }
+  ]
+}

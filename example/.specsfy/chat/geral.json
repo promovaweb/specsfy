@@ -1,0 +1,86 @@
+{
+  "schema": "specsfy.chat.channel/1",
+  "name": "geral",
+  "topic": "Alinhamento diário do projeto Agenda Clara",
+  "createdAt": "2026-12-10T20:01:47Z",
+  "updatedAt": "2026-12-10T20:02:13Z",
+  "messages": [
+    {
+      "id": "m-20261210-200213-d9",
+      "createdAt": "2026-12-10T20:02:13Z",
+      "author": {
+        "kind": "user",
+        "id": "ana@agendaclara.com.br",
+        "name": "Ana Silva"
+      },
+      "text": "Bom dia, equipe! Vamos fechar hoje a revisão do mockup de agendamento online. @carlos @interface",
+      "mentions": [
+        "carlos",
+        "interface"
+      ],
+      "attachments": [],
+      "replyTo": null
+    },
+    {
+      "id": "m-20261210-200213-e5",
+      "createdAt": "2026-12-10T20:02:13Z",
+      "author": {
+        "kind": "agent",
+        "id": "interface",
+        "name": "Agente Interface"
+      },
+      "text": "Revisei a rota /booking/clinica-sorriso em 390px e anexei o print com o espaçamento corrigido nos cartões.",
+      "mentions": [],
+      "attachments": [
+        "att-20261210-200137-ff"
+      ],
+      "replyTo": "m-20261210-200213-d9"
+    },
+    {
+      "id": "m-20261210-200213-25",
+      "createdAt": "2026-12-10T20:02:13Z",
+      "author": {
+        "kind": "user",
+        "id": "carlos@agendaclara.com.br",
+        "name": "Carlos Mendes"
+      },
+      "text": "Ficou ótimo. Só falta decidir a antecedência mínima do cancelamento, pergunta aberta da spec 0004.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": null
+    },
+    {
+      "id": "m-20261210-200213-0e",
+      "createdAt": "2026-12-10T20:02:13Z",
+      "author": {
+        "kind": "user",
+        "id": "ana@agendaclara.com.br",
+        "name": "Ana Silva"
+      },
+      "text": "A Dra. Paula prefere 12 horas; a ata está anexada. Registro na spec ainda hoje. @carlos",
+      "mentions": [
+        "carlos"
+      ],
+      "attachments": [
+        "att-20261210-200138-7b"
+      ],
+      "replyTo": "m-20261210-200213-25"
+    },
+    {
+      "id": "m-20261210-200213-e8",
+      "createdAt": "2026-12-10T20:02:13Z",
+      "author": {
+        "kind": "agent",
+        "id": "gestor",
+        "name": "Agente Gestor"
+      },
+      "text": "Resumo do dia: TASK-0003 (DNS) e TASK-0005 (template do WhatsApp) passaram do prazo. A TASK-0005 bloqueia os lembretes da M02. @carlos @ana",
+      "mentions": [
+        "carlos",
+        "ana"
+      ],
+      "attachments": [],
+      "replyTo": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-seguranca-daily",
+      "name": "example seguranca: daily security audit checklist",
+      "schedule": "0 9 * * *",
+      "prompt": "Run the daily checklist for the seguranca agent in project example using skill specsfy-seguranca-checklist. Record the run and findings via specsfy-agent-findings (checklist \"daily\"), never expose secret values or apply unapproved edits, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-seguranca-checklist",
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory"
+      ],
+      "workdir": "/home/luizeof/hub/specsfy/example",
+      "deliver": "local"
+    }
+  ]
+}

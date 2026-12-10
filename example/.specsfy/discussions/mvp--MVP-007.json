@@ -1,0 +1,24 @@
+{
+  "schema": "specsfy.discussion/1",
+  "target": {
+    "type": "mvp",
+    "id": "MVP-007"
+  },
+  "comments": [
+    {
+      "id": "d-20261210-200315-4d",
+      "target": {
+        "type": "mvp",
+        "id": "MVP-007"
+      },
+      "createdAt": "2026-12-10T20:03:15Z",
+      "updatedAt": "2026-12-10T20:03:15Z",
+      "author": "Carlos Mendes",
+      "authorKind": "user",
+      "text": "A Dra. Paula quer 30 minutos para o primeiro da lista de espera aceitar o horário. Vale levar para a spec 0008.",
+      "mentions": [],
+      "status": "open",
+      "replies": []
+    }
+  ]
+}

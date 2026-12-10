@@ -1,0 +1,35 @@
+{
+  "schema": "specsfy.discussion/1",
+  "target": {
+    "type": "screen",
+    "id": "/booking/clinica-sorriso"
+  },
+  "comments": [
+    {
+      "id": "d-20261210-200315-2f",
+      "target": {
+        "type": "screen",
+        "id": "/booking/clinica-sorriso"
+      },
+      "createdAt": "2026-12-10T20:03:15Z",
+      "updatedAt": "2026-12-10T20:03:15Z",
+      "author": "Marina Costa",
+      "authorKind": "user",
+      "text": "No dobrável fechado os horários quebram em três colunas tortas. Vou deixar duas colunas abaixo de 360px. @interface",
+      "mentions": [
+        "interface"
+      ],
+      "status": "resolved",
+      "replies": [
+        {
+          "id": "r-20261210-200315-5a",
+          "at": "2026-12-10T20:03:15Z",
+          "author": "interface",
+          "authorKind": "agent",
+          "text": "Ajuste conferido em 344px: duas colunas, sem corte no botão Confirmar.",
+          "mentions": []
+        }
+      ]
+    }
+  ]
+}

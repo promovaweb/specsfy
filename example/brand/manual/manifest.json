@@ -1,0 +1,22 @@
+{
+  "title": "Agenda Clara — Manual de Marca",
+  "subtitle": "Sua semana em ordem, seus clientes no horário.",
+  "brandName": "Agenda Clara",
+  "documentType": "Manual de Marca",
+  "language": "pt-BR",
+  "date": "2026-12-10",
+  "logo": "brand/logo/horizontal.svg",
+  "chapters": [
+    "01-essence-and-origin.md",
+    "02-purpose-mission-vision-values.md",
+    "03-audiences-positioning-personality.md",
+    "04-naming-slogan-voice.md",
+    "05-logo-system.md",
+    "06-color-system.md",
+    "07-typography.md",
+    "08-visual-language.md",
+    "09-applications-templates.md",
+    "10-accessibility-licenses-ip.md",
+    "11-governance-files.md"
+  ]
+}

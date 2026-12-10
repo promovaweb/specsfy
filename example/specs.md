@@ -11,8 +11,14 @@
 | 04 | 0004-diretorio-global-equipes | Complete | — |
 | 05 | 0005-detalhe-publico-equipe | Complete | — |
 | 06 | 0006-produtos | Defined | — |
+| 07 | 0009-exportacao-clientes-csv | Draft | — |
+| 08 | 0010-lembrete-convite-pendente | Draft | — |
+| 09 | 0008-historico-atividades-equipe | Implementing | — |
+| 10 | 0011-agendamento-online-clinica | Planned | M01, M02 |
+| 11 | 0007-cadastro-clientes | Reviewing | — |
 
 ## Marcos
 
-- Nenhuma milestone vinculada ainda.
+- M01: 0/1 specs concluídas (0%).
+- M02: 0/1 specs concluídas (0%).
 <!-- specsfy:specs-index:end -->

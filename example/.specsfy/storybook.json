@@ -10,10 +10,12 @@
         "Loading",
         "Error"
       ],
-      "hash": "sha256:48f9a9d6990a3d0bfcf11774aec740b6e5b7dd6cd2544c8017c1434a9b482ef2",
-      "approvedAt": "2026-12-06T13:38:01Z",
-      "approvedBy": "claude-code",
-      "spec": null
+      "hash": "sha256:896e6172200f53217580afce0d41bff5ea4cc1d1cca1839ad58b5a99b5a1de47",
+      "approvedAt": "2026-12-10T21:22:54Z",
+      "approvedBy": "Ana Silva",
+      "spec": null,
+      "revokedAt": null,
+      "revokedBy": null
     },
     "resources/js/components/customer-form.tsx": {
       "story": "resources/js/components/customer-form.stories.tsx",
@@ -23,20 +25,24 @@
         "Error",
         "Submitting"
       ],
-      "hash": "sha256:c325ce18d860430c046ecef2834a5abd0baf4097e84183021271dc2baa02d709",
-      "approvedAt": "2026-12-06T13:38:01Z",
-      "approvedBy": "claude-code",
-      "spec": null
+      "hash": "sha256:f458a0a1e6c3ab805f2c0d79daa81cb498c6bab73ce37aba4f0191b832095873",
+      "approvedAt": "2026-12-10T21:22:54Z",
+      "approvedBy": "Ana Silva",
+      "spec": null,
+      "revokedAt": null,
+      "revokedBy": null
     },
     "resources/js/components/ui/breadcrumb.tsx": {
       "story": "resources/js/components/ui/breadcrumb.stories.tsx",
       "stories": [
         "Default"
       ],
-      "hash": "sha256:e50a17f329b5354a6a5c45eec5227b2b00c54552b815fa2ef42e5599bee0f908",
-      "approvedAt": "2026-12-06T13:38:01Z",
-      "approvedBy": "claude-code",
-      "spec": null
+      "hash": "sha256:56bb644a07bb6763885ad5fe3c174f12e9f282a49b406023db25c35f8beb49aa",
+      "approvedAt": "2026-12-10T21:22:54Z",
+      "approvedBy": "Ana Silva",
+      "spec": null,
+      "revokedAt": null,
+      "revokedBy": null
     }
   }
 }

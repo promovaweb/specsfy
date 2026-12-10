@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <g id="layer-background">
+    <rect width="1200" height="1200" fill="#f8fafc" />
+    <rect x="80" y="80" width="1040" height="1040" rx="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+  </g>
+  <g id="layer-brand">
+    <rect x="140" y="140" width="64" height="64" rx="16" fill="#0d9488" />
+    <circle cx="172" cy="172" r="16" fill="#ffffff" />
+    <circle cx="172" cy="172" r="5" fill="#7c3aed" />
+    <text x="224" y="182" font-family="Manrope, sans-serif" font-size="34" font-weight="700" fill="#0f172a">Agenda Clara</text>
+  </g>
+  <g id="layer-copy">
+    <text x="140" y="460" font-family="Manrope, sans-serif" font-size="68" font-weight="700" fill="#0f172a">Agenda cheia,</text>
+    <text x="140" y="545" font-family="Manrope, sans-serif" font-size="68" font-weight="700" fill="#0d9488">mente leve.</text>
+    <text x="140" y="650" font-family="Inter, sans-serif" font-size="32" fill="#475569">Sua semana em ordem, seus clientes no horário.</text>
+  </g>
+</svg>

@@ -1,0 +1,3659 @@
+{
+  "schema": "specsfy.database/1",
+  "generatedAt": "2026-12-10T21:26:40Z",
+  "fingerprint": "f456bcaddea88b7b21b908a3b1150efbf042f746015f774fd00d4be5c5d5289a",
+  "framework": "laravel-php",
+  "sources": {
+    "migrations": [
+      "database/migrations/0001_01_01_000000_create_users_table.php",
+      "database/migrations/0001_01_01_000001_create_cache_table.php",
+      "database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+      "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+      "database/migrations/2026_01_27_000001_create_teams_table.php",
+      "database/migrations/2026_01_27_000002_add_current_team_id_to_users_table.php",
+      "database/migrations/2026_12_06_132110_create_customers_table.php"
+    ],
+    "specs": [
+      "0001",
+      "0002",
+      "0003",
+      "0004",
+      "0005",
+      "0006",
+      "0007",
+      "0008",
+      "0009",
+      "0010",
+      "0011"
+    ],
+    "databaseMd": true
+  },
+  "tables": [
+    {
+      "name": "appointments",
+      "state": "planned",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "service_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "professional_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "customer_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "starts_at",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "ends_at",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "string(20)",
+          "nullable": false,
+          "default": "holding",
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "hold_expires_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "cancel_token",
+          "type": "string(64)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ]
+        },
+        {
+          "name": "appointments_cancel_token_unique",
+          "kind": "unique",
+          "columns": [
+            "cancel_token"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ]
+        },
+        {
+          "name": "appointments_team_prof_starts_idx",
+          "kind": "index",
+          "columns": [
+            "team_id",
+            "professional_id",
+            "starts_at"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ],
+      "specs": [
+        "0011"
+      ]
+    },
+    {
+      "name": "cache",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "key",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "expiration",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "key"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "cache_expiration_index",
+          "kind": "index",
+          "columns": [
+            "expiration"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "cache_locks",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "key",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "expiration",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "key"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "cache_locks_expiration_index",
+          "kind": "index",
+          "columns": [
+            "expiration"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000001_create_cache_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "customers",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "nullable": false,
+          "default": "active",
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ],
+          "specs": [
+            "0007"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ]
+        },
+        {
+          "name": "customers_email_unique",
+          "kind": "unique",
+          "columns": [
+            "email"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ]
+        },
+        {
+          "name": "customers_status_index",
+          "kind": "index",
+          "columns": [
+            "status"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+              "spec": null
+            },
+            {
+              "kind": "spec",
+              "path": "specs/review/0007-cadastro-clientes/spec.md",
+              "spec": "0007"
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_12_06_132110_create_customers_table.php",
+          "spec": null
+        },
+        {
+          "kind": "spec",
+          "path": "specs/review/0007-cadastro-clientes/spec.md",
+          "spec": "0007"
+        },
+        {
+          "kind": "spec",
+          "path": "specs/draft/0009-exportacao-clientes-csv/spec.md",
+          "spec": "0009"
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": [
+        "0007",
+        "0009"
+      ]
+    },
+    {
+      "name": "failed_jobs",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "uuid",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "connection",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "queue",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "payload",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "exception",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "failed_at",
+          "type": "timestamp",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "failed_jobs_uuid_unique",
+          "kind": "unique",
+          "columns": [
+            "uuid"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "failed_jobs_connection_queue_failed_at_index",
+          "kind": "index",
+          "columns": [
+            "connection",
+            "queue",
+            "failed_at"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "job_batches",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "total_jobs",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "pending_jobs",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "failed_jobs",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "failed_job_ids",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "options",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "cancelled_at",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "finished_at",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "jobs",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "queue",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "payload",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "attempts",
+          "type": "smallint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "reserved_at",
+          "type": "integer",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "available_at",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "jobs_queue_index",
+          "kind": "index",
+          "columns": [
+            "queue"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "passkeys",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "credential_id",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "credential",
+          "type": "json",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "last_used_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "passkeys_credential_id_unique",
+          "kind": "unique",
+          "columns": [
+            "credential_id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "passkeys_user_id_index",
+          "kind": "index",
+          "columns": [
+            "user_id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "password_reset_tokens",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "token",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "email"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "services",
+      "state": "planned",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string(120)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "duration_minutes",
+          "type": "integer",
+          "nullable": false,
+          "default": "30",
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true",
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ],
+          "specs": [
+            "0011"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+              "spec": "0011"
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ],
+      "specs": [
+        "0011"
+      ]
+    },
+    {
+      "name": "sessions",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "ip_address",
+          "type": "string(45)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "user_agent",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "payload",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "last_activity",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "sessions_user_id_index",
+          "kind": "index",
+          "columns": [
+            "user_id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "sessions_last_activity_index",
+          "kind": "index",
+          "columns": [
+            "last_activity"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "team_activities",
+      "state": "planned",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        },
+        {
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        },
+        {
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        },
+        {
+          "name": "type",
+          "type": "string(40)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        },
+        {
+          "name": "subject",
+          "type": "string(255)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        },
+        {
+          "name": "properties",
+          "type": "json",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "planned",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ],
+          "specs": [
+            "0008"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ]
+        },
+        {
+          "name": "team_activities_actor_id_index",
+          "kind": "index",
+          "columns": [
+            "actor_id"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ]
+        },
+        {
+          "name": "team_activities_team_id_created_at_index",
+          "kind": "index",
+          "columns": [
+            "team_id",
+            "created_at"
+          ],
+          "state": "planned",
+          "origins": [
+            {
+              "kind": "spec",
+              "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+              "spec": "0008"
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+          "spec": "0008"
+        }
+      ],
+      "specs": [
+        "0008"
+      ]
+    },
+    {
+      "name": "team_invitations",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "code",
+          "type": "string(64)",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "invited_by",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "accepted_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "team_invitations_code_unique",
+          "kind": "unique",
+          "columns": [
+            "code"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "team_members",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "team_members_team_id_user_id_unique",
+          "kind": "unique",
+          "columns": [
+            "team_id",
+            "user_id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": []
+    },
+    {
+      "name": "teams",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "is_personal",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false",
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "deleted_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "teams_slug_unique",
+          "kind": "unique",
+          "columns": [
+            "slug"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        },
+        {
+          "kind": "spec",
+          "path": "specs/completed/0004-diretorio-global-equipes/spec.md",
+          "spec": "0004"
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": [
+        "0004"
+      ]
+    },
+    {
+      "name": "users",
+      "state": "applied",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "primary": true,
+          "unique": false,
+          "autoIncrement": true,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "email",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": true,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "email_verified_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "password",
+          "type": "string",
+          "nullable": false,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "remember_token",
+          "type": "string(100)",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "two_factor_secret",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "two_factor_recovery_codes",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "two_factor_confirmed_at",
+          "type": "timestamp",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        },
+        {
+          "name": "current_team_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "primary": false,
+          "unique": false,
+          "autoIncrement": false,
+          "state": "applied",
+          "plannedType": null,
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/2026_01_27_000002_add_current_team_id_to_users_table.php",
+              "spec": null
+            }
+          ],
+          "specs": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "primary",
+          "kind": "primary",
+          "columns": [
+            "id"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ]
+        },
+        {
+          "name": "users_email_unique",
+          "kind": "unique",
+          "columns": [
+            "email"
+          ],
+          "state": "applied",
+          "origins": [
+            {
+              "kind": "migration",
+              "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+              "spec": null
+            }
+          ]
+        }
+      ],
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/0001_01_01_000000_create_users_table.php",
+          "spec": null
+        },
+        {
+          "kind": "migration",
+          "path": "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+          "spec": null
+        },
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000002_add_current_team_id_to_users_table.php",
+          "spec": null
+        },
+        {
+          "kind": "spec",
+          "path": "specs/completed/0001-diretorio-global-usuarios/spec.md",
+          "spec": "0001"
+        },
+        {
+          "kind": "spec",
+          "path": "specs/completed/0002-busca-paginacao-usuarios/spec.md",
+          "spec": "0002"
+        },
+        {
+          "kind": "spec",
+          "path": "specs/completed/0003-perfil-publico-usuario/spec.md",
+          "spec": "0003"
+        },
+        {
+          "kind": "database_md",
+          "path": ".specsfy/DATABASE.md",
+          "spec": null
+        }
+      ],
+      "specs": [
+        "0001",
+        "0002",
+        "0003"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "name": "passkeys_user_id_foreign",
+      "from": {
+        "table": "passkeys",
+        "column": "user_id"
+      },
+      "to": {
+        "table": "users",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": "cascade",
+      "state": "applied",
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+          "spec": null
+        }
+      ]
+    },
+    {
+      "name": "team_members_team_id_foreign",
+      "from": {
+        "table": "team_members",
+        "column": "team_id"
+      },
+      "to": {
+        "table": "teams",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": "cascade",
+      "state": "applied",
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        }
+      ]
+    },
+    {
+      "name": "team_members_user_id_foreign",
+      "from": {
+        "table": "team_members",
+        "column": "user_id"
+      },
+      "to": {
+        "table": "users",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": "cascade",
+      "state": "applied",
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        }
+      ]
+    },
+    {
+      "name": "team_invitations_team_id_foreign",
+      "from": {
+        "table": "team_invitations",
+        "column": "team_id"
+      },
+      "to": {
+        "table": "teams",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": "cascade",
+      "state": "applied",
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        }
+      ]
+    },
+    {
+      "name": "team_invitations_invited_by_foreign",
+      "from": {
+        "table": "team_invitations",
+        "column": "invited_by"
+      },
+      "to": {
+        "table": "users",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": "cascade",
+      "state": "applied",
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000001_create_teams_table.php",
+          "spec": null
+        }
+      ]
+    },
+    {
+      "name": "users_current_team_id_foreign",
+      "from": {
+        "table": "users",
+        "column": "current_team_id"
+      },
+      "to": {
+        "table": "teams",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": "set_null",
+      "state": "applied",
+      "origins": [
+        {
+          "kind": "migration",
+          "path": "database/migrations/2026_01_27_000002_add_current_team_id_to_users_table.php",
+          "spec": null
+        }
+      ]
+    },
+    {
+      "name": "team_activities_team_id_foreign",
+      "from": {
+        "table": "team_activities",
+        "column": "team_id"
+      },
+      "to": {
+        "table": "teams",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+          "spec": "0008"
+        }
+      ]
+    },
+    {
+      "name": "team_activities_actor_id_foreign",
+      "from": {
+        "table": "team_activities",
+        "column": "actor_id"
+      },
+      "to": {
+        "table": "users",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/in-progress/0008-historico-atividades-equipe/spec.md",
+          "spec": "0008"
+        }
+      ]
+    },
+    {
+      "name": "services_team_id_foreign",
+      "from": {
+        "table": "services",
+        "column": "team_id"
+      },
+      "to": {
+        "table": "teams",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ]
+    },
+    {
+      "name": "appointments_team_id_foreign",
+      "from": {
+        "table": "appointments",
+        "column": "team_id"
+      },
+      "to": {
+        "table": "teams",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ]
+    },
+    {
+      "name": "appointments_service_id_foreign",
+      "from": {
+        "table": "appointments",
+        "column": "service_id"
+      },
+      "to": {
+        "table": "services",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ]
+    },
+    {
+      "name": "appointments_professional_id_foreign",
+      "from": {
+        "table": "appointments",
+        "column": "professional_id"
+      },
+      "to": {
+        "table": "users",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ]
+    },
+    {
+      "name": "appointments_customer_id_foreign",
+      "from": {
+        "table": "appointments",
+        "column": "customer_id"
+      },
+      "to": {
+        "table": "customers",
+        "column": "id"
+      },
+      "cardinality": "N:1",
+      "onDelete": null,
+      "state": "planned",
+      "origins": [
+        {
+          "kind": "spec",
+          "path": "specs/planned/0011-agendamento-online-clinica/spec.md",
+          "spec": "0011"
+        }
+      ]
+    }
+  ],
+  "views": [],
+  "warnings": [],
+  "insights": [
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.id is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.team_id is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "team_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.actor_id is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "actor_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.type is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "type"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.subject is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "subject"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.properties is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "properties"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "team_activities.created_at is planned and the table team_activities has no migration yet.",
+      "table": "team_activities",
+      "column": "created_at"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "services.id is planned and the table services has no migration yet.",
+      "table": "services",
+      "column": "id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "services.team_id is planned and the table services has no migration yet.",
+      "table": "services",
+      "column": "team_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "services.name is planned and the table services has no migration yet.",
+      "table": "services",
+      "column": "name"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "services.duration_minutes is planned and the table services has no migration yet.",
+      "table": "services",
+      "column": "duration_minutes"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "services.active is planned and the table services has no migration yet.",
+      "table": "services",
+      "column": "active"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.id is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.team_id is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "team_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.service_id is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "service_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.professional_id is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "professional_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.customer_id is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "customer_id"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.starts_at is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "starts_at"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.ends_at is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "ends_at"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.status is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "status"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.hold_expires_at is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "hold_expires_at"
+    },
+    {
+      "code": "planned-without-migration",
+      "severity": "info",
+      "message": "appointments.cancel_token is planned and the table appointments has no migration yet.",
+      "table": "appointments",
+      "column": "cancel_token"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key team_members.user_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "team_members",
+      "column": "user_id"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key team_invitations.team_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "team_invitations",
+      "column": "team_id"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key team_invitations.invited_by has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "team_invitations",
+      "column": "invited_by"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key users.current_team_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "users",
+      "column": "current_team_id"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key services.team_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "services",
+      "column": "team_id"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key appointments.service_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "appointments",
+      "column": "service_id"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key appointments.professional_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "appointments",
+      "column": "professional_id"
+    },
+    {
+      "code": "foreign-key-without-index",
+      "severity": "warning",
+      "message": "Foreign key appointments.customer_id has no index starting with it. MySQL creates one with the constraint; PostgreSQL and SQLite do not.",
+      "table": "appointments",
+      "column": "customer_id"
+    }
+  ],
+  "summary": {
+    "tables": 16,
+    "applied": 13,
+    "planned": 3,
+    "divergent": 0,
+    "columns": 111,
+    "indexes": 35,
+    "relations": 13,
+    "views": 0,
+    "warnings": 0,
+    "insights": 30
+  }
+}

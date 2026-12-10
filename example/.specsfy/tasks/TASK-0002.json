@@ -1,0 +1,37 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0002",
+  "title": "Validar contraste do botão de confirmar horário",
+  "description": "Conferir contraste no tema claro e no escuro na tela de agendamento online; o feedback do mockup apontou o botão Confirmar sumindo no escuro.",
+  "assignee": {
+    "kind": "agent",
+    "id": "interface"
+  },
+  "dueDate": "2026-12-11",
+  "priority": "medium",
+  "status": "todo",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Rodar a auditoria em 390px e 1440px",
+      "done": false
+    },
+    {
+      "id": "c2",
+      "text": "Registrar o resultado no tema",
+      "done": false
+    }
+  ],
+  "specs": [
+    "0004"
+  ],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [
+    "att-20261210-200138-87"
+  ],
+  "comments": [],
+  "createdAt": "2026-12-10T20:01:11Z",
+  "updatedAt": "2026-12-10T20:01:47Z"
+}

@@ -13,6 +13,7 @@
 | Interface para pessoas | Sim |
 | Especialistas | specsfy-specialist-application-security, specsfy-specialist-architecture, specsfy-specialist-interface, specsfy-specialist-laravel, specsfy-specialist-modeling, specsfy-specialist-react, specsfy-specialist-tailwind-css, specsfy-specialist-testing, specsfy-specialist-typescript, specsfy-specialist-ui-components |
 | Atualizada em | 2026-11-20 |
+| Agendamento | 2026-12-12 10:00 -03:00 · Planejar tarefas · Agendado |
 
 ## Ato I — Definir
 

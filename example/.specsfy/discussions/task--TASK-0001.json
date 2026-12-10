@@ -1,0 +1,24 @@
+{
+  "schema": "specsfy.discussion/1",
+  "target": {
+    "type": "task",
+    "id": "TASK-0001"
+  },
+  "comments": [
+    {
+      "id": "d-20261210-200315-4f",
+      "target": {
+        "type": "task",
+        "id": "TASK-0001"
+      },
+      "createdAt": "2026-12-10T20:03:15Z",
+      "updatedAt": "2026-12-10T20:03:15Z",
+      "author": "Marina Costa",
+      "authorKind": "user",
+      "text": "Texto de consentimento LGPD da mensagem revisado pelo jurídico.",
+      "mentions": [],
+      "status": "resolved",
+      "replies": []
+    }
+  ]
+}

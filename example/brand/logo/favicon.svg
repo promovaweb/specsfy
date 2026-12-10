@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <g id="layer-symbol">
+    <rect x="2" y="2" width="28" height="28" rx="7" fill="var(--brand-primary, #0d9488)" />
+    <circle cx="16" cy="16" r="7" fill="#ffffff" />
+    <circle cx="16" cy="16" r="2.5" fill="var(--brand-accent, #7c3aed)" />
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+2026-12-08T11:00:00Z worker lembretes: 14 lembretes na fila
+2026-12-08T11:00:01Z enviar whatsapp cliente=331 agendamento=8790 ok
+2026-12-08T11:00:01Z enviar whatsapp cliente=331 agendamento=8790 ok
+2026-12-08T11:00:02Z WARN job lembrete:8790 reprocessado após timeout de 1s; idempotency key ausente

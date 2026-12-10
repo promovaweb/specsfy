@@ -1,0 +1,326 @@
+{
+  "schema": "specsfy.schedule/1",
+  "timezone": "America/Sao_Paulo",
+  "tolerance": 15,
+  "entries": [
+    {
+      "id": "s-20261210-212022-9a",
+      "spec": "0004",
+      "folder": "completed",
+      "slug": "0004-diretorio-global-equipes",
+      "action": "validate",
+      "at": "2026-12-03T10:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "done",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:22Z",
+      "startedAt": "2026-12-03T10:00:00-03:00",
+      "endedAt": "2026-12-03T10:42:00-03:00",
+      "result": "Validação concluída com gates verdes antes do mockup.",
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:22Z",
+          "from": null,
+          "to": "done",
+          "by": "antigravity-cli",
+          "note": "recorded afterwards"
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212022-74",
+      "spec": "0003",
+      "folder": "completed",
+      "slug": "0003-perfil-publico-usuario",
+      "action": "implement",
+      "at": "2026-12-04T14:00:00-03:00",
+      "agent": "codex",
+      "model": null,
+      "effort": null,
+      "status": "done",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:22Z",
+      "startedAt": "2026-12-04T14:00:00-03:00",
+      "endedAt": "2026-12-04T15:18:00-03:00",
+      "result": "Implementação e testes concluídos sem pendências.",
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:22Z",
+          "from": null,
+          "to": "done",
+          "by": "antigravity-cli",
+          "note": "recorded afterwards"
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212022-69",
+      "spec": "0007",
+      "folder": "review",
+      "slug": "0007-cadastro-clientes",
+      "action": "spec",
+      "at": "2026-12-07T09:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "failed",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:22Z",
+      "startedAt": "2026-12-07T09:00:00-03:00",
+      "endedAt": "2026-12-07T09:01:00-03:00",
+      "result": null,
+      "error": "herdr-core indisponível no horário agendado.",
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:22Z",
+          "from": null,
+          "to": "failed",
+          "by": "antigravity-cli",
+          "note": "recorded afterwards"
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-83",
+      "spec": "0009",
+      "folder": "draft",
+      "slug": "0009-exportacao-clientes-csv",
+      "action": "spec",
+      "at": "2026-12-05T18:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "missed",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": "Atraso de 70 min acima da tolerância de 15 min.",
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "missed",
+          "by": "antigravity-cli",
+          "note": "recorded afterwards"
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-f1",
+      "spec": "0005",
+      "folder": "completed",
+      "slug": "0005-detalhe-publico-equipe",
+      "action": "implement",
+      "at": "2026-12-02T09:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "canceled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": "Replanejado para aguardar aprovação do template de WhatsApp.",
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "canceled",
+          "by": "antigravity-cli",
+          "note": "recorded afterwards"
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-15",
+      "spec": "0008",
+      "folder": "in-progress",
+      "slug": "0008-historico-atividades-equipe",
+      "action": "implement",
+      "at": "2026-12-11T09:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "scheduled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": null,
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "scheduled",
+          "by": "antigravity-cli",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-e5",
+      "spec": "0007",
+      "folder": "review",
+      "slug": "0007-cadastro-clientes",
+      "action": "interview",
+      "at": "2026-12-11T14:30:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "scheduled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": null,
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "scheduled",
+          "by": "antigravity-cli",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-0e",
+      "spec": "0006",
+      "folder": "defined",
+      "slug": "0006-produtos",
+      "action": "tasks",
+      "at": "2026-12-12T10:00:00-03:00",
+      "agent": "codex",
+      "model": null,
+      "effort": null,
+      "status": "scheduled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": null,
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "scheduled",
+          "by": "antigravity-cli",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-d5",
+      "spec": "0006",
+      "folder": "defined",
+      "slug": "0006-produtos",
+      "action": "implement",
+      "at": "2026-12-15T09:00:00-03:00",
+      "agent": "codex",
+      "model": null,
+      "effort": null,
+      "status": "scheduled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": null,
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "scheduled",
+          "by": "antigravity-cli",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212023-a5",
+      "spec": "0010",
+      "folder": "draft",
+      "slug": "0010-lembrete-convite-pendente",
+      "action": "spec",
+      "at": "2026-12-16T11:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "scheduled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:23Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": null,
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:23Z",
+          "from": null,
+          "to": "scheduled",
+          "by": "antigravity-cli",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "s-20261210-212024-5b",
+      "spec": "0009",
+      "folder": "draft",
+      "slug": "0009-exportacao-clientes-csv",
+      "action": "validate",
+      "at": "2026-12-17T15:00:00-03:00",
+      "agent": "claude-code",
+      "model": null,
+      "effort": null,
+      "status": "scheduled",
+      "createdBy": "antigravity-cli",
+      "createdAt": "2026-12-10T21:20:24Z",
+      "startedAt": null,
+      "endedAt": null,
+      "result": null,
+      "error": null,
+      "terminal": null,
+      "missing": false,
+      "history": [
+        {
+          "at": "2026-12-10T21:20:24Z",
+          "from": null,
+          "to": "scheduled",
+          "by": "antigravity-cli",
+          "note": null
+        }
+      ]
+    }
+  ]
+}

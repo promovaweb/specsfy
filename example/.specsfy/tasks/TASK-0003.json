@@ -1,0 +1,40 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0003",
+  "title": "Configurar domínio agendaclara.com.br no DNS",
+  "description": "Apontar os registros A e TXT para o ambiente de homologação e conferir o TLS automático.",
+  "assignee": {
+    "kind": "user",
+    "id": "carlos@agendaclara.com.br"
+  },
+  "dueDate": "2026-12-09",
+  "priority": "urgent",
+  "status": "review",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Criar registro A",
+      "done": true
+    },
+    {
+      "id": "c2",
+      "text": "Verificar TLS automático",
+      "done": true
+    }
+  ],
+  "specs": [],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [],
+  "comments": [
+    {
+      "id": "tc-20261210-200114-32",
+      "at": "2026-12-10T20:01:14Z",
+      "author": "Carlos Mendes",
+      "text": "Registros criados; o certificado saiu em 4 minutos. Falta a Ana conferir o e-mail de verificação."
+    }
+  ],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:14Z"
+}

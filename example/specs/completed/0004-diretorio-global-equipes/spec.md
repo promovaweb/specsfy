@@ -13,6 +13,7 @@
 | Interface para pessoas | Sim |
 | Especialistas | specsfy-specialist-application-security, specsfy-specialist-interface, specsfy-specialist-laravel, specsfy-specialist-react, specsfy-specialist-testing, specsfy-specialist-typescript |
 | Atualizada em | 2026-11-20 |
+| Agendamento | 2026-12-03 10:00 -03:00 · Validar · Concluído |
 
 ## Ato I — Definir
 

@@ -1,0 +1,113 @@
+{
+  "schema": "specsfy.attachments/1",
+  "attachments": [
+    {
+      "id": "att-20261210-200137-ff",
+      "kind": "image",
+      "name": "booking-mobile-390.svg",
+      "path": ".specsfy/attachments/att-20261210-200137-ff/booking-mobile-390.svg",
+      "url": null,
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 1128,
+      "sha256": "efba2989af521eba37aaa83502471059437305c78b40a794dc318d7568925966",
+      "lfsTracked": false,
+      "targets": [
+        {
+          "type": "spec",
+          "id": "0004"
+        }
+      ],
+      "description": "Captura do fluxo de agendamento em 390px, depois do ajuste de espaçamento",
+      "author": "interface",
+      "createdAt": "2026-12-10T20:01:37Z"
+    },
+    {
+      "id": "att-20261210-200138-a9",
+      "kind": "file",
+      "name": "planilha-clinica-vida.csv",
+      "path": ".specsfy/attachments/att-20261210-200138-a9/planilha-clinica-vida.csv",
+      "url": null,
+      "mimeType": "text/csv",
+      "sizeBytes": 299,
+      "sha256": "49fed73f633b0569ec496e89f34f248be03828ec92593768c52a6645eb524a6f",
+      "lfsTracked": false,
+      "targets": [
+        {
+          "type": "task",
+          "id": "TASK-0006"
+        }
+      ],
+      "description": "Amostra da planilha de clientes da Clínica Vida (5 de 1.240 linhas), com um telefone repetido",
+      "author": "Carlos Mendes",
+      "createdAt": "2026-12-10T20:01:38Z"
+    },
+    {
+      "id": "att-20261210-200138-7b",
+      "kind": "file",
+      "name": "ata-reuniao-clinica-sorriso.md",
+      "path": ".specsfy/attachments/att-20261210-200138-7b/ata-reuniao-clinica-sorriso.md",
+      "url": null,
+      "mimeType": "text/markdown",
+      "sizeBytes": 365,
+      "sha256": "45b3c46ddae8174312aceb4d2ffa1bab4d16b1cc25e7229063dd8de217b18c99",
+      "lfsTracked": false,
+      "targets": [
+        {
+          "type": "spec",
+          "id": "0004"
+        },
+        {
+          "type": "task",
+          "id": "TASK-0008"
+        }
+      ],
+      "description": "Ata da reunião de 05/12 com a Dra. Paula Mendes",
+      "author": "Ana Silva",
+      "createdAt": "2026-12-10T20:01:38Z"
+    },
+    {
+      "id": "att-20261210-200138-87",
+      "kind": "link",
+      "name": "Guia de paleta no Figma",
+      "path": null,
+      "url": "https://figma.com/file/agenda-clara-paleta",
+      "mimeType": null,
+      "sizeBytes": null,
+      "sha256": null,
+      "lfsTracked": false,
+      "targets": [
+        {
+          "type": "task",
+          "id": "TASK-0002"
+        },
+        {
+          "type": "spec",
+          "id": "0004"
+        }
+      ],
+      "description": "Referência visual de contraste para o tema claro e escuro",
+      "author": "Marina Costa",
+      "createdAt": "2026-12-10T20:01:38Z"
+    },
+    {
+      "id": "att-20261210-200138-7c",
+      "kind": "link",
+      "name": "Templates de mensagem do WhatsApp Business",
+      "path": null,
+      "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates",
+      "mimeType": null,
+      "sizeBytes": null,
+      "sha256": null,
+      "lfsTracked": false,
+      "targets": [
+        {
+          "type": "task",
+          "id": "TASK-0005"
+        }
+      ],
+      "description": "Regras da Meta para aprovação dos templates de lembrete",
+      "author": "Carlos Mendes",
+      "createdAt": "2026-12-10T20:01:38Z"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "specsfy.proposal/1",
+  "id": "p-20261210-200254-b6",
+  "agent": "seguranca",
+  "target": "specs/inbox",
+  "spec": null,
+  "title": "Limitar tentativas na página pública de agendamento",
+  "description": "A rota /booking/{clinica} não tem limite de requisições. Um robô pode reservar todos os horários por 10 minutos e travar a agenda da clínica. Proponho capturar uma spec curta para limitar 20 reservas por hora por IP.",
+  "kind": "spec",
+  "diff": null,
+  "action": null,
+  "status": "open",
+  "createdAt": "2026-12-10T20:02:54Z",
+  "updatedAt": "2026-12-10T20:02:54Z",
+  "decidedAt": null,
+  "decidedBy": null,
+  "decisionNote": null,
+  "executionTerminal": null,
+  "executionSessionId": null
+}

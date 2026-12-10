@@ -1,0 +1,40 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0010",
+  "title": "Preparar demonstração para a Dra. Paula Mendes",
+  "description": "Apresentar a agenda semanal e o agendamento online para a Clínica Sorriso na sexta.",
+  "assignee": {
+    "kind": "user",
+    "id": "carlos@agendaclara.com.br"
+  },
+  "dueDate": "2026-12-05",
+  "priority": "low",
+  "status": "done",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Cadastrar dados de demonstração",
+      "done": true
+    },
+    {
+      "id": "c2",
+      "text": "Gravar o roteiro",
+      "done": true
+    }
+  ],
+  "specs": [],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [],
+  "comments": [
+    {
+      "id": "tc-20261210-200115-4c",
+      "at": "2026-12-10T20:01:15Z",
+      "author": "Carlos Mendes",
+      "text": "Demonstração feita. A Dra. Paula pediu lembrete também por e-mail, já coberto pela spec 0005."
+    }
+  ],
+  "createdAt": "2026-12-10T20:01:13Z",
+  "updatedAt": "2026-12-10T20:01:15Z"
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "specsfy.spec/1",
+  "spec": "0008",
+  "tasks": {
+    "T001": {
+      "status": "done",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:03:25Z"
+    },
+    "T002": {
+      "status": "done",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:03:26Z"
+    },
+    "T003": {
+      "status": "error",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:03:27Z",
+      "flag": "RED inválido: o caso falha por TeamActivityFactory ausente, não pela regra de acesso. Criar a factory e repetir o RED."
+    },
+    "T004": {
+      "status": "in_progress",
+      "agent": "antigravity",
+      "updatedAt": "2026-12-10T20:03:27Z",
+      "flag": "Mockup com dados falsos pronto em 1280 px; falta o estado vazio e a revisão em 375 px."
+    }
+  },
+  "stages": {},
+  "reviews": [
+    {
+      "at": "2026-12-10T21:25:22Z",
+      "by": "carlos@agendaclara.com.br",
+      "kind": "code",
+      "result": "changes",
+      "summary": "Ajustar teste de bloqueio 403 para membros comuns (T003) antes de seguir.",
+      "task": "T003"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-10T20:03:24Z",
+      "from": "draft",
+      "to": "defined",
+      "by": "antigravity-cli"
+    },
+    {
+      "at": "2026-12-10T20:03:24Z",
+      "from": "defined",
+      "to": "planned",
+      "by": "antigravity-cli"
+    },
+    {
+      "at": "2026-12-10T20:03:24Z",
+      "from": "planned",
+      "to": "in-progress",
+      "by": "antigravity-cli"
+    }
+  ],
+  "schedule": {
+    "id": "s-20261210-212023-15",
+    "action": "implement",
+    "at": "2026-12-11T09:00:00-03:00",
+    "status": "scheduled",
+    "row": "2026-12-11 09:00 -03:00 · Implementar · Agendado"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "specsfy.agent-conversation/1",
+  "id": "conv-20261210-200252-ff",
+  "agent": "revisor",
+  "title": "Revisão da spec 0003",
+  "createdAt": "2026-12-10T20:02:52Z",
+  "updatedAt": "2026-12-10T20:02:52Z",
+  "terminal": null,
+  "sessionId": null,
+  "state": "active",
+  "messages": [
+    {
+      "id": "m-20261210-200252-dc",
+      "role": "user",
+      "text": "Revise o diff da spec 0003 (cadastro de clientes) antes de eu abrir o PR.",
+      "at": "2026-12-10T20:02:52Z",
+      "author": "Carlos Mendes"
+    },
+    {
+      "id": "m-20261210-200252-1f",
+      "role": "agent",
+      "text": "Li o diff da 0003. Dois pontos: o CustomerRequest grava o telefone com máscara, então a busca por 98888 não acha (11) 98888-0000 quando vem da planilha; e falta teste de autorização para profissional sem papel de recepção editando cliente. Abri a proposta com a normalização e os dois testes.",
+      "at": "2026-12-10T20:02:52Z",
+      "author": "revisor"
+    }
+  ]
+}

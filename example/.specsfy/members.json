@@ -1,0 +1,29 @@
+{
+  "schema": "specsfy.members/1",
+  "members": [
+    {
+      "userId": "ana@agendaclara.com.br",
+      "role": "owner",
+      "addedAt": "2026-12-10T21:19:34Z",
+      "updatedAt": "2026-12-10T21:19:34Z"
+    },
+    {
+      "userId": "carlos@agendaclara.com.br",
+      "role": "manager",
+      "addedAt": "2026-12-10T21:19:34Z",
+      "updatedAt": "2026-12-10T21:19:34Z"
+    },
+    {
+      "userId": "marina@agendaclara.com.br",
+      "role": "member",
+      "addedAt": "2026-12-10T21:19:34Z",
+      "updatedAt": "2026-12-10T21:19:34Z"
+    },
+    {
+      "userId": "paula@clinicasorriso.com.br",
+      "role": "guest",
+      "addedAt": "2026-12-10T21:19:34Z",
+      "updatedAt": "2026-12-10T21:19:34Z"
+    }
+  ]
+}

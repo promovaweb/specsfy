@@ -1,0 +1,42 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0006",
+  "title": "Testar importação da planilha da Clínica Vida",
+  "description": "A recepção da Clínica Vida mandou a planilha de 1.240 clientes. Conferir telefones duplicados e nomes com acento antes de liberar a importação da spec 0003.",
+  "assignee": {
+    "kind": "agent",
+    "id": "coder"
+  },
+  "dueDate": "2026-12-15",
+  "priority": "high",
+  "status": "todo",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Rodar a importação no ambiente de homologação",
+      "done": false
+    },
+    {
+      "id": "c2",
+      "text": "Listar telefones duplicados",
+      "done": false
+    },
+    {
+      "id": "c3",
+      "text": "Conferir nomes com acento",
+      "done": false
+    }
+  ],
+  "specs": [
+    "0003"
+  ],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [
+    "att-20261210-200138-a9"
+  ],
+  "comments": [],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:47Z"
+}

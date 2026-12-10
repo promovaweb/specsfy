@@ -1,0 +1,25 @@
+# specsfy serve runtime state
+.specsfy/run/
+
+# specsfy:agents:start
+.specsfy/agents/arquitetura/memory/
+.specsfy/agents/arquitetura/conversations/
+.specsfy/agents/coder/memory/
+.specsfy/agents/coder/conversations/
+.specsfy/agents/dados/memory/
+.specsfy/agents/dados/conversations/
+.specsfy/agents/docs/memory/
+.specsfy/agents/docs/conversations/
+.specsfy/agents/geral/memory/
+.specsfy/agents/geral/conversations/
+.specsfy/agents/interface/memory/
+.specsfy/agents/interface/conversations/
+.specsfy/agents/marca/memory/
+.specsfy/agents/marca/conversations/
+.specsfy/agents/produto/memory/
+.specsfy/agents/produto/conversations/
+.specsfy/agents/seguranca/memory/
+.specsfy/agents/seguranca/conversations/
+.specsfy/agents/specs/memory/
+.specsfy/agents/specs/conversations/
+# specsfy:agents:end

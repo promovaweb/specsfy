@@ -1,0 +1,78 @@
+{
+  "schema": "specsfy.bug/1",
+  "id": "BUG-0001",
+  "number": 1,
+  "slug": "horario-some-da-agenda-ao-remarcar",
+  "title": "Horário some da agenda ao remarcar",
+  "status": "assigned",
+  "severity": "high",
+  "environment": {
+    "browser": "Chrome 131",
+    "os": "macOS 15.2",
+    "version": "0.42.2"
+  },
+  "links": [
+    {
+      "url": "https://agendaclara.com.br/agenda?semana=2026-12-07",
+      "title": "Agenda da semana"
+    }
+  ],
+  "attachments": [
+    {
+      "name": "console.log",
+      "file": "attachments/console.log",
+      "kind": "log",
+      "type": "text/plain",
+      "size": 323,
+      "addedAt": "2026-12-10T21:26:13Z",
+      "addedBy": "antigravity-cli"
+    }
+  ],
+  "tags": [
+    "agenda",
+    "painel"
+  ],
+  "reporter": "ana@agendaclara.com.br",
+  "createdAt": "2026-12-10T21:26:13Z",
+  "updatedAt": "2026-12-10T21:26:13Z",
+  "spec": {
+    "spec": "0011",
+    "folder": "planned",
+    "slug": "0011-agendamento-online-clinica",
+    "task": "R001",
+    "assignedAt": "2026-12-10T21:26:13Z"
+  },
+  "duplicateOf": null,
+  "resolution": null,
+  "comments": [
+    {
+      "id": "c-20261210-212613-41",
+      "at": "2026-12-10T21:26:13Z",
+      "author": "antigravity-cli",
+      "text": "Reproduzi na Clínica Sorriso: slotKey recebe o evento antigo depois do PATCH. Entra na rodada de bugs da 0011."
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-10T21:26:13Z",
+      "by": "ana@agendaclara.com.br",
+      "from": null,
+      "to": "open",
+      "note": null
+    },
+    {
+      "at": "2026-12-10T21:26:13Z",
+      "by": "antigravity-cli",
+      "from": "open",
+      "to": "triaged",
+      "note": "Triado por Carlos Mendes com causa identificada."
+    },
+    {
+      "at": "2026-12-10T21:26:13Z",
+      "by": "antigravity-cli",
+      "from": "triaged",
+      "to": "assigned",
+      "note": "bug round of 0011-agendamento-online-clinica, task R001"
+    }
+  ]
+}

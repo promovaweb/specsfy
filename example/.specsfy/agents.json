@@ -1,0 +1,49 @@
+{
+  "schema": "specsfy.agents/1",
+  "roles": {
+    "orchestrator": {
+      "agent": "claude-code",
+      "model": "claude-opus-4-5",
+      "effort": "high"
+    },
+    "specification": {
+      "agent": "claude-code",
+      "model": "claude-opus-4-5",
+      "effort": "high"
+    },
+    "code": {
+      "agent": "codex",
+      "model": "gpt-5.1-codex",
+      "effort": "high"
+    },
+    "interface": {
+      "agent": "antigravity-cli",
+      "model": "gemini-3-pro",
+      "effort": "high"
+    },
+    "documentation": {
+      "agent": "claude-code",
+      "model": "claude-sonnet-4-5",
+      "effort": "medium"
+    },
+    "tests": {
+      "agent": "codex",
+      "model": "gpt-5.1-codex",
+      "effort": "medium"
+    },
+    "review": {
+      "agent": "opencode",
+      "model": "claude-sonnet-4-5",
+      "effort": "high"
+    }
+  },
+  "overrides": [
+    {
+      "spec": "0008",
+      "role": "interface",
+      "agent": "antigravity-cli",
+      "model": "gemini-3-pro",
+      "effort": "high"
+    }
+  ]
+}

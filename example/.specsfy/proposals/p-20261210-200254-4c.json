@@ -1,0 +1,20 @@
+{
+  "schema": "specsfy.proposal/1",
+  "id": "p-20261210-200254-4c",
+  "agent": "qa",
+  "target": "tarefas",
+  "spec": "0005",
+  "title": "Testar lembrete de véspera caindo no domingo",
+  "description": "A spec 0005 decidiu que o lembrete sai todos os dias, mas nenhum teste cobre a véspera no domingo. Proponho uma tarefa para o agente coder com o caso atendimento na segunda às 9h.",
+  "kind": "task",
+  "diff": null,
+  "action": null,
+  "status": "open",
+  "createdAt": "2026-12-10T20:02:54Z",
+  "updatedAt": "2026-12-10T20:02:54Z",
+  "decidedAt": null,
+  "decidedBy": null,
+  "decisionNote": null,
+  "executionTerminal": null,
+  "executionSessionId": null
+}

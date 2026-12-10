@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "2.0.0",
+  "projectLanguage": "pt-BR",
+  "status": "approved",
+  "updatedAt": "2026-12-10T21:21:50Z",
+  "mvpSource": {
+    "imported": true,
+    "path": "MVP.md",
+    "importedAt": "2026-12-10T21:25:00Z"
+  },
+  "governance": {
+    "owner": "Ana Silva",
+    "approver": "Ana Silva",
+    "reviewCadence": "semestral",
+    "lastApprovedAt": "2026-12-08T18:00:00Z"
+  },
+  "strategy": {
+    "status": "approved",
+    "origin": "Nasceu da rotina de clínicas e salões independentes que perdiam horários e clientes no WhatsApp.",
+    "purpose": "Devolver tempo e previsibilidade para clínicas e salões independentes.",
+    "mission": "Tornar o agendamento online simples para o cliente e organizado para a equipe.",
+    "vision": {
+      "statement": "Ser a agenda padrão de pequenos negócios de atendimento recorrente no Brasil.",
+      "horizon": "2029",
+      "signals": [
+        "NPS acima de 70",
+        "Churn mensal abaixo de 3%",
+        "Mais de 1.000 clínicas ativas"
+      ]
+    },
+    "values": [
+      {
+        "name": "Clareza",
+        "expectedBehavior": "Cada tela mostra o próximo passo sem jargão.",
+        "incompatibleBehavior": "Esconder preço ou regra de cancelamento.",
+        "example": "Resumo fixo com horário, profissional e política visível antes de confirmar."
+      },
+      {
+        "name": "Cuidado",
+        "expectedBehavior": "Respeitar o tempo de quem atende e de quem agenda.",
+        "incompatibleBehavior": "Enviar lembretes de madrugada ou obrigar cadastros longos.",
+        "example": "Agendamento público em dois toques sem exigir criação de conta."
+      },
+      {
+        "name": "Previsibilidade",
+        "expectedBehavior": "Impedir sobreposições e avisar com antecedência.",
+        "incompatibleBehavior": "Deixar a recepção descobrir conflitos só na hora do atendimento.",
+        "example": "Lembrete automático 24h e 2h antes com confirmação por um toque."
+      }
+    ],
+    "principles": [
+      "Simplicidade antes de configuração",
+      "Respeito ao tempo de quem atende",
+      "Menos cliques para o cliente final"
+    ],
+    "audiences": [
+      {
+        "id": "clinicas-pequenas",
+        "name": "Donas de clínicas e salões de 2 a 12 profissionais",
+        "priority": "primária",
+        "context": "Agenda no caderno ou WhatsApp, recepção sobrecarregada e faltas semanais.",
+        "trigger": "Semana com horários vazios por esquecimento ou encaixe sobreposto.",
+        "alternatives": [
+          "Caderno",
+          "Planilha",
+          "Google Agenda + WhatsApp"
+        ],
+        "evidenceLevel": "entrevistas (16)"
+      },
+      {
+        "id": "profissionais-autonomos",
+        "name": "Profissionais de saúde e estética independentes",
+        "priority": "secundária",
+        "context": "Atendem sozinhos e precisam de link de agendamento na bio do Instagram.",
+        "trigger": "Perder clientes que mandam mensagem fora do expediente.",
+        "alternatives": [
+          "WhatsApp Business",
+          "Agenda no papel"
+        ],
+        "evidenceLevel": "hipótese"
+      }
+    ],
+    "positioning": {
+      "category": "Agenda online para clínicas e salões",
+      "promise": "Agenda cheia com menos faltas em 5 minutos de setup.",
+      "differentiator": "Fluxo em dois toques sem obrigar o cliente a criar conta, integrado a lembretes automáticos.",
+      "reasonsToBelieve": [
+        "Lembrete automático 24h e 2h antes por WhatsApp e e-mail",
+        "Cancelamento e remarcação pelo link com regra da clínica",
+        "Grade semanal sem sobreposição por profissional"
+      ],
+      "refusals": [
+        "Não virar ERP hospitalar",
+        "Não obrigar o cliente final a baixar aplicativo ou criar senha",
+        "Não cobrar taxa de implantação"
+      ]
+    },
+    "personality": [
+      {
+        "trait": "Acolhedora",
+        "antiTrait": "Fria ou burocrática",
+        "behavior": "Fala direto, com calma e precisão."
+      },
+      {
+        "trait": "Organizada",
+        "antiTrait": "Rígida",
+        "behavior": "Mostra a semana limpa sem exigir formulários longos."
+      },
+      {
+        "trait": "Direta",
+        "antiTrait": "Seca",
+        "behavior": "Economiza o tempo da recepção e oferece o próximo passo."
+      },
+      {
+        "trait": "Confiável",
+        "antiTrait": "Alarmista",
+        "behavior": "Explica conflitos e cancelamentos sem susto."
+      }
+    ]
+  },
+  "naming": {
+    "status": "approved",
+    "brandName": "Agenda Clara",
+    "legalName": "Agenda Clara Tecnologia Ltda.",
+    "pronunciation": "A-gen-da Cla-ra",
+    "meaning": "Organização visível e transparente do dia da clínica.",
+    "tagline": "Sua semana em ordem, seus clientes no horário.",
+    "slogan": {
+      "enabled": true,
+      "primary": "Agenda cheia, mente leve.",
+      "role": "assinatura institucional em campanhas, site e manual",
+      "campaignAlternatives": [
+        "Menos faltas, mais previsibilidade.",
+        "Seu cliente marca em dois toques."
+      ],
+      "prohibitedUses": [
+        "Não usar em mensagens de erro",
+        "Não traduzir literalmente sem revisão editorial"
+      ]
+    },
+    "indicativeChecks": [
+      {
+        "candidate": "Agenda Clara",
+        "date": "2026-11-28",
+        "registry": "INPI",
+        "niceClasses": [
+          "9",
+          "42"
+        ],
+        "query": "Agenda Clara (nominativa)",
+        "result": "sem registro idêntico ativo nas classes 9 e 42",
+        "domainChecked": "agendaclara.com.br",
+        "handlesChecked": [
+          "@agendaclara.app (Instagram)",
+          "/company/agenda-clara (LinkedIn)"
+        ],
+        "legalDisclaimer": "Busca indicativa; não substitui parecer de especialista em propriedade intelectual."
+      }
+    ],
+    "eliminatedCandidates": [
+      {
+        "name": "HoraFácil",
+        "reason": "Colisão de domínio e uso frequente no varejo."
+      },
+      {
+        "name": "MarcaJá",
+        "reason": "Soa genérico e confunde com delivery."
+      },
+      {
+        "name": "CliniBook",
+        "reason": "Estrangeirismo distante do público de salões."
+      }
+    ]
+  },
+  "voice": {
+    "status": "approved",
+    "principles": [
+      {
+        "attribute": "Direta",
+        "limit": "sem rispidez",
+        "intent": "economizar tempo da recepção e do cliente",
+        "mechanism": "frases curtas em voz ativa",
+        "example": "Horário confirmado para amanhã às 14h.",
+        "counterexample": "Informamos que sua solicitação de agendamento foi devidamente processada."
+      },
+      {
+        "attribute": "Acolhedora",
+        "limit": "sem infantilizar",
+        "intent": "passar cuidado clínico e proximidade",
+        "mechanism": "segunda pessoa (você) e próximo passo explícito",
+        "example": "Ainda não há lembretes ativos. Crie o primeiro para avisar 24h antes.",
+        "counterexample": "Oops! Nenhum lembrete encontrado."
+      },
+      {
+        "attribute": "Confiável",
+        "limit": "sem prometer o que o produto não faz",
+        "intent": "transmitir segurança nos horários e regras",
+        "mechanism": "datas, horas e políticas explícitas",
+        "example": "Cancelamento gratuito até 24 horas antes do atendimento.",
+        "counterexample": "Cancelamentos podem estar sujeitos a regras."
+      }
+    ],
+    "grammar": {
+      "person": "segunda pessoa (você)",
+      "formality": "equilibrada",
+      "humor": "discreto e raro, nunca em erros",
+      "sentenceRhythm": "curto e claro"
+    },
+    "messages": {
+      "core": "Menos faltas, mais previsibilidade.",
+      "supporting": [
+        "Seu cliente marca em dois toques.",
+        "Agenda cheia com menos faltas em 5 minutos de setup.",
+        "Sua semana em ordem, seus clientes no horário."
+      ]
+    },
+    "vocabulary": {
+      "preferred": [
+        "horário",
+        "agenda",
+        "clínica",
+        "equipe",
+        "profissional",
+        "confirmar",
+        "lembrete"
+      ],
+      "avoided": [
+        "slot",
+        "sinergia",
+        "usuário final",
+        "deletar",
+        "pipeline"
+      ],
+      "spellingRules": [
+        "\"Agenda Clara\" sempre com iniciais maiúsculas",
+        "\"e-mail\" com hífen",
+        "Horários no formato 14h ou 14h30",
+        "Valores em reais como R$ 99"
+      ]
+    },
+    "toneMatrix": [
+      {
+        "situation": "Boas-vindas",
+        "readerNeed": "saber por onde começar em poucos minutos",
+        "adjustment": "caloroso e guiado",
+        "example": "Boas-vindas à Agenda Clara! Cadastre seu primeiro serviço para publicar seu link.",
+        "counterexample": "Bem-vindo ao sistema. Configure os parâmetros iniciais."
+      },
+      {
+        "situation": "Cancelamento",
+        "readerNeed": "segurança e alternativa rápida",
+        "adjustment": "calmo e objetivo",
+        "example": "Horário cancelado. Quer escolher outro dia na Clínica Sorriso?",
+        "counterexample": "Cancelamento irreversível efetuado."
+      },
+      {
+        "situation": "Erro de horário",
+        "readerNeed": "resolver sem frustração",
+        "adjustment": "direto e prestativo",
+        "example": "O horário das 10h30 acabou de ser reservado. O próximo livre é às 11h.",
+        "counterexample": "Erro 409: conflito de slot."
+      },
+      {
+        "situation": "Fim do teste grátis",
+        "readerNeed": "entender o que acontece com a agenda",
+        "adjustment": "transparente e sem alarme",
+        "example": "Seu teste de 14 dias terminou. Escolha um plano para voltar a receber novos agendamentos; sua agenda atual continua visível.",
+        "counterexample": "Sua conta será suspensa imediatamente."
+      }
+    ]
+  },
+  "identity": {
+    "status": "approved",
+    "visualDirection": {
+      "centralIdea": "Calma clínica com energia acolhedora em verde-água e destaque violeta para ações de agenda.",
+      "principles": [
+        "Respiro visual",
+        "Contraste alto (WCAG AA + APCA)",
+        "Hierarquia clara para grades de horários"
+      ],
+      "photography": "Luz natural em ambientes reais de atendimento em clínicas e salões.",
+      "illustration": "Traço geométrico limpo com cantos arredondados.",
+      "iconography": "Lucide com traço de 1,75 px.",
+      "motion": "Transições curtas e suaves (150–220 ms)."
+    },
+    "palette": {
+      "origin": {
+        "source": "user-preference",
+        "rationale": "Verde-água (#0d9488) transmite cuidado, calma e clareza em clínicas; violeta (#7c3aed) destaca ações de agendamento sem competir com estados semânticos."
+      },
+      "harmony": {
+        "scheme": "analogous",
+        "baseHue": 184
+      },
+      "seeds": {
+        "primary": {
+          "hex": "#0d9488",
+          "oklch": "oklch(0.600 0.118 184)"
+        },
+        "accent": {
+          "hex": "#7c3aed",
+          "oklch": "oklch(0.541 0.245 293)"
+        },
+        "neutral": {
+          "hex": "#64748b",
+          "oklch": "oklch(0.554 0.025 257)"
+        }
+      },
+      "themeHandoff": {
+        "target": ".specsfy/theme.json",
+        "wcagLevel": "AA",
+        "modes": [
+          "light",
+          "dark"
+        ]
+      }
+    },
+    "typography": {
+      "catalogPath": "skills/specsfy-design-system/data/fonts.json",
+      "pairingId": "manrope-inter",
+      "displayFont": "Manrope",
+      "bodyFont": "Inter",
+      "monoFont": "JetBrains Mono",
+      "rationale": "Manrope traz títulos amigáveis e geométricos; Inter garante legibilidade alta em grades de horários e listas de clientes.",
+      "license": "OFL-1.1"
+    }
+  },
+  "logo": {
+    "status": "approved",
+    "concept": "Cartão arredondado verde-água com ponto central claro representando clareza e foco no horário marcado.",
+    "themeVariables": {
+      "--brand-primary": "#0d9488",
+      "--brand-accent": "#7c3aed",
+      "--brand-fg": "#0f172a",
+      "--brand-bg": "#ffffff",
+      "--brand-ink": "#0f172a"
+    },
+    "layers": [
+      "layer-symbol",
+      "layer-wordmark",
+      "layer-lockup"
+    ],
+    "clearSpace": {
+      "unit": "raio do ponto central",
+      "minimumMultiplier": 2
+    },
+    "minimumSize": {
+      "digitalPx": {
+        "horizontal": 120,
+        "vertical": 64,
+        "symbol": 24,
+        "favicon": 16
+      },
+      "printMm": {
+        "horizontal": 30,
+        "vertical": 18,
+        "symbol": 8
+      }
+    },
+    "prohibitedUses": [
+      "Não distorcer proporção nem rotacionar",
+      "Não trocar as cores fora da paleta oficial",
+      "Não aplicar sem contraste mínimo WCAG AA",
+      "Não aplicar sombra projetada sobre o símbolo"
+    ],
+    "variants": [
+      {
+        "id": "favicon",
+        "path": "brand/logo/favicon.svg",
+        "viewBox": "0 0 32 32",
+        "background": "any",
+        "sha256": "3913214e0251b6c5b53b0e68c726e6336eca6db7b017412ee777202b4eeb3ea8",
+        "version": 1,
+        "layers": [
+          "layer-symbol"
+        ],
+        "updatedAt": "2026-12-10T21:21:48Z"
+      },
+      {
+        "id": "horizontal",
+        "path": "brand/logo/horizontal.svg",
+        "viewBox": "0 0 240 64",
+        "background": "light",
+        "sha256": "148885d385b2805566c9f605f0e2c071d63787ad2bbfa5fc0caa90bec3b91dc3",
+        "version": 1,
+        "layers": [
+          "layer-symbol",
+          "layer-wordmark"
+        ],
+        "updatedAt": "2026-12-10T21:21:48Z"
+      },
+      {
+        "id": "monochrome-dark",
+        "path": "brand/logo/monochrome-dark.svg",
+        "viewBox": "0 0 240 64",
+        "background": "dark",
+        "sha256": "4186f6b95369023b5b617072ae686c40bcc498e331653a615a421038b39aed15",
+        "version": 1,
+        "layers": [
+          "layer-symbol",
+          "layer-wordmark"
+        ],
+        "updatedAt": "2026-12-10T21:21:48Z"
+      },
+      {
+        "id": "monochrome-light",
+        "path": "brand/logo/monochrome-light.svg",
+        "viewBox": "0 0 240 64",
+        "background": "light",
+        "sha256": "b4edc6622955a68e380a4e29d8698f52558b9ee6a76a2d75c26fa3b637a93e4c",
+        "version": 1,
+        "layers": [
+          "layer-symbol",
+          "layer-wordmark"
+        ],
+        "updatedAt": "2026-12-10T21:21:48Z"
+      },
+      {
+        "id": "symbol",
+        "path": "brand/logo/symbol.svg",
+        "viewBox": "0 0 64 64",
+        "background": "any",
+        "sha256": "b0cf2270e28b80937a30b584889d81e9c97610f1a8cc11fb6a7debfd025e95e4",
+        "version": 1,
+        "layers": [
+          "layer-symbol"
+        ],
+        "updatedAt": "2026-12-10T21:21:48Z"
+      },
+      {
+        "id": "vertical",
+        "path": "brand/logo/vertical.svg",
+        "viewBox": "0 0 180 120",
+        "background": "light",
+        "sha256": "e9f342abc0589e14640a609bd99d71c5754d0c55919588676248cf48c3a87ee7",
+        "version": 1,
+        "layers": [
+          "layer-lockup",
+          "layer-symbol",
+          "layer-wordmark"
+        ],
+        "updatedAt": "2026-12-10T21:21:48Z"
+      }
+    ]
+  },
+  "applications": {
+    "status": "approved",
+    "channels": [
+      "web",
+      "whatsapp",
+      "e-mail",
+      "Instagram",
+      "LinkedIn"
+    ],
+    "templates": [
+      {
+        "id": "linkedin-post",
+        "channel": "LinkedIn",
+        "path": "brand/templates/linkedin-post.svg",
+        "dimensions": "1200x1200",
+        "safeZonePx": 80,
+        "logoVariant": "horizontal"
+      },
+      {
+        "id": "email-header",
+        "channel": "e-mail",
+        "path": "brand/templates/email-header.svg",
+        "dimensions": "600x120",
+        "safeZonePx": 24,
+        "logoVariant": "horizontal"
+      }
+    ],
+    "exports": [
+      {
+        "id": "favicon",
+        "path": "brand/logo/favicon.svg",
+        "channel": "web"
+      }
+    ]
+  },
+  "manual": {
+    "status": "review",
+    "markdownPath": "BRAND.md",
+    "indexPath": "brand/README.md",
+    "pdfPath": "brand/manual/brand-manual.pdf",
+    "lastBuiltAt": "2026-12-10T21:21:48Z"
+  },
+  "audit": {
+    "status": "clean",
+    "reportPath": ".specsfy/brand-audit.md",
+    "lastRunAt": "2026-12-10T21:25:00Z",
+    "summary": {
+      "blockers": 0,
+      "fixes": 0,
+      "improvements": 1,
+      "notes": 2
+    }
+  },
+  "unknowns": [
+    {
+      "id": "U-001",
+      "area": "naming",
+      "question": "Registrar a marca também na classe 44 para serviços ligados a clínicas?",
+      "owner": "Ana Silva",
+      "nextStep": "Consultar especialista em PI antes do lançamento da M02."
+    },
+    {
+      "id": "U-002",
+      "area": "aplicações",
+      "question": "Criar cartão de confirmação pronto para envio no WhatsApp da Clínica Sorriso?",
+      "owner": "Marina Costa",
+      "nextStep": "Validar no piloto da spec 0005."
+    }
+  ]
+}

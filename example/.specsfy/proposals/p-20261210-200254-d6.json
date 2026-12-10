@@ -1,0 +1,20 @@
+{
+  "schema": "specsfy.proposal/1",
+  "id": "p-20261210-200254-d6",
+  "agent": "docs",
+  "target": "docs/",
+  "spec": null,
+  "title": "Gerar o guia do usuário da agenda semanal",
+  "description": "As specs 0001 e 0002 estão concluídas e o guia do usuário não tem página da agenda semanal. Proponho gerar a coleção do guia agora.",
+  "kind": "action",
+  "diff": null,
+  "action": "specsfy docs generate --collection user-guide",
+  "status": "rejected",
+  "createdAt": "2026-12-10T20:02:54Z",
+  "updatedAt": "2026-12-10T20:02:55Z",
+  "decidedAt": "2026-12-10T20:02:55Z",
+  "decidedBy": "Ana Silva",
+  "decisionNote": "Gerar o guia só quando a spec 0004 fechar, para sair numa rodada só.",
+  "executionTerminal": null,
+  "executionSessionId": null
+}

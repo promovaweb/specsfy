@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "2.0.0",
+  "updatedAt": "2026-12-10T21:21:48Z",
+  "variants": [
+    {
+      "id": "favicon",
+      "path": "brand/logo/favicon.svg",
+      "version": 1,
+      "viewBox": "0 0 32 32",
+      "background": "any",
+      "layers": [
+        "layer-symbol"
+      ],
+      "sha256": "3913214e0251b6c5b53b0e68c726e6336eca6db7b017412ee777202b4eeb3ea8",
+      "updatedAt": "2026-12-10T21:21:48Z",
+      "note": "Favicon 32x32 da Agenda Clara",
+      "history": []
+    },
+    {
+      "id": "horizontal",
+      "path": "brand/logo/horizontal.svg",
+      "version": 1,
+      "viewBox": "0 0 240 64",
+      "background": "light",
+      "layers": [
+        "layer-symbol",
+        "layer-wordmark"
+      ],
+      "sha256": "148885d385b2805566c9f605f0e2c071d63787ad2bbfa5fc0caa90bec3b91dc3",
+      "updatedAt": "2026-12-10T21:21:48Z",
+      "note": "Assinatura horizontal oficial da Agenda Clara",
+      "history": []
+    },
+    {
+      "id": "monochrome-dark",
+      "path": "brand/logo/monochrome-dark.svg",
+      "version": 1,
+      "viewBox": "0 0 240 64",
+      "background": "dark",
+      "layers": [
+        "layer-symbol",
+        "layer-wordmark"
+      ],
+      "sha256": "4186f6b95369023b5b617072ae686c40bcc498e331653a615a421038b39aed15",
+      "updatedAt": "2026-12-10T21:21:48Z",
+      "note": "Versão monocromática clara para fundos escuros",
+      "history": []
+    },
+    {
+      "id": "monochrome-light",
+      "path": "brand/logo/monochrome-light.svg",
+      "version": 1,
+      "viewBox": "0 0 240 64",
+      "background": "light",
+      "layers": [
+        "layer-symbol",
+        "layer-wordmark"
+      ],
+      "sha256": "b4edc6622955a68e380a4e29d8698f52558b9ee6a76a2d75c26fa3b637a93e4c",
+      "updatedAt": "2026-12-10T21:21:48Z",
+      "note": "Versão monocromática escura para fundos claros",
+      "history": []
+    },
+    {
+      "id": "symbol",
+      "path": "brand/logo/symbol.svg",
+      "version": 1,
+      "viewBox": "0 0 64 64",
+      "background": "any",
+      "layers": [
+        "layer-symbol"
+      ],
+      "sha256": "b0cf2270e28b80937a30b584889d81e9c97610f1a8cc11fb6a7debfd025e95e4",
+      "updatedAt": "2026-12-10T21:21:48Z",
+      "note": "Símbolo isolado da Agenda Clara",
+      "history": []
+    },
+    {
+      "id": "vertical",
+      "path": "brand/logo/vertical.svg",
+      "version": 1,
+      "viewBox": "0 0 180 120",
+      "background": "light",
+      "layers": [
+        "layer-lockup",
+        "layer-symbol",
+        "layer-wordmark"
+      ],
+      "sha256": "e9f342abc0589e14640a609bd99d71c5754d0c55919588676248cf48c3a87ee7",
+      "updatedAt": "2026-12-10T21:21:48Z",
+      "note": "Assinatura vertical oficial da Agenda Clara",
+      "history": []
+    }
+  ]
+}

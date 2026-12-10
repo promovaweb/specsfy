@@ -1,0 +1,55 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0005",
+  "title": "Aprovar template de lembrete na API do WhatsApp Business",
+  "description": "Os lembretes da spec 0005 dependem do template aprovado pela Meta. Sem aprovação, o envio de véspera não sai.",
+  "assignee": {
+    "kind": "user",
+    "id": "carlos@agendaclara.com.br"
+  },
+  "dueDate": "2026-12-08",
+  "priority": "urgent",
+  "status": "blocked",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Enviar o template de véspera",
+      "done": true
+    },
+    {
+      "id": "c2",
+      "text": "Enviar o template de confirmação",
+      "done": true
+    },
+    {
+      "id": "c3",
+      "text": "Receber a aprovação da Meta",
+      "done": false
+    }
+  ],
+  "specs": [
+    "0005"
+  ],
+  "milestones": [
+    "M02"
+  ],
+  "attachments": [
+    "att-20261210-200138-7c"
+  ],
+  "comments": [
+    {
+      "id": "tc-20261210-200114-9d",
+      "at": "2026-12-10T20:01:14Z",
+      "author": "Carlos Mendes",
+      "text": "A Meta recusou o template de véspera por causa do botão com link encurtado. Reenviei com o domínio próprio."
+    },
+    {
+      "id": "tc-20261210-200114-75",
+      "at": "2026-12-10T20:01:14Z",
+      "author": "gestor",
+      "text": "Prazo vencido há 2 dias; a M02 depende desta tarefa. Sugiro manter o e-mail como canal único até a aprovação."
+    }
+  ],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:47Z"
+}

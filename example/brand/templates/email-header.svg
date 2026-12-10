@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120">
+  <g id="layer-background">
+    <rect width="600" height="120" fill="#0f172a" />
+  </g>
+  <g id="layer-brand">
+    <rect x="28" y="36" width="48" height="48" rx="12" fill="#0d9488" />
+    <circle cx="52" cy="60" r="12" fill="#ffffff" />
+    <circle cx="52" cy="60" r="4" fill="#7c3aed" />
+    <text x="92" y="68" font-family="Manrope, sans-serif" font-size="26" font-weight="700" fill="#f8fafc">Agenda Clara</text>
+  </g>
+</svg>

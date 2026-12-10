@@ -1,0 +1,5 @@
+[09:14:02.118] GET /api/agenda?semana=2026-12-07 200 41ms
+[09:14:05.502] PATCH /api/agendamentos/8812 {"inicio":"2026-12-09T14:00:00-03:00"}
+[09:14:05.611] PATCH /api/agendamentos/8812 200 109ms
+[09:14:05.640] Uncaught TypeError: Cannot read properties of undefined (reading 'inicio')
+    at slotKey (slot-picker.tsx:88:23)

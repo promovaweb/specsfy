@@ -1,0 +1,35 @@
+{
+  "schema": "specsfy.discussion/1",
+  "target": {
+    "type": "spec",
+    "id": "0004"
+  },
+  "comments": [
+    {
+      "id": "d-20261210-200303-12",
+      "target": {
+        "type": "spec",
+        "id": "0004"
+      },
+      "createdAt": "2026-12-10T20:03:03Z",
+      "updatedAt": "2026-12-10T20:03:15Z",
+      "author": "Ana Silva",
+      "authorKind": "user",
+      "text": "Precisamos confirmar com a clínica se o cliente pode remarcar sem cancelar antes. @carlos",
+      "mentions": [
+        "carlos"
+      ],
+      "status": "open",
+      "replies": [
+        {
+          "id": "r-20261210-200315-4a",
+          "at": "2026-12-10T20:03:15Z",
+          "author": "Carlos Mendes",
+          "authorKind": "user",
+          "text": "Validei com a recepção da Clínica Sorriso: para a M01, cancelar e marcar de novo já atende. Remarcar direto fica para a M02.",
+          "mentions": []
+        }
+      ]
+    }
+  ]
+}

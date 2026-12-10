@@ -1,0 +1,44 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0008",
+  "title": "Revisar política de cancelamento com a Clínica Sorriso",
+  "description": "Fechar a antecedência mínima para o cliente cancelar pelo link público, pergunta aberta da spec 0004.",
+  "assignee": {
+    "kind": "user",
+    "id": "ana@agendaclara.com.br"
+  },
+  "dueDate": "2026-12-11",
+  "priority": "medium",
+  "status": "review",
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "Ouvir a recepção",
+      "done": true
+    },
+    {
+      "id": "c2",
+      "text": "Registrar a decisão na spec",
+      "done": false
+    }
+  ],
+  "specs": [
+    "0004"
+  ],
+  "milestones": [
+    "M02"
+  ],
+  "attachments": [
+    "att-20261210-200138-7b"
+  ],
+  "comments": [
+    {
+      "id": "tc-20261210-200115-7c",
+      "at": "2026-12-10T20:01:15Z",
+      "author": "Ana Silva",
+      "text": "A recepção prefere 12 horas. Vou registrar na spec 0004 e responder a pergunta aberta."
+    }
+  ],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:47Z"
+}

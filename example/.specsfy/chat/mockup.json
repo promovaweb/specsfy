@@ -1,0 +1,67 @@
+{
+  "schema": "specsfy.chat.channel/1",
+  "name": "mockup",
+  "topic": "Feedback visual, componentes e telas do mockup",
+  "createdAt": "2026-12-10T20:01:47Z",
+  "updatedAt": "2026-12-10T20:02:14Z",
+  "messages": [
+    {
+      "id": "m-20261210-200213-ca",
+      "createdAt": "2026-12-10T20:02:13Z",
+      "author": {
+        "kind": "user",
+        "id": "marina@agendaclara.com.br",
+        "name": "Marina Costa"
+      },
+      "text": "Subi a referência de paleta no Figma para compararmos com o tema atual. @ana",
+      "mentions": [
+        "ana"
+      ],
+      "attachments": [
+        "att-20261210-200138-87"
+      ],
+      "replyTo": null
+    },
+    {
+      "id": "m-20261210-200214-70",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "user",
+        "id": "ana@agendaclara.com.br",
+        "name": "Ana Silva"
+      },
+      "text": "O botão Confirmar some no tema escuro. @interface, consegue validar o contraste na TASK-0002?",
+      "mentions": [
+        "interface"
+      ],
+      "attachments": [],
+      "replyTo": "m-20261210-200213-ca"
+    },
+    {
+      "id": "m-20261210-200214-78",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "agent",
+        "id": "interface",
+        "name": "Agente Interface"
+      },
+      "text": "Combinado. Rodo a auditoria em 390px e 1440px amanhã cedo e proponho o ajuste do token primário se precisar.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": "m-20261210-200213-ca"
+    },
+    {
+      "id": "m-20261210-200214-00",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "user",
+        "id": "marina@agendaclara.com.br",
+        "name": "Marina Costa"
+      },
+      "text": "Os horários quebram em três colunas tortas no dobrável fechado; vou deixar duas colunas abaixo de 360px.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": null
+    }
+  ]
+}

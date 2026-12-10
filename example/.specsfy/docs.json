@@ -1,0 +1,41 @@
+{
+  "schema": "specsfy.docs/1",
+  "collections": {
+    "technical": "docs",
+    "user": "docs/user",
+    "ebook": "docs/ebook"
+  },
+  "dist": "docs/dist",
+  "builds": [
+    {
+      "id": "doc-20261210-212752-54",
+      "collection": "user",
+      "language": "pt-BR",
+      "version": "1.0.0",
+      "title": "Manual do Usuário — Agenda Clara",
+      "output": "docs/dist/agenda-clara-user-pt-BR-v1.0.0.pdf",
+      "sourceDir": "docs/user/pt-BR",
+      "chapters": 3,
+      "tocEntries": 8,
+      "bytes": 70705,
+      "themeSource": "brand-json",
+      "builtAt": "2026-12-10T21:27:52Z",
+      "exists": true
+    },
+    {
+      "id": "doc-20261210-212751-d1",
+      "collection": "ebook",
+      "language": "pt-BR",
+      "version": "1.0.0",
+      "title": "Guia da Agenda Clara",
+      "output": "docs/dist/agenda-clara-ebook-pt-BR-v1.0.0.pdf",
+      "sourceDir": "docs/ebook/pt-BR",
+      "chapters": 3,
+      "tocEntries": 6,
+      "bytes": 56561,
+      "themeSource": "brand-json",
+      "builtAt": "2026-12-10T21:27:51Z",
+      "exists": true
+    }
+  ]
+}

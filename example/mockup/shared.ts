@@ -52,26 +52,23 @@ export function createFaker(seed: number = DEFAULT_MOCKUP_SEED, offset = 0): Fak
 
 /** Shared props of the mockup. */
 export function createSharedProps(overrides: Partial<SharedProps> = {}, seed: number = DEFAULT_MOCKUP_SEED): SharedProps {
-  const faker = createFaker(seed, 10);
-  const firstName = faker.person.firstName();
-  const lastName = faker.person.lastName();
   const team: SharedTeam = {
     id: 1,
-    name: `${firstName}'s Team`,
-    slug: `${firstName.toLowerCase()}-team`,
-    isPersonal: true,
+    name: 'Clínica Sorriso',
+    slug: 'clinica-sorriso',
+    isPersonal: false,
     role: 'owner',
     roleLabel: 'Owner',
     isCurrent: true,
   };
 
   return {
-    name: 'Laravel',
+    name: 'Agenda Clara',
     auth: {
       user: {
         id: 1,
-        name: `${firstName} ${lastName}`,
-        email: faker.internet.email({ firstName, lastName, provider: 'example.com' }).toLowerCase(),
+        name: 'Ana Silva',
+        email: 'ana@agendaclara.com.br',
         email_verified_at: DEFAULT_REF_DATE,
         created_at: DEFAULT_REF_DATE,
         updated_at: DEFAULT_REF_DATE,

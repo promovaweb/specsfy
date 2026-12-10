@@ -1,0 +1,36 @@
+{
+  "schema": "specsfy.discussion/1",
+  "target": {
+    "type": "milestone",
+    "id": "M02"
+  },
+  "comments": [
+    {
+      "id": "d-20261210-200315-d1",
+      "target": {
+        "type": "milestone",
+        "id": "M02"
+      },
+      "createdAt": "2026-12-10T20:03:15Z",
+      "updatedAt": "2026-12-10T20:03:15Z",
+      "author": "gestor",
+      "authorKind": "agent",
+      "text": "A M02 depende da aprovação do template de lembrete (TASK-0005). Se a Meta não aprovar até 20/12, o alvo de 15/02/2027 fica apertado. @ana @carlos",
+      "mentions": [
+        "ana",
+        "carlos"
+      ],
+      "status": "open",
+      "replies": [
+        {
+          "id": "r-20261210-200315-fb",
+          "at": "2026-12-10T20:03:15Z",
+          "author": "Ana Silva",
+          "authorKind": "user",
+          "text": "Concordo. Se não sair até 20/12, lançamos os lembretes só por e-mail e o WhatsApp entra na 1.0.1.",
+          "mentions": []
+        }
+      ]
+    }
+  ]
+}

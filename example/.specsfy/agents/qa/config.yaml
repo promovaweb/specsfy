@@ -1,0 +1,21 @@
+# Specsfy 2.0 agent profile: example-qa
+runtime:
+  runner: "herdr-core"
+  agent: "codex"
+  model: "gpt-5.1-codex"
+  effort: "medium"
+  cwd: "/home/luizeof/hub/specsfy/example"
+  writes: false
+memory:
+  git: true
+conversations:
+  git: true
+events: ["spec_changed"]
+terminal:
+  backend: "local"
+  cwd: "/home/luizeof/hub/specsfy/example"
+mcp_servers:
+  specsfy:
+    command: "specsfy"
+    args: ["mcp"]
+    cwd: "/home/luizeof/hub/specsfy/example"

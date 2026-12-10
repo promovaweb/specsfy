@@ -1,0 +1,27 @@
+{
+  "schema": "specsfy.agent-conversation/1",
+  "id": "conv-20261210-200252-1c",
+  "agent": "gestor",
+  "title": "Atrasos da semana",
+  "createdAt": "2026-12-10T20:02:52Z",
+  "updatedAt": "2026-12-10T20:02:52Z",
+  "terminal": null,
+  "sessionId": null,
+  "state": "active",
+  "messages": [
+    {
+      "id": "m-20261210-200252-63",
+      "role": "user",
+      "text": "Quais tarefas estão atrasadas e o que isso muda para a M02?",
+      "at": "2026-12-10T20:02:52Z",
+      "author": "Ana Silva"
+    },
+    {
+      "id": "m-20261210-200252-6a",
+      "role": "agent",
+      "text": "Duas tarefas passaram do prazo: TASK-0003 (DNS, em revisão desde 09/12) e TASK-0005 (template de lembrete do WhatsApp, bloqueada desde 08/12). A TASK-0005 segura a spec 0005 e, com ela, a M02 (alvo 15/02/2027). Sugiro liberar os lembretes só por e-mail até a Meta aprovar o template.",
+      "at": "2026-12-10T20:02:52Z",
+      "author": "gestor"
+    }
+  ]
+}

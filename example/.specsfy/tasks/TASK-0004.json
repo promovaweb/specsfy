@@ -1,0 +1,24 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0004",
+  "title": "Exportar lista de serviços da clínica piloto",
+  "description": "Importar duração e valor padrão de cada procedimento da Clínica Sorriso para a agenda semanal.",
+  "assignee": {
+    "kind": "user",
+    "id": "marina@agendaclara.com.br"
+  },
+  "dueDate": null,
+  "priority": "low",
+  "status": "done",
+  "checklist": [],
+  "specs": [
+    "0002"
+  ],
+  "milestones": [
+    "M01"
+  ],
+  "attachments": [],
+  "comments": [],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:12Z"
+}

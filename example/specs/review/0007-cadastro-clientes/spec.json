@@ -1,0 +1,166 @@
+{
+  "schema": "specsfy.spec/1",
+  "spec": "0007",
+  "tasks": {
+    "T001": {
+      "status": "done",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:00:27Z"
+    },
+    "T002": {
+      "status": "done",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:00:28Z"
+    },
+    "T003": {
+      "status": "done",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:00:29Z"
+    },
+    "T004": {
+      "status": "done",
+      "agent": "codex",
+      "updatedAt": "2026-12-10T20:00:31Z"
+    },
+    "T005": {
+      "status": "done",
+      "agent": "antigravity",
+      "updatedAt": "2026-12-10T20:00:32Z"
+    },
+    "T006": {
+      "status": "done",
+      "agent": "claude",
+      "updatedAt": "2026-12-10T20:00:33Z"
+    },
+    "R001": {
+      "status": "open",
+      "role": "review",
+      "updatedAt": "2026-12-10T20:00:55Z"
+    },
+    "R002": {
+      "status": "in_progress",
+      "role": "review",
+      "updatedAt": "2026-12-10T20:01:04Z",
+      "agent": "codex"
+    },
+    "R003": {
+      "status": "open",
+      "role": "bug",
+      "updatedAt": "2026-12-10T21:26:14Z"
+    }
+  },
+  "stages": {},
+  "reviews": [
+    {
+      "at": "2026-12-10T20:00:55Z",
+      "by": "revisor",
+      "kind": "code",
+      "result": "changes",
+      "summary": "Servidor e testes conferem com o mockup; a lista ainda usa cartões em vez do DataGrid com coluna ID do contrato CRUD e as mensagens de sucesso estão em inglês.",
+      "task": null
+    },
+    {
+      "at": "2026-12-10T21:25:22Z",
+      "by": "marina@agendaclara.com.br",
+      "kind": "interface",
+      "result": "changes",
+      "summary": "Faltou o estado vazio com importação de planilha na lista de clientes da clínica.",
+      "task": "T005"
+    },
+    {
+      "at": "2026-12-10T21:25:22Z",
+      "by": "carlos@agendaclara.com.br",
+      "kind": "code",
+      "result": "approved",
+      "summary": "Validação no CustomerRequest e mensagens em pt-BR conferidas.",
+      "task": "T004"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-10T19:59:05Z",
+      "from": "draft",
+      "to": "defined",
+      "by": "antigravity-cli"
+    },
+    {
+      "at": "2026-12-10T20:00:10Z",
+      "from": "defined",
+      "to": "planned",
+      "by": "antigravity-cli"
+    },
+    {
+      "at": "2026-12-10T20:00:10Z",
+      "from": "planned",
+      "to": "in-progress",
+      "by": "antigravity-cli"
+    },
+    {
+      "at": "2026-12-10T20:00:44Z",
+      "from": "in-progress",
+      "to": "review",
+      "by": "antigravity-cli"
+    }
+  ],
+  "comments": [
+    {
+      "id": "c-20261210-200055-e7",
+      "createdAt": "2026-12-10T20:00:55Z",
+      "author": "Marina Duarte",
+      "anchor": {
+        "type": "selection",
+        "heading": "Contrato CRUD",
+        "task": null,
+        "quote": "DataGrid com a coluna ID visível",
+        "prefix": "- **listar**: ",
+        "suffix": ", busca e filtro de situação — T"
+      },
+      "text": "A lista de clientes ainda renderiza CustomerCard em grade. O contrato CRUD pede DataGrid com a coluna ID visível e a linha abrindo o detalhe; ajustar resources/js/pages/customers/index.tsx.",
+      "status": "open",
+      "detached": false,
+      "replies": [
+        {
+          "at": "2026-12-10T20:01:03Z",
+          "author": "coder",
+          "text": "Concordo. Vou trocar a grade pelo DataGrid do ReUI com as colunas ID, Nome, Empresa e Situação e manter o CustomerCard só no detalhe."
+        }
+      ],
+      "resolution": null,
+      "reviewTask": "R001"
+    },
+    {
+      "id": "c-20261210-200055-3b",
+      "createdAt": "2026-12-10T20:00:55Z",
+      "author": "Marina Duarte",
+      "anchor": {
+        "type": "section",
+        "heading": "Formulários e ações",
+        "task": null,
+        "quote": null,
+        "prefix": null,
+        "suffix": null
+      },
+      "text": "As mensagens flash do CustomerController estão em inglês (Customer created., Customer updated., Customer deleted.). A interface do produto é pt-BR: trocar por chaves de tradução.",
+      "status": "planned",
+      "detached": false,
+      "replies": [],
+      "resolution": null,
+      "reviewTask": "R002"
+    }
+  ],
+  "schedule": {
+    "id": "s-20261210-212023-e5",
+    "action": "interview",
+    "at": "2026-12-11T14:30:00-03:00",
+    "status": "scheduled",
+    "row": "2026-12-11 14:30 -03:00 · Tirar dúvidas · Agendado"
+  },
+  "bugs": [
+    {
+      "id": "BUG-0003",
+      "task": "R003",
+      "assignedAt": "2026-12-10T21:26:14Z",
+      "assignedBy": "antigravity-cli"
+    }
+  ]
+}

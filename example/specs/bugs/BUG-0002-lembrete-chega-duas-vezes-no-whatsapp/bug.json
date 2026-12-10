@@ -1,0 +1,46 @@
+{
+  "schema": "specsfy.bug/1",
+  "id": "BUG-0002",
+  "number": 2,
+  "slug": "lembrete-chega-duas-vezes-no-whatsapp",
+  "title": "Lembrete chega duas vezes no WhatsApp",
+  "status": "open",
+  "severity": "critical",
+  "environment": {
+    "browser": null,
+    "os": "Debian 13 (worker)",
+    "version": "0.42.2"
+  },
+  "links": [],
+  "attachments": [
+    {
+      "name": "worker.log",
+      "file": "attachments/worker.log",
+      "kind": "log",
+      "type": "text/plain",
+      "size": 299,
+      "addedAt": "2026-12-10T21:26:13Z",
+      "addedBy": "antigravity-cli"
+    }
+  ],
+  "tags": [
+    "whatsapp",
+    "worker"
+  ],
+  "reporter": "carlos@agendaclara.com.br",
+  "createdAt": "2026-12-10T21:26:13Z",
+  "updatedAt": "2026-12-10T21:26:13Z",
+  "spec": null,
+  "duplicateOf": null,
+  "resolution": null,
+  "comments": [],
+  "history": [
+    {
+      "at": "2026-12-10T21:26:13Z",
+      "by": "carlos@agendaclara.com.br",
+      "from": null,
+      "to": "open",
+      "note": null
+    }
+  ]
+}

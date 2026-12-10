@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for qa
+name: example-qa
+version: 0.42.2
+description: "Acompanha os testes da agenda e dos lembretes e abre propostas quando uma suíte falha."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

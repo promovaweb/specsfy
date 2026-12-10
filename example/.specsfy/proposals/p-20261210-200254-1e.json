@@ -1,0 +1,20 @@
+{
+  "schema": "specsfy.proposal/1",
+  "id": "p-20261210-200254-1e",
+  "agent": "revisor",
+  "target": "app/Http/Requests/StoreCustomerRequest.php",
+  "spec": "0003",
+  "title": "Normalizar o telefone do cliente antes de validar",
+  "description": "O telefone é gravado com máscara, então a busca por 98888 não acha os clientes importados da planilha. A proposta grava só os dígitos e acrescenta o teste do critério AC-003.",
+  "kind": "diff",
+  "diff": "--- a/app/Http/Requests/StoreCustomerRequest.php\n+++ b/app/Http/Requests/StoreCustomerRequest.php\n@@ -10,6 +10,13 @@\n+    protected function prepareForValidation(): void\n+    {\n+        $this->merge(['phone' => preg_replace('/\\D+/', '', (string) $this->phone)]);\n+    }\n+\n     public function rules(): array",
+  "action": null,
+  "status": "open",
+  "createdAt": "2026-12-10T20:02:54Z",
+  "updatedAt": "2026-12-10T20:02:54Z",
+  "decidedAt": null,
+  "decidedBy": null,
+  "decisionNote": null,
+  "executionTerminal": null,
+  "executionSessionId": null
+}

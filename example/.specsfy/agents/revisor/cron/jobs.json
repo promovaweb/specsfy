@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-revisor-weekday",
+      "name": "example revisor: weekday review queue checklist",
+      "schedule": "0 10 * * 1-5",
+      "prompt": "Run the weekday review checklist for the revisor agent in project example using skill specsfy-revisor-checklist. Record the run and findings via specsfy-agent-findings (checklist \"weekday\"), never edit project files directly, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-revisor-checklist",
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory"
+      ],
+      "workdir": "/home/luizeof/hub/specsfy/example",
+      "deliver": "local"
+    }
+  ]
+}

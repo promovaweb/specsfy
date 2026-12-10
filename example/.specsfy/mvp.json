@@ -1,0 +1,981 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "agenda-clara",
+  "project_name": "Agenda Clara",
+  "language": "pt-BR",
+  "mode": "code",
+  "document_status": "ready",
+  "interview_status": "completed",
+  "document_version": 4,
+  "created_at": "2026-12-10T21:20:56Z",
+  "updated_at": "2026-12-10T21:20:57Z",
+  "interview": {
+    "stage": "finalization",
+    "closed_question_count": 18,
+    "max_closed_questions": 24,
+    "stage_question_counts": {
+      "problem": 3,
+      "audience": 3,
+      "product": 4,
+      "saas": 3,
+      "market": 2,
+      "pricing": 1,
+      "technology": 1,
+      "marketing": 1
+    },
+    "initial_idea": "Agenda online simples para clínicas e salões pequenos reduzirem faltas, organizarem a semana da equipe e permitirem agendamento pelo link em dois toques.",
+    "initial_idea_parts": [
+      "Clínicas e salões independentes de 2 a 12 profissionais",
+      "Grade semanal clara por profissional, com bloqueios e sem sobreposição",
+      "Cadastro de clientes com busca por telefone e histórico de atendimentos",
+      "Página pública de agendamento e cancelamento pelo link",
+      "Lembretes automáticos por WhatsApp e e-mail 24h e 2h antes"
+    ],
+    "candidate_items": [
+      {
+        "id": "c01",
+        "label": "Equipe com login, convites e papéis por clínica",
+        "category": "acesso",
+        "decision": "mvp"
+      },
+      {
+        "id": "c02",
+        "label": "Grade semanal do profissional com bloqueios",
+        "category": "agenda",
+        "decision": "mvp"
+      },
+      {
+        "id": "c03",
+        "label": "Cadastro de clientes com busca por telefone",
+        "category": "clientes",
+        "decision": "mvp"
+      },
+      {
+        "id": "c04",
+        "label": "Agendamento online pelo link público da clínica",
+        "category": "agendamento",
+        "decision": "mvp"
+      },
+      {
+        "id": "c05",
+        "label": "Cancelamento e remarcação pelo link",
+        "category": "agendamento",
+        "decision": "mvp"
+      },
+      {
+        "id": "c06",
+        "label": "Lembretes automáticos por WhatsApp e e-mail",
+        "category": "lembretes",
+        "decision": "mvp"
+      },
+      {
+        "id": "c07",
+        "label": "Lista de espera para horários vagos",
+        "category": "agenda",
+        "decision": "mvp"
+      },
+      {
+        "id": "c08",
+        "label": "Planos e cobrança recorrente com 14 dias grátis",
+        "category": "cobranca",
+        "decision": "mvp"
+      },
+      {
+        "id": "c09",
+        "label": "Relatório de ocupação e faltas",
+        "category": "relatorios",
+        "decision": "mvp"
+      },
+      {
+        "id": "c10",
+        "label": "Avaliação depois do atendimento",
+        "category": "retencao",
+        "decision": "later"
+      },
+      {
+        "id": "c11",
+        "label": "Rede com múltiplas unidades",
+        "category": "expansao",
+        "decision": "later"
+      },
+      {
+        "id": "c12",
+        "label": "Pagamento antecipado de sinal via Pix",
+        "category": "cobranca",
+        "decision": "later"
+      },
+      {
+        "id": "c13",
+        "label": "Aplicativo móvel nativo",
+        "category": "plataforma",
+        "decision": "out"
+      },
+      {
+        "id": "c14",
+        "label": "Integração com convênios médicos e prontuário hospitalar",
+        "category": "integracoes",
+        "decision": "out"
+      }
+    ],
+    "question_refs": [
+      "Q-001",
+      "Q-002",
+      "Q-003",
+      "Q-004"
+    ]
+  },
+  "tenancy": {
+    "status": "confirmed",
+    "model": "multi-tenant por clínica",
+    "tenant_unit": "clínica",
+    "owner_role": "owner",
+    "membership_model": "convite por e-mail com papel por clínica (owner, reception, professional)",
+    "cross_tenant_membership": "permitida para profissionais que atendem em mais de uma unidade",
+    "isolation_strategy": "escopo obrigatório por clinic_id em toda consulta e policy",
+    "database_strategy": "banco único compartilhado com chave clinic_id indexada",
+    "provisioning": "autosserviço em 5 minutos com criação da clínica e link público /booking/:slug"
+  },
+  "numbers": {
+    "status": "confirmed",
+    "currency": "BRL",
+    "plans": [
+      {
+        "name": "Essencial",
+        "price_monthly": 99,
+        "price_annual": 990,
+        "billing_unit": "clínica/mês",
+        "limits": "Até 3 profissionais, agenda semanal, link público e lembretes por e-mail",
+        "provenance": "confirmed"
+      },
+      {
+        "name": "Clínica",
+        "price_monthly": 199,
+        "price_annual": 1990,
+        "billing_unit": "clínica/mês",
+        "limits": "Até 12 profissionais, lembretes por WhatsApp, lista de espera e relatórios",
+        "provenance": "confirmed"
+      },
+      {
+        "name": "Rede",
+        "price_monthly": 399,
+        "price_annual": 3990,
+        "billing_unit": "conta/mês",
+        "limits": "Unidades e profissionais ilimitados, relatório consolidado e suporte prioritário",
+        "provenance": "recommended"
+      }
+    ],
+    "monthly_cost_fixed": 1200,
+    "monthly_cost_variable_per_customer": 14,
+    "monthly_cost_total_base": 1760,
+    "break_even_customers": 6,
+    "scenarios": {
+      "lean": {
+        "customers": 15,
+        "arpa": 129,
+        "mrr": 1935,
+        "monthly_cost": 1410,
+        "net_result": 525,
+        "churn_rate": 0.04,
+        "provenance": "hypothesis"
+      },
+      "base": {
+        "customers": 40,
+        "arpa": 149,
+        "mrr": 5960,
+        "monthly_cost": 1760,
+        "net_result": 4200,
+        "churn_rate": 0.035,
+        "provenance": "recommended"
+      },
+      "growth": {
+        "customers": 120,
+        "arpa": 169,
+        "mrr": 20280,
+        "monthly_cost": 2880,
+        "net_result": 17400,
+        "churn_rate": 0.025,
+        "provenance": "hypothesis"
+      }
+    }
+  },
+  "technology_stack": {
+    "server": "Laravel 12 (PHP 8.4) com Fortify e filas",
+    "frontend": "Inertia React + TypeScript + Tailwind 4",
+    "ui_libraries": [
+      "shadcn/ui",
+      "ReUI",
+      "Kokonut UI"
+    ],
+    "provenance": "confirmed"
+  },
+  "features": [
+    {
+      "id": "MVP-001",
+      "title": "Equipe com login e papéis",
+      "outcome": "Donos convidam recepção e profissionais por e-mail; cada pessoa vê apenas a agenda permitida.",
+      "status": "existing",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "owner",
+        "reception",
+        "professional"
+      ],
+      "sources": [
+        "specs/completed/0001-autenticacao-equipes"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-002",
+      "title": "Agenda semanal do profissional",
+      "outcome": "Grade clara da semana com atendimentos, intervalos e bloqueios, recusando sobreposições.",
+      "status": "existing",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "owner",
+        "reception",
+        "professional"
+      ],
+      "sources": [
+        "specs/completed/0002-agenda-semanal"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-003",
+      "title": "Cadastro de clientes",
+      "outcome": "Busca rápida por nome ou telefone, filtro por situação, histórico de atendimentos e importação CSV.",
+      "status": "partial",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "owner",
+        "reception",
+        "professional"
+      ],
+      "sources": [
+        "specs/review/0003-cadastro-clientes"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-004",
+      "title": "Agendamento online pelo link",
+      "outcome": "Cliente escolhe serviço, profissional e horário em dois toques sem criar conta.",
+      "status": "partial",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "client"
+      ],
+      "sources": [
+        "specs/in-progress/0004-agendamento-online"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-005",
+      "title": "Cancelamento pelo link",
+      "outcome": "Cliente cancela ou remarca respeitando a antecedência mínima configurada pela clínica.",
+      "status": "planned",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "client",
+        "reception"
+      ],
+      "sources": [
+        "specs/in-progress/0004-agendamento-online"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-006",
+      "title": "Lembretes automáticos 24h e 2h antes",
+      "outcome": "Envio automático por WhatsApp e e-mail com confirmação por um toque para reduzir faltas.",
+      "status": "planned",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "client",
+        "reception"
+      ],
+      "sources": [
+        "specs/in-progress/0005-lembretes-whatsapp"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-007",
+      "title": "Lista de espera",
+      "outcome": "Clientes interessados entram na fila e recebem aviso imediato quando um horário vaga.",
+      "status": "planned",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "client",
+        "reception"
+      ],
+      "sources": [
+        "specs/draft/0008-lista-espera"
+      ],
+      "provenance": "recommended"
+    },
+    {
+      "id": "MVP-008",
+      "title": "Planos e cobrança recorrente",
+      "outcome": "Teste grátis de 14 dias e assinatura mensal ou anual sem intervenção manual.",
+      "status": "planned",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "owner"
+      ],
+      "sources": [
+        "specs/planned/0006-planos-cobranca"
+      ],
+      "provenance": "confirmed"
+    },
+    {
+      "id": "MVP-009",
+      "title": "Relatório de ocupação e faltas",
+      "outcome": "Mapa de ocupação por dia e hora, taxa de faltas por profissional e receita prevista.",
+      "status": "planned",
+      "kind": "software",
+      "class": "essential",
+      "roles": [
+        "owner"
+      ],
+      "sources": [
+        "specs/defined/0007-relatorios-ocupacao"
+      ],
+      "provenance": "recommended"
+    },
+    {
+      "id": "MVP-010",
+      "title": "Avaliação depois do atendimento",
+      "outcome": "Pedido automático de nota de 1 a 5 duas horas após o atendimento concluído.",
+      "status": "planned",
+      "kind": "business",
+      "class": "operational",
+      "roles": [
+        "owner",
+        "client"
+      ],
+      "sources": [
+        "specs/backlog/0009-avaliacao-pos-atendimento.md"
+      ],
+      "provenance": "hypothesis"
+    }
+  ],
+  "adopted_defaults": [
+    {
+      "topic": "Autenticação",
+      "default_value": "Laravel Fortify com e-mail, senha e recuperação padrão",
+      "reason": "Menor atrito para recepção e profissionais no dia a dia.",
+      "status": "confirmed"
+    },
+    {
+      "topic": "Isolamento",
+      "default_value": "Escopo por clinic_id em toda consulta e policy",
+      "reason": "Banco único compartilhado mantém custo baixo e garante separação entre clínicas.",
+      "status": "confirmed"
+    },
+    {
+      "topic": "Componentes de interface",
+      "default_value": "shadcn/ui, ReUI e Kokonut UI sobre Tailwind 4",
+      "reason": "Sistemas gratuitos com licença MIT, acessíveis e adaptados ao tema verde-água.",
+      "status": "confirmed"
+    },
+    {
+      "topic": "Lembretes",
+      "default_value": "Fila assíncrona respeitando fuso horário da clínica (janela 8h–21h)",
+      "reason": "Evita envio de mensagens de madrugada e protege contra falhas do provedor.",
+      "status": "confirmed"
+    },
+    {
+      "topic": "Cobrança",
+      "default_value": "Cartão e Pix recorrente com 14 dias de teste grátis por CNPJ",
+      "reason": "Aderente ao mercado brasileiro de clínicas e salões independentes.",
+      "status": "recommended"
+    }
+  ],
+  "screens": [
+    {
+      "name": "Entrar",
+      "route": "/login",
+      "roles": [
+        "visitante"
+      ],
+      "features": [
+        "MVP-001"
+      ],
+      "states": [
+        "default",
+        "error"
+      ],
+      "ui_components": [
+        "Input",
+        "Button"
+      ]
+    },
+    {
+      "name": "Grade semanal",
+      "route": "/schedule",
+      "roles": [
+        "owner",
+        "reception",
+        "professional"
+      ],
+      "features": [
+        "MVP-002"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "many",
+        "error"
+      ],
+      "ui_components": [
+        "WeekGrid",
+        "BlockDrawer",
+        "Badge"
+      ]
+    },
+    {
+      "name": "Lista de clientes",
+      "route": "/customers",
+      "roles": [
+        "owner",
+        "reception",
+        "professional"
+      ],
+      "features": [
+        "MVP-003"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "many",
+        "error"
+      ],
+      "ui_components": [
+        "DataGrid",
+        "CustomerCard",
+        "Input"
+      ]
+    },
+    {
+      "name": "Ficha do cliente",
+      "route": "/customers/:id",
+      "roles": [
+        "owner",
+        "reception",
+        "professional"
+      ],
+      "features": [
+        "MVP-003"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "ui_components": [
+        "CustomerCard",
+        "AlertDialog"
+      ]
+    },
+    {
+      "name": "Agendamento público",
+      "route": "/booking/:slug",
+      "roles": [
+        "client"
+      ],
+      "features": [
+        "MVP-004"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "error"
+      ],
+      "ui_components": [
+        "SlotPicker",
+        "ScheduleSummary",
+        "Button"
+      ]
+    },
+    {
+      "name": "Cancelamento pelo link",
+      "route": "/booking/:slug/cancel",
+      "roles": [
+        "client"
+      ],
+      "features": [
+        "MVP-005"
+      ],
+      "states": [
+        "default",
+        "error",
+        "done"
+      ],
+      "ui_components": [
+        "Card",
+        "Button",
+        "AlertDialog"
+      ]
+    },
+    {
+      "name": "Configuração de lembretes",
+      "route": "/settings/reminders",
+      "roles": [
+        "owner",
+        "reception"
+      ],
+      "features": [
+        "MVP-006"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "error"
+      ],
+      "ui_components": [
+        "MessagePreview",
+        "EmptyState",
+        "Button"
+      ]
+    },
+    {
+      "name": "Planos e assinatura",
+      "route": "/billing/plans",
+      "roles": [
+        "owner"
+      ],
+      "features": [
+        "MVP-008"
+      ],
+      "states": [
+        "trial",
+        "active",
+        "past_due"
+      ],
+      "ui_components": [
+        "PlanSwitch",
+        "Card",
+        "Button"
+      ]
+    },
+    {
+      "name": "Relatório de ocupação",
+      "route": "/reports/occupancy",
+      "roles": [
+        "owner"
+      ],
+      "features": [
+        "MVP-009"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "ui_components": [
+        "Card",
+        "DataGrid"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "name": "Clinic",
+      "fields": [
+        "id",
+        "name",
+        "slug",
+        "timezone",
+        "cancellation_hours"
+      ],
+      "relations": "hasMany users, professionals, services, customers, appointments",
+      "states": [
+        "active",
+        "trial",
+        "suspended"
+      ]
+    },
+    {
+      "name": "User",
+      "fields": [
+        "id",
+        "name",
+        "email",
+        "password",
+        "role",
+        "clinic_id"
+      ],
+      "relations": "belongsTo clinic",
+      "states": [
+        "active",
+        "invited"
+      ]
+    },
+    {
+      "name": "Customer",
+      "fields": [
+        "id",
+        "clinic_id",
+        "name",
+        "phone",
+        "email",
+        "status"
+      ],
+      "relations": "belongsTo clinic, hasMany appointments",
+      "states": [
+        "active",
+        "inactive"
+      ]
+    },
+    {
+      "name": "Service",
+      "fields": [
+        "id",
+        "clinic_id",
+        "name",
+        "duration_minutes",
+        "price_cents"
+      ],
+      "relations": "belongsTo clinic",
+      "states": [
+        "active",
+        "archived"
+      ]
+    },
+    {
+      "name": "Appointment",
+      "fields": [
+        "id",
+        "clinic_id",
+        "professional_id",
+        "customer_id",
+        "service_id",
+        "starts_at",
+        "ends_at",
+        "status"
+      ],
+      "relations": "belongsTo clinic, professional, customer, service",
+      "states": [
+        "reserved",
+        "scheduled",
+        "confirmed",
+        "cancelled",
+        "done",
+        "no_show"
+      ]
+    },
+    {
+      "name": "Reminder",
+      "fields": [
+        "id",
+        "appointment_id",
+        "channel",
+        "scheduled_for",
+        "sent_at",
+        "status"
+      ],
+      "relations": "belongsTo appointment",
+      "states": [
+        "queued",
+        "sent",
+        "confirmed",
+        "opted_out",
+        "failed"
+      ]
+    },
+    {
+      "name": "Subscription",
+      "fields": [
+        "id",
+        "clinic_id",
+        "plan",
+        "status",
+        "trial_ends_at",
+        "renews_at"
+      ],
+      "relations": "belongsTo clinic",
+      "states": [
+        "trial",
+        "active",
+        "past_due",
+        "canceled"
+      ]
+    }
+  ],
+  "existing_code": {
+    "status": "analyzed",
+    "analyzed_at": "2026-12-10T21:20:00Z",
+    "summary": "Aplicação Laravel 12 com Fortify, Inertia React e Tailwind 4. Autenticação, equipes e cadastro de clientes já possuem base no repositório; a jornada mockup-first está ativa na M01 para fechar a agenda semanal, clientes e agendamento público."
+  },
+  "sections": {
+    "executive-summary": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Agenda Clara é um SaaS de agendamento online para clínicas e salões pequenos (2 a 12 profissionais) que hoje perdem tempo no WhatsApp e sofrem com até 15% de faltas sem aviso. A versão 1.0 entrega equipe com papéis, grade semanal sem sobreposição, cadastro de clientes, agendamento e cancelamento pelo link em dois toques e lembretes automáticos 24h e 2h antes. Assinatura a partir de R$ 99/mês por clínica, em Laravel + Inertia React + Tailwind 4. Marco imediato: lançar a M01 com a Clínica Sorriso e mais 9 clínicas piloto."
+    },
+    "company-context": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "O produto nasceu com Ana Silva após acompanhar a rotina de clínicas odontológicas e salões de bairro onde a recepção passava metade do dia respondendo mensagens de horário. Hoje o time central reúne Ana Silva (produto), Carlos Mendes (engenharia e operação) e Marina Costa (design e interface), validando a primeira rodada com a Dra. Paula Nogueira, da Clínica Sorriso."
+    },
+    "saas-business": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "SaaS B2B verticalizado para negócios de atendimento recorrente por hora marcada, com cobrança recorrente por clínica e onboarding em 5 minutos. Operação enxuta com três pessoas no núcleo e validação assistida nas primeiras 10 clínicas."
+    },
+    "problem": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Para clínicas e salões pequenos, marcar horários pelo WhatsApp consome a recepção, gera encaixes sobrepostos e deixa horários ociosos quando clientes esquecem ou desmarcam em cima da hora, custando cerca de 15% da receita semanal."
+    },
+    "proof-and-hypotheses": {
+      "status": "recommended",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "recommended",
+      "data": {},
+      "narrative": "Em 16 entrevistas com donas de clínicas e salões, 13 gerenciam a agenda em caderno ou Google Agenda combinado com WhatsApp, e 12 relataram faltas semanais acima de 10%. Hipótese principal: clínicas que ativam o link público e o lembrete 24h antes reduzem faltas pela metade nas primeiras 4 semanas."
+    },
+    "audience": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Mercado amplo: clínicas de saúde, estética, barbearias e salões independentes no Brasil. Segmento prioritário: clínicas odontológicas, de estética e salões com 2 a 12 profissionais que já atendem pelo WhatsApp e precisam organizar a semana sem virar ERP hospitalar."
+    },
+    "buying-roles": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Compradora e pagadora: dona ou gestora da clínica (papel owner). Usuários diários: recepção (papel reception), profissionais de atendimento (papel professional) e clientes finais que agendam pelo link público sem criar conta."
+    },
+    "personas": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Dona da clínica (ex.: Dra. Paula Nogueira, Clínica Sorriso): quer agenda cheia e caixa previsível. Recepção: atende telefone e WhatsApp o dia inteiro e precisa marcar sem erro. Profissional: quer ver a semana limpa no celular. Cliente: quer marcar ou remarcar em dois toques a qualquer hora."
+    },
+    "value-and-positioning": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Promessa: \"Agenda cheia com menos faltas em 5 minutos de setup.\" Diferencial: fluxo público em dois toques sem obrigar o cliente a criar conta, combinado com lembrete automático 24h e 2h antes e grade semanal sem sobreposição."
+    },
+    "brand": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Nome: Agenda Clara. Categoria: agenda online para clínicas e salões pequenos. Tagline: \"Sua semana em ordem, seus clientes no horário.\" Slogan: \"Agenda cheia, mente leve.\" Personalidade acolhedora, direta e calma, em verde-água (#0d9488) com destaque violeta (#7c3aed)."
+    },
+    "main-journey": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "1) A dona cria a clínica, cadastra serviços e convida profissionais. 2) A clínica compartilha o link `/booking/clinica-sorriso` na bio do Instagram e no WhatsApp. 3) O cliente escolhe serviço, profissional e horário livre; o horário fica reservado por 10 minutos até confirmar. 4) 24h e 2h antes, recebe lembrete com botão Confirmar ou link de cancelamento."
+    },
+    "account-model": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Cada clínica é um tenant isolado por `clinic_id` com slug único para o link público. Contas de equipe entram por convite com expiração de 72 horas; clientes finais não precisam criar senha para agendar."
+    },
+    "onboarding": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Em menos de 5 minutos a clínica define nome, fuso horário, um serviço e o primeiro profissional, recebendo imediatamente o link público testável e a opção de importar a planilha CSV de clientes."
+    },
+    "scope": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "M01 (Agenda funcionando): autenticação e equipes (0001), grade semanal (0002), cadastro de clientes (0003) e agendamento online (0004). M02 (Cliente agenda sozinho): cancelamento pelo link, lembretes WhatsApp/e-mail (0005) e lista de espera (0008). M03 (Cobrança e relatórios): planos e cobrança (0006) e relatório de ocupação (0007)."
+    },
+    "modules": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Módulos centrais: Equipes e Acesso, Grade Semanal, Cadastro de Clientes, Agendamento Público, Lembretes e Confirmações, Assinatura e Relatórios. Todos descritos de forma agnóstica de stack e mapeados para specs numeradas."
+    },
+    "permissions": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Owner configura clínica, serviços, planos e convites. Recepção gerencia clientes, horários e lembretes de toda a equipe. Profissional vê e bloqueia a própria agenda. Cliente acessa apenas o link público e o próprio agendamento via token."
+    },
+    "subscription": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Teste grátis de 14 dias (uma vez por CNPJ) sem cartão inicial. Ao final do teste, a clínica escolhe Essencial (R$ 99), Clínica (R$ 199) ou Rede (R$ 399), com desconto de dois meses no plano anual. Conta vencida entra em modo leitura sem apagar dados."
+    },
+    "support-retention": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Suporte em horário comercial por WhatsApp e e-mail conduzido por Ana Silva e Carlos Mendes, com meta de primeira resposta em até 4 horas úteis. Retenção apoiada no relatório mensal de faltas evitadas."
+    },
+    "manual-processes": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Na validação da M01 são permitidos: importação assistida de planilhas antigas de clientes (Carlos Mendes), configuração inicial dos textos de lembrete com a recepção (Ana Silva) e revisão visual semanal do mockup com a Clínica Sorriso (Marina Costa)."
+    },
+    "out-of-mvp": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Ficam fora da v1.0: aplicativo móvel nativo, prontuário eletrônico hospitalar, integração com convênios médicos, emissão de nota fiscal e comissionamento complexo de folha."
+    },
+    "market": {
+      "status": "recommended",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "recommended",
+      "data": {},
+      "narrative": "Alternativas atuais: caderno de papel, Google Agenda + WhatsApp manual, e sistemas inchados de gestão clínica com implantação demorada. A Agenda Clara vence na simplicidade do agendamento sem cadastro e no foco em reduzir faltas."
+    },
+    "commercial": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Três planos transparentes por clínica (Essencial R$ 99, Clínica R$ 199, Rede R$ 399), pagamento por cartão ou Pix, sem taxa de implantação e cancelamento em um clique."
+    },
+    "economics": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Custo fixo mensal estimado em R$ 1.200 (infraestrutura, domínio, e-mail transacional e gateway) e custo variável de R$ 14 por clínica ativa (mensagens de lembrete e armazenamento). Ponto de equilíbrio atingido com poucas clínicas pagantes no plano base."
+    },
+    "technology": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Laravel 12 (PHP 8.4) no back-end com Fortify e filas, Inertia + React + TypeScript no front-end, Tailwind 4 com tema OKLCH/APCA e componentes shadcn/ui, ReUI e Kokonut UI. Fluxo mockup-first validado antes da construção do servidor."
+    },
+    "infrastructure": {
+      "status": "recommended",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "recommended",
+      "data": {},
+      "narrative": "VPS gerenciada com PostgreSQL, Redis para filas de lembretes, backups diários automáticos e monitoramento de entregas de WhatsApp/e-mail."
+    },
+    "ai": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Sem IA generativa na interface do cliente na v1.0 para manter previsibilidade e custo baixo. IA é usada apenas no desenvolvimento com o time de agentes Specsfy (specs, interface, dados, segurança e revisão)."
+    },
+    "website": {
+      "status": "recommended",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "recommended",
+      "data": {},
+      "narrative": "Landing page focada em clínicas e salões com demonstração interativa do link `/booking/clinica-sorriso`, calculadora simples de faltas evitadas e botão direto para iniciar os 14 dias grátis."
+    },
+    "marketing": {
+      "status": "recommended",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "recommended",
+      "data": {},
+      "narrative": "Aquisição inicial por indicação de clínicas piloto, conteúdo prático no Instagram sobre redução de faltas e parcerias com consultores de gestão de clínicas pequenas."
+    },
+    "sales": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Venda assistida nas primeiras 10 clínicas (começando pela Clínica Sorriso da Dra. Paula Nogueira), com 30 minutos de setup guiado e oferta de lançamento de 3 meses pelo preço de 2."
+    },
+    "metrics": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Ativação: clínica publica o link e recebe o primeiro agendamento online em até 48h. Engajamento: pelo menos 20 agendamentos semanais ativos. Resultado: queda na taxa de faltas e churn mensal abaixo de 3,5%."
+    },
+    "threats-and-validation": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Riscos principais: bloqueio de número no WhatsApp (mitigação: API oficial e janela 8h–21h com opt-out PARAR); resistência da recepção em abandonar o caderno (mitigação: importação CSV e grade visual rápida); concorrência por preço (mitigação: foco em redução comprovada de faltas)."
+    },
+    "execution": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "M01 fecha autenticação, grade semanal, cadastro de clientes e agendamento online em mockup-first. M02 entrega cancelamento pelo link, lembretes automáticos e lista de espera. M03 fecha planos, cobrança recorrente e relatório de ocupação."
+    },
+    "confirmed-choices": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Confirmado por Ana Silva em 08/12/2026: multi-tenant por clinic_id; agendamento público sem obrigar conta; reserva provisória de 10 minutos; lembretes 24h e 2h antes respeitando fuso da clínica; tema verde-água (#0d9488) com destaque violeta (#7c3aed)."
+    },
+    "hypotheses-and-gaps": {
+      "status": "recommended",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "recommended",
+      "data": {},
+      "narrative": "Em validação com a Clínica Sorriso: antecedência mínima de cancelamento no plano Essencial (24h vs. 48h) e se clientes idosos preferem confirmar por áudio no WhatsApp."
+    },
+    "sources": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Entrevistas com 16 clínicas e salões (novembro/2026), piloto na Clínica Sorriso (Dra. Paula Nogueira), especificações 0001–0008 em `specs/` e guia de marca em `.specsfy/brand.json`."
+    },
+    "requirements-analysis": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "Requisitos críticos: zero sobreposição de horários por profissional, isolamento estrito entre clínicas, carregamento rápido em celulares de 344–390 px para o link público e respeito ao opt-out de lembretes."
+    },
+    "requirements-specification": {
+      "status": "confirmed",
+      "updated_at": "2026-12-10T21:20:56Z",
+      "provenance": "confirmed",
+      "data": {},
+      "narrative": "As funcionalidades MVP-001 a MVP-009 já estão distribuídas nas specs 0001 a 0008 (M01–M03) e o item MVP-010 está em refinamento no backlog (0009-avaliacao-pos-atendimento)."
+    }
+  }
+}

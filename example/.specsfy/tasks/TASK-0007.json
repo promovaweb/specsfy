@@ -1,0 +1,24 @@
+{
+  "schema": "specsfy.project-task/1",
+  "id": "TASK-0007",
+  "title": "Desenhar o estado vazio da lista de espera",
+  "description": "Tela da spec 0008 quando ninguém está esperando: explicar como o cliente entra na fila e quando é avisado.",
+  "assignee": {
+    "kind": "user",
+    "id": "marina@agendaclara.com.br"
+  },
+  "dueDate": "2026-12-18",
+  "priority": "medium",
+  "status": "todo",
+  "checklist": [],
+  "specs": [
+    "0008"
+  ],
+  "milestones": [
+    "M02"
+  ],
+  "attachments": [],
+  "comments": [],
+  "createdAt": "2026-12-10T20:01:12Z",
+  "updatedAt": "2026-12-10T20:01:12Z"
+}

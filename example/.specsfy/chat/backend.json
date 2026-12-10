@@ -1,0 +1,67 @@
+{
+  "schema": "specsfy.chat.channel/1",
+  "name": "backend",
+  "topic": "Laravel, filas, banco e integrações (WhatsApp, e-mail)",
+  "createdAt": "2026-12-10T20:01:48Z",
+  "updatedAt": "2026-12-10T20:02:14Z",
+  "messages": [
+    {
+      "id": "m-20261210-200214-11",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "user",
+        "id": "carlos@agendaclara.com.br",
+        "name": "Carlos Mendes"
+      },
+      "text": "A grade semanal da Clínica Vida está lenta com 8 mil agendamentos. @dados, alguma ideia?",
+      "mentions": [
+        "dados"
+      ],
+      "attachments": [],
+      "replyTo": null
+    },
+    {
+      "id": "m-20261210-200214-ec",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "agent",
+        "id": "dados",
+        "name": "Agente Dados"
+      },
+      "text": "Falta um índice composto em appointments (professional_id, starts_at). Abri a proposta; com ele a consulta caiu de 410 ms para 35 ms em homologação.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": "m-20261210-200214-11"
+    },
+    {
+      "id": "m-20261210-200214-52",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "user",
+        "id": "carlos@agendaclara.com.br",
+        "name": "Carlos Mendes"
+      },
+      "text": "Aprovado, virou a TASK-0009.",
+      "mentions": [],
+      "attachments": [],
+      "replyTo": "m-20261210-200214-11"
+    },
+    {
+      "id": "m-20261210-200214-f2",
+      "createdAt": "2026-12-10T20:02:14Z",
+      "author": {
+        "kind": "user",
+        "id": "carlos@agendaclara.com.br",
+        "name": "Carlos Mendes"
+      },
+      "text": "A Meta recusou o template de véspera por causa do link encurtado. Reenviei com o domínio agendaclara.com.br. @ana",
+      "mentions": [
+        "ana"
+      ],
+      "attachments": [
+        "att-20261210-200138-7c"
+      ],
+      "replyTo": null
+    }
+  ]
+}
