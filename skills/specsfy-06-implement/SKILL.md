@@ -77,6 +77,10 @@ Via MCP, use `gate_database`. Proceed only on `SAFE`. On `PENDING`, fix `.env.te
 
 Every migration includes a `SPEC-NNNN` comment linking it to the spec. After applying a migration on the test DB, run `specsfy database sync` (`database_sync`) and `specsfy database check` (`database_check`), confirming in `specsfy database show` that planned lines became applied. Any `type-mismatch`, `nullable-mismatch`, or `pending-drop` warning must be resolved in the migration or via `specsfy-update-spec` before closing the task.
 
+## Mandatory Test Execution Queue
+
+Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test` (`project_test`)—**never** invoke the stack test runner directly (`php artisan test`, `go test`, `cargo test`, `bun test`, `npm test`, `vitest`, `playwright`). Specsfy coordinates a machine-wide FIFO test queue (default `1` concurrent run across all projects, plus one lock per project) so parallel agents do not overload the machine. If another run is active, wait in the queue—Specsfy starts your run automatically when a slot opens and removes stale locks from dead processes automatically (`specsfy testing queue` inspects who is running and waiting).
+
 ## Commands & MCP Tools
 
 | Action | CLI Command | MCP Tool |
@@ -91,6 +95,7 @@ Every migration includes a `SPEC-NNNN` comment linking it to the spec. After app
 | Audit traceability / acceptance | `specsfy gate trace <spec>`, `specsfy gate acceptance <spec>` | `gate_trace`, `gate_acceptance` |
 | Check mockup & Storybook | `specsfy gate mockup <spec>`, `specsfy gate storybook <spec>` | `gate_mockup`, `gate_storybook` |
 | Run project test suites | `specsfy testing run --suite <suite>` / `specsfy test` | `testing_run`, `project_test` |
+| Inspect test execution queue | `specsfy testing queue` | `testing_queue` |
 | Render delivery summary | `specsfy tasks delivery <spec> --format markdown` | `delivery_render` |
 | Post status in project chat | `specsfy chat send <channel> --text "<update>"` | `chat_send` |
 
@@ -103,6 +108,7 @@ Every migration includes a `SPEC-NNNN` comment linking it to the spec. After app
 ## Boundaries
 
 - Never execute Gherkin or `.feature` files, and never invent behavior outside `spec.json#contract`.
+- Never invoke stack test runners directly; always run tests through `specsfy testing run` or `specsfy test` so the machine-wide test queue is respected.
 - Never alter production code without a completed TDD predecessor with observed RED.
 - Never write Act IV server code while the active milestone is still in `mockup` phase.
 - Never create `tasks.md`, `plan.md`, `research.md`, or `data-model.md`.
