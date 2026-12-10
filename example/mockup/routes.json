@@ -10,39 +10,202 @@
       "actions": []
     },
     {
+      "path": "/dashboard",
+      "page": "dashboard",
+      "data": "dashboard.index",
+      "spec": "0011",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "post", "path": "/logout", "redirect": "/login", "flash": { "success": "Sessão encerrada com sucesso." } },
+        { "method": "delete", "path": "/invitations/:invitation", "redirect": "/dashboard", "flash": { "success": "Convite recusado." } },
+        { "method": "post", "path": "/settings/teams/:team/switch", "redirect": "/:team/dashboard", "flash": { "success": "Clínica ativa atualizada." } }
+      ]
+    },
+    {
+      "path": "/:current_team/dashboard",
+      "page": "dashboard",
+      "data": "dashboard.index",
+      "spec": "0011",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": []
+    },
+    {
       "path": "/customers",
       "page": "customers/index",
       "data": "customers.index",
+      "spec": "0007",
       "variants": ["default", "empty", "error", "loading"],
       "actions": [
-        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Customer created." } }
+        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Cliente cadastrado com sucesso." } }
       ]
     },
     {
       "path": "/customers/create",
       "page": "customers/form",
       "data": "customers.create",
+      "spec": "0007",
       "variants": ["default", "empty", "error", "loading"],
       "actions": [
-        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Customer created." } }
+        { "method": "post", "path": "/customers", "redirect": "/customers", "flash": { "success": "Cliente cadastrado com sucesso." } }
       ]
     },
     {
       "path": "/customers/:id",
       "page": "customers/show",
       "data": "customers.show",
+      "spec": "0007",
       "variants": ["default", "empty", "error", "loading"],
       "actions": [
-        { "method": "delete", "path": "/customers/:id", "redirect": "/customers", "flash": { "success": "Customer deleted." } }
+        { "method": "delete", "path": "/customers/:id", "redirect": "/customers", "flash": { "success": "Cliente removido." } }
       ]
     },
     {
       "path": "/customers/:id/edit",
       "page": "customers/form",
       "data": "customers.edit",
+      "spec": "0007",
       "variants": ["default", "empty", "error", "loading"],
       "actions": [
-        { "method": "put", "path": "/customers/:id", "redirect": "/customers/:id", "flash": { "success": "Customer updated." } }
+        { "method": "put", "path": "/customers/:id", "redirect": "/customers/:id", "flash": { "success": "Dados do cliente atualizados." } }
+      ]
+    },
+    {
+      "path": "/directory/users",
+      "page": "directory/users/index",
+      "data": "directory.usersIndex",
+      "spec": "0001",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": []
+    },
+    {
+      "path": "/directory/users/:user",
+      "page": "directory/users/show",
+      "data": "directory.usersShow",
+      "spec": "0003",
+      "variants": ["default", "empty", "error"],
+      "actions": []
+    },
+    {
+      "path": "/directory/teams",
+      "page": "directory/teams/index",
+      "data": "directory.teamsIndex",
+      "spec": "0004",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": []
+    },
+    {
+      "path": "/directory/teams/:team",
+      "page": "directory/teams/show",
+      "data": "directory.teamsShow",
+      "spec": "0005",
+      "variants": ["default", "empty", "error"],
+      "actions": []
+    },
+    {
+      "path": "/settings/teams",
+      "page": "teams/index",
+      "data": "teams.index",
+      "variants": ["default", "empty", "error", "loading"],
+      "actions": [
+        { "method": "post", "path": "/settings/teams", "redirect": "/settings/teams", "flash": { "success": "Nova clínica criada com sucesso." } },
+        { "method": "delete", "path": "/settings/teams/:team/leave", "redirect": "/settings/teams", "flash": { "success": "Você saiu da clínica." } }
+      ]
+    },
+    {
+      "path": "/settings/teams/:team",
+      "page": "teams/edit",
+      "data": "teams.edit",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "patch", "path": "/settings/teams/:team", "redirect": "/settings/teams/:team", "flash": { "success": "Dados da clínica salvos." } },
+        { "method": "delete", "path": "/settings/teams/:team", "redirect": "/settings/teams", "flash": { "success": "Clínica removida." } },
+        { "method": "post", "path": "/settings/teams/:team/invitations", "redirect": "/settings/teams/:team", "flash": { "success": "Convite enviado para o profissional." } },
+        { "method": "delete", "path": "/settings/teams/:team/invitations/:invitation", "redirect": "/settings/teams/:team", "flash": { "success": "Convite cancelado." } },
+        { "method": "patch", "path": "/settings/teams/:team/members/:user", "redirect": "/settings/teams/:team", "flash": { "success": "Papel do membro atualizado." } },
+        { "method": "delete", "path": "/settings/teams/:team/members/:user", "redirect": "/settings/teams/:team", "flash": { "success": "Membro removido da clínica." } }
+      ]
+    },
+    {
+      "path": "/settings/profile",
+      "page": "settings/profile",
+      "data": "settings.profile",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "patch", "path": "/settings/profile", "redirect": "/settings/profile", "flash": { "success": "Perfil atualizado com sucesso." } },
+        { "method": "delete", "path": "/settings/profile", "redirect": "/", "flash": { "success": "Conta encerrada." } }
+      ]
+    },
+    {
+      "path": "/settings/security",
+      "page": "settings/security",
+      "data": "settings.security",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "put", "path": "/settings/password", "redirect": "/settings/security", "flash": { "success": "Senha atualizada com sucesso." } },
+        { "method": "post", "path": "/user/two-factor-authentication", "redirect": "/settings/security", "flash": { "success": "Autenticação em dois fatores ativada." } },
+        { "method": "delete", "path": "/user/two-factor-authentication", "redirect": "/settings/security", "flash": { "success": "Autenticação em dois fatores desativada." } },
+        { "method": "delete", "path": "/user/passkeys/:passkey", "redirect": "/settings/security", "flash": { "success": "Chave de acesso removida." } }
+      ]
+    },
+    {
+      "path": "/settings/appearance",
+      "page": "settings/appearance",
+      "data": "settings.appearance",
+      "variants": ["default", "empty", "error"],
+      "actions": []
+    },
+    {
+      "path": "/login",
+      "page": "auth/login",
+      "data": "auth.login",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "post", "path": "/login", "redirect": "/dashboard", "flash": { "success": "Bem-vinda de volta à Agenda Clara." } }
+      ]
+    },
+    {
+      "path": "/register",
+      "page": "auth/register",
+      "data": "auth.register",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "post", "path": "/register", "redirect": "/dashboard", "flash": { "success": "Conta criada com sucesso na Agenda Clara." } }
+      ]
+    },
+    {
+      "path": "/forgot-password",
+      "page": "auth/forgot-password",
+      "data": "auth.forgotPassword",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "post", "path": "/forgot-password", "redirect": "/forgot-password", "flash": { "success": "Link de redefinição enviado por e-mail." } }
+      ]
+    },
+    {
+      "path": "/reset-password/:token",
+      "page": "auth/reset-password",
+      "data": "auth.resetPassword",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "post", "path": "/reset-password", "redirect": "/login", "flash": { "success": "Senha redefinida. Faça login para continuar." } }
+      ]
+    },
+    {
+      "path": "/user/confirm-password",
+      "page": "auth/confirm-password",
+      "data": "auth.confirmPassword",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "post", "path": "/user/confirm-password", "redirect": "/settings/security", "flash": { "success": "Senha confirmada." } }
+      ]
+    },
+    {
+      "path": "/two-factor-challenge",
+      "page": "auth/two-factor-challenge",
+      "data": "auth.twoFactorChallenge",
+      "variants": ["default", "empty", "error"],
+      "actions": [
+        { "method": "post", "path": "/two-factor-challenge", "redirect": "/dashboard", "flash": { "success": "Verificação concluída." } }
       ]
     }
   ]

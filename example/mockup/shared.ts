@@ -5,7 +5,7 @@
  * `userTeams`), so `AppLayout` renders the same shell. Deterministic: a
  * seeded Faker instance and a fixed reference date.
  */
-import { Faker, en } from '@faker-js/faker';
+import { Faker, en, pt_BR } from '@faker-js/faker';
 
 export const DEFAULT_MOCKUP_SEED = 20261206;
 export const DEFAULT_REF_DATE = '2026-12-06T12:00:00.000Z';
@@ -43,24 +43,55 @@ export interface SharedProps {
 
 /** Seeded Faker instance; `offset` separates the sequence of each module. */
 export function createFaker(seed: number = DEFAULT_MOCKUP_SEED, offset = 0): Faker {
-  const faker = new Faker({ locale: [en] });
+  const faker = new Faker({ locale: [pt_BR, en] });
   faker.seed(seed + offset);
   faker.setDefaultRefDate(DEFAULT_REF_DATE);
 
   return faker;
 }
 
+/** Canonical clinics/teams of the Agenda Clara example. */
+export function createSharedTeams(currentSlug = 'clinica-sorriso'): SharedTeam[] {
+  const teams: Array<Omit<SharedTeam, 'isCurrent'>> = [
+    {
+      id: 1,
+      name: 'Clínica Sorriso',
+      slug: 'clinica-sorriso',
+      isPersonal: false,
+      role: 'owner',
+      roleLabel: 'Proprietária',
+    },
+    {
+      id: 2,
+      name: 'Clínica Vida',
+      slug: 'clinica-vida',
+      isPersonal: false,
+      role: 'admin',
+      roleLabel: 'Administradora',
+    },
+    {
+      id: 3,
+      name: 'Consultório Ana Silva',
+      slug: 'consultorio-ana-silva',
+      isPersonal: true,
+      role: 'owner',
+      roleLabel: 'Proprietária',
+    },
+  ];
+
+  const resolvedSlug = teams.some((team) => team.slug === currentSlug) ? currentSlug : 'clinica-sorriso';
+
+  return teams.map((team) => ({
+    ...team,
+    isCurrent: team.slug === resolvedSlug,
+  }));
+}
+
 /** Shared props of the mockup. */
 export function createSharedProps(overrides: Partial<SharedProps> = {}, seed: number = DEFAULT_MOCKUP_SEED): SharedProps {
-  const team: SharedTeam = {
-    id: 1,
-    name: 'Clínica Sorriso',
-    slug: 'clinica-sorriso',
-    isPersonal: false,
-    role: 'owner',
-    roleLabel: 'Owner',
-    isCurrent: true,
-  };
+  void seed;
+  const userTeams = createSharedTeams();
+  const currentTeam = userTeams[0]!;
 
   return {
     name: 'Agenda Clara',
@@ -75,8 +106,8 @@ export function createSharedProps(overrides: Partial<SharedProps> = {}, seed: nu
       },
     },
     sidebarOpen: true,
-    currentTeam: team,
-    userTeams: [team],
+    currentTeam,
+    userTeams,
     flash: {},
     ...overrides,
   };
