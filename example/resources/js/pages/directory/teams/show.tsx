@@ -1,13 +1,16 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { UsersRound } from 'lucide-react';
 import Heading from '@/components/heading';
+import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
+import { DataGrid } from '@/components/ui/data-grid';
+import type { DataGridColumn } from '@/components/ui/data-grid';
 import {
     index as teamsIndex,
     show as teamShow,
 } from '@/routes/directory/teams';
 import { show as userShow } from '@/routes/directory/users';
-import type { DirectoryTeamProfile } from '@/types';
+import type { DirectoryMember, DirectoryTeamProfile } from '@/types';
 
 type Props = {
     team: DirectoryTeamProfile;
@@ -15,45 +18,87 @@ type Props = {
 
 function formatDate(date: string | null): string {
     return date
-        ? new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(
+        ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(
               new Date(`${date}T00:00:00`),
           )
-        : 'Unknown';
+        : 'Não informado';
 }
 
 export default function TeamDirectoryShow({ team }: Props) {
+    const columns: Array<DataGridColumn<DirectoryMember>> = [
+        {
+            id: 'id',
+            header: 'ID',
+            headerClassName: 'w-20',
+            cellClassName: 'font-mono text-muted-foreground tabular-nums',
+            render: (member) => `#${member.id}`,
+        },
+        {
+            id: 'name',
+            header: 'Membro',
+            render: (member) => (
+                <Link
+                    href={userShow(member.id)}
+                    onClick={(event) => event.stopPropagation()}
+                    className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+                    prefetch
+                >
+                    {member.name}
+                </Link>
+            ),
+        },
+        {
+            id: 'role',
+            header: 'Papel nesta clínica',
+            align: 'right',
+            render: (member) => (
+                <Badge variant="secondary">{member.roleLabel}</Badge>
+            ),
+        },
+    ];
+
     return (
         <>
             <Head title={team.name} />
-            <h1 className="sr-only">{team.name}</h1>
 
-            <div className="flex flex-col gap-8">
-                <section className="rounded-lg border bg-card p-6">
-                    <div className="flex flex-col justify-between gap-4 sm:flex-row">
-                        <Heading
-                            title={team.name}
-                            description="Public team directory profile"
-                        />
-                        <Badge
-                            variant={team.isPersonal ? 'outline' : 'secondary'}
-                        >
-                            {team.isPersonal ? 'Personal team' : 'Shared team'}
+            <div className="flex max-w-4xl flex-col gap-8">
+                <PageHeader
+                    backHref={teamsIndex().url}
+                    backLabel="Voltar para clínicas"
+                    title={team.name}
+                    description="Resumo público da clínica no diretório."
+                    badge={
+                        <Badge variant={team.isPersonal ? 'outline' : 'accent'}>
+                            {team.isPersonal
+                                ? 'Consultório individual'
+                                : 'Clínica compartilhada'}
                         </Badge>
-                    </div>
-                    <dl className="grid gap-4 sm:grid-cols-2">
-                        <div>
+                    }
+                />
+
+                <section className="rounded-xl border border-border bg-card p-6 shadow-xs">
+                    <dl className="grid gap-6 sm:grid-cols-3">
+                        <div className="space-y-1">
                             <dt className="text-sm text-muted-foreground">
-                                Members
+                                ID da clínica
                             </dt>
-                            <dd className="mt-1 font-medium">
+                            <dd className="font-mono font-medium text-foreground tabular-nums">
+                                #{team.id}
+                            </dd>
+                        </div>
+                        <div className="space-y-1">
+                            <dt className="text-sm text-muted-foreground">
+                                Membros ativos
+                            </dt>
+                            <dd className="font-medium text-foreground tabular-nums">
                                 {team.membersCount}
                             </dd>
                         </div>
-                        <div>
+                        <div className="space-y-1">
                             <dt className="text-sm text-muted-foreground">
-                                Created
+                                Criada em
                             </dt>
-                            <dd className="mt-1 font-medium">
+                            <dd className="font-medium text-foreground tabular-nums">
                                 {formatDate(team.createdAt)}
                             </dd>
                         </div>
@@ -63,63 +108,24 @@ export default function TeamDirectoryShow({ team }: Props) {
                 <section className="flex flex-col gap-4">
                     <Heading
                         variant="small"
-                        title="Team members"
-                        description="Roles apply only within this team."
+                        title="Equipe da clínica"
+                        description="Clique em um profissional para consultar seu perfil no diretório."
                     />
 
-                    {team.members.length === 0 ? (
-                        <div className="flex flex-col items-center gap-2 rounded-lg border px-4 py-12 text-center">
-                            <UsersRound className="size-8 text-muted-foreground" />
-                            <p className="font-medium">
-                                No members in this team
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="overflow-hidden rounded-lg border bg-card">
-                            <div className="overflow-x-auto">
-                                <table className="w-full text-left text-sm">
-                                    <thead className="bg-muted/50 text-muted-foreground">
-                                        <tr>
-                                            <th
-                                                scope="col"
-                                                className="px-4 py-3 font-medium"
-                                            >
-                                                Member
-                                            </th>
-                                            <th
-                                                scope="col"
-                                                className="px-4 py-3 font-medium"
-                                            >
-                                                Role in this team
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="divide-y">
-                                        {team.members.map((member) => (
-                                            <tr key={member.id}>
-                                                <td className="px-4 py-3 font-medium">
-                                                    <Link
-                                                        href={userShow(
-                                                            member.id,
-                                                        )}
-                                                        className="underline-offset-4 hover:underline focus-visible:underline"
-                                                        prefetch
-                                                    >
-                                                        {member.name}
-                                                    </Link>
-                                                </td>
-                                                <td className="px-4 py-3">
-                                                    <Badge variant="secondary">
-                                                        {member.roleLabel}
-                                                    </Badge>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    )}
+                    <DataGrid
+                        columns={columns}
+                        rows={team.members}
+                        getRowKey={(member) => member.id}
+                        getRowLabel={(member) =>
+                            `Abrir perfil de ${member.name}`
+                        }
+                        onRowActivate={(member) =>
+                            router.visit(userShow(member.id).url)
+                        }
+                        emptyIcon={<UsersRound className="size-5" />}
+                        emptyTitle="Nenhum membro nesta clínica"
+                        emptyDescription="Esta clínica ainda não possui profissionais vinculados."
+                    />
                 </section>
             </div>
         </>
@@ -129,7 +135,7 @@ export default function TeamDirectoryShow({ team }: Props) {
 TeamDirectoryShow.layout = (props: Props) => ({
     breadcrumbs: [
         {
-            title: 'Teams',
+            title: 'Clínicas',
             href: teamsIndex(),
         },
         {

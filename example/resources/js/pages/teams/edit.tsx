@@ -66,8 +66,8 @@ export default function TeamEdit({
     const pageTitle = useMemo(
         () =>
             permissions.canUpdateTeam
-                ? `Edit ${team.name}`
-                : `View ${team.name}`,
+                ? `Gerenciar ${team.name}`
+                : `Ver ${team.name}`,
         [permissions.canUpdateTeam, team.name],
     );
 
@@ -92,27 +92,25 @@ export default function TeamEdit({
         <>
             <Head title={pageTitle} />
 
-            <h1 className="sr-only">{pageTitle}</h1>
-
-            <div className="flex flex-col space-y-10">
-                <div className="space-y-6">
+            <div className="flex flex-col gap-10">
+                <div className="space-y-4">
                     {permissions.canUpdateTeam ? (
                         <>
                             <Heading
                                 variant="small"
-                                title="Team settings"
-                                description="Update your team name and settings"
+                                title="Dados da clínica"
+                                description="Atualize o nome exibido na agenda e nos agendamentos públicos."
                             />
 
                             <Form
                                 {...update.form(team.slug)}
-                                className="space-y-6"
+                                className="space-y-5 rounded-xl border border-border bg-card p-6 shadow-xs"
                             >
                                 {({ errors, processing }) => (
                                     <>
                                         <div className="grid gap-2">
                                             <Label htmlFor="name">
-                                                Team name
+                                                Nome da clínica
                                             </Label>
                                             <Input
                                                 id="name"
@@ -124,13 +122,13 @@ export default function TeamEdit({
                                             <InputError message={errors.name} />
                                         </div>
 
-                                        <div className="flex items-center gap-4">
+                                        <div className="flex items-center gap-3">
                                             <Button
                                                 type="submit"
                                                 data-test="team-save-button"
                                                 disabled={processing}
                                             >
-                                                Save
+                                                Salvar alterações
                                             </Button>
                                         </div>
                                     </>
@@ -138,30 +136,30 @@ export default function TeamEdit({
                             </Form>
                         </>
                     ) : (
-                        <>
-                            <Heading variant="small" title={team.name} />
-                        </>
+                        <Heading variant="small" title={team.name} />
                     )}
                 </div>
 
-                <div className="space-y-6">
-                    <div className="flex items-center justify-between">
+                <div className="space-y-4">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
                         <Heading
                             variant="small"
-                            title="Team members"
+                            title="Membros da equipe"
                             description={
                                 permissions.canCreateInvitation
-                                    ? 'Manage who belongs to this team'
-                                    : ''
+                                    ? 'Defina papéis e controle quem tem acesso a esta clínica.'
+                                    : undefined
                             }
                         />
 
                         {permissions.canCreateInvitation ? (
                             <Button
+                                variant="outline"
                                 data-test="invite-member-button"
                                 onClick={() => setInviteDialogOpen(true)}
                             >
-                                <UserPlus /> Invite member
+                                <UserPlus className="size-4" aria-hidden="true" />
+                                Convidar profissional
                             </Button>
                         ) : null}
                     </div>
@@ -171,25 +169,25 @@ export default function TeamEdit({
                             <div
                                 key={member.id}
                                 data-test="member-row"
-                                className="flex items-center justify-between rounded-lg border p-4"
+                                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 shadow-xs"
                             >
-                                <div className="flex items-center gap-4">
-                                    <Avatar className="h-10 w-10">
+                                <div className="flex min-w-0 items-center gap-3.5">
+                                    <Avatar className="size-10">
                                         {member.avatar ? (
                                             <AvatarImage
                                                 src={member.avatar}
                                                 alt={member.name}
                                             />
                                         ) : null}
-                                        <AvatarFallback>
+                                        <AvatarFallback className="bg-surface-subtle text-xs font-semibold text-foreground">
                                             {getInitials(member.name)}
                                         </AvatarFallback>
                                     </Avatar>
-                                    <div>
-                                        <div className="font-medium">
+                                    <div className="min-w-0">
+                                        <div className="truncate font-medium text-foreground">
                                             {member.name}
                                         </div>
-                                        <div className="text-sm text-muted-foreground">
+                                        <div className="truncate text-sm text-muted-foreground">
                                             {member.email}
                                         </div>
                                     </div>
@@ -206,10 +204,10 @@ export default function TeamEdit({
                                                     data-test="member-role-trigger"
                                                 >
                                                     {member.role_label}
-                                                    <ChevronDown className="ml-2 h-4 w-4 opacity-50" />
+                                                    <ChevronDown className="size-4 opacity-60" />
                                                 </Button>
                                             </DropdownMenuTrigger>
-                                            <DropdownMenuContent>
+                                            <DropdownMenuContent align="end">
                                                 {availableRoles.map((role) => (
                                                     <DropdownMenuItem
                                                         key={role.value}
@@ -240,6 +238,7 @@ export default function TeamEdit({
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
+                                                        aria-label={`Remover ${member.name}`}
                                                         data-test="member-remove-button"
                                                         onClick={() =>
                                                             confirmRemoveMember(
@@ -247,11 +246,11 @@ export default function TeamEdit({
                                                             )
                                                         }
                                                     >
-                                                        <X className="h-4 w-4" />
+                                                        <X className="size-4" />
                                                     </Button>
                                                 </TooltipTrigger>
                                                 <TooltipContent>
-                                                    <p>Remove member</p>
+                                                    <p>Remover membro</p>
                                                 </TooltipContent>
                                             </Tooltip>
                                         </TooltipProvider>
@@ -263,11 +262,11 @@ export default function TeamEdit({
                 </div>
 
                 {invitations.length > 0 ? (
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                         <Heading
                             variant="small"
-                            title="Pending invitations"
-                            description="Invitations that haven't been accepted yet"
+                            title="Convites pendentes"
+                            description="Convites enviados que ainda aguardam confirmação."
                         />
 
                         <div className="space-y-3">
@@ -275,14 +274,14 @@ export default function TeamEdit({
                                 <div
                                     key={invitation.code}
                                     data-test="invitation-row"
-                                    className="flex items-center justify-between rounded-lg border p-4"
+                                    className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 shadow-xs"
                                 >
-                                    <div className="flex items-center gap-4">
-                                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                                            <Mail className="h-5 w-5 text-muted-foreground" />
+                                    <div className="flex min-w-0 items-center gap-3.5">
+                                        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-subtle text-muted-foreground">
+                                            <Mail className="size-4" />
                                         </div>
-                                        <div>
-                                            <div className="font-medium">
+                                        <div className="min-w-0">
+                                            <div className="truncate font-medium text-foreground">
                                                 {invitation.email}
                                             </div>
                                             <div className="text-sm text-muted-foreground">
@@ -298,6 +297,7 @@ export default function TeamEdit({
                                                     <Button
                                                         variant="ghost"
                                                         size="sm"
+                                                        aria-label={`Cancelar convite para ${invitation.email}`}
                                                         data-test="invitation-cancel-button"
                                                         onClick={() =>
                                                             confirmCancelInvitation(
@@ -305,11 +305,11 @@ export default function TeamEdit({
                                                             )
                                                         }
                                                     >
-                                                        <X className="h-4 w-4" />
+                                                        <X className="size-4" />
                                                     </Button>
                                                 </TooltipTrigger>
                                                 <TooltipContent>
-                                                    <p>Cancel invitation</p>
+                                                    <p>Cancelar convite</p>
                                                 </TooltipContent>
                                             </Tooltip>
                                         </TooltipProvider>
@@ -321,18 +321,20 @@ export default function TeamEdit({
                 ) : null}
 
                 {permissions.canDeleteTeam && !team.isPersonal ? (
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                         <Heading
                             variant="small"
-                            title="Delete team"
-                            description="Permanently delete your team"
+                            title="Excluir clínica"
+                            description="Remove permanentemente esta clínica e seus registros."
                         />
-                        <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
-                            <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
-                                <p className="font-medium">Warning</p>
-                                <p className="text-sm">
-                                    Please proceed with caution, this cannot be
-                                    undone.
+                        <div className="space-y-4 rounded-xl border border-destructive-line bg-destructive-soft p-5">
+                            <div className="space-y-1">
+                                <p className="text-sm font-semibold text-destructive">
+                                    Atenção
+                                </p>
+                                <p className="text-sm text-foreground">
+                                    Esta ação não pode ser desfeita. Confirme
+                                    apenas se tiver certeza.
                                 </p>
                             </div>
                             <Button
@@ -340,7 +342,7 @@ export default function TeamEdit({
                                 data-test="delete-team-button"
                                 onClick={() => setDeleteDialogOpen(true)}
                             >
-                                Delete team
+                                Excluir clínica
                             </Button>
                         </div>
                     </div>
@@ -384,7 +386,7 @@ export default function TeamEdit({
 TeamEdit.layout = (props: { team: { name: string; slug: string } }) => ({
     breadcrumbs: [
         {
-            title: 'Teams',
+            title: 'Clínicas',
             href: index(),
         },
         {

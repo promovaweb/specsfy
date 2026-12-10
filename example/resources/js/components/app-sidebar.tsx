@@ -1,14 +1,12 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
-    BookOpen,
     Building2,
+    CalendarDays,
     Contact,
-    FolderGit2,
-    LayoutGrid,
+    Settings,
     Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import { TeamSwitcher } from '@/components/team-switcher';
@@ -24,53 +22,46 @@ import {
 import { dashboard } from '@/routes';
 import { index as teamsDirectory } from '@/routes/directory/teams';
 import { index as usersDirectory } from '@/routes/directory/users';
+import { edit as profileSettings } from '@/routes/profile';
 import type { NavItem } from '@/types';
 
 export function AppSidebar() {
     const page = usePage();
     const dashboardUrl = page.props.currentTeam
         ? dashboard(page.props.currentTeam.slug)
-        : '/';
+        : '/dashboard';
 
     const mainNavItems: NavItem[] = [
         {
-            title: 'Dashboard',
+            title: 'Agenda do dia',
             href: dashboardUrl,
-            icon: LayoutGrid,
+            icon: CalendarDays,
         },
         {
-            title: 'Users',
+            title: 'Clientes',
+            href: '/customers',
+            icon: Contact,
+        },
+        {
+            title: 'Profissionais',
             href: usersDirectory(),
             icon: Users,
         },
         {
-            title: 'Teams',
+            title: 'Clínicas',
             href: teamsDirectory(),
             icon: Building2,
         },
         {
-            title: 'Customers',
-            href: '/customers',
-            icon: Contact,
-        },
-    ];
-
-    const footerNavItems: NavItem[] = [
-        {
-            title: 'Repository',
-            href: 'https://github.com/laravel/react-starter-kit',
-            icon: FolderGit2,
-        },
-        {
-            title: 'Documentation',
-            href: 'https://laravel.com/docs/starter-kits#react',
-            icon: BookOpen,
+            title: 'Configurações',
+            href: profileSettings(),
+            icon: Settings,
         },
     ];
 
     return (
         <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader>
+            <SidebarHeader className="gap-2 pb-3">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
@@ -91,8 +82,7 @@ export function AppSidebar() {
                 <NavMain items={mainNavItems} />
             </SidebarContent>
 
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
+            <SidebarFooter className="border-t border-sidebar-border/70 pt-2">
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

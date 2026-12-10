@@ -1,7 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
-import { UsersRound } from 'lucide-react';
+import { Building2, UsersRound } from 'lucide-react';
 import Heading from '@/components/heading';
+import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
+import { EmptyState } from '@/components/ui/empty-state';
 import { show as teamShow } from '@/routes/directory/teams';
 import {
     index as usersIndex,
@@ -15,56 +17,53 @@ type Props = {
 
 function formatDate(date: string | null): string {
     return date
-        ? new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(
+        ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' }).format(
               new Date(`${date}T00:00:00`),
           )
-        : 'Unknown';
+        : 'Não informado';
 }
 
 export default function UserDirectoryShow({ user }: Props) {
     return (
         <>
             <Head title={user.name} />
-            <h1 className="sr-only">{user.name}</h1>
 
-            <div className="flex flex-col gap-8">
-                <section className="rounded-lg border bg-card p-6">
-                    <Heading
-                        title={user.name}
-                        description="Public directory profile"
-                    />
-                    <dl className="grid gap-4 sm:grid-cols-3">
-                        <div>
+            <div className="flex max-w-4xl flex-col gap-8">
+                <PageHeader
+                    backHref={usersIndex().url}
+                    backLabel="Voltar para profissionais"
+                    title={user.name}
+                    description="Perfil público no diretório da equipe."
+                    badge={
+                        <Badge variant={user.isVerified ? 'success' : 'outline'}>
+                            {user.isVerified ? 'Verificado' : 'Pendente'}
+                        </Badge>
+                    }
+                />
+
+                <section className="rounded-xl border border-border bg-card p-6 shadow-xs">
+                    <dl className="grid gap-6 sm:grid-cols-3">
+                        <div className="space-y-1">
                             <dt className="text-sm text-muted-foreground">
-                                Status
+                                ID do perfil
                             </dt>
-                            <dd className="mt-1">
-                                <Badge
-                                    variant={
-                                        user.isVerified
-                                            ? 'secondary'
-                                            : 'outline'
-                                    }
-                                >
-                                    {user.isVerified
-                                        ? 'Verified'
-                                        : 'Unverified'}
-                                </Badge>
+                            <dd className="font-mono font-medium text-foreground tabular-nums">
+                                #{user.id}
                             </dd>
                         </div>
-                        <div>
+                        <div className="space-y-1">
                             <dt className="text-sm text-muted-foreground">
-                                Joined
+                                Membro desde
                             </dt>
-                            <dd className="mt-1 font-medium">
+                            <dd className="font-medium text-foreground tabular-nums">
                                 {formatDate(user.joinedAt)}
                             </dd>
                         </div>
-                        <div>
+                        <div className="space-y-1">
                             <dt className="text-sm text-muted-foreground">
-                                Teams
+                                Clínicas vinculadas
                             </dt>
-                            <dd className="mt-1 font-medium">
+                            <dd className="font-medium text-foreground tabular-nums">
                                 {user.teams.length}
                             </dd>
                         </div>
@@ -74,33 +73,42 @@ export default function UserDirectoryShow({ user }: Props) {
                 <section className="flex flex-col gap-4">
                     <Heading
                         variant="small"
-                        title="Team memberships"
-                        description="Roles are specific to each team."
+                        title="Vínculos em clínicas"
+                        description="Os papéis são definidos individualmente em cada clínica."
                     />
 
                     {user.teams.length === 0 ? (
-                        <div className="flex flex-col items-center gap-2 rounded-lg border px-4 py-12 text-center">
-                            <UsersRound className="size-8 text-muted-foreground" />
-                            <p className="font-medium">No teams linked</p>
-                        </div>
+                        <EmptyState
+                            icon={<UsersRound className="size-5" />}
+                            title="Nenhuma clínica vinculada"
+                            description="Este profissional ainda não participa de nenhuma clínica ativa."
+                        />
                     ) : (
-                        <div className="grid gap-3 md:grid-cols-2">
+                        <div className="grid gap-4 md:grid-cols-2">
                             {user.teams.map((team) => (
                                 <Link
                                     key={team.id}
                                     href={teamShow(team.slug)}
-                                    className="flex items-center justify-between gap-4 rounded-lg border bg-card p-4 transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                    className="flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-xs transition-colors hover:border-border-strong hover:bg-surface-subtle/60"
                                     prefetch
                                 >
-                                    <div>
-                                        <p className="font-medium">
-                                            {team.name}
-                                        </p>
-                                        <p className="text-sm text-muted-foreground">
-                                            {team.isPersonal
-                                                ? 'Personal team'
-                                                : 'Shared team'}
-                                        </p>
+                                    <div className="flex min-w-0 items-center gap-3.5">
+                                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-subtle text-primary">
+                                            <Building2
+                                                className="size-5"
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                        <div className="min-w-0">
+                                            <p className="truncate font-medium text-foreground">
+                                                {team.name}
+                                            </p>
+                                            <p className="text-sm text-muted-foreground">
+                                                {team.isPersonal
+                                                    ? 'Consultório individual'
+                                                    : 'Clínica compartilhada'}
+                                            </p>
+                                        </div>
                                     </div>
                                     <Badge variant="secondary">
                                         {team.roleLabel}
@@ -118,7 +126,7 @@ export default function UserDirectoryShow({ user }: Props) {
 UserDirectoryShow.layout = (props: Props) => ({
     breadcrumbs: [
         {
-            title: 'Users',
+            title: 'Profissionais',
             href: usersIndex(),
         },
         {

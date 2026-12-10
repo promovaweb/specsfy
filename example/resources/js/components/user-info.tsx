@@ -20,19 +20,19 @@ export function UserInfo({
                 {showAvatar ? (
                     <AvatarImage src={user.avatar} alt={user.name} />
                 ) : null}
-                <AvatarFallback className="rounded-lg text-black dark:text-white">
+                <AvatarFallback className="rounded-lg bg-sidebar-primary text-xs font-semibold text-sidebar-primary-foreground">
                     {getInitials(user.name)}
                 </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
                 {team ? (
-                    <span className="truncate text-xs text-muted-foreground">
+                    <span className="truncate text-xs opacity-75">
                         {team.name}
                     </span>
                 ) : null}
                 {!team && showEmail ? (
-                    <span className="truncate text-xs text-muted-foreground">
+                    <span className="truncate text-xs opacity-75">
                         {user.email}
                     </span>
                 ) : null}

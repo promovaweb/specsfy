@@ -1,8 +1,10 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import { Building2 } from 'lucide-react';
-import Heading from '@/components/heading';
+import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DataGrid } from '@/components/ui/data-grid';
+import type { DataGridColumn } from '@/components/ui/data-grid';
 import {
     index as teamsIndex,
     show as teamShow,
@@ -15,141 +17,124 @@ type Props = {
 
 function formatDate(date: string | null): string {
     return date
-        ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(
+        ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(
               new Date(`${date}T00:00:00`),
           )
-        : 'Unknown';
+        : 'Não informado';
 }
 
 export default function TeamDirectoryIndex({ teams }: Props) {
+    const columns: Array<DataGridColumn<DirectoryTeam>> = [
+        {
+            id: 'id',
+            header: 'ID',
+            headerClassName: 'w-20',
+            cellClassName: 'font-mono text-muted-foreground tabular-nums',
+            render: (team) => `#${team.id}`,
+        },
+        {
+            id: 'name',
+            header: 'Clínica',
+            render: (team) => (
+                <Link
+                    href={teamShow(team.slug)}
+                    onClick={(event) => event.stopPropagation()}
+                    className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+                    prefetch
+                >
+                    {team.name}
+                </Link>
+            ),
+        },
+        {
+            id: 'type',
+            header: 'Tipo',
+            render: (team) => (
+                <Badge variant={team.isPersonal ? 'outline' : 'accent'}>
+                    {team.isPersonal ? 'Individual' : 'Compartilhada'}
+                </Badge>
+            ),
+        },
+        {
+            id: 'members',
+            header: 'Membros',
+            align: 'right',
+            cellClassName: 'tabular-nums',
+            render: (team) => team.membersCount,
+        },
+        {
+            id: 'created',
+            header: 'Criada em',
+            align: 'right',
+            cellClassName: 'whitespace-nowrap text-muted-foreground tabular-nums',
+            render: (team) => formatDate(team.createdAt),
+        },
+    ];
+
     return (
         <>
-            <Head title="Team directory" />
-            <h1 className="sr-only">Team directory</h1>
+            <Head title="Clínicas" />
 
             <div className="flex flex-col gap-6">
-                <Heading
-                    title="Team directory"
-                    description="Browse active personal and shared teams across the application."
+                <PageHeader
+                    title="Diretório de clínicas"
+                    description="Consulte as clínicas compartilhadas e consultórios individuais ativos na plataforma."
                 />
 
-                <section className="overflow-hidden rounded-lg border bg-card">
-                    <div className="flex items-center justify-between gap-4 border-b px-4 py-3">
-                        <p className="text-sm text-muted-foreground">
+                <DataGrid
+                    columns={columns}
+                    rows={teams.data}
+                    getRowKey={(team) => team.id}
+                    getRowLabel={(team) => `Abrir detalhes de ${team.name}`}
+                    onRowActivate={(team) => router.visit(teamShow(team.slug).url)}
+                    headerStart={
+                        <span className="tabular-nums">
                             {teams.meta.total}{' '}
-                            {teams.meta.total === 1 ? 'team' : 'teams'}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            Page {teams.meta.currentPage} of{' '}
+                            {teams.meta.total === 1 ? 'clínica' : 'clínicas'}
+                        </span>
+                    }
+                    headerEnd={
+                        <span className="tabular-nums">
+                            Página {teams.meta.currentPage} de{' '}
                             {teams.meta.lastPage}
-                        </p>
-                    </div>
-
-                    {teams.data.length === 0 ? (
-                        <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
-                            <Building2 className="size-8 text-muted-foreground" />
-                            <p className="font-medium">No teams found</p>
-                            <p className="text-sm text-muted-foreground">
-                                There are no active teams to display.
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm">
-                                <thead className="bg-muted/50 text-muted-foreground">
-                                    <tr>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Team
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Type
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Members
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Created
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y">
-                                    {teams.data.map((team) => (
-                                        <tr key={team.id}>
-                                            <td className="px-4 py-3 font-medium">
-                                                <Link
-                                                    href={teamShow(team.slug)}
-                                                    className="underline-offset-4 hover:underline focus-visible:underline"
-                                                    prefetch
-                                                >
-                                                    {team.name}
-                                                </Link>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <Badge
-                                                    variant={
-                                                        team.isPersonal
-                                                            ? 'outline'
-                                                            : 'secondary'
-                                                    }
-                                                >
-                                                    {team.isPersonal
-                                                        ? 'Personal'
-                                                        : 'Shared'}
-                                                </Badge>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                {team.membersCount}
-                                            </td>
-                                            <td className="px-4 py-3 text-muted-foreground">
-                                                {formatDate(team.createdAt)}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    )}
-                </section>
-
-                <nav
-                    aria-label="Team directory pagination"
-                    className="flex items-center justify-between"
-                >
-                    {teams.links.previous ? (
-                        <Button variant="outline" asChild>
-                            <Link href={teams.links.previous} preserveScroll>
-                                Previous
-                            </Link>
-                        </Button>
-                    ) : (
-                        <Button variant="outline" disabled>
-                            Previous
-                        </Button>
-                    )}
-                    {teams.links.next ? (
-                        <Button variant="outline" asChild>
-                            <Link href={teams.links.next} preserveScroll>
-                                Next
-                            </Link>
-                        </Button>
-                    ) : (
-                        <Button variant="outline" disabled>
-                            Next
-                        </Button>
-                    )}
-                </nav>
+                        </span>
+                    }
+                    emptyIcon={<Building2 className="size-5" />}
+                    emptyTitle="Nenhuma clínica encontrada"
+                    emptyDescription="Ainda não há clínicas ativas para exibir neste diretório."
+                    footer={
+                        <>
+                            {teams.links.previous ? (
+                                <Button variant="outline" size="sm" asChild>
+                                    <Link
+                                        href={teams.links.previous}
+                                        preserveScroll
+                                    >
+                                        Anterior
+                                    </Link>
+                                </Button>
+                            ) : (
+                                <Button variant="outline" size="sm" disabled>
+                                    Anterior
+                                </Button>
+                            )}
+                            {teams.links.next ? (
+                                <Button variant="outline" size="sm" asChild>
+                                    <Link
+                                        href={teams.links.next}
+                                        preserveScroll
+                                    >
+                                        Próxima
+                                    </Link>
+                                </Button>
+                            ) : (
+                                <Button variant="outline" size="sm" disabled>
+                                    Próxima
+                                </Button>
+                            )}
+                        </>
+                    }
+                />
             </div>
         </>
     );
@@ -158,7 +143,7 @@ export default function TeamDirectoryIndex({ teams }: Props) {
 TeamDirectoryIndex.layout = {
     breadcrumbs: [
         {
-            title: 'Teams',
+            title: 'Clínicas',
             href: teamsIndex(),
         },
     ],

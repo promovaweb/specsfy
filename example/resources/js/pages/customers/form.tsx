@@ -1,13 +1,11 @@
 /**
- * Formulário de cliente: cria quando `customer` é nulo e edita
- * quando vem preenchido. O `useForm` envia `POST /customers` ou
- * `PUT /customers/{id}`; o servidor valida e redireciona com `303`.
+ * Formulário de cliente em página própria: cria quando `customer` é nulo
+ * e edita quando vem preenchido.
  */
-import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft } from 'lucide-react';
+import { Head, useForm } from '@inertiajs/react';
 import { CustomerCard } from '@/components/customer-card';
 import { CustomerForm } from '@/components/customer-form';
-import Heading from '@/components/heading';
+import { PageHeader } from '@/components/page-header';
 import type { CustomerFormData, CustomerFormProps } from '@/types/customers';
 
 export default function CustomersForm({ customer, error }: CustomerFormProps) {
@@ -29,22 +27,23 @@ export default function CustomersForm({ customer, error }: CustomerFormProps) {
         form.post('/customers', { preserveScroll: true });
     }
 
-    const title = editing ? `Edit ${customer?.name}` : 'New customer';
+    const title = editing ? `Editar ${customer?.name}` : 'Novo cliente';
 
     return (
         <>
             <Head title={title} />
             <div className="flex max-w-3xl flex-col gap-6">
-                <Link
-                    href="/customers"
-                    className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:underline"
-                >
-                    <ArrowLeft className="size-4" />
-                    Back to customers
-                </Link>
-                <Heading
+                <PageHeader
+                    backHref={
+                        customer ? `/customers/${customer.id}` : '/customers'
+                    }
+                    backLabel={
+                        customer
+                            ? 'Voltar para detalhes'
+                            : 'Voltar para clientes'
+                    }
                     title={title}
-                    description="Name, email, company and status of the account."
+                    description="Informe nome, e-mail, clínica ou empresa e situação do cadastro."
                 />
 
                 {error ? (
@@ -57,7 +56,7 @@ export default function CustomersForm({ customer, error }: CustomerFormProps) {
                         errors={form.errors}
                         processing={form.processing}
                         submitLabel={
-                            editing ? 'Save changes' : 'Create customer'
+                            editing ? 'Salvar alterações' : 'Cadastrar cliente'
                         }
                         onChange={(field, value) =>
                             form.setData((data) => ({
@@ -72,3 +71,18 @@ export default function CustomersForm({ customer, error }: CustomerFormProps) {
         </>
     );
 }
+
+CustomersForm.layout = (props: CustomerFormProps) => ({
+    breadcrumbs: [
+        {
+            title: 'Clientes',
+            href: '/customers',
+        },
+        {
+            title: props.customer ? `Editar ${props.customer.name}` : 'Novo cliente',
+            href: props.customer
+                ? `/customers/${props.customer.id}/edit`
+                : '/customers/create',
+        },
+    ],
+});

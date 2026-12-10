@@ -4,18 +4,23 @@ import type { TeamInvitationContext } from '@/types';
 
 type Props = {
     invitation: TeamInvitationContext;
-    action: 'Log in' | 'Register';
+    action: 'Log in' | 'Register' | 'Entre' | 'Crie sua conta';
 };
 
 export default function TeamInvitationAlert({ invitation, action }: Props) {
+    const label =
+        action === 'Log in'
+            ? 'Entre'
+            : action === 'Register'
+              ? 'Crie sua conta'
+              : action;
+
     return (
-        <Alert
-            data-test="team-invitation-alert"
-            className="border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900/50 dark:bg-blue-950/50 dark:text-blue-100 [&>svg]:text-blue-600 dark:[&>svg]:text-blue-400"
-        >
-            <InfoIcon />
-            <AlertDescription className="text-blue-900 dark:text-blue-100">
-                {action} to join the "{invitation.teamName}" team.
+        <Alert data-test="team-invitation-alert" variant="info">
+            <InfoIcon aria-hidden="true" />
+            <AlertDescription>
+                {label} para participar da clínica &ldquo;{invitation.teamName}
+                &rdquo;.
             </AlertDescription>
         </Alert>
     );

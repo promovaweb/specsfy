@@ -1,10 +1,12 @@
 import { Head, Link, router } from '@inertiajs/react';
-import { Search, UserRound } from 'lucide-react';
+import { Search, UserRound, X } from 'lucide-react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import Heading from '@/components/heading';
+import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { DataGrid } from '@/components/ui/data-grid';
+import type { DataGridColumn } from '@/components/ui/data-grid';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -22,10 +24,10 @@ type Props = {
 
 function formatDate(date: string | null): string {
     return date
-        ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(
+        ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(
               new Date(`${date}T00:00:00`),
           )
-        : 'Unknown';
+        : 'Não informado';
 }
 
 export default function UserDirectoryIndex({ users, filters }: Props) {
@@ -48,35 +50,81 @@ export default function UserDirectoryIndex({ users, filters }: Props) {
         );
     };
 
+    const columns: Array<DataGridColumn<DirectoryUser>> = [
+        {
+            id: 'id',
+            header: 'ID',
+            headerClassName: 'w-20',
+            cellClassName: 'font-mono text-muted-foreground tabular-nums',
+            render: (user) => `#${user.id}`,
+        },
+        {
+            id: 'name',
+            header: 'Profissional',
+            render: (user) => (
+                <Link
+                    href={userShow(user.id)}
+                    onClick={(event) => event.stopPropagation()}
+                    className="font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+                    prefetch
+                >
+                    {user.name}
+                </Link>
+            ),
+        },
+        {
+            id: 'status',
+            header: 'Verificação',
+            render: (user) => (
+                <Badge variant={user.isVerified ? 'success' : 'outline'}>
+                    {user.isVerified ? 'Verificado' : 'Pendente'}
+                </Badge>
+            ),
+        },
+        {
+            id: 'teams',
+            header: 'Clínicas',
+            align: 'right',
+            cellClassName: 'tabular-nums',
+            render: (user) => user.teamsCount,
+        },
+        {
+            id: 'joined',
+            header: 'Desde',
+            align: 'right',
+            cellClassName: 'whitespace-nowrap text-muted-foreground tabular-nums',
+            render: (user) => formatDate(user.joinedAt),
+        },
+    ];
+
     return (
         <>
-            <Head title="User directory" />
-            <h1 className="sr-only">User directory</h1>
+            <Head title="Profissionais" />
 
             <div className="flex flex-col gap-6">
-                <Heading
-                    title="User directory"
-                    description="Browse people across the application without exposing private contact or security data."
+                <PageHeader
+                    title="Diretório de profissionais"
+                    description="Consulte quem atua nas clínicas cadastradas sem expor dados privados de contato ou segurança."
                 />
 
                 <form
-                    className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-end"
+                    className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-xs sm:flex-row sm:items-end"
                     onSubmit={search}
                 >
                     <div className="grid flex-1 gap-2">
-                        <Label htmlFor="user-search">Search by name</Label>
+                        <Label htmlFor="user-search">Buscar por nome</Label>
                         <Input
                             id="user-search"
                             value={query}
                             maxLength={100}
                             onChange={(event) => setQuery(event.target.value)}
-                            placeholder="e.g. Ana"
+                            placeholder="Ex.: Ana Silva"
                         />
                     </div>
-                    <div className="flex gap-2">
+                    <div className="flex items-center gap-2">
                         <Button type="submit">
-                            <Search />
-                            Search
+                            <Search className="size-4" aria-hidden="true" />
+                            Buscar
                         </Button>
                         {filters.q ? (
                             <Button
@@ -84,131 +132,80 @@ export default function UserDirectoryIndex({ users, filters }: Props) {
                                 variant="outline"
                                 onClick={clearSearch}
                             >
-                                Clear
+                                <X className="size-4" aria-hidden="true" />
+                                Limpar
                             </Button>
                         ) : null}
                     </div>
                 </form>
 
-                <section className="overflow-hidden rounded-lg border bg-card">
-                    <div className="flex items-center justify-between gap-4 border-b px-4 py-3">
-                        <p className="text-sm text-muted-foreground">
+                <DataGrid
+                    columns={columns}
+                    rows={users.data}
+                    getRowKey={(user) => user.id}
+                    getRowLabel={(user) => `Abrir perfil de ${user.name}`}
+                    onRowActivate={(user) => router.visit(userShow(user.id).url)}
+                    headerStart={
+                        <span className="tabular-nums">
                             {users.meta.total}{' '}
-                            {users.meta.total === 1 ? 'person' : 'people'}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            Page {users.meta.currentPage} of{' '}
+                            {users.meta.total === 1
+                                ? 'profissional'
+                                : 'profissionais'}
+                        </span>
+                    }
+                    headerEnd={
+                        <span className="tabular-nums">
+                            Página {users.meta.currentPage} de{' '}
                             {users.meta.lastPage}
-                        </p>
-                    </div>
-
-                    {users.data.length === 0 ? (
-                        <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
-                            <UserRound className="size-8 text-muted-foreground" />
-                            <p className="font-medium">No users found</p>
-                            <p className="text-sm text-muted-foreground">
-                                {filters.q
-                                    ? 'Try a different name.'
-                                    : 'There are no accounts to display.'}
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-sm">
-                                <thead className="bg-muted/50 text-muted-foreground">
-                                    <tr>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Name
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Status
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Teams
-                                        </th>
-                                        <th
-                                            scope="col"
-                                            className="px-4 py-3 font-medium"
-                                        >
-                                            Joined
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y">
-                                    {users.data.map((user) => (
-                                        <tr key={user.id}>
-                                            <td className="px-4 py-3 font-medium">
-                                                <Link
-                                                    href={userShow(user.id)}
-                                                    className="underline-offset-4 hover:underline focus-visible:underline"
-                                                    prefetch
-                                                >
-                                                    {user.name}
-                                                </Link>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <Badge
-                                                    variant={
-                                                        user.isVerified
-                                                            ? 'secondary'
-                                                            : 'outline'
-                                                    }
-                                                >
-                                                    {user.isVerified
-                                                        ? 'Verified'
-                                                        : 'Unverified'}
-                                                </Badge>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                {user.teamsCount}
-                                            </td>
-                                            <td className="px-4 py-3 text-muted-foreground">
-                                                {formatDate(user.joinedAt)}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    )}
-                </section>
-
-                <nav
-                    aria-label="User directory pagination"
-                    className="flex items-center justify-between"
-                >
-                    {users.links.previous ? (
-                        <Button variant="outline" asChild>
-                            <Link href={users.links.previous} preserveScroll>
-                                Previous
-                            </Link>
-                        </Button>
-                    ) : (
-                        <Button variant="outline" disabled>
-                            Previous
-                        </Button>
-                    )}
-                    {users.links.next ? (
-                        <Button variant="outline" asChild>
-                            <Link href={users.links.next} preserveScroll>
-                                Next
-                            </Link>
-                        </Button>
-                    ) : (
-                        <Button variant="outline" disabled>
-                            Next
-                        </Button>
-                    )}
-                </nav>
+                        </span>
+                    }
+                    emptyIcon={<UserRound className="size-5" />}
+                    emptyTitle="Nenhum profissional encontrado"
+                    emptyDescription={
+                        filters.q
+                            ? 'Nenhum perfil corresponde ao nome buscado. Tente outro termo ou limpe a busca.'
+                            : 'Ainda não há profissionais cadastrados para exibir.'
+                    }
+                    emptyAction={
+                        filters.q ? (
+                            <Button variant="outline" onClick={clearSearch}>
+                                Limpar busca
+                            </Button>
+                        ) : undefined
+                    }
+                    footer={
+                        <>
+                            {users.links.previous ? (
+                                <Button variant="outline" size="sm" asChild>
+                                    <Link
+                                        href={users.links.previous}
+                                        preserveScroll
+                                    >
+                                        Anterior
+                                    </Link>
+                                </Button>
+                            ) : (
+                                <Button variant="outline" size="sm" disabled>
+                                    Anterior
+                                </Button>
+                            )}
+                            {users.links.next ? (
+                                <Button variant="outline" size="sm" asChild>
+                                    <Link
+                                        href={users.links.next}
+                                        preserveScroll
+                                    >
+                                        Próxima
+                                    </Link>
+                                </Button>
+                            ) : (
+                                <Button variant="outline" size="sm" disabled>
+                                    Próxima
+                                </Button>
+                            )}
+                        </>
+                    }
+                />
             </div>
         </>
     );
@@ -217,7 +214,7 @@ export default function UserDirectoryIndex({ users, filters }: Props) {
 UserDirectoryIndex.layout = {
     breadcrumbs: [
         {
-            title: 'Users',
+            title: 'Profissionais',
             href: usersIndex(),
         },
     ],

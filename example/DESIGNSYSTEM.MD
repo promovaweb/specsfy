@@ -73,7 +73,7 @@ confirmação; o violeta destaca ações de agenda e seleção de horário.
 | Densidade: confortável | preset `comfortable`: uso diário em notebook e tablet | MVP |
 | Movimento | preset `calm`, transições curtas e suaves (150–220 ms) | marca |
 | Modo | claro e escuro (`light` e `dark`), seguindo o aparelho (`system`) até a pessoa escolher | decisão da equipe |
-| Arquivo de tokens | `resources/css/app.css` (bloco `specsfy:theme`) | stack Laravel |
+| Arquivo de tokens | `resources/css/tokens.css` importado em `resources/css/app.css` (bloco `specsfy:theme`) | stack Laravel |
 
 Paleta: `agenda-clara`, com as escalas `primary`, `accent` e `neutral` de 50 a
 950 geradas pelo Tema.
@@ -88,7 +88,8 @@ Antes de criar um componente do zero, procure-o nos sistemas gratuitos de React
 
 | Necessidade | Componente | Origem e licença |
 | --- | --- | --- |
-| Botões, campos, rótulos, diálogos, menus | `Button`, `Input`, `Label`, `Dialog`, `DropdownMenu` | shadcn/ui (MIT) |
+| Botões, campos, rótulos, diálogos, menus, alternadores | `Button`, `Input`, `Label`, `Select`, `Switch`, `Dialog`, `DropdownMenu` | shadcn/ui (MIT) |
+| Cabeçalho único de tela | `PageHeader` | próprio, sobre `Button`, `Badge` e `Link` |
 | Tabela de clientes com busca e paginação | `DataGrid` | ReUI (MIT) |
 | Estado vazio com próximo passo | `EmptyState` | Kokonut UI (MIT) |
 | Grade semanal do profissional | `WeekGrid` | próprio, sobre primitivos shadcn/ui |

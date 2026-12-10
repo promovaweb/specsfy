@@ -10,7 +10,7 @@ import {
     Users,
 } from 'lucide-react';
 import { useState } from 'react';
-import Heading from '@/components/heading';
+import { PageHeader } from '@/components/page-header';
 import PendingInvitationsModal from '@/components/pending-invitations-modal';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -22,6 +22,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { dashboard } from '@/routes';
 import type { DashboardInvitation } from '@/types';
@@ -61,10 +62,13 @@ type Props = {
 
 const STATUS_META: Record<
     AppointmentStatus,
-    { label: string; variant: 'default' | 'secondary' | 'outline' | 'destructive' }
+    {
+        label: string;
+        variant: 'success' | 'warning' | 'secondary' | 'destructive';
+    }
 > = {
-    confirmed: { label: 'Confirmado', variant: 'default' },
-    pending: { label: 'Aguardando', variant: 'outline' },
+    confirmed: { label: 'Confirmado', variant: 'success' },
+    pending: { label: 'Aguardando', variant: 'warning' },
     completed: { label: 'Concluído', variant: 'secondary' },
     cancelled: { label: 'Cancelado', variant: 'destructive' },
 };
@@ -83,45 +87,45 @@ export default function Dashboard({
 
     return (
         <>
-            <Head title="Dashboard" />
+            <Head title="Agenda do dia" />
             <PendingInvitationsModal
                 invitations={pendingInvitations}
                 open={pendingInvitations.length > 0 && showInvitations}
                 onOpenChange={setShowInvitations}
             />
-            <div className="flex h-full flex-1 flex-col gap-6 overflow-x-auto rounded-xl p-4">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <Heading
-                        title={
-                            summary?.clinicName
-                                ? `Resumo do dia · ${summary.clinicName}`
-                                : 'Resumo do dia'
-                        }
-                        description={
-                            summary?.dateLabel
-                                ? `${summary.dateLabel} — acompanhe atendimentos, confirmações e receita prevista.`
-                                : 'Acompanhe os atendimentos e confirmações da clínica.'
-                        }
-                    />
-                    <div className="flex flex-wrap gap-2">
-                        <Button variant="outline" asChild>
-                            <Link href="/customers">
-                                <Users className="size-4" />
-                                Clientes
-                            </Link>
-                        </Button>
-                        <Button asChild>
-                            <Link href="/customers/create">
-                                <Plus className="size-4" />
-                                Novo cliente
-                            </Link>
-                        </Button>
-                    </div>
-                </div>
+            <div className="flex flex-col gap-8">
+                <PageHeader
+                    title={
+                        summary?.clinicName
+                            ? `Agenda de hoje em ${summary.clinicName}`
+                            : 'Agenda de hoje'
+                    }
+                    description={
+                        summary?.dateLabel
+                            ? `${summary.dateLabel}, com atendimentos, confirmações e receita prevista.`
+                            : 'Acompanhe os atendimentos e confirmações da clínica.'
+                    }
+                    actions={
+                        <>
+                            <Button variant="outline" asChild>
+                                <Link href="/customers">
+                                    <Users className="size-4" aria-hidden="true" />
+                                    Clientes
+                                </Link>
+                            </Button>
+                            <Button asChild>
+                                <Link href="/customers/create">
+                                    <Plus className="size-4" aria-hidden="true" />
+                                    Novo cliente
+                                </Link>
+                            </Button>
+                        </>
+                    }
+                />
 
                 {error ? (
                     <Alert variant="destructive">
-                        <AlertCircle className="size-4" />
+                        <AlertCircle className="size-4" aria-hidden="true" />
                         <AlertTitle>Erro ao carregar o resumo</AlertTitle>
                         <AlertDescription className="flex flex-wrap items-center justify-between gap-3">
                             <span>{error}</span>
@@ -130,22 +134,22 @@ export default function Dashboard({
                                 variant="outline"
                                 onClick={() => router.reload()}
                             >
-                                <RefreshCw className="size-3.5" />
+                                <RefreshCw className="size-3.5" aria-hidden="true" />
                                 Tentar novamente
                             </Button>
                         </AlertDescription>
                     </Alert>
                 ) : loading ? (
                     <>
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                             {Array.from({ length: 4 }, (_, index) => (
                                 <Card key={index}>
                                     <CardHeader className="pb-2">
                                         <Skeleton className="h-4 w-28" />
                                     </CardHeader>
-                                    <CardContent>
+                                    <CardContent className="space-y-2">
                                         <Skeleton className="h-8 w-20" />
-                                        <Skeleton className="mt-2 h-3 w-32" />
+                                        <Skeleton className="h-3.5 w-32" />
                                     </CardContent>
                                 </Card>
                             ))}
@@ -167,34 +171,38 @@ export default function Dashboard({
                     </>
                 ) : (
                     <>
-                        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardDescription>
+                        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                            <Card className="gap-3 py-5 shadow-xs">
+                                <CardHeader className="flex flex-row items-center justify-between pb-0">
+                                    <CardDescription className="font-medium text-muted-foreground">
                                         Agendamentos hoje
                                     </CardDescription>
-                                    <Calendar className="size-4 text-muted-foreground" />
+                                    <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                                        <Calendar className="size-4" aria-hidden="true" />
+                                    </span>
                                 </CardHeader>
-                                <CardContent>
-                                    <p className="text-2xl font-semibold">
+                                <CardContent className="space-y-1">
+                                    <p className="font-heading text-2xl font-semibold text-foreground tabular-nums">
                                         {summary?.metrics.appointmentsToday ?? 0}
                                     </p>
-                                    <p className="text-xs text-muted-foreground">
-                                        Ocupação:{' '}
+                                    <p className="text-xs text-muted-foreground tabular-nums">
+                                        Ocupação de{' '}
                                         {summary?.metrics.occupancyRate ?? '0%'}
                                     </p>
                                 </CardContent>
                             </Card>
 
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardDescription>
+                            <Card className="gap-3 py-5 shadow-xs">
+                                <CardHeader className="flex flex-row items-center justify-between pb-0">
+                                    <CardDescription className="font-medium text-muted-foreground">
                                         Confirmados
                                     </CardDescription>
-                                    <CalendarCheck2 className="size-4 text-muted-foreground" />
+                                    <span className="flex size-8 items-center justify-center rounded-lg bg-success-soft text-success">
+                                        <CalendarCheck2 className="size-4" aria-hidden="true" />
+                                    </span>
                                 </CardHeader>
-                                <CardContent>
-                                    <p className="text-2xl font-semibold">
+                                <CardContent className="space-y-1">
+                                    <p className="font-heading text-2xl font-semibold text-foreground tabular-nums">
                                         {summary?.metrics.confirmedCount ?? 0}
                                     </p>
                                     <p className="text-xs text-muted-foreground">
@@ -203,15 +211,17 @@ export default function Dashboard({
                                 </CardContent>
                             </Card>
 
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardDescription>
+                            <Card className="gap-3 py-5 shadow-xs">
+                                <CardHeader className="flex flex-row items-center justify-between pb-0">
+                                    <CardDescription className="font-medium text-muted-foreground">
                                         Aguardando confirmação
                                     </CardDescription>
-                                    <Clock className="size-4 text-muted-foreground" />
+                                    <span className="flex size-8 items-center justify-center rounded-lg bg-warning-soft text-warning">
+                                        <Clock className="size-4" aria-hidden="true" />
+                                    </span>
                                 </CardHeader>
-                                <CardContent>
-                                    <p className="text-2xl font-semibold">
+                                <CardContent className="space-y-1">
+                                    <p className="font-heading text-2xl font-semibold text-foreground tabular-nums">
                                         {summary?.metrics.pendingCount ?? 0}
                                     </p>
                                     <p className="text-xs text-muted-foreground">
@@ -220,15 +230,17 @@ export default function Dashboard({
                                 </CardContent>
                             </Card>
 
-                            <Card>
-                                <CardHeader className="flex flex-row items-center justify-between pb-2">
-                                    <CardDescription>
+                            <Card className="gap-3 py-5 shadow-xs">
+                                <CardHeader className="flex flex-row items-center justify-between pb-0">
+                                    <CardDescription className="font-medium text-muted-foreground">
                                         Receita prevista
                                     </CardDescription>
-                                    <TrendingUp className="size-4 text-muted-foreground" />
+                                    <span className="flex size-8 items-center justify-center rounded-lg bg-surface-subtle text-primary">
+                                        <TrendingUp className="size-4" aria-hidden="true" />
+                                    </span>
                                 </CardHeader>
-                                <CardContent>
-                                    <p className="text-2xl font-semibold">
+                                <CardContent className="space-y-1">
+                                    <p className="font-heading text-2xl font-semibold text-foreground tabular-nums">
                                         {summary?.metrics.expectedRevenue ??
                                             'R$ 0,00'}
                                     </p>
@@ -239,72 +251,129 @@ export default function Dashboard({
                             </Card>
                         </div>
 
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Agenda do dia</CardTitle>
+                        <Card className="gap-0 overflow-hidden py-0 shadow-xs">
+                            <CardHeader className="border-b border-border bg-surface-subtle/50 py-5">
+                                <CardTitle className="font-heading text-lg">
+                                    Horários marcados
+                                </CardTitle>
                                 <CardDescription>
-                                    Horários marcados para a equipe hoje.
+                                    Ordem cronológica dos atendimentos da equipe
+                                    hoje.
                                 </CardDescription>
                             </CardHeader>
-                            <CardContent>
+                            <CardContent className="p-0">
                                 {appointments.length === 0 ? (
-                                    <div className="flex flex-col items-center gap-2 py-12 text-center">
-                                        <Calendar className="size-8 text-muted-foreground" />
-                                        <p className="font-medium">
-                                            Nenhum agendamento para hoje
-                                        </p>
-                                        <p className="text-sm text-muted-foreground">
-                                            Cadastre um cliente ou compartilhe o
-                                            link público da clínica para receber
-                                            horários.
-                                        </p>
+                                    <div className="p-6">
+                                        <EmptyState
+                                            icon={<Calendar className="size-5" />}
+                                            title="Nenhum agendamento para hoje"
+                                            description="Cadastre um cliente ou compartilhe o link público da clínica para receber os primeiros horários."
+                                            action={
+                                                <Button asChild>
+                                                    <Link href="/customers/create">
+                                                        <Plus className="size-4" aria-hidden="true" />
+                                                        Cadastrar cliente
+                                                    </Link>
+                                                </Button>
+                                            }
+                                        />
                                     </div>
                                 ) : (
-                                    <ul className="divide-y">
-                                        {appointments.map((item) => {
-                                            const badge =
-                                                STATUS_META[item.status];
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full border-collapse text-left text-sm">
+                                            <thead className="border-b border-border bg-surface-subtle/70 text-muted-foreground">
+                                                <tr>
+                                                    <th
+                                                        scope="col"
+                                                        className="px-3.5 py-3 font-medium whitespace-nowrap sm:px-6"
+                                                    >
+                                                        Horário
+                                                    </th>
+                                                    <th
+                                                        scope="col"
+                                                        className="px-3.5 py-3 font-medium sm:px-6"
+                                                    >
+                                                        Paciente e serviço
+                                                    </th>
+                                                    <th
+                                                        scope="col"
+                                                        className="hidden px-6 py-3 font-medium md:table-cell"
+                                                    >
+                                                        Profissional
+                                                    </th>
+                                                    <th
+                                                        scope="col"
+                                                        className="hidden px-6 py-3 font-medium lg:table-cell"
+                                                    >
+                                                        Sala
+                                                    </th>
+                                                    <th
+                                                        scope="col"
+                                                        className="hidden px-6 py-3 text-right font-medium whitespace-nowrap sm:table-cell"
+                                                    >
+                                                        Valor
+                                                    </th>
+                                                    <th
+                                                        scope="col"
+                                                        className="px-3.5 py-3 text-right font-medium whitespace-nowrap sm:px-6"
+                                                    >
+                                                        Situação
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-border">
+                                                {appointments.map((item) => {
+                                                    const badge =
+                                                        STATUS_META[item.status];
 
-                                            return (
-                                                <li
-                                                    key={item.id}
-                                                    className="flex flex-wrap items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
-                                                >
-                                                    <div className="flex items-center gap-4">
-                                                        <span className="w-14 font-mono text-sm font-medium text-foreground">
-                                                            {item.time}
-                                                        </span>
-                                                        <div>
-                                                            <p className="font-medium">
-                                                                {
-                                                                    item.patientName
-                                                                }
-                                                            </p>
-                                                            <p className="text-sm text-muted-foreground">
-                                                                {item.service} ·{' '}
+                                                    return (
+                                                        <tr
+                                                            key={item.id}
+                                                            className="transition-colors hover:bg-surface-subtle/50"
+                                                        >
+                                                            <td className="px-3.5 py-3.5 font-mono text-sm font-medium whitespace-nowrap text-foreground tabular-nums sm:px-6 sm:py-4">
+                                                                {item.time}
+                                                            </td>
+                                                            <td className="px-3.5 py-3.5 sm:px-6 sm:py-4">
+                                                                <p className="font-medium text-foreground">
+                                                                    {
+                                                                        item.patientName
+                                                                    }
+                                                                </p>
+                                                                <p className="text-xs text-muted-foreground">
+                                                                    {
+                                                                        item.service
+                                                                    }
+                                                                </p>
+                                                            </td>
+                                                            <td className="hidden px-6 py-4 text-muted-foreground md:table-cell">
                                                                 {
                                                                     item.professional
-                                                                }{' '}
-                                                                · {item.room}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                    <div className="flex items-center gap-3">
-                                                        <span className="text-sm font-medium text-muted-foreground">
-                                                            {item.price}
-                                                        </span>
-                                                        <Badge
-                                                            variant={
-                                                                badge.variant
-                                                            }
-                                                        >
-                                                            {badge.label}
-                                                        </Badge>
-                                                    </div>
-                                                </li>
-                                            );
-                                        })}
-                                    </ul>
+                                                                }
+                                                            </td>
+                                                            <td className="hidden px-6 py-4 text-muted-foreground lg:table-cell">
+                                                                {item.room}
+                                                            </td>
+                                                            <td className="hidden px-6 py-4 text-right font-medium whitespace-nowrap text-foreground tabular-nums sm:table-cell">
+                                                                {item.price}
+                                                            </td>
+                                                            <td className="px-3.5 py-3.5 text-right whitespace-nowrap sm:px-6 sm:py-4">
+                                                                <Badge
+                                                                    variant={
+                                                                        badge.variant
+                                                                    }
+                                                                >
+                                                                    {
+                                                                        badge.label
+                                                                    }
+                                                                </Badge>
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 )}
                             </CardContent>
                         </Card>
@@ -318,8 +387,10 @@ export default function Dashboard({
 Dashboard.layout = (props: { currentTeam?: { slug: string } | null }) => ({
     breadcrumbs: [
         {
-            title: 'Dashboard',
-            href: props.currentTeam ? dashboard(props.currentTeam.slug) : '/',
+            title: 'Agenda do dia',
+            href: props.currentTeam
+                ? dashboard(props.currentTeam.slug)
+                : '/dashboard',
         },
     ],
 });
