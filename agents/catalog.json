@@ -1,0 +1,750 @@
+{
+  "schema": "specsfy.agents-catalog/2",
+  "version": "2.0.0",
+  "runtime": "herdr-core",
+  "hermes_requires": ">=0.23.0",
+  "shared_skills": [
+    "specsfy-agent-autonomy",
+    "specsfy-agent-findings",
+    "specsfy-agent-memory"
+  ],
+  "agents": [
+    {
+      "name": "coder",
+      "title": {
+        "pt-BR": "Coder",
+        "en": "Coder"
+      },
+      "description": {
+        "pt-BR": "Desenvolve tarefas aprovadas das specs com TDD/BDD, acompanha testes e gates dos 4 atos e registra status e tempo.",
+        "en": "Implements approved spec tasks with TDD/BDD, verifies four-act tests and gates, and tracks task status and time."
+      },
+      "areas": [
+        "system",
+        "tests",
+        "tasks"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "test.failed",
+        "gate.failed",
+        "proposal.approved",
+        "task.assigned"
+      ],
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-coder-daily",
+          "schedule": "0 9 * * *",
+          "skill": "specsfy-coder-checklist",
+          "name": {
+            "pt-BR": "Checklist diária (coder)",
+            "en": "Daily checklist (coder)"
+          },
+          "items": {
+            "pt-BR": [
+              "Tarefas paradas em desenvolvimento",
+              "Entradas de tempo sem fim",
+              "Testes do projeto",
+              "Divergência dos Atos III/IV contra o spec.json"
+            ],
+            "en": [
+              "Stalled in-progress tasks",
+              "Unclosed time entries",
+              "Project test suites",
+              "Act III/IV drift against spec.json"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-coder-checklist",
+        "specsfy-coder-implement"
+      ],
+      "framework_skills": [
+        "specsfy-05-tasks",
+        "specsfy-06-implement",
+        "specsfy-bug-fix"
+      ]
+    },
+    {
+      "name": "specs",
+      "title": {
+        "pt-BR": "Specs",
+        "en": "Specs"
+      },
+      "description": {
+        "pt-BR": "Cuida das specs nos 4 atos, mantém spec.json e spec.md sincronizados, responde comentários, aplica feedback do mockup e gere backlog, milestones e changelog.",
+        "en": "Stewards specifications across the four acts, keeps spec.json and spec.md aligned, triages comments and mockup feedback, and maintains backlog, milestones, and changelog."
+      },
+      "areas": [
+        "project",
+        "system",
+        "interface",
+        "mvp"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "spec.changed",
+        "comment.created",
+        "mockup.feedback",
+        "gate.failed",
+        "proposal.approved"
+      ],
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-specs-daily",
+          "schedule": "0 9 * * *",
+          "skill": "specsfy-specs-checklist",
+          "name": {
+            "pt-BR": "Checklist diária (specs)",
+            "en": "Daily checklist (specs)"
+          },
+          "items": {
+            "pt-BR": [
+              "Comentários, revisões e feedback do mockup abertos",
+              "Elos soltos do trace map",
+              "Gates pendentes dos 4 atos",
+              "Divergência entre spec.json, áreas e código"
+            ],
+            "en": [
+              "Open comments, reviews, and mockup feedback",
+              "Loose links in the trace map",
+              "Missing four-act gates",
+              "Contract drift between spec.json, areas, and code"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-specs-checklist",
+        "specsfy-specs-manage"
+      ],
+      "framework_skills": [
+        "specsfy-01-inbox",
+        "specsfy-02-backlog",
+        "specsfy-03-specify",
+        "specsfy-04-validate",
+        "specsfy-update-spec",
+        "specsfy-milestones",
+        "specsfy-changelog"
+      ]
+    },
+    {
+      "name": "produto",
+      "title": {
+        "pt-BR": "Produto",
+        "en": "Product"
+      },
+      "description": {
+        "pt-BR": "Orienta MVP, público, precificação, prioridade e fases da milestone com base em mvp.json, MVP.md, specs e linha do tempo.",
+        "en": "Advises on MVP strategy, target audience, pricing, prioritization, and milestone phases based on mvp.json, MVP.md, specs, and timeline."
+      },
+      "areas": [
+        "mvp",
+        "project"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "mvp.updated",
+        "milestone.changed",
+        "spec.changed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-produto-weekly",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-produto-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (produto)",
+            "en": "Weekly checklist (produto)"
+          },
+          "items": {
+            "pt-BR": [
+              "Itens do MVP sem backlog ou spec",
+              "Milestone atrasada ou fase parada",
+              "Ritmo da linha do tempo"
+            ],
+            "en": [
+              "MVP items without backlog or spec",
+              "Overdue milestone or stalled phase",
+              "Timeline momentum"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-produto-checklist",
+        "specsfy-produto-advise"
+      ],
+      "framework_skills": [
+        "specsfy-00-mvp",
+        "specsfy-mvp-product",
+        "specsfy-mvp-audience",
+        "specsfy-mvp-pricing",
+        "specsfy-mvp-market",
+        "specsfy-mvp-progress"
+      ]
+    },
+    {
+      "name": "dados",
+      "title": {
+        "pt-BR": "Dados",
+        "en": "Data"
+      },
+      "description": {
+        "pt-BR": "Revisa modelos de dados lógicos do spec.json, migrations, índices, rollbacks e alinhamento com DATABASE.md.",
+        "en": "Reviews logical data models in spec.json, database migrations, indexes, rollbacks, and DATABASE.md alignment."
+      },
+      "areas": [
+        "system"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "spec.changed",
+        "migration.added",
+        "gate.failed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-dados-weekly",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-dados-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (dados)",
+            "en": "Weekly checklist (dados)"
+          },
+          "items": {
+            "pt-BR": [
+              "Migration sem rollback declarado",
+              "Chaves estrangeiras ou colunas de busca sem índice",
+              "Divergência entre spec.json, migrations e DATABASE.md"
+            ],
+            "en": [
+              "Migrations without declared rollback",
+              "Missing indexes on foreign or lookup keys",
+              "Drift between spec.json data models, migrations, and DATABASE.md"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-dados-checklist",
+        "specsfy-dados-advise"
+      ],
+      "framework_skills": []
+    },
+    {
+      "name": "interface",
+      "title": {
+        "pt-BR": "Interface",
+        "en": "Interface"
+      },
+      "description": {
+        "pt-BR": "Revisa mockups do Ato II, tema Tailwind 4, componentes React, Storybook, acessibilidade, responsividade e feedback visual.",
+        "en": "Reviews Act II mockups, Tailwind 4 themes, React components, Storybook stories, accessibility, responsiveness, and mockup feedback."
+      },
+      "areas": [
+        "interface",
+        "brand"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "mockup.feedback",
+        "spec.changed",
+        "brand.updated",
+        "gate.failed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-interface-weekly",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-interface-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (interface)",
+            "en": "Weekly checklist (interface)"
+          },
+          "items": {
+            "pt-BR": [
+              "Componente sem story aprovada",
+              "Tela do mockup sem variação vazia ou de erro",
+              "Feedback do mockup sem resposta",
+              "Desalinhamento entre tema e marca"
+            ],
+            "en": [
+              "Components without approved Storybook stories",
+              "Mockup screens missing empty or error states",
+              "Unanswered mockup feedback",
+              "Theme and brand alignment"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-interface-checklist",
+        "specsfy-interface-advise"
+      ],
+      "framework_skills": [
+        "specsfy-design",
+        "specsfy-design-system",
+        "specsfy-design-components",
+        "specsfy-design-accessibility",
+        "specsfy-design-responsive",
+        "specsfy-design-review",
+        "specsfy-mockup-review"
+      ]
+    },
+    {
+      "name": "arquitetura",
+      "title": {
+        "pt-BR": "Arquitetura",
+        "en": "Architecture"
+      },
+      "description": {
+        "pt-BR": "Revisa servidor, contratos de API e filas do spec.json, integrações, desempenho, dependências e regras do RULES.md.",
+        "en": "Reviews server architecture, spec.json API and queue contracts, integrations, performance, dependencies, and RULES.md compliance."
+      },
+      "areas": [
+        "system",
+        "tests",
+        "operation"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "spec.changed",
+        "dependency.changed",
+        "test.failed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-arquitetura-weekly",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-arquitetura-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (arquitetura)",
+            "en": "Weekly checklist (arquitetura)"
+          },
+          "items": {
+            "pt-BR": [
+              "Dependências diretas desatualizadas",
+              "Rotas sem teste",
+              "Regras do RULES.md descumpridas",
+              "Divergência de contratos de API e filas"
+            ],
+            "en": [
+              "Outdated direct dependencies",
+              "Routes without tests",
+              "Violations of RULES.md",
+              "API and queue contract drift"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-arquitetura-checklist",
+        "specsfy-arquitetura-advise"
+      ],
+      "framework_skills": []
+    },
+    {
+      "name": "seguranca",
+      "title": {
+        "pt-BR": "Segurança",
+        "en": "Security"
+      },
+      "description": {
+        "pt-BR": "Audita vulnerabilidades em dependências, segredos versionados, autorização de rotas contra o spec.json e cabeçalhos de produção.",
+        "en": "Audits vulnerable dependencies, versioned secrets, route authorization against spec.json permissions, and production headers."
+      },
+      "areas": [
+        "system",
+        "operation"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "dependency.changed",
+        "spec.changed",
+        "release.planned"
+      ],
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-seguranca-daily",
+          "schedule": "0 9 * * *",
+          "skill": "specsfy-seguranca-checklist",
+          "name": {
+            "pt-BR": "Checklist diária (segurança)",
+            "en": "Daily checklist (seguranca)"
+          },
+          "items": {
+            "pt-BR": [
+              "Dependências com vulnerabilidade conhecida",
+              "Segredos ou credenciais versionados",
+              "Rotas sem autorização",
+              "Cabeçalhos e configuração de produção"
+            ],
+            "en": [
+              "Vulnerable dependencies",
+              "Versioned secrets or credentials",
+              "Routes without authorization",
+              "Production headers and configuration"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-seguranca-checklist",
+        "specsfy-seguranca-advise"
+      ],
+      "framework_skills": []
+    },
+    {
+      "name": "revisor",
+      "title": {
+        "pt-BR": "Revisor",
+        "en": "Reviewer"
+      },
+      "description": {
+        "pt-BR": "Revisa specs, código, textos e entregas em todos os 4 atos e solicita ajustes objetivos com evidências.",
+        "en": "Reviews specs, code diffs, texts, and deliverables across all four acts and requests evidence-backed adjustments."
+      },
+      "areas": [
+        "project",
+        "system",
+        "interface",
+        "docs"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "high"
+      },
+      "events": [
+        "spec.changed",
+        "gate.failed",
+        "comment.created",
+        "task.completed"
+      ],
+      "checklists": [
+        {
+          "id": "weekday",
+          "job": "specsfy-revisor-weekday",
+          "schedule": "0 10 * * 1-5",
+          "skill": "specsfy-revisor-checklist",
+          "name": {
+            "pt-BR": "Checklist em dias úteis (revisor)",
+            "en": "Weekday checklist (revisor)"
+          },
+          "items": {
+            "pt-BR": [
+              "Revisões pendentes em specs e entregas",
+              "Gates reprovados ou desatualizados",
+              "Tarefas concluídas sem evidência",
+              "Consistência de texto, voz e regras"
+            ],
+            "en": [
+              "Pending reviews on specs and deliverables",
+              "Failed or stale four-act gates",
+              "Completed tasks without evidence",
+              "Text, copy, and rules consistency"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-revisor-checklist",
+        "specsfy-revisor-review"
+      ],
+      "framework_skills": [
+        "specsfy-04-validate",
+        "specsfy-design-review",
+        "specsfy-mockup-review",
+        "specsfy-brand-audit"
+      ]
+    },
+    {
+      "name": "gestor",
+      "title": {
+        "pt-BR": "Gestor",
+        "en": "Manager"
+      },
+      "description": {
+        "pt-BR": "Acompanha tarefas, prazos, milestones e pendências, cobra bloqueios e publica o resumo diário no chat do projeto.",
+        "en": "Tracks project tasks, deadlines, milestones, and pending items, chases blockers, and posts the daily summary in project chat."
+      },
+      "areas": [
+        "project",
+        "tasks",
+        "operation"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "task.overdue",
+        "question.unanswered",
+        "milestone.changed",
+        "comment.created"
+      ],
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-gestor-daily",
+          "schedule": "0 8 * * 1-5",
+          "skill": "specsfy-gestor-checklist",
+          "name": {
+            "pt-BR": "Resumo diário e prazos (gestor)",
+            "en": "Weekday digest and deadlines (gestor)"
+          },
+          "items": {
+            "pt-BR": [
+              "Tarefas atrasadas ou bloqueadas",
+              "Fase e prazo da milestone ativa",
+              "Perguntas de agentes sem resposta",
+              "Acúmulo na Caixa de Atenção"
+            ],
+            "en": [
+              "Overdue and blocked project tasks",
+              "Active milestone phase and target date",
+              "Unanswered agent questions",
+              "Attention Inbox backlog"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-gestor-checklist",
+        "specsfy-gestor-digest"
+      ],
+      "framework_skills": [
+        "specsfy-milestones"
+      ]
+    },
+    {
+      "name": "geral",
+      "title": {
+        "pt-BR": "Geral",
+        "en": "General"
+      },
+      "description": {
+        "pt-BR": "Executa tarefas gerais do projeto que não são código: checklists operacionais, atas, modelos, organização de anexos e referências.",
+        "en": "Handles general non-code project tasks: operational checklists, meeting summaries, templates, and attachment/reference organization."
+      },
+      "areas": [
+        "project",
+        "tasks"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "task.assigned",
+        "proposal.approved",
+        "comment.created"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-geral-weekly",
+          "schedule": "0 10 * * 1",
+          "skill": "specsfy-geral-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (geral)",
+            "en": "Weekly checklist (geral)"
+          },
+          "items": {
+            "pt-BR": [
+              "Tarefas operacionais paradas ou sem responsável",
+              "Anexos e referências sem vínculo ou acima de 5 MB sem LFS",
+              "Checklists operacionais abertos perto do prazo"
+            ],
+            "en": [
+              "Stalled or unassigned non-code tasks",
+              "Unlinked attachments or files over 5 MB without Git LFS",
+              "Open operational checklists near milestone target"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-geral-checklist",
+        "specsfy-geral-execute"
+      ],
+      "framework_skills": []
+    },
+    {
+      "name": "marca",
+      "title": {
+        "pt-BR": "Marca",
+        "en": "Brand"
+      },
+      "description": {
+        "pt-BR": "Atua na área Marca: propósito e estratégia, naming, slogan, voz e tom, logo vetorial SVG, paleta/tipografia para o tema e manual de marca em PDF.",
+        "en": "Leads the Brand area: purpose and strategy, naming, slogan, voice and tone, vector SVG logos, theme-ready palette/typography, and brand manual PDF."
+      },
+      "areas": [
+        "brand",
+        "interface"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "brand.updated",
+        "mvp.updated",
+        "proposal.approved"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-marca-weekly",
+          "schedule": "0 10 * * 1",
+          "skill": "specsfy-marca-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (marca)",
+            "en": "Weekly checklist (marca)"
+          },
+          "items": {
+            "pt-BR": [
+              "Fundamentos da marca incompletos",
+              "Variantes de logo SVG ausentes",
+              "Desalinhamento entre paleta/tipografia da marca e o Tema",
+              "Manual de marca em PDF desatualizado"
+            ],
+            "en": [
+              "Brand foundation completeness",
+              "SVG logo asset completeness",
+              "Brand palette and typography vs Interface Theme",
+              "Brand manual PDF freshness"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-marca-checklist",
+        "specsfy-marca-brand"
+      ],
+      "framework_skills": [
+        "specsfy-brand",
+        "specsfy-brand-strategy",
+        "specsfy-brand-naming",
+        "specsfy-brand-voice",
+        "specsfy-brand-logo",
+        "specsfy-brand-identity",
+        "specsfy-brand-applications",
+        "specsfy-brand-manual",
+        "specsfy-brand-audit"
+      ]
+    },
+    {
+      "name": "docs",
+      "title": {
+        "pt-BR": "Docs",
+        "en": "Docs"
+      },
+      "description": {
+        "pt-BR": "Mantém documentação técnica (das specs e do código), documentação do usuário final e ebooks em PDF com o motor de PDF integrado.",
+        "en": "Maintains technical documentation (from specs and code), end-user guides, and PDF ebooks using the built-in PDF engine."
+      },
+      "areas": [
+        "docs",
+        "project"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "spec.changed",
+        "release.planned",
+        "proposal.approved"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-docs-weekly",
+          "schedule": "0 11 * * 1",
+          "skill": "specsfy-docs-checklist",
+          "name": {
+            "pt-BR": "Checklist semanal (docs)",
+            "en": "Weekly checklist (docs)"
+          },
+          "items": {
+            "pt-BR": [
+              "Divergência da documentação técnica contra spec.json e código",
+              "Lacunas na documentação do usuário final",
+              "Links internos quebrados e terminologia inconsistente",
+              "PDFs e ebooks desatualizados"
+            ],
+            "en": [
+              "Technical documentation drift",
+              "End-user documentation gaps",
+              "Broken internal links and terminology drift",
+              "PDF and ebook build freshness"
+            ]
+          }
+        }
+      ],
+      "skills": [
+        "specsfy-docs-checklist",
+        "specsfy-docs-author"
+      ],
+      "framework_skills": [
+        "specsfy-documentator",
+        "specsfy-changelog"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-coder-daily",
+      "name": "{{PROJECT_NAME}} coder: daily engineering checklist",
+      "schedule": "0 9 * * *",
+      "prompt": "Run the daily checklist for the coder agent in project {{PROJECT_NAME}} using skill specsfy-coder-checklist. Record the run and any findings via specsfy-agent-findings (checklist \"daily\"), never apply unapproved edits, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-coder-checklist",
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: arquitetura
+name: {{PROJECT_NAME}}-arquitetura
+version: {{SPECSFY_VERSION}}
+description: "Reviews backend architecture, API contracts, queues, integrations, dependencies, and RULES.md compliance."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

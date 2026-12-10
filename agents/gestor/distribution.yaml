@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: gestor
+name: {{PROJECT_NAME}}-gestor
+version: {{SPECSFY_VERSION}}
+description: "Tracks project tasks, deadlines, milestones, and pending items, follows up on blockers, and posts daily project summaries in chat."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

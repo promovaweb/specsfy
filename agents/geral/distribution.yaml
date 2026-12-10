@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: geral
+name: {{PROJECT_NAME}}-geral
+version: {{SPECSFY_VERSION}}
+description: "Executes general non-code project tasks such as checklists, operational templates, summaries, and attachment organization."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

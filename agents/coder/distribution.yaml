@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: coder
+name: {{PROJECT_NAME}}-coder
+version: {{SPECSFY_VERSION}}
+description: "Implements approved spec tasks and proposals with TDD/BDD, verifies tests and gates, and tracks task status and time."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

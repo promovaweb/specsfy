@@ -1,0 +1,21 @@
+# Specsfy 2.0 agent profile: {{PROJECT_NAME}}-marca
+# Executed via herdr-core; Hermes-compatible layout for export.
+runtime:
+  runner: "herdr-core"
+  agent: "claude"
+  model: "sonnet"
+  effort: "medium"
+  cwd: "{{PROJECT_DIR}}"
+  writes: true
+memory:
+  git: false
+conversations:
+  git: false
+terminal:
+  backend: "local"
+  cwd: "{{PROJECT_DIR}}"
+mcp_servers:
+  specsfy:
+    command: "{{SPECSFY_BIN}}"
+    args: ["mcp"]
+    cwd: "{{PROJECT_DIR}}"

@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: interface
+name: {{PROJECT_NAME}}-interface
+version: {{SPECSFY_VERSION}}
+description: "Reviews Act II mockups, Tailwind 4 themes, React components, Storybook stories, accessibility, and mockup feedback."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

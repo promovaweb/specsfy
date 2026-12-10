@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-dados-weekly",
+      "name": "{{PROJECT_NAME}} dados: weekly database and modeling checklist",
+      "schedule": "0 9 * * 1",
+      "prompt": "Run the weekly checklist for the dados agent in project {{PROJECT_NAME}} using skill specsfy-dados-checklist. Record the run and findings via specsfy-agent-findings (checklist \"weekly\"), never modify migrations or schemas directly, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-dados-checklist",
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

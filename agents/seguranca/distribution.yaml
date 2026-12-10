@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: seguranca
+name: {{PROJECT_NAME}}-seguranca
+version: {{SPECSFY_VERSION}}
+description: "Runs daily security audits on dependencies, versioned secrets, route authorization, and production configuration."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

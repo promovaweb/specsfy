@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "specsfy": {
+      "type": "stdio",
+      "command": "{{SPECSFY_BIN}}",
+      "args": [
+        "mcp"
+      ],
+      "cwd": "{{PROJECT_DIR}}"
+    }
+  }
+}

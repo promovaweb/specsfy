@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: dados
+name: {{PROJECT_NAME}}-dados
+version: {{SPECSFY_VERSION}}
+description: "Reviews logical data models in spec.json, database migrations, indexes, rollbacks, and DATABASE.md alignment."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: revisor
+name: {{PROJECT_NAME}}-revisor
+version: {{SPECSFY_VERSION}}
+description: "Reviews specs, code diffs, texts, and deliverables across all four acts and requests concrete adjustments."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

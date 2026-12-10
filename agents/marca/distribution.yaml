@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: marca
+name: {{PROJECT_NAME}}-marca
+version: {{SPECSFY_VERSION}}
+description: "Leads the Brand area: purpose, strategy, naming, voice and tone, SVG logo generation, brand palette/typography, and brand manual PDF."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []
