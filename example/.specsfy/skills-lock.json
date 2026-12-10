@@ -178,8 +178,8 @@
     "specsfy-bug-report": {
       "source": "base",
       "installed_at": "2026-12-09T10:34:41.408Z",
-      "content_sha256": "ff423e39cf34b8cff771143f926653fdff5149ef3eb47859e4f1552117c8559c",
-      "updated_at": "2026-12-09T11:08:40.643Z"
+      "content_sha256": "586df14b31028cdc04a11caca977fa1b29ac54e483ba0941d5d169f795c69f6d",
+      "updated_at": "2026-12-10T10:39:33.071Z"
     },
     "specsfy-bug-fix": {
       "source": "base",

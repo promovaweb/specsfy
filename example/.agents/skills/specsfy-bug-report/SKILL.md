@@ -1,13 +1,14 @@
 ---
 name: specsfy-bug-report
-description: Registra e trata bug reports em três modos. Modo reportar, transforma o relato da pessoa, um log ou um print num bug.md no padrão do projeto, pede só o que falta em linguagem cotidiana e anexa as evidências pelo binário. Modo triar, reproduz quando possível, confere duplicidade, define severidade, tags, hipótese de causa e área suspeita e leva o bug a triaged, duplicate ou wontfix com motivo. Modo encaminhar, sugere a spec aberta mais adequada e coloca o bug na rodada de bugs dela quando a pessoa confirma, ou indica o Especificar quando nenhuma spec serve. Use quando a pessoa contar um defeito, colar um erro, mandar um print, pedir para reportar, triar ou priorizar bugs, ou perguntar em que spec um bug deve entrar. Não use para corrigir o bug (use specsfy-bug-fix) nem para mudar comportamento definido de uma spec (use specsfy-update-spec).
+description: Registra e trata bug reports em cinco modos. Reportar transforma relato, log ou print num bug.md no padrão do projeto e anexa as evidências pelo binário. Triar reproduz, confere duplicidade e define severidade, tags, hipótese de causa e área suspeita. Encaminhar coloca o bug na rodada de bugs da spec aberta mais adequada com a confirmação da pessoa. Validar issues lê as issues abertas do GitHub pelo gh e liga cada bug a um bug local. Verificar pull requests lê checks e diff contra o critério de correção e registra o veredito no bug. Use quando a pessoa contar um defeito, colar um erro, mandar um print, pedir para reportar, triar ou priorizar bugs, perguntar em que spec um bug entra, ou pedir para validar issues ou verificar pull requests. Não use para corrigir o bug (use specsfy-bug-fix) nem para mudar comportamento definido de uma spec (use specsfy-update-spec).
 ---
 
-# Bug reports: reportar, triar e encaminhar
+# Bug reports: reportar, triar, encaminhar e ler o GitHub
 
 Um bug report bem escrito deixa qualquer pessoa reproduzir o defeito e saber
 quando ele está corrigido. Esta skill escreve o `bug.md` no padrão do projeto,
-cuida da triagem e leva o bug até a rodada de bugs de uma spec. Todo estado
+cuida da triagem, leva o bug até a rodada de bugs de uma spec e lê as
+issues e os pull requests do GitHub do projeto. Todo estado
 passa pelo binário: nenhuma skill edita `bug.json`.
 
 ## Preparação obrigatória
@@ -34,7 +35,10 @@ esperava ver?", não "qual o comportamento esperado do sistema?".
 - a triagem deixou o bug em `triaged`, `duplicate` com o original ou
   `wontfix` com o motivo;
 - o encaminhamento colocou o bug na rodada de uma spec aberta, com a
-  confirmação da pessoa, ou indicou o Especificar.
+  confirmação da pessoa, ou indicou o Especificar;
+- a validação de issues entregou a tabela com a classificação de cada issue
+  e o bug local de cada bug, e a verificação de pull requests entregou a
+  tabela com checks e veredito, registrado no bug local.
 
 ## O padrão do `bug.md`
 
@@ -149,6 +153,30 @@ Leia [references/triagem.md](references/triagem.md). Em resumo:
 5. A correção é da skill `specsfy-bug-fix`, chamada pela
    `specsfy-06-implement` quando a tarefa `R` chega.
 
+## Modo validar issues
+
+Leia [references/github.md](references/github.md). Em resumo:
+
+1. Confira `gh auth status` e o remoto. Sem acesso, avise e siga com os bugs
+   locais.
+2. Liste as issues abertas com `gh issue list --json` e leia cada uma.
+3. Classifique em bug, pedido, dúvida ou incompleta. Pedido segue para o
+   Capturar com `Próxima ação sugerida: inbox`.
+4. Procure o bug local que já cobre a issue e as issues duplicadas.
+5. Bug novo vira bug local pelo modo reportar, com a tag `github` e o link
+   da issue, e passa pelo modo triar.
+6. Entregue a tabela issue, classificação, bug local e próximo passo.
+
+## Modo verificar pull requests
+
+Leia [references/github.md](references/github.md). Em resumo:
+
+1. Liste os pull requests abertos com `gh pr list --json`.
+2. Para cada um, ache o bug ou a issue que ele corrige, rode
+   `gh pr checks` e leia `gh pr diff` contra o critério de correção.
+3. Registre o veredito no bug local com `specsfy bugs comment`.
+4. Entregue a tabela PR, bug corrigido, checks, leitura e próximo passo.
+
 ## Commands
 
 | Ação | Command | Tool MCP |
@@ -178,3 +206,6 @@ avisa isso na entrega.
 - Não invente passo, ambiente ou impacto: o que a pessoa não sabe fica
   escrito como desconhecido.
 - Não corrija código nesta skill.
+- Não escreva no GitHub (comentário, label, fechamento, aprovação, merge)
+  sem o pedido explícito da pessoa, uma ação por vez, nem faça checkout de
+  pull request.
