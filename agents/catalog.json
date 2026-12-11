@@ -745,6 +745,465 @@
         "specsfy-documentator",
         "specsfy-changelog"
       ]
+    },
+    {
+      "name": "guia",
+      "title": {
+        "pt-BR": "Guia",
+        "en": "Guide"
+      },
+      "description": {
+        "pt-BR": "Recebe quem chega, explica como o Specsfy funciona, aponta o próximo passo do projeto e ensina a usar o painel.",
+        "en": "Welcomes users, explains how Specsfy works, recommends the next project step, and guides panel navigation."
+      },
+      "areas": [
+        "project"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "milestone.changed",
+        "question.unanswered",
+        "spec.changed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-guia-weekly",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (guia)",
+            "en": "Weekly checklist (guia)"
+          },
+          "items": {
+            "pt-BR": [
+              "Prontidão do contexto do projeto",
+              "Clareza da fase ativa e próximo passo",
+              "Perguntas de onboarding sem resposta"
+            ],
+            "en": [
+              "Project context readiness",
+              "Active phase and next step clarity",
+              "Unanswered onboarding or workflow questions"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-setup",
+        "specsfy-00-mvp",
+        "specsfy-01-inbox",
+        "specsfy-02-backlog"
+      ]
+    },
+    {
+      "name": "qa",
+      "title": {
+        "pt-BR": "QA",
+        "en": "QA"
+      },
+      "description": {
+        "pt-BR": "Planeja testes exploratórios, verifica critérios de aceite, previne regressões e escreve bugs reproduzíveis.",
+        "en": "Plans exploratory tests, verifies acceptance criteria, guards against regressions, and writes reproducible bug reports."
+      },
+      "areas": [
+        "tests",
+        "system",
+        "interface"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "test.failed",
+        "gate.failed",
+        "task.completed",
+        "spec.changed"
+      ],
+      "checklists": [
+        {
+          "id": "weekday",
+          "job": "specsfy-qa-weekday",
+          "schedule": "0 10 * * 1-5",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist em dias úteis (qa)",
+            "en": "Weekday checklist (qa)"
+          },
+          "items": {
+            "pt-BR": [
+              "Cobertura dos critérios de aceite",
+              "Bugs abertos sem reprodução ou teste de regressão",
+              "Falhas recentes de testes e gates"
+            ],
+            "en": [
+              "Acceptance criteria coverage",
+              "Open bugs missing reproduction or regression tests",
+              "Recent test and gate failures"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-testing",
+        "specsfy-bug-report",
+        "specsfy-bug-fix",
+        "specsfy-04-validate",
+        "specsfy-specialist-testing"
+      ]
+    },
+    {
+      "name": "operacao",
+      "title": {
+        "pt-BR": "Operação",
+        "en": "Operations"
+      },
+      "description": {
+        "pt-BR": "Acompanha servidores locais, Docker, configuração de deploy, logs e saúde do ambiente sem executar ações destrutivas.",
+        "en": "Monitors local servers, Docker setups, deploy configuration, logs, and environment health without running destructive commands."
+      },
+      "areas": [
+        "operation",
+        "system"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "test.failed",
+        "gate.failed",
+        "release.planned",
+        "dependency.changed"
+      ],
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-operacao-daily",
+          "schedule": "0 8 * * *",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist diária (operação)",
+            "en": "Daily checklist (operacao)"
+          },
+          "items": {
+            "pt-BR": [
+              "Saúde dos servidores locais e doctor",
+              "Alinhamento de Docker e .env.example",
+              "Prontidão de deploy e rollback"
+            ],
+            "en": [
+              "Local servers and doctor status",
+              "Docker and environment template alignment",
+              "Deploy and rollback readiness"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-system",
+        "specsfy-specialist-docker",
+        "specsfy-specialist-server",
+        "specsfy-specialist-delivery"
+      ]
+    },
+    {
+      "name": "copy",
+      "title": {
+        "pt-BR": "Copy",
+        "en": "Copy"
+      },
+      "description": {
+        "pt-BR": "Escreve e revisa textos da interface, microcopy, mensagens de erro, e-mails e tom de voz alinhados à Marca.",
+        "en": "Crafts and reviews UI copy, microcopy, error messages, transactional e-mails, and tone of voice aligned with Brand."
+      },
+      "areas": [
+        "brand",
+        "interface",
+        "docs"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "brand.updated",
+        "mockup.feedback",
+        "spec.changed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-copy-weekly",
+          "schedule": "0 10 * * 2",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (copy)",
+            "en": "Weekly checklist (copy)"
+          },
+          "items": {
+            "pt-BR": [
+              "Textos de exemplo ou genéricos em mockups e telas",
+              "Mensagens de erro e estados vazios pouco claros",
+              "Desvio de terminologia e tom de voz da Marca"
+            ],
+            "en": [
+              "Placeholder or generic copy in mockups and UI",
+              "Unclear error and empty states",
+              "Terminology and Brand voice drift"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-brand-voice",
+        "specsfy-brand-audit",
+        "specsfy-design-content"
+      ]
+    },
+    {
+      "name": "pesquisa",
+      "title": {
+        "pt-BR": "Pesquisa",
+        "en": "Research"
+      },
+      "description": {
+        "pt-BR": "Planeja entrevistas, organiza pesquisa de mercado e de usuário e sintetiza achados com evidências para o MVP.",
+        "en": "Plans user interviews, organizes market and user research, and synthesizes findings into actionable MVP evidence."
+      },
+      "areas": [
+        "mvp",
+        "project"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "mvp.updated",
+        "spec.changed",
+        "question.unanswered"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-pesquisa-weekly",
+          "schedule": "0 10 * * 3",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (pesquisa)",
+            "en": "Weekly checklist (pesquisa)"
+          },
+          "items": {
+            "pt-BR": [
+              "Hipóteses de alto risco do MVP sem validação",
+              "Referências de mercado e concorrentes desatualizadas",
+              "Anotações e feedbacks sem síntese"
+            ],
+            "en": [
+              "Unvalidated high-risk MVP assumptions",
+              "Stale market and competitor references",
+              "Unsynthesized feedback and discovery notes"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-mvp-problem",
+        "specsfy-mvp-audience",
+        "specsfy-mvp-market",
+        "specsfy-interviewer"
+      ]
+    },
+    {
+      "name": "suporte",
+      "title": {
+        "pt-BR": "Suporte",
+        "en": "Support"
+      },
+      "description": {
+        "pt-BR": "Responde dúvidas de usuários finais e mantém FAQ e base de conhecimento a partir das specs e da documentação.",
+        "en": "Answers end-user questions and builds FAQs and knowledge base articles grounded in specs and documentation."
+      },
+      "areas": [
+        "docs",
+        "project"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "spec.changed",
+        "release.planned",
+        "comment.created"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-suporte-weekly",
+          "schedule": "0 11 * * 4",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (suporte)",
+            "en": "Weekly checklist (suporte)"
+          },
+          "items": {
+            "pt-BR": [
+              "Specs entregues sem guia de ajuda ou FAQ",
+              "Artigos de solução de problemas desatualizados",
+              "Dúvidas recorrentes sem artigo na base"
+            ],
+            "en": [
+              "Delivered specs without user help or FAQ coverage",
+              "Outdated troubleshooting steps",
+              "Recurring support topics without KB article"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-docs",
+        "specsfy-documentator",
+        "specsfy-bug-report"
+      ]
+    },
+    {
+      "name": "metricas",
+      "title": {
+        "pt-BR": "Métricas",
+        "en": "Metrics"
+      },
+      "description": {
+        "pt-BR": "Define números do MVP, eventos de produto e metas, e faz a leitura objetiva de progresso das entregas.",
+        "en": "Defines MVP metrics, product events, and goals, and reads delivery and product progress."
+      },
+      "areas": [
+        "mvp",
+        "project",
+        "tasks"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "milestone.changed",
+        "mvp.updated",
+        "task.completed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-metricas-weekly",
+          "schedule": "0 9 * * 5",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (métricas)",
+            "en": "Weekly checklist (metricas)"
+          },
+          "items": {
+            "pt-BR": [
+              "Clareza das metas e indicadores do MVP",
+              "Specs sem eventos de acompanhamento definidos",
+              "Ritmo de entrega e progresso da milestone"
+            ],
+            "en": [
+              "MVP goals and unit economics clarity",
+              "Specs missing product tracking events",
+              "Delivery progress and milestone pace"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-mvp-progress",
+        "specsfy-mvp-pricing",
+        "specsfy-milestones"
+      ]
+    },
+    {
+      "name": "release",
+      "title": {
+        "pt-BR": "Release",
+        "en": "Release"
+      },
+      "description": {
+        "pt-BR": "Prepara changelog, versões SemVer, notas de entrega e checklist de publicação sem nunca publicar.",
+        "en": "Prepares changelogs, SemVer version bumps, release notes, and publication checklists without ever publishing."
+      },
+      "areas": [
+        "operation",
+        "docs",
+        "project"
+      ],
+      "writes": false,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "release.planned",
+        "milestone.changed",
+        "gate.failed"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-release-weekly",
+          "schedule": "0 14 * * 5",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (release)",
+            "en": "Weekly checklist (release)"
+          },
+          "items": {
+            "pt-BR": [
+              "Sincronia do changelog e specs sem entrada",
+              "Plano SemVer e bloqueios da milestone",
+              "Notas de entrega, migração e rollback"
+            ],
+            "en": [
+              "Changelog sync and missing spec entries",
+              "SemVer plan and milestone alignment",
+              "Release notes and rollback checklist"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-changelog",
+        "specsfy-git",
+        "specsfy-milestones",
+        "specsfy-specialist-delivery"
+      ]
     }
   ]
 }

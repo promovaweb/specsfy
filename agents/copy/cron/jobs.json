@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-copy-weekly",
+      "name": "{{PROJECT_NAME}} copy: weekly UI copy, microcopy, and brand voice audit",
+      "schedule": "0 10 * * 2",
+      "prompt": "Run the weekly checklist for the copy agent in project {{PROJECT_NAME}}. Check: 1) Placeholder or generic copy in mockups and UI; 2) Unclear error and empty states; 3) Terminology and Brand voice drift against .specsfy/brand.json. Record the run and findings via specsfy-agent-findings (checklist \"weekly\"), never modify project files directly, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory",
+        "specsfy-brand-voice",
+        "specsfy-brand-audit",
+        "specsfy-design-content"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: guia
+name: {{PROJECT_NAME}}-guia
+version: {{SPECSFY_VERSION}}
+description: "Welcomes users, explains how Specsfy works, recommends the next project step, and guides panel navigation."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

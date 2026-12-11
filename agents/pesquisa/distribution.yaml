@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: pesquisa
+name: {{PROJECT_NAME}}-pesquisa
+version: {{SPECSFY_VERSION}}
+description: "Plans user interviews, organizes market and user research, and synthesizes findings into actionable MVP evidence."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

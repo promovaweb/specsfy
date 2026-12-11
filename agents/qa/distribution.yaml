@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: qa
+name: {{PROJECT_NAME}}-qa
+version: {{SPECSFY_VERSION}}
+description: "Plans exploratory tests, verifies acceptance criteria, guards against regressions, and writes reproducible bug reports."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

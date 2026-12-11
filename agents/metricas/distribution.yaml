@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: metricas
+name: {{PROJECT_NAME}}-metricas
+version: {{SPECSFY_VERSION}}
+description: "Defines MVP metrics, product events, and goals, and reads delivery and product progress."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: suporte
+name: {{PROJECT_NAME}}-suporte
+version: {{SPECSFY_VERSION}}
+description: "Answers end-user questions and builds FAQs and knowledge base articles grounded in specs and documentation."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

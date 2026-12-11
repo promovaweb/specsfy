@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-guia-weekly",
+      "name": "{{PROJECT_NAME}} guia: weekly onboarding and project readiness check",
+      "schedule": "0 9 * * 1",
+      "prompt": "Run the weekly checklist for the guia agent in project {{PROJECT_NAME}}. Check: 1) Project context readiness (.specsfy/project.json, PROJECT.md, MVP.md, USER-PROFILE.md); 2) Active phase and next step clarity (project_status); 3) Unanswered onboarding or workflow questions (.specsfy/questions/). Record the run and findings via specsfy-agent-findings (checklist \"weekly\"), never modify project files directly, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory",
+        "specsfy-setup",
+        "specsfy-00-mvp",
+        "specsfy-01-inbox",
+        "specsfy-02-backlog"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

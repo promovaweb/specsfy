@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: operacao
+name: {{PROJECT_NAME}}-operacao
+version: {{SPECSFY_VERSION}}
+description: "Monitors local servers, Docker setups, deploy configuration, logs, and environment health without running destructive commands."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

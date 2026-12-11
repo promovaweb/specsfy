@@ -51,7 +51,8 @@
     "specsfy-docs": "auxiliary",
     "specsfy-system": "auxiliary",
     "specsfy-testing": "auxiliary",
-    "specsfy-collab": "auxiliary"
+    "specsfy-collab": "auxiliary",
+    "specsfy-agent-builder": "auxiliary"
   },
   "renamed": {
     "specsfy-base-idea": "specsfy-01-inbox",

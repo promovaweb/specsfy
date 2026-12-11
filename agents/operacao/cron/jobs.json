@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-operacao-daily",
+      "name": "{{PROJECT_NAME}} operacao: daily environment, server, and Docker health check",
+      "schedule": "0 8 * * *",
+      "prompt": "Run the daily checklist for the operacao agent in project {{PROJECT_NAME}}. Check: 1) Local servers and doctor status (servers_status, doctor); 2) Docker and .env.example alignment without reading secret values; 3) Deploy and rollback readiness. Record the run and findings via specsfy-agent-findings (checklist \"daily\"), never modify project files directly, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory",
+        "specsfy-system",
+        "specsfy-specialist-docker",
+        "specsfy-specialist-server",
+        "specsfy-specialist-delivery"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

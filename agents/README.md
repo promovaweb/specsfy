@@ -2,9 +2,9 @@
 
 Esta pasta traz o **kit padrão de agentes do Specsfy 2.0**, instalado nos projetos consumidores em `.specsfy/agents/<nome>/`.
 
-Os perfis mantêm a estrutura compatível com o Hermes (`SOUL.md`, `config.yaml`, `mcp.json`, `skills/`, `cron/jobs.json`, `distribution.yaml`), acrescida de `memory/`, para que qualquer agente possa ser exportado ao Hermes quando desejado. Em execução, porém, os agentes **não rodam pelo Hermes**: o Specsfy 2.0 executa cada agente diretamente pelo **herdr-core**, numa aba própria do Herdr, usando o agente de código (Claude Code, Codex, Antigravity CLI ou OpenCode) e o modelo configurados em `config.yaml`.
+Os perfis mantêm a estrutura compatível com o Hermes (`SOUL.md`, `config.yaml`, `mcp.json`, `skills/`, `cron/jobs.json`, `distribution.yaml`), acrescida de `profile.json` e `memory/`, para que qualquer agente possa ser editado de forma estruturada no Specsfy e exportado ao Hermes quando desejado. A fonte de verdade do perfil é `profile.json`, e o `SOUL.md` é sempre renderizado a partir dele pelo binário. Em execução, os agentes **não rodam pelo Hermes**: o Specsfy 2.0 executa cada agente diretamente pelo **herdr-core**, numa aba própria do Herdr, usando o agente de código (Claude Code, Codex, Antigravity CLI ou OpenCode) e o modelo configurados em `config.yaml`.
 
-> **Nota sobre a contagem:** o escopo original mencionava um kit de 11 agentes, mas a união dos 7 perfis migrados de `hermes/` com os 5 novos perfis (`revisor`, `gestor`, `geral`, `marca`, `docs`) totaliza **12 agentes**. O kit entrega os 12.
+> **Nota sobre a contagem:** o kit reúne **20 agentes**: os 7 perfis migrados de `hermes/`, os 5 perfis do núcleo operacional (`revisor`, `gestor`, `geral`, `marca`, `docs`) e os 8 perfis de apoio ao ciclo completo (`guia`, `qa`, `operacao`, `copy`, `pesquisa`, `suporte`, `metricas`, `release`).
 
 ## Regra de autonomia
 
@@ -17,7 +17,7 @@ Todo `SOUL.md` do kit segue as mesmas salvaguardas:
 - **Idioma.** As instruções e skills dos agentes são escritas em inglês e produzem toda saída no idioma configurado no projeto (`{{PROJECT_LANGUAGE}}` / `.specsfy/project.json`).
 - **Sem Git nem segredos.** Nenhum agente faz commit, push, tag ou release, e nenhum segredo entra em respostas, achados, propostas ou memória.
 
-## Os 12 agentes do kit
+## Os 20 agentes do kit
 
 <!-- markdownlint-disable MD013 -->
 | Agente | Áreas no painel | Escreve após aprovação | Rotina agendada | Gatilhos por evento |
@@ -34,9 +34,17 @@ Todo `SOUL.md` do kit segue as mesmas salvaguardas:
 | `geral` | Projeto, Tarefas | Sim | Segunda às 10h | `task.assigned`, `proposal.approved`, `comment.created` |
 | `marca` | Marca, Interface | Sim | Segunda às 10h | `brand.updated`, `mvp.updated`, `proposal.approved` |
 | `docs` | Docs, Projeto | Sim | Segunda às 11h | `spec.changed`, `release.planned`, `proposal.approved` |
+| `guia` | Projeto | Não | Segunda às 9h | `milestone.changed`, `question.unanswered`, `spec.changed` |
+| `qa` | Testes, Sistema, Interface | Não | Seg–sex às 10h | `test.failed`, `gate.failed`, `task.completed`, `spec.changed` |
+| `operacao` | Operação, Sistema | Não | Diária às 8h | `test.failed`, `gate.failed`, `release.planned`, `dependency.changed` |
+| `copy` | Marca, Interface, Docs | Não | Terça às 10h | `brand.updated`, `mockup.feedback`, `spec.changed` |
+| `pesquisa` | MVP, Projeto | Não | Quarta às 10h | `mvp.updated`, `spec.changed`, `question.unanswered` |
+| `suporte` | Docs, Projeto | Não | Quinta às 11h | `spec.changed`, `release.planned`, `comment.created` |
+| `metricas` | MVP, Projeto, Tarefas | Não | Sexta às 9h | `milestone.changed`, `mvp.updated`, `task.completed` |
+| `release` | Operação, Docs, Projeto | Não | Sexta às 14h | `release.planned`, `milestone.changed`, `gate.failed` |
 <!-- markdownlint-enable MD013 -->
 
-Os 7 primeiros (`coder`, `specs`, `produto`, `dados`, `interface`, `arquitetura`, `seguranca`) foram migrados de `hermes/` e revisados para o Specsfy 2.0 (4 atos, contrato estruturado no `spec.json`, tarefas do projeto, chat, perguntas MCP e áreas). Os 5 seguintes (`revisor`, `gestor`, `geral`, `marca`, `docs`) ampliam a cobertura para revisão, gestão diária, operações não-código, área de Marca (`specsfy-brand-*`) e documentação/ebook em PDF.
+Os 7 primeiros (`coder`, `specs`, `produto`, `dados`, `interface`, `arquitetura`, `seguranca`) foram migrados de `hermes/` e revisados para o Specsfy 2.0 (4 atos, contrato estruturado no `spec.json`, tarefas do projeto, chat, perguntas MCP e áreas). Os 5 seguintes (`revisor`, `gestor`, `geral`, `marca`, `docs`) ampliam a cobertura para revisão, gestão diária, operações não-código, área de Marca (`specsfy-brand-*`) e documentação/ebook em PDF. Os 8 últimos (`guia`, `qa`, `operacao`, `copy`, `pesquisa`, `suporte`, `metricas`, `release`) completam a equipe com onboarding, QA exploratório, operação/Docker, copy/microcopy, pesquisa de MVP, suporte/FAQ, métricas e preparo de release.
 
 ## Estrutura da pasta
 
@@ -46,13 +54,14 @@ agents/
   README.md                       este guia
   _shared/skills/                 skills compartilhadas (autonomia/propostas, achados, memória)
   <agente>/
-    SOUL.md                       papel, limites, autonomia, 4 atos, comunicação e skills (em inglês)
+    profile.json                  fonte estruturada do perfil do agente (specsfy.agent-profile/1)
+    SOUL.md                       papel, limites, autonomia, comunicação e skills (renderizado de profile.json)
     config.yaml                   runtime herdr-core (agente de código, modelo, cwd), Git da memória e MCP
     mcp.json                      servidor MCP do Specsfy
     distribution.yaml             manifesto para exportação ao Hermes
     cron/jobs.json                rotinas proativas agendadas
     memory/README.md              formato da memória (project.md, user.md, log/AAAA-MM-DD.md)
-    skills/<skill>/SKILL.md       skills próprias do agente (em inglês)
+    skills/                       (legado nos 12 agentes iniciais; agentes novos habilitam skills instaladas no projeto em .agents/skills/)
 ```
 
 ## Memória e versionamento

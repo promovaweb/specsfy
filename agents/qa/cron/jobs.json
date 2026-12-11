@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-qa-weekday",
+      "name": "{{PROJECT_NAME}} qa: weekday acceptance, regression, and bug hygiene check",
+      "schedule": "0 10 * * 1-5",
+      "prompt": "Run the weekday checklist for the qa agent in project {{PROJECT_NAME}}. Check: 1) Acceptance criteria coverage (gate_trace, gate_acceptance); 2) Open bugs missing reproduction or regression tests (bugs_list); 3) Recent test and gate failures. Record the run and findings via specsfy-agent-findings (checklist \"weekday\"), never modify project files directly, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory",
+        "specsfy-testing",
+        "specsfy-bug-report",
+        "specsfy-bug-fix",
+        "specsfy-04-validate",
+        "specsfy-specialist-testing"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: release
+name: {{PROJECT_NAME}}-release
+version: {{SPECSFY_VERSION}}
+description: "Prepares changelogs, SemVer version bumps, release notes, and publication checklists without ever publishing."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

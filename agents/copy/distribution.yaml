@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: copy
+name: {{PROJECT_NAME}}-copy
+version: {{SPECSFY_VERSION}}
+description: "Crafts and reviews UI copy, microcopy, error messages, transactional e-mails, and tone of voice aligned with Brand."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []
