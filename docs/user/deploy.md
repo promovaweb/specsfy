@@ -12,6 +12,10 @@ Este capítulo acompanha o percurso completo. A aplicação sai de uma mudança
 validada, vira uma imagem imutável, passa pela preparação do servidor e chega
 ao Docker Swarm com um caminho conhecido de rollback.
 
+## Área Deploy no Specsfy 2.0
+
+No Specsfy 2.0, a área **Deploy** centraliza esse percurso na pasta `deploy/` do projeto a partir de `deploy/deploy.json` (gerenciado apenas pelos commands `specsfy deploy` e pelas tools MCP `deploy_*`). A skill `specsfy-deploy` orquestra detecção de runtime, `Dockerfile` multi-stage, `deploy dockerfile explain`, build com log em `deploy/builds/`, `deploy image layers`, variáveis e Docker Secrets em `/run/secrets/`, Ansible Vault (`deploy/ansible/inventory/group_vars/all/vault.yml`), playbooks em `--check` e topologia com Cloudflare Tunnel (ou Traefik). No kit de agentes, `deploy` conduz a área inteira e `docker` atua sobre `Dockerfile`, build, logs e camadas de imagem.
+
 ## O arquivo SEMVER
 
 `SEMVER` contém uma única linha com a versão preparada. Você pode abrir o

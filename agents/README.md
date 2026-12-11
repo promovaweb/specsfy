@@ -4,7 +4,7 @@ Esta pasta traz o **kit padrão de agentes do Specsfy 2.0**, instalado nos proje
 
 Os perfis mantêm a estrutura compatível com o Hermes (`SOUL.md`, `config.yaml`, `mcp.json`, `skills/`, `cron/jobs.json`, `distribution.yaml`), acrescida de `profile.json` e `memory/`, para que qualquer agente possa ser editado de forma estruturada no Specsfy e exportado ao Hermes quando desejado. A fonte de verdade do perfil é `profile.json`, e o `SOUL.md` é sempre renderizado a partir dele pelo binário. Em execução, os agentes **não rodam pelo Hermes**: o Specsfy 2.0 executa cada agente diretamente pelo **herdr-core**, numa aba própria do Herdr, usando o agente de código (Claude Code, Codex, Antigravity CLI ou OpenCode) e o modelo configurados em `config.yaml`.
 
-> **Nota sobre a contagem:** o kit reúne **20 agentes**: os 7 perfis migrados de `hermes/`, os 5 perfis do núcleo operacional (`revisor`, `gestor`, `geral`, `marca`, `docs`) e os 8 perfis de apoio ao ciclo completo (`guia`, `qa`, `operacao`, `copy`, `pesquisa`, `suporte`, `metricas`, `release`).
+> **Nota sobre a contagem:** o kit reúne **22 agentes**: os 7 perfis migrados de `hermes/`, os 5 perfis do núcleo operacional (`revisor`, `gestor`, `geral`, `marca`, `docs`), os 8 perfis de apoio ao ciclo completo (`guia`, `qa`, `operacao`, `copy`, `pesquisa`, `suporte`, `metricas`, `release`) e os 2 perfis da área Deploy (`deploy`, `docker`).
 
 ## Regra de autonomia
 
@@ -17,7 +17,7 @@ Todo `SOUL.md` do kit segue as mesmas salvaguardas:
 - **Idioma.** As instruções e skills dos agentes são escritas em inglês e produzem toda saída no idioma configurado no projeto (`{{PROJECT_LANGUAGE}}` / `.specsfy/project.json`).
 - **Sem Git nem segredos.** Nenhum agente faz commit, push, tag ou release, e nenhum segredo entra em respostas, achados, propostas ou memória.
 
-## Os 20 agentes do kit
+## Os 22 agentes do kit
 
 <!-- markdownlint-disable MD013 -->
 | Agente | Áreas no painel | Escreve após aprovação | Rotina agendada | Gatilhos por evento |
@@ -42,6 +42,8 @@ Todo `SOUL.md` do kit segue as mesmas salvaguardas:
 | `suporte` | Docs, Projeto | Não | Quinta às 11h | `spec.changed`, `release.planned`, `comment.created` |
 | `metricas` | MVP, Projeto, Tarefas | Não | Sexta às 9h | `milestone.changed`, `mvp.updated`, `task.completed` |
 | `release` | Operação, Docs, Projeto | Não | Sexta às 14h | `release.planned`, `milestone.changed`, `gate.failed` |
+| `deploy` | Deploy, Operação | Sim | Diária às 8h | `release.planned`, `gate.failed`, `dependency.changed`, `proposal.approved` |
+| `docker` | Deploy, Sistema | Sim | Segunda às 9h | `dependency.changed`, `release.planned`, `proposal.approved` |
 <!-- markdownlint-enable MD013 -->
 
 Os 7 primeiros (`coder`, `specs`, `produto`, `dados`, `interface`, `arquitetura`, `seguranca`) foram migrados de `hermes/` e revisados para o Specsfy 2.0 (4 atos, contrato estruturado no `spec.json`, tarefas do projeto, chat, perguntas MCP e áreas). Os 5 seguintes (`revisor`, `gestor`, `geral`, `marca`, `docs`) ampliam a cobertura para revisão, gestão diária, operações não-código, área de Marca (`specsfy-brand-*`) e documentação/ebook em PDF. Os 8 últimos (`guia`, `qa`, `operacao`, `copy`, `pesquisa`, `suporte`, `metricas`, `release`) completam a equipe com onboarding, QA exploratório, operação/Docker, copy/microcopy, pesquisa de MVP, suporte/FAQ, métricas e preparo de release.

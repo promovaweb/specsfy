@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-deploy-daily",
+      "name": "{{PROJECT_NAME}} deploy: daily deploy doctor, Vault, stack, and Ansible check",
+      "schedule": "0 8 * * *",
+      "prompt": "Run the daily checklist for the deploy agent in project {{PROJECT_NAME}}. Check: 1) deploy_doctor health and runtime alignment; 2) Missing secrets in Ansible Vault (deploy_vault status without revealing values); 3) Drift between deploy/deploy.json and deploy/stack.yml (deploy_stack diff); 4) Ansible playbook syntax and check readiness. Record the run and findings via specsfy-agent-findings (checklist \"daily\"), never edit deploy/deploy.json by hand or run remote deploys without approval, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory",
+        "specsfy-deploy",
+        "specsfy-specialist-ansible",
+        "specsfy-specialist-delivery",
+        "specsfy-specialist-cloudflare"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

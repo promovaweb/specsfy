@@ -1,0 +1,4 @@
+interface:
+  display_name: "Specsfy - Especialista - Ansible"
+  short_description: "Inventário com inventory/group_vars, Ansible Vault fora do Git, playbooks idempotentes, --check e Docker Secrets _vN."
+  default_prompt: "Use $specsfy-specialist-ansible para estruturar inventário com group_vars dentro de inventory/, proteger o Ansible Vault fora do repositório, validar playbooks idempotentes em --check e sincronizar Docker Secrets versionados (_vN)."

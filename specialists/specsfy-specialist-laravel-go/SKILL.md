@@ -229,6 +229,10 @@ variações e as fontes estão em
 - Não declarar "idempotente", "isolado por tenant" ou "sem N+1" sem o teste
   que exercita o caso.
 
+## Deploy
+
+Para levar a aplicação Laravel for Go ao Docker Swarm, use a skill `specsfy-deploy` e os commands `specsfy deploy` (MCP `deploy_*`). O empacotamento compila o binário com `go build` em estágio multi-stage para imagem final distroless ou alpine enxuta e separa os três processos (HTTP, `queue:work` e `schedule:run`) em serviços distintos do stack, com credenciais entregues por Docker Secrets em `/run/secrets/`.
+
 ## Skills relacionadas
 
 - `specsfy-specialist-laravel` para aplicação Laravel em PHP. As duas não

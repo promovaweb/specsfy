@@ -197,7 +197,8 @@ Os próximos guias são opcionais. Consulte-os quando a entrega exigir uma
 integração ou tecnologia específica:
 
 - [Especialistas](specialists.md), para conhecimento técnico adicional, com
-  um guia para cada um dos 32 especialistas do catálogo:
+  um guia para cada um dos 33 especialistas do catálogo:
+  - [Ansible](specialists/ansible.md)
   - [Arquitetura](specialists/architecture.md)
   - [Cloudflare](specialists/cloudflare.md)
   - [Code Review](specialists/code-review.md)

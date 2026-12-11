@@ -1204,6 +1204,123 @@
         "specsfy-milestones",
         "specsfy-specialist-delivery"
       ]
+    },
+    {
+      "name": "deploy",
+      "title": {
+        "pt-BR": "Deploy",
+        "en": "Deploy"
+      },
+      "description": {
+        "pt-BR": "Orquestra a área Deploy: detecção de runtime, stack do Docker Swarm, secrets, Ansible Vault, playbooks, topologia de nós e Cloudflare Tunnel.",
+        "en": "Orchestrates the Deploy area: runtime detection, Docker Swarm stack, secrets, Ansible Vault, playbooks, node topology, and Cloudflare Tunnel."
+      },
+      "areas": [
+        "deploy",
+        "operation"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "release.planned",
+        "gate.failed",
+        "dependency.changed",
+        "proposal.approved"
+      ],
+      "checklists": [
+        {
+          "id": "daily",
+          "job": "specsfy-deploy-daily",
+          "schedule": "0 8 * * *",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist diária (deploy)",
+            "en": "Daily checklist (deploy)"
+          },
+          "items": {
+            "pt-BR": [
+              "Saúde do deploy doctor e detecção de runtime",
+              "Secrets ausentes ou fora de sincronia no Ansible Vault",
+              "Divergência entre deploy/deploy.json e deploy/stack.yml",
+              "Sintaxe e conferência --check dos playbooks Ansible"
+            ],
+            "en": [
+              "Deploy doctor health and runtime alignment",
+              "Missing or unsynced secrets in Ansible Vault",
+              "Drift between deploy/deploy.json and deploy/stack.yml",
+              "Ansible playbook syntax and --check readiness"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-deploy",
+        "specsfy-specialist-ansible",
+        "specsfy-specialist-delivery",
+        "specsfy-specialist-cloudflare"
+      ]
+    },
+    {
+      "name": "docker",
+      "title": {
+        "pt-BR": "Docker",
+        "en": "Docker"
+      },
+      "description": {
+        "pt-BR": "Mantém Dockerfiles multi-stage, builds com BuildKit, análise de logs de build com erro e inspeção de camadas de imagem.",
+        "en": "Maintains multi-stage Dockerfiles, BuildKit builds, build error log triage, and image layer inspection."
+      },
+      "areas": [
+        "deploy",
+        "system"
+      ],
+      "writes": true,
+      "default_runtime": {
+        "agent": "claude",
+        "model": "sonnet",
+        "effort": "medium"
+      },
+      "events": [
+        "dependency.changed",
+        "release.planned",
+        "proposal.approved"
+      ],
+      "checklists": [
+        {
+          "id": "weekly",
+          "job": "specsfy-docker-weekly",
+          "schedule": "0 9 * * 1",
+          "skill": "specsfy-agent-findings",
+          "name": {
+            "pt-BR": "Checklist semanal (docker)",
+            "en": "Weekly checklist (docker)"
+          },
+          "items": {
+            "pt-BR": [
+              "Alertas do Dockerfile (usuário não root, HEALTHCHECK, cache e BuildKit)",
+              "Cobertura do .dockerignore",
+              "Tamanho e crescimento das camadas da imagem",
+              "Builds recentes com falha em deploy/builds/"
+            ],
+            "en": [
+              "Dockerfile warnings (non-root user, HEALTHCHECK, cache, BuildKit)",
+              ".dockerignore coverage",
+              "Image layer sizes and bloat",
+              "Recent failed builds in deploy/builds/"
+            ]
+          }
+        }
+      ],
+      "skills": [],
+      "framework_skills": [
+        "specsfy-deploy",
+        "specsfy-specialist-docker"
+      ]
     }
   ]
 }

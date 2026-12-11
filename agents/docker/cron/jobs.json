@@ -1,0 +1,19 @@
+{
+  "jobs": [
+    {
+      "id": "specsfy-docker-weekly",
+      "name": "{{PROJECT_NAME}} docker: weekly Dockerfile, image layers, and build log audit",
+      "schedule": "0 9 * * 1",
+      "prompt": "Run the weekly checklist for the docker agent in project {{PROJECT_NAME}}. Check: 1) Dockerfile warnings via deploy_dockerfile_explain (non-root user, HEALTHCHECK, BuildKit secret mounts, cache ordering); 2) .dockerignore exclusions; 3) Image layer sizes and bloat via deploy_image_layers; 4) Recent failed builds in deploy_builds. Record the run and findings via specsfy-agent-findings (checklist \"weekly\"), never edit files directly without an approved proposal, update memory/log/YYYY-MM-DD.md via specsfy-agent-memory, and output the summary in the project language.",
+      "skills": [
+        "specsfy-agent-autonomy",
+        "specsfy-agent-findings",
+        "specsfy-agent-memory",
+        "specsfy-deploy",
+        "specsfy-specialist-docker"
+      ],
+      "workdir": "{{PROJECT_DIR}}",
+      "deliver": "local"
+    }
+  ]
+}

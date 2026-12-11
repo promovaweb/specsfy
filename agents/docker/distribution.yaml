@@ -1,0 +1,8 @@
+# Hermes-compatible export manifest for Specsfy 2.0 agent: docker
+name: {{PROJECT_NAME}}-docker
+version: {{SPECSFY_VERSION}}
+description: "Builds, explains, and troubleshoots Dockerfiles, BuildKit builds, build logs, image layers, and container runtime setups."
+hermes_requires: ">=0.23.0"
+author: "Specsfy (promovaweb/specsfy)"
+license: "AGPL-3.0"
+env_requires: []

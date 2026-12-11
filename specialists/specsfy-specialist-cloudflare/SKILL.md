@@ -139,8 +139,12 @@ no SLO do serviço.
   Ação Log em regras personalizadas requer Enterprise.
 - A expressão de rate limiting define quais requisições contam. A
   característica escolhida no plano define quem compartilha a cota.
-- Cloudflare Tunnel dispensa porta pública na origem. Proteja a credencial JSON
-  no modo local e o token no modo remoto.
+- Cloudflare Tunnel dispensa porta pública na origem. No Docker Swarm, rode
+  `cloudflared` como serviço do stack na rede overlay pública apontando para
+  `http://app:<porta>` e entregue o token exclusivamente via Docker Secret do
+  Swarm (`--token-file /run/secrets/cloudflare_tunnel_token_vN`), nunca em
+  variável de ambiente ou YAML versionado. Proteja a credencial JSON no modo
+  local e o token no modo remoto.
 - Access protege o painel por identidade. Rotas de máquina têm política
   `Service Auth` que seleciona o token. Webhooks públicos validam a credencial
   ou assinatura prevista no contrato.
@@ -192,6 +196,10 @@ no SLO do serviço.
 
 ## Skills relacionadas
 
+- `specsfy-deploy` orquestra a área Deploy no Specsfy 2.0 e inclui o serviço
+  `cloudflared` com token por Docker Secret como acesso público padrão do stack.
+- `specsfy-specialist-ansible` guarda `vault_cloudflare_tunnel_token` no
+  Ansible Vault e o sincroniza como Docker Secret versionado (`_vN`).
 - `specsfy-specialist-delivery` coordena release, artefato e ordem de
   publicação; este especialista entrega a zona, a rota e a política de borda que
   a entrega consome.

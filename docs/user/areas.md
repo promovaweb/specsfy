@@ -1,10 +1,10 @@
 # Áreas do painel
 
-O painel web do Specsfy 2.0 (`specsfy serve`) organiza todo o trabalho do projeto em **11 áreas** exibidas em abas no topo da tela. Cada área tem seu próprio menu lateral e funciona como a interface visual das skills e dos arquivos salvos dentro do repositório do projeto (`.specsfy/`).
+O painel web do Specsfy 2.0 (`specsfy serve`) organiza todo o trabalho do projeto em **12 áreas** exibidas em abas no topo da tela. Cada área tem seu próprio menu lateral e funciona como a interface visual das skills e dos arquivos salvos dentro do repositório do projeto (`.specsfy/`).
 
 Você navega clicando e escolhendo, sem precisar decorar comandos ou editar arquivos JSON manualmente.
 
-## As 11 áreas
+## As 12 áreas
 
 | Área | Para que serve | Telas e recursos principais |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Você navega clicando e escolhendo, sem precisar decorar comandos ou editar arqu
 | **Sistema** | Consolidar a arquitetura técnica e testar a aplicação | Database, catálogo de API e `openapi.json`, testador visual de API, filas, integrações e webhooks, acesso e permissões, variáveis de ambiente |
 | **Testes** | Executar e acompanhar todas as verificações automáticas | Suítes de servidor, componentes, stories, Playwright, contrato de API e gates, sempre em uma aba do Herdr com botão para corrigir com agente |
 | **Docs** | Manter a documentação e gerar publicações em PDF | Documentação técnica derivada das specs e do código, guia do usuário final e geração de ebook em PDF |
+| **Deploy** | Gerenciar o caminho da aplicação até o Docker Swarm | Visão geral, Dockerfile com explicação linha a linha, camadas de imagem, builds com log ao vivo, variáveis, secrets e Ansible Vault, stack, topologia de nós, Ansible e agentes `deploy` e `docker` |
 | **Agentes** | Configurar, conversar e controlar a autonomia dos agentes | Kit padrão de 12 agentes, editor visual de perfil, chat, memória, rotinas proativas, achados e propostas pendentes |
 | **Operação** | Acompanhar execução, bugs e rotina operacional | Servidores e deploy, bug reports, agendamentos e arquivos operacionais do projeto |
 
@@ -25,7 +26,7 @@ Você navega clicando e escolhendo, sem precisar decorar comandos ou editar arqu
 Em um projeto novo, você costuma percorrer as áreas nesta sequência:
 
 ```text
-MVP -> Marca -> Projeto (specs) -> Interface (mockup e tema) -> Sistema e Testes -> Docs e Operação
+MVP -> Marca -> Projeto (specs) -> Interface (mockup e tema) -> Sistema e Testes -> Docs -> Deploy e Operação
 ```
 
 As áreas **Tarefas**, **Código** e **Agentes** acompanham todas as etapas. Você pode alternar entre qualquer aba a qualquer momento; o breadcrumb no topo mostra sempre o projeto, a área, o módulo e a tela aberta.

@@ -172,7 +172,7 @@ team ativo, o módulo e o título atual. Em Laravel, o padrão reaproveita o
 | backend e banco de dados | Laravel, Supabase, PostgreSQL, MySQL, MongoDB, Redis e MCP |
 | frontend | React, Next.js, TypeScript e Tailwind CSS |
 | interface | interface e componentes de UI |
-| plataforma | Docker com Traefik, servidor, Cloudflare e entrega |
+| plataforma | Docker com Traefik, servidor, Ansible, Cloudflare e entrega |
 | automação | n8n |
 | qualidade | segurança de aplicações, code review, testes e observabilidade |
 | design técnico | arquitetura e modelagem |
@@ -185,7 +185,7 @@ orientações de todo o catálogo.
 
 ## Guia de cada especialista
 
-Esta é a referência de entrada para os 32 especialistas distribuídos pelo
+Esta é a referência de entrada para os 33 especialistas distribuídos pelo
 Specsfy, com um guia do usuário para cada um. Use o nome de comando na
 instalação. O setup instala o núcleo e os especialistas detectados; os demais
 permanecem disponíveis para instalação manual quando a entrega pedir aquele
@@ -215,6 +215,7 @@ domínio.
 | [TypeScript](specialists/typescript.md) | Sem modos: modelagem de tipos, strictness, módulos e contratos de API. |
 | [Docker](specialists/docker.md) | Modos `compose`, `swarm` e `proxy`: imagens e ambiente local, stack Swarm com rollout e recuperação, e Traefik como reverse proxy. |
 | [Servidor](specialists/server.md) | Modos `debian`, `ansible` e `report`: APT, systemd, SSH e nftables, automação com Ansible e relatório de servidor somente leitura. |
+| [Ansible](specialists/ansible.md) | Sem modos: inventário com `inventory/group_vars/`, Ansible Vault com senha fora do Git, playbooks idempotentes em `--check` e sincronização versionada (`_vN`) de Docker Secrets. |
 | [Cloudflare](specialists/cloudflare.md) | Modos `dns`, `workers` e `security`: DNS, proxy e TLS, Workers com wrangler, KV, D1, R2 e Pages, WAF, Access e Tunnel. |
 | [Entrega](specialists/delivery.md) | `deploy` cobre Docker Swarm via Ansible. `versioning` cobre SEMVER e releases. `ci-cd` orienta workflows de build, testes e publicação. `pipeline` liga esses passos ao deploy automatizado, com staging, promoção e rollback. |
 | [n8n](specialists/n8n.md) | Modos `workflows`, `self-hosting` e `integration`: nós, expressões, credenciais e retries, queue mode com Postgres e Redis, API e webhooks. |

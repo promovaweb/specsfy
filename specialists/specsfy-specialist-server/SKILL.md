@@ -276,6 +276,10 @@ No modo report:
 
 ## Skills relacionadas
 
+- `specsfy-specialist-ansible` governa a estrutura `deploy/ansible/` com
+  `inventory/group_vars/`, o Ansible Vault fora do repositório, os playbooks
+  idempotentes em `--check` e a sincronização versionada (`_vN`) de Docker
+  Secrets.
 - `specsfy-specialist-delivery` coordena release, deploy, `SEMVER` e Vault;
   este especialista prepara o host e a automação que a entrega consome.
 - `specsfy-specialist-docker` governa imagem, Compose e Swarm; este

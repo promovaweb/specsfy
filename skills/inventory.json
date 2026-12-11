@@ -52,7 +52,8 @@
     "specsfy-system": "auxiliary",
     "specsfy-testing": "auxiliary",
     "specsfy-collab": "auxiliary",
-    "specsfy-agent-builder": "auxiliary"
+    "specsfy-agent-builder": "auxiliary",
+    "specsfy-deploy": "auxiliary"
   },
   "renamed": {
     "specsfy-base-idea": "specsfy-01-inbox",
@@ -89,7 +90,6 @@
     "specsfy-specialist-web-api-design": "specsfy-specialist-architecture",
     "specsfy-specialist-docker-swarm": "specsfy-specialist-docker",
     "specsfy-specialist-debian-server": "specsfy-specialist-server",
-    "specsfy-specialist-ansible": "specsfy-specialist-server",
     "specsfy-specialist-server-report": "specsfy-specialist-server",
     "specsfy-specialist-deploy": "specsfy-specialist-delivery",
     "specsfy-specialist-versioning": "specsfy-specialist-delivery",

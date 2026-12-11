@@ -150,6 +150,8 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
   conforme a tecnologia confirmada na stack.
 - `specsfy-specialist-delivery` para hardening de credenciais
   de pipeline, assinatura de artefato e supply chain.
+- `specsfy-specialist-ansible` para proteger o Ansible Vault com senha fora do
+  repositório, `no_log: true` e rotação versionada (`_vN`) de Docker Secrets.
 - `specsfy-specialist-architecture` quando a exposição vem do desenho do
   contrato de API (verbos, versionamento, exposição de campo sensível).
 - `specsfy-specialist-mysql` e `specsfy-specialist-mongodb` materializam
