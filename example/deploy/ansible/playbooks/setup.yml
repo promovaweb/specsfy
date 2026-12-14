@@ -1,0 +1,94 @@
+---
+# Playbook de provisionamento base dos servidores (Debian/Ubuntu).
+# Idempotente: instala pacotes essenciais, Docker Engine, firewall e usuário de deploy.
+- name: Provisionar servidores para Docker Swarm
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: Atualizar índice de pacotes e instalar dependências básicas
+      become: true
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+        name:
+          - ca-certificates
+          - curl
+          - gnupg
+          - lsb-release
+          - ufw
+          - python3-docker
+        state: present
+
+    - name: Garantir diretório de chaves APT
+      become: true
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+
+    - name: Baixar chave GPG oficial do Docker
+      become: true
+      ansible.builtin.get_url:
+        url: "https://download.docker.com/linux/{{ ansible_distribution | lower }}/gpg"
+        dest: /etc/apt/keyrings/docker.asc
+        mode: '0644'
+
+    - name: Configurar repositório oficial do Docker Engine
+      become: true
+      ansible.builtin.apt_repository:
+        repo: "deb [arch={{ 'amd64' if ansible_architecture == 'x86_64' else 'arm64' }} signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/{{ ansible_distribution | lower }} {{ ansible_distribution_release }} stable"
+        filename: docker
+        state: present
+
+    - name: Instalar Docker Engine e plugins Compose/Buildx
+      become: true
+      ansible.builtin.apt:
+        update_cache: true
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-buildx-plugin
+          - docker-compose-plugin
+        state: present
+
+    - name: Garantir serviço Docker ativo na inicialização
+      become: true
+      ansible.builtin.systemd:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Garantir usuário de deploy no grupo docker
+      become: true
+      ansible.builtin.user:
+        name: "{{ deploy_user }}"
+        groups: docker
+        append: true
+        shell: /bin/bash
+        create_home: true
+
+    - name: Liberar SSH no firewall UFW
+      become: true
+      community.general.ufw:
+        rule: allow
+        port: '22'
+        proto: tcp
+
+    - name: Liberar portas internas do Docker Swarm entre nós do cluster
+      become: true
+      community.general.ufw:
+        rule: allow
+        port: "{{ item.port }}"
+        proto: "{{ item.proto }}"
+      loop:
+        - { port: '2377', proto: tcp }
+        - { port: '7946', proto: tcp }
+        - { port: '7946', proto: udp }
+        - { port: '4789', proto: udp }
+
+    - name: Ativar firewall UFW com política padrão deny
+      become: true
+      community.general.ufw:
+        state: enabled
+        policy: deny

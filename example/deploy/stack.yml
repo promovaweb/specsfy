@@ -1,0 +1,451 @@
+# Docker Swarm stack for agenda-clara
+# Generated from deploy/deploy.json by Specsfy. Do not put plaintext secrets here.
+version: "3.9"
+
+services:
+  app:
+    image: agenda-clara:0.1.0
+    environment:
+      APP_NAME: "Agenda Clara"
+      APP_ENV: production
+      APP_PORT: "8000"
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: agenda_clara
+      DB_USERNAME: agenda_clara
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      APP_DEBUG: ""
+      APP_FAKER_LOCALE: ""
+      APP_FALLBACK_LOCALE: ""
+      APP_LOCALE: ""
+      APP_MAINTENANCE_DRIVER: ""
+      APP_MAINTENANCE_STORE: ""
+      APP_PREVIOUS_KEYS: ""
+      APP_URL: https://app.agendaclara.com.br
+      AUTH_GUARD: ""
+      AUTH_MODEL: ""
+      AUTH_PASSWORD_BROKER: ""
+      AUTH_PASSWORD_RESET_TOKEN_TABLE: ""
+      AUTH_PASSWORD_TIMEOUT: ""
+      AWS_ACCESS_KEY_ID: ""
+      AWS_BUCKET: ""
+      AWS_DEFAULT_REGION: ""
+      AWS_ENDPOINT: ""
+      AWS_URL: ""
+      AWS_USE_PATH_STYLE_ENDPOINT: ""
+      BCRYPT_ROUNDS: ""
+      BEANSTALKD_QUEUE: ""
+      BEANSTALKD_QUEUE_HOST: ""
+      BEANSTALKD_QUEUE_RETRY_AFTER: ""
+      BROADCAST_CONNECTION: ""
+      CACHE_PREFIX: ""
+      CACHE_STORAGE_DISK: ""
+      CACHE_STORAGE_PATH: ""
+      CACHE_STORE: redis
+      DB_CACHE_CONNECTION: ""
+      DB_CACHE_LOCK_CONNECTION: ""
+      DB_CACHE_LOCK_TABLE: ""
+      DB_CACHE_TABLE: ""
+      DB_CHARSET: ""
+      DB_COLLATION: ""
+      DB_CONNECTION: ""
+      DB_ENCRYPT: ""
+      DB_FOREIGN_KEYS: ""
+      DB_QUEUE: ""
+      DB_QUEUE_CONNECTION: ""
+      DB_QUEUE_RETRY_AFTER: ""
+      DB_QUEUE_TABLE: ""
+      DB_SOCKET: ""
+      DB_SSLMODE: ""
+      DB_TRUST_SERVER_CERTIFICATE: ""
+      DB_URL: ""
+      DYNAMODB_CACHE_TABLE: ""
+      DYNAMODB_ENDPOINT: ""
+      FILESYSTEM_DISK: ""
+      LOG_CHANNEL: ""
+      LOG_DAILY_DAYS: ""
+      LOG_DEPRECATIONS_CHANNEL: ""
+      LOG_DEPRECATIONS_TRACE: ""
+      LOG_LEVEL: ""
+      LOG_PAPERTRAIL_HANDLER: ""
+      LOG_SLACK_EMOJI: ""
+      LOG_SLACK_USERNAME: ""
+      LOG_SLACK_WEBHOOK_URL: ""
+      LOG_STACK: ""
+      LOG_STDERR_FORMATTER: ""
+      LOG_SYSLOG_FACILITY: ""
+      MAIL_EHLO_DOMAIN: ""
+      MAIL_FROM_ADDRESS: avisos@agendaclara.com.br
+      MAIL_FROM_NAME: ""
+      MAIL_HOST: ""
+      MAIL_LOG_CHANNEL: ""
+      MAIL_MAILER: ""
+      MAIL_PORT: ""
+      MAIL_SCHEME: ""
+      MAIL_SENDMAIL_PATH: ""
+      MAIL_URL: ""
+      MAIL_USERNAME: ""
+      MEMCACHED_HOST: ""
+      MEMCACHED_PERSISTENT_ID: ""
+      MEMCACHED_PORT: ""
+      MEMCACHED_USERNAME: ""
+      MYSQL_ATTR_SSL_CA: ""
+      PAPERTRAIL_PORT: ""
+      PAPERTRAIL_URL: ""
+      POSTMARK_MESSAGE_STREAM_ID: ""
+      QUEUE_CONNECTION: redis
+      QUEUE_FAILED_DRIVER: ""
+      REDIS_BACKOFF_ALGORITHM: ""
+      REDIS_BACKOFF_BASE: ""
+      REDIS_BACKOFF_CAP: ""
+      REDIS_CACHE_CONNECTION: ""
+      REDIS_CACHE_DB: ""
+      REDIS_CACHE_LOCK_CONNECTION: ""
+      REDIS_CLIENT: ""
+      REDIS_CLUSTER: ""
+      REDIS_DB: ""
+      REDIS_MAX_RETRIES: ""
+      REDIS_PERSISTENT: ""
+      REDIS_PREFIX: ""
+      REDIS_QUEUE: ""
+      REDIS_QUEUE_CONNECTION: ""
+      REDIS_QUEUE_RETRY_AFTER: ""
+      REDIS_USERNAME: ""
+      SESSION_CONNECTION: ""
+      SESSION_DOMAIN: ""
+      SESSION_DRIVER: redis
+      SESSION_ENCRYPT: ""
+      SESSION_EXPIRE_ON_CLOSE: ""
+      SESSION_HTTP_ONLY: ""
+      SESSION_LIFETIME: ""
+      SESSION_PARTITIONED_COOKIE: ""
+      SESSION_PATH: ""
+      SESSION_SAME_SITE: ""
+      SESSION_SECURE_COOKIE: ""
+      SESSION_STORE: ""
+      SESSION_TABLE: ""
+      SLACK_BOT_USER_DEFAULT_CHANNEL: ""
+      SQS_PREFIX: ""
+      SQS_QUEUE: ""
+      SQS_SUFFIX: ""
+      VITE_APP_NAME: ""
+      APP_TIMEZONE: America/Sao_Paulo
+      APP_KEY_FILE: /run/secrets/app_key
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      REDIS_PASSWORD_FILE: /run/secrets/redis_password
+      AWS_SECRET_ACCESS_KEY_FILE: /run/secrets/aws_secret_access_key
+      MAIL_PASSWORD_FILE: /run/secrets/mail_password
+      MEMCACHED_PASSWORD_FILE: /run/secrets/memcached_password
+      PASSKEYS_USER_HANDLE_SECRET_FILE: /run/secrets/passkeys_user_handle_secret
+      POSTMARK_API_KEY_FILE: /run/secrets/postmark_api_key
+      REDIS_URL_FILE: /run/secrets/redis_url
+      RESEND_API_KEY_FILE: /run/secrets/resend_api_key
+      SLACK_BOT_USER_OAUTH_TOKEN_FILE: /run/secrets/slack_bot_user_oauth_token
+      WHATSAPP_API_TOKEN_FILE: /run/secrets/whatsapp_api_token
+    secrets:
+      - app_key
+      - db_password
+      - redis_password
+      - aws_secret_access_key
+      - mail_password
+      - memcached_password
+      - passkeys_user_handle_secret
+      - postmark_api_key
+      - redis_url
+      - resend_api_key
+      - slack_bot_user_oauth_token
+      - whatsapp_api_token
+    networks:
+      - internal
+      - public
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8000/up >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      replicas: 2
+      placement:
+        constraints:
+          - "node.labels.app == true"
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+
+  worker:
+    image: agenda-clara:0.1.0
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+    environment:
+      APP_NAME: "Agenda Clara"
+      APP_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: agenda_clara
+      DB_USERNAME: agenda_clara
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      APP_KEY_FILE: /run/secrets/app_key
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      REDIS_PASSWORD_FILE: /run/secrets/redis_password
+    secrets:
+      - app_key
+      - db_password
+      - redis_password
+    networks:
+      - internal
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - "node.labels.app == true"
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+
+  scheduler:
+    image: agenda-clara:0.1.0
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      APP_NAME: "Agenda Clara"
+      APP_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: agenda_clara
+      DB_USERNAME: agenda_clara
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      APP_KEY_FILE: /run/secrets/app_key
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      REDIS_PASSWORD_FILE: /run/secrets/redis_password
+    secrets:
+      - app_key
+      - db_password
+      - redis_password
+    networks:
+      - internal
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - "node.labels.app == true"
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      DB_DATABASE: agenda_clara
+      DB_USERNAME: agenda_clara
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+      POSTGRES_DB: agenda_clara
+      POSTGRES_USER: agenda_clara
+    secrets:
+      - db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-postgres}"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - "node.labels.db == true"
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+
+  redis:
+    image: redis:7-alpine
+    command: ["sh", "-c", "redis-server --appendonly yes --requirepass \"$(cat /run/secrets/redis_password)\""]
+    environment:
+      REDIS_PASSWORD_FILE: /run/secrets/redis_password
+    secrets:
+      - redis_password
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$(cat /run/secrets/redis_password)\" ping | grep -q PONG"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - "node.labels.cache == true"
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+        reservations:
+          cpus: "0.1"
+          memory: 64M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: ["sh", "-c", "cloudflared tunnel --no-autoupdate run --token \"$(cat /run/secrets/cloudflare_tunnel_token)\""]
+    environment:
+      TUNNEL_TOKEN_FILE: /run/secrets/cloudflare_tunnel_token
+    secrets:
+      - cloudflare_tunnel_token
+    networks:
+      - public
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - "node.labels.edge == true"
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+        reservations:
+          cpus: "0.05"
+          memory: 32M
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      rollback_config:
+        parallelism: 1
+        delay: 5s
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+
+secrets:
+  app_key:
+    external: true
+    name: agenda-clara_app_key_v1
+  db_password:
+    external: true
+    name: agenda-clara_db_password_v1
+  redis_password:
+    external: true
+    name: agenda-clara_redis_password_v1
+  cloudflare_tunnel_token:
+    external: true
+    name: agenda-clara_cloudflare_tunnel_token_v1
+  aws_secret_access_key:
+    external: true
+    name: agenda-clara_aws_secret_access_key_v1
+  mail_password:
+    external: true
+    name: agenda-clara_mail_password_v1
+  memcached_password:
+    external: true
+    name: agenda-clara_memcached_password_v1
+  passkeys_user_handle_secret:
+    external: true
+    name: agenda-clara_passkeys_user_handle_secret_v1
+  postmark_api_key:
+    external: true
+    name: agenda-clara_postmark_api_key_v1
+  redis_url:
+    external: true
+    name: agenda-clara_redis_url_v1
+  resend_api_key:
+    external: true
+    name: agenda-clara_resend_api_key_v1
+  slack_bot_user_oauth_token:
+    external: true
+    name: agenda-clara_slack_bot_user_oauth_token_v1
+  whatsapp_api_token:
+    external: true
+    name: agenda-clara_whatsapp_api_token_v1
+
+networks:
+  internal:
+    driver: overlay
+    internal: true
+  public:
+    driver: overlay
+    attachable: true
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

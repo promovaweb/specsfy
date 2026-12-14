@@ -1,0 +1,18 @@
+# Arquivo de segredos do Ansible Vault (ainda não cifrado).
+# Configure a senha no cofre do binário: specsfy deploy vault password set
+# Preencha e cifre os segredos:          specsfy deploy vault fill
+# Chaves esperadas a partir de deploy/deploy.json:
+# - vault_app_key (APP_KEY)
+# - vault_db_password (DB_PASSWORD)
+# - vault_redis_password (REDIS_PASSWORD)
+# - vault_cloudflare_tunnel_token (TUNNEL_TOKEN)
+# - vault_aws_secret_access_key (AWS_SECRET_ACCESS_KEY)
+# - vault_mail_password (MAIL_PASSWORD)
+# - vault_memcached_password (MEMCACHED_PASSWORD)
+# - vault_passkeys_user_handle_secret (PASSKEYS_USER_HANDLE_SECRET)
+# - vault_postmark_api_key (POSTMARK_API_KEY)
+# - vault_redis_url (REDIS_URL)
+# - vault_resend_api_key (RESEND_API_KEY)
+# - vault_slack_bot_user_oauth_token (SLACK_BOT_USER_OAUTH_TOKEN)
+# - vault_whatsapp_api_token (WHATSAPP_API_TOKEN)
+{}

@@ -1,0 +1,40 @@
+---
+# Playbook de deploy do stack no Docker Swarm.
+# Envia deploy/stack.yml ao manager e aplica docker stack deploy --with-registry-auth.
+- name: Implantar stack Docker Swarm
+  hosts: swarm_managers[0]
+  gather_facts: false
+  tasks:
+    - name: Garantir diretório de deploy no manager
+      become: true
+      ansible.builtin.file:
+        path: "{{ deploy_remote_dir }}"
+        state: directory
+        owner: "{{ deploy_user }}"
+        mode: '0750'
+
+    - name: Enviar deploy/stack.yml para o manager
+      become: true
+      ansible.builtin.copy:
+        src: "{{ stack_local_file }}"
+        dest: "{{ deploy_remote_dir }}/stack.yml"
+        owner: "{{ deploy_user }}"
+        mode: '0640'
+
+    - name: Autenticar no registry de imagens quando configurado no Vault
+      become: true
+      ansible.builtin.command: "docker login {{ image_registry }} -u {{ vault_registry_username }} --password-stdin"
+      args:
+        stdin: "{{ vault_registry_password }}"
+      when:
+        - "image_registry | length > 0"
+        - "vault_registry_username is defined"
+        - "vault_registry_password is defined"
+      changed_when: false
+      no_log: true
+
+    - name: Executar docker stack deploy --with-registry-auth --prune
+      become: true
+      ansible.builtin.command: "docker stack deploy -c {{ deploy_remote_dir }}/stack.yml --with-registry-auth --prune {{ stack_name }}"
+      register: stack_deploy
+      changed_when: true

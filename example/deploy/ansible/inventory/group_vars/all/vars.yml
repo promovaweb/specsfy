@@ -1,0 +1,78 @@
+# Variáveis não secretas do projeto geradas pelo Specsfy.
+# NUNCA coloque senhas ou tokens neste arquivo: use vault.yml (cifrado com ansible-vault).
+
+app_name: "agenda-clara"
+stack_name: "agenda-clara"
+deploy_user: "deploy"
+deploy_remote_dir: "/opt/agenda-clara"
+stack_local_file: "../../../stack.yml"
+image_registry: "ghcr.io"
+image_repository: "agenda-clara"
+image_tag: "0.1.0"
+
+# Redes overlay criadas no Docker Swarm pelo playbook swarm.yml
+swarm_networks:
+  - name: "internal"
+    driver: "overlay"
+    internal: true
+    attachable: false
+  - name: "public"
+    driver: "overlay"
+    internal: false
+    attachable: true
+
+# Metadados dos Docker Secrets sincronizados pelo playbook secrets.yml.
+# Os valores reais ficam apenas no arquivo cifrado vault.yml.
+swarm_secrets:
+  - name: "app_key"
+    swarm_name: "agenda-clara_app_key"
+    version: 1
+    vault_key: "vault_app_key"
+  - name: "db_password"
+    swarm_name: "agenda-clara_db_password"
+    version: 1
+    vault_key: "vault_db_password"
+  - name: "redis_password"
+    swarm_name: "agenda-clara_redis_password"
+    version: 1
+    vault_key: "vault_redis_password"
+  - name: "cloudflare_tunnel_token"
+    swarm_name: "agenda-clara_cloudflare_tunnel_token"
+    version: 1
+    vault_key: "vault_cloudflare_tunnel_token"
+  - name: "aws_secret_access_key"
+    swarm_name: "agenda-clara_aws_secret_access_key"
+    version: 1
+    vault_key: "vault_aws_secret_access_key"
+  - name: "mail_password"
+    swarm_name: "agenda-clara_mail_password"
+    version: 1
+    vault_key: "vault_mail_password"
+  - name: "memcached_password"
+    swarm_name: "agenda-clara_memcached_password"
+    version: 1
+    vault_key: "vault_memcached_password"
+  - name: "passkeys_user_handle_secret"
+    swarm_name: "agenda-clara_passkeys_user_handle_secret"
+    version: 1
+    vault_key: "vault_passkeys_user_handle_secret"
+  - name: "postmark_api_key"
+    swarm_name: "agenda-clara_postmark_api_key"
+    version: 1
+    vault_key: "vault_postmark_api_key"
+  - name: "redis_url"
+    swarm_name: "agenda-clara_redis_url"
+    version: 1
+    vault_key: "vault_redis_url"
+  - name: "resend_api_key"
+    swarm_name: "agenda-clara_resend_api_key"
+    version: 1
+    vault_key: "vault_resend_api_key"
+  - name: "slack_bot_user_oauth_token"
+    swarm_name: "agenda-clara_slack_bot_user_oauth_token"
+    version: 1
+    vault_key: "vault_slack_bot_user_oauth_token"
+  - name: "whatsapp_api_token"
+    swarm_name: "agenda-clara_whatsapp_api_token"
+    version: 1
+    vault_key: "vault_whatsapp_api_token"

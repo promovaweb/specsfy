@@ -1,0 +1,73 @@
+---
+# Playbook de configuração do cluster Docker Swarm.
+# Idempotente: inicializa o manager, conecta workers, aplica labels nos nós e cria redes overlay.
+- name: Inicializar Docker Swarm no primeiro manager
+  hosts: swarm_managers[0]
+  gather_facts: true
+  tasks:
+    - name: Verificar estado atual do Swarm
+      become: true
+      ansible.builtin.command: docker info --format '{{ '{{' }}.Swarm.LocalNodeState{{ '}}' }}'
+      register: swarm_state
+      changed_when: false
+
+    - name: Inicializar cluster Swarm quando inativo
+      become: true
+      ansible.builtin.command: "docker swarm init --advertise-addr {{ ansible_host | default(ansible_default_ipv4.address) }}"
+      when: swarm_state.stdout | trim != 'active'
+
+    - name: Obter token de join para workers
+      become: true
+      ansible.builtin.command: docker swarm join-token -q worker
+      register: swarm_worker_token
+      changed_when: false
+      no_log: true
+
+    - name: Compartilhar endereço e token do manager em memória
+      ansible.builtin.set_fact:
+        swarm_manager_addr: "{{ ansible_host | default(ansible_default_ipv4.address) }}:2377"
+        swarm_join_token_worker: "{{ swarm_worker_token.stdout | trim }}"
+      no_log: true
+
+- name: Conectar workers ao cluster Swarm
+  hosts: swarm_workers
+  gather_facts: false
+  tasks:
+    - name: Verificar estado do Swarm no worker
+      become: true
+      ansible.builtin.command: docker info --format '{{ '{{' }}.Swarm.LocalNodeState{{ '}}' }}'
+      register: worker_swarm_state
+      changed_when: false
+
+    - name: Ingressar worker no Swarm
+      become: true
+      ansible.builtin.command: >-
+        docker swarm join
+        --token {{ hostvars[groups['swarm_managers'][0]]['swarm_join_token_worker'] }}
+        {{ hostvars[groups['swarm_managers'][0]]['swarm_manager_addr'] }}
+      when: worker_swarm_state.stdout | trim != 'active'
+      no_log: true
+
+- name: Aplicar labels nos nós e garantir redes overlay
+  hosts: swarm_managers[0]
+  gather_facts: false
+  tasks:
+    - name: Aplicar labels de placement em cada nó
+      become: true
+      ansible.builtin.command: "docker node update --label-add {{ item.1 }}=true {{ item.0 }}"
+      loop: "{{ groups['all'] | map('extract', hostvars) | map(attribute='inventory_hostname') | zip(groups['all'] | map('extract', hostvars, 'swarm_labels') | map('default', [])) | list }}"
+      when: false
+      # Substitua ou execute por host usando community.docker.docker_node quando a coleção estiver instalada.
+
+    - name: Garantir redes overlay do stack
+      become: true
+      ansible.builtin.command: >-
+        docker network create
+        --driver {{ item.driver }}
+        {{ '--internal' if item.internal else '' }}
+        {{ '--attachable' if item.attachable else '' }}
+        {{ item.name }}
+      loop: "{{ swarm_networks }}"
+      register: network_create
+      failed_when: network_create.rc != 0 and ('already exists' not in network_create.stderr)
+      changed_when: network_create.rc == 0

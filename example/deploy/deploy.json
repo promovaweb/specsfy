@@ -1,0 +1,1937 @@
+{
+  "schema": 1,
+  "app": {
+    "name": "agenda-clara",
+    "runtime": "laravel-php",
+    "detectedFrom": [
+      "artisan",
+      "composer.json"
+    ],
+    "port": 8000,
+    "healthcheck": {
+      "path": "/up",
+      "interval": "30s",
+      "timeout": "5s",
+      "retries": 3,
+      "startPeriod": "20s",
+      "command": [
+        "CMD-SHELL",
+        "wget -qO- http://127.0.0.1:8000/up >/dev/null 2>&1 || exit 1"
+      ]
+    }
+  },
+  "image": {
+    "registry": "ghcr.io",
+    "repository": "agenda-clara",
+    "tag": "0.1.0",
+    "platforms": [
+      "linux/amd64"
+    ],
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "env": [
+    {
+      "name": "APP_NAME",
+      "value": "Agenda Clara",
+      "secret": false,
+      "required": false,
+      "description": "Human-readable application name.",
+      "group": "app",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "APP_ENV",
+      "value": "production",
+      "secret": false,
+      "required": false,
+      "description": "Runtime environment.",
+      "group": "app",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "APP_PORT",
+      "value": "8000",
+      "secret": false,
+      "required": true,
+      "description": "HTTP port exposed inside the container.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_HOST",
+      "value": "postgres",
+      "secret": false,
+      "required": false,
+      "description": "PostgreSQL hostname on the internal overlay network.",
+      "group": "database",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "DB_PORT",
+      "value": "5432",
+      "secret": false,
+      "required": false,
+      "description": "PostgreSQL port.",
+      "group": "database",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "DB_DATABASE",
+      "value": "agenda_clara",
+      "secret": false,
+      "required": false,
+      "description": "PostgreSQL database name.",
+      "group": "database",
+      "services": [
+        "app",
+        "worker",
+        "scheduler",
+        "postgres"
+      ]
+    },
+    {
+      "name": "DB_USERNAME",
+      "value": "agenda_clara",
+      "secret": false,
+      "required": false,
+      "description": "PostgreSQL user.",
+      "group": "database",
+      "services": [
+        "app",
+        "worker",
+        "scheduler",
+        "postgres"
+      ]
+    },
+    {
+      "name": "REDIS_HOST",
+      "value": "redis",
+      "secret": false,
+      "required": false,
+      "description": "Redis hostname on the internal overlay network.",
+      "group": "cache",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "REDIS_PORT",
+      "value": "6379",
+      "secret": false,
+      "required": false,
+      "description": "Redis port.",
+      "group": "cache",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "APP_DEBUG",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:42.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_FAKER_LOCALE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:85.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_FALLBACK_LOCALE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:83.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_LOCALE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:81.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_MAINTENANCE_DRIVER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:122.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_MAINTENANCE_STORE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:123.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_PREVIOUS_KEYS",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/app.php:104.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_URL",
+      "value": "https://app.agendaclara.com.br",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:49.",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AUTH_GUARD",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/auth.php:19.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AUTH_MODEL",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/auth.php:67.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AUTH_PASSWORD_BROKER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/auth.php:20.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AUTH_PASSWORD_RESET_TOKEN_TABLE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/auth.php:98.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AUTH_PASSWORD_TIMEOUT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/auth.php:115.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AWS_ACCESS_KEY_ID",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/queue.php:58.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AWS_BUCKET",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/filesystems.php:55.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AWS_DEFAULT_REGION",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:63.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AWS_ENDPOINT",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/filesystems.php:57.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AWS_URL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/filesystems.php:56.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "AWS_USE_PATH_STYLE_ENDPOINT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/filesystems.php:58.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "BCRYPT_ROUNDS",
+      "secret": false,
+      "required": true,
+      "description": "",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "BEANSTALKD_QUEUE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:50.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "BEANSTALKD_QUEUE_HOST",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:49.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "BEANSTALKD_QUEUE_RETRY_AFTER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:51.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "BROADCAST_CONNECTION",
+      "secret": false,
+      "required": true,
+      "description": "",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "CACHE_PREFIX",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:121.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "CACHE_STORAGE_DISK",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:58.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "CACHE_STORAGE_PATH",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:59.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "CACHE_STORE",
+      "value": "redis",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:18.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_CACHE_CONNECTION",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:44.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_CACHE_LOCK_CONNECTION",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:46.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_CACHE_LOCK_TABLE",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:47.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_CACHE_TABLE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:45.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_CHARSET",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:56.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_COLLATION",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:57.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_CONNECTION",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:106.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_ENCRYPT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:113.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_FOREIGN_KEYS",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:40.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_QUEUE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:42.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_QUEUE_CONNECTION",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/queue.php:40.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_QUEUE_RETRY_AFTER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:43.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_QUEUE_TABLE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:41.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_SOCKET",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:55.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_SSLMODE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:99.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_TRUST_SERVER_CERTIFICATE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:114.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DB_URL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/database.php:37.",
+      "group": "database",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DYNAMODB_CACHE_TABLE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:92.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "DYNAMODB_ENDPOINT",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:93.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "FILESYSTEM_DISK",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/filesystems.php:16.",
+      "group": "storage",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_CHANNEL",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:21.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_DAILY_DAYS",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:72.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_DEPRECATIONS_CHANNEL",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:35.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_DEPRECATIONS_TRACE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:36.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_LEVEL",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:64.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_PAPERTRAIL_HANDLER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:88.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_SLACK_EMOJI",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:80.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_SLACK_USERNAME",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:79.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_SLACK_WEBHOOK_URL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/logging.php:78.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_STACK",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:57.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_STDERR_FORMATTER",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/logging.php:104.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "LOG_SYSLOG_FACILITY",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/logging.php:111.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_EHLO_DOMAIN",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:49.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_FROM_ADDRESS",
+      "value": "avisos@agendaclara.com.br",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:114.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_FROM_NAME",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:115.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_HOST",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:44.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_LOG_CHANNEL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/mail.php:75.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_MAILER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:17.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_PORT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:45.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_SCHEME",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/mail.php:42.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_SENDMAIL_PATH",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/mail.php:70.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_URL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/mail.php:43.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MAIL_USERNAME",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/mail.php:46.",
+      "group": "mail",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MEMCACHED_HOST",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:74.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MEMCACHED_PERSISTENT_ID",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:64.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MEMCACHED_PORT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:75.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MEMCACHED_USERNAME",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/cache.php:66.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "MYSQL_ATTR_SSL_CA",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/database.php:63.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "PAPERTRAIL_PORT",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/logging.php:91.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "PAPERTRAIL_URL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/logging.php:90.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "POSTMARK_MESSAGE_STREAM_ID",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/mail.php:58.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "QUEUE_CONNECTION",
+      "value": "redis",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:16.",
+      "group": "queue",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "QUEUE_FAILED_DRIVER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:124.",
+      "group": "queue",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_BACKOFF_ALGORITHM",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:164.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_BACKOFF_BASE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:165.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_BACKOFF_CAP",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:166.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_CACHE_CONNECTION",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:83.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_CACHE_DB",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:175.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_CACHE_LOCK_CONNECTION",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/cache.php:84.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_CLIENT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:148.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_CLUSTER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:151.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_DB",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:162.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_MAX_RETRIES",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:163.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_PERSISTENT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:153.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_PREFIX",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/database.php:152.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_QUEUE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:70.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_QUEUE_CONNECTION",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:69.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_QUEUE_RETRY_AFTER",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:71.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "REDIS_USERNAME",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/database.php:159.",
+      "group": "cache",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_CONNECTION",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/session.php:76.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_DOMAIN",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/session.php:159.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_DRIVER",
+      "value": "redis",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:21.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_ENCRYPT",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:50.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_EXPIRE_ON_CLOSE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:37.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_HTTP_ONLY",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:185.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_LIFETIME",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:35.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_PARTITIONED_COOKIE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:215.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_PATH",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:146.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_SAME_SITE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:202.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_SECURE_COOKIE",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/session.php:172.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_STORE",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/session.php:104.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SESSION_TABLE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/session.php:89.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SLACK_BOT_USER_DEFAULT_CHANNEL",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/services.php:34.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SQS_PREFIX",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:60.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SQS_QUEUE",
+      "secret": false,
+      "required": false,
+      "description": "Detected in config/queue.php:61.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "SQS_SUFFIX",
+      "secret": false,
+      "required": true,
+      "description": "Detected in config/queue.php:62.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "VITE_APP_NAME",
+      "secret": false,
+      "required": true,
+      "description": "Detected in resources/js/app.tsx:9.",
+      "group": "general",
+      "services": [
+        "app"
+      ]
+    },
+    {
+      "name": "APP_TIMEZONE",
+      "value": "America/Sao_Paulo",
+      "secret": false,
+      "required": true,
+      "description": "",
+      "group": "app",
+      "services": [
+        "app"
+      ]
+    }
+  ],
+  "secrets": [
+    {
+      "name": "app_key",
+      "envName": "APP_KEY",
+      "description": "Chave de criptografia da aplicação Laravel (valor no cofre/Swarm)",
+      "services": [
+        "app",
+        "worker",
+        "scheduler"
+      ],
+      "vaultKey": "vault_app_key",
+      "swarmName": "agenda-clara_app_key",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "db_password",
+      "envName": "DB_PASSWORD",
+      "description": "Senha do banco PostgreSQL de produção (valor no cofre/Swarm)",
+      "services": [
+        "app",
+        "worker",
+        "scheduler",
+        "postgres"
+      ],
+      "vaultKey": "vault_db_password",
+      "swarmName": "agenda-clara_db_password",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "redis_password",
+      "envName": "REDIS_PASSWORD",
+      "description": "Senha da instância Redis para filas de lembretes",
+      "services": [
+        "app",
+        "worker",
+        "scheduler",
+        "redis"
+      ],
+      "vaultKey": "vault_redis_password",
+      "swarmName": "agenda-clara_redis_password",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "cloudflare_tunnel_token",
+      "envName": "TUNNEL_TOKEN",
+      "description": "Cloudflare Tunnel token for cloudflared.",
+      "services": [
+        "cloudflared"
+      ],
+      "vaultKey": "vault_cloudflare_tunnel_token",
+      "swarmName": "agenda-clara_cloudflare_tunnel_token",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "aws_secret_access_key",
+      "envName": "AWS_SECRET_ACCESS_KEY",
+      "description": "Detected in config/queue.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_aws_secret_access_key",
+      "swarmName": "agenda-clara_aws_secret_access_key",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "mail_password",
+      "envName": "MAIL_PASSWORD",
+      "description": "Credencial SMTP do provedor transacional",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_mail_password",
+      "swarmName": "agenda-clara_mail_password",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "memcached_password",
+      "envName": "MEMCACHED_PASSWORD",
+      "description": "Detected in config/cache.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_memcached_password",
+      "swarmName": "agenda-clara_memcached_password",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "passkeys_user_handle_secret",
+      "envName": "PASSKEYS_USER_HANDLE_SECRET",
+      "description": "Detected in config/fortify.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_passkeys_user_handle_secret",
+      "swarmName": "agenda-clara_passkeys_user_handle_secret",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "postmark_api_key",
+      "envName": "POSTMARK_API_KEY",
+      "description": "Detected in config/services.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_postmark_api_key",
+      "swarmName": "agenda-clara_postmark_api_key",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "redis_url",
+      "envName": "REDIS_URL",
+      "description": "Detected in config/database.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_redis_url",
+      "swarmName": "agenda-clara_redis_url",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "resend_api_key",
+      "envName": "RESEND_API_KEY",
+      "description": "Detected in config/services.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_resend_api_key",
+      "swarmName": "agenda-clara_resend_api_key",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "slack_bot_user_oauth_token",
+      "envName": "SLACK_BOT_USER_OAUTH_TOKEN",
+      "description": "Detected in config/services.php.",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_slack_bot_user_oauth_token",
+      "swarmName": "agenda-clara_slack_bot_user_oauth_token",
+      "version": 1,
+      "status": "missing"
+    },
+    {
+      "name": "whatsapp_api_token",
+      "envName": "WHATSAPP_API_TOKEN",
+      "description": "Token da API oficial do WhatsApp Business para lembretes 24h/2h",
+      "services": [
+        "app"
+      ],
+      "vaultKey": "vault_whatsapp_api_token",
+      "swarmName": "agenda-clara_whatsapp_api_token",
+      "version": 1,
+      "status": "missing"
+    }
+  ],
+  "services": [
+    {
+      "name": "app",
+      "image": "agenda-clara:0.1.0",
+      "replicas": 2,
+      "placement": [
+        "app"
+      ],
+      "networks": [
+        "internal",
+        "public"
+      ],
+      "secrets": [
+        "app_key",
+        "db_password",
+        "redis_password",
+        "aws_secret_access_key",
+        "mail_password",
+        "memcached_password",
+        "passkeys_user_handle_secret",
+        "postmark_api_key",
+        "redis_url",
+        "resend_api_key",
+        "slack_bot_user_oauth_token",
+        "whatsapp_api_token"
+      ],
+      "env": [
+        "APP_NAME",
+        "APP_ENV",
+        "APP_PORT",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_DATABASE",
+        "DB_USERNAME",
+        "REDIS_HOST",
+        "REDIS_PORT",
+        "APP_DEBUG",
+        "APP_FAKER_LOCALE",
+        "APP_FALLBACK_LOCALE",
+        "APP_LOCALE",
+        "APP_MAINTENANCE_DRIVER",
+        "APP_MAINTENANCE_STORE",
+        "APP_PREVIOUS_KEYS",
+        "APP_URL",
+        "AUTH_GUARD",
+        "AUTH_MODEL",
+        "AUTH_PASSWORD_BROKER",
+        "AUTH_PASSWORD_RESET_TOKEN_TABLE",
+        "AUTH_PASSWORD_TIMEOUT",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_BUCKET",
+        "AWS_DEFAULT_REGION",
+        "AWS_ENDPOINT",
+        "AWS_URL",
+        "AWS_USE_PATH_STYLE_ENDPOINT",
+        "BCRYPT_ROUNDS",
+        "BEANSTALKD_QUEUE",
+        "BEANSTALKD_QUEUE_HOST",
+        "BEANSTALKD_QUEUE_RETRY_AFTER",
+        "BROADCAST_CONNECTION",
+        "CACHE_PREFIX",
+        "CACHE_STORAGE_DISK",
+        "CACHE_STORAGE_PATH",
+        "CACHE_STORE",
+        "DB_CACHE_CONNECTION",
+        "DB_CACHE_LOCK_CONNECTION",
+        "DB_CACHE_LOCK_TABLE",
+        "DB_CACHE_TABLE",
+        "DB_CHARSET",
+        "DB_COLLATION",
+        "DB_CONNECTION",
+        "DB_ENCRYPT",
+        "DB_FOREIGN_KEYS",
+        "DB_QUEUE",
+        "DB_QUEUE_CONNECTION",
+        "DB_QUEUE_RETRY_AFTER",
+        "DB_QUEUE_TABLE",
+        "DB_SOCKET",
+        "DB_SSLMODE",
+        "DB_TRUST_SERVER_CERTIFICATE",
+        "DB_URL",
+        "DYNAMODB_CACHE_TABLE",
+        "DYNAMODB_ENDPOINT",
+        "FILESYSTEM_DISK",
+        "LOG_CHANNEL",
+        "LOG_DAILY_DAYS",
+        "LOG_DEPRECATIONS_CHANNEL",
+        "LOG_DEPRECATIONS_TRACE",
+        "LOG_LEVEL",
+        "LOG_PAPERTRAIL_HANDLER",
+        "LOG_SLACK_EMOJI",
+        "LOG_SLACK_USERNAME",
+        "LOG_SLACK_WEBHOOK_URL",
+        "LOG_STACK",
+        "LOG_STDERR_FORMATTER",
+        "LOG_SYSLOG_FACILITY",
+        "MAIL_EHLO_DOMAIN",
+        "MAIL_FROM_ADDRESS",
+        "MAIL_FROM_NAME",
+        "MAIL_HOST",
+        "MAIL_LOG_CHANNEL",
+        "MAIL_MAILER",
+        "MAIL_PORT",
+        "MAIL_SCHEME",
+        "MAIL_SENDMAIL_PATH",
+        "MAIL_URL",
+        "MAIL_USERNAME",
+        "MEMCACHED_HOST",
+        "MEMCACHED_PERSISTENT_ID",
+        "MEMCACHED_PORT",
+        "MEMCACHED_USERNAME",
+        "MYSQL_ATTR_SSL_CA",
+        "PAPERTRAIL_PORT",
+        "PAPERTRAIL_URL",
+        "POSTMARK_MESSAGE_STREAM_ID",
+        "QUEUE_CONNECTION",
+        "QUEUE_FAILED_DRIVER",
+        "REDIS_BACKOFF_ALGORITHM",
+        "REDIS_BACKOFF_BASE",
+        "REDIS_BACKOFF_CAP",
+        "REDIS_CACHE_CONNECTION",
+        "REDIS_CACHE_DB",
+        "REDIS_CACHE_LOCK_CONNECTION",
+        "REDIS_CLIENT",
+        "REDIS_CLUSTER",
+        "REDIS_DB",
+        "REDIS_MAX_RETRIES",
+        "REDIS_PERSISTENT",
+        "REDIS_PREFIX",
+        "REDIS_QUEUE",
+        "REDIS_QUEUE_CONNECTION",
+        "REDIS_QUEUE_RETRY_AFTER",
+        "REDIS_USERNAME",
+        "SESSION_CONNECTION",
+        "SESSION_DOMAIN",
+        "SESSION_DRIVER",
+        "SESSION_ENCRYPT",
+        "SESSION_EXPIRE_ON_CLOSE",
+        "SESSION_HTTP_ONLY",
+        "SESSION_LIFETIME",
+        "SESSION_PARTITIONED_COOKIE",
+        "SESSION_PATH",
+        "SESSION_SAME_SITE",
+        "SESSION_SECURE_COOKIE",
+        "SESSION_STORE",
+        "SESSION_TABLE",
+        "SLACK_BOT_USER_DEFAULT_CHANNEL",
+        "SQS_PREFIX",
+        "SQS_QUEUE",
+        "SQS_SUFFIX",
+        "VITE_APP_NAME",
+        "APP_TIMEZONE"
+      ],
+      "resources": {
+        "limits": {
+          "cpus": "1.0",
+          "memory": "512M"
+        },
+        "reservations": {
+          "cpus": "0.25",
+          "memory": "128M"
+        }
+      },
+      "healthcheck": {
+        "path": "/up",
+        "interval": "30s",
+        "timeout": "5s",
+        "retries": 3,
+        "startPeriod": "20s",
+        "command": [
+          "CMD-SHELL",
+          "wget -qO- http://127.0.0.1:8000/up >/dev/null 2>&1 || exit 1"
+        ]
+      }
+    },
+    {
+      "name": "worker",
+      "image": "agenda-clara:0.1.0",
+      "command": [
+        "php",
+        "artisan",
+        "queue:work",
+        "--sleep=3",
+        "--tries=3",
+        "--max-time=3600"
+      ],
+      "replicas": 1,
+      "placement": [
+        "app"
+      ],
+      "networks": [
+        "internal"
+      ],
+      "secrets": [
+        "app_key",
+        "db_password",
+        "redis_password"
+      ],
+      "env": [
+        "APP_NAME",
+        "APP_ENV",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_DATABASE",
+        "DB_USERNAME",
+        "REDIS_HOST",
+        "REDIS_PORT"
+      ],
+      "resources": {
+        "limits": {
+          "cpus": "1.0",
+          "memory": "512M"
+        },
+        "reservations": {
+          "cpus": "0.25",
+          "memory": "128M"
+        }
+      }
+    },
+    {
+      "name": "scheduler",
+      "image": "agenda-clara:0.1.0",
+      "command": [
+        "php",
+        "artisan",
+        "schedule:work"
+      ],
+      "replicas": 1,
+      "placement": [
+        "app"
+      ],
+      "networks": [
+        "internal"
+      ],
+      "secrets": [
+        "app_key",
+        "db_password",
+        "redis_password"
+      ],
+      "env": [
+        "APP_NAME",
+        "APP_ENV",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_DATABASE",
+        "DB_USERNAME",
+        "REDIS_HOST",
+        "REDIS_PORT"
+      ],
+      "resources": {
+        "limits": {
+          "cpus": "0.5",
+          "memory": "256M"
+        },
+        "reservations": {
+          "cpus": "0.1",
+          "memory": "64M"
+        }
+      }
+    },
+    {
+      "name": "postgres",
+      "image": "postgres:18-alpine",
+      "replicas": 1,
+      "placement": [
+        "db"
+      ],
+      "networks": [
+        "internal"
+      ],
+      "secrets": [
+        "db_password"
+      ],
+      "env": [
+        "DB_DATABASE",
+        "DB_USERNAME"
+      ],
+      "volumes": [
+        "postgres_data:/var/lib/postgresql/data"
+      ],
+      "resources": {
+        "limits": {
+          "cpus": "1.0",
+          "memory": "1G"
+        },
+        "reservations": {
+          "cpus": "0.25",
+          "memory": "256M"
+        }
+      },
+      "healthcheck": {
+        "path": "",
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 5,
+        "command": [
+          "CMD-SHELL",
+          "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-postgres}"
+        ]
+      }
+    },
+    {
+      "name": "redis",
+      "image": "redis:7-alpine",
+      "command": [
+        "sh",
+        "-c",
+        "redis-server --appendonly yes --requirepass \"$(cat /run/secrets/redis_password)\""
+      ],
+      "replicas": 1,
+      "placement": [
+        "cache"
+      ],
+      "networks": [
+        "internal"
+      ],
+      "secrets": [
+        "redis_password"
+      ],
+      "env": [],
+      "volumes": [
+        "redis_data:/data"
+      ],
+      "resources": {
+        "limits": {
+          "cpus": "0.5",
+          "memory": "256M"
+        },
+        "reservations": {
+          "cpus": "0.1",
+          "memory": "64M"
+        }
+      },
+      "healthcheck": {
+        "path": "",
+        "interval": "15s",
+        "timeout": "5s",
+        "retries": 5,
+        "command": [
+          "CMD-SHELL",
+          "redis-cli -a \"$(cat /run/secrets/redis_password)\" ping | grep -q PONG"
+        ]
+      }
+    },
+    {
+      "name": "cloudflared",
+      "image": "cloudflare/cloudflared:latest",
+      "command": [
+        "sh",
+        "-c",
+        "cloudflared tunnel --no-autoupdate run --token \"$(cat /run/secrets/cloudflare_tunnel_token)\""
+      ],
+      "replicas": 1,
+      "placement": [
+        "edge"
+      ],
+      "networks": [
+        "public"
+      ],
+      "secrets": [
+        "cloudflare_tunnel_token"
+      ],
+      "env": [],
+      "resources": {
+        "limits": {
+          "cpus": "0.25",
+          "memory": "128M"
+        },
+        "reservations": {
+          "cpus": "0.05",
+          "memory": "32M"
+        }
+      }
+    }
+  ],
+  "networks": [
+    {
+      "name": "internal",
+      "driver": "overlay",
+      "internal": true,
+      "attachable": false
+    },
+    {
+      "name": "public",
+      "driver": "overlay",
+      "internal": false,
+      "attachable": true
+    }
+  ],
+  "volumes": [
+    {
+      "name": "postgres_data",
+      "driver": "local",
+      "node": "manager-1",
+      "mountPath": "/var/lib/postgresql/data"
+    },
+    {
+      "name": "redis_data",
+      "driver": "local",
+      "node": "manager-1",
+      "mountPath": "/data"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "manager-01",
+      "role": "manager",
+      "host": "10.10.0.10",
+      "labels": [
+        "edge"
+      ],
+      "provider": "staycloud"
+    },
+    {
+      "name": "worker-app-01",
+      "role": "worker",
+      "host": "10.10.0.21",
+      "labels": [
+        "app"
+      ],
+      "provider": "staycloud"
+    },
+    {
+      "name": "worker-db-01",
+      "role": "worker",
+      "host": "10.10.0.31",
+      "labels": [
+        "db",
+        "cache"
+      ],
+      "provider": "staycloud"
+    }
+  ],
+  "tunnel": {
+    "provider": "cloudflare",
+    "tunnelName": "agenda-clara-prod",
+    "hostnames": [
+      "agenda-clara.example.com"
+    ],
+    "tokenSecret": "cloudflare_tunnel_token"
+  },
+  "ansible": {
+    "inventory": "deploy/ansible/inventory/hosts.yml",
+    "vaultFile": "deploy/ansible/inventory/group_vars/all/vault.yml",
+    "playbooks": [
+      "deploy/ansible/playbooks/setup.yml",
+      "deploy/ansible/playbooks/swarm.yml",
+      "deploy/ansible/playbooks/secrets.yml",
+      "deploy/ansible/playbooks/deploy.yml"
+    ],
+    "user": "deploy"
+  },
+  "builds": []
+}
