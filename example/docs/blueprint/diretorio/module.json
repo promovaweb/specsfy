@@ -1,0 +1,173 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "diretorio",
+  "name": "Diretório",
+  "kind": "product",
+  "summary": "A lista de profissionais e de clínicas cadastradas, com busca, filtros e página pública de cada um.",
+  "purpose": "Achar um profissional ou uma clínica sem pedir o contato a ninguém.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "book-user",
+  "dependsOn": [
+    {
+      "module": "contas",
+      "reason": "Lista os profissionais"
+    },
+    {
+      "module": "equipes",
+      "reason": "Lista as clínicas"
+    }
+  ],
+  "members": [
+    {
+      "kind": "screen",
+      "ref": "/directory/users",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/directory/users/:user",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/directory/teams",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/directory/teams/:team",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "route",
+      "ref": "GET /directory/users",
+      "status": "built",
+      "origin": null,
+      "evidence": "routes/web.php",
+      "note": null
+    },
+    {
+      "kind": "route",
+      "ref": "GET /directory/users/{user}",
+      "status": "built",
+      "origin": null,
+      "evidence": "routes/web.php",
+      "note": null
+    },
+    {
+      "kind": "route",
+      "ref": "GET /directory/teams",
+      "status": "built",
+      "origin": null,
+      "evidence": "routes/web.php",
+      "note": null
+    },
+    {
+      "kind": "route",
+      "ref": "GET /directory/teams/{team}",
+      "status": "built",
+      "origin": null,
+      "evidence": "routes/web.php",
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0001-diretorio-global-usuarios",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0002-busca-paginacao-usuarios",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0003-perfil-publico-usuario",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0004-diretorio-global-equipes",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0005-detalhe-publico-equipe",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "backlog",
+      "ref": "0001-listagem-gestao-usuarios",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "backlog",
+      "ref": "0002-consulta-equipes-usuarios",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "bug",
+      "ref": "BUG-0006-paginacao-do-diretorio-de-profissionais-perde-or",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "uses": [
+    {
+      "kind": "table",
+      "ref": "users",
+      "module": "contas",
+      "reason": "Lista os profissionais"
+    },
+    {
+      "kind": "table",
+      "ref": "teams",
+      "module": "equipes",
+      "reason": "Lista as clínicas"
+    }
+  ],
+  "rules": [],
+  "lifecycles": [],
+  "events": [],
+  "notifications": [],
+  "roles": [],
+  "createdAt": "2026-12-14T17:31:06Z",
+  "updatedAt": "2026-12-14T17:32:03Z"
+}

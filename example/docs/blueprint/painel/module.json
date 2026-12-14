@@ -1,0 +1,69 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "painel",
+  "name": "Painel da clínica",
+  "kind": "product",
+  "summary": "A tela inicial de cada clínica, com os números do dia e os próximos atendimentos.",
+  "purpose": "Mostrar em um olhar como está o dia da clínica.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "layout-dashboard",
+  "dependsOn": [
+    {
+      "module": "agendamentos",
+      "reason": "Atendimentos do dia"
+    },
+    {
+      "module": "clientes",
+      "reason": "Clientes novos"
+    }
+  ],
+  "members": [
+    {
+      "kind": "screen",
+      "ref": "/dashboard",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/:current_team/dashboard",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "route",
+      "ref": "GET /{current_team}/dashboard",
+      "status": "built",
+      "origin": null,
+      "evidence": "routes/web.php",
+      "note": null
+    }
+  ],
+  "uses": [
+    {
+      "kind": "table",
+      "ref": "appointments",
+      "module": "agendamentos",
+      "reason": "Atendimentos do dia"
+    },
+    {
+      "kind": "table",
+      "ref": "customers",
+      "module": "clientes",
+      "reason": "Clientes novos"
+    }
+  ],
+  "rules": [],
+  "lifecycles": [],
+  "events": [],
+  "notifications": [],
+  "roles": [],
+  "createdAt": "2026-12-14T17:31:06Z",
+  "updatedAt": "2026-12-14T17:32:03Z"
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "agendamentos",
+  "name": "Agendamentos",
+  "kind": "product",
+  "summary": "A agenda da clínica: horários por profissional, marcação, remarcação e cancelamento. O paciente agenda pelo link da clínica e recebe lembrete no WhatsApp.",
+  "purpose": "Tirar a marcação de consultas do caderno e do telefone e evitar faltas.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "calendar",
+  "dependsOn": [
+    {
+      "module": "clientes",
+      "reason": "Cada agendamento é de um paciente"
+    },
+    {
+      "module": "servicos",
+      "reason": "A duração do serviço define o horário"
+    },
+    {
+      "module": "equipes",
+      "reason": "A agenda é da clínica"
+    },
+    {
+      "module": "plataforma",
+      "reason": "Fila dos lembretes"
+    }
+  ],
+  "members": [
+    {
+      "kind": "table",
+      "ref": "appointments",
+      "status": "planned",
+      "origin": "0011-agendamento-online-clinica",
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0011-agendamento-online-clinica",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "backlog",
+      "ref": "0004-multiplas-unidades",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "backlog",
+      "ref": "0005-pagamento-antecipado-pix",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "backlog",
+      "ref": "0003-avaliacao-pos-atendimento",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "bug",
+      "ref": "BUG-0001-horario-some-da-agenda-ao-remarcar",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "bug",
+      "ref": "BUG-0002-lembrete-chega-duas-vezes-no-whatsapp",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "uses": [
+    {
+      "kind": "table",
+      "ref": "customers",
+      "module": "clientes",
+      "reason": "Cada agendamento é de um paciente"
+    },
+    {
+      "kind": "table",
+      "ref": "services",
+      "module": "servicos",
+      "reason": "A duração do serviço define o horário"
+    },
+    {
+      "kind": "table",
+      "ref": "teams",
+      "module": "equipes",
+      "reason": "A agenda é da clínica"
+    },
+    {
+      "kind": "integration",
+      "ref": "Redis",
+      "module": "plataforma",
+      "reason": "Fila dos lembretes"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r01",
+      "text": "Um profissional não tem dois atendimentos no mesmo horário.",
+      "status": "planned",
+      "origin": "0011-agendamento-online-clinica",
+      "evidence": null,
+      "note": null
+    },
+    {
+      "id": "r02",
+      "text": "O horário respeita a duração do serviço escolhido.",
+      "status": "planned",
+      "origin": "0011-agendamento-online-clinica",
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "lifecycles": [
+    {
+      "id": "lc01",
+      "entity": "appointments",
+      "states": [
+        "agendado",
+        "confirmado",
+        "remarcado",
+        "atendido",
+        "cancelado",
+        "faltou"
+      ],
+      "transitions": [
+        {
+          "from": "agendado",
+          "to": "confirmado",
+          "on": "paciente confirma pelo WhatsApp",
+          "rule": null
+        },
+        {
+          "from": "agendado",
+          "to": "remarcado",
+          "on": "recepção ou paciente troca o horário",
+          "rule": "só com 2 horas de antecedência"
+        },
+        {
+          "from": "confirmado",
+          "to": "atendido",
+          "on": "profissional encerra o atendimento",
+          "rule": null
+        },
+        {
+          "from": "agendado",
+          "to": "cancelado",
+          "on": "paciente ou recepção cancela",
+          "rule": null
+        },
+        {
+          "from": "confirmado",
+          "to": "faltou",
+          "on": "horário passa sem atendimento",
+          "rule": null
+        }
+      ],
+      "status": "planned",
+      "origin": "0011-agendamento-online-clinica",
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "events": [
+    {
+      "id": "ev01",
+      "trigger": "Paciente agenda pelo link público",
+      "steps": [
+        "valida o horário livre",
+        "cria o agendamento",
+        "avisa a recepção",
+        "agenda o lembrete"
+      ],
+      "status": "planned",
+      "origin": "0011-agendamento-online-clinica",
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "notifications": [
+    {
+      "id": "nt01",
+      "channel": "whatsapp",
+      "trigger": "24 horas antes do atendimento",
+      "recipient": "Paciente",
+      "template": "Olá, {nome}! Lembrete do seu atendimento amanhã às {hora} na {clinica}. Responda 1 para confirmar.",
+      "status": "planned",
+      "origin": "0011-agendamento-online-clinica",
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "roles": [
+    {
+      "id": "ro01",
+      "role": "Recepção",
+      "can": [
+        "ver a agenda de todos",
+        "marcar",
+        "remarcar e cancelar"
+      ],
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "id": "ro02",
+      "role": "Profissional",
+      "can": [
+        "ver a própria agenda",
+        "encerrar atendimento"
+      ],
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "createdAt": "2026-12-14T17:31:05Z",
+  "updatedAt": "2026-12-14T17:32:01Z"
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "contas",
+  "name": "Contas e acesso",
+  "kind": "platform",
+  "summary": "Cadastro, entrada, senha, passkey, verificação em duas etapas e as preferências de cada pessoa.",
+  "purpose": "Garantir que só quem tem conta entra, e com segurança.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "key-round",
+  "dependsOn": [],
+  "members": [
+    {
+      "kind": "table",
+      "ref": "users",
+      "status": "built",
+      "origin": null,
+      "evidence": "database/migrations/0001_01_01_000000_create_users_table.php",
+      "note": null
+    },
+    {
+      "kind": "table",
+      "ref": "passkeys",
+      "status": "built",
+      "origin": null,
+      "evidence": "database/migrations/2024_01_01_000000_create_passkeys_table.php",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/login",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/register",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/forgot-password",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/reset-password/:token",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/user/confirm-password",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/two-factor-challenge",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/settings/profile",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/settings/security",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/settings/appearance",
+      "status": "built",
+      "origin": null,
+      "evidence": "mockup/routes.json",
+      "note": null
+    }
+  ],
+  "uses": [],
+  "rules": [
+    {
+      "id": "r01",
+      "text": "Senha com no mínimo 8 caracteres; passkey e duas etapas são opcionais.",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "lifecycles": [],
+  "events": [],
+  "notifications": [],
+  "roles": [],
+  "createdAt": "2026-12-14T17:31:06Z",
+  "updatedAt": "2026-12-14T17:31:50Z"
+}

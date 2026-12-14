@@ -1,0 +1,79 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "plataforma",
+  "name": "Plataforma",
+  "kind": "platform",
+  "summary": "Fila de tarefas, cache e as tabelas internas do Laravel que mantêm o sistema rodando.",
+  "purpose": "Rodar o que não pode travar a tela, como envio de lembretes e exportações.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "server",
+  "dependsOn": [],
+  "members": [
+    {
+      "kind": "integration",
+      "ref": "AWS / S3",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    },
+    {
+      "kind": "integration",
+      "ref": "Mail / SMTP",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    },
+    {
+      "kind": "integration",
+      "ref": "postmark",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    },
+    {
+      "kind": "integration",
+      "ref": "Redis",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    },
+    {
+      "kind": "integration",
+      "ref": "resend",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    },
+    {
+      "kind": "integration",
+      "ref": "ses",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    },
+    {
+      "kind": "integration",
+      "ref": "slack",
+      "status": "built",
+      "origin": null,
+      "evidence": "config/services.php",
+      "note": null
+    }
+  ],
+  "uses": [],
+  "rules": [],
+  "lifecycles": [],
+  "events": [],
+  "notifications": [],
+  "roles": [],
+  "createdAt": "2026-12-14T17:31:07Z",
+  "updatedAt": "2026-12-14T17:31:51Z"
+}

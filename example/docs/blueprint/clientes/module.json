@@ -1,0 +1,124 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "clientes",
+  "name": "Clientes",
+  "kind": "product",
+  "summary": "O cadastro dos pacientes da clínica, com contato, histórico e situação. É daqui que a recepção busca quem vai ser atendido.",
+  "purpose": "Ter um só lugar com os dados de cada paciente.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "users",
+  "dependsOn": [
+    {
+      "module": "equipes",
+      "reason": "Cada cliente pertence a uma clínica"
+    }
+  ],
+  "members": [
+    {
+      "kind": "table",
+      "ref": "customers",
+      "status": "built",
+      "origin": "0007-cadastro-clientes",
+      "evidence": "database/migrations/2026_12_06_132110_create_customers_table.php",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/customers",
+      "status": "built",
+      "origin": "0007-cadastro-clientes",
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/customers/create",
+      "status": "built",
+      "origin": "0007-cadastro-clientes",
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/customers/:id",
+      "status": "built",
+      "origin": "0007-cadastro-clientes",
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "screen",
+      "ref": "/customers/:id/edit",
+      "status": "built",
+      "origin": "0007-cadastro-clientes",
+      "evidence": "mockup/routes.json",
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0007-cadastro-clientes",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0009-exportacao-clientes-csv",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "bug",
+      "ref": "BUG-0004-horario-de-verao-antigo-na-exportacao-csv",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "bug",
+      "ref": "BUG-0005-filtro-de-situacao-limpa-a-busca-por-telefone-na",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "uses": [
+    {
+      "kind": "table",
+      "ref": "teams",
+      "module": "equipes",
+      "reason": "Cada cliente pertence a uma clínica"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r01",
+      "text": "Telefone com DDD é obrigatório; é por ele que o lembrete sai.",
+      "status": "planned",
+      "origin": "0007-cadastro-clientes",
+      "evidence": null,
+      "note": null
+    },
+    {
+      "id": "r02",
+      "text": "Cliente só aparece para a clínica que o cadastrou.",
+      "status": "planned",
+      "origin": "0007-cadastro-clientes",
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "lifecycles": [],
+  "events": [],
+  "notifications": [],
+  "roles": [],
+  "createdAt": "2026-12-14T17:31:06Z",
+  "updatedAt": "2026-12-14T17:32:02Z"
+}

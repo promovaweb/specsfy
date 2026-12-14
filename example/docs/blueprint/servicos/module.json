@@ -1,0 +1,60 @@
+{
+  "schema": "specsfy.blueprint-module/1",
+  "id": "servicos",
+  "name": "Serviços",
+  "kind": "product",
+  "summary": "O que a clínica oferece: cada serviço com duração e preço. A agenda usa a duração para montar os horários.",
+  "purpose": "Padronizar o catálogo de atendimentos e os tempos da agenda.",
+  "boundaries": [],
+  "owner": null,
+  "milestones": [],
+  "icon": "stethoscope",
+  "dependsOn": [
+    {
+      "module": "equipes",
+      "reason": "Cada clínica tem o seu catálogo"
+    }
+  ],
+  "members": [
+    {
+      "kind": "table",
+      "ref": "services",
+      "status": "planned",
+      "origin": "0006-produtos",
+      "evidence": null,
+      "note": null
+    },
+    {
+      "kind": "spec",
+      "ref": "0006-produtos",
+      "status": "planned",
+      "origin": null,
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "uses": [
+    {
+      "kind": "table",
+      "ref": "teams",
+      "module": "equipes",
+      "reason": "Cada clínica tem o seu catálogo"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r01",
+      "text": "Todo serviço tem duração em minutos, múltipla de 15.",
+      "status": "planned",
+      "origin": "0006-produtos",
+      "evidence": null,
+      "note": null
+    }
+  ],
+  "lifecycles": [],
+  "events": [],
+  "notifications": [],
+  "roles": [],
+  "createdAt": "2026-12-14T17:31:06Z",
+  "updatedAt": "2026-12-14T17:32:02Z"
+}

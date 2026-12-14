@@ -1,0 +1,14 @@
+{
+  "schema": "specsfy.blueprint/1",
+  "modules": [
+    "agendamentos",
+    "clientes",
+    "servicos",
+    "equipes",
+    "diretorio",
+    "painel",
+    "contas",
+    "plataforma"
+  ],
+  "updatedAt": "2026-12-14T17:31:07Z"
+}
