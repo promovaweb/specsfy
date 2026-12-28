@@ -3,5 +3,5 @@ command = "php"
 args = ["artisan", "boost:mcp"]
 
 [mcp_servers.specsfy]
-command = "specsfy-dev"
+command = "specsfy"
 args = ["mcp"]
