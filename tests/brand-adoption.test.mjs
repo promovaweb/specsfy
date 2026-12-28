@@ -9,7 +9,7 @@ const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(te
 const removed=['mark.svg','favicon.svg','logo/logo.md'];
 test('READMEs rastreados adotam logo canônico com fallback PNG',()=>{
  const files=execFileSync('git',['ls-files','-z'],{cwd:ROOT,encoding:'utf8'}).split('\0').filter(path=>(path.endsWith('/README.md')||path==='README.md'));assert.ok(files.length);
- for(const path of files){const text=read(path);if (path === "README.md") { includes(text, ['srcset="https://raw.githubusercontent.com/promovaweb/specsfy/main/brand/logo/icon.svg"', 'src="https://raw.githubusercontent.com/promovaweb/specsfy/main/brand/logo/icon.png"', 'alt="Specsfy"']); continue; }
+ for(const path of files){const text=read(path);if (path === "README.md") { includes(text, ['srcset="brand/logo/icon.svg"', 'src="brand/logo/icon.png"', 'alt="Specsfy"']); continue; }
  const logo=relative(dirname(join(ROOT,path)),join(ROOT,'brand/logo')).replaceAll('\\','/');includes(text,[`<source srcset="${logo}/icon.svg" type="image/svg+xml">`,`<img src="${logo}/icon.png" alt="Logo do Specsfy" width="128">`]);for(const asset of removed)assert.ok(!text.includes(asset),path+': '+asset);
  }
 });

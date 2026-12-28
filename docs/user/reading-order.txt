@@ -28,6 +28,14 @@ docs/user/cli-reference.md
 docs/user/v2-journey.md
 docs/user/migration-v2.md
 docs/user/panel.md
+docs/user/areas.md
+docs/user/mvp.md
+docs/user/brand.md
+docs/user/theme.md
+docs/user/code.md
+docs/user/tasks.md
+docs/user/collaboration.md
+docs/user/languages.md
 docs/user/herdr.md
 docs/user/timesheet.md
 docs/user/scheduling.md
@@ -39,6 +47,7 @@ docs/user/project-context.md
 docs/user/database.md
 docs/user/design-system.md
 docs/user/system-documentation.md
+docs/user/pdf.md
 docs/user/update-spec.md
 docs/user/specialists.md
 docs/user/specialists/server.md
@@ -50,6 +59,7 @@ docs/user/specialists/postgres.md
 docs/user/specialists/tailwind-css.md
 docs/user/specialists/redis.md
 docs/user/specialists/docker.md
+docs/user/specialists/ansible.md
 docs/user/specialists/delivery.md
 docs/user/specialists/react.md
 docs/user/specialists/ui-components.md

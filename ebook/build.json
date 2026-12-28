@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-09T14:48:51Z",
-  "source_sha256": "b3b08260651d72a049931ea5ede5ea3c5e09ec4e07b0f5db32cd88ccd2f729aa",
+  "generated_at": "2026-12-28T14:35:46Z",
+  "source_sha256": "823411a49ee1ab33bacbfbc44b6c71bce4f85640838e2aacc9f81a752eeacff0",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -25,6 +25,7 @@
     "docs/user/README.md",
     "docs/user/advanced-usage.md",
     "docs/user/agents.md",
+    "docs/user/areas.md",
     "docs/user/assets/cli/cli-backlogs.png",
     "docs/user/assets/cli/cli-dash.png",
     "docs/user/assets/cli/cli-skills.png",
@@ -58,9 +59,12 @@
     "docs/user/assets/showcase/night-tests.png",
     "docs/user/assets/showcase/night-time.png",
     "docs/user/backlog.md",
+    "docs/user/brand.md",
     "docs/user/bugs.md",
     "docs/user/cli-reference.md",
     "docs/user/cli.md",
+    "docs/user/code.md",
+    "docs/user/collaboration.md",
     "docs/user/comments.md",
     "docs/user/credits.md",
     "docs/user/database.md",
@@ -73,13 +77,16 @@
     "docs/user/herdr.md",
     "docs/user/inbox.md",
     "docs/user/installation.md",
+    "docs/user/languages.md",
     "docs/user/laravel.md",
     "docs/user/method-reference.md",
     "docs/user/method.md",
     "docs/user/migration-v2.md",
     "docs/user/milestones.md",
+    "docs/user/mvp.md",
     "docs/user/nextjs.md",
     "docs/user/panel.md",
+    "docs/user/pdf.md",
     "docs/user/project-context.md",
     "docs/user/reading-order.txt",
     "docs/user/reference.md",
@@ -101,6 +108,7 @@
     "docs/user/skills/specsfy-mockup-review.md",
     "docs/user/skills/specsfy-update-spec.md",
     "docs/user/specialists.md",
+    "docs/user/specialists/ansible.md",
     "docs/user/specialists/application-security.md",
     "docs/user/specialists/architecture.md",
     "docs/user/specialists/cloudflare.md",
@@ -134,6 +142,8 @@
     "docs/user/specialists/typescript.md",
     "docs/user/specialists/ui-components.md",
     "docs/user/system-documentation.md",
+    "docs/user/tasks.md",
+    "docs/user/theme.md",
     "docs/user/timesheet.md",
     "docs/user/update-spec.md",
     "docs/user/use-cases.md",
@@ -174,11 +184,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "e225e1cf2e6881e9e0d4919fe7edd0a07d4a52b167fd145d7ea17a7f89a1fc61"
+      "sha256": "1ec75631ceee0b7b9ee21dd53e3ad272784ae6eaae579eaf8f46a0ed0fb3a580"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "72a27ce536ffaa0e49eeb2e9d8f422566fd123ab4907c1626f6824f7c89f690f"
+      "sha256": "ce74fe34baf1d559f4b1c0c7b11df03899096c4248ac68ac6905a44594f9b406"
     }
   }
 }

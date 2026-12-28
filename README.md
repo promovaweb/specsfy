@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://promovaweb.com/specsfy/">
     <picture>
-      <source type="image/svg+xml" srcset="https://raw.githubusercontent.com/promovaweb/specsfy/main/brand/logo/icon.svg">
-      <img alt="Specsfy" src="https://raw.githubusercontent.com/promovaweb/specsfy/main/brand/logo/icon.png" width="112" height="112">
+      <source type="image/svg+xml" srcset="brand/logo/icon.svg">
+      <img alt="Specsfy" src="brand/logo/icon.png" width="112" height="112">
     </picture>
   </a>
 </p>
