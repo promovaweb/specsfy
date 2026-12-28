@@ -16,6 +16,8 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Adicionado
 
+- Logo do Specsfy na versão vertical e só com o nome, em SVG e PNG, e a arte
+  `brand/logos.png` com todas as variações no README da marca.
 - `specsfy-design-review/scripts/capture.mjs`: captura a tela com o Playwright
   do projeto em vários tamanhos e temas e grava um `manifest.json` com
   transbordo horizontal, erros do console e imagens que não carregaram.

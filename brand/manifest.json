@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T11:06:40.773Z",
+  "generatedAt": "2026-12-28T18:32:02.597Z",
   "assets": [
     {
       "path": "logo/icon-dark.png",
@@ -121,6 +121,102 @@
       "format": "svg",
       "role": "logo-mono-light",
       "sha256": "9621e505953f2b33eb48020e4dba7f4f9560c0cb859b6868da04fbc720c7c505"
+    },
+    {
+      "path": "logo/logo-vertical-dark.png",
+      "format": "png",
+      "role": "logo-vertical-dark",
+      "sha256": "c384c7dc9adbb9c76ad77dd1699d95087877afada2b31d954b7c594c3d8a83f5"
+    },
+    {
+      "path": "logo/logo-vertical-dark.svg",
+      "format": "svg",
+      "role": "logo-vertical-dark",
+      "sha256": "7de44ca5d9b2d6ebb8c277a585175a6df4d71846ec683b14214bd194ae6ad141"
+    },
+    {
+      "path": "logo/logo-vertical-light.png",
+      "format": "png",
+      "role": "logo-vertical-light",
+      "sha256": "4f2507f5a4ce63d46076c3709949fff3ebd169da7669ff1f3f876391e4e37de4"
+    },
+    {
+      "path": "logo/logo-vertical-light.svg",
+      "format": "svg",
+      "role": "logo-vertical-light",
+      "sha256": "10176c9dbffec9261f726c70b321e27aa0bad91acd356f38f8fc75cc2f97ddef"
+    },
+    {
+      "path": "logo/logo-vertical-mono-dark.png",
+      "format": "png",
+      "role": "logo-vertical-mono-dark",
+      "sha256": "f04191c5a0f18c67f52b50b79cd300541c4b70e996bd67e3bb21b96e9edb26dd"
+    },
+    {
+      "path": "logo/logo-vertical-mono-dark.svg",
+      "format": "svg",
+      "role": "logo-vertical-mono-dark",
+      "sha256": "fcf65f5f986605ee6921eac41f9bff4b573d284b81f9d63fbe71f069c7f371ad"
+    },
+    {
+      "path": "logo/logo-vertical-mono-light.png",
+      "format": "png",
+      "role": "logo-vertical-mono-light",
+      "sha256": "340ded45c57bb02bb2a1dc3f02c3cb890f599e4e5e7964c38f78b4d29884faac"
+    },
+    {
+      "path": "logo/logo-vertical-mono-light.svg",
+      "format": "svg",
+      "role": "logo-vertical-mono-light",
+      "sha256": "012d9482f48de9f840507fa117219dc00cb863ba32dbb54c58380c43654c308b"
+    },
+    {
+      "path": "logo/wordmark-dark.png",
+      "format": "png",
+      "role": "wordmark-dark",
+      "sha256": "034bd7c42161c2faed8f6b5efa28b4a9ec26dcc5cd5b492f352cc0bcc7cb59aa"
+    },
+    {
+      "path": "logo/wordmark-dark.svg",
+      "format": "svg",
+      "role": "wordmark-dark",
+      "sha256": "a91c575a6c45bc56f4a599c0b1d2ce72d1f4b4eff8732b976938c5e22d860b7a"
+    },
+    {
+      "path": "logo/wordmark-light.png",
+      "format": "png",
+      "role": "wordmark-light",
+      "sha256": "e123815b933eeff35728ad4cc2221326d79afe080ebb23e9b48964c81e998cd3"
+    },
+    {
+      "path": "logo/wordmark-light.svg",
+      "format": "svg",
+      "role": "wordmark-light",
+      "sha256": "63759b44697d961271e9fdbac661a6b66b5d0d611d8f5649f43f7ae4f6409ee6"
+    },
+    {
+      "path": "logo/wordmark-mono-dark.png",
+      "format": "png",
+      "role": "wordmark-mono-dark",
+      "sha256": "053533febb4b287ed2de61f8ef055882fba2c2ef6be4464acfcd1333c987e0b9"
+    },
+    {
+      "path": "logo/wordmark-mono-dark.svg",
+      "format": "svg",
+      "role": "wordmark-mono-dark",
+      "sha256": "72363235c8bcb4d452942f3cae7df9570794a806ab502e37971fc87e56b06f05"
+    },
+    {
+      "path": "logo/wordmark-mono-light.png",
+      "format": "png",
+      "role": "wordmark-mono-light",
+      "sha256": "034bd7c42161c2faed8f6b5efa28b4a9ec26dcc5cd5b492f352cc0bcc7cb59aa"
+    },
+    {
+      "path": "logo/wordmark-mono-light.svg",
+      "format": "svg",
+      "role": "wordmark-mono-light",
+      "sha256": "d1bde11ffe9a0d596d0b13807a8fe944d6ee93be9b8759a22315d0eaa9bb73d5"
     }
   ]
 }

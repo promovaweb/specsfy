@@ -22,7 +22,7 @@ test('marca mantém vetor acessível e PNG de 512x512',()=>{
  for(const ext of ['svg','png'])assert.ok(!existsSync(join(ROOT,'brand/icons/icon.'+ext)));
 });
 test('nome do logo está em curvas e não depende de fonte instalada',()=>{
- for(const name of ['logo-light','logo-dark','logo-mono-light','logo-mono-dark']){const svg=read(`brand/logo/${name}.svg`);assert.ok(!/<text|font-family/.test(svg),name);assert.match(svg,/id="layer-wordmark"/,name);}
+ for(const name of ['logo-light','logo-dark','logo-mono-light','logo-mono-dark','logo-vertical-light','logo-vertical-dark','logo-vertical-mono-light','logo-vertical-mono-dark','wordmark-light','wordmark-dark','wordmark-mono-light','wordmark-mono-dark']){const svg=read(`brand/logo/${name}.svg`);assert.ok(!/<text|font-family/.test(svg),name);assert.match(svg,/id="layer-wordmark"/,name);}
 });
 test('manual e fontes de marca descrevem identidade canônica',()=>{
  includes(read('brand/logo/LOGO.md'),['# Sistema de logo do Specsfy','## Variantes','## Proteção e tamanho','## Restrições','512','Encaixe','duas peças iguais','`icon.svg`','`icon.png`','16 px','12,5%','#10261B','#B6F23C','#57A60A']);

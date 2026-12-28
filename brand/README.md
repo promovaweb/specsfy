@@ -20,6 +20,8 @@ Este diretório é a fonte normativa da identidade visual do Specsfy.
 O símbolo **Encaixe** é um S formado por duas peças iguais: a especificação e o
 código provado. As cores do logo são Floresta (`#10261B`) e Lima (`#B6F23C`).
 
+![Variações do logo do Specsfy: horizontal, vertical, símbolo, ícone e nome, em cores e em uma cor, sobre fundos claros e escuros](logos.png)
+
 ## Arquivos oficiais
 
 | Arquivo | Uso |
@@ -29,7 +31,10 @@ código provado. As cores do logo são Floresta (`#10261B`) e Lima (`#B6F23C`).
 | `logo/icon-dark.svg` | ícone transparente sobre fundo escuro |
 | `logo/logo-light.svg` | assinatura horizontal sobre fundo claro |
 | `logo/logo-dark.svg` | assinatura horizontal sobre fundo escuro |
-| `logo/icon-mono-*.svg` e `logo/logo-mono-*.svg` | versões em uma cor |
+| `logo/logo-vertical-light.svg` e `logo/logo-vertical-dark.svg` | símbolo acima do nome, para espaços quadrados |
+| `logo/wordmark-light.svg` e `logo/wordmark-dark.svg` | só o nome, quando o símbolo já aparece por perto |
+| `logo/*-mono-*.svg` | versões em uma cor |
+| `logos.png` | arte com todas as variações |
 | `logo/icon.png` | fallback raster de 512 × 512 px |
 
 Preserve 12,5% de área livre ao redor do ativo. O tamanho mínimo é 16 px para
