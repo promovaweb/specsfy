@@ -19,7 +19,7 @@ entrega exatamente as props que os dados falsos entregavam.
    props compartilhadas e ações com método, redirecionamento e campos
    validados. Ele vem da função de dados de `mockup/data/` e dos tipos da
    página em `resources/js/pages/`, e é o formato que o controller entrega.
-3. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents resolve`
+3. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents roles resolve`
    (as tarefas de servidor resolvem para o papel `code`) e
    `tasks status <spec> TNNN in_progress`.
 

@@ -85,5 +85,5 @@ pela skill `specsfy-update-spec` antes de virar tarefa.
 Abra a entrada de tempo da etapa com
 `specsfy time start <spec> --stage tasks` e feche com
 `specsfy time stop <spec> --stage tasks`. As tarefas de interface resolvem
-para o papel `interface` em `specsfy agents resolve`; as de servidor, para
+para o papel `interface` em `specsfy agents roles resolve`; as de servidor, para
 `code`.

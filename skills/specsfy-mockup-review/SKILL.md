@@ -1,6 +1,6 @@
 ---
 name: specsfy-mockup-review
-description: "Processes human feedback on Act II mockups and specifications in three modes. Mode `triage` reads open mockup bar suggestions and spec comments, groups them by screen and spec, answers questions, and converts requested changes into review tasks `R`. Mode `apply` executes `R` tasks on specs and Inertia React + Tailwind 4 mockup screens with status/time tracked and closes each item with a resolution. Mode `approve` verifies zero open suggestions, valid theme/visual review, and approved Storybook components, then records milestone mockup approval (`specsfy mockup approve --milestone`) to unlock milestone phase `construction`. Do not use to invent screens outside a spec, write server code during `mockup`, or approve without human sign-off."
+description: "Processes human feedback on Act II mockups and specifications in three modes. Mode `triage` reads open mockup bar suggestions and spec comments, groups them by screen and spec, answers questions, and converts requested changes into review tasks `R`. Mode `apply` executes `R` tasks on specs and Inertia React + Tailwind 4 mockup screens with status/time tracked and closes each item with a resolution. Mode `approve` verifies zero open suggestions, valid theme/visual review, and approved Storybook components, then records milestone mockup approval (`specsfy mockup approve --spec <specs of the milestone>`) to unlock milestone phase `construction`. Do not use to invent screens outside a spec, write server code during `mockup`, or approve without human sign-off."
 ---
 
 # Mockup & Spec Review (Act II Gate)
@@ -33,22 +33,22 @@ When the mode is not explicit, run `specsfy feedback list --status open` and `sp
 | Action | CLI Command | MCP Tool |
 | --- | --- | --- |
 | List suggestions | `specsfy feedback list [<spec>] [--status <state>] [--route <route>]` | `feedback_list` |
-| Show one suggestion | `specsfy feedback show <id>` | `feedback_show` |
+| Show one suggestion | `specsfy feedback show <id>` | `feedback_list` |
 | Record a markup item | `specsfy feedback add --route <route> --text <text> [--verdict approved\|rejected\|review] [--kind <kind>] [--viewport <vp>] [--variant <var>]` | `feedback_add` |
 | Update suggestion state | `specsfy feedback set <id> --status <state> --resolution <text>` | `feedback_set` |
 | List spec comments | `specsfy comments list [<spec>] [--status <state>]` | `comments_list` |
 | Reply to a comment | `specsfy comments reply <id> --text <text>` | `comments_reply` |
 | Update comment state | `specsfy comments set <id> --status <state> --resolution <text>` | `comments_set` |
 | Update `R` task status | `specsfy tasks status <spec> <R> <status> [--flag <text>] [--dismiss <reason>]` | `tasks_status` |
-| Resolve `R` task owner | `specsfy agents resolve <spec> <R>` | `agents_resolve` |
+| Resolve `R` task owner | `specsfy agents roles resolve <spec> <R>` | `agents_resolve` |
 | Inspect mockup routes | `specsfy mockup routes [<spec>]`, `specsfy mockup check` | `mockup_routes`, `mockup_check` |
 | Run visual/theme gates | `specsfy gate mockup <spec>`, `specsfy gate storybook <spec>`, `specsfy theme check` | `gate_mockup`, `gate_storybook`, `theme_check` |
 | Manage Storybook | `specsfy storybook scan`, `specsfy storybook approve <component>` | `storybook_scan`, `storybook_approve` |
-| Approve milestone mockup | `specsfy mockup approve --milestone --by <name> [--note <text>]` | `mockup_approve` |
-| Advance milestone phase | `specsfy project phase construction` | `project_phase` |
+| Approve milestone mockup | `specsfy mockup approve --spec <specs of the milestone> --by <name> [--note <text>]` | `mockup_approve` |
+| Advance milestone phase | `specsfy project phase backend`, only when `mockup approve` did not move it | `project_phase` |
 | Notify team in chat | `specsfy chat send <channel> --text "<update>"` | `chat_send` |
 
-States for suggestions and comments: `open`, `planned`, `applied`, `dismissed` (`detached` when the anchored excerpt disappeared). Accepted viewports: `full-hd`, `notebook`, `tablet`, `foldable-open`, `foldable-closed`, `phone`. Calling `feedback_set <id> --status planned` creates the `R` task in `open` state; `apply` opens it with `tasks_status <spec> <R> in_progress`.
+States for suggestions and comments: `open`, `planned`, `applied`, `dismissed` (`detached` when the anchored excerpt disappeared). Accepted viewports: `full-hd`, `notebook`, `tablet`, `foldable-open`, `foldable-closed`, `phone`. Calling `feedback_set <id> --status planned` creates the `R` task in `open` state without starting it; `apply` opens it with `tasks_status <spec> <R> in_progress`.
 
 ## Markup Verdicts
 
@@ -62,12 +62,12 @@ Items without `verdict` default to `review`. When an active `specsfy-06-implemen
 
 ## Milestone Approval (`approve` mode)
 
-Before running `specsfy mockup approve --milestone --by <name>`:
+Before running `specsfy mockup approve --spec <specs of the milestone> --by <name>`:
 1. Confirm zero `open` or `planned` suggestions and comments across all specs in the active milestone.
 2. Confirm `specsfy mockup check`, `specsfy theme check`, `specsfy gate mockup <spec>`, and `specsfy gate storybook <spec>` pass for every UI spec in the milestone.
 3. Confirm visual review via `specsfy-design-review` (using the project's theme and free React + Tailwind 4 components: shadcn/ui, ReUI, Kokonut UI, etc.).
 4. Present the checklist to the user and obtain explicit human confirmation (via `questions_ask` or direct reply). Never approve on the user's behalf.
-5. Record approval with `specsfy mockup approve --milestone --by <name>` and advance the milestone phase via `specsfy project phase construction`, which freezes the Act I/II contract and unlocks Act III/IV server construction.
+5. Record approval with `specsfy mockup approve --spec <specs of the milestone> --by <name>` . The milestone phase `construction` is the project phase `backend`: `mockup approve` moves the project to it when its conditions pass. Confirm it with `specsfy project show`. The approval freezes the Act I/II contract and unlocks Act III/IV server construction.
 
 ## Boundaries
 

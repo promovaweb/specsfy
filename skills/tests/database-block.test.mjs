@@ -134,13 +134,13 @@ test('template, exemplo e skills ensinam o bloco nos quatro agentes', () => {
   for (const term of ['#### Banco de dados', '| Tabela | Campo | Tipo | Nulo | Padrão | Chave | Ação |', '| Tabela | Índice | Colunas | Tipo | Ação |', 'Não aplicável', '`tabela.id`', '`antigo → novo`', '`pk`, `uq`, `ix`, `fk:tabela.coluna`', '`primary`, `unique` e\n  `index` são equivalentes']) assert.ok(template.includes(term), term);
   const guide = read('docs/user/database.md');
   for (const term of ['`pk`', '`uq`', '`ix`', '`primary`, `unique` e `index`', 'duration_minutes → length_minutes', 'visits_starts_index → visits_starts_at_index']) assert.ok(guide.includes(term), `guia: ${term}`);
-  for (const name of ['specsfy-03-specify', 'specsfy-update-spec']) assert.ok(read(`skills/${name}/SKILL.md`).includes('`antigo → novo`'), `${name}: antigo → novo`);
+  for (const [name, term] of [['specsfy-03-specify', '`Rename` using `old → new`'], ['specsfy-update-spec', '`antigo → novo`']]) assert.ok(read(`skills/${name}/SKILL.md`).includes(term), `${name}: ${term}`);
   const example = read('skills/examples/Spec.md');
   assert.ok(example.includes('| progress_readings | id | id | não | — | pk | Criar |'));
   assert.ok(example.includes('`progress_readings.id`'));
   const skill = name => read(`skills/${name}/SKILL.md`);
-  for (const term of ['specsfy database show', '`database_show`', '`database_sync`', 'linguagem cotidiana']) assert.ok(skill('specsfy-03-specify').includes(term), `03: ${term}`);
-  assert.ok(skill('specsfy-04-validate').includes('Banco de dados'));
+  for (const term of ['specsfy database show', '`database_show`', '`database_sync`', 'in plain domain language (never jargon like column/index)']) assert.ok(skill('specsfy-03-specify').includes(term), `03: ${term}`);
+  assert.ok(skill('specsfy-04-validate').includes('database contract coherence against `.specsfy/database.json`'));
   assert.ok(skill('specsfy-05-tasks').includes('#### Banco de dados'));
   for (const term of ['SPEC-NNNN', 'specsfy database sync', 'specsfy database check', '`database_check`']) assert.ok(skill('specsfy-06-implement').includes(term), `06: ${term}`);
   assert.ok(skill('specsfy-update-spec').includes('#### Banco de dados'));

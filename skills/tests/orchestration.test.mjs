@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT,read} from '../../tests/helpers.mjs';
+import {assertOrchestration,IMPLEMENT} from '../../tests/skill-contracts.mjs';
 const base=['specsfy-01-inbox','specsfy-02-backlog','specsfy-03-specify','specsfy-04-validate','specsfy-05-tasks','specsfy-06-implement','specsfy-update-spec'];
 const normalize=text=>text.split(/\s+/).join(' ');
 const source=path=>read('skills/'+path);
@@ -16,10 +17,10 @@ test('framework define handoffs bidirecionais automáticos',()=>{
 test('skills base aceitam carregamento por handoff',()=>{
  for(const name of base.slice(1)){
   const text=skill(name),metadata=source(name+'/agents/openai.yaml');
-  includes(text.split('---')[1],['transição automática']);
-  includes(text,['## Orquestrar a conversa','Transição automática:','Pendência detectada:']);
-  includes(normalize(text),['Retomada automática:','carregue imediatamente a skill de destino','sem pedir confirmação','mesma conversa']);
-  includes(metadata,['transições','automáticas']);
+  // Nas skills em inglês o handoff fica na descrição; o prompt do metadado só chama a skill.
+  assert.match(text.split('---')[1],/transição automática|on automatic handoff/,name);
+  assertOrchestration(name);
+  includes(metadata,['$'+name]);
  }
 });
 test('handoff automático mantém autorização de ações sensíveis',()=>{
@@ -36,12 +37,12 @@ test('especialista ausente exige autorização e instalação por npx',()=>{
 test('ausência de RED reabre plano antes de TDD automático',()=>{
  includes(normalize(source('Spec.md')),['Plan Gate já estiver `Passed`']);
  includes(normalize(source('specsfy-06-implement/references/implement.md')),['retorne automaticamente para a skill `specsfy-05-tasks`']);
- includes(normalize(skill('specsfy-05-tasks')),['`Defined`, `Planned` ou `Implementing`','reabra o Ato II','chame automaticamente a skill `specsfy-06-implement` no modo `tests`']);
+ includes(normalize(skill('specsfy-05-tasks')),['`Status: Defined`, or `Planned`/`Implementing` only when automatically replanning','Reopen Act III before editing an already-planned spec','Transition automatically to `specsfy-06-implement` in `tests` mode']);
 });
 test('cadeia principal e retornos críticos nomeiam seus destinos',()=>{
  const routes={'specsfy-01-inbox':'specsfy-02-backlog','specsfy-02-backlog':'specsfy-03-specify','specsfy-03-specify':'specsfy-04-validate','specsfy-04-validate':'specsfy-05-tasks','specsfy-05-tasks':'specsfy-06-implement','specsfy-06-implement':'specsfy-05-tasks','specsfy-update-spec':'specsfy-04-validate'};
  for(const [name,destination] of Object.entries(routes))includes(skill(name),['`'+destination+'`']);
- for(const name of ['specsfy-06-implement'])includes(normalize(skill(name)),['carregue automaticamente a skill `specsfy-update-spec`']);
+ includes(normalize(skill('specsfy-06-implement')),IMPLEMENT.updateSpec);
  for(const name of ['specsfy-02-backlog','specsfy-04-validate','specsfy-05-tasks'])includes(skill(name),['specsfy-update-spec']);
 });
 test('update-spec é a entrada de mudanças tardias',()=>{

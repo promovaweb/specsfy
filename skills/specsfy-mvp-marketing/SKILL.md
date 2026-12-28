@@ -9,8 +9,15 @@ Build a focused, realistic go-to-market and validation plan for the first
 customers — matching channels, conversion assets, assisted sales, and success
 metrics to the team's real capacity.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions, channel plans, and metrics in the project
   language.

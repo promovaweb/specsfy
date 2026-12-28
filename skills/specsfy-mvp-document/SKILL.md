@@ -9,8 +9,15 @@ Consolidate `.specsfy/mvp.json` into a clean, self-contained `MVP.md` at the
 project root with all 37 canonical sections and stable HTML markers
 `<!-- specsfy:mvp:<id> -->`.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Render all headings, labels, status words (`Confirmed`/`Confirmado`,
   `Recommended`/`Recomendado`, `Hypothesis`/`Hipótese`, `Pending`/`Pendente`),

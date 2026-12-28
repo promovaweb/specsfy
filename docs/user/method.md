@@ -54,6 +54,8 @@ Cada spec inclui `Effort`, uma estimativa de 1 a 10 da capacidade de raciocínio
 
 Quando uma lacuna puder mudar a próxima etapa, o agente faz perguntas estruturadas gravadas em `.specsfy/questions/` pelo protocolo de perguntas (disponível no painel e no terminal, igual nos quatro agentes de código). A Inbox continua sem perguntas.
 
+No refinamento, o agente faz uma pergunta numerada por rodada e no máximo oito perguntas por área. Cada resposta atualiza a análise, e o ciclo para antes quando não resta lacuna. Você pode escolher `Avançar` desde a primeira rodada: o agente confirma se a área deve ser encerrada, se você prefere responder depois ou se quer continuar agora. Uma área encerrada só volta quando você pedir; uma área adiada mantém o Definition Gate pendente.
+
 A [Referência do método](./method-reference.md) detalha a escala de Effort, os estados, os quatro gates, o contrato estruturado e a rastreabilidade.
 
 ## Da ideia até a spec
@@ -80,6 +82,8 @@ Os atos dividem cada spec em quatro etapas verificáveis. Cada ato termina com u
 
 **O que entra:** contexto, atores, escopo, histórias, requisitos, cenários BDD e os blocos estruturados do contrato em `spec.json` (regras `BR-NNN`, modelo de dados lógico tipado, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente e viewspec).
 
+**Sua participação:** você responde só às dúvidas que mudam a entrega. O agente reaproveita o que já foi informado.
+
 **Gate:** o Ato I termina quando a validação confirma que não há contradições nem lacunas abertas e registra:
 
 ```text
@@ -94,6 +98,8 @@ Definition Gate: Passed
 
 **O que entra:** telas montadas com dados falsos gerados a partir do modelo de dados da spec, regras de negócio simuladas, seletor de papel para testar permissões, componentes do registro visual (React + Tailwind 4), aplicação do [Tema](./theme.md) e tarefas `[DESIGN]`.
 
+**Sua participação:** você navega pelas telas, comenta e aprova o mockup.
+
 **Gate:** o Ato II termina quando as telas, os estados e as sugestões de revisão estão aprovados:
 
 ```text
@@ -105,6 +111,8 @@ Mockup Gate: Passed
 **Objetivo:** definir como o servidor e a aplicação serão construídos e provar que os testes detectam a ausência do comportamento.
 
 **O que entra:** migrations e plano do servidor derivados do contrato em `spec.json`, lista de tarefas com dependências, testes TDD derivados dos cenários BDD e a comprovação do **RED** (o teste falha exatamente porque o comportamento ainda não existe).
+
+**Sua participação:** você confirma as escolhas de produto ou de estratégia que alteram o resultado. O que o repositório comprova o agente resolve sozinho.
 
 **Gate:** o Ato III termina quando o plano, as tarefas e o RED válido permitem registrar:
 
@@ -119,6 +127,8 @@ Erro de sintaxe, dependência ausente ou ambiente quebrado não valem como RED.
 **Objetivo:** implementar cada tarefa e reunir evidências atuais de que o resultado atende ao contrato.
 
 **O que entra:** cada tarefa de código segue o ciclo `RED -> GREEN -> REFACTOR`, com execução das suítes de teste em uma aba do [Herdr](./herdr.md), conferência de aceite, regressão completa, rastreabilidade entre requisitos e testes e atualização da documentação.
+
+**Sua participação:** você acompanha mudanças de escopo e confere o resultado, sem conduzir os ciclos de teste.
 
 **Gate:** o Ato IV termina com:
 
@@ -146,7 +156,7 @@ Definição -> Mockup -> Construção -> Lançamento
 
 Regras importantes das milestones:
 
-- **Aprovação conjunta do mockup:** `specsfy mockup approve --milestone` aprova o mockup da milestone inteira e fixa o contrato antes de iniciar a fase de Construção.
+- **Aprovação conjunta do mockup:** `specsfy mockup approve --spec <specs da milestone>` aprova o mockup da milestone inteira e fixa o contrato antes de iniciar a fase de Construção.
 - **Spec tardia:** se uma demanda nova surgir depois de a milestone já estar em andamento, ela entra na próxima milestone.
 - **Hotfix:** correções urgentes em produção rodam como uma spec própria fora da milestone ativa e geram um lançamento patch.
 - **Mudança após aprovação:** se algo mudar no Ato I depois da aprovação, o Specsfy reabre apenas a spec afetada, sem invalidar o restante da milestone.

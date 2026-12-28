@@ -5,8 +5,7 @@ spec sozinho: especificar, validar, planejar tarefas, implementar ou tirar
 dúvidas. Na hora marcada, o binário abre o agente pela mesma via do
 [painel](panel.md), sem você precisar estar na frente do computador.
 
-A referência completa fica no
-[`docs/schedule.md` do binário](https://github.com/promovaweb/specsfy-cli/blob/main/docs/schedule.md).
+A referência completa sai do próprio programa, com `specsfy schedule --help`.
 Esta página resume o que muda na sua rotina.
 
 ## A data aparece na spec

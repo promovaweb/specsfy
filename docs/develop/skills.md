@@ -48,7 +48,7 @@ adicionar mais instruções.
 
 `agents/openai.yaml` fornece o prompt padrão, menciona `$<nome-da-skill>` e
 define o nome exibido; fora dele, cite "a skill `<nome>`". Os identificadores
-técnicos ficam em minúsculas, mas o nome exibido segue estes padrões: `Specsfy - 01 - Nome` para as seis
+técnicos ficam em minúsculas, mas o nome exibido segue estes padrões: `Specsfy - 01 Nome` para as seis
 skills centrais numeradas, `Specsfy - Nome` para as demais skills base e
 `Specsfy - Especialista - Nome` para o catálogo técnico opcional.
 
@@ -191,7 +191,9 @@ uma segunda fonte normativa.
 
 ## Modos de interação
 
-Cada `SKILL.md` declara `perguntas` ou `sem perguntas`. Uma skill no primeiro
+Cada `SKILL.md` declara `perguntas` ou `sem perguntas`; as skills em inglês
+usam `questions` e `no-questions`. A tool `questions_ask` é o caminho principal
+e o contrato numerado é a reserva sem MCP. Uma skill no primeiro
 modo aplica o contrato de `skills/Spec.md` sempre que solicitar escolha,
 confirmação, autorização, runner, arquivo ou próximo passo. A rodada contém
 uma pergunta numerada; ela contém três ou mais opções, `Escrever outra resposta`,
@@ -209,16 +211,14 @@ entrada, atualizam projeções derivadas ou encaminham a lacuna para uma skill
 conversacional.
 
 <!-- markdownlint-disable MD013 -->
-<!-- markdownlint-disable MD013 -->
 | Modo | Skills |
 | --- | --- |
-| perguntas | `specsfy-00-mvp`, `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`, `specsfy-06-implement`, `specsfy-interviewer`, `specsfy-milestones`, `specsfy-setup`, `specsfy-update-spec`, `specsfy-mockup-review`, `specsfy-changelog`, `specsfy-bug-report`, `specsfy-bug-fix` |
-| sem perguntas | `specsfy-01-inbox`, `specsfy-documentator` |
+| perguntas | `specsfy-00-mvp`, `specsfy-02-backlog`, `specsfy-03-specify`, `specsfy-04-validate`, `specsfy-05-tasks`, `specsfy-06-implement`, `specsfy-agent-builder`, `specsfy-brand`, `specsfy-brand-applications`, `specsfy-brand-identity`, `specsfy-brand-logo`, `specsfy-brand-manual`, `specsfy-brand-naming`, `specsfy-brand-strategy`, `specsfy-brand-voice`, `specsfy-bug-fix`, `specsfy-bug-report`, `specsfy-changelog`, `specsfy-collab`, `specsfy-deploy`, `specsfy-design`, `specsfy-design-viewspec`, `specsfy-docs`, `specsfy-git`, `specsfy-interviewer`, `specsfy-milestones`, `specsfy-mockup-review`, `specsfy-mvp-audience`, `specsfy-mvp-market`, `specsfy-mvp-marketing`, `specsfy-mvp-pricing`, `specsfy-mvp-problem`, `specsfy-mvp-product`, `specsfy-mvp-saas`, `specsfy-mvp-technology`, `specsfy-setup`, `specsfy-system`, `specsfy-tasks`, `specsfy-testing`, `specsfy-update-spec` |
+| sem perguntas | `specsfy-01-inbox`, `specsfy-brand-audit`, `specsfy-design-accessibility`, `specsfy-design-components`, `specsfy-design-content`, `specsfy-design-motion`, `specsfy-design-responsive`, `specsfy-design-review`, `specsfy-design-screens`, `specsfy-design-system`, `specsfy-documentator`, `specsfy-mvp-document`, `specsfy-mvp-progress` |
 
 A `specsfy-setup` pergunta nos modos `setup`, `rules` e `data-discovery` e não
 pergunta nos modos `stack` e `database`.
 
-<!-- markdownlint-enable MD013 -->
 <!-- markdownlint-enable MD013 -->
 
 ## Handoff

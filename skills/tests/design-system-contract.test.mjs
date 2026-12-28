@@ -78,10 +78,11 @@ test('validador passa no exemplo instalado e recusa uso inválido', (t) => {
 test('skills, contrato e guia citam o design system e o validador', () => {
   includes(read('skills/specsfy-setup/SKILL.md'), ['check_design_system.mjs', 'Tema do projeto', 'npx skills add promovaweb/designfy']);
   includes(read('skills/specsfy-setup/references/setup.md'), ['## Tema do design system', 'check_design_system.mjs', 'RECONCILE', 'linguagem cotidiana', 'Exceções da entrega', 'designfy doctor', 'npx skills add promovaweb/designfy']);
-  includes(read('skills/specsfy-00-mvp/SKILL.md'), ['DESIGNSYSTEM.MD', 'Tema do projeto', 'designfy-webapps', 'catalog_search']);
-  includes(read('skills/specsfy-03-specify/SKILL.md'), ['Componentes e exemplos do Designfy', 'designfy catalog search', 'catalog_search', 'components_list', 'Designfy ausente']);
-  includes(read('skills/specsfy-05-tasks/SKILL.md'), ['Componentes e\n  exemplos do Designfy', 'designfy-components']);
-  includes(read('skills/specsfy-06-implement/SKILL.md'), ['designfy components show', 'components_show', 'designfy-review']);
+  includes(read('skills/specsfy-00-mvp/SKILL.md'), ['**shadcn/ui**', '**ReUI**', '**Kokonut', 'licença permissiva e origem registrada', 'adaptados ao\n   tema do projeto']);
+  // No 2.0 a família `specsfy-design*` substitui o Designfy externo nas skills do ciclo.
+  includes(read('skills/specsfy-03-specify/SKILL.md'), ['`specsfy-design` / `specsfy-design-viewspec`', '.specsfy/theme.json', 'look for an existing component in these systems and adapt it to the project theme', 'license and origin recorded']);
+  includes(read('skills/specsfy-05-tasks/SKILL.md'), ['`specsfy-design*` skills', 'recording origin & license', 'specsfy theme show']);
+  includes(read('skills/specsfy-06-implement/SKILL.md'), ['Reuse and adapt components from free React + Tailwind systems', '`specsfy theme show`', '`specsfy-design-review`']);
   includes(read('skills/specsfy-update-spec/SKILL.md'), ['Componentes e exemplos do Designfy']);
   includes(read('skills/specsfy-mockup-review/references/aprovacao.md'), ['## Revisão contra o design system', 'check_design_system.mjs', 'designfy-review']);
   includes(read('skills/templates/Spec.md'), ['#### Componentes e exemplos do Designfy', '| Tela | Item do catálogo | Exemplo no Designfy | Por que serve |']);

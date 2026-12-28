@@ -40,7 +40,7 @@ Feature: Documentação oficial do monorepo Specsfy
     Given a fonte da verdade distribuída do Specsfy
     When o contrato documental do monorepo é inspecionado
     Then o guia do CLI incorpora as quatro capturas fornecidas
-    And o guia do CLI aponta para o repositório do binário
+    And o guia do CLI aponta para o instalador público
     And a porta pública apresenta a visão Home do dashboard
 
   Scenario: Separar a documentação por público

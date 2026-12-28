@@ -1,6 +1,7 @@
 /** Preserva steps dos contratos transversais de cobertura, contexto, interface e banco. */
 import assert from 'node:assert/strict';
 import { read, readSpecialist } from '../helpers.mjs';
+import { BACKLOG, assertOrchestration } from '../skill-contracts.mjs';
 const includes = (source, terms) => terms.forEach(term => assert.ok(source.includes(term), term));
 const normalized = source => source.split(/\s+/).join(' ');
 const skill = name => read(`skills/${name}/SKILL.md`);
@@ -14,8 +15,8 @@ const expectations = [
   ['a rastreabilidade exige três marcadores de caso por feature US FR e NFR', 'trace', ['option("--minimum-tests", "3")', 'option("--kinds", "US,FR,NFR,AC")', 'feature_cases_missing']],
   ['cada AC continua exigindo ao menos um caso TDD', 'trace', ['id.startsWith("AC-") ? 1 : minimum']],
   ['o fluxo exige os documentos mantenedores correspondentes', 'monitor', ['.specsfy/STACK.md', '.specsfy/DATABASE.md', 'PROJECT.md', '.specsfy/RULES.md']],
-  ['o Laravel exige um env de teste com banco separado do desenvolvimento', 'protection', ['.env.testing', 'banco de desenvolvimento']],
-  ['a verificação é repetida antes de toda suíte de testes', 'protection', ['check_database_safety.mjs', 'antes de executar']],
+  ['o Laravel exige um env de teste com banco separado do desenvolvimento', 'protection', ['.env.testing', 'development database']],
+  ['a verificação é repetida antes de toda suíte de testes', 'protection', ['check_database_safety.mjs', 'Before running any test']],
   ['comandos que zeram ou apagam o banco são ignorados', 'protection', ['migrate:fresh', 'ignore']],
   ['dashboards usam PageHeader, filtros e indicadores com contexto', 'common', ['Dashboard canônico', 'PageHeader', 'filtros', 'KPI']],
   ['primitives de shadcn/ui e blocos ReUI podem compor CRUDs e dashboards', 'common', ['shadcn/ui', 'ReUI']],
@@ -59,19 +60,19 @@ export const policySteps = [
   ['os contratos de setup, testes, tarefas e implementação do Specsfy', ctx => { ctx.database = ['specsfy-setup', 'specsfy-05-tasks', 'specsfy-06-implement'].map(skill).join('\n'); ctx.laravel = read('specialists/specsfy-specialist-laravel/SKILL.md'); }],
   ['a proteção do banco é inspecionada', ctx => { ctx.protection = normalized(ctx.database); }],
   ['RefreshDatabase e DatabaseMigrations não são usados', ctx => { for (const name of ['RefreshDatabase', 'DatabaseMigrations']) assert.ok(!ctx.laravel.includes(name)); includes(ctx.laravel, ['DatabaseTransactions']); }],
-  ['o contrato executável e a documentação oficial do Specsfy', ctx => { ctx.framework = read('skills/Spec.md'); ctx.skillsReadme = read('skills/README.md'); ctx.docs = read('docs/user/README.md'); ctx.flow = read('docs/develop/context/flows/README.md'); ctx.skills = base.map(skill); }],
+  ['o contrato executável e a documentação oficial do Specsfy', ctx => { ctx.framework = read('skills/Spec.md'); ctx.skillsReadme = read('skills/README.md'); ctx.docs = read('docs/user/README.md'); ctx.flow = read('docs/develop/context/flows/README.md'); }],
   ['uma etapa conclui ou detecta pendência de outra responsabilidade', ctx => includes(ctx.framework, ['Pendência detectada:'])],
-  ['as skills posteriores à captura anunciam e executam a transição automaticamente', ctx => { assert.equal(ctx.skills.length, 6); for (const source of ctx.skills) { includes(source, ['Transição automática:']); includes(normalized(source), ['carregue imediatamente a skill de destino']); } }],
+  ['as skills posteriores à captura anunciam e executam a transição automaticamente', ctx => { assert.equal(base.length, 6); base.forEach(assertOrchestration); }],
   ['o fluxo documenta avanço, retorno e retomada automáticos', ctx => includes(normalized(ctx.flow), ['avanço', 'retorno', 'retomada', 'automaticamente'])],
   ['a etapa escolhida continua na mesma conversa sem confirmação', ctx => { includes(ctx.skillsReadme, ['## Orquestração conversacional']); includes(ctx.docs, ['## Conversa contínua entre etapas']); includes(normalized(ctx.framework), ['mesma conversa', 'sem pedir confirmação']); }],
   ['mudança tardia usa uma entrada pública e executável', () => { for (const source of [skill('specsfy-06-implement'), read('specsfy/README.md')]) includes(source, ['specsfy-update-spec']); includes(skill('specsfy-update-spec'), ['esqueceu']); }],
   ['o contrato do refinamento do backlog e do método MCR-10', ctx => { ctx.backlog = skill('specsfy-02-backlog'); ctx.mcr = read('skills/specsfy-03-specify/references/mcr-10.md'); }],
-  ['a pessoa responde uma pergunta do refinamento do backlog', ctx => includes(ctx.backlog, ['## Conduzir a descoberta adaptativa'])],
-  ['o refinamento do backlog reavalia o contexto acumulado com as novas respostas', ctx => { for (const source of [ctx.backlog, ctx.mcr]) includes(normalized(source), ['contexto acumulado e as novas respostas']); }],
-  ['faz no máximo oito perguntas por área enquanto existir lacuna aplicável', ctx => { for (const source of [ctx.backlog, ctx.mcr]) includes(normalized(source), ['no máximo oito perguntas por área', 'enquanto existir lacuna aplicável']); }],
-  ['oferece avançar desde a primeira rodada', ctx => { for (const source of [ctx.backlog, ctx.mcr]) includes(source, ['desde a primeira rodada', '`Avançar`']); }],
-  ['o avanço confirma se a área será encerrada, adiada ou retomada', ctx => { for (const source of [ctx.backlog, ctx.mcr].map(normalized)) for (const alternatives of [['encerrar definitivamente', 'encerra definitivamente'], ['responde depois', 'responder depois'], ['volta a responder agora', 'voltar a responder agora']]) assert.ok(alternatives.some(term => source.includes(term)), alternatives.join(' / ')); }],
-  ['o refinamento registra e respeita o destino da área', ctx => { for (const source of [ctx.backlog, ctx.mcr]) includes(source, ['Área encerrada pelo usuário', 'Área adiada pelo usuário']); includes(ctx.backlog, ['Definition Gate: Pending']); }],
+  ['a pessoa responde uma pergunta do refinamento do backlog', ctx => includes(ctx.backlog, ['## Adaptive Discovery'])],
+  ['o refinamento do backlog reavalia o contexto acumulado com as novas respostas', ctx => { includes(normalized(ctx.backlog), BACKLOG.reassess); includes(normalized(ctx.mcr), ['contexto acumulado e as novas respostas']); }],
+  ['faz no máximo oito perguntas por área enquanto existir lacuna aplicável', ctx => { includes(normalized(ctx.backlog), BACKLOG.cycle); includes(normalized(ctx.mcr), ['no máximo oito perguntas por área', 'enquanto existir lacuna aplicável']); }],
+  ['oferece avançar desde a primeira rodada', ctx => { includes(normalized(ctx.backlog), BACKLOG.advance); includes(ctx.mcr, ['desde a primeira rodada', '`Avançar`']); }],
+  ['o avanço confirma se a área será encerrada, adiada ou retomada', ctx => { includes(normalized(ctx.backlog), BACKLOG.advance); for (const source of [ctx.mcr].map(normalized)) for (const alternatives of [['encerrar definitivamente', 'encerra definitivamente'], ['responde depois', 'responder depois'], ['volta a responder agora', 'voltar a responder agora']]) assert.ok(alternatives.some(term => source.includes(term)), alternatives.join(' / ')); }],
+  ['o refinamento registra e respeita o destino da área', ctx => { for (const source of [ctx.backlog, ctx.mcr]) includes(source, ['Área encerrada pelo usuário', 'Área adiada pelo usuário']); includes(normalized(ctx.backlog), BACKLOG.advanceRecord); }],
   ['o template global de design system do Specsfy', ctx => { ctx.template = design(); }],
   ['os padrões de CRUD são lidos', ctx => { ctx.crud = ctx.template; }],
   ['os padrões comuns de interface são lidos', ctx => { ctx.common = ctx.template; }],

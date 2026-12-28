@@ -56,8 +56,8 @@ Este repositório, [`promovaweb/specsfy`](https://github.com/promovaweb/specsfy)
 reúne o método, as 51 skills do inventário (incluindo as famílias fundidas de
 MVP, Marca e Design), os 32 especialistas, o kit padrão de 12 agentes em
 `agents/`, o guia do usuário e o ebook. O binário `specsfy` (CLI, TUI, MCP e
-painel web com 11 áreas) vive em
-[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
+painel web com 11 áreas) é distribuído como executável, com o código num
+repositório próprio.
 
 | Modo | Como se usa | Para quem |
 | --- | --- | --- |
@@ -67,32 +67,31 @@ painel web com 11 áreas) vive em
 | TUI | `specsfy` | acompanhar specs, tarefas, chat, agentes, sistema, testes e docs |
 | MCP | `specsfy mcp` | agentes que acessam e atualizam o projeto por ferramentas |
 
+É um monorepo: os módulos `brand/`, `docs/`, `skills/`, `specialists/`,
+`hermes/`, `specsfy/` e `example/` (a aplicação de demonstração) compartilham a
+mesma raiz Git. O [quadro técnico](docs/develop/modules.md) descreve cada um.
+
 ## Instalação
 
-O pacote npm pede Node.js 18 ou superior e npm. O executável da GitHub Release
-dispensa os dois.
+A versão 2.0 está em beta. No Linux, no macOS ou no Git Bash do Windows, o
+comando abaixo baixa o executável do sistema, confere o `SHA256SUMS` e grava em
+`~/.local/bin`. Ele não depende de Node.js:
 
 ```bash
-npm install --global @promovaweb/specsfy
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --beta
 specsfy --version
 ```
 
-O pacote npm baixa e confere o executável da plataforma na primeira execução.
-Para instalar sem npm, use o script da release do
-[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli):
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/promovaweb/specsfy-cli/main/scripts/install.sh | bash
-```
-
-Cada [GitHub Release do CLI](https://github.com/promovaweb/specsfy-cli/releases)
-publica os cinco executáveis (Linux x64/arm64, macOS x64/arm64 e Windows x64)
-e o `SHA256SUMS`. Para atualizar o binário e as skills do projeto:
+Há executáveis para Linux x64 e arm64, macOS x64 e arm64 e Windows x64. Para
+atualizar o programa e as skills do projeto:
 
 ```bash
 specsfy upgrade
 specsfy update --project .
 ```
+
+O pacote npm `@promovaweb/specsfy` ainda entrega a versão estável anterior, a
+0.42.2, que não tem os recursos descritos aqui.
 
 ## Primeiros passos
 
@@ -104,6 +103,9 @@ specsfy project language pt-BR
 specsfy agents kit install
 specsfy serve
 ```
+
+O painel aceita conexões da rede e só pede senha depois que você cria um
+usuário. Para abrir só na sua máquina, use `specsfy serve --host 127.0.0.1`.
 
 `install` publica as skills do inventário em `.agents/skills/` e
 `.claude/skills/`, grava `.specsfy/Spec.md`, configura o MCP dos quatro
@@ -244,7 +246,6 @@ percurso de desenvolvimento.
 
 | Projeto | Para quê |
 | --- | --- |
-| [Specsfy CLI](https://github.com/promovaweb/specsfy-cli) | binário `specsfy`: CLI, TUI, MCP e painel web |
 | [Node.js](https://github.com/nodejs/node) | scripts de validação do framework |
 | [skills](https://github.com/vercel-labs/skills) | instalação de skills nos agentes |
 | [Herdrfy](https://github.com/promovaweb/herdrfy) | integração com o `herdr-core` para os 12 agentes |
@@ -255,15 +256,14 @@ percurso de desenvolvimento.
 - **Bugs e pedidos:** abra uma [issue](https://github.com/promovaweb/specsfy/issues)
   com a versão, o sistema operacional e o passo a passo para reproduzir.
 - **Novidades:** acompanhe o [CHANGELOG](CHANGELOG.md) e as
-  [releases](https://github.com/promovaweb/specsfy/releases) do framework, e o
-  changelog e as [releases do CLI](https://github.com/promovaweb/specsfy-cli/releases).
+  [releases](https://github.com/promovaweb/specsfy/releases) do framework.
 
 ## Contribuir
 
 Leia o [CONTRIBUTING.md](CONTRIBUTING.md) antes de alterar o código. Ele
 descreve o ambiente, os comandos de validação e o fluxo de release do
-framework. Mudanças no binário e no painel vão para o
-[`specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
+framework. O código do binário e do painel ainda não é público: relate o
+problema ou a ideia numa issue deste repositório.
 
 ## Promovaweb
 

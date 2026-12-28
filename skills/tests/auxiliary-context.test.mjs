@@ -30,7 +30,13 @@ function snapshot(root, directory = '') {
 }
 
 test('entradas de produto encaminham a descoberta dos dados', () => {
-  for (const path of ['specsfy-01-inbox/SKILL.md', 'specsfy-02-backlog/SKILL.md', 'specsfy-milestones/references/mvp.md', 'specsfy-03-specify/SKILL.md']) includes(read(`skills/${path}`).split(/\s+/).join(' '), ['`specsfy-setup` no modo `data-discovery`', 'DATABASE.md']);
+  const entries = {
+    'specsfy-01-inbox/SKILL.md': '`specsfy-setup` in `data-discovery` mode',
+    'specsfy-02-backlog/SKILL.md': '`specsfy-setup` (`data-discovery` mode)',
+    'specsfy-03-specify/SKILL.md': '`specsfy-setup` (`data-discovery` mode)',
+    'specsfy-milestones/references/mvp.md': '`specsfy-setup` no modo `data-discovery`',
+  };
+  for (const [path, term] of Object.entries(entries)) includes(read(`skills/${path}`).split(/\s+/).join(' '), [term, 'DATABASE.md']);
 });
 test('registra dados confirmados sem substituir o conteúdo detectado', t => {
   const root = temporary(t);

@@ -20,8 +20,8 @@ const skillText = name => {
 const includes = (name, terms) => { const text = skillText(name); for (const term of terms) assert.ok(text.includes(term), `${name}: ${term}`); };
 const matches = (name, pattern, label) => assert.match(skillText(name), pattern, `${name}: ${label}`);
 
-test('specsfy-setup pergunta a origem, roda project init e agents init e encaminha para specsfy-00-mvp (0026, 0032)', () => {
-  includes('specsfy-setup', ['se o\n   sistema começa do zero ou já tem código', '--origin new', '--origin existing', 'specsfy project init', 'specsfy agents init', 'skill `specsfy-00-mvp`']);
+test('specsfy-setup pergunta a origem, roda project init e agents roles init e encaminha para specsfy-00-mvp (0026, 0032)', () => {
+  includes('specsfy-setup', ['se o\n   sistema começa do zero ou já tem código', '--origin new', '--origin existing', 'specsfy project init', 'specsfy agents roles init', 'skill `specsfy-00-mvp`']);
   const skill = read('skills/specsfy-setup/SKILL.md');
   assert.ok(skill.indexOf('specsfy project init') < skill.indexOf('specsfy-00-mvp`. O passo'), 'o encaminhamento vem depois de gravar o fluxo');
 });
@@ -30,15 +30,15 @@ const executors = ['specsfy-06-implement', 'specsfy-update-spec', 'specsfy-mocku
 const stages = { 'specsfy-03-specify': 'specify', 'specsfy-04-validate': 'validate', 'specsfy-05-tasks': 'tasks' };
 const timeRecord = /specsfy time start|tool `time_start`|entrada de tempo/;
 
-test('toda skill que executa tarefas cita agents resolve, tasks status e o registro de tempo (0029, 0036)', () => {
+test('toda skill que executa tarefas cita agents roles resolve, tasks status e o registro de tempo (0029, 0036)', () => {
   for (const name of executors) {
-    includes(name, ['agents resolve', 'tasks status']);
+    includes(name, ['agents roles resolve', 'tasks status']);
     matches(name, timeRecord, 'registro de tempo');
   }
 });
 
-test('as skills de etapa abrem e fecham o tempo da etapa e consultam agents resolve (0029, 0036)', () => {
-  for (const [name, stage] of Object.entries(stages)) includes(name, [`specsfy time start <spec> --stage ${stage}`, `specsfy time stop <spec> --stage ${stage}`, 'agents resolve']);
+test('as skills de etapa abrem e fecham o tempo da etapa e consultam agents roles resolve (0029, 0036)', () => {
+  for (const [name, stage] of Object.entries(stages)) includes(name, [`specsfy time start <spec> --stage ${stage}`, `specsfy time stop <spec> --stage ${stage}`, 'agents roles resolve']);
   includes('specsfy-00-mvp', ['specsfy time start --scope mvp', 'specsfy time stop --scope mvp']);
 });
 
@@ -52,8 +52,8 @@ test('specsfy-update-spec trata comentários com comments reply e comments set (
 
 test('specsfy-06-implement chama specsfy-changelog no fim da entrega (0040)', () => {
   const skill = read('skills/specsfy-06-implement/SKILL.md');
-  assert.match(skill, /fim da entrega[^]*?`specsfy-changelog`/u);
-  assert.ok(skill.includes('`specsfy-changelog` no modo `registrar`'));
+  assert.match(skill, /end of the delivery[^]*?`specsfy-changelog`/u);
+  assert.ok(skill.includes('`specsfy-changelog` (`registrar` mode)'));
   assert.ok(existsSync(join(ROOT, 'skills', 'specsfy-changelog', 'SKILL.md')));
 });
 

@@ -12,7 +12,8 @@ test('módulos compartilham uma única raiz Git',()=>{
  for(const name of ['brand','docs','example','hermes','skills','specialists','specsfy'])assert.equal(git('-C',name,'rev-parse','--show-toplevel'),ROOT,name);
 });
 test('fontes não referenciam a distribuição antiga em múltiplos repositórios',()=>{
- const patterns=[/github\.com\/specsfy\//,/raw\.githubusercontent\.com\/specsfy\//,/api\.github\.com\/repos\/specsfy\//,/(?<![./])\bspecsfy\/(?:dev|brand|skills|docs|example|specsfy|specialists|cli)\b/,/oito repositórios|oito raízes Git|repositórios independentes/,/specsfy-hub-documentator|hub-documentation\.md|collect_hub_evidence\.py/,/raiz proprietária|raízes proprietárias/];
+ // `specsfy/skills/specsfy-design-system/data/fonts.json` é o valor de `catalogPath` que o binário grava em brand.json, não um repositório antigo.
+ const patterns=[/github\.com\/specsfy\//,/raw\.githubusercontent\.com\/specsfy\//,/api\.github\.com\/repos\/specsfy\//,/(?<![./])\bspecsfy\/(?:dev|brand|skills|docs|example|specsfy|specialists|cli)\b(?!\/specsfy-design-system\/data\/fonts\.json)/,/oito repositórios|oito raízes Git|repositórios independentes/,/specsfy-hub-documentator|hub-documentation\.md|collect_hub_evidence\.py/,/raiz proprietária|raízes proprietárias/];
  const extensions=new Set(['.bash','.feature','.json','.mjs','.md','.py','.sh','.toml','.ts','.yaml','.yml']);
  const skipped=new Set(['.git','.venv','node_modules','vendor','__pycache__']);
  const violations=[];
@@ -25,9 +26,8 @@ test('fontes não referenciam a distribuição antiga em múltiplos repositório
  }}
  scan(ROOT);assert.deepEqual(violations,[]);
 });
-test('framework aponta o binário para o repositório próprio',()=>{
+test('framework aponta o binário para o instalador público e não guarda o código dele',()=>{
  includes(read('skills/inventory.json'),['"specsfy-documentator"']);
- includes(read('README.md'),['https://github.com/promovaweb/specsfy-cli']);
- includes(read('docs/user/installation.md'),['https://github.com/promovaweb/specsfy-cli/releases']);
+ for(const path of ['README.md','docs/user/installation.md'])includes(read(path),['https://media.promovaweb.com/specsfy/install.sh']);
  for(const path of ['cli','web','scripts/install-cli.sh','.github/workflows/cli.yml','.github/workflows/cli-release.yml'])assert.ok(!existsSync(join(ROOT,path)),path);
 });

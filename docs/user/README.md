@@ -249,6 +249,11 @@ Para contribuir ou modificar o próprio framework, continue no
 [guia técnico](../develop/README.md), um percurso separado do uso em projetos
 consumidores.
 
+## Justificativa de tamanho
+
+Esta página passa de 250 linhas porque reúne, em um só lugar, os links de todas
+as páginas do guia na ordem de leitura.
+
 ## Conversa contínua entre etapas
 
 Quando uma etapa depende de outra skill, o agente anuncia a transição, explica

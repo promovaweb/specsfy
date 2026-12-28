@@ -5,6 +5,11 @@ description: Orchestrates the Brand area of Specsfy 2.0, bridging MVP and Interf
 
 # Specsfy Brand Orchestrator
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 `specsfy-brand` is the single conversational entry point for the **Brand** area

@@ -5,10 +5,8 @@ pasta, e leva cada bug a uma spec aberta como tarefa de revisão. Assim a
 correção segue o mesmo caminho de qualquer entrega: AC, teste, código e
 Delivery Gate.
 
-A referência completa fica no
-[`docs/bugs.md` do binário](https://github.com/promovaweb/specsfy-cli/blob/main/docs/bugs.md),
-com os campos, os status, os anexos e a verificação. Esta página resume o
-que muda na sua rotina.
+A referência completa sai do próprio programa, com `specsfy bugs --help`.
+Esta página resume o que muda na sua rotina.
 
 ## Onde o bug fica
 

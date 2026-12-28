@@ -54,9 +54,9 @@ test('skills do ciclo usam os commands e as tools de agendamento lado a lado', (
   }
 });
 
-test('guia do usuário aponta para o docs/schedule.md do binário', () => {
+test('guia do usuário aponta para a ajuda do agendamento no binário', () => {
   const guide = read('docs/user/scheduling.md');
-  for (const term of ['https://github.com/promovaweb/specsfy-cli/blob/main/docs/schedule.md', 'specsfy service install', 'missed', '15 minutos']) {
+  for (const term of ['specsfy schedule --help', 'specsfy service install', 'missed', '15 minutos']) {
     assert.ok(guide.includes(term), term);
   }
   assert.ok(read('docs/user/README.md').includes('scheduling.md'));

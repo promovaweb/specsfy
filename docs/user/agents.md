@@ -53,7 +53,7 @@ Para criar, editar, clonar ou remover agentes pelo terminal:
 specsfy agents list
 specsfy agents show coder
 specsfy agents create suporte
-specsfy agents edit coder --agent codex --model gpt-5
+specsfy agents edit coder --coding-agent codex --model gpt-5
 specsfy agents clone coder coder-front
 specsfy agents delete suporte
 ```
@@ -133,7 +133,7 @@ Além disso, nenhum agente faz commit, push, tag ou release no Git, e nenhum seg
 Os perfis em `.specsfy/agents/<nome>/` mantêm a estrutura compatível com o Hermes para que você possa levar um agente para fora do Specsfy quando quiser:
 
 ```bash
-specsfy agents export coder --output ./export/coder
+specsfy agents export coder --out ./export/coder
 specsfy agents import ./meu-perfil-hermes
 ```
 
@@ -141,4 +141,4 @@ A exportação resolve os marcadores do projeto (nome, pasta, idioma e caminho d
 
 ## Agentes por papel nas tarefas de spec
 
-Para quem já configurava qual agente de código executa cada papel durante o fluxo de uma spec (`orchestrator`, `specification`, `code`, `interface`, `documentation`, `tests`, `review`), o arquivo `.specsfy/agents.json` e o comando `specsfy agents resolve <spec> <tarefa>` continuam funcionando em conjunto com a [folha de ponto](./timesheet.md).
+Para quem já configurava qual agente de código executa cada papel durante o fluxo de uma spec (`orchestrator`, `specification`, `code`, `interface`, `documentation`, `tests`, `review`), o arquivo `.specsfy/agents.json` e o comando `specsfy agents roles resolve <spec> <tarefa>` continuam funcionando em conjunto com a [folha de ponto](./timesheet.md).

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readdirSync,readFileSync,statSync} from 'node:fs';
 import {join,relative,extname} from 'node:path';
 import {ROOT,read} from './helpers.mjs';
+import {isEnglishSkill} from './skill-contracts.mjs';
 const ignored=new Set(['.venv','__pycache__','node_modules','vendor']);
 function files(path){if(!existsSync(path))return [];if(statSync(path).isFile())return [path];return readdirSync(path,{withFileTypes:true}).flatMap(entry=>ignored.has(entry.name)?[]:entry.isDirectory()?files(join(path,entry.name)):entry.isFile()?[join(path,entry.name)]:[]);}
 const exampleSkills=existsSync(join(ROOT,'example/.agents/skills'))?readdirSync(join(ROOT,'example/.agents/skills')).filter(name=>name.startsWith('specsfy-')).map(name=>'example/.agents/skills/'+name):[];
@@ -12,9 +13,22 @@ const pythonRoots=['.agents','.ebook','hermes','scripts','skills','specialists',
 const patterns=[/\b(?:the|this|these|those)\s+(?:user|project|system|application|feature|component|repository|workspace|skill|file|source|template|page|team|product|data|request|response)\b/i,/\b(?:use|uses|using|run|read|write|create|creates|return|returns|ensure|check|validate|build|install|select|click)\s+(?:the|this|these|those|an)\b/i,/\b(?:you|we)\s+(?:can|must|should|will|are|use|need|have|recommend|support)\b/i,/\b(?:get started|learn more|contact us|sign in|sign up|create account|privacy policy|all rights reserved|accept all|reject all|email address|first name|last name|full name|send message|view all|read more|start today)\b/i];
 const data=JSON.parse(read('tests/fixtures/language-contract.json'));
 const pythonFiles=()=>pythonRoots.flatMap(root=>files(join(ROOT,root))).filter(path=>path.endsWith('.py')&&!path.endsWith('/test_idioma_portugues.py'));
+/** Skill que declara `Skill language: English`. A cópia instalada no example segue a declaração da fonte. */
+const englishSkill=path=>{
+ const match=path.match(/^(?:example\/\.agents\/)?skills\/([^/]+)\//);
+ return Boolean(match)&&existsSync(join(ROOT,'skills',match[1],'SKILL.md'))&&isEnglishSkill(read(`skills/${match[1]}/SKILL.md`));
+};
+/** Inglês por decisão registrada ou texto de terceiros, só no projeto de exemplo. */
+const englishExample=[
+ 'example/.specsfy/agents/', // cópia do kit: agents/README.md registra instruções em inglês
+ 'example/docs/user/en/', // guia do produto na versão em inglês
+ 'example/.specsfy/PACKAGES.md','example/docs/packages.md', // descrições copiadas dos manifests dos pacotes
+ 'example/.specsfy/run/', // artefatos gerados pela execução do mockup
+];
 test('prosa autoral não contém frases comuns em inglês',()=>{
  const failures=[];for(const path of proseRoots.flatMap(root=>files(join(ROOT,root)))){
  if(!['.feature','.md','.txt','.tsx','.yaml','.yml'].includes(extname(path))||path.split('/').at(-1).startsWith('OFL-'))continue;
+ const name=relative(ROOT,path).replaceAll('\\','/');if(englishSkill(name)||englishExample.some(prefix=>name.startsWith(prefix)))continue;
  let fenced=false;for(const [index,line] of readFileSync(path,'utf8').split(/\r?\n/).entries()){
  const stripped=line.trim();if(stripped.startsWith('```')){fenced=!fenced;continue;}if(fenced||/https?:\/\//.test(stripped))continue;
  if(patterns.some(pattern=>pattern.test(stripped)))failures.push(relative(ROOT,path)+':'+(index+1)+': '+stripped);

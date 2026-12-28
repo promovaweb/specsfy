@@ -122,7 +122,7 @@ O arquivo `.specsfy/project.json` controla a milestone ativa no bloco `milestone
 | --- | --- |
 | `definition` (Definição) | Specs da milestone concluem o Ato I e fecham o contrato |
 | `mockup` (Mockup) | Specs com interface executam o Ato II; specs sem tela podem executar apenas o plano do Ato III, sem código de servidor |
-| `construction` (Construção) | Liberada após `specsfy mockup approve --milestone`; specs executam o Ato III completo e o Ato IV |
+| `construction` (Construção) | Liberada após `specsfy mockup approve --spec <specs da milestone>`; specs executam o Ato III completo e o Ato IV |
 | `launch` (Lançamento) | Consolidação final, changelog, versão livre e encerramento da milestone |
 
 Regras complementares:

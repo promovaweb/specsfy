@@ -266,11 +266,11 @@ test('skills atualizadas documentam feedback_add, viewports, reabertura direta, 
   for (const viewport of ['full-hd', 'notebook', 'tablet', 'foldable-open', 'foldable-closed', 'phone']) {
     assert.ok(reviewSkill.includes(viewport), `viewport ausente: ${viewport}`);
   }
-  assert.match(reviewSkill, /feedback set <id> --status planned[\s\S]{0,120}sem abri-la/i);
+  assert.match(reviewSkill, /feedback_set <id> --status planned[\s\S]{0,120}without starting it/i);
 
   const tasksSkill = read('skills/specsfy-05-tasks/SKILL.md');
-  assert.match(tasksSkill, /specsfy specs transition <id> defined[\s\S]{0,80}in-progress/i);
-  assert.match(tasksSkill, /specsfy tasks evidence <spec> <tarefa> --refs \.\.\. --files \.\.\. --command "<run>=<exit>"/);
+  assert.match(tasksSkill, /already-planned spec via `specsfy specs transition <id> defined`[\s\S]{0,120}reset `Plan Gate` and `Delivery Gate` to `Pending`/i);
+  assert.match(tasksSkill, /specsfy tasks evidence <spec> <task> --refs \.\.\. --files \.\.\. --command "<run>=<exit>"/);
   assert.match(tasksSkill, /tasks_evidence/);
 
   const implementRef = read('skills/specsfy-06-implement/references/implement.md');
@@ -278,6 +278,6 @@ test('skills atualizadas documentam feedback_add, viewports, reabertura direta, 
   assert.match(implementRef, /tasks_evidence/);
 
   const mvpSkill = read('skills/specsfy-00-mvp/SKILL.md');
-  assert.match(mvpSkill, /specsfy milestones import-mvp[\s\S]{0,120}conclui a etapa\s+de MVP/i);
-  assert.match(mvpSkill, /specsfy project phase specification[\s\S]{0,120}sem `--force`/i);
+  assert.match(mvpSkill, /Importe: `specsfy milestones import-mvp[\s\S]*a etapa termina na\s+importação da `M01`/i);
+  assert.match(mvpSkill, /specsfy project phase specification[\s\S]{0,160}não use `--force` sem\s+pedido explícito/i);
 });

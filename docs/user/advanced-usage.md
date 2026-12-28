@@ -92,13 +92,12 @@ atualização ao npm:
 specsfy upgrade
 ```
 
-No lançador de `get.specsfy.dev` e no executável avulso, `specsfy upgrade`
-substitui o próprio arquivo. Para fazer a troca manual, use o download e
-restaure a permissão:
+No executável avulso, `specsfy upgrade`
+substitui o próprio arquivo. Quem está numa beta recebe a próxima beta e, quando
+ela sair, a versão estável. Para trocar à mão, rode o instalador de novo:
 
 ```bash
-curl -fL get.specsfy.dev -o "$HOME/.local/bin/specsfy"
-chmod +x "$HOME/.local/bin/specsfy"
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --beta
 ```
 
 ## Incorpore uma mudança na spec

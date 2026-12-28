@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, lstatSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, read } from '../helpers.mjs';
+import { ROOT, linksTo, read } from '../helpers.mjs';
 const local = '.agents/skills/specsfy-monorepo-documentator';
 const includes = (source, terms) => terms.forEach(term => assert.ok(source.includes(term), term));
 const expected = JSON.parse(read('tests/fixtures/documentation-bdd.json'));
@@ -26,7 +26,7 @@ export const monorepoDocumentationSteps = [
   ['a documentação oficial explica como executar a skill do monorepo', ctx => includes(ctx.guide, ['specsfy-monorepo-documentator', 'monorepo'])],
   ['a skill exige um guia temático de instalação em specsfy docs', ctx => { for (const source of [ctx.skill, ctx.standard]) includes(source, ['docs/user/installation.md']); assert.ok(existsSync(join(ROOT, 'docs/user/installation.md'))); }],
   ['o guia instala o CLI e o framework no projeto consumidor', ctx => {
-    includes(ctx.installation, ['Node.js 22.20', 'npm install --global @promovaweb/specsfy', '`get.specsfy.dev`', 'curl -fL get.specsfy.dev', 'specsfy install --project .', 'specsfy --version', 'specsfy skills list', 'specsfy progress --project .', '## Corrija falhas comuns', '.agents/skills/specsfy-01-inbox', '.specsfy/Spec.md']);
+    includes(ctx.installation, ['https://media.promovaweb.com/specsfy/install.sh', 'bash -s -- --beta', 'SHA-256', 'specsfy install --project .', 'specsfy --version', 'specsfy skills list', 'specsfy progress --project .', '## Corrija falhas comuns', '.agents/skills/specsfy-01-inbox', '.specsfy/Spec.md']);
     for (const term of ['https://get.specsfy.dev', '## Papel', '### Pré-requisitos', 'uv tool install', 'git+https://github.com/promovaweb/specsfy', '## Atualize quando', '## Não use para', '## Fonte da verdade e precedência', '.specsfy/templates/Inbox.md']) assert.ok(!ctx.installation.includes(term), term);
   }],
   ['o portal e o guia operacional do CLI apontam para a instalação', ctx => { includes(ctx.router, ['[Instalação](installation.md)']); includes(ctx.cli, ['[guia de instalação](installation.md)']); }],
@@ -34,10 +34,10 @@ export const monorepoDocumentationSteps = [
   ['os dois exemplos percorrem o fluxo principal até a projeção final', ctx => { for (const source of [ctx.entrypoint, ctx.basic]) { includes(source, expected.base_flow); const positions = expected.base_flow.map(term => source.indexOf(term)); assert.deepEqual(positions, [...positions].sort((a, b) => a - b)); } }],
   ['os exemplos mostram cada comando e seu resultado sem código de implementação', ctx => { includes(ctx.entrypoint, [...expected.public_journey, ...expected.public_results]); includes(ctx.basic, [...expected.basic_journey, ...expected.basic_results]); for (const source of [ctx.entrypoint, ctx.basic]) for (const code of ['<?php', 'Route::', 'test(']) assert.ok(!source.includes(code), code); }],
   ['a porta pública oferece dicas operacionais do CLI', ctx => includes(ctx.entrypoint, expected.cli_tips)],
-  ['a documentação separa uso básico uso avançado repositórios e créditos', ctx => { for (const file of ['getting-started.md', 'update-spec.md', 'advanced-usage.md', '../develop/modules.md', 'credits.md']) { assert.ok(existsSync(join(ROOT, 'docs/user', file))); includes(ctx.router, [`](${file})`]); } }],
-  ['Laravel e Nextjs possuem guias temáticos verificáveis', ctx => { for (const [file, terms] of Object.entries({ 'laravel.md': ['specsfy-specialist-laravel', 'artisan', 'composer.json'], 'nextjs.md': ['specsfy-specialist-nextjs', 'next.config', 'package.json'] })) { includes(ctx.router, [`](${file})`]); includes(read('docs/user/' + file), terms); } }],
+  ['a documentação separa uso básico uso avançado repositórios e créditos', ctx => { for (const file of ['getting-started.md', 'update-spec.md', 'advanced-usage.md', '../develop/modules.md', 'credits.md']) { assert.ok(existsSync(join(ROOT, 'docs/user', file))); assert.ok(linksTo(ctx.router, file), file); } }],
+  ['Laravel e Nextjs possuem guias temáticos verificáveis', ctx => { for (const [file, terms] of Object.entries({ 'laravel.md': ['specsfy-specialist-laravel', 'artisan', 'composer.json'], 'nextjs.md': ['specsfy-specialist-nextjs', 'next.config', 'package.json'] })) { assert.ok(linksTo(ctx.router, file), file); includes(read('docs/user/' + file), terms); } }],
   ['o guia do CLI incorpora as quatro capturas fornecidas', ctx => { for (const [file, alt] of screenshots) { assert.deepEqual(readFileSync(join(ROOT, 'docs/user/assets/cli', file)).subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])); includes(ctx.cli, [`![${alt}](assets/cli/${file})`]); } }],
-  ['o guia do CLI aponta para o repositório do binário', ctx => includes(ctx.cli, ['https://github.com/promovaweb/specsfy-cli'])],
+  ['o guia do CLI aponta para o instalador público', ctx => includes(ctx.cli, ['https://media.promovaweb.com/specsfy/install.sh'])],
   ['a porta pública apresenta a visão Home do dashboard', ctx => includes(ctx.entrypoint, ['![Dashboard Home do Specsfy](../docs/user/assets/cli/cli-dash.png)'])],
   ['a nova topologia documental é inspecionada', ctx => { ctx.userPortal = read('docs/user/README.md'); ctx.developPortal = read('docs/develop/README.md'); }],
   ['docs possui somente os percursos user e develop', () => assert.deepEqual(readdirSync(join(ROOT, 'docs'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort(), ['develop', 'user'])],

@@ -39,7 +39,7 @@ projeto em uma página. A documentação oficial fica em
 Specsfy é uma metodologia prática para desenvolver software a partir de uma
 especificação única, executável e rastreável. A metodologia vive em
 [`../skills/`](../skills/). O CLI e a TUI vivem em
-[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). A
+`promovaweb/specsfy-cli`. A
 identidade visual vive em [`../brand/`](../brand/).
 
 ![Dashboard Home do Specsfy](../docs/user/assets/cli/cli-dash.png)
@@ -49,8 +49,8 @@ Veja as demais telas e comandos no [guia do CLI](../docs/user/cli.md).
 
 ## O que você precisa
 
-- o executável `specsfy` da GitHub Release, ou Node.js 18 ou superior com npm
-  para instalar pelo pacote `@promovaweb/specsfy` ou por `get.specsfy.dev`.
+- Linux, macOS ou Windows com Git Bash. O executável `specsfy` não depende de
+  Node.js.
 - Git, usado para baixar o framework. O CLI [`skills`](https://github.com/vercel-labs/skills)
   já roda dentro do binário.
 - um projeto existente ou recém-criado no qual o Specsfy será aplicado.
@@ -62,11 +62,11 @@ um projeto consumidor. O CLI recusa instalar o framework nessa raiz.
 
 ### 1. Instale o CLI
 
-Instale pelo npm, baixe o lançador da URL oficial `get.specsfy.dev` ou pegue o
-executável da plataforma na GitHub Release:
+A versão 2.0 está em beta. O instalador baixa o executável do seu sistema,
+confere o SHA-256 e grava em `~/.local/bin`:
 
 ```bash
-npm install --global @promovaweb/specsfy
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --beta
 ```
 
 Confirme a instalação:
@@ -75,8 +75,8 @@ Confirme a instalação:
 specsfy --version
 ```
 
-Se o comando não for encontrado, confira o diretório global de binários do npm
-no `PATH`, abra um novo terminal e repita a verificação.
+Se o comando não for encontrado, acrescente `~/.local/bin` ao `PATH`, abra um
+novo terminal e repita a verificação.
 
 ### 2. Entre no projeto
 
@@ -325,11 +325,10 @@ automaticamente.
 
 ## Atualização
 
-Atualize o pacote global do CLI (ou rode `specsfy upgrade`, que faz o mesmo
-pelo npm):
+Atualize o CLI:
 
 ```bash
-npm update --global @promovaweb/specsfy
+specsfy upgrade
 ```
 
 Depois, atualize as skills Specsfy instaladas no projeto:
@@ -443,8 +442,7 @@ contrato é tornar o plano e a conclusão rastreáveis.
   [issue](https://github.com/promovaweb/specsfy/issues) com a versão, o sistema
   operacional e o passo a passo para reproduzir.
 - **Novidades:** acompanhe o [CHANGELOG](../CHANGELOG.md) e as
-  [releases](https://github.com/promovaweb/specsfy/releases) do framework, e as
-  [releases do CLI](https://github.com/promovaweb/specsfy-cli/releases).
+  [releases](https://github.com/promovaweb/specsfy/releases) do framework,.
 
 ## Promovaweb
 

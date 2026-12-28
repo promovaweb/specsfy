@@ -32,10 +32,10 @@
 | Action | CLI Command | MCP Tool |
 | --- | --- | --- |
 | Project status | `specsfy status --json` | `project_status` |
-| Read guide | `specsfy viewspec guide --json` | `viewspec_guide` |
-| Validate viewspecs | `specsfy viewspec validate` | `viewspec_validate` |
+| Read guide | read the root `VIEWSPEC.md` | none |
+| Validate viewspecs | check against `specsfy-design-viewspec/references/viewspec-contract.md` | none |
 | Show theme | `specsfy theme show --json` | `theme_show` |
 | Check contrast & roles | `specsfy theme check --json` | `theme_check` |
-| List catalog fragments | `specsfy catalog list --kind <kind> --json` | `catalog_list` |
-| List/add components | `specsfy components list --json` | `components_list` |
-| Capture screenshots | `specsfy capture run <url> --viewport mobile,desktop` | `capture_run` |
+| Choose screen patterns | read `specsfy-design-screens/references/screen-patterns.md` | none |
+| Add components | `npx shadcn@latest add <item>` | none |
+| Capture screenshots | `node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,desktop` | none |

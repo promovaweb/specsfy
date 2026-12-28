@@ -31,7 +31,7 @@ mudou ou sumiu; a citação original continua guardada.
 ## Para cada comentário
 
 1. Siga o `Registro de trabalho` de `.specsfy/Spec.md`:
-   `specsfy agents resolve <spec> <R>` (as tarefas `R` resolvem para o papel
+   `specsfy agents roles resolve <spec> <R>` (as tarefas `R` resolvem para o papel
    `review`) e `specsfy tasks status <spec> <R> in_progress`.
 2. Responda antes de mudar: `specsfy comments reply <id> --text "<resposta>"`
    (tool `comments_reply`). Nenhum comentário fecha sem resposta.

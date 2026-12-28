@@ -12,6 +12,17 @@ or spacing values—changing the brand means updating `theme.css`.
 Always write user-facing output and guide entries in the project's configured
 language (`pt-BR` or `en`).
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Machine-Readable Data Rules
 
 The `specsfy` binary reads and enforces the JSON contracts in `data/`:
@@ -70,7 +81,6 @@ Tailwind 4 wiring, contrast remediation, and dark mode derivation. Use
 ```bash
 specsfy theme show --json
 specsfy theme check --json
-specsfy viewspec guide --json
 ```
 
 If no `theme.css` exists, copy [assets/theme.css](assets/theme.css) into the
@@ -79,8 +89,8 @@ project's stylesheet directory and import it from the React entry file.
 ### 2. Generate and Audit Palette
 
 ```bash
-specsfy palette wheel "<base-color>"
-specsfy palette generate --base "<base-color>" --harmony split-complementary --format css
+specsfy theme propose --json
+specsfy theme options --json
 specsfy theme check
 ```
 

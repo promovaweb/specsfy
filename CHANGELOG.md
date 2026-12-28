@@ -16,6 +16,12 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Adicionado
 
+- `specsfy-design-review/scripts/capture.mjs`: captura a tela com o Playwright
+  do projeto em vários tamanhos e temas e grava um `manifest.json` com
+  transbordo horizontal, erros do console e imagens que não carregaram.
+- Instalação da versão beta da 2.0 no README e no guia, pelo instalador de
+  `media.promovaweb.com/specsfy/install.sh`.
+
 - **Fusão das skills de MVP, Marca e Design no Specsfy 2.0 (29 skills novas no inventário):**
   - Família `specsfy-mvp-*` (10 skills fundidas do MVPFy): `specsfy-mvp-problem`, `specsfy-mvp-audience`, `specsfy-mvp-product`, `specsfy-mvp-market`, `specsfy-mvp-pricing`, `specsfy-mvp-saas`, `specsfy-mvp-technology`, `specsfy-mvp-marketing`, `specsfy-mvp-progress` e `specsfy-mvp-document` (schema `.specsfy/mvp.json` e `MVP.md` com 37 seções e marcadores estáveis).
   - Família `specsfy-brand*` (9 skills fundidas do Brandfy): orquestradora `specsfy-brand` e especialistas `specsfy-brand-strategy`, `specsfy-brand-naming`, `specsfy-brand-voice`, `specsfy-brand-identity`, `specsfy-brand-logo`, `specsfy-brand-applications`, `specsfy-brand-manual` e `specsfy-brand-audit`.
@@ -104,3 +110,13 @@ continua no `CHANGELOG.md` daquele repositório.
 - Dependência externa do Designfy e do MVPfy nas skills do método e no guia de
   instalação: as capacidades de MVP, Marca e Design passam a fazer parte do
   próprio inventário do Specsfy.
+### Corrigido
+
+- **Skills que citavam comandos inexistentes:** `viewspec`, `catalog`,
+  `components`, `capture`, `palette`, `agents resolve`, `mockup approve
+  --milestone` e nomes de tools que o binário não tem. Todas passam a usar os
+  comandos reais, e um teste do `specsfy-cli` confere cada citação.
+- **Regras perdidas na tradução das skills para o inglês** voltaram: preparação
+  pelo `specsfy-setup`, transição entre skills na mesma conversa, retomada,
+  reserva sem MCP e registro de tempo por etapa.
+

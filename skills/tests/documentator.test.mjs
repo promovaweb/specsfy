@@ -126,6 +126,6 @@ test('usa a lista fixa como reserva quando o projeto não está no Git', t => {
 });
 
 test('skill documental é independente e obrigatória após implementação', () => {
-  includes(read('skills/specsfy-documentator/SKILL.md'), ['código existente', 'build_documentation.mjs']);
+  includes(read('skills/specsfy-documentator/SKILL.md'), ['from existing code, manifests, and lockfiles', 'build_documentation.mjs']);
   for (const path of ['skills/specsfy-06-implement/references/implement.md', 'skills/Spec.md']) includes(read(path), ['specsfy-documentator']);
 });

@@ -222,7 +222,7 @@ Toda skill que executa trabalho numa spec segue estes passos, nos dois
 fluxos. No `classic`, eles são o único acréscimo à v1.
 
 1. **Quem executa.** Antes de executar uma tarefa, rode
-   `specsfy agents resolve <spec> <tarefa>` (tool `agents_resolve`). Quando
+   `specsfy agents roles resolve <spec> <tarefa>` (tool `agents_resolve`). Quando
    o papel aponta outro agente e o ambiente permite lançá-lo, entregue a
    tarefa pelo comando de lançamento informado. Sem como lançar, execute e
    registre o desvio na nota da entrada de tempo.

@@ -21,7 +21,7 @@ Verify the project root via `specsfy-setup` when not already confirmed in the se
 - **Skill language:** English.
 - **Output language:** Write chat messages, comment replies, questions, attachment descriptions, and summaries in the project's configured language (`.specsfy/project.json`, e.g., `pt-BR` or `en`).
 - **Interaction mode:** `questions`.
-- **Question protocol:** Use `specsfy questions ask` (`questions_ask`) directly whenever structured input from a person is needed.
+- **Question protocol:** Use `specsfy questions ask` (`questions_ask`) directly whenever structured input from a person is needed, falling back to the Numbered Questions Contract in `.specsfy/Spec.md` only when MCP is unavailable.
 
 ## Commands & MCP Tools
 
@@ -39,7 +39,7 @@ Verify the project root via `specsfy-setup` when not already confirmed in the se
 | Action | CLI Command | MCP Tool |
 | --- | --- | --- |
 | List comments | `specsfy comments list [<spec>] [--status open\|planned\|applied\|dismissed]` | `comments_list` |
-| Show one comment | `specsfy comments show <id>` | `comments_show` |
+| Show one comment | `specsfy comments show <id>` | `comments_list` |
 | Add a comment | `specsfy comments add <spec> --text "<text>" [...]` | `comments_add` |
 | Reply to a comment | `specsfy comments reply <id> --text "<text>"` | `comments_reply` |
 | Resolve or dismiss | `specsfy comments set <id> --status <state> --resolution "<text>"` | `comments_set` |

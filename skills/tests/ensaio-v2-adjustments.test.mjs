@@ -188,8 +188,8 @@ test('Spec.md explica seção 19 criada pelo binário e skills 04 e 05 não repe
   assert.match(contract, /pelo binário no primeiro comentário/i);
 
   const skill05 = read('skills/specsfy-05-tasks/SKILL.md');
-  assert.match(skill05, /agrup\w*[^.\n]{0,40}por requisito/i);
-  assert.match(skill05, /sem interface/i);
+  assert.match(skill05, /may group ACs of the same requirement \(`US`\/`FR`\/`NFR`\)/);
+  assert.match(skill05, /Headless slices may group/);
 
   const selfEquivalent = /`([^`]+)`,?\s+equivalente a\s+`\1`/u;
   for (const path of ['skills/specsfy-04-validate/SKILL.md', 'skills/specsfy-05-tasks/SKILL.md']) {

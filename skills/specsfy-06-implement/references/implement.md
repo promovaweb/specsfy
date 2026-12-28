@@ -23,7 +23,7 @@ decompor tarefas (use a skill `specsfy-05-tasks`) ou mudar o comportamento acord
 - A rastreabilidade não tem lacunas e cada `AC`, `FR`, `NFR` e item da
   Definition of Done aponta para comprovação atual.
 - `specsfy context monitor --check` retorna `CURRENT` e
-  `specsfy docs build --check` passa.
+  `specsfy docs generate --check` passa.
 - `Delivery Gate: Passed`, `Status: Reviewing` e a spec está em `review/`.
 
 ## Proteção obrigatória do banco
@@ -124,7 +124,7 @@ são sequenciais.
    somente após `SAFE`. Registre falhas preexistentes para não atribuí-las à
    nova mudança.
 7. Antes da primeira alteração de produção, execute
-   `specsfy specs transition <id> in-progress` (tool MCP `specs_transition`),
+   `specsfy specs transition <id> in-progress` (tool MCP `spec_transition`),
    que define `Status: Implementing` e `Delivery Gate: In Progress` (ou ajuste
    o gate explicitamente com `specsfy specs gate <id> delivery "In Progress"`). Com
    `ClickUp Task` e ClickUpfy presentes, mova a tarefa remota para
@@ -174,7 +174,7 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
 
 0. **Registro.** Quando o binário estiver instalado, siga o `Registro de
    trabalho` de `.specsfy/Spec.md`: rode
-   `specsfy agents resolve <spec> TNNN` (tool `agents_resolve`) para saber
+   `specsfy agents roles resolve <spec> TNNN` (tool `agents_resolve`) para saber
    quem executa e abra a tarefa com
    `specsfy tasks status <spec> TNNN in_progress` (tool `tasks_status`),
    que marca `[~]` e abre a entrada de tempo. Só uma tarefa por spec fica
@@ -332,7 +332,7 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
    arquivo, aplicação e consulta de estado;
 6. `specsfy context monitor --project <raiz> --check` em `CURRENT`, com
    `--paths` quando a cópia não tiver Git;
-7. `specsfy-documentator` com `specsfy docs build --project <raiz> --check`
+7. `specsfy-documentator` com `specsfy docs generate --project <raiz> --check`
    aprovado;
 8. nenhuma tarefa de revisão `R` aberta na seção `Comentários e
    revisão`: `specsfy tasks delivery <spec>` sem `--preview` e
@@ -342,7 +342,7 @@ Quando todas as tarefas da seção 14 estiverem marcadas, execute em sequência:
 
 Com tudo comprovado, altere `Delivery Gate` para `Passed`, defina
 `Status: Reviewing` e execute `specsfy specs transition <id> review` (tool MCP
-`specs_transition`). O aceite final e a mudança para
+`spec_transition`). O aceite final e a mudança para
 `completed` pertencem à skill `specsfy-04-validate`. Se alguma comprovação faltar,
 não declare conclusão.
 

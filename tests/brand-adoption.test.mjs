@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {existsSync,readFileSync} from 'node:fs';
 import {join,relative,dirname} from 'node:path';
-import {ROOT,read} from './helpers.mjs';
+import {ROOT,read,usesSpecsfyLogo} from './helpers.mjs';
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
 const removed=['mark.svg','favicon.svg','logo/logo.md'];
 test('READMEs rastreados adotam logo canônico com fallback PNG',()=>{
- const files=execFileSync('git',['ls-files','-z'],{cwd:ROOT,encoding:'utf8'}).split('\0').filter(path=>(path.endsWith('/README.md')||path==='README.md'));assert.ok(files.length);
+ const files=execFileSync('git',['ls-files','-z'],{cwd:ROOT,encoding:'utf8'}).split('\0').filter(usesSpecsfyLogo);assert.ok(files.length);
  for(const path of files){const text=read(path);if (path === "README.md") { includes(text, ['srcset="brand/logo/icon.svg"', 'src="brand/logo/icon.png"', 'alt="Specsfy"']); continue; }
  const logo=relative(dirname(join(ROOT,path)),join(ROOT,'brand/logo')).replaceAll('\\','/');includes(text,[`<source srcset="${logo}/icon.svg" type="image/svg+xml">`,`<img src="${logo}/icon.png" alt="Logo do Specsfy" width="128">`]);for(const asset of removed)assert.ok(!text.includes(asset),path+': '+asset);
  }
@@ -35,5 +35,5 @@ test('paleta e tokens seguem as cores canônicas',()=>{
 test('build do manual rastreia fontes atuais do logo',()=>{
  assert.ok(existsSync(join(ROOT,'brand/Specsfy-Manual-de-Marca.pdf')));assert.ok(!existsSync(join(ROOT,'brand/guide/Specsfy-Manual-de-Marca.pdf')));
  includes(read('.pdf/build-brand-guide.sh'),['OUT_PDF="$BRAND_ROOT/Specsfy-Manual-de-Marca.pdf"','$BRAND_ROOT/logo/LOGO.md','$BRAND_ROOT/logo/icon.svg','$BRAND_ROOT/logo/icon.png']);
- includes(read('Makefile'),['brand/logo/LOGO.md','brand/logo/icon.svg','brand/logo/icon.png','brand/guide/brand-guide.md','brand/guide/template.html','brand/style-guide.html','.pdf/build-brand-guide.sh','.pdf/style.css']);includes(read('README.md'),['make brand-guide']);includes(read('.pdf/style.css'),['@page','--brand-black: #00161E','--brand-white: #F2F8F9','Manrope','JetBrains Mono']);
+ includes(read('Makefile'),['brand/logo/LOGO.md','brand/logo/icon.svg','brand/logo/icon.png','brand/guide/brand-guide.md','brand/guide/template.html','brand/style-guide.html','.pdf/build-brand-guide.sh','.pdf/style.css']);includes(read('CONTRIBUTING.md'),['make brand-guide']);includes(read('.pdf/style.css'),['@page','--brand-black: #00161E','--brand-white: #F2F8F9','Manrope','JetBrains Mono']);
 });

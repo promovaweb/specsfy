@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readdirSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {ROOT,read} from './helpers.mjs';
+import {ROOT,linksTo,read} from './helpers.mjs';
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
 const user=path=>read('docs/user/'+path),develop=path=>read('docs/develop/'+path);
 const base=['specsfy-00-mvp','specsfy-01-inbox','specsfy-02-backlog','specsfy-03-specify','specsfy-04-validate','specsfy-05-tasks','specsfy-06-implement','specsfy-update-spec','specsfy-interviewer','specsfy-milestones','specsfy-mockup-review','specsfy-changelog','specsfy-bug-report','specsfy-bug-fix'];
@@ -14,11 +14,11 @@ test('docs contém somente as árvores user e develop',()=>{
 test('portal do usuário cobre a jornada completa',()=>{
  const portal=user('README.md');
  const routes={'Instalação':'installation.md','Primeiro projeto':'getting-started.md','Metodologia':'method.md','Inbox':'inbox.md','CLI e TUI':'cli.md','Informações permanentes do projeto':'project-context.md','Especialistas':'specialists.md','Documentação do sistema':'system-documentation.md','Mudanças posteriores':'update-spec.md','Laravel':'laravel.md','Next.js':'nextjs.md','Skills base':'skills/README.md','Milestones':'milestones.md'};
- for(const [label,target] of Object.entries(routes)){includes(portal,[label,`](${target})`]);assert.ok(existsSync(join(ROOT,'docs/user',target)));}
+ for(const [label,target] of Object.entries(routes)){includes(portal,[label]);assert.ok(linksTo(portal,target),target);assert.ok(existsSync(join(ROOT,'docs/user',target)));}
  includes(portal.toLowerCase(),['ideia','especificação','teste','implementação','progresso','exemplo']);
 });
 test('referência do método explica os contratos transversais',()=>{
- includes(user('method-reference.md'),['## A spec como registro único','## Effort','### Faixas e perfis','### Quando atualizar','### Effort não é prioridade','## Estados e transições','### Retornos permitidos','## Gates','### Definition Gate','### Plan Gate','### Delivery Gate','## Anatomia completa da spec','### Ato I: seções 1 a 7','### Ato II: seções 8 a 15','### Ato III: seções 16 a 18','## Identificadores e rastreabilidade','## Tarefas, pesquisa e progresso','## Dúvidas frequentes']);
+ includes(user('method-reference.md'),['## A spec como registro único (`spec.json` e `spec.md`)','## Os 10 blocos do contrato estruturado','## Effort','| Effort | Perfil exibido |','Para recalibrar depois de uma nova descoberta','O número não representa horas, custo nem prazo prometido','## Estados e transições','### Retornos permitidos','## Os quatro atos e seus gates','### Ato I e Definition Gate','### Ato II e Mockup Gate','### Ato III e Plan Gate','### Ato IV e Delivery Gate','## Fases da milestone','## Identificadores e rastreabilidade','## Tarefas, perguntas e progresso','## Dúvidas frequentes']);
 });
 test('guia de documentação explica geração e manutenção',()=>{
  includes(user('system-documentation.md'),['## O que esta documentação explica','## O que é gerado e o que é preservado','## Como ler cada documento','## Procedimento depois de uma mudança','## Situações que impedem a conclusão','docs/architecture.md','docs/database.md','docs/flows.md','docs/testing.md','docs/integrations.md','.specsfy/PACKAGES.md']);

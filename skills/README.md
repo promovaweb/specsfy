@@ -35,8 +35,7 @@ Specs pertencem a cada projeto consumidor. A raiz do monorepo
 executa este catálogo. A identidade pertence a [`brand/`](../brand/).
 Conhecimento técnico opcional pertence a
 [`specialists/`](../specialists/) e é instalado
-pelo binário `specsfy`, do repositório
-[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli).
+pelo binário `specsfy`.
 
 ## Metodologia executável
 
@@ -252,14 +251,11 @@ specsfy-{base-<responsabilidade>|setup|documentator|aux-<responsabilidade>}/
 
 ## Disponibilizar as skills
 
-O binário compilado por plataforma sai em cada GitHub Release e dispensa o
-Node.js. O pacote npm `@promovaweb/specsfy` e o lançador de `get.specsfy.dev`
-são wrappers em Node.js que baixam e conferem esse binário na primeira
-execução. Para materializar o
-catálogo base:
+O binário da 2.0 está em beta, tem um executável por plataforma e dispensa o
+Node.js. Para materializar o catálogo base:
 
 ```bash
-npm install --global @promovaweb/specsfy
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --beta
 specsfy install
 ```
 

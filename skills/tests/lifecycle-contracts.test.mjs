@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { ROOT, read, temporary, put, node } from '../../tests/helpers.mjs';
 
+import { BACKLOG } from '../../tests/skill-contracts.mjs';
+
 const skillText = name => read(`skills/${name}/SKILL.md`);
 const normalized = text => text.split(/\s+/).join(' ');
 const backlog = skillText('specsfy-02-backlog');
@@ -13,20 +15,20 @@ const specify = skillText('specsfy-03-specify');
 const update = skillText('specsfy-update-spec');
 
 test('backlog reanalisa contexto e limita perguntas por área', () => {
-  for (const source of [backlog, mcr]) for (const term of ['no máximo oito perguntas por área', 'contexto acumulado e as novas respostas', 'enquanto existir lacuna aplicável']) assert.ok(normalized(source).includes(term), term);
+  for (const [source, terms] of [[backlog, BACKLOG.cycle], [mcr, ['no máximo oito perguntas por área', 'contexto acumulado e as novas respostas', 'enquanto existir lacuna aplicável']]]) for (const term of terms) assert.ok(normalized(source).includes(term), term);
 });
 test('Avançar aparece desde a primeira pergunta', () => {
-  for (const source of [backlog, mcr]) for (const term of ['desde a primeira rodada', '`Avançar`']) assert.ok(source.includes(term), term);
+  for (const [source, terms] of [[backlog, BACKLOG.advance], [mcr, ['desde a primeira rodada', '`Avançar`']]]) for (const term of terms) assert.ok(normalized(source).includes(term), term);
 });
 test('Avançar registra encerramento ou adiamento sem passar o gate', () => {
-  for (const term of ['encerra definitivamente', 'responde depois', 'Área encerrada pelo usuário', 'Área adiada pelo usuário', 'Status: Draft', 'Definition Gate: Pending']) assert.ok(backlog.includes(term), term);
+  for (const term of [...BACKLOG.advance, ...BACKLOG.advanceRecord]) assert.ok(normalized(backlog).includes(term), term);
 });
 test('specify e update delegam perguntas materiais ao backlog', () => {
-  assert.ok(normalized(specify).includes('carregue a skill `specsfy-02-backlog` para executar o ciclo'));
-  for (const source of [specify, update]) assert.ok(normalized(source).includes('retome esta skill ao final do ciclo'));
+  assert.ok(normalized(specify).includes('transition automatically to `specsfy-02-backlog` and resume with the resulting brief'));
+  assert.ok(normalized(update).includes('retome esta skill ao final do ciclo'));
 });
 test('Avançar não reabre imediatamente a mesma conversa', () => {
-  for (const source of [specify, update, skillText('specsfy-04-validate')]) assert.ok(normalized(source).includes('não reabra o mesmo ciclo'));
+  for (const [source, term] of [[specify, 'do not reopen the same loop on resume'], [update, 'não reabra o mesmo ciclo'], [skillText('specsfy-04-validate'), 'without reopening the same loop']]) assert.ok(normalized(source).includes(term), term);
 });
 test('update-spec preserva nome e metadados canônicos', () => {
   assert.ok(update.includes('name: specsfy-update-spec'));

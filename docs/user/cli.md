@@ -23,17 +23,14 @@ Markdown de duas colunas, `Campo` e `Valor`, com um metadado por linha.
 
 ## Instalação e atualização
 
-Para instalar o lançador pelo npm, use:
+Para instalar a versão beta da 2.0, use:
 
 ```bash
-npm install --global @promovaweb/specsfy
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --beta
 specsfy --version
 ```
 
-O pacote npm e o lançador disponível em `get.specsfy.dev` exigem Node.js 18
-ou superior. Ambos baixam e conferem o binário na primeira execução.
-Para usar o CLI sem Node.js, baixe o executável da sua plataforma na
-[GitHub Release do binário](https://github.com/promovaweb/specsfy-cli/releases).
+O instalador baixa o executável do seu sistema e confere o SHA-256.
 
 Depois de instalar o programa, prepare o projeto consumidor:
 
@@ -213,14 +210,14 @@ specsfy context stack --project .
 specsfy context rule --project . --section "Testes" --rule "Pest em PHP."
 specsfy context database --project .
 specsfy context usage 0001 --json
-specsfy docs build --project .
-specsfy docs build --project . --check
+specsfy docs generate --project .
+specsfy docs generate --project . --check
 ```
 
 `context monitor --check` marca `status: pending` e sai com `10` quando um
 documento derivado ficou desatualizado. `context usage` estima o custo de leitura.
 Para os campos de `context data`, consulte a [referência do CLI](cli-reference.md#contexto-do-projeto).
-`docs build --check` sai com `10` quando a documentação está desatualizada.
+`docs generate --check` sai com `10` quando a documentação está desatualizada.
 
 ## Milestones
 

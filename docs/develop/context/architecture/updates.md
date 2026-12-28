@@ -35,15 +35,15 @@ instalação, o intervalo de consulta ou a forma de publicação.
 
 O código e os testes do binário implementam esta política, em
 `src/domain/updater.ts` e `tests/domain/updater.test.ts` do
-[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). A
-última GitHub Release do `specsfy-cli` define a versão distribuída. O cache
+[`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli). O
+endereço público `https://media.promovaweb.com/specsfy/releases` define a versão
+distribuída: `latest.json` nomeia a estável e `beta.json`, a de teste. O cache
 apenas reduz consultas e nunca autoriza uma troca.
 
 ## Fluxo
 
-1. `specsfy upgrade` consulta `releases/latest` da API do GitHub, com o token
-   de `github.token`, `GH_TOKEN`, `GITHUB_TOKEN` ou `gh auth token` quando
-   houver.
+1. `specsfy upgrade` consulta o canal da versão em uso: `beta.json` numa
+   pré-release e `latest.json` numa estável. Nenhum token é enviado.
 2. Com `--check`, ou quando a versão publicada não supera a atual, o command
    só informa as duas versões.
 3. Caso contrário, a origem da instalação decide a troca:

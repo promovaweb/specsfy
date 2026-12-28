@@ -30,7 +30,7 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 When finishing this stage or detecting work belonging to another stage:
 - Within scope: announce the detected gap and resolve it in place.
-- Changing responsibility: announce `Automatic transition: specsfy-02-backlog → <target> — reason: <reason> — expected outcome: <outcome>` (in the project language) and load the target skill immediately without asking for confirmation.
+- Changing responsibility: announce `Automatic transition: specsfy-02-backlog → <target> — reason: <reason> — expected outcome: <outcome>` (in the project language) and load the target skill immediately without asking for confirmation, and continue in the same conversation.
 - Resuming after a fix: announce `Automatic resume: <source> → specsfy-02-backlog — resolved: <result>` and continue.
 Re-evaluate state after every handoff to avoid loops. Sensitive actions still require explicit confirmation.
 
@@ -61,7 +61,7 @@ When the item comes from a milestone derived from `.specsfy/mvp.json` / `MVP.md`
 
 1. Preserve the original formulation from the conversation, `specs/inbox/`, or a promoted project task (`TASK-NNNN`). Separate statement, inference, and open item.
 2. Confirm the context clarifies: perceived problem, affected/benefited person, expected outcome/value, and enough context to distinguish it from similar requests.
-3. If any essential element is missing or ambiguous, ask one high-impact question per round via `questions_ask`. Do not turn this into a fixed questionnaire.
+3. If any essential element is missing or ambiguous, ask one high-impact question per round via `questions_ask`. Reassess the gaps after each answer. Do not turn this into a fixed questionnaire.
 4. Do not create or update the backlog file while an essential element remains missing.
 
 ## Create or Update the Item
@@ -112,7 +112,7 @@ Run up to 8 questions per area via `questions_ask` (or the Numbered Questions Co
 3. Pick the single real gap with highest `impact × uncertainty`.
 4. Record the raw answer, normalized decision, and effects.
 
-When reaching 8 questions, present a synthesis, record open gaps, and stop unless the user explicitly requests more rounds. Support `Advance` from round 1: confirm whether to close the area permanently, defer it, or keep answering; never fill skipped answers by inference. If the user explicitly delegates a decision, apply the recommended option within scope and record it as `Delegated choice` with authorization source and scope.
+When reaching 8 questions, present a synthesis, record open gaps, and stop unless the user explicitly requests more rounds. Support `Advance` from round 1: confirm whether to close the area permanently, defer it, or keep answering; never fill skipped answers by inference. On closure, record `Área encerrada pelo usuário: <area>` and do not ask again unless the user reopens it; on deferral, record `Área adiada pelo usuário: <area>` and keep the unanswered points for later. While applicable gaps remain, the derived spec keeps `Status: Draft` and `Definition Gate: Pending`. If the user explicitly delegates a decision, apply the recommended option within scope and record it as `Delegated choice` with authorization source and scope.
 
 When the journey depends on persisted domain data not yet captured in `.specsfy/DATABASE.md`, transition automatically to `specsfy-setup` (`data-discovery` mode) and resume once confirmed.
 

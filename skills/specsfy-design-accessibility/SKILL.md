@@ -14,6 +14,17 @@ configured language (`pt-BR` or `en`).
 Read [references/wcag-checklist.md](references/wcag-checklist.md) for the
 keyboard walkthrough, ARIA widget contracts, and manual verification script.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Core Rules
 
 1. **Native HTML first.** Use `<button>`, `<a>`, `<input>`, `<select>`,

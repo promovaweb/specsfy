@@ -8,6 +8,17 @@ import { spawnSync } from 'node:child_process';
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const read = path => readFileSync(join(ROOT, path), 'utf8');
 
+/**
+ * READMEs que levam o logo do Specsfy. Ficam fora `agents/` (instalado no projeto
+ * de quem usa, onde o caminho do logo não existiria), a cópia desse kit no example
+ * e o que o binário gera nele para a Agenda Clara, que tem marca própria.
+ */
+const WITHOUT_LOGO = ['agents/', 'example/.specsfy/agents/', 'example/brand/', 'example/docs/blueprint/'];
+export const usesSpecsfyLogo = path => (path === 'README.md' || path.endsWith('/README.md')) && !WITHOUT_LOGO.some(prefix => path.startsWith(prefix));
+
+/** Confere um link Markdown para a página, com ou sem o prefixo `./`. */
+export const linksTo = (text, target) => text.includes(`](${target})`) || text.includes(`](./${target})`);
+
 /** Lê o corpo e as referências autorais de um especialista. */
 export function readSpecialist(name) {
   const directory = `specialists/specsfy-specialist-${name}`;

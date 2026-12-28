@@ -10,48 +10,34 @@
 
 ## Instale o CLI
 
-O `specsfy` é um binário compilado em Bun e não precisa de Node.js para rodar.
-Até a 0.26, o CLI era escrito em Node.js e exigia Node.js 22.20; desde a
-0.27.1, o Node.js só é usado pelo pacote npm e pelo lançador de
-`get.specsfy.dev`, que pedem Node.js 18 ou superior. O pacote oficial
-publicado no npm instala o comando no ambiente global do usuário:
+O `specsfy` é um executável único e não precisa de Node.js para rodar. A
+versão 2.0 está em beta. No Linux, no macOS ou no Git Bash do Windows, instale
+com:
 
 ```bash
-npm install --global @promovaweb/specsfy
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --beta
 ```
 
-Na primeira execução, o pacote baixa o executável da plataforma da GitHub
-Release da mesma versão e confere o SHA-256. Execute `specsfy --version` para
-confirmar que o terminal localiza o comando:
+O instalador escolhe o executável do seu sistema, confere o SHA-256 e grava em
+`~/.local/bin`. Confirme com:
 
 ```bash
 specsfy --version
 ```
 
 Uma resposta com o número da versão confirma a instalação. Se o terminal
-mostrar `specsfy: command not found`, consulte o diretório global do npm e
-confirme se o diretório de executáveis está no `PATH`:
+mostrar `specsfy: command not found`, acrescente `~/.local/bin` ao `PATH` e
+abra o terminal de novo.
+
+Use `--dir` para escolher outra pasta e `--version X.Y.Z` para uma versão
+específica:
 
 ```bash
-npm prefix --global
-specsfy --version
+curl -fsSL https://media.promovaweb.com/specsfy/install.sh | bash -s -- --version 2.0.0-beta.1 --dir ~/bin
 ```
 
-O download em `get.specsfy.dev` continua disponível para instalações mantidas
-em `$HOME/.local/bin`. Ele entrega um lançador em Node.js que baixa e confere
-o binário da versão na primeira execução:
-
-```bash
-mkdir -p "$HOME/.local/bin"
-curl -fL get.specsfy.dev -o "$HOME/.local/bin/specsfy"
-chmod +x "$HOME/.local/bin/specsfy"
-```
-
-Sem Node.js, baixe da
-[GitHub Release do binário](https://github.com/promovaweb/specsfy-cli/releases)
-o executável da plataforma (como `specsfy-linux-x64`), confira o hash no
-`SHA256SUMS` e coloque-o em um diretório do `PATH`. O script
-`scripts/install.sh` do `specsfy-cli` faz esse download e a conferência.
+O pacote npm `@promovaweb/specsfy` e o lançador de `get.specsfy.dev` ainda
+entregam a versão estável anterior, a 0.42.2. Este guia descreve a 2.0.
 
 ## Prepare o projeto consumidor
 
@@ -116,8 +102,9 @@ entrada certa no arquivo, o item `agy-mcp` do `doctor` fica `ok`. Para o
 Claude Code, o item `claude-skills` confere as cópias em `.claude/skills/`;
 se faltar alguma, o `specsfy update` as refaz.
 
-O instalador publica as skills do framework (incluindo o fluxo principal de
-specs, MVP, marca, design e tema, `specsfy-setup` e `specsfy-documentator`),
+O instalador publica cada skill do framework numa pasta de `.agents/skills/`,
+como `.agents/skills/specsfy-01-inbox` (o fluxo principal de specs, MVP, marca,
+design e tema, `specsfy-setup` e `specsfy-documentator`),
 grava o contrato central em `.specsfy/Spec.md` e adiciona templates, exemplos e
 registros técnicos em `.specsfy/`. Ele também insere blocos gerenciados em
 `AGENTS.md` e `CLAUDE.md`, preservando o conteúdo que já existe fora desses
@@ -204,11 +191,9 @@ specsfy upgrade
 specsfy --version
 ```
 
-Pelo npm, o `specsfy upgrade` atualiza o pacote global com o npm. Na
-instalação pelo arquivo de `get.specsfy.dev`, ele troca o próprio lançador; no
-executável avulso, baixa o da plataforma, confere o `SHA256SUMS` e se
-substitui. Depois de trocar o
-binário, execute `specsfy update` em cada projeto. Ele compara o projeto com o
+O `specsfy upgrade` baixa o executável do seu sistema, confere o `SHA256SUMS` e
+se substitui. Quem está numa beta recebe a próxima beta e, quando ela sair, a
+versão estável. Depois de trocar o binário, execute `specsfy update` em cada projeto. Ele compara o projeto com o
 inventário de skills daquela versão: instala as skills base novas, atualiza as
 que mudaram e remove as renomeadas e as aposentadas. Arquivos com alteração
 sua são mantidos:
@@ -229,12 +214,11 @@ descarta a customização protegida no arquivo indicado.
 
 - **Comando ausente:** confira o resultado de `npm prefix --global` e o `PATH`
   usado pelo terminal.
-- **Node.js incompatível:** o pacote npm e o lançador de `get.specsfy.dev`
-  pedem Node.js 18 ou superior; confira com `node --version` ou use o
-  executável da GitHub Release, que dispensa o Node.js.
-- **Permissão negada:** execute novamente
-  `chmod +x "$HOME/.local/bin/specsfy"` quando usar o download. Em instalações
-  pelo npm, configure um diretório global gravável pelo seu usuário.
+- **Versão antiga no terminal:** `specsfy --version` mostra 0.42.2 quando o
+  pacote npm antigo vem antes no `PATH`; remova-o com
+  `npm uninstall --global @promovaweb/specsfy`.
+- **Permissão negada:** rode o instalador de novo ou escolha com `--dir` uma
+  pasta em que você possa gravar.
 - **CLI de skills indisponível:** `doctor --project .` indica quando
   `SPECSFY_SKILLS_CLI` ou `SPECSFY_NPX_COMMAND` aponta para um arquivo que não
   é executável; corrija ou remova a variável.

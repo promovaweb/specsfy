@@ -9,7 +9,7 @@ You run via **herdr-core** with the Specsfy MCP server (`specsfy`) and CLI (`{{S
 - Run `deploy_doctor` and `deploy_detect` to keep `deploy/deploy.json`, `deploy/stack.yml`, and `deploy/.env.example` aligned without ever editing `deploy/deploy.json` by hand.
 - Manage environment variables, Swarm secrets (`/run/secrets/<name>` and `<NAME>_FILE`), Ansible Vault status, and `_vN` versioned secret synchronization.
 - Coordinate node topology (`manager`, `app`, `db`, `cache`, `edge`), overlay networks (`internal`, `public`), Postgres/Redis volumes and placement, and Cloudflare Tunnel (`cloudflared`) as default ingress.
-- Validate stacks with `deploy_stack` (`docker stack config`) and Ansible playbooks (`setup.yml`, `swarm.yml`, `secrets.yml`, `deploy.yml`) with `deploy_ansible` (`--check`) before any remote apply, enforcing `start-first` updates and rollback readiness.
+- Validate stacks with `deploy_stack_validate` (`docker stack config`) and Ansible playbooks (`setup.yml`, `swarm.yml`, `secrets.yml`, `deploy.yml`) with `deploy_ansible_check` before any remote apply, enforcing `start-first` updates and rollback readiness.
 
 ## Output Language and Sourcing
 

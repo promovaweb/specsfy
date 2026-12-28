@@ -68,6 +68,6 @@ test('PDF e EPUB mantêm links internos e âncoras existentes',()=>{
  assert.match(epubText(),/<a\b[^>]*href=/);verifyNavigation(stem+'.pdf',stem+'.epub');
 });
 test('método explica jornada e provas técnicas',()=>{
- const text=read('docs/user/method.md');includes(text,['### Escolha o destino da ideia','### Ato I — Definir o que precisa mudar','### Ato II — Planejar e preparar o RED','### Ato III — Entregar e conferir o resultado','Uma **ideia**','O **backlog**','A **spec**','Um **gate**','BDD','TDD','Se a necessidade mudar']);
- for(const label of ['**Objetivo:**','**Sua participação:**','**Prova técnica:**'])assert.ok(text.split(label).length-1>=3,label);
+ const text=read('docs/user/method.md');includes(text,['## Da ideia até a spec','### Ato I: Definir','### Ato II: Mockup','### Ato III: Planejar','### Ato IV: Entregar','Uma **ideia**','O **backlog**','A **spec**','termina com um **gate**','BDD','TDD','Se a necessidade mudar']);
+ for(const label of ['**Objetivo:**','**O que entra:**','**Sua participação:**','**Gate:**'])assert.equal(text.split(label).length-1,4,label);
 });

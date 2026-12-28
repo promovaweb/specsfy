@@ -12,8 +12,8 @@ definition → mockup → construction → launch
 ```
 
 - **`definition`**: Specs for the milestone are written and validated in Act I (`Definition Gate: Passed`).
-- **`mockup`**: UI specs (`hasInterface: true`) execute Act II (`mockup`) with fake data, simulated rules, role switcher, and theme. Headless specs (`hasInterface: false`) may run Act III (`plan`) **as a plan only** (no server code / Act IV delivery). Leaving `mockup` requires `specsfy mockup approve --milestone` and zero open mockup suggestions.
-- **`construction`**: All milestone specs execute Act III (server plan + RED tests) and Act IV (implementation, GREEN tests, Delivery Gate).
+- **`mockup`**: UI specs (`hasInterface: true`) execute Act II (`mockup`) with fake data, simulated rules, role switcher, and theme. Headless specs (`hasInterface: false`) may run Act III (`plan`) **as a plan only** (no server code / Act IV delivery). Leaving `mockup` requires `specsfy mockup approve --spec <specs of the milestone>` and zero open mockup suggestions.
+- **`construction`** (project phase `backend` in `specsfy project show`): All milestone specs execute Act III (server plan + RED tests) and Act IV (implementation, GREEN tests, Delivery Gate).
 - **`launch`**: All milestone specs are complete, release version is freely chosen (`specsfy release`), and the milestone closes with human confirmation.
 
 Late specs arriving after `definition` go to the **next milestone**. Urgent production fixes are standalone **hotfix** specs outside the active milestone and produce a patch version.

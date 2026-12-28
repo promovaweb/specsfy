@@ -9,8 +9,15 @@ Turn the confirmed problem and audience into a sharp version 1.0 promise, a
 single core user journey from entry to first value, a numbered `MVP-NNN`
 feature list, and explicit out-of-scope boundaries.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions, feature descriptions, and scope entries in the
   project language.

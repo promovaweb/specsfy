@@ -5,7 +5,7 @@ binário.
 
 ## Por tarefa
 
-1. Descubra quem executa: `specsfy agents resolve <spec> <R>`. Quando o
+1. Descubra quem executa: `specsfy agents roles resolve <spec> <R>`. Quando o
    agente resolvido é outro, delegue pelo comando de lançamento do papel;
    sem como delegar no ambiente, execute e registre o desvio na nota da
    entrada de tempo.

@@ -45,11 +45,11 @@ test('navegação direta pode justificar a ausência de menu principal', t => {
 });
 test('skills base exigem descoberta e entrega da interface', () => {
   const contracts = {
-    'specsfy-02-backlog': ['telas, fluxo de informação', 'menus e navegação principal', 'stack e as telas existentes'],
-    'specsfy-03-specify': ['Interface para pessoas: Sim', 'menus e navegação principal', 'designfy-viewspec', 'viewspec/<id>-<slug>/VIEWSPEC.md'],
-    'specsfy-04-validate': ['menus e navegação principal', 'designfy viewspec validate <id> --json'],
-    'specsfy-05-tasks': ['telas, menus e navegação principal', 'menus e navegação principal', 'IDs de sua checklist'],
-    'specsfy-06-implement': ['designfy-review', 'capturas de celular e desktop'],
+    'specsfy-02-backlog': ['screens, information flow, primary navigation/menus, forms', '`.specsfy/STACK.md`', 'and existing screens'],
+    'specsfy-03-specify': ['`hasInterface: true`', 'Routes, menu entries, visible labels, breadcrumbs', 'specsfy-design-viewspec', 'viewspec/<id>-<slug>/VIEWSPEC.md'],
+    'specsfy-04-validate': ['navigation/menus, forms/actions', 'Missing interface decisions are a `BLOCKER`', 'specsfy-design-viewspec'],
+    'specsfy-05-tasks': ['at least one dedicated `[DESIGN]` task per screen', 'primary navigation/menus from `navigation`, forms and actions', 'the checklist IDs each task executes'],
+    'specsfy-06-implement': ['specsfy-design-review', 'recording the mobile and desktop captures in the spec'],
   };
   for (const [name, terms] of Object.entries(contracts)) includes(skill(name), terms);
   includes(read('skills/specsfy-06-implement/references/implement.md'), ['menus e navegação principal', 'CRUD somente como API']);

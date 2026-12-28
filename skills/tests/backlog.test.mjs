@@ -4,23 +4,22 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {ROOT,read,temporary,put,node} from '../../tests/helpers.mjs';
+import {BACKLOG,flat} from '../../tests/skill-contracts.mjs';
 const skill=read('skills/specsfy-02-backlog/SKILL.md'),template=read('skills/templates/Backlog.md');
 const script=join(ROOT,'skills/specsfy-02-backlog/scripts/iniciar_backlog.mjs');
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
 const defaults={title:'Painel de acompanhamento',idea:'Precisamos de um painel de acompanhamento.',problem:'A equipe não enxerga o andamento das entregas.',person:'Pessoas responsáveis pelo produto.',result:'Visualizar rapidamente o andamento das entregas.',context:'Durante o acompanhamento semanal do produto.'};
 function create(root,overrides={}) {return node(script,[...Object.entries({...defaults,...overrides}).flatMap(([key,value])=>['--'+key,value]),'--root',root]);}
 test('refinamento exige diálogo e campos essenciais',()=>{
-  includes(skill,['## Garantir a captura mínima','problema percebido','pessoa afetada ou beneficiada','resultado ou valor esperado','contexto suficiente para distinguir a entrada','Reavalie as lacunas depois de cada resposta','Não crie nem atualize o arquivo enquanto algum item essencial']);
-  includes(skill.split(/\s+/).join(' '),['lacuna real de maior impacto']);
+  includes(flat(skill),[BACKLOG.minimumHeading,...BACKLOG.essentials,...BACKLOG.reassess,...BACKLOG.oneQuestion]);
   includes(template,['## Pessoa afetada ou beneficiada','## Contexto']);
 });
 test('busca duplicatas e referências antes de criar item',()=>{
-  includes(skill,['## Buscar duplicatas e referências','termos derivados do pedido do usuário','`specs/backlog/*.md`','`specs/<estado>/*/spec.md`','`docs/**/*.md`','possível duplicata','confirme com o usuário']);
+  includes(flat(skill),[BACKLOG.searchHeading,...BACKLOG.searchSources,...BACKLOG.duplicate,...BACKLOG.references]);
   includes(template,['## Referências relacionadas']);
 });
 test('reaproveita respostas confirmadas do MVP',()=>{
-  includes(skill,['## Reaproveitar respostas confirmadas no MVP','specs/milestones/M01.md','Registros confirmados no MVP','converta a declaração em resposta normalizada','Não peça confirmação, escolha ou reformulação']);
-  includes(skill.split(/\s+/).join(' ').toLowerCase(),['pergunte somente por lacuna real']);
+  includes(flat(skill),BACKLOG.mvp);
 });
 test('template usa tabela de metadados',()=>{
   const lines=template.split('\n');assert.equal(lines[0],'# Backlog: {{BACKLOG_NAME}}');assert.equal(lines[2],'| Metainformação | Valor |');assert.equal(lines[3],'| --- | --- |');

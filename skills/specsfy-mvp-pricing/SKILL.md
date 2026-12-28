@@ -9,8 +9,15 @@ Model the commercial structure and the concrete **Numbers** (`Números`) that
 the Specsfy MVP panel displays: plan prices, monthly operating cost, and how
 many paying customers cover monthly costs.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions, explanations, and currency labels in the
   project language.

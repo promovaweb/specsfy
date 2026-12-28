@@ -5,6 +5,11 @@ description: Compiles and structures the canonical editable brand manual (BRAND.
 
 # Brand Manual & PDF Generation
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Consolidate every approved decision from `.specsfy/brand.json` and the files in
@@ -80,7 +85,7 @@ print-ready A4 PDF under `brand/manual/brand-manual.pdf`.
   specsfy brand manual --pdf --project <project-root>
   ```
 
-- **MCP tool (when available):** `brand_manual_pdf` with `{ "project": "<project-root>" }`.
+- **MCP tool (when available):** `brand_manual_build` with `{ "project": "<project-root>" }`.
 - Optional flags (when supported by the installed binary):
   - `--output brand/manual/brand-manual.pdf` — explicit output path;
   - `--input BRAND.md` — explicit Markdown source.

@@ -34,7 +34,7 @@ test('índices hierárquicos encaminham para folhas exatas',()=>{
  assert.deepEqual([...router.matchAll(/\]\(((?:architecture|engineering|data)\/(?!README\.md)[^)]+\.md)\)/g)],[]);
 });
 test('rotas de agentes são exatas e README apresenta o projeto',()=>{
- const agents=read('AGENTS.md'),readme=read('README.md');includes(agents,['docs/develop/context/README.md']);includes(readme,['docs/README.md']);assert.ok(!/`docs\/develop\/context\/(?:architecture|engineering|data)\/`/.test(agents));includes(readme.toLowerCase(),['apresentação']);
+ const agents=read('AGENTS.md'),readme=read('README.md');includes(agents,['docs/develop/context/README.md']);includes(readme,['docs/README.md']);assert.ok(!/`docs\/develop\/context\/(?:architecture|engineering|data)\/`/.test(agents));includes(readme,['## O que é','O Specsfy 2.0 é um framework executável']);
  const project=read('docs/develop/context/project.md');includes(project,['## Limites normativos']);assert.ok(!project.includes('## Capacidades'));
 });
 test('portal docs encaminha públicos sem instruções operacionais',()=>{
@@ -58,7 +58,9 @@ test('módulos mantêm responsabilidades e exclusões na raiz',()=>{
  includes(read('docs/develop/context/architecture/modules.md'),['promovaweb/specsfy','brand/','skills/','docs/','example/','specsfy/','specialists/','hermes/','promovaweb/specsfy-cli']);includes(read('docs/develop/context/architecture/dependencies.md'),['https://github.com/promovaweb/specsfy']);
  const ignores=new Set(read('.gitignore').split(/\r?\n/).map(line=>line.trim()).filter(line=>line&&!line.startsWith('#')));
  for(const name of ['brand','skills','docs','specsfy','specialists','hermes']){assert.ok(!ignores.has('/'+name+'/'));assert.ok(!existsSync(join(ROOT,name,'.git')));}
- const skip=new Set(['.venv','dist','node_modules','vendor']);for(const name of ['brand','docs','example','hermes','skills','specialists','specsfy'])assert.deepEqual(files(join(ROOT,name),'.gitignore',skip),[]);
+ const skip=new Set(['.venv','dist','node_modules','vendor']);for(const name of ['brand','docs','hermes','skills','specialists','specsfy'])assert.deepEqual(files(join(ROOT,name),'.gitignore',skip),[]);
+ // O example é um projeto consumidor: o binário mantém nele só o .gitignore da raiz.
+ assert.deepEqual(files(join(ROOT,'example'),'.gitignore',skip).filter(path=>path!==join(ROOT,'example/.gitignore')),[]);
  for(const pattern of ['/brand/guide/build/','/example/vendor/','/example/node_modules/','/example/storage/logs/*'])assert.ok(ignores.has(pattern),pattern);
  for(const path of ['.gitmodules','specs'])assert.ok(!existsSync(join(ROOT,path)));
  assert.ok(statSync(join(ROOT,'skills')).isDirectory());

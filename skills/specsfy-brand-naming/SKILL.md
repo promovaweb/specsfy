@@ -5,6 +5,11 @@ description: Researches, creates, screens, and compares brand names with indicat
 
 # Brand Naming & Slogan
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Create, screen, and validate brand name candidates and optional verbal

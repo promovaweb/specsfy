@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, relative, dirname } from 'node:path';
-import { ROOT, read } from '../helpers.mjs';
+import { ROOT, read, usesSpecsfyLogo } from '../helpers.mjs';
 const includes = (source, terms) => terms.forEach(term => assert.ok(source.includes(term), term));
 export const brandSteps = [
   ['os novos arquivos SVG e PNG do logo', ctx => { ctx.svgPath = join(ROOT, 'brand/logo/icon.svg'); ctx.pngPath = join(ROOT, 'brand/logo/icon.png'); }],
@@ -14,7 +14,7 @@ export const brandSteps = [
   ['o contrato de identidade visual é inspecionado', ctx => { ctx.manual = read(ctx.manualPath); ctx.brandSources = ['README.md', 'guidelines.md', 'checklist.md', 'guide/brand-guide.md', 'style-guide.html', 'icons/icons.md'].map(path => read('brand/' + path)); }],
   ['variantes proteção tamanho restrições cores e acessibilidade estão definidos', ctx => { includes(ctx.manual, ['## Variantes', '## Proteção e tamanho', '## Restrições']); includes(ctx.brandSources[3], ['## Cores', '## Acessibilidade']); }],
   ['os guias de marca descrevem somente as variantes oficiais', ctx => { const sources = [ctx.manual, ...ctx.brandSources].join('\n'); includes(sources.toLowerCase(), ['encaixe', 'duas peças iguais']); includes(ctx.manual, ['logo-light.svg', 'logo-dark.svg', 'icon-light.svg', 'icon-dark.svg', 'icon.svg', 'icon.png']); for (const asset of ['mark.svg', 'favicon.svg', 'logo/logo.md']) assert.ok(!sources.includes(asset), asset); }],
-  ['os READMEs versionados encontrados recursivamente', ctx => { ctx.readmes = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(path => (path === 'README.md' || path.endsWith('/README.md'))); }],
+  ['os READMEs versionados encontrados recursivamente', ctx => { ctx.readmes = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(usesSpecsfyLogo); }],
   ['a adoção do novo logo nesses arquivos é inspecionada', ctx => { ctx.readmeContents = ctx.readmes.map(path => [path, read(path)]); }],
   ['todos os READMEs usam o SVG canônico com fallback PNG', ctx => { assert.ok(ctx.readmeContents.length); for (const [path, source] of ctx.readmeContents) { if (path === "README.md") { includes(source, ['srcset="brand/logo/icon.svg"', 'src="brand/logo/icon.png"', 'alt="Specsfy"']); continue; } const logo = relative(dirname(join(ROOT, path)), join(ROOT, 'brand/logo')).replaceAll('\\', '/'); includes(source, [`<source srcset="${logo}/icon.svg" type="image/svg+xml">`, `<img src="${logo}/icon.png" alt="Logo do Specsfy" width="128">`]); } }],
   ['a fonte Markdown do guia completo de marca', ctx => { ctx.guide = join(ROOT, 'brand/guide/brand-guide.md'); assert.ok(existsSync(ctx.guide)); }],

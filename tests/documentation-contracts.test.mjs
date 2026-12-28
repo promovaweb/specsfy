@@ -3,7 +3,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 import {join} from 'node:path';
-import {ROOT,read} from './helpers.mjs';
+import {ROOT,linksTo,read} from './helpers.mjs';
+import {BACKLOG,assertOrchestration,flat} from './skill-contracts.mjs';
 const includes=(text,terms)=>{for(const term of terms)assert.ok(text.includes(term),term);};
 const normalize=text=>text.split(/\s+/).join(' ');
 const skill=name=>read(`skills/${name}/SKILL.md`);
@@ -16,8 +17,7 @@ test('contrato e guias publicam a mesma política de handoff',()=>{
 });
 test('skills base aplicam transição e retomada na mesma conversa',()=>{
   for(const name of ['specsfy-02-backlog','specsfy-03-specify','specsfy-04-validate','specsfy-05-tasks','specsfy-06-implement','specsfy-update-spec']){
-    const content=skill(name);includes(content,['## Orquestrar a conversa','Transição automática:','Pendência detectada:']);
-    includes(normalize(content),['Retomada automática:','sem pedir confirmação','carregue imediatamente a skill de destino','mesma conversa']);
+    assertOrchestration(name);
   }
 });
 test('mudança tardia usa uma entrada pública e executável',()=>{
@@ -25,13 +25,13 @@ test('mudança tardia usa uma entrada pública e executável',()=>{
   includes(skill('specsfy-update-spec'),['esqueceu','reabr']);
 });
 test('ciclo do backlog é consistente com os guias públicos',()=>{
-  for(const path of ['skills/Spec.md','skills/specsfy-02-backlog/SKILL.md','docs/user/skills/specsfy-02-backlog.md','docs/user/method.md']){
+  for(const path of ['skills/Spec.md','docs/user/skills/specsfy-02-backlog.md','docs/user/method.md']){
     const text=normalize(read(path)).toLowerCase();
     includes(text,['no máximo oito perguntas por área','`avançar`','encerr']);
     assert.ok(text.includes('exatamente uma pergunta numerada')||text.includes('uma pergunta numerada por rodada'),path);
     assert.ok(text.includes('responder depois')||text.includes('responde depois'),path);
   }
-  includes(normalize(skill('specsfy-02-backlog')),['contexto acumulado e as novas respostas','Área encerrada pelo usuário','Área adiada pelo usuário','Definition Gate: Pending']);
+  includes(flat(skill('specsfy-02-backlog')),[...BACKLOG.oneQuestion,...BACKLOG.reassess,...BACKLOG.cycle,...BACKLOG.advance,...BACKLOG.advanceRecord]);
 });
 
 const pedagogicalOrder = JSON.parse(read('tests/fixtures/pedagogical-order.json'));
@@ -48,7 +48,7 @@ test('portal ensina a mesma sequência e oferece os links',()=>{
   const stages=['## Percurso pedagógico','### 1. Entenda a metodologia','### 2. Instale o Specsfy','### 3. Faça a primeira entrega','### 4. Aprofunde o fluxo base','### 5. Opere o projeto no dia a dia','### 6. Avance quando precisar'];
   const positions=stages.map(stage=>{assert.ok(text.includes(stage),stage);return text.indexOf(stage);});
   assert.deepEqual(positions,[...positions].sort((a,b)=>a-b));
-  for(const path of readingOrder().slice(1))assert.ok(text.includes(']('+path.replace('docs/user/','')+')'),path);
+  for(const path of readingOrder().slice(1))assert.ok(linksTo(text,path.replace('docs/user/','')),path);
 });
 test('ebook consome ordem mantida pelo guia de usuário',()=>{
   includes(read('.ebook/build-ebook.sh'),['ORDER_FILE="$DOCS_ROOT/reading-order.txt"']);
@@ -63,7 +63,7 @@ test('documentador está instalado e recebe handoff após implementação',()=>{
 test('documentador publica contrato de reconstrução completa',()=>{
   const builder=read('skills/specsfy-documentator/scripts/build_documentation.mjs');
   const source=skill('specsfy-documentator');
-  includes(source+builder+read('docs/user/system-documentation.md'),['arquitetura','banco','fluxos','testes','React','Tailwind','pacotes','GitHub']);
+  includes(source+builder+read('docs/user/system-documentation.md'),['arquitetura','database and entities','execution flows','testes','React','Tailwind','pacotes','GitHub']);
   includes(builder,['flowchart','classDiagram','erDiagram','sequenceDiagram']);includes(source,['--check']);
 });
 test('monitor exige documentação para mudanças de aplicação ou banco',()=>{

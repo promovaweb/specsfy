@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
 import { ROOT, read, temporary, put, node } from '../../tests/helpers.mjs';
+import { INBOX, flat } from '../../tests/skill-contracts.mjs';
 const script = join(ROOT, 'skills/specsfy-01-inbox/scripts/capturar_inbox.mjs');
 const importer = join(ROOT, 'skills/specsfy-milestones/scripts/importar_mvp.mjs');
 const template = read('skills/templates/Inbox.md');
@@ -16,8 +17,8 @@ function capture(root, args) {
   return { path, content: readFileSync(path, 'utf8') };
 }
 test('Inbox captura sem perguntas e preserva o texto original', () => {
-  const skill = read('skills/specsfy-01-inbox/SKILL.md').split(/\s+/).join(' ').toLowerCase();
-  includes(skill, ['não faça perguntas','não peça confirmação','texto original','declaração','inferência','a revisar']);
+  const skill = flat(read('skills/specsfy-01-inbox/SKILL.md'));
+  includes(skill, [...INBOX.silent,'**Statement:**','**Inference:**','**To review:**']);
   includes(template, ['## Texto original','## Análise inicial','## Pontos a revisar no futuro','Informações que talvez precisem ser guardadas']);
 });
 test('captura gera timestamp, slug e seções pré-processadas', t => {
