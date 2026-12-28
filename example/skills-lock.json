@@ -14,27 +14,27 @@
     "specsfy-02-backlog": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "5d2979905bb97b59737d72705b22138a5c3c897f81cbf25fd27757ef42df163f"
+      "computedHash": "6e494d4414f9a241c6debf89c9e5a3629e5ebee22c4933f4c5b89418a3d2fc5e"
     },
     "specsfy-03-specify": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "a84b480d06d376eae91d97e0c3bbdeda4da3ba71523182629b68e631ce24d232"
+      "computedHash": "7c47f8e3d2d4266bf1552e9884f8fc391a177e32f617b81fed87432135cce802"
     },
     "specsfy-04-validate": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "f8fad691cfcc3a0f70282153e506f5650327c4982fa3f75716cca5dfaae99a47"
+      "computedHash": "c98d8d0949811fc08adc0c986508d82ba15407d5621157af25d30751774946a8"
     },
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "5fa464ad1db4cee31d736bfe52c0314c5802ba4f9fbff7886b2fd5dffdfea75a"
+      "computedHash": "587d9eaefef31adfb4d4637ab91e509eaaffa87bdcae9cfb261032ec069db3dc"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "9c51402b3676eb047c9afc47c453991217024e3847f67a9d809f011bb50970a2"
+      "computedHash": "b3a08391e76a47539ef64dcf725320e8d02e6345cf02551198ead7eae9a2ae5a"
     },
     "specsfy-agent-builder": {
       "source": "../skills",
@@ -169,7 +169,7 @@
     "specsfy-documentator": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "8385591e7e9c5ced09ea5d2dfd0c5ebdaabe70c78a64197ef651e389a1be0c48"
+      "computedHash": "8f3a85feba918527e643aa47f28887a860385d7a6f751d61f591990d3e7ffd05"
     },
     "specsfy-git": {
       "source": "../skills",
@@ -244,7 +244,7 @@
     "specsfy-setup": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "019b705f04bdea964be92a7fe1e5827fcd286b53331aa02703e0bd0240b6ce30"
+      "computedHash": "d9f0b0ae4450d30bc52d75fc4d909feb0457f774b6b1c7b8c833f01a6693224f"
     },
     "specsfy-specialist-application-security": {
       "source": "../specialists",
@@ -269,7 +269,7 @@
     "specsfy-specialist-delivery": {
       "source": "../specialists",
       "sourceType": "local",
-      "computedHash": "b3b4190152665bde5eca7353a77a38141bf94d5fba0441e332678da2bcc01bf3"
+      "computedHash": "21e986d5c45c79f56fe99155cde687bb356ba662e6ff7d286abe7372509a6428"
     },
     "specsfy-specialist-docker": {
       "source": "../specialists",

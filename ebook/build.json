@@ -2,8 +2,8 @@
   "schema_version": 1,
   "version": "0.42.2",
   "edition": "v0.42.2",
-  "generated_at": "2026-12-28T14:53:46Z",
-  "source_sha256": "5bfe2184beecddbcf8193534f9692d6ee9e4a9a104f0a31679ed8c3c98d546e4",
+  "generated_at": "2026-12-28T20:40:52Z",
+  "source_sha256": "c2ad27a3a92c2c6940e8a1119c61a1f99caa634c9cb292751a89e17109b8eb0e",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -184,11 +184,11 @@
   "artifacts": {
     "pdf": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "5b4d540ed0e9617964c3eddc48791b4f9776ba6906ca07f9d075a85e8ad21995"
+      "sha256": "1e197a0c3a5efb7ab05ac7f63b3fcdb2aea7ae48c31d276341a8258b11f532b1"
     },
     "epub": {
       "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "19dbddd178976efcebc22d1168d898b62a2b4dbe5e3220101e25a04485b852ab"
+      "sha256": "6cbc1092d00a1fa9be11c00c08b3314f50ab0a16eef9a7d370325b134ccd68c3"
     }
   }
 }

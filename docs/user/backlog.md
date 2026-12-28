@@ -202,6 +202,17 @@ Backlog e spec possuem sequências independentes. `BACKLOG-0004` pode originar
 | `Refining` | conversa ou pesquisa leve em andamento |
 | `Ready for specification` | contexto suficiente para criar a especificação |
 | `Promoted` | spec derivada criada e referenciada |
+| `Archived` | item encerrado sem spec, por decisão da pessoa responsável |
+
+## Encerrar um item sem criar spec
+
+Arquive o item quando a necessidade já é atendida ou não compensa o custo:
+
+`specsfy backlog status 0003 Archived --reason "A cobrança já avisa" --by "Ana"`
+
+O arquivo ganha a seção `Arquivamento`, com data, motivo e responsável, e sai
+dos pendentes; o status `Refining` retoma o item. Para retirar a captura, veja
+[Quando a captura sai da Inbox](inbox.md#quando-a-captura-sai-da-inbox).
 
 ## Quando está refinado
 

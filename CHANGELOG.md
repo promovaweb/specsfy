@@ -24,6 +24,13 @@ continua no `CHANGELOG.md` daquele repositório.
   transbordo horizontal, erros do console e imagens que não carregaram.
 - Instalação da versão beta da 2.0 no README e no guia, pelo instalador de
   `media.promovaweb.com/specsfy/install.sh`.
+- `paths` em `.specsfy/migrations.json` declara a pasta própria de migrations,
+  lida pelos validadores de tarefas e de evidência (#57).
+- Migrations do Rails (`db/migrate`, #58) e do Alembic (`alembic/versions`,
+  proposta no PR #60) reconhecidas sem configuração.
+- `Status: Archived` no backlog, para o item encerrado sem spec, e saída da
+  captura pela Inbox com `--backlog` (#63).
+- Rails e RSpec na stack detectada pelo `Gemfile` (parte da #59).
 
 - **Fusão das skills de MVP, Marca e Design no Specsfy 2.0 (29 skills novas no inventário):**
   - Família `specsfy-mvp-*` (10 skills fundidas do MVPFy): `specsfy-mvp-problem`, `specsfy-mvp-audience`, `specsfy-mvp-product`, `specsfy-mvp-market`, `specsfy-mvp-pricing`, `specsfy-mvp-saas`, `specsfy-mvp-technology`, `specsfy-mvp-marketing`, `specsfy-mvp-progress` e `specsfy-mvp-document` (schema `.specsfy/mvp.json` e `MVP.md` com 37 seções e marcadores estáveis).
@@ -116,6 +123,19 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Corrigido
 
+- O `vault.mjs` do especialista de entrega remove do ambiente as fontes
+  herdadas do Vault; o Ansible não avisa mais que a senha é um diretório (#65,
+  correção proposta no PR #66).
+- `check_traceability.mjs` separa em `foreign_markers` o marcador de outra
+  spec que declara o mesmo arquivo de teste (#67).
+- `build_documentation.mjs --check` não depende de `node_modules` nem da
+  plataforma, e regravar conserva as descrições já registradas (#64).
+- Dependências do `example/` atualizadas no npm e no Composer, sem
+  vulnerabilidades conhecidas em 28/12/2026.
+- Os validadores não tomam mais a pasta pessoal como raiz do projeto quando existe
+  `~/.specsfy`, a pasta de dados do CLI.
+- A stack que nega o React ("sem React") não exige componentes React, e a
+  proteção do banco recusa mais comandos do Rails que apagam dados (#59).
 - **CI da branch `v2`:** o job do exemplo instala o executável público do CLI,
   porque o código dele é privado; o `example/` passa para o Storybook 10,
   compatível com o Vite 8; e a skill `specsfy-mockup-review` volta a passar no

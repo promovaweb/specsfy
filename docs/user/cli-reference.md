@@ -185,10 +185,10 @@ specsfy inbox capture \
 ## `specsfy inbox process`
 
 Retira de `specs/inbox/` uma captura integralmente coberta por specs com
-`Definition Gate: Passed` e a guarda em `specs/inbox/processed/`. `--spec` é
-obrigatório e recebe uma ou mais specs separadas por vírgula. Cada spec precisa estar fora de `draft`,
-declarar `Status` diferente de `Draft` e `Definition Gate: Passed` na primeira
-tabela de metadados. Se qualquer spec falhar, nada é movido.
+`Definition Gate: Passed` e a guarda em `specs/inbox/processed/`. `--spec`
+recebe specs separadas por vírgula; `--backlog`, itens com `Status: Archived`.
+Informe ao menos uma das duas. Cada spec precisa estar fora de `draft`, com `Status`
+diferente de `Draft` e `Definition Gate: Passed`. Se algo falhar, nada é movido.
 O comando reescreve referências ao caminho da captura nas specs, no backlog,
 em `PROJECT.md` e nos arquivos Markdown de `.specsfy/`. Com `--json`,
 `data.updated_references` lista os arquivos alterados.

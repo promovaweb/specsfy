@@ -40,6 +40,12 @@ if (testScript) add("Testes", `\`${testScript.replaceAll("|", "\\|")}\``, `\`${p
 if (existsSync(join(directory, "docker-compose.yml")) || existsSync(join(directory, "compose.yaml"))) add("Infraestrutura", "Containers", "arquivo Compose");
 
   if (existsSync(join(directory, "pyproject.toml")) || existsSync(join(directory, "requirements.txt"))) add("Linguagem", "Python", prefix + (existsSync(join(directory, "pyproject.toml")) ? "pyproject.toml" : "requirements.txt"));
+  const gemfile = existsSync(join(directory, "Gemfile")) ? await readFile(join(directory, "Gemfile"), "utf8") : null;
+  if (gemfile !== null) {
+    const gems = new Set([...gemfile.matchAll(/^[ \t]*gem[ \t(]+["']([\w-]+)["']/gmu)].map((match) => match[1]));
+    add("Linguagem", "Ruby", prefix + "Gemfile");
+    for (const [gem, kind, label] of [["rails", "Framework", "Ruby on Rails"], ["rspec-rails", "Testes", "RSpec"], ["rspec", "Testes", "RSpec"]]) if (gems.has(gem) && !(gem === "rspec" && gems.has("rspec-rails"))) add(kind, label, `\`${prefix}Gemfile\` (\`${gem}\`)`);
+  }
   const { go, rust } = await readLaravelManifests(directory);
   if (go.exists) add("Linguagem", "Go", prefix + "go.mod");
   if (go.laravel) {

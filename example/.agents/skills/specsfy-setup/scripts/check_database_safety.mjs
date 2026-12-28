@@ -24,7 +24,9 @@ const destructiveCommands = [
   /\bdb:wipe\b/iu,
   /\bschema:drop\b/iu,
   /\bprisma\s+migrate\s+reset\b/iu,
-  /\b(?:rails|rake)\s+db:(?:drop|reset|setup)\b/iu,
+  /\b(?:rails|rake)\s+db:(?:drop|reset|setup|rollback|purge|truncate_all|seed:replant|migrate:(?:down|redo))\b/iu,
+  // Recria todas as tabelas; no Rails só é seguro com o ambiente de teste explícito.
+  /^(?![^]*\bRAILS_ENV=test\b)[^]*\b(?:rails|rake)\s+db:schema:load\b/iu,
   /\bmanage\.py\s+flush\b/iu,
   /\bdoctrine(?::|\s+)schema(?::|\s+)drop\b/iu,
   /\bsequelize\s+db:drop\b/iu,

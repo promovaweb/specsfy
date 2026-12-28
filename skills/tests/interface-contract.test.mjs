@@ -259,3 +259,12 @@ test('mapeamento do menu exige rótulo e destino de navegação na própria seç
   }
   assert.ok(validate(root, withMenu('- O menu principal tem o item Cupons.\n\n#### Outra seção\n\n- Destino: /cupons.')).includes(menuError));
 });
+test('#59: negar o React na stack não exige componentes React', t => {
+  const root = temporary(t), script = join(ROOT, 'skills/specsfy-05-tasks/scripts/validate_interface_tasks.mjs');
+  const required = stack => {
+    const spec = put(root, 'spec.md', ['| Interface para pessoas | Sim |', '### 10. Interfaces e contratos', '#### Stack e convenções de interface', stack, '#### Blocos React e componentes selecionados', '- Lista própria.', '### 14. Tarefas', '#### Fase de interface', '- [ ] T001 [CODE] Criar a tela de lista em app/frontend/List.vue e atualizar INTERFACE.md — Refs: FR-001 — Depends: none', '### 15. Fim', ''].join('\n\n'));
+    return /T001 exige/.test(node(script, [spec]).stderr);
+  };
+  for (const stack of ['- Vue 3 com Tailwind. Sem React.', '- Não usa React; as telas são em Vue 3.', '- Vue 3, sem Inertia nem React.', '- Vue 3 without React']) assert.equal(required(stack), false, stack);
+  for (const stack of ['- Inertia React com Tailwind 4.', '- React, sem Redux.', '- Não usa Vue, usa React.', '- Não usa Vue e sim React.', '- Sem Vue.\n- React 19']) assert.equal(required(stack), true, stack);
+});

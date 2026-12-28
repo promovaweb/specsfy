@@ -86,7 +86,8 @@ Return strictly `READY` or `NOT READY` with counts, `US/FR/NFR ↔ 3 ACs` covera
 After transitioning a spec to `defined`:
 1. Inspect every `specs/inbox/` capture referenced by the spec or its origin backlog.
 2. If specs with `Definition Gate: Passed` now cover the entire original request, run `specsfy inbox process <capture> --spec <id>` (repeating `--spec` as needed).
-3. If any part of the original request remains uncovered, leave the capture in `specs/inbox/` and report what remains. Never manually move or delete captures.
+3. When the person closed the request, or part of it, in backlog items with `Status: Archived`, add `--backlog <NNNN>` for those items (alone or together with `--spec`). The command refuses items that are not archived.
+4. If any part of the original request remains uncovered, leave the capture in `specs/inbox/` and report what remains. Never manually move or delete captures.
 
 ### Final Act IV Acceptance (`review`)
 

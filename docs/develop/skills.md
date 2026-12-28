@@ -83,8 +83,8 @@ consulta posterior do estado.
 
 O consumidor pode ampliar o reconhecimento dos comandos por meio de
 `.specsfy/migrations.json`, relativo à raiz passada ao validador. O objeto
-contém `apply` e `status`, ambos arrays não vazios de strings com expressões
-regulares JavaScript, compiladas sem flags. Os padrões complementam os
+contém `paths` (pastas relativas à raiz, lidas também pelo
+`validate_tasks.mjs`) e o par `apply` e `status` (expressões regulares sem flags). Os padrões complementam os
 runners nativos. Erros de leitura, JSON ou expressão são devolvidos em
 `errors`, com `result: failed` e código de saída 1 no contrato estrito.
 A ausência do arquivo preserva o comportamento nativo, e o modo legado

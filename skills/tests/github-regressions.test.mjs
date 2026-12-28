@@ -388,3 +388,68 @@ test('aceitação aceita os equivalentes em português e explica o formato quand
   assert.deepEqual(payload.missing, ['AC-001', 'AC-002']);
   assert.ok(payload.hints.some((hint) => hint.includes('AC-001') && hint.includes('Passed')), result.stdout);
 });
+
+test('#67: marcador de outra spec que declara o mesmo teste não é órfão', (t) => {
+  const root = temporary(t);
+  const task = 'T001 [TEST] [TDD] Caso em tests/matriz.test.mjs — Refs: FR-001 — Depends: none\n';
+  put(root, 'specs/completed/0001-a/spec.md', '#### AC-038 Aceite\n- **FR-013**: Listar.\n- [x] ' + task);
+  put(root, 'specs/completed/0003-c/spec.md', '- **FR-020**: Outro assunto.\n- [x] T001 [TEST] [TDD] Caso em tests/outro.test.mjs — Refs: FR-020 — Depends: none\n');
+  const spec = put(root, 'specs/review/0002-b/spec.md', '- **FR-001**: Exportar.\n- [x] ' + task);
+  const trace = (extra = '') => {
+    put(root, 'tests/matriz.test.mjs', '// SPECSFY: FR-001\n'.repeat(3) + '// SPECSFY: AC-038 FR-013\n' + extra);
+    const result = run(script('specsfy-06-implement', 'check_traceability'), [spec, root, '--json'], root);
+    return { status: result.status, ...JSON.parse(result.stdout) };
+  };
+  const shared = trace();
+  assert.equal(shared.status, 0, JSON.stringify(shared));
+  assert.deepEqual(shared.orphan_markers, []);
+  assert.deepEqual(shared.foreign_markers, { 'AC-038': ['0001-a'], 'FR-013': ['0001-a'] });
+  // Um ID que ninguém define, ou de spec que não declara o arquivo, continua órfão.
+  const typo = trace('// SPECSFY: FR-999 FR-020\n');
+  assert.equal(typo.status, 1);
+  assert.deepEqual(typo.orphan_markers, ['FR-020', 'FR-999']);
+});
+
+test('#64: a conferência da documentação não depende de node_modules', (t) => {
+  const root = temporary(t);
+  put(root, 'package.json', '{"name":"app","dependencies":{"alfa":"1.0.0"}}');
+  put(root, 'package-lock.json', JSON.stringify({ lockfileVersion: 3, packages: { '': {}, 'node_modules/alfa': { version: '1.0.0' }, 'node_modules/liga-x64': { version: '2.0.0' }, 'node_modules/liga-arm64': { version: '2.0.0' } } }));
+  const metadata = (name, description) => put(root, `node_modules/${name}/package.json`, JSON.stringify({ name, description, repository: `https://github.com/exemplo/${name}` }));
+  metadata('alfa', 'Faz A | e B'); metadata('liga-arm64', 'Ligação arm64');
+  const build = (...args) => run(script('specsfy-documentator', 'build_documentation'), ['--project', root, ...args], root);
+  assert.equal(build().status, 0);
+  const read = () => readFileSync(join(root, '.specsfy/PACKAGES.md'), 'utf8');
+  const generated = read();
+  assert.match(generated, /Ligação arm64/);
+  // Sem pacotes instalados: a conferência passa e gravar de novo conserva as descrições.
+  rmSync(join(root, 'node_modules'), { recursive: true });
+  assert.equal(build('--check').status, 0, build('--check').stderr);
+  assert.equal(build().status, 0);
+  assert.equal(read(), generated);
+  // Outra plataforma: a conferência passa; gravar acrescenta e não apaga.
+  metadata('liga-x64', 'Ligação x64');
+  assert.equal(build('--check').status, 0, build('--check').stderr);
+  assert.equal(build().status, 0);
+  assert.match(read(), /Ligação x64/); assert.match(read(), /Ligação arm64/); assert.match(read(), /Faz A \\\| e B/);
+  // Mudança real de dependência continua reprovando.
+  put(root, 'package.json', '{"name":"app","dependencies":{"alfa":"1.1.0"}}');
+  assert.equal(build('--check').status, 1);
+});
+
+test('#59: stack reconhece Rails e RSpec pelo Gemfile', (t) => {
+  const root = temporary(t);
+  put(root, 'Gemfile', 'source "https://rubygems.org"\n# gem "sinatra"\ngem "rails", "~> 7.2"\ngroup :test do\n  gem \'rspec-rails\'\nend\n');
+  put(root, 'ferramenta/Gemfile', '# gem "rails"\ngem "rspec"\n');
+  assert.equal(run(script('specsfy-setup', 'update_stack'), ['--project', root], root).status, 0);
+  const stack = readFileSync(join(root, '.specsfy/STACK.md'), 'utf8');
+  for (const row of ['| Linguagem | Ruby | Gemfile |', '| Framework | Ruby on Rails | `Gemfile` (`rails`) |', '| Testes | RSpec | `Gemfile` (`rspec-rails`) |', '| Testes | RSpec | `ferramenta/Gemfile` (`rspec`) |']) assert.ok(stack.includes(row), row + '\n' + stack);
+  assert.equal(stack.match(/Ruby on Rails/g).length, 1);
+});
+
+test('a pasta pessoal com ~/.specsfy não vira raiz do projeto nos validadores', (t) => {
+  const home = temporary(t);
+  put(home, '.specsfy/migrations.json', '{ inválido');
+  const spec = put(home, 'projeto/spec.md', '- **FR-001**: Persistir.\n### 14. Tarefas\n- [ ] T001 [CODE] [MIGRATION] Criar migrations/001.sql — Refs: FR-001 — Depends: none\n');
+  const result = spawnSync(process.execPath, [script('specsfy-05-tasks', 'validate_tasks'), spec, '--allow-draft', '--json'], { encoding: 'utf8', cwd: dirname(spec), env: { ...process.env, HOME: home, USERPROFILE: home } });
+  assert.ok(!JSON.parse(result.stdout).errors.some(error => error.includes('.specsfy/migrations.json')), result.stdout);
+});

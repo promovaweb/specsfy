@@ -22,7 +22,9 @@
   reconhece `php artisan migrate`/`migrate:status`, Prisma, Supabase, Flyway,
   Liquibase, os do Laravel for Go (`go run . migrate`, `laravel migrate` e
   `migrate:status`) e os do Laravel for Rust (`cargo run -- migrate` e
-  `migrate:status`); outro runner vai em `.specsfy/migrations.json`.
+  `migrate:status`), Rails (`rails db:migrate` e `db:migrate:status`) e Alembic
+  (`alembic upgrade` e `alembic current`); outro runner (`apply` e `status`) ou
+  outra pasta de migrations (`paths`) vai em `.specsfy/migrations.json`.
 - A micro-retrospectiva registrou melhoria aplicada ou ausência justificada.
 
 ## Por história

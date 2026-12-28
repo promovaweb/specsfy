@@ -136,7 +136,9 @@ export function sourceArguments(project, passwordFile, identities = []) {
 
 /** Desativa perguntas nativas e fontes herdadas após resolver a fonte da senha. */
 export function automatedEnv() {
-  return { ...process.env, ANSIBLE_ASK_PASS: 'False', ANSIBLE_BECOME_ASK_PASS: 'False', ANSIBLE_ASK_VAULT_PASS: 'False', ANSIBLE_VAULT_PASSWORD_FILE: '', ANSIBLE_VAULT_IDENTITY_LIST: '', ANSIBLE_SSH_ARGS: '-o BatchMode=yes ' + (process.env.ANSIBLE_SSH_ARGS ?? '') };
+  // O Ansible lê a variável vazia como a pasta atual e avisa; a fonte herdada sai do ambiente.
+  const { ANSIBLE_VAULT_PASSWORD_FILE: _file, ANSIBLE_VAULT_IDENTITY_LIST: _ids, ...inherited } = process.env;
+  return { ...inherited, ANSIBLE_ASK_PASS: 'False', ANSIBLE_BECOME_ASK_PASS: 'False', ANSIBLE_ASK_VAULT_PASS: 'False', ANSIBLE_SSH_ARGS: '-o BatchMode=yes ' + (process.env.ANSIBLE_SSH_ARGS ?? '') };
 }
 
 /** Encaminha cancelamento ao grupo filho e aguarda sua saída antes de limpar a senha. */

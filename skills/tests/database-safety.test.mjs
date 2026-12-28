@@ -232,3 +232,9 @@ test('o gate verifica o runner solicitado quando a raiz tem Laravel Go e Rust', 
     assert.match(result.payload.errors.join(' '), /src\/testing\.rs/u);
   }
 });
+
+test('#59: comandos do Rails que apagam o banco são recusados', t => {
+  const root = fixture(t, separate);
+  for (const command of ['bin/rails db:drop', 'rails db:reset', 'bundle exec rails db:setup', 'rake db:rollback', 'rails db:migrate:down VERSION=1', 'rails db:migrate:reset', 'rails db:truncate_all', 'bin/rails db:schema:load', 'RAILS_ENV=development rails db:schema:load']) assert.equal(check(root, command).status, 3, command);
+  for (const command of ['RAILS_ENV=test bin/rails db:migrate', 'rails db:migrate:status', 'RAILS_ENV=test bin/rails db:schema:load']) assert.equal(check(root, command).status, 0, command);
+});

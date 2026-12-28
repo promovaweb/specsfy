@@ -147,7 +147,16 @@ Por exemplo, para um script Node com ações `apply` e `status`:
 }
 ```
 
-Cada lista contém expressões regulares JavaScript sem flags. No exemplo,
+Se os arquivos ficam numa pasta que o Specsfy não reconhece sozinho, declare-a
+no mesmo arquivo, a partir da raiz do projeto: `"paths": ["banco/migracoes"]`.
+
+`paths` vale no `specsfy gate tasks` e no `specsfy gate evidence` e se soma às
+pastas reconhecidas: `migrations/`, `database/migrations/`,
+`prisma/migrations/`, `supabase/migrations/`, `db/migrate/` (Rails) e
+`alembic/versions/` (Alembic). Um projeto que só muda a pasta pode declarar
+apenas `paths`; `apply` e `status` andam sempre juntos.
+
+Cada lista de comandos contém expressões regulares JavaScript sem flags. No exemplo,
 `apply` reconhece a aplicação e `status` reconhece a consulta do estado.
 Adapte os padrões aos comandos do seu projeto, incluindo os argumentos usados
 no banco de teste. Prefira padrões específicos: uma expressão como `.*`

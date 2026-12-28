@@ -118,7 +118,15 @@ When the journey depends on persisted domain data not yet captured in `.specsfy/
 
 ## Maintain Status and Close
 
-Keep `specs/backlog/<NNNN>-<slug>.md` status aligned: `Captured`, `Refining`, `Ready for specification`, or `Promoted`.
+Keep `specs/backlog/<NNNN>-<slug>.md` status aligned: `Captured`, `Refining`, `Ready for specification`, `Promoted`, or `Archived`.
+
+Use `Archived` when the responsible person decides to close an item without a spec (the need is already covered elsewhere, or is not worth the cost). Never archive on your own judgment: present the reason and ask first. Then run:
+
+```bash
+specsfy backlog status <NNNN> Archived --reason "<why>" --by "<who decided>" [--destination "<capture, spec, or none>"]
+```
+
+Via MCP, use `backlog_status`. The command keeps the file in `specs/backlog/` and appends an `Arquivamento` section with date, reason, who decided, and destination. If the person reopens the subject, set the status back to `Refining`; the section stays as history. When archived items (alone or together with approved specs) close the entire original request, transition to `specsfy-04-validate`, the only stage that takes a capture out of the active queue.
 
 Present a `Brief ready for specification` covering:
 1. Problem and objective.

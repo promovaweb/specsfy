@@ -2,6 +2,7 @@
 /** Valida findings de produto, arquitetura e segurança registrados na spec. */
 
 import { lstat, readFile, realpath, stat } from "node:fs/promises";
+import { homedir } from "node:os";
 import { basename, dirname, relative, resolve } from "node:path";
 import { parseSpecIds, specReferences } from "../../specsfy-05-tasks/scripts/parse_tasks.mjs";
 
@@ -25,7 +26,8 @@ async function projectRoot(spec) {
       if (error.code !== "ENOENT") throw error;
       return null;
     });
-    if (context?.isDirectory()) return directory;
+    // ~/.specsfy guarda os dados do CLI; a pasta pessoal nunca é a raiz de um projeto.
+    if (context?.isDirectory() && directory !== resolve(homedir())) return directory;
     if (basename(directory) === "specs" && basename(dirname(directory)) !== "specs") return dirname(directory);
     if (dirname(directory) === directory) return process.cwd();
   }

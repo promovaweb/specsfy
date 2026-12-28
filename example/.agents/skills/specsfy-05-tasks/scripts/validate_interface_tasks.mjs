@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Valida a fase de interface exigida para specs com tela usada por pessoas. */
 import { existsSync, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { readFile } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { parseGateTasks } from "./parse_tasks.mjs";
@@ -23,6 +24,17 @@ function materializesReact(task, reactStack, inInterfacePhase) {
     /(?<![\p{L}])(?:telas?|páginas?|componentes?|formulários?|navegação|menus?|layouts?)(?![\p{L}])/iu.test(work);
 }
 
+/**
+ * A stack declara React quando ao menos um trecho o cita sem negação antes do
+ * nome. "Sem React" ou "não usa React" descrevem um projeto de outra stack.
+ */
+function declaresReact(stack) {
+  return stack.split(/[.;,|()\r\n]|(?<![\p{L}])(?:mas|e sim|porém|but)(?![\p{L}])/iu).some((part) => {
+    const at = part.search(/\bReact\b/iu);
+    return at >= 0 && !/(?<![\p{L}])(?:sem|não|nem|nenhum|nenhuma|without|not?|never)(?![\p{L}])/iu.test(part.slice(0, at));
+  });
+}
+
 const args = process.argv.slice(2);
 const projectFlag = args.indexOf("--project");
 const project = projectFlag < 0 ? undefined : args[projectFlag + 1];
@@ -31,7 +43,8 @@ const input = args.find((argument, index) => !argument.startsWith("--") && (proj
 function projectRoot(path) {
   if (project) return resolve(project);
   for (let directory = dirname(path); ; directory = dirname(directory)) {
-    if (statSync(resolve(directory, ".specsfy"), { throwIfNoEntry: false })?.isDirectory()) return directory;
+    // ~/.specsfy guarda os dados do CLI; a pasta pessoal nunca é a raiz de um projeto.
+    if (directory !== resolve(homedir()) && statSync(resolve(directory, ".specsfy"), { throwIfNoEntry: false })?.isDirectory()) return directory;
     if (statSync(resolve(directory, ".agents"), { throwIfNoEntry: false })?.isDirectory()) return directory;
     if (basename(directory) === "specs" && basename(dirname(directory)) !== "specs") return dirname(directory);
     if (dirname(directory) === directory) return dirname(path);
@@ -71,7 +84,7 @@ if (!input || !existsSync(input)) {
     }
     const source = tasks.replace(/<!--[\s\S]*?-->/gu, (comment) => comment.replace(/[^\r\n]/gu, " "));
     const stack = text.match(/^####\s+Stack e convenções de interface[ \t]*$([\s\S]*?)(?=^#{1,6}\s|(?![\s\S]))/im)?.[1] ?? "";
-    const reactStack = /\bReact\b/iu.test(stack);
+    const reactStack = declaresReact(stack);
     const missingSkills = new Set();
     for (const task of parseGateTasks(source)) {
       // Older specs prefixed the name with the Codex mention sign or wrapped it in backticks.

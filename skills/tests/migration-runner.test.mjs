@@ -87,3 +87,55 @@ test('#52: stack registra a configuração do runner e preserva seu conteúdo', 
   assert.equal(second.status, 0, second.stderr);
   assert.equal(second.stdout, '');
 });
+
+const validator = fileURLToPath(new URL('../specsfy-05-tasks/scripts/validate_tasks.mjs', import.meta.url));
+
+/** Roda o validador de tarefas e o de evidência sobre a mesma migration. */
+function migrationProject(t, file, commands, config) {
+  const root = mkdtempSync(join(tmpdir(), 'specsfy-migration-paths-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, '.specsfy'));
+  mkdirSync(join(root, file, '..'), { recursive: true });
+  writeFileSync(join(root, file), 'conteúdo');
+  if (config) writeFileSync(join(root, '.specsfy/migrations.json'), JSON.stringify(config));
+  const evidence = { task: 'T001', refs: ['FR-001'], files: [file], commands: commands.map(run => ({ run, exit: 0 })) };
+  const spec = join(root, 'spec.md');
+  writeFileSync(spec, '| Evidence Contract | 1 |\n- **FR-001**: Persistir cadastro.\n### 14. Tarefas\n- [x] T001 [CODE] [MIGRATION] Criar ' + file + ' — Refs: FR-001 — Depends: none\n<!-- specsfy:evidence ' + JSON.stringify(evidence) + ' -->\n');
+  const run = (script, args) => JSON.parse(spawnSync(process.execPath, [script, ...args, '--json'], { encoding: 'utf8', cwd: root }).stdout).errors;
+  return { tasks: run(validator, [spec, '--allow-draft', '--project', root]).filter(error => /diretório de migrations|migrations\.json/.test(error)), evidence: run(verifier, [spec, root]) };
+}
+
+test('#57: paths declara a pasta das migrations nos dois validadores', t => {
+  const file = 'banco/migracoes/001_exemplo.sql';
+  const config = { paths: ['./banco/migracoes/'], ...custom };
+  assert.deepEqual(migrationProject(t, file, customCommands, config), { tasks: [], evidence: [] });
+  assert.deepEqual(migrationProject(t, file, defaults, { paths: ['banco/migracoes'] }), { tasks: [], evidence: [] });
+  const without = migrationProject(t, file, customCommands, custom);
+  assert.equal(without.tasks.length, 1);
+  assert.ok(without.evidence.some(error => error.includes('migration não aparece')));
+  const other = migrationProject(t, 'banco/migracoes-antigas/001.sql', customCommands, config);
+  assert.equal(other.tasks.length, 1);
+  assert.ok(other.evidence.some(error => error.includes('migration não aparece')));
+});
+
+for (const paths of [[], 'banco', [''], ['/etc'], ['../fora'], ['.'], [42]]) {
+  test('#57: paths inválido falha com diagnóstico: ' + JSON.stringify(paths), t => {
+    const result = verify(t, { paths, ...custom }, customCommands);
+    assert.equal(result.code, 1);
+    assert.ok(result.errors.some(error => error.includes('.specsfy/migrations.json')));
+  });
+}
+
+for (const [name, file, commands] of [
+  ['#58: Rails', 'db/migrate/20261127000001_create_exemplo.rb', ['RAILS_ENV=test bin/rails db:migrate', 'RAILS_ENV=test bin/rails db:migrate:status']],
+  ['#58: Rails com bundle exec', 'db/migrate/20261127000001_create_exemplo.rb', ['bundle exec rails db:migrate', 'bundle exec rails db:migrate:status']],
+  ['PR #60: Alembic', 'alembic/versions/001_exemplo.py', ['alembic -c alembic.ini upgrade head', 'alembic current']],
+]) {
+  test(name + ' funciona sem configuração', t => {
+    assert.deepEqual(migrationProject(t, file, commands), { tasks: [], evidence: [] });
+  });
+  test(name + ' exige aplicação e consulta', t => {
+    assert.ok(migrationProject(t, file, [commands[0]]).evidence.some(error => error.includes('conferência')));
+    assert.ok(migrationProject(t, file, [commands[1]]).evidence.some(error => error.includes('aplicação')));
+  });
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Valida o contrato estrutural Specsfy/2.0. */
 import { existsSync, readFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { parseGateTasks, parseSpecIds } from "../../specsfy-05-tasks/scripts/parse_tasks.mjs";
@@ -293,7 +294,8 @@ function blockTables(text) {
 function projectRoot(path) {
   let dir = dirname(path);
   while (dir !== dirname(dir)) {
-    if (existsSync(join(dir, ".specsfy"))) return dir;
+    // ~/.specsfy guarda os dados do CLI; a pasta pessoal nunca é a raiz de um projeto.
+    if (dir !== homedir() && existsSync(join(dir, ".specsfy"))) return dir;
     dir = dirname(dir);
   }
   return null;

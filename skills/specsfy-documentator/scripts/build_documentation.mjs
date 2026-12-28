@@ -63,6 +63,18 @@ function repo(value) {
   const raw = typeof value === "string" ? value : value?.url ?? "";
   return raw.replace(/^git\+/, "").replace(/\.git$/, "");
 }
+/** Lê finalidade e fonte dos pacotes npm já registrados no arquivo de pacotes. */
+function documentedPackages(content) {
+  const known = new Map();
+  for (const line of content.split(/\r?\n/u)) {
+    if (!line.startsWith("| ")) continue;
+    const cells = line.replace(/\s*\|\s*$/u, "").slice(1).split(/(?<!\\)\|/u).map((cell) => cell.trim().replaceAll("\\|", "|"));
+    if (!["npm", "Terceiro"].includes(cells[0]) || cells.length < 5) continue;
+    const entry = { purpose: cells[4] === blank ? "" : cells[4], source: cells[5] ?? "" };
+    for (const key of [`${cells[2]}@${cells[3]}`, cells[2]]) if (!known.has(key)) known.set(key, entry);
+  }
+  return known;
+}
 function category(path) {
   const value = path.replaceAll("\\", "/");
   if (/(^|\/)(tests?|spec)\//i.test(value) || /\.(test|spec)\./.test(value)) return "Testes";
@@ -102,9 +114,15 @@ if (!existsSync(project)) {
     legacyLock(lock.dependencies);
   }
   const metadataRoots = [...new Set([project, ...manifests.map(dirname)])];
+  // node_modules varia com a instalação e a plataforma. A conferência usa só o que está
+  // versionado; a gravação lê os pacotes instalados e conserva o que já estava registrado.
+  const documented = documentedPackages((await text(join(project, ".specsfy", "PACKAGES.md"))) || (await text(join(project, "docs", "packages.md"))));
   for (const row of rows) {
     if (row[0] !== "npm") continue;
-    for (const root of metadataRoots) {
+    const known = documented.get(`${row[2]}@${row[3]}`) ?? documented.get(row[2]);
+    if (known?.purpose) row[4] = known.purpose;
+    if (known?.source) row[5] = known.source;
+    for (const root of check ? [] : metadataRoots) {
       const metadata = await json(join(root, "node_modules", row[2], "package.json"));
       if (Object.keys(metadata).length) {
         if (metadata.description) row[4] = metadata.description;
@@ -134,7 +152,7 @@ if (!existsSync(project)) {
     "README.md": ["Documentação técnica", `## Visão geral\n\n- Frameworks detectados: ${frameworks.join(", ") || "não identificados"}.\n- Arquivos de código: ${code.length}.\n- Arquivos de teste: ${testFiles.length}.\n\n## Roteiro\n\n- [Arquitetura](architecture.md)\n- [Aplicação](application.md)\n- [Banco de dados](database.md)\n- [Testes](testing.md)\n- [Pacotes](packages.md)`],
     "architecture.md": ["Arquitetura", `## Componentes\n\n${table(["Tipo", "Quantidade"], [["Código", code.length], ["Testes", testFiles.length]])}\n\n## Diagramas\n\n\`\`\`mermaid\nflowchart TD\n  Application[Aplicação]\n\`\`\`\n\n\`\`\`mermaid\nclassDiagram\n  class Application\n\`\`\``],
     "application.md": ["Aplicação e implementações", `## Superfícies\n\nCategorias: Serviços, Rotas e APIs, Páginas, Componentes, Testes e Outras fontes.\n\nRelação: relaciona cada arquivo observado à sua superfície.\n\n${table(["Categoria", "Arquivo", "Símbolos"], applicationRows.length ? applicationRows : [["Outras fontes", "—", "Nenhum arquivo de código encontrado"]])}`],
-    "database.md": ["Banco de dados", `## Fontes de persistência\n\n${table(["Arquivo"], files.filter((path) => /migration|prisma|\.sql$/i.test(path)).map((path) => [relative(project, path)]).concat([["Nenhuma estrutura confirmada além das fontes listadas."]]))}\n\n\`\`\`mermaid\nerDiagram\n  ENTITY { string id }\n\`\`\``],
+    "database.md": ["Banco de dados", `## Fontes de persistência\n\n${table(["Arquivo"], files.filter((path) => /migration|prisma|\.sql$|(?:^|\/)(?:db\/migrate|alembic\/versions)\//i.test(path)).map((path) => [relative(project, path)]).concat([["Nenhuma estrutura confirmada além das fontes listadas."]]))}\n\n\`\`\`mermaid\nerDiagram\n  ENTITY { string id }\n\`\`\``],
     "flows.md": ["Fluxos", "## Fluxo principal\n\n```mermaid\nflowchart LR\n  Entrada --> Aplicação --> Saída\n```\n\n```mermaid\nsequenceDiagram\n  participant Cliente\n  participant Aplicação\n  Cliente->>Aplicação: requisição\n```"],
     "testing.md": ["Testes", `## Resumo\n\n- Arquivos de teste: ${testFiles.length}.\n- Runner: ${runner}.\n- Scripts: ${scripts.join("; ") || "não declarados"}.\n\n${table(["Arquivo"], testFiles.map((path) => [relative(project, path)]).concat(testFiles.length ? [] : [["Nenhum teste identificado"]]))}`],
     "frontend.md": ["Frontend e design system", `## Superfícies observadas\n\n- Componentes, páginas ou views: ${frontendFiles.length}.\n- Tailwind: ${tailwind ? "detectado" : "não identificado"}.\n- Tokens CSS: ${tokens.join(", ") || "não identificados"}.\n\n${table(["Arquivo"], frontendFiles.map((path) => [relative(project, path)]).concat(frontendFiles.length ? [] : [["Nenhuma superfície frontend identificada"]]))}`],

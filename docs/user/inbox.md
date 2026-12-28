@@ -67,7 +67,7 @@ Virar backlog ou spec em Draft não retira a captura da fila ativa: enquanto
 qualquer parte da solicitação estiver sem definição aprovada, ela continua em
 `specs/inbox/`. A leitura da pasta mostra o que ainda precisa de tratamento.
 
-A saída acontece em um único momento: quando a skill `specsfy-04-validate` aprova o
+A saída mais comum acontece quando a skill `specsfy-04-validate` aprova o
 Definition Gate de uma spec e confirma que essa spec, sozinha ou com outras já
 aprovadas, cobre a solicitação inteira. A validação então executa:
 
@@ -75,11 +75,22 @@ aprovadas, cobre a solicitação inteira. A validação então executa:
 specsfy inbox process 2026-07-28-143205-avisar-clientes.md --spec 0007-avisos-de-atraso
 ```
 
+A captura também sai quando a solicitação foi encerrada sem spec, em itens de
+backlog [arquivados](backlog.md#encerrar-um-item-sem-criar-spec). Indique o
+item com `--backlog`:
+
+```bash
+specsfy inbox process 2026-07-28-143205-avisar-clientes.md --backlog 0003
+```
+
+Se uma parte virou spec e outra foi arquivada, use `--spec` e `--backlog` no
+mesmo comando. Um item que não está em `Archived` é recusado.
+
 O comando move o arquivo para `specs/inbox/processed/`, com o mesmo nome, e:
 
 - troca `Status: Capturada` por `Status: Processada`;
-- registra as specs que absorveram a solicitação em `Spec derivada` e a data em
-  `Processada em`;
+- registra as specs que absorveram a solicitação em `Spec derivada`, os itens de
+  backlog em `Backlog derivado` e a data em `Processada em`;
 - atualiza as referências à captura nas specs, no backlog, em `PROJECT.md` e
   nos arquivos Markdown de `.specsfy/`;
 - preserva o texto original e a análise inicial sem alteração.

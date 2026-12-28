@@ -17,10 +17,10 @@ const text = (root, path) => readFileSync(join(root, path), 'utf8');
 
 test('scaffold PHP conserva os bytes de todos os arquivos com ambos os proxies e modos de pipeline', t => {
   const baselines = [
-    [[], 'f580ea4ad459bd069182ac173701947f9d27fdcdeaddfcdc4f950a128013ca06'],
-    [['--proxy', 'external'], 'a90541304140aee31f8d1e3f867664b41fef127096b4f2f5f1fa5e6d431ae858'],
-    [['--pipeline'], 'e0063b5c90db8ac2353c9c13f53e075451638abd0c1b874c729d7ea3edeff9f7'],
-    [['--proxy', 'external', '--pipeline'], '88769191d08da9ad72344cc7e3601c15812a11cbc4e583a1e996d36fd95d7640'],
+    [[], 'ee4fb92fd8a51cbeab41451aecb4eec57f7b1145d30dae3d3f29c647681afe90'],
+    [['--proxy', 'external'], 'bd55a0711f9b86ed163815d2e116fc78f7d6535efc2897ba0173bbecfb3c0f6d'],
+    [['--pipeline'], 'b0353778a47b85a10fffae4842c3ac4255b9920facb21010c8019f8616bb9137'],
+    [['--proxy', 'external', '--pipeline'], 'aa644bc00faf9d859dede877d057cb3a379136249818af7dfbb4c7429ab8f23a'],
   ];
   for (const [options, expected] of baselines) {
     const project = temporary(t);
@@ -153,7 +153,7 @@ test('fonte explícita é propagada e preflight precede inventário e conexões'
   assert.deepEqual(calls.map(call => call.command), ['ansible-playbook', 'ansible-inventory', 'ansible-inventory', 'ansible', 'ansible-playbook']);
   assert.ok(calls[0].args[2].endsWith('check.json'));
   for (const call of calls) {
-    assert.equal(call.env.ask, 'False'); assert.equal(call.env.file, ''); assert.equal(call.env.ids, '');
+    assert.equal(call.env.ask, 'False'); assert.equal(call.env.file, undefined); assert.equal(call.env.ids, undefined);
     assert.ok(call.env.ssh.startsWith('-o BatchMode=yes '));
     assert.ok(call.args.includes(f.password));
   }

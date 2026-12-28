@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /** Lista e carrega somente research local indexado pela especificação. */
 import { existsSync, lstatSync, realpathSync, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { readFile, readdir } from "node:fs/promises";
 import { basename, dirname, relative, resolve, sep } from "node:path";
 
@@ -12,7 +13,8 @@ async function files(path) { if (!existsSync(path)) return []; const stat = lsta
 async function anchors(path) { try { const text = await readFile(path, "utf8"); const counts = new Map(); return new Set([...text.matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)].map((match) => { const base = slugify(match[1]); const count = counts.get(base) ?? 0; counts.set(base, count + 1); return count ? `${base}-${count}` : base; })); } catch { return new Set(); } }
 function projectRoot(spec) {
   for (let directory = dirname(spec); ; directory = dirname(directory)) {
-    if (statSync(resolve(directory, ".specsfy"), { throwIfNoEntry: false })?.isDirectory()) return directory;
+    // ~/.specsfy guarda os dados do CLI; a pasta pessoal nunca é a raiz de um projeto.
+    if (directory !== resolve(homedir()) && statSync(resolve(directory, ".specsfy"), { throwIfNoEntry: false })?.isDirectory()) return directory;
     if (basename(directory) === "specs" && basename(dirname(directory)) !== "specs") return dirname(directory);
     if (dirname(directory) === directory) return process.cwd();
   }
