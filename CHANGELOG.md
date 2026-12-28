@@ -82,6 +82,8 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Alterado
 
+- **Novo logo do Specsfy (Encaixe):** o símbolo agora é um S formado por duas peças iguais, a especificação e o código provado, em verde-floresta e lima. O nome aparece em minúsculas e em curvas, sem depender de fonte instalada, e há versões em uma cor. As cores da interface não mudaram.
+- **Ícone nas skills:** as 53 skills base e os 33 especialistas levam o ícone e a cor da marca no `agents/openai.yaml`.
 - **Skills do método atualizadas para o Specsfy 2.0:** `specsfy-01-inbox` a `specsfy-06-implement`, `specsfy-milestones`, `specsfy-mockup-review` e `specsfy-documentator` reescritas em inglês com saída no idioma configurado em `.specsfy/project.json`, alinhadas aos quatro atos (`I Definir`, `II Mockup`, `III Planejar`, `IV Entregar`), aos 10 blocos de `spec.json#contract` com marcadores estáveis no `spec.md`, às fases da milestone (`definition`, `mockup`, `construction`, `launch`), ao protocolo MCP de perguntas (`questions_ask`) e à paridade entre Laravel PHP, Laravel for Go e Laravel for Rust.
 - O binário `specsfy` e o painel web saem deste repositório para o
   [`promovaweb/specsfy-cli`](https://github.com/promovaweb/specsfy-cli), com

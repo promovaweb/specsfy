@@ -234,8 +234,14 @@ No modo deploy:
 - Usar módulos idempotentes e `community.docker`, com `swarm init` condicionado
   ao estado atual, managers ímpares e portas restritas aos nodes autorizados.
 - Publicar uma imagem uma vez e promover o mesmo digest; guardar senhas, tokens
-  e chaves em Ansible Vault criado por prompt seguro, transformado em Docker
-  Secrets com `no_log: true`, com a stack guardando só nomes e mounts externos.
+  e chaves em Ansible Vault com senha fora do repositório, sincronizados para
+  Docker Secrets versionados por sufixo `_vN` com `no_log: true`, montados em
+  `/run/secrets/<nome>` (com `<NOME>_FILE` quando suportado) e com o stack
+  guardando só nomes e mounts externos.
+- Declarar `update_config` (`order: start-first`, `parallelism: 1`, `delay` e
+  `failure_action: rollback`) e `rollback_config` em todo serviço de aplicação
+  no Docker Swarm, preservando a tag e o digest anteriores para reversão
+  imediata.
 
 No modo versioning:
 
@@ -322,6 +328,10 @@ No modo pipeline:
 
 ## Skills relacionadas
 
+- `specsfy-deploy` orquestra a área Deploy no Specsfy 2.0 pelos commands
+  `specsfy deploy`, integrando `deploy.json`, stack, secrets, Vault e Ansible.
+- `specsfy-specialist-ansible` cuida do inventário com `inventory/group_vars/`,
+  dos playbooks idempotentes em `--check` e da rotação `_vN` de Docker Secrets.
 - `specsfy-specialist-server` define o estado Debian do host, executa a
   automação com escrita e produz o relatório somente leitura.
 - `specsfy-specialist-docker` prepara imagem, Compose e Swarm, incluindo

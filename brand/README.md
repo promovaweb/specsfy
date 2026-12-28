@@ -17,21 +17,23 @@ Este diretório é a fonte normativa da identidade visual do Specsfy.
 
 ## Conceito visual
 
-Checklist da especificação com um requisito concluído e outro em aberto. A cor de identificação é `#B780FF`.
+O símbolo **Encaixe** é um S formado por duas peças iguais: a especificação e o
+código provado. As cores do logo são Floresta (`#10261B`) e Lima (`#B6F23C`).
 
 ## Arquivos oficiais
 
 | Arquivo | Uso |
 | --- | --- |
-| `logo/icon.svg` | ícone principal com placa violeta-escura |
+| `logo/icon.svg` | ícone principal com placa verde-floresta |
 | `logo/icon-light.svg` | ícone transparente sobre fundo claro |
 | `logo/icon-dark.svg` | ícone transparente sobre fundo escuro |
 | `logo/logo-light.svg` | assinatura horizontal sobre fundo claro |
 | `logo/logo-dark.svg` | assinatura horizontal sobre fundo escuro |
+| `logo/icon-mono-*.svg` e `logo/logo-mono-*.svg` | versões em uma cor |
 | `logo/icon.png` | fallback raster de 512 × 512 px |
 
-Preserve 12,5% de área livre ao redor do ativo. O tamanho mínimo é 28 px para
-o ícone e 130 px para a assinatura horizontal.
+Preserve 12,5% de área livre ao redor do ativo. O tamanho mínimo é 16 px para
+o ícone e 100 px para a assinatura horizontal.
 
 ## Sistema digital
 
@@ -46,7 +48,7 @@ o ícone e 130 px para a assinatura horizontal.
 
 1. Violeta identifica especificação; turquesa mantém o vínculo institucional.
 2. Use tokens semânticos e a variante correta para light ou dark mode.
-3. Preserve os dois itens da checklist.
+3. Mantenha juntas as duas peças do símbolo.
 4. Não aplique filtros, gradientes, sombras, rotações ou deformações.
 5. Estado e evidência devem ter rótulo textual, não apenas cor.
 

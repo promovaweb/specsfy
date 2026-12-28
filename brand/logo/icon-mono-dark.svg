@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Specsfy, símbolo em uma cor escura</title>
+  <desc>S formado por duas peças iguais que se encaixam: a especificação e o código provado.</desc>
+  <g id="layer-symbol">
+    <path fill="#000000" d="M23 8L50.764 8A2 2 0 0 1 52.553 10.894L48.553 18.894A2 2 0 0 1 46.764 20L23 20A3 3 0 0 0 23 26L29.611 26A1.6 1.6 0 0 1 31.042 28.316L26.642 37.116A1.6 1.6 0 0 1 25.211 38L23 38A15 15 0 0 1 23 8Z"/>
+    <path fill="#000000" transform="rotate(180 32 32)" d="M23 8L50.764 8A2 2 0 0 1 52.553 10.894L48.553 18.894A2 2 0 0 1 46.764 20L23 20A3 3 0 0 0 23 26L29.611 26A1.6 1.6 0 0 1 31.042 28.316L26.642 37.116A1.6 1.6 0 0 1 25.211 38L23 38A15 15 0 0 1 23 8Z"/>
+  </g>
+</svg>

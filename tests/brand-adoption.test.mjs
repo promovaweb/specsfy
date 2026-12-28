@@ -17,13 +17,16 @@ test('marca mantém vetor acessível e PNG de 512x512',()=>{
  const svg=read('brand/logo/icon.svg');
  const xpath=expression=>execFileSync('xmllint',['--nonet','--xpath',expression,'-'],{input:svg,encoding:'utf8'}).trim();
  for(const [field,expected] of Object.entries({width:'512',height:'512',viewBox:'0 0 64 64',role:'img'}))assert.equal(xpath(`string(/*/@${field})`),expected);
- assert.equal(xpath('string(/*/*[local-name()="title"])'),'Specsfy');includes(xpath('string(/*/*[local-name()="desc"])'),['Checklist da especificação']);includes(svg,['#201532','#B780FF','#F4EDFF']);
+ assert.equal(xpath('string(/*/*[local-name()="title"])'),'Specsfy');includes(xpath('string(/*/*[local-name()="desc"])'),['duas peças iguais que se encaixam']);includes(svg,['#10261B','#B6F23C','#F1FBE9']);
  const png=readFileSync(join(ROOT,'brand/logo/icon.png'));assert.deepEqual(png.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]));assert.equal(png.readUInt32BE(16),512);assert.equal(png.readUInt32BE(20),512);
  for(const ext of ['svg','png'])assert.ok(!existsSync(join(ROOT,'brand/icons/icon.'+ext)));
 });
+test('nome do logo está em curvas e não depende de fonte instalada',()=>{
+ for(const name of ['logo-light','logo-dark','logo-mono-light','logo-mono-dark']){const svg=read(`brand/logo/${name}.svg`);assert.ok(!/<text|font-family/.test(svg),name);assert.match(svg,/id="layer-wordmark"/,name);}
+});
 test('manual e fontes de marca descrevem identidade canônica',()=>{
- includes(read('brand/logo/LOGO.md'),['# Sistema de logo do Specsfy','## Variantes','## Proteção e tamanho','## Restrições','512','requisito concluído','em aberto','`icon.svg`','`icon.png`','28 px','12,5%','#201532','#B780FF']);
- for(const path of ['README.md','guidelines.md','checklist.md','guide/brand-guide.md','style-guide.html','icons/icons.md']){const text=read('brand/'+path);assert.match(text.toLowerCase(), /checklist|requisitos? concluído/, path);assert.ok(['icon.svg','logo-light.svg','brand/logo/'].some(term=>text.includes(term)),path);for(const asset of removed)assert.ok(!text.includes(asset),path+': '+asset);}
+ includes(read('brand/logo/LOGO.md'),['# Sistema de logo do Specsfy','## Variantes','## Proteção e tamanho','## Restrições','512','Encaixe','duas peças iguais','`icon.svg`','`icon.png`','16 px','12,5%','#10261B','#B6F23C','#57A60A']);
+ for(const path of ['README.md','guidelines.md','checklist.md','guide/brand-guide.md','style-guide.html','icons/icons.md']){const text=read('brand/'+path);assert.match(text.toLowerCase(), /duas peças|peças do símbolo/, path);assert.ok(['icon.svg','logo-light.svg','brand/logo/'].some(term=>text.includes(term)),path);for(const asset of removed)assert.ok(!text.includes(asset),path+': '+asset);}
 });
 test('paleta e tokens seguem as cores canônicas',()=>{
  const palette=read('brand/colors/palette.md');includes(palette,['#00161E','#FFFFFF','petróleo','logo']);includes(read('brand/colors/tokens.css'),['@import "../global.css"']);const tokens=JSON.parse(read('brand/colors/tokens.json'));assert.equal(tokens.families.primary['950'],'#00161E');assert.equal(tokens.light.background,'#FFFFFF');

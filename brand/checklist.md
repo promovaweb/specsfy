@@ -2,7 +2,7 @@
 
 - [ ] O ativo veio de `brand/logo/`.
 - [ ] A variante corresponde ao fundo.
-- [ ] Os requisitos concluído e em aberto estão legíveis.
+- [ ] As duas peças do símbolo estão juntas e legíveis.
 - [ ] A área de proteção e o tamanho mínimo foram preservados.
 - [ ] Violeta e turquesa cumprem funções distintas.
 - [ ] A interface usa tokens de `global.css` ou `tailwind-theme.js`.

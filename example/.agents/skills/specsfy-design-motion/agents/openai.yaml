@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Design Motion"
+  short_description: "Implements functional UI motion with Tailwind 4, sf-* utilities, and motion/react"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-design-motion to plan and implement functional motion (entrances, state transitions, hover/press, reveals) using Tailwind 4, sf-* utilities, and motion/react with prefers-reduced-motion parity."

@@ -1,66 +1,114 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-07-30T20:46:09.147Z",
+  "generatedAt": "2026-12-28T10:46:58.121Z",
   "assets": [
     {
       "path": "logo/icon-dark.png",
       "format": "png",
       "role": "icon-dark",
-      "sha256": "0882dc2ff949ac0e8f65dcba1b14d6f103798254b3059881b81306b9a90ece6b"
+      "sha256": "b3f254a45778c7e3ee0d6116b277220d21cdab4d64eac38d84b8c3848b86949f"
     },
     {
       "path": "logo/icon-dark.svg",
       "format": "svg",
       "role": "icon-dark",
-      "sha256": "c1b52f3ac982906d9140e2ddfb87c25957767e619f33b1c4508175fafe45ef1c"
+      "sha256": "913e4c681558f94f80af34781506a8783430daa2f097f78357c4c4acd3eafcae"
     },
     {
       "path": "logo/icon-light.png",
       "format": "png",
       "role": "icon-light",
-      "sha256": "25a9d56d2c81451292a70a2bc54eafdaa7f33dea32ca24b7950a891896e7ad3b"
+      "sha256": "ea25f34bf26b11de8cea5f6ef282d4dc9217dc9bae61d8352a66b8fcc0821e74"
     },
     {
       "path": "logo/icon-light.svg",
       "format": "svg",
       "role": "icon-light",
-      "sha256": "bc340a559d04c9b031b16a513b9ceec45efbdf8fc293df9881834803f111527b"
+      "sha256": "cbe64ccbf0e798d331df0aaa1b3bf4aacf7c3124d49ffa61221e224776071377"
+    },
+    {
+      "path": "logo/icon-mono-dark.png",
+      "format": "png",
+      "role": "icon-mono-dark",
+      "sha256": "2a69c8af1f28a753b8ef7e9d08ab21cc19f070e1455eb37544226a85ef3fc764"
+    },
+    {
+      "path": "logo/icon-mono-dark.svg",
+      "format": "svg",
+      "role": "icon-mono-dark",
+      "sha256": "6c0de60699ca9d6289651966f178e578d2c8c801405ec2def43ca6056f82b0d3"
+    },
+    {
+      "path": "logo/icon-mono-light.png",
+      "format": "png",
+      "role": "icon-mono-light",
+      "sha256": "d3dc04b6b0cf4dd06df100590a7f322fe33a2a5d24bec8875fa8e98ef8e24529"
+    },
+    {
+      "path": "logo/icon-mono-light.svg",
+      "format": "svg",
+      "role": "icon-mono-light",
+      "sha256": "4ae606a15aae6c9f0d9057b885283f3baf6153bcc6a654d0da1141bc7534a687"
     },
     {
       "path": "logo/icon.png",
       "format": "png",
       "role": "icon",
-      "sha256": "e71510fdb1be0c96d02765788cd378dac096ec4cd074ea0f03131a95adf9c6a0"
+      "sha256": "58d5d996e1999ad0b0423ec781917ab7d9da2461c8dc1f40474aae7e28cc518f"
     },
     {
       "path": "logo/icon.svg",
       "format": "svg",
       "role": "icon",
-      "sha256": "21af8d78bd5ece1aadec53e99d66c833b30bebbb66ccbdb1603b4728b1ba407d"
+      "sha256": "54eb6f3b68e3649c22cbebcf2edddf35f34fd4f754e482bc3d8c6745936b6e0e"
     },
     {
       "path": "logo/logo-dark.png",
       "format": "png",
       "role": "logo-dark",
-      "sha256": "642d9fb55b74ff4aa0a5e6675f15bf13d9ad020b38c343fa56ce4adb81cf36b9"
+      "sha256": "285e9c60ea0bc96239bb4490e5d03785c4d42d0b759b01dc81db8459a69624e5"
     },
     {
       "path": "logo/logo-dark.svg",
       "format": "svg",
       "role": "logo-dark",
-      "sha256": "58cf7ca398a1f6e0642dd54b24f39eb5370621f73e2a377319e9089f0c7dd5cc"
+      "sha256": "0b5d254281189aad70d97f02cf6d21ac28b6d5046c23b8ceccc50b7c89913017"
     },
     {
       "path": "logo/logo-light.png",
       "format": "png",
       "role": "logo-light",
-      "sha256": "b6a1813b7da0be48d80b44314b3a634c2afbeaf339729a117fe522884683a1f5"
+      "sha256": "aa83242a790667c8a8fb012926064f273f9ec5d4c626bb952eee659b1d4e6d4d"
     },
     {
       "path": "logo/logo-light.svg",
       "format": "svg",
       "role": "logo-light",
-      "sha256": "d6cbf4d5394ace7919da25167e60cbb6e8a43fa22081d05bae17540ba2263152"
+      "sha256": "24fa7a37b55f2619247c85acd3d89789937511d0ba1e73b74cabeb4377cf0ee1"
+    },
+    {
+      "path": "logo/logo-mono-dark.png",
+      "format": "png",
+      "role": "logo-mono-dark",
+      "sha256": "0df3d393c762d40ace015a3e77a24de3b9e56ffa0a61c7eb83926e36e83ce6ee"
+    },
+    {
+      "path": "logo/logo-mono-dark.svg",
+      "format": "svg",
+      "role": "logo-mono-dark",
+      "sha256": "f3bdecc14111375cd17087d5d5925eda4034eb5ff09a03650aabf6b5918f258c"
+    },
+    {
+      "path": "logo/logo-mono-light.png",
+      "format": "png",
+      "role": "logo-mono-light",
+      "sha256": "a45eba9c2fac248413c5e0a14a4530390e4a5b97882986834693aa826e194114"
+    },
+    {
+      "path": "logo/logo-mono-light.svg",
+      "format": "svg",
+      "role": "logo-mono-light",
+      "sha256": "9621e505953f2b33eb48020e4dba7f4f9560c0cb859b6868da04fbc720c7c505"
     }
   ]
 }

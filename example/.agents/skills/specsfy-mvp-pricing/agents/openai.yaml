@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy MVP - Pricing"
+  short_description: "Models plan prices, monthly costs, break-even customers (Numbers), and revenue scenarios"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-mvp-pricing to model pricing plans, monthly costs, break-even customer count (Numbers), and lean/base/growth scenarios in .specsfy/mvp.json in the project language."

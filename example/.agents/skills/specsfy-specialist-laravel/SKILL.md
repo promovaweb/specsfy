@@ -300,6 +300,10 @@ variações e as fontes estão em
   instalada. Não declarar compatibilidade, segurança ou funcionamento sem uma
   fonte ou teste correspondente.
 
+## Deploy
+
+Para levar a aplicação Laravel em PHP ao Docker Swarm, use a skill `specsfy-deploy` e os commands `specsfy deploy` (MCP `deploy_*`). O empacotamento usa imagem multi-stage com PHP, extensões necessárias e `laravel/octane` em Open Swoole (`--server=swoole`), separando os três processos (HTTP, `queue:work` e `schedule:run`) em serviços distintos do stack, com credenciais entregues por Docker Secrets em `/run/secrets/`.
+
 ## Skills relacionadas
 
 - `specsfy-specialist-mcp` para contrato Streamable HTTP, revisão do

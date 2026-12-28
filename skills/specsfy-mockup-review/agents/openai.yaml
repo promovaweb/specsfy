@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Mockup Review"
   short_description: "Triages and applies Act II mockup feedback and comments, and handles milestone mockup approval"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-mockup-review to triage open mockup suggestions and spec comments, execute R review tasks, verify theme/Storybook gates, and record human milestone mockup approval to unlock construction."

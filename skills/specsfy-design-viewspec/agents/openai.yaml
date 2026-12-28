@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Design Viewspec"
   short_description: "Creates, validates, and closes VIEWSPEC.md project guides and screen viewspecs"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-design-viewspec to create or update the root VIEWSPEC.md guide, author a per-screen viewspec linked to a Specsfy spec, track specialist checklists, and close after Playwright review."

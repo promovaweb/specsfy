@@ -96,8 +96,7 @@ Não use para:
 4. Definir healthcheck que cheque dependência real, tratamento de sinal
    (`ENTRYPOINT` em forma exec ou init mínimo), volumes, redes e configuração
    externa.
-5. Construir, escanear vulnerabilidade e testar a imagem exatamente como será
-   executada em produção (mesmo usuário, mesmas variáveis, mesma arquitetura).
+5. Construir com BuildKit (`--mount=type=secret` para credenciais de build, sem gravar em `ARG`/`ENV`), escanear vulnerabilidade, inspecionar camadas com `docker history` (ou `specsfy deploy image layers <tag>`) e revisar o `Dockerfile` com `specsfy deploy dockerfile explain` antes de testar a imagem exatamente como será executada em produção (mesmo usuário não root, mesmas variáveis, mesma arquitetura).
 
 ### Modo swarm
 
@@ -146,9 +145,7 @@ No modo compose:
 - Gerar caches de framework no entrypoint quando dependem de configuração
   fornecida no runtime; não transportar cache criado no build para ambientes com
   valores diferentes.
-- Preferir base mínima compatível (slim/alpine quando a stack suporta) e usar
-  `RUN --mount=type=secret`/`--mount=type=cache` para credencial de build e
-  cache de package manager; `ARG`/`ENV` de segredo persiste no histórico.
+- Preferir base mínima compatível (slim/alpine quando a stack suporta), declarar `USER` não root e `HEALTHCHECK` explícitos, ordenar camadas pelo ritmo de mudança para maximizar cache e usar `RUN --mount=type=secret` (BuildKit `--secret`) e `--mount=type=cache` para credencial de build e cache de package manager; `ARG`/`ENV` de segredo persiste no `docker history`.
 - Nunca copiar o repositório sem `.dockerignore`: `.git`, `node_modules`,
   artefatos locais e `.env` vazam e inflam contexto e tempo de build.
 - Tratar PID 1 conscientemente, manter dado persistente fora da camada
@@ -222,9 +219,10 @@ No modo proxy:
 - Exercitar healthcheck, `docker stop` com shutdown gracioso dentro do prazo,
   portas publicadas, volumes, DNS interno e o comportamento com uma dependência
   declarada indisponível.
-- Rodar SBOM ou scanner disponível e inspecionar tamanho e número de camadas da
-  imagem final. Não declarar imagem segura sem scanner, nem reproduzível sem
-  builds repetidos a partir do mesmo commit. (regra da casa)
+- Rodar SBOM ou scanner disponível e inspecionar tamanho, comandos e número de
+  camadas da imagem final com `docker history --no-trunc` (ou `specsfy deploy
+  image layers <tag>`). Não declarar imagem segura sem scanner, nem
+  reproduzível sem builds repetidos a partir do mesmo commit. (regra da casa)
 - No modo swarm, rodar `docker stack config --compose-file <arquivo>` antes do
   deploy e observar `docker service ps`, `docker service logs`, réplicas
   desejadas versus atuais e eventos do node durante todo o rollout, não apenas
@@ -244,6 +242,10 @@ No modo proxy:
 
 ## Skills relacionadas
 
+- `specsfy-deploy` orquestra toda a área Deploy pelos commands `specsfy deploy`,
+  incluindo `dockerfile explain`, `build` e `image layers`.
+- `specsfy-specialist-ansible` mantém o inventário, o Ansible Vault e a
+  sincronização versionada (`_vN`) dos Docker Secrets consumidos pelo stack.
 - `specsfy-specialist-delivery` coordena release, SEMVER, Vault e a ordem da
   entrega; este especialista cuida da imagem, do Compose, do Swarm e do Traefik.
 - `specsfy-specialist-server` define o estado Debian do host, incluindo o

@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Especialista - MCP"
   short_description: "Servidores MCP por HTTP com Laravel e Next.js"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-specialist-mcp para orientar esta tarefa com padrões e validação especializados."

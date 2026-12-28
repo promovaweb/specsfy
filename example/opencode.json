@@ -4,7 +4,7 @@
     "specsfy": {
       "type": "local",
       "command": [
-        "specsfy",
+        "specsfy-dev",
         "mcp"
       ],
       "enabled": true

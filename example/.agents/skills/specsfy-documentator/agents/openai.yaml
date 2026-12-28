@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Documentador"
   short_description: "Reconstrói documentação e registro de pacotes"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-documentator para reconstruir a documentação técnica em docs/ e o registro .specsfy/PACKAGES.md a partir do código existente e confirmar o resultado com --check."

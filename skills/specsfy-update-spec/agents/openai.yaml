@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Atualizar especificação"
   short_description: "Atualiza uma spec quando algo muda depois"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-update-spec para incorporar este novo pedido à especificação existente, reabrir somente os gates afetados e orquestrar transições automáticas até a retomada."

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Design Content"
+  short_description: "Designs React + Tailwind 4 articles, blogs, and 3-column documentation pages"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-design-content to design and build React + Tailwind 4 content pages, articles, listings, and 3-column documentation with comfortable reading measure, themed prose, sticky TOC, and self-scrolling code/tables."

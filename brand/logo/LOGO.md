@@ -1,17 +1,38 @@
 # Sistema de logo do Specsfy
 
-Checklist da especificação com um requisito concluído e outro em aberto. A cor do projeto é `#B780FF`. O símbolo usa um quadro quadrado de 64 unidades e margem óptica próxima de 6 unidades.
+O símbolo **Encaixe** é um S formado por duas peças iguais: a especificação e o código provado. A segunda peça é a primeira girada 180°, e as duas só formam a letra juntas. O nome aparece sempre em minúsculas, `specsfy`, numa cor só.
+
+## Cores do logo
+
+| Nome | Hex | Uso |
+| --- | --- | --- |
+| Floresta | `#10261B` | placa do ícone; primeira peça e nome sobre fundo claro |
+| Papel | `#F1FBE9` | primeira peça sobre fundo escuro |
+| Lima | `#B6F23C` | segunda peça sobre fundo escuro |
+| Folha | `#57A60A` | segunda peça sobre fundo claro |
+
+Estas cores são do logo. Os tokens de interface em `../colors/` são outros e não mudam com ele.
 
 ## Variantes
 
-Use `icon.svg` com a placa própria, `icon-light.svg` sobre fundo claro e `icon-dark.svg` sobre fundo escuro. As assinaturas horizontais preservam o nome.
+| Arquivo | Uso |
+| --- | --- |
+| `icon.svg` | ícone com placa própria: aplicativo, favicon e avatar |
+| `icon-light.svg` e `icon-dark.svg` | símbolo sem placa, sobre fundo claro e sobre fundo escuro |
+| `logo-light.svg` e `logo-dark.svg` | símbolo e nome na horizontal, sobre fundo claro e sobre fundo escuro |
+| `icon-mono-dark.svg` e `icon-mono-light.svg` | símbolo em uma cor, preto ou branco |
+| `logo-mono-dark.svg` e `logo-mono-light.svg` | símbolo e nome em uma cor, preto ou branco |
 
-O fallback `icon.png` mede 512 × 512 pixels. Use `logo-light.svg` ou `logo-dark.svg` para as assinaturas horizontais.
+Cada arquivo tem um PNG de mesmo nome; o `icon.png` mede 512 × 512 pixels. O nome está em curvas, a partir da Manrope ExtraBold (OFL 1.1), e não depende de fonte instalada.
+
+## Construção
+
+O quadro do símbolo tem 64 unidades e o desenho ocupa 48 delas. Cada peça é uma barra de 12 unidades, com vão interno de 6 e corte diagonal de 5 entre as peças. Os cantos têm raio próximo de 2.
 
 ## Proteção e tamanho
 
-Reserve 12,5% de espaço livre e mantenha o símbolo com pelo menos 28 px. A caixa lilás (`#B780FF`) distingue o requisito concluído sobre a placa escura (`#201532`).
+Reserve 12,5% de espaço livre em volta. O ícone vai até 16 px e a assinatura horizontal até 100 px de largura.
 
 ## Restrições
 
-Preserve os dois itens e a marca de verificação. Mantenha a proporção do arquivo e as cores da variante escolhida.
+Não separe, inverta nem gire as peças. Não troque as cores da variante, não aplique gradiente, sombra ou filtro e não reescreva o nome com outra fonte.

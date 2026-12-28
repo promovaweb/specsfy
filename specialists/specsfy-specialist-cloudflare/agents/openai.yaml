@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Especialista - Cloudflare"
   short_description: "DNS, Workers e segurança de borda"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-specialist-cloudflare para orientar esta tarefa com padrões e validação especializados."

@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "specsfy": {
-      "command": "specsfy",
+      "command": "specsfy-dev",
       "args": [
         "mcp"
       ]

@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - 00 - MVP"
   short_description: "Orquestra as skills specsfy-mvp-*, gera .specsfy/mvp.json e MVP.md e importa M01"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-00-mvp para conduzir a etapa de MVP do Specsfy 2.0: orquestrar as skills specsfy-mvp-* (ou ler código existente), gravar .specsfy/mvp.json, gerar MVP.md com 37 seções marcadas no idioma do projeto, numerar funcionalidades e mapas, importar M01 e passar para a fase specification."

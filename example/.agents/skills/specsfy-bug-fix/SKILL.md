@@ -66,11 +66,17 @@ Delivery Gate são os da `specsfy-06-implement` e do `Registro de trabalho` de
    critério de correção ou se descarta.
 5. **RED.** Escreva o teste de regressão no runner do projeto: o arranjo
    vem dos passos, a asserção vem do critério de correção. Marque o teste
-   com o id do bug no nome ou no comentário (`BUG-0001`). Rode e veja
-   falhar pelo motivo do bug; registre a saída na tarefa.
+   com o id do bug no nome ou no comentário (`BUG-0001`). Rode **sempre**
+   por `specsfy testing run --file <caminho>` (tool `testing_run`) ou
+   `specsfy test` (tool `project_test`) — nunca chame o runner direto — e
+   veja falhar pelo motivo do bug; registre a saída na tarefa. Se outra
+   rodada estiver ativa na máquina, o comando entra na fila justa e espera
+   automaticamente a sua vez (veja com `specsfy testing queue`).
 6. **GREEN e REFACTOR.** Corrija na área suspeita, ou onde a reprodução
-   apontou, com a menor mudança que passa. Rode o teste focal e depois a
-   regressão do projeto.
+   apontou, com a menor mudança que passa. Rode o teste focal com
+   `specsfy testing run --file <caminho>` e depois a regressão do projeto
+   com `specsfy testing run` ou `specsfy test` (respeitando a espera na
+   fila).
 7. **Comentar.** `specsfy bugs comment <bug> --text "Causa: <...>. Correção:
    <arquivos e o que mudou>. Teste: <caminho e nome>."` (tool
    `bugs_comment`).
@@ -105,6 +111,9 @@ ficaram sem registro.
 - Nunca mude o status do bug direto (`bugs update --status`, `bugs close`):
   ele segue a tarefa.
 - Não feche a tarefa sem o RED registrado e sem a regressão verde.
+- Nunca rode o runner de testes diretamente (`php artisan test`, `go test`,
+  `cargo test`, `bun test`, `vitest`, `playwright`); use sempre
+  `specsfy testing run` ou `specsfy test` para passar pela fila da máquina.
 - Não corrija bug de spec concluída: ele volta para a `specsfy-bug-report`,
   que escolhe outra spec aberta.
 - Não edite `bug.json` nem `spec.json`.

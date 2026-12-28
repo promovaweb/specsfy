@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy MVP - Market"
+  short_description: "Maps competitors, indirect alternatives, manual workarounds, and verified market prices"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-mvp-market to map direct competitors, indirect solutions, manual workarounds, and verified pricing references in .specsfy/mvp.json in the project language."

@@ -7,7 +7,7 @@ Feature: Sistema oficial de logo do Specsfy
   Scenario: Publicar o novo logo canônico
     Given os novos arquivos SVG e PNG do logo
     When a construção vetorial é inspecionada
-    Then o logo preserva o requisito marcado e a caixa em aberto
+    Then o logo preserva as duas peças iguais do símbolo
     And o PNG preserva a prancheta quadrada de 512 pixels
 
   Scenario: Documentar todas as regras do logo

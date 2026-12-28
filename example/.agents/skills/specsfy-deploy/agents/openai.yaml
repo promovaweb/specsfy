@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Deploy"
+  short_description: "Orquestra a área Deploy: Dockerfile, build, stack do Docker Swarm, secrets, Ansible Vault e topologia."
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-deploy para conduzir init, Dockerfile, build, secrets, Ansible Vault, topologia, stack do Docker Swarm e validação completa pelos commands specsfy deploy."

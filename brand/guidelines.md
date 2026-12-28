@@ -1,7 +1,7 @@
 # Referência rápida do Specsfy
 
-- Marca: checklist com um requisito concluído e outro em aberto.
-- Cor de produto: violeta.
+- Marca: S formado por duas peças iguais que se encaixam, em verde-floresta e lima.
+- Cor da interface: violeta.
 - Fonte de títulos: Manrope.
 - Fonte de interface: Inter.
 - Fonte de código: JetBrains Mono.

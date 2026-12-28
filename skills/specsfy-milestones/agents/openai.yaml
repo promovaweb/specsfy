@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Milestones"
   short_description: "Manages M01 MVP import, post-MVP roadmap planning, and 2.0 milestone phase sync"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-milestones to import MVP.md into M01, plan post-MVP milestones, or sync milestone progress and phases (definition, mockup, construction, launch) via specsfy milestones sync and specsfy project phase."

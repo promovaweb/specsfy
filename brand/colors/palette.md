@@ -17,5 +17,5 @@ A escala completa e os estados semânticos vivem em `palette.json`. Não copie
 hexadecimais para componentes; use `../global.css`, `../tokens.json` ou
 `../tailwind-theme.js`.
 
-As cores do logo canônico estão definidas em `../logo/icon.svg`; mantenha
-petróleo, violeta e turquesa nas proporções originais do símbolo.
+O logo tem cores próprias, verde-floresta e lima, definidas em `../logo/LOGO.md`.
+Elas não entram nos tokens da interface.

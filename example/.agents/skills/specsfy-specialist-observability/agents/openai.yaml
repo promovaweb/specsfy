@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Especialista - Observabilidade"
   short_description: "Telemetria, SLOs e performance"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-specialist-observability para orientar esta tarefa com padrões e validação especializados."

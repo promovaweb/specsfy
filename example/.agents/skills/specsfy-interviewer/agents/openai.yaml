@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - Entrevistador"
   short_description: "Conversa a spec por estado"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-interviewer para resolver, uma pergunta por rodada, a lacuna que mais afeta a próxima etapa da spec no estado atual e registrar apenas respostas confirmadas."

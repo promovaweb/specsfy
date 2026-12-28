@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - 03 Specify"
   short_description: "Creates or consolidates Act I specs in spec.json and generated spec.md with MCR-10"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-03-specify to build or consolidate the Act I specification contract in spec.json and its generated spec.md with MCR-10, database and viewspec contracts, research verification, and self-validation."

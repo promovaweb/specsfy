@@ -1,4 +1,7 @@
 interface:
   display_name: "Specsfy - 06 Implement"
   short_description: "Executes Act II mockups, TDD RED-GREEN-REFACTOR tests, and Act IV server/UI delivery"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
   default_prompt: "Use $specsfy-06-implement to run TDD tests (RED-GREEN-REFACTOR), build Act II interactive mockups, or implement Act IV server and UI tasks from the frozen spec contract with structured evidence and Delivery Gate verification."

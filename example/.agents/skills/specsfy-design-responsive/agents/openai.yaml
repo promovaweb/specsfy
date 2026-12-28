@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Design Responsive"
+  short_description: "Adapts React + Tailwind 4 screens across mobile, tablet, desktop, and wide"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-design-responsive to plan and adjust responsive layouts from 320 to 1920 px with mobile-first Tailwind 4, container queries, 44 px touch targets, and zero horizontal overflow."

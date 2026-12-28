@@ -17,19 +17,25 @@ fria.
 
 ![Ícone principal do Specsfy](../logo/icon.svg){width=128px}
 
-A checklist mostra um requisito concluído e outro em aberto.
+O símbolo **Encaixe** é um S formado por duas peças iguais: a especificação e o
+código provado. As duas só formam a letra juntas.
+
+As cores do logo são Floresta (`#10261B`), Papel (`#F1FBE9`), Lima (`#B6F23C`) e
+Folha (`#57A60A`). Elas pertencem ao logo e não substituem as cores da interface.
 
 ### Variantes
 
-- `logo/icon.svg`: ícone principal com placa violeta-escura;
+- `logo/icon.svg`: ícone principal com placa verde-floresta;
 - `logo/icon-light.svg`: aplicação transparente em fundo claro;
 - `logo/icon-dark.svg`: aplicação transparente em fundo escuro;
 - `logo/logo-light.svg`: assinatura horizontal para fundo claro;
 - `logo/logo-dark.svg`: assinatura horizontal para fundo escuro;
+- `logo/icon-mono-*.svg` e `logo/logo-mono-*.svg`: versões em uma cor;
 - `logo/icon.png`: fallback raster.
 
-Reserve 12,5% de espaço livre e não use o ícone abaixo de 28 px. Preserve os dois itens da checklist. Gradiente, sombra, filtro, rotação e deformação não
-são permitidos.
+Reserve 12,5% de espaço livre e não use o ícone abaixo de 16 px. Mantenha as
+duas peças juntas. Gradiente, sombra, filtro, rotação e deformação não são
+permitidos.
 
 ## Cores
 

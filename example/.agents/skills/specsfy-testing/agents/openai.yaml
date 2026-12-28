@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Testing"
+  short_description: "Operates unit, feature, OpenAPI contract, and visual regression test suites via specsfy testing commands"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-testing to inspect test overview and history, run unit/feature/contract/visual suites with database safety, diagnose failures, and audit OpenAPI and Storybook coverage via specsfy testing commands."
