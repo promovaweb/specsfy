@@ -4,26 +4,26 @@
     "specsfy-02-backlog": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.885521+00:00",
-      "content_sha256": "0841c350983270861bdf2083b70673161a2b8fb7b7155580c1296efac9ff4bbc",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "8c491d2c7aea3b07d8b9933e25eb8ce4ee9a083fb549a1a197980eadf95e59c3",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-03-specify": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886219+00:00",
-      "content_sha256": "d82b535a8c669c5d4bbf40c1e36079f5f5a0b6f921f02042dc1d9ec0ca3e721e",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "bea648c51c464e95174178d6a50a1da3de4d255523a421dd17581cb41623bbf2",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-04-validate": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886960+00:00",
-      "content_sha256": "7c32d18faf7ba4351806283f4aff27a6b70486ca417ccb99c3462a37ed10555a",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "ec70b67a694bad7c9fe22235d0be1f887463995a1eedd975fd4440f7a9f30e56",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-05-tasks": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.887557+00:00",
-      "content_sha256": "5970030c230761f2d4dde474760c6fae96ea26c5e2f4cec52f9549b475db82b6",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "f3628167535582e8ff0d28bc37402c50781650dbaacf7805426ef4b8422218df",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-specialist-laravel": {
       "source": "specialists",
@@ -64,14 +64,14 @@
     "specsfy-setup": {
       "source": "base",
       "installed_at": "2026-07-27T16:06:43.315970+00:00",
-      "content_sha256": "a3dce8f34a6ef8776305cbd0cc2e3e9199f073d0ca0e6b8b2cd076558540d9dc",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "72229d92a1421397916e9659f0005b94e3a9b6ae94c8331ba72f2d81ca54c5a7",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-documentator": {
       "source": "base",
       "installed_at": "2026-07-27T16:06:43.317488+00:00",
-      "content_sha256": "5ddd300e8acadac4e5cb88465e642f51a039a5cc7c437a845ca9ebdeb8c7788a",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "05ebe0aa1395b6a77ed5235f66431e114e26a21e4039c63475aae1f86b2770ad",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-01-inbox": {
       "source": "base",
@@ -82,8 +82,8 @@
     "specsfy-update-spec": {
       "source": "base",
       "installed_at": "2026-07-28T22:38:58.466104+00:00",
-      "content_sha256": "1fbc37265d39ccdda84005cddff58b9576647ba712c7b7428d01944d28abbfeb",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "1c1be14879ea82dd0a8e2a1bf0992f3d8fa5452f032831bfa540eeb55ef6aa2e",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-interviewer": {
       "source": "base",
@@ -94,14 +94,14 @@
     "specsfy-milestones": {
       "source": "base",
       "installed_at": "2026-11-20T15:15:48.207Z",
-      "content_sha256": "fef80e9ae9dbb08af2b783b8bd93939e2a999f3cc8b55c93e7f4c96408f6f592",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "fc76dd2c9a73834246e85b5196b1b9b5e5097a04f23af80f54c5b7016457384e",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-06-implement": {
       "source": "base",
       "installed_at": "2026-11-20T15:22:56.149Z",
-      "content_sha256": "14964899fd7585f11d35bc666f161a7dd0369e40354b3880b6c0748036a73d2c",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "d0094c68be29c8f335e67130cd8bfcc313a4dc77f04ef2e0c333c29eb7e76764",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-specialist-ui-components": {
       "source": "specialists",
@@ -166,8 +166,8 @@
     "specsfy-mockup-review": {
       "source": "base",
       "installed_at": "2026-12-06T12:40:57.381Z",
-      "content_sha256": "d6eca1322916b367b4f2ea92d1dcb1b34a4c3db25eeca5634b95fa50245c155e",
-      "updated_at": "2026-12-28T10:47:25.970Z"
+      "content_sha256": "3d408d50c0b544d4b5e6a558824f00ac81e24513022e84a0faa15b8f5a9a403a",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-changelog": {
       "source": "base",
@@ -190,147 +190,176 @@
     "specsfy-mvp-problem": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "bd72b219ef641e3b4bea57256a08b34c5ab118a661ac3d328820716cc7e334b2"
+      "content_sha256": "5e3fd6ef7eb4f80c1b9d48063605d20c58554ff2a67801e38cd3f123d54e76cb",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-audience": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "6c485f6020f34f304291df2e3388d5ba8b53adae2e9b31c163a753ac6ab5098d"
+      "content_sha256": "6b3f85f46ebf967dae9663b1d10893abc1b068e7013a2dab8d39036b325ce2da",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-product": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "e885f4ec6382e9e1cadf466217d8af8816afae68b28a325ce7b035fccd0cc263"
+      "content_sha256": "ff133d12a2558240eb20583e18767926d832b90c4d7e980ea1e54500307fdd41",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-market": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "182d3efd3e3395450c19136e2e98b53dc9c69d53ce3e23ec812adc1b1cbbe447"
+      "content_sha256": "fb6a1c2e59dc34c1c44cf8b76166c7511a50ec90f71f836b6547a3f00acc142b",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-pricing": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "27ecc45bbb66a154f797ed48281f24711b3455bad242e842260123ad79db2975"
+      "content_sha256": "b63c829e223ac7fa5baeaf88f949ea20c19595d6688184bf0a212961f66bd8d3",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-saas": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "16ad454c4e7d1ca98f6b9f26790e8a0075c1fd844e23e2018491e0e4967beda8"
+      "content_sha256": "80666a50bd0630c0c6e127d5aa0aec9b1efd7b15d47948d89f3d74083f6a22fe",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-technology": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "ce14162c83ae4e7a932b55ea63aec88dba22a24dd822c87ffc57a444352c0316"
+      "content_sha256": "ad8a97b74a8494ad8120fba465df35b9304495a7fcf3ca4de6a7d7c4f432b7d7",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-marketing": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "2ac13636e9cc8d70718c9d2c94df36b44dbefc1c0743e5ce5e9547f55bdb8207"
+      "content_sha256": "4ea13c6b5fee629e983630dafb9f327578fdc805d9a46a1913af9f86aff462c7",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-progress": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "6e9a12738cdbd7024ac2b0cf7e97eb3a7448cbac431d29e51ab13d8b1510a178"
+      "content_sha256": "e511a29713a7402c1751cbb616c63e5157fcf612897651e91ffa211151ca9d13",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-mvp-document": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "73ba67d36aa6fada972ae2b729506cdacc6e65e02bc6f6176543b16a0b3d4994"
+      "content_sha256": "cab71df9fae113f6fd3aa344e1c89b6142371edd6c596e54a3f856e5ce6d4cc5",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "957302f3c6fdda6d081ee62e0e73fc7fc6c3bdabf8b1d4be512f1a3cc68988dd"
+      "content_sha256": "a67f451401564e9ba4ceff9329fd90bd9bd637821eb3401c3b0ff64ee429d329",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-strategy": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "8622fd32a71ad18d068fa48a56b3bde536bc5fd9de59c120f313a77a3b102685"
+      "content_sha256": "0a24b25006b4ce41e2f08cd145d28576f8fff99da38346bc451fae631b2bed80",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-naming": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "f5dc95a879c01d1b32d7b222cdd4267f5a8ffde46c37b8f76fe93969f14d44e7"
+      "content_sha256": "bab3ec352d057fbd5c22f273508495f571306f022670d1c900d153b46c75c286",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-voice": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "cbad4ca194f4cf3c3c4f774528c5b7127a0c2fbc6d23bf69160896c7883a1021"
+      "content_sha256": "df30273e7e119508c4ed69e3209e71ac759f0fd6a1e8c0632e9df3d1ee203224",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-identity": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "334af53811320f5f49d1f8656cce4450d8903d2aa37320916b28bb83108ec054"
+      "content_sha256": "8733004cef21e03f2153bd5f9b9f87f64aa2e4bdc18b8dc1a1fa6792db979eee",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-logo": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "55a1eb540ee949c163dbc96ec239a3e4a0c9b7c763f95e7de0ed62ec19fb96c3"
+      "content_sha256": "8cbee67a2f5bc18ecbd01428ff3dc0a4d2c684c9e4dc2e887c383e055d6fc92a",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-applications": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "123ca74748b2bb011f8e3e046a30e4ddc4dd43bcf7494184e1ba8a86d52b0baa"
+      "content_sha256": "de0138548237590d8e7a147cb06fa8a1942fda702b24a27c4967011a0334e6c0",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-manual": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "aa8aaf4b95aa7c6af50f926928b2978dabe64eaf8d7294bc7abe5541479508e9"
+      "content_sha256": "b69ed9c4d2d2a9fe8cd3192285f99fdab254ef59e7e845c9636cf9bd7db5ab21",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-brand-audit": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "8b607edca9a38a66bb0c6b52105406b625ddbf89b9f7058cecb1e290b4dce23f"
+      "content_sha256": "b8c54de0e601c35d02edff48f803ed3b270a04a47fdcef312c5ed39b03d586cf",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "3ec94dd8a05b61647b7f84965251c7e136afd2458b5f9cb92ad22f61b0b504ac"
+      "content_sha256": "92796861ae91279211d825835493bead9af947a688a2df6af5fb3979f48d6050",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-system": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "a4d3cbb830831c7e004d41cf0d516e57797709736b589a3a38119cb9fbbbab54"
+      "content_sha256": "235cd34ea1145eded7a80c6624c60868d67f5664a6ffc465346f327145c20264",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-components": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "c75bcae21ae5a5dc426ba0cfc6576a3343c80c4f44e4e803adadec1d98ff5d3e"
+      "content_sha256": "8a6e0870e39a40841bffd45120db94ed570e4a8dbb53ae784d3210984d4b02b0",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-screens": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "46d97d8edca818c1d0ee952f656348b2e2427226ff26d9521ff4fb9e9e302c9a"
+      "content_sha256": "dbc555b8b6673fac774f99143d5eae0ccab08ebd708a90cffcf85cec77809fe0",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-motion": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "34eeeba567d46b6d3c5f645ce3d7e5e988fc1fc9e35762cfb3796dd4d6281838"
+      "content_sha256": "ca49faba67ce489353a3ada52299ccf96a2b4a9ddf0bd0dfc931719c2cbd6957",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-responsive": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "36956c19ae3af0db55d6a90343cee6e8307fd91071fb2315e32b3b01ab032d47"
+      "content_sha256": "e2e2f72e03a07ba74e9cf1def58734cfc40d75cad795fa06d2fb52ba45b14058",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-accessibility": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "855d3d1dc40cc2a02f16d5afc8ce847392a4284f6c85279f1b5ee15948218cec"
+      "content_sha256": "b334b641b0ce4a43cc75b253a865082f6ea2f44013cb4d2d30905622945a9ee9",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-review": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "3736c64851a126a48ddd2c0a12fb726767ee85aee697d9d57ecfadf3bebaf8c1"
+      "content_sha256": "4ff6cd14ba4238315a16eddf1b3a7f89afd44e530f58b96dab52ee61433fa4d3",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-viewspec": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "30a91dccbeff4c6ab352a2ed4180dd453644ba012730a33aa68c2fc9d302975d"
+      "content_sha256": "67c5ed8d08a0509b66eceef56754ec3f563e3f65713e0e4b3d0c4a0ae541fbf9",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-design-content": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "5404a2fb80b15b26f7d22419d91f0c43d02dbc292f67fb3feeaa2a46d0c52aa2"
+      "content_sha256": "042ecf82b30faa61ed27ba17ee976108cf82435dda233450478ee82ce503c7de",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-tasks": {
       "source": "base",
@@ -360,7 +389,8 @@
     "specsfy-collab": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "97b0708b503f9f795529d65f944dca83e6765f985c2fee19af3801bbc73f82f3"
+      "content_sha256": "fe4b206c5f2286fdf6ad08bba50240ff88dfd270f97abf02ccbd507f32e48f52",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     },
     "specsfy-agent-builder": {
       "source": "base",
@@ -370,12 +400,13 @@
     "specsfy-deploy": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "21df65ce071642f5f635656e27eb652994be8b37864e856814441eb2358cbedb"
+      "content_sha256": "ce057f37a7e1ac97bf0f4c2278ab1ec99fd9e3c9b043c4bf54e1b1d30ef23981",
+      "updated_at": "2026-12-28T14:53:16.042Z"
     }
   },
   "framework": {
     "source": "base",
-    "spec_sha256": "cf769ff4aa17007578572b5fc463faf05a038c9e6e085850a78c88a372c438b6",
+    "spec_sha256": "26af97c0e083be99d9e7af43e8dc867e671ae1bee0e04e56af48ffaf583f5eda",
     "template_sha256": "017c07351e445960629226a928dfe2ee5ff2042b036d667a762c384e0b91555b",
     "templates_sha256": {
       "Inbox.md": "a3651a304cafc09c074b556f69f98fa539b0617201d55c6ce81a2128c1c0e89b",

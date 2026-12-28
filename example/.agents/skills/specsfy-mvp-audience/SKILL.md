@@ -8,8 +8,15 @@ description: Defines the target market, priority segment, account and buying rol
 Define who uses, administers, buys, pays for, and benefits from the product so
 that screens, permissions, pricing, and messaging rest on concrete roles.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions, persona fields, and summaries in the project
   language.

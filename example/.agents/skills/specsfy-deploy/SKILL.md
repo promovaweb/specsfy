@@ -13,9 +13,11 @@ Confirme a raiz do projeto pela skill `specsfy-setup` quando ainda não estiver 
 
 ## Modo de interação
 
+Modo de interação: `perguntas`.
+
 - **Idioma da saída:** escreva relatórios, diagnósticos, perguntas e resumos no idioma configurado em `.specsfy/project.json`.
-- **Modo:** `questions` (pergunte só quando faltarem dados reais de ambiente, registro de imagem, topologia de nós, domínio do túnel ou confirmação explícita para mutação remota).
-- **Protocolo:** prefira a tool MCP `questions_ask` (`specsfy questions ask`), usando o Contrato de perguntas numeradas quando o MCP não estiver disponível.
+- **Quando perguntar:** só quando faltarem dados reais de ambiente, registro de imagem, topologia de nós, domínio do túnel ou confirmação explícita para mutação remota.
+- **Protocolo:** prefira a tool MCP `questions_ask` (`specsfy questions ask`), usando o `Contrato de perguntas numeradas` de `.specsfy/Spec.md` quando o MCP não estiver disponível.
 
 ## Regras invioláveis
 
@@ -35,14 +37,14 @@ Confirme a raiz do projeto pela skill `specsfy-setup` quando ainda não estiver 
 | Explicar Dockerfile linha a linha | `specsfy deploy dockerfile explain` | `deploy_dockerfile_explain` |
 | Inspecionar camadas da imagem | `specsfy deploy image layers <tag>` | `deploy_image_layers` |
 | Executar build com log estruturado | `specsfy deploy build [--tag <tag>] [--no-cache]` | `deploy_build` |
-| Consultar histórico e log de builds | `specsfy deploy builds [list\|show <id>\|log <id>]` | `deploy_builds` |
-| Gerenciar variáveis não secretas | `specsfy deploy env [list\|set\|unset\|import]` | `deploy_env` |
-| Listar, adicionar ou remover secrets | `specsfy deploy secrets [list\|add\|remove]` | `deploy_secrets` |
-| Operar o Ansible Vault | `specsfy deploy vault [status\|fill\|edit\|reveal\|rekey]` | `deploy_vault` |
+| Consultar histórico e log de builds | `specsfy deploy builds [list\|show <id>\|log <id>]` | `deploy_builds_list`, `deploy_builds_show`, `deploy_builds_log` |
+| Gerenciar variáveis não secretas | `specsfy deploy env [list\|set\|unset\|import]` | `deploy_env_list`, `deploy_env_set`, `deploy_env_unset`, `deploy_env_import` |
+| Listar, adicionar ou remover secrets | `specsfy deploy secrets [list\|add\|remove]` | `deploy_secrets_list`, `deploy_secrets_add`, `deploy_secrets_remove` |
+| Operar o Ansible Vault | `specsfy deploy vault [status\|fill\|edit\|reveal\|rekey]` | `deploy_vault_status`; os demais só pelo CLI |
 | Sincronizar Vault com Docker Secrets | `specsfy deploy vault sync` | `deploy_vault_sync` |
-| Gerar, validar ou comparar `stack.yml` | `specsfy deploy stack [generate\|validate\|diff]` | `deploy_stack` |
-| Conferir ou aplicar playbooks Ansible | `specsfy deploy ansible [check\|run <playbook>]` | `deploy_ansible` |
-| Gerenciar topologia de máquinas | `specsfy deploy nodes [list\|add\|remove]` | `deploy_nodes` |
+| Gerar, validar ou comparar `stack.yml` | `specsfy deploy stack [generate\|validate\|diff]` | `deploy_stack_generate`, `deploy_stack_validate`, `deploy_stack_diff` |
+| Conferir ou aplicar playbooks Ansible | `specsfy deploy ansible [check\|run <playbook>]` | `deploy_ansible_check`, `deploy_ansible_run` |
+| Gerenciar topologia de máquinas | `specsfy deploy nodes [list\|add\|remove]` | `deploy_nodes_list`, `deploy_nodes_add`, `deploy_nodes_remove` |
 
 ## Estrutura gerenciada em `deploy/`
 
@@ -96,7 +98,7 @@ Depois de revisar o `Dockerfile`:
 ### 3. Build, log e camadas da imagem
 
 1. Execute `specsfy deploy build` (`deploy_build`) com a tag planejada (versão do manifesto ou SHA, nunca `latest` em produção).
-2. Se o build falhar, abra o log com `specsfy deploy builds log <id>` (`deploy_builds`) e atue diretamente na primeira linha de erro marcada, sem empilhar chutes sobre erros em cascata.
+2. Se o build falhar, abra o log com `specsfy deploy builds log <id>` (`deploy_builds_log`) e atue diretamente na primeira linha de erro marcada, sem empilhar chutes sobre erros em cascata.
 3. Com o build verde, execute `specsfy deploy image layers <tag>` (`deploy_image_layers`) para conferir o tamanho final, a presença de ferramentas de build na imagem de runtime e o aproveitamento de cache.
 
 ### 4. Variáveis, secrets e Ansible Vault
@@ -106,7 +108,7 @@ Leia [references/secrets-and-ansible.md](references/secrets-and-ansible.md) para
 1. Rode `specsfy deploy detect` para localizar variáveis usadas no código (`env()`, `os.Getenv`, `std::env`, `process.env`) e cruzar com `.env`.
 2. Cadastre variáveis não secretas com `specsfy deploy env set` ou `specsfy deploy env import`, agrupadas por domínio e vinculadas aos serviços consumidores.
 3. Converta qualquer credencial, senha, chave ou token em secret (`specsfy deploy env set <NOME> --secret` ou `specsfy deploy secrets add`). Garanta que o serviço leia `/run/secrets/<nome>` ou `<NOME>_FILE`.
-4. Verifique o estado do Vault com `specsfy deploy vault status` (`deploy_vault`).
+4. Verifique o estado do Vault com `specsfy deploy vault status` (`deploy_vault_status`).
 5. Quando houver secrets com status `missing`, oriente a pessoa a preenchê-los com `specsfy deploy vault fill` (entrada oculta no terminal ou formulário do painel). Nunca peça valores secretos em texto no chat.
 6. Com todos os secrets `in-vault`, sincronize com o Swarm via `specsfy deploy vault sync` (`deploy_vault_sync`), versionando cada secret por sufixo `_vN` para que o Swarm aceite a rotação sem erro de imutabilidade.
 
@@ -121,9 +123,9 @@ Leia [references/swarm-topology.md](references/swarm-topology.md) antes de compo
 
 ### 6. Stack, Ansible e rollout
 
-1. Gere o manifesto com `specsfy deploy stack generate` (`deploy_stack`) e valide a sintaxe efetiva com `specsfy deploy stack validate` (executa `docker stack config`). Use `specsfy deploy stack diff` para revisar mudanças antes de aplicar.
+1. Gere o manifesto com `specsfy deploy stack generate` (`deploy_stack_generate`) e valide a sintaxe efetiva com `specsfy deploy stack validate` (executa `docker stack config`). Use `specsfy deploy stack diff` para revisar mudanças antes de aplicar.
 2. Confirme nos serviços de aplicação: `update_config.order: start-first`, `update_config.failure_action: rollback`, `rollback_config` definido, `resources.limits`/`reservations` e `healthcheck`.
-3. Rode `specsfy deploy ansible check` (`deploy_ansible`) antes de aplicar qualquer playbook (`setup.yml`, `swarm.yml`, `secrets.yml`, `deploy.yml`).
+3. Rode `specsfy deploy ansible check` (`deploy_ansible_check`) antes de aplicar qualquer playbook (`setup.yml`, `swarm.yml`, `secrets.yml`, `deploy.yml`).
 4. Com `--check` limpo e autorização explícita da pessoa para o alvo, execute os playbooks na ordem (`setup.yml`, `swarm.yml`, `secrets.yml`, `deploy.yml`) com `specsfy deploy ansible run <playbook>`.
 5. Acompanhe a convergência das réplicas e a saúde dos serviços após o `deploy.yml`. Em caso de regressão ou falha de healthcheck, acione o rollback imediato para a versão e digest anteriores.
 

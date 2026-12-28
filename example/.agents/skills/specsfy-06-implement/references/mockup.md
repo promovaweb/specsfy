@@ -22,7 +22,7 @@ Laravel, sem reescrita.
    `specsfy mockup init` reescreve o kit em `.specsfy/run/mockup/` (servidor,
    barra flutuante e quadros) sem tocar nas rotas, nas páginas e nos dados.
 3. Sem `.storybook/`, faça o mesmo com `specsfy storybook init`.
-4. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents resolve`
+4. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents roles resolve`
    (as tarefas de interface resolvem para o papel `interface`) e
    `tasks status <spec> TNNN in_progress`.
 

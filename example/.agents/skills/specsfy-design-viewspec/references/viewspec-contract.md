@@ -47,11 +47,13 @@ Required 9 sections in order:
 8. Checklist (`- [ ] Task description \`#specsfy-design-<specialist>\` {#a1b2}`)
 9. Notes
 
-## CLI & MCP Validation
+## Validation
 
-```bash
-specsfy viewspec validate
-specsfy viewspec list --json
-specsfy viewspec guide --json
-specsfy viewspec progress --json
-```
+Check by reading the file; every line must hold:
+
+- the frontmatter has every required field and `trackedBy` names an existing spec;
+- `id` is unique among `viewspec/*/VIEWSPEC.md` and matches the folder prefix;
+- the nine sections are present, in order, and none is empty;
+- each checklist item names its specialist and has a unique `{#id}`;
+- each `guideRules` id exists in the root `VIEWSPEC.md`;
+- `status: done` has every item checked and `captures` filled in.

@@ -18,6 +18,17 @@ language (`pt-BR` or `en`).
 Read [references/severity-and-routing.md](references/severity-and-routing.md)
 for severity definitions, specialist routing, and finish-quality criteria.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Core Rules
 
 1. **Nothing closes without captures.** Every screen viewspec closes only after
@@ -53,27 +64,24 @@ for severity definitions, specialist routing, and finish-quality criteria.
 ### 1. Prepare and Verify Server
 
 Read the screen viewspec and relevant sections of `VIEWSPEC.md`. Confirm the
-dev/mockup server responds on the target route and list prior runs:
-
-```bash
-specsfy capture list
-```
+dev/mockup server responds on the target route and list prior runs in `.specsfy/visual/`. The script uses the project's own
+Playwright; when it is missing, it prints the install command and exits with 3.
 
 ### 2. Run Captures
 
 ```bash
-specsfy capture run <url> --viewport mobile,tablet,desktop,wide --theme light,dark --name <slug>-r1
-specsfy capture run <url> --viewport mobile,desktop --reduced-motion --name <slug>-r1-reduced
-specsfy capture run <url> --viewport 320x640,1280x800 --fold --name <slug>-r1-fold
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,tablet,desktop,wide --theme light,dark --name <slug>-r1
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,desktop --reduced-motion --name <slug>-r1-reduced
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport 320x640,1280x800 --fold --name <slug>-r1-fold
 ```
 
 Also capture loading, empty, error, and open-overlay states. Verify the
-manifest shows no unfinished images or exhausted scroll budget.
+manifest shows no unfinished images. Exit code 10 means horizontal overflow.
 
 ### 3. Read `manifest.json`
 
-Check `overflowX`, `consoleErrors`, `pageErrors`, `documentHeight`, and image
-completion across every capture. Any `overflowX: true` or console/page error is
+Check `overflowX`, `consoleErrors`, `pageErrors`, `documentHeight`, and
+`unfinishedImages` across every capture. Any `overflowX: true` or console/page error is
 immediately a `high` finding.
 
 ### 4. Inspect PNGs and Route Findings

@@ -13,6 +13,17 @@ and responsive plans in the project's configured language (`pt-BR` or `en`).
 Read [references/breakpoints-and-adaptation.md](references/breakpoints-and-adaptation.md)
 for viewport ranges, component adaptation patterns, and overflow debugging.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Core Rules
 
 1. **Mobile-first.** Unprefixed Tailwind classes define the 390 px layout;
@@ -46,7 +57,7 @@ for viewport ranges, component adaptation patterns, and overflow debugging.
 ### 1. Inspect Current Layout and Capture Baseline
 
 ```bash
-specsfy capture run <url> --viewport mobile,tablet,desktop,wide --name <slug>-before
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,tablet,desktop,wide --name <slug>-before
 ```
 
 Inspect `manifest.json` (`overflowX`) and open every captured PNG.
@@ -65,8 +76,8 @@ and flex children, and verify 44 px touch targets and safe areas.
 ### 4. Re-Capture Across All Widths and Extremes
 
 ```bash
-specsfy capture run <url> --viewport mobile,tablet,desktop,wide --name <slug>-after
-specsfy capture run <url> --viewport 320x640,360x800,1024x768 --name <slug>-extremes
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,tablet,desktop,wide --name <slug>-after
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport 320x640,360x800,1024x768 --name <slug>-extremes
 ```
 
 Confirm `overflowX: false` across every viewport, including 320 px. Mark

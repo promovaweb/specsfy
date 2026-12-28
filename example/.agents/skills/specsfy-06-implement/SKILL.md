@@ -1,6 +1,6 @@
 ---
 name: specsfy-06-implement
-description: "Executes a specification across Act II (Mockup) and Act IV (Deliver) in four modes: `tests` (derive executable TDD tests from spec Gherkin, prove RED, run RED-GREEN-REFACTOR, audit traceability without executing `.feature` files), `mockup` (Act II interactive Inertia React + Tailwind 4 mockup with Faker data from `model`, simulated `BR-NNN` rules, role switcher, theme, and Storybook stories), `server` (Act IV backend implementation from the frozen contract in PHP, Go, or Rust), and `implement` (execute ordered tasks with evidence and close the Delivery Gate). Never hand-edits `spec.json`; uses the binary for status, flags, evidence, questions, and chat. Do not use to decompose tasks (specsfy-05-tasks) or change agreed behavior (specsfy-update-spec)."
+description: "Executes a specification across Act II (Mockup) and Act IV (Deliver) in four modes: `tests` (derive executable TDD tests from spec Gherkin, prove RED, run RED-GREEN-REFACTOR, audit traceability without executing `.feature` files), `mockup` (Act II interactive Inertia React + Tailwind 4 mockup with Faker data from `model`, simulated `BR-NNN` rules, role switcher, theme, and Storybook stories), `server` (Act IV backend implementation from the frozen contract in PHP, Go, or Rust), and `implement` (execute ordered tasks with evidence and close the Delivery Gate). Never hand-edits `spec.json`; uses the binary for status, flags, evidence, questions, and chat. Also runs on automatic handoff. Do not use to decompose tasks (specsfy-05-tasks) or change agreed behavior (specsfy-update-spec)."
 ---
 
 # Execute and Deliver the Specification (Act II Mockup & Act IV Deliver)
@@ -24,14 +24,14 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 | --- | --- | --- |
 | `tests` | TDD, BDD-derived tests, RED proof, RED-GREEN-REFACTOR, traceability or acceptance audit; `specsfy-05-tasks` requested a RED predecessor | [references/tests.md](references/tests.md) |
 | `mockup` | Milestone phase is `mockup` (Act II) and `hasInterface: true`: Inertia React + Tailwind 4 pages, free catalog components (shadcn/ui, ReUI, Kokonut UI, etc.), Faker data from `spec.json#contract.model`, simulated `BR-NNN` rules, role switcher, theme tokens, Storybook stories, and `mockup/routes.json` | [references/implement.md](references/implement.md) and [references/mockup.md](references/mockup.md) |
-| `server` | Milestone phase is `construction` (Act IV) after `specsfy mockup approve --milestone`: migrations, API/jobs/policies from `specsfy backend contract <spec>` across `laravel-php`, `laravel-go`, or `laravel-rust` | [references/implement.md](references/implement.md) and [references/servidor.md](references/servidor.md) |
+| `server` | Milestone phase is `construction` (Act IV) after `specsfy mockup approve --spec <specs of the milestone>`: migrations, API/jobs/policies from `specsfy backend contract <spec>` across `laravel-php`, `laravel-go`, or `laravel-rust` | [references/implement.md](references/implement.md) and [references/servidor.md](references/servidor.md) |
 | `implement` | General Act IV delivery with `Plan Gate: Passed` (`Status: Planned` or `Implementing`) | [references/implement.md](references/implement.md) |
 
 1. Inspect `spec.json` / `spec.md` and `specsfy project show` (`project_show`) when the mode is not explicit:
    - `Status: Defined` + `Plan Gate: Pending` → `tests` (`prepare` step via `specsfy tasks next <spec> --phase red`).
    - Milestone phase `mockup` + `hasInterface: true` → `mockup` (never write Act IV server code while the milestone is in `mockup`; headless specs with `hasInterface: false` stop after Act III planning until `construction`).
-   - Milestone phase `construction` + `Plan Gate: Passed` → `server` / `implement`.
-2. Mode switches between `tests` and `implement`/`mockup`/`server` happen inside this skill without loading another skill. Announce the switch, read the target reference, and resume cleanly when done.
+   - Milestone phase `construction` (project phase `backend` in `project show`) + `Plan Gate: Passed` → `server` / `implement`.
+2. Mode switches between `tests` and `implement`/`mockup`/`server` happen inside this skill without loading another skill. Announce the switch, read the target reference without asking for confirmation, and resume cleanly when done.
 
 ## Specialists & UI Component Policy
 
@@ -40,12 +40,12 @@ Before every task, inspect the spec's specialists table and the task's `Speciali
 For every UI task (Act II `mockup` or Act IV frontend):
 - Stack is **Inertia React + Tailwind 4**.
 - Reuse and adapt components from free React + Tailwind systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, Magic UI, Aceternity UI free, Origin UI — recording origin & license) before building from scratch.
-- Apply the project's theme via `specsfy theme show` / `theme.css` (`specsfy-design-system`) and review every screen with `specsfy-design-review` and `specsfy-design-viewspec` before `EVIDENCE`.
+- Apply the project's theme via `specsfy theme show` / `theme.css` (`specsfy-design-system`) and review every screen with `specsfy-design-review` and `specsfy-design-viewspec` before `EVIDENCE`, recording the mobile and desktop captures in the spec.
 
 ## Conversation Orchestration
 
 - Within scope: announce the detected gap and resolve it in place.
-- Changing responsibility: announce `Automatic transition: specsfy-06-implement → <target> — reason: <reason> — expected outcome: <outcome>` (in the project language) and load the target skill immediately.
+- Changing responsibility: announce `Automatic transition: specsfy-06-implement → <target> — reason: <reason> — expected outcome: <outcome>` (in the project language) and load the target skill immediately without asking for confirmation, and continue in the same conversation.
 - Resuming: announce `Automatic resume: <source> → specsfy-06-implement — resolved: <result>`.
 
 Common handoffs:
@@ -53,7 +53,7 @@ Common handoffs:
 - `specsfy-documentator` / `specsfy-docs`: after every `[CODE]` task to keep technical/user docs synchronized.
 - `specsfy-mockup-review` (`apply` mode): when mockup feedback (`rejected`/`review`) arrives from the mockup bar.
 - `specsfy-bug-fix`: when reaching an `RNNN [bug BUG-NNNN]` task.
-- `specsfy-update-spec`: whenever delivery discovers behavior not described in the spec.
+- `specsfy-update-spec`: load it automatically whenever delivery discovers behavior not described in the spec.
 - `specsfy-04-validate`: for final Act IV acceptance in `review`.
 
 ## Panel-Launched Sessions (Herdr)
@@ -73,7 +73,7 @@ Tests never run against the development database. Before running any test, suite
 specsfy gate database --project <root> --command "<intended-command>"
 ```
 
-Via MCP, use `gate_database`. Proceed only on `SAFE`. On `PENDING`, fix `.env.testing` first; on `IGNORED`, discard the command.
+Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root> --command "<intended-command>"`). Proceed only on `SAFE`. On `PENDING`, fix `.env.testing` first; on `IGNORED`, discard the command.
 
 Every migration includes a `SPEC-NNNN` comment linking it to the spec. After applying a migration on the test DB, run `specsfy database sync` (`database_sync`) and `specsfy database check` (`database_check`), confirming in `specsfy database show` that planned lines became applied. Any `type-mismatch`, `nullable-mismatch`, or `pending-drop` warning must be resolved in the migration or via `specsfy-update-spec` before closing the task.
 
@@ -87,7 +87,7 @@ Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test`
 | --- | --- | --- |
 | Next RED predecessor | `specsfy tasks next <spec> --phase red` | `task_next` (`phase: red`) |
 | Next ready task | `specsfy tasks next <spec>` | `task_next` |
-| Resolve task owner | `specsfy agents resolve <spec> TNNN` | `agents_resolve` |
+| Resolve task owner | `specsfy agents roles resolve <spec> TNNN` | `agents_resolve` |
 | Update task status | `specsfy tasks status <spec> TNNN in_progress\|done\|error` | `tasks_status` |
 | Save pause flag | `specsfy tasks flag <spec> TNNN --text "<text>"` | `tasks_flag` |
 | Record task evidence | `specsfy tasks evidence <spec> TNNN --refs ... --files ... --command "<run>=<exit>"` | `tasks_evidence` |
@@ -103,7 +103,8 @@ Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test`
 
 - Follow the Work Log contract: `agents_resolve` before starting, `tasks_status ... in_progress` when opening, `tasks_evidence` + `tasks_status ... done` when closing, and `tasks_flag` if pausing. Never hand-edit `spec.json` or any `.specsfy/*.json`.
 - For `RNNN [bug BUG-NNNN]` tasks, load `specsfy-bug-fix` and never mutate bug status directly. Open `R` tasks fail the Delivery Gate.
-- After transitioning a completed spec to `review`, invoke `specsfy-changelog` (`record` mode) to register the delivery in `.specsfy/changelog.json`.
+- Never hand-edit the `Agendamento` line, which mirrors `.specsfy/schedule.json`; use `specsfy schedule add <spec>` (tool `schedule_add`), `specsfy schedule update <id>` (tool `schedule_update`), or `specsfy schedule cancel <id>` (tool `schedule_cancel`).
+- At the end of the delivery, after transitioning the spec to `review`, invoke `specsfy-changelog` (`registrar` mode) to register the delivery in `.specsfy/changelog.json`.
 
 ## Boundaries
 

@@ -9,8 +9,15 @@ Define how customer accounts are structured, isolated, onboarded, activated,
 billed, supported, and retained — keeping version 1.0 lean through explicit
 assisted or manual operations where automation is premature.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions and recorded summaries in the project language.
 - Read `.specsfy/mvp.json` (especially `tenancy`, `sections.audience`, and

@@ -13,6 +13,17 @@ specialist skill in sequence until Playwright captures pass review.
 Always write user-facing output, viewspecs, reports, and UI copy in the
 project's configured language (`pt-BR` or `en`).
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `questions`. Prefer the MCP tool `questions_ask`, falling
+  back to the Numbered Questions Contract in `.specsfy/Spec.md`.
+
 ## Specialist Roster
 
 | Skill | Responsibility |
@@ -59,7 +70,7 @@ Act II Mockup integration, and handoff contracts.
    or invented metrics.
 9. **One specialist at a time, in viewspec order.** Each specialist executes its
    assigned checklist items and marks them done only after verification.
-10. **No screen closes without Playwright captures.** Run `specsfy capture run`
+10. **No screen closes without Playwright captures.** Run `node .agents/skills/specsfy-design-review/scripts/capture.mjs`
     on mobile and desktop and complete `specsfy-design-review` before closing.
 11. **The guide learns.** Record every new preference, choice, and review
     finding in `## Learnings` of `VIEWSPEC.md` before finishing.
@@ -68,16 +79,15 @@ Act II Mockup integration, and handoff contracts.
 
 ### 1. Inspect Project and Spec
 
-Run CLI commands (or MCP tools `project_status`, `viewspec_guide`, `theme_show`):
+Run CLI commands (or MCP tools `project_status`, `theme_show`):
 
 ```bash
 specsfy status --json
-specsfy viewspec guide --json
-specsfy viewspec progress --json
 specsfy theme show --json
 ```
 
-Read the active spec's UI section and `VIEWSPEC.md`.
+Read the active spec's UI section, the root `VIEWSPEC.md`, and the frontmatter
+(`id`, `status`) of every `viewspec/*/VIEWSPEC.md`.
 
 ### 2. Classify the Request
 
@@ -94,8 +104,9 @@ questions in a single round if structure is ambiguous.
 
 ### 4. Select Fragments and Create Screen Viewspec
 
-Query the interface catalog (`specsfy catalog list --kind <kind> --json`,
-`specsfy components list --json`) and invoke `specsfy-design-viewspec`
+Pick the pattern for the `kind` in
+[screen-patterns.md](../specsfy-design-screens/references/screen-patterns.md),
+list the components the project already has, and invoke `specsfy-design-viewspec`
 (`create` mode) linking `trackedBy` to the active Specsfy spec.
 
 ### 5. Execute Specialists in Order

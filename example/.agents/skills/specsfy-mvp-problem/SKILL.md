@@ -8,8 +8,15 @@ description: Investigates the concrete situation, current loss, workaround, and 
 Define the concrete problem the MVP must prove before discussing screens,
 architecture, or implementation.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions, summaries, and recorded text values in the
   project language.

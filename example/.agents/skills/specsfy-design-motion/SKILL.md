@@ -15,6 +15,17 @@ Read `specsfy-design-system/data/motion.json` for locked character presets
 [references/motion-recipes.md](references/motion-recipes.md) for CSS and
 `motion/react` recipes.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Core Rules
 
 1. **Every screen moves, unless `VIEWSPEC.md` says otherwise.** Static screens
@@ -61,7 +72,7 @@ Read `specsfy-design-system/data/motion.json` for locked character presets
 Read `## Motion` in the screen viewspec, `## Motion` in `VIEWSPEC.md`, and run:
 
 ```bash
-specsfy theme show --group motion --json
+specsfy theme show --json
 ```
 
 ### 2. Plan Motion by Region
@@ -84,8 +95,8 @@ behavior. Record the plan in `## Motion` of the viewspec.
 ### 4. Verify Moving and Reduced-Motion Captures
 
 ```bash
-specsfy capture run <url> --viewport mobile,desktop --name <slug>-motion
-specsfy capture run <url> --viewport mobile,desktop --reduced-motion --name <slug>-reduced
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,desktop --name <slug>-motion
+node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport mobile,desktop --reduced-motion --name <slug>-reduced
 ```
 
 Confirm `--reduced-motion` renders every element in its final visible state.

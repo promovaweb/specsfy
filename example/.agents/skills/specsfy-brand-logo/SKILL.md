@@ -5,6 +5,11 @@ description: Conceptualizes and draws clean, editable SVG logos for Specsfy 2.0 
 
 # Brand Logo System (Editable SVG)
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Create or refine an original, clean, editable SVG logo system ready for

@@ -16,6 +16,17 @@ language (`pt-BR` or `en`).
 Read [references/reading-and-docs.md](references/reading-and-docs.md) for
 article region anatomy, 3-column docs layout, and prose element rules.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Core Rules
 
 1. **Reading measure rules.** Body copy spans 60–75 characters per line on

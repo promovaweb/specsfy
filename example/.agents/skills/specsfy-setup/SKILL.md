@@ -67,8 +67,8 @@ sinalizam o campo pendente para a etapa conversacional responsável.
 | ver o plano de migração da v1 | `setup` | `specsfy migrate v2 --check --project <raiz>` | `migrate_v2` com `check: true` | nenhum |
 | migrar o projeto da v1 para a v2 | `setup` | `specsfy migrate v2 --yes --project <raiz>` | `migrate_v2` com `yes: true` | nenhum |
 | gravar o fluxo e a origem | `setup` | `specsfy project init --flow mockup-first\|classic --origin new\|existing --project <raiz>` | `project_init` | nenhum |
-| criar os agentes por papel | `setup` | `specsfy agents init --project <raiz>` | só CLI | nenhum |
-| trocar o agente de um papel | `setup` | `specsfy agents set <papel> --agent <agente> --project <raiz>` | `agents_set` | nenhum |
+| criar os agentes por papel | `setup` | `specsfy agents roles init --project <raiz>` | só CLI | nenhum |
+| trocar o agente de um papel | `setup` | `specsfy agents roles set <papel> --agent <agente> --project <raiz>` | `agents_set` | nenhum |
 
 Os scripts ficam em `.agents/skills/specsfy-setup/scripts/`. Use um script
 somente quando o binário `specsfy` não estiver instalado. A sincronização com
@@ -105,7 +105,7 @@ GitHub Spec Kit (`sync_speckit_context.mjs`) roda dentro do
   [Tema do design system](references/setup.md#tema-do-design-system).
 - No modo `setup`, pergunte se o sistema começa do zero ou tem código,
   grave o fluxo com `specsfy project init`, crie `.specsfy/agents.json` com
-  `specsfy agents init` e, no fluxo `mockup-first` com a fase `mvp`,
+  `specsfy agents roles init` e, no fluxo `mockup-first` com a fase `mvp`,
   encaminhe para a skill `specsfy-00-mvp`. O passo a passo está em
   [Fluxo e agentes do projeto](references/setup.md#fluxo-e-agentes-do-projeto).
   Nunca edite `project.json`, `agents.json` ou outro arquivo de `.specsfy/`

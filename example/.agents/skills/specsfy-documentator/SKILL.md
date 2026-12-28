@@ -52,7 +52,8 @@ Human-written content stays outside `specsfy:documentator` markers (including in
 
 In `docs/` (technical collection):
 - portal and reading guide;
-- architecture, components, and Mermaid UML (`flowchart`, `sequenceDiagram`);
+- architecture, components, and Mermaid UML (`flowchart`, `classDiagram`);
+- execution flows (`sequenceDiagram`);
 - application and delivered implementation registry;
 - database and entities (`erDiagram`);
 - test guide and summary;

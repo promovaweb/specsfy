@@ -23,12 +23,12 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 - `specsfy gate spec <spec>` passes without structural errors (with `--allow-draft` during analysis, without it after transition).
 - The verdict is strictly `READY` or `NOT READY`, with counts, minimum `3 ACs` coverage, and the top three findings.
 - Act I `Definition Gate` result, date, and findings are recorded via the binary (`specsfy specs ...` / `specs_gate`).
-- On `READY`, the spec transitions via `specsfy specs transition <id> defined` (MCP `specs_transition`), exhausted inbox captures are processed via `specsfy inbox process`, and the next skill is loaded (`specsfy-05-tasks` for planning Act II mockup or Act III plan).
+- On `READY`, the spec transitions via `specsfy specs transition <id> defined` (MCP `spec_transition`), exhausted inbox captures are processed via `specsfy inbox process`, and the next skill is loaded (`specsfy-05-tasks` for planning Act II mockup or Act III plan).
 
 ## Conversation Orchestration
 
 - Within scope: announce the detected gap and resolve it in place.
-- Changing responsibility: announce `Automatic transition: specsfy-04-validate → <target> — reason: <reason> — expected outcome: <outcome>` (in the project language) and load the target skill immediately.
+- Changing responsibility: announce `Automatic transition: specsfy-04-validate → <target> — reason: <reason> — expected outcome: <outcome>` (in the project language) and load the target skill immediately without asking for confirmation, and continue in the same conversation.
 - Resuming after a fix: announce `Automatic resume: <source> → specsfy-04-validate — resolved: <result>` and continue.
 
 ## Run Validation
@@ -36,7 +36,7 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 Read in parallel: `spec.json`, `spec.md`, `research/`, [references/quality-gates.md](references/quality-gates.md), and [references/specialists.md](references/specialists.md). Then follow this order:
 
 1. Resolve the spec by number, folder name, slug, or path. If multiple specs exist and none was named, ask via `questions_ask`.
-2. Open stage time tracking when the binary is installed: `specsfy agents resolve <spec>` (`agents_resolve`), then `specsfy time start <spec> --stage validate` (`time_start`), closing with `specsfy time stop` when recording the gate.
+2. Open stage time tracking when the binary is installed: `specsfy agents roles resolve <spec>` (`agents_resolve`), then `specsfy time start <spec> --stage validate` (`time_start`), closing with `specsfy time stop <spec> --stage validate` (`time_stop`) when recording the gate.
 3. Verify the Specsfy 2.0 four-act contract structure:
    - `spec.json` is valid and `spec.md` matches its generated `<!-- specsfy:section:<id> -->` markers;
    - the package contains only `spec.json`, `spec.md`, and optional `research/`;
@@ -77,7 +77,7 @@ For every finding, cite section/ID, explain impact, and propose a concrete fix.
 
 Return strictly `READY` or `NOT READY` with counts, `US/FR/NFR ↔ 3 ACs` coverage, top three findings, and automatic transition:
 
-- `READY` (Act I) → record `Definition Gate: Passed` via the binary, run `specsfy specs transition <id> defined` (`specs_transition`), re-run `specsfy gate spec <spec>` without `--allow-draft`, process exhausted inbox captures, and load `specsfy-05-tasks`.
+- `READY` (Act I) → record `Definition Gate: Passed` via the binary, run `specsfy specs transition <id> defined` (`spec_transition`), re-run `specsfy gate spec <spec>` without `--allow-draft`, process exhausted inbox captures, and load `specsfy-05-tasks`.
 - `NOT READY` (missing decision) → record `Definition Gate: Failed` (keeping `Status: Draft`) and transition to `specsfy-02-backlog`. If the user previously chose `Advance`, record `NOT READY` without reopening the same loop.
 - `NOT READY` (decided fix) → transition to `specsfy-update-spec` (previously approved spec) or `specsfy-03-specify` (Draft).
 
@@ -90,7 +90,7 @@ After transitioning a spec to `defined`:
 
 ### Final Act IV Acceptance (`review`)
 
-Before closing a spec in `review`, check whether open questions or effort changes require `specsfy-interviewer`. Once `Delivery Gate: Passed`, all `T` and `R` tasks are `done`, and DoD is proven, run `specsfy specs transition <id> completed` (`specs_transition`). Optionally notify the project channel via `specsfy chat send` (`chat_send`) when team visibility is requested.
+Before closing a spec in `review`, check whether open questions or effort changes require `specsfy-interviewer`. Once `Delivery Gate: Passed`, all `T` and `R` tasks are `done`, and DoD is proven, run `specsfy specs transition <id> completed` (`spec_transition`). Optionally notify the project channel via `specsfy chat send` (`chat_send`) when team visibility is requested.
 
 ## Repository Enforcement
 
@@ -100,4 +100,4 @@ Use the same verifier locally and in CI:
 specsfy verify --boundary local --timeout-seconds 300 --max-output-bytes 65536
 ```
 
-Via MCP, use `verify` (fallback: `node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . --boundary local --timeout-seconds 300 --max-output-bytes 65536`). Enforce uniform behavior across `local`, `git`, and `ci` boundaries; Gherkin in `spec.md` is a reference contract (never execute `.feature` files).
+Via MCP, use `verify` (fallback: `node .agents/skills/specsfy-04-validate/scripts/verify_repo.mjs . --boundary local --timeout-seconds 300 --max-output-bytes 65536`). Enforce uniform behavior across `local`, `git`, and `ci` boundaries; Gherkin in `spec.md` is a reference contract (never execute `.feature` files). In Node projects, the runner declared in `scripts.test` of `package.json` is the confirmed choice; do not require a separate TDD script.

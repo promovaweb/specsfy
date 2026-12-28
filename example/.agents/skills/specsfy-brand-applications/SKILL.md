@@ -5,6 +5,11 @@ description: Designs and produces priority brand applications and editable SVG c
 
 # Brand Applications & Channel Templates
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Turn the approved brand system (strategy, voice, OKLCH palette seed, curated

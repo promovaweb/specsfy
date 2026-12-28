@@ -5,6 +5,11 @@ description: Audits the integrity, consistency, accessibility, SVG cleanliness, 
 
 # Brand Integrity & Consistency Audit
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Verify the complete evidence chain of the project's brand before sign-off:
@@ -22,8 +27,8 @@ and `brand/manual/brand-manual.pdf` strictly agree.
 - **Skill language:** English.
 - **Output language:** Project language from `.specsfy/project.json` (write
   `.specsfy/brand-audit.md` and the final summary in the project language).
-- **Interaction mode:** `audit` (non-interactive by default; report findings
-  clearly and never silently modify approved brand files).
+- **Interaction mode:** `no-questions`. Report findings clearly and never
+  silently modify approved brand files.
 
 ## Sources of Truth
 

@@ -5,6 +5,11 @@ description: Defines the brand's verbal identity in Specsfy 2.0, including const
 
 # Brand Voice & Tone
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Turn the approved brand strategy and personality into an actionable verbal

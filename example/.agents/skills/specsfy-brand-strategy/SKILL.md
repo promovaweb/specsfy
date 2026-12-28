@@ -5,6 +5,11 @@ description: Runs brand diagnosis, MVP context import, adaptive stakeholder inte
 
 # Brand Strategy, Diagnosis & Interview
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Define the strategic foundation of the brand in Specsfy 2.0. Because a software

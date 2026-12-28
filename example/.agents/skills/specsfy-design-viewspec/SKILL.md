@@ -23,6 +23,17 @@ Read [references/viewspec-contract.md](references/viewspec-contract.md) for the
 exact YAML frontmatter schema, 14 guide sections, 9 screen sections, `{#id}`
 rule syntax, and validation commands.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `questions`. Prefer the MCP tool `questions_ask`, falling
+  back to the Numbered Questions Contract in `.specsfy/Spec.md`.
+
 ## Modes
 
 | Mode | Trigger | Outcome |
@@ -59,7 +70,8 @@ rule syntax, and validation commands.
 10. **`done` requires 100% checked items and recorded `captures`.**
 11. **Declare every guide deviation** in `deviations` frontmatter and explain
     why in `## Notes`.
-12. **Validate after every edit:** `specsfy viewspec validate`.
+12. **Validate after every edit:** check the file against
+    [viewspec-contract.md](references/viewspec-contract.md), item by item.
 
 ## Steps
 
@@ -69,28 +81,29 @@ rule syntax, and validation commands.
    components, and any brand/MVP documents in `.specsfy/`.
 2. Ask at most 3 questions in one message only for gaps not answered by the
    project (personality, density preset, motion character).
-3. Write root `VIEWSPEC.md` with all 14 sections and run
-   `specsfy viewspec validate` and `specsfy viewspec guide`.
+3. Write root `VIEWSPEC.md` with all 14 sections and
+   validate it against the contract.
 
 ### `create` Mode
 
-1. Run `specsfy viewspec progress --json` to get `nextId`.
+1. List `viewspec/*/VIEWSPEC.md`; the next `id` is the highest one plus 1, with
+   the same number of digits.
 2. Read `VIEWSPEC.md` and collect applicable `guideRules`.
 3. Create `viewspec/<id>-<slug>/VIEWSPEC.md` with valid frontmatter (`scope: view`,
    `framework: react-vite`, `trackedBy`, ordered `skills`), all 9 sections, and
    specialist-tagged checklist items.
-4. Run `specsfy viewspec validate <id>`.
+4. Validate the new file against the contract.
 
 ### `execute` and `close` Modes
 
 - Transition `status` to `in_progress`, check off verified items, keep
   `relatedFiles` and `updatedAt` current, and append dated `## Notes`.
 - On `close`, verify 100% checklist completion and approved captures, record
-  `captures`, set `status: done`, promote learnings to `VIEWSPEC.md`, and run
-  `specsfy viewspec validate`.
+  `captures`, set `status: done`, promote learnings to `VIEWSPEC.md`, and
+  validate both files against the contract.
 
 ## Output
 
 Report in the project language: viewspec path and `id`, status, checklist
 progress (`done/total`), applied and deviated guide rules, content gaps, new
-`## Learnings` entries, and `specsfy viewspec validate` result.
+`## Learnings` entries, and the validation result.

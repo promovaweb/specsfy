@@ -16,6 +16,17 @@ Read [references/screen-patterns.md](references/screen-patterns.md) for the
 archetypes (shell, table, form, dashboard, CRUD, detail, settings, auth) and
 UI copy/formatting rules.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Core Rules
 
 1. **Every screen answers one question or completes one task.** State it in
@@ -82,8 +93,8 @@ mode).
 
 ### 4. Compose Screen and Wire URL State
 
-Build the screen using catalog fragments (`specsfy catalog list --kind <kind>`)
-and components from shadcn/ui, ReUI, and Kokonut UI. Sync filters, tabs, sort,
+Build the screen from the pattern of its `kind` in
+[screen-patterns.md](references/screen-patterns.md) and components from shadcn/ui, ReUI, and Kokonut UI. Sync filters, tabs, sort,
 and pagination to URL search parameters.
 
 ### 5. Implement and Verify All States

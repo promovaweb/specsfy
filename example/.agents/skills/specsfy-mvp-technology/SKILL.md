@@ -8,8 +8,15 @@ description: Recommends the server stack (Laravel PHP, Laravel for Go, or Larave
 Select the leanest technical foundation that delivers version 1.0 cleanly on
 Specsfy 2.0's supported stacks, without premature infrastructure complexity.
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Language and Data Source
 
+- **Skill language:** English.
+- **Interaction mode:** `questions`.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions, recommendations, and recorded text in the
   project language.

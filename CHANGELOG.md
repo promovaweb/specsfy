@@ -110,6 +110,7 @@ continua no `CHANGELOG.md` daquele repositório.
 - Dependência externa do Designfy e do MVPfy nas skills do método e no guia de
   instalação: as capacidades de MVP, Marca e Design passam a fazer parte do
   próprio inventário do Specsfy.
+
 ### Corrigido
 
 - **Skills que citavam comandos inexistentes:** `viewspec`, `catalog`,

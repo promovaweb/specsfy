@@ -175,9 +175,9 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
    `--mvp skipped`, e o projeto começa na fase `specification`.
 5. Rode `specsfy agents show --project <raiz>` (tool `agents_show`). Sem
    `.specsfy/agents.json`, crie o arquivo com todos os papéis no agente em
-   execução: `specsfy agents init --project <raiz>`. Quando a pessoa
+   execução: `specsfy agents roles init --project <raiz>`. Quando a pessoa
    quiser outro agente num papel, use
-   `specsfy agents set <papel> --agent <agente>` (tool `agents_set`). Os
+   `specsfy agents roles set <papel> --agent <agente>` (tool `agents_set`). Os
    papéis são `orchestrator`, `specification`, `code`, `interface`,
    `documentation`, `tests` e `review`, e os agentes `claude-code`,
    `codex`, `antigravity-cli` e `opencode`.

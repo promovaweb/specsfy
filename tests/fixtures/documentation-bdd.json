@@ -31,10 +31,10 @@
     "specsfy-update-spec"
   ],
   "public_basics": [
-    "get.specsfy.dev",
+    "https://media.promovaweb.com/specsfy/install.sh",
     "specsfy --version",
     "specsfy install --project .",
-    "npm update --global @promovaweb/specsfy",
+    "specsfy upgrade",
     "specsfy skills update --project .",
     "specsfy-01-inbox",
     "specsfy-02-backlog",

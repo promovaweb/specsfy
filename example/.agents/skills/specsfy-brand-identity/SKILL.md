@@ -5,6 +5,11 @@ description: Defines the brand's visual identity in Specsfy 2.0, including art d
 
 # Brand Visual Identity (OKLCH Palette Seed & Typography)
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
 ## Role
 
 Translate the approved brand strategy and voice into a coherent visual system

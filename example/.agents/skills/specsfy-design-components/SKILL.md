@@ -10,6 +10,17 @@ with purpose, and accepts real or schema-derived content through typed React
 props. Always write user-facing output and documentation in the project's
 configured language (`pt-BR` or `en`).
 
+## Mandatory Preparation
+
+Before running this skill, load `specsfy-setup` at the project root if project
+context has not been verified in this session. Reuse the confirmed project root.
+
+## Language & Interaction Mode
+
+- **Skill language:** English.
+- **Interaction mode:** `no-questions`. Report missing decisions to
+  `specsfy-design`, which asks the user.
+
 ## Component Source Hierarchy
 
 Before creating any component from scratch, search in this exact order:
@@ -17,7 +28,7 @@ Before creating any component from scratch, search in this exact order:
 | Priority | Source | What It Provides | Install / Origin Recording |
 | --- | --- | --- | --- |
 | 1 | Project components | Already adopted pieces listed in `INTERFACE.md` / `VIEWSPEC.md` | Import directly |
-| 2 | Specsfy registry | Pre-composed system & content blocks with `sf-*` motion | `specsfy components add <item>` |
+| 2 | Mockup kit | Pages, shell, and components created by `specsfy mockup init` | Import directly |
 | 3 | **shadcn/ui** | Accessible Radix/Base UI primitives: button, input, dialog, sheet, tabs, table, switch, dropdown | `npx shadcn@latest add <item>` (MIT) |
 | 4 | **ReUI** | Advanced primitives & blocks (`@reui`): data grids, filters, kanban, steppers | `npx shadcn@latest add @reui/<item>` (MIT) |
 | 5 | **Kokonut UI** | Polished interactive React + Tailwind blocks & micro-interactions | Copy/install via registry & adapt to `theme.css` (MIT) |
@@ -29,9 +40,9 @@ for state coverage, CVA variants, and license recording rules.
 
 ## Core Rules
 
-1. **Catalog before code.** Check `specsfy catalog show <id> --json`: `useWhen`
-   must hold and `avoidWhen` must not. Cover the anatomy, states, and responsive
-   behavior specified in the catalog entry.
+1. **Pattern before code.** Match the screen `kind` with
+   [screen-patterns.md](../specsfy-design-screens/references/screen-patterns.md)
+   and cover its anatomy, states, and responsive behavior.
 2. **React + Tailwind 4 only.** Use TypeScript, semantic HTML, and `cva`
    (`class-variance-authority`) + `cn` (`clsx` + `tailwind-merge`). Never use
    Astro.
@@ -69,12 +80,7 @@ plus `## Components` in `VIEWSPEC.md`.
 
 ### 2. Resolve Each Fragment's Source
 
-```bash
-specsfy catalog show <id> --json
-specsfy components list --json
-```
-
-Check project components first, then Specsfy registry, shadcn/ui, ReUI, Kokonut
+Check project components first, then the mockup kit, shadcn/ui, ReUI, Kokonut
 UI, and other free registries.
 
 ### 3. Install and Adapt to `theme.css`
