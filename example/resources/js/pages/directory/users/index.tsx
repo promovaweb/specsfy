@@ -92,7 +92,8 @@ export default function UserDirectoryIndex({ users, filters }: Props) {
             id: 'joined',
             header: 'Desde',
             align: 'right',
-            cellClassName: 'whitespace-nowrap text-muted-foreground tabular-nums',
+            cellClassName:
+                'whitespace-nowrap text-muted-foreground tabular-nums',
             render: (user) => formatDate(user.joinedAt),
         },
     ];
@@ -144,7 +145,9 @@ export default function UserDirectoryIndex({ users, filters }: Props) {
                     rows={users.data}
                     getRowKey={(user) => user.id}
                     getRowLabel={(user) => `Abrir perfil de ${user.name}`}
-                    onRowActivate={(user) => router.visit(userShow(user.id).url)}
+                    onRowActivate={(user) =>
+                        router.visit(userShow(user.id).url)
+                    }
                     headerStart={
                         <span className="tabular-nums">
                             {users.meta.total}{' '}

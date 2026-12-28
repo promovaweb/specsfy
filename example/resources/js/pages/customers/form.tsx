@@ -79,7 +79,9 @@ CustomersForm.layout = (props: CustomerFormProps) => ({
             href: '/customers',
         },
         {
-            title: props.customer ? `Editar ${props.customer.name}` : 'Novo cliente',
+            title: props.customer
+                ? `Editar ${props.customer.name}`
+                : 'Novo cliente',
             href: props.customer
                 ? `/customers/${props.customer.id}/edit`
                 : '/customers/create',

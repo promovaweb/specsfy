@@ -16,6 +16,7 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Adicionado
 
+- Banner da StayCloud, patrocinadora do projeto, no README.
 - Logo do Specsfy na versão vertical e só com o nome, em SVG e PNG, e a arte
   `brand/logos.png` com todas as variações no README da marca.
 - `specsfy-design-review/scripts/capture.mjs`: captura a tela com o Playwright
@@ -115,6 +116,10 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Corrigido
 
+- **CI da branch `v2`:** o job do exemplo instala o executável público do CLI,
+  porque o código dele é privado; o `example/` passa para o Storybook 10,
+  compatível com o Vite 8; e a skill `specsfy-mockup-review` volta a passar no
+  validador.
 - **Skills que citavam comandos inexistentes:** `viewspec`, `catalog`,
   `components`, `capture`, `palette`, `agents resolve`, `mockup approve
   --milestone` e nomes de tools que o binário não tem. Todas passam a usar os
@@ -122,4 +127,3 @@ continua no `CHANGELOG.md` daquele repositório.
 - **Regras perdidas na tradução das skills para o inglês** voltaram: preparação
   pelo `specsfy-setup`, transição entre skills na mesma conversa, retomada,
   reserva sem MCP e registro de tempo por etapa.
-

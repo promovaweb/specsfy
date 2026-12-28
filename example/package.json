@@ -6,8 +6,8 @@
     "build": "vite build",
     "build:ssr": "vite build && vite build --ssr",
     "dev": "vite",
-    "format": "prettier --write resources/ --ignore-path ../.gitignore",
-    "format:check": "prettier --check resources/ --ignore-path ../.gitignore",
+    "format": "prettier --write resources/ --ignore-path ../.gitignore --ignore-path .prettierignore",
+    "format:check": "prettier --check resources/ --ignore-path ../.gitignore --ignore-path .prettierignore",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
     "types:check": "tsc --noEmit",
@@ -29,10 +29,10 @@
     "prettier-plugin-tailwindcss": "^0.6.11",
     "typescript-eslint": "^8.23.0",
     "@faker-js/faker": "^10.0.0",
-    "storybook": "^9.1.0",
-    "@storybook/react-vite": "^9.1.0",
-    "@storybook/addon-a11y": "^9.1.0",
-    "@storybook/addon-docs": "^9.1.0"
+    "storybook": "^10.6.11",
+    "@storybook/react-vite": "^10.6.11",
+    "@storybook/addon-a11y": "^10.6.11",
+    "@storybook/addon-docs": "^10.6.11"
   },
   "dependencies": {
     "@inertiajs/react": "^3.0.0",

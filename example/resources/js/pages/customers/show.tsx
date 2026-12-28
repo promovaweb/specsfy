@@ -25,6 +25,7 @@ export default function CustomersShow({ customer, error }: CustomerShowProps) {
         if (!customer) {
             return;
         }
+
         router.delete(`/customers/${customer.id}`);
     }
 
@@ -129,7 +130,9 @@ CustomersShow.layout = (props: CustomerShowProps) => ({
         },
         {
             title: props.customer?.name ?? 'Detalhes',
-            href: props.customer ? `/customers/${props.customer.id}` : '/customers',
+            href: props.customer
+                ? `/customers/${props.customer.id}`
+                : '/customers',
         },
     ],
 });

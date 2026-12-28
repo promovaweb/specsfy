@@ -109,13 +109,19 @@ export default function Dashboard({
                         <>
                             <Button variant="outline" asChild>
                                 <Link href="/customers">
-                                    <Users className="size-4" aria-hidden="true" />
+                                    <Users
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
                                     Clientes
                                 </Link>
                             </Button>
                             <Button asChild>
                                 <Link href="/customers/create">
-                                    <Plus className="size-4" aria-hidden="true" />
+                                    <Plus
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
                                     Novo cliente
                                 </Link>
                             </Button>
@@ -134,7 +140,10 @@ export default function Dashboard({
                                 variant="outline"
                                 onClick={() => router.reload()}
                             >
-                                <RefreshCw className="size-3.5" aria-hidden="true" />
+                                <RefreshCw
+                                    className="size-3.5"
+                                    aria-hidden="true"
+                                />
                                 Tentar novamente
                             </Button>
                         </AlertDescription>
@@ -178,12 +187,16 @@ export default function Dashboard({
                                         Agendamentos hoje
                                     </CardDescription>
                                     <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-                                        <Calendar className="size-4" aria-hidden="true" />
+                                        <Calendar
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
                                     </span>
                                 </CardHeader>
                                 <CardContent className="space-y-1">
                                     <p className="font-heading text-2xl font-semibold text-foreground tabular-nums">
-                                        {summary?.metrics.appointmentsToday ?? 0}
+                                        {summary?.metrics.appointmentsToday ??
+                                            0}
                                     </p>
                                     <p className="text-xs text-muted-foreground tabular-nums">
                                         Ocupação de{' '}
@@ -198,7 +211,10 @@ export default function Dashboard({
                                         Confirmados
                                     </CardDescription>
                                     <span className="flex size-8 items-center justify-center rounded-lg bg-success-soft text-success">
-                                        <CalendarCheck2 className="size-4" aria-hidden="true" />
+                                        <CalendarCheck2
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
                                     </span>
                                 </CardHeader>
                                 <CardContent className="space-y-1">
@@ -217,7 +233,10 @@ export default function Dashboard({
                                         Aguardando confirmação
                                     </CardDescription>
                                     <span className="flex size-8 items-center justify-center rounded-lg bg-warning-soft text-warning">
-                                        <Clock className="size-4" aria-hidden="true" />
+                                        <Clock
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
                                     </span>
                                 </CardHeader>
                                 <CardContent className="space-y-1">
@@ -236,7 +255,10 @@ export default function Dashboard({
                                         Receita prevista
                                     </CardDescription>
                                     <span className="flex size-8 items-center justify-center rounded-lg bg-surface-subtle text-primary">
-                                        <TrendingUp className="size-4" aria-hidden="true" />
+                                        <TrendingUp
+                                            className="size-4"
+                                            aria-hidden="true"
+                                        />
                                     </span>
                                 </CardHeader>
                                 <CardContent className="space-y-1">
@@ -265,13 +287,18 @@ export default function Dashboard({
                                 {appointments.length === 0 ? (
                                     <div className="p-6">
                                         <EmptyState
-                                            icon={<Calendar className="size-5" />}
+                                            icon={
+                                                <Calendar className="size-5" />
+                                            }
                                             title="Nenhum agendamento para hoje"
                                             description="Cadastre um cliente ou compartilhe o link público da clínica para receber os primeiros horários."
                                             action={
                                                 <Button asChild>
                                                     <Link href="/customers/create">
-                                                        <Plus className="size-4" aria-hidden="true" />
+                                                        <Plus
+                                                            className="size-4"
+                                                            aria-hidden="true"
+                                                        />
                                                         Cadastrar cliente
                                                     </Link>
                                                 </Button>
@@ -324,7 +351,9 @@ export default function Dashboard({
                                             <tbody className="divide-y divide-border">
                                                 {appointments.map((item) => {
                                                     const badge =
-                                                        STATUS_META[item.status];
+                                                        STATUS_META[
+                                                            item.status
+                                                        ];
 
                                                     return (
                                                         <tr

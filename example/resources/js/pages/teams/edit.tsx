@@ -158,7 +158,10 @@ export default function TeamEdit({
                                 data-test="invite-member-button"
                                 onClick={() => setInviteDialogOpen(true)}
                             >
-                                <UserPlus className="size-4" aria-hidden="true" />
+                                <UserPlus
+                                    className="size-4"
+                                    aria-hidden="true"
+                                />
                                 Convidar profissional
                             </Button>
                         ) : null}

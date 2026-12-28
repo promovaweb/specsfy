@@ -35,7 +35,9 @@ export default function UserDirectoryShow({ user }: Props) {
                     title={user.name}
                     description="Perfil público no diretório da equipe."
                     badge={
-                        <Badge variant={user.isVerified ? 'success' : 'outline'}>
+                        <Badge
+                            variant={user.isVerified ? 'success' : 'outline'}
+                        >
                             {user.isVerified ? 'Verificado' : 'Pendente'}
                         </Badge>
                     }

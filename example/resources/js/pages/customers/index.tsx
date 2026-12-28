@@ -294,7 +294,10 @@ export default function CustomersIndex({
                         ) : (
                             <Button asChild>
                                 <Link href="/customers/create">
-                                    <Plus className="size-4" aria-hidden="true" />
+                                    <Plus
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
                                     Cadastrar cliente
                                 </Link>
                             </Button>

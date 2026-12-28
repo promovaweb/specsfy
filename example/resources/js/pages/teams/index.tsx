@@ -57,7 +57,10 @@ export default function TeamsIndex({ teams }: Props) {
                         action={
                             <CreateTeamModal>
                                 <Button>
-                                    <Plus className="size-4" aria-hidden="true" />
+                                    <Plus
+                                        className="size-4"
+                                        aria-hidden="true"
+                                    />
                                     Criar clínica
                                 </Button>
                             </CreateTeamModal>

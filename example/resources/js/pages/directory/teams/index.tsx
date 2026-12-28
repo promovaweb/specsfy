@@ -66,7 +66,8 @@ export default function TeamDirectoryIndex({ teams }: Props) {
             id: 'created',
             header: 'Criada em',
             align: 'right',
-            cellClassName: 'whitespace-nowrap text-muted-foreground tabular-nums',
+            cellClassName:
+                'whitespace-nowrap text-muted-foreground tabular-nums',
             render: (team) => formatDate(team.createdAt),
         },
     ];
@@ -86,7 +87,9 @@ export default function TeamDirectoryIndex({ teams }: Props) {
                     rows={teams.data}
                     getRowKey={(team) => team.id}
                     getRowLabel={(team) => `Abrir detalhes de ${team.name}`}
-                    onRowActivate={(team) => router.visit(teamShow(team.slug).url)}
+                    onRowActivate={(team) =>
+                        router.visit(teamShow(team.slug).url)
+                    }
                     headerStart={
                         <span className="tabular-nums">
                             {teams.meta.total}{' '}

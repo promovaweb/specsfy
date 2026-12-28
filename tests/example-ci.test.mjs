@@ -4,17 +4,14 @@ import {test} from 'node:test';
 import {parse} from 'yaml';
 import {read} from './helpers.mjs';
 
-test('o job do exemplo compila o Specsfy antes dos testes do Composer', () => {
-  const {steps} = parse(read('.github/workflows/specsfy.yml')).jobs.example;
-  const setup = steps.findIndex(step => step.uses?.startsWith('oven-sh/setup-bun@'));
-  const checkout = steps.findIndex(step => step.with?.repository === 'promovaweb/specsfy-cli' && step.with?.path === 'specsfy-cli');
-  const build = steps.findIndex(step =>
-    step['working-directory'] === 'specsfy-cli' &&
-    /^bun install --frozen-lockfile\nbun run build$/m.test(step.run ?? '')
-  );
-  const check = steps.findIndex(step => step.run?.includes('composer ci:check'));
+test('o job do exemplo instala o executável público do Specsfy antes dos testes do Composer', () => {
+  const workflow = read('.github/workflows/specsfy.yml');
+  const {steps} = parse(workflow).jobs.example;
+  const install = steps.findIndex(step => step.run?.includes('https://media.promovaweb.com/specsfy/install.sh'));
+  const check = steps.findIndex(step => step.run === 'composer ci:check');
 
-  assert.ok(setup >= 0 && checkout >= 0 && setup < build && checkout < build && build < check,
-    'O runner deve baixar o specsfy-cli, instalar o Bun e compilar o CLI antes do Composer');
-  assert.match(steps[check].run, /PATH="\$GITHUB_WORKSPACE\/specsfy-cli\/dist:\$PATH" composer ci:check/);
+  assert.ok(install >= 0 && install < check, 'O runner deve instalar o CLI antes do Composer');
+  assert.match(steps[install].run, /\$HOME\/\.local\/bin" >> "\$GITHUB_PATH"/);
+  // O repositório do CLI é privado: o token deste workflow não consegue baixá-lo.
+  assert.ok(!workflow.includes('repository: promovaweb/specsfy-cli'));
 });

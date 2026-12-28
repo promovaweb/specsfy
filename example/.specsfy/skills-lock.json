@@ -166,8 +166,8 @@
     "specsfy-mockup-review": {
       "source": "base",
       "installed_at": "2026-12-06T12:40:57.381Z",
-      "content_sha256": "3d408d50c0b544d4b5e6a558824f00ac81e24513022e84a0faa15b8f5a9a403a",
-      "updated_at": "2026-12-28T14:53:16.042Z"
+      "content_sha256": "d99cdd7d2a91fab015a906d4fbb2612aeb00535c38c02034a1342ada59b70d38",
+      "updated_at": "2026-12-28T18:44:05.531Z"
     },
     "specsfy-changelog": {
       "source": "base",

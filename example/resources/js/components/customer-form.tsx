@@ -120,7 +120,9 @@ export function CustomerForm({
                 ))}
 
                 <div className="flex flex-col justify-end gap-2">
-                    <Label htmlFor="customer-status">Situação do cadastro</Label>
+                    <Label htmlFor="customer-status">
+                        Situação do cadastro
+                    </Label>
                     <div className="flex min-h-9 items-center justify-between gap-4 rounded-lg border border-border bg-surface-subtle/50 px-3.5 py-2">
                         <div className="space-y-0.5">
                             <span className="text-sm font-medium text-foreground">

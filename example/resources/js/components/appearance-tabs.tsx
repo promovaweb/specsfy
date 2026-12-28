@@ -29,6 +29,7 @@ export default function AppearanceToggleTab({
         >
             {tabs.map(({ value, icon: Icon, label }) => {
                 const selected = appearance === value;
+
                 return (
                     <button
                         key={value}
