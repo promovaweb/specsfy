@@ -18,6 +18,7 @@ Estas cores são do logo. Os tokens de interface em `../colors/` são outros e n
 | Arquivo | Uso |
 | --- | --- |
 | `icon.svg` | ícone com placa própria: aplicativo, favicon e avatar |
+| `icon-small.svg` | o mesmo ícone com o símbolo maior dentro da placa, para 48 px ou menos (favicon e topo do painel) |
 | `icon-light.svg` e `icon-dark.svg` | símbolo sem placa, sobre fundo claro e sobre fundo escuro |
 | `logo-light.svg` e `logo-dark.svg` | símbolo e nome na horizontal, sobre fundo claro e sobre fundo escuro |
 | `icon-mono-dark.svg` e `icon-mono-light.svg` | símbolo em uma cor, preto ou branco |

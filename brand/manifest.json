@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T10:46:58.121Z",
+  "generatedAt": "2026-12-28T11:06:40.773Z",
   "assets": [
     {
       "path": "logo/icon-dark.png",
@@ -49,6 +49,18 @@
       "format": "svg",
       "role": "icon-mono-light",
       "sha256": "4ae606a15aae6c9f0d9057b885283f3baf6153bcc6a654d0da1141bc7534a687"
+    },
+    {
+      "path": "logo/icon-small.png",
+      "format": "png",
+      "role": "icon-small",
+      "sha256": "829827ffff3cd066e4e6721a06935060864480a6ccdca183394abd27ed617a07"
+    },
+    {
+      "path": "logo/icon-small.svg",
+      "format": "svg",
+      "role": "icon-small",
+      "sha256": "f52d0c8f5aafb8429e37987e0b0efcb19d4231fa223d52d88733f5960e139db7"
     },
     {
       "path": "logo/icon.png",
