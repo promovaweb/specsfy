@@ -15,6 +15,10 @@ especialista [Rails](../specialists/rails.md) aprofunda as convenções.
 
 ## Criar o projeto
 
+O Rails 8.1 aceita Ruby 3.2 ou mais novo, mas o Ruby **3.3.0** falha ao
+carregar o `actionview` 8.1 com `SyntaxError`. Use uma versão mais recente,
+como a 3.4, e confira antes de gerar o projeto:
+
 ```bash
 rails new loja
 cd loja
@@ -22,7 +26,8 @@ bundle add inertia_rails
 bin/rails generate inertia:install
 ```
 
-O gerador do Inertia instala o `vite_rails` quando ele falta e pergunta o
+O gerador do Inertia instala o `vite_rails` quando ele falta, configura
+`sourceCodeDir` em `config/vite.json` (hoje `app/javascript`) e pergunta o
 framework da interface: escolha React, TypeScript e Tailwind.
 
 ## Declarar a stack
@@ -37,17 +42,23 @@ specsfy project show --project .
 
 ## Mockup
 
-As páginas ficam em `app/frontend/pages/` e os componentes em
-`app/frontend/components/`. O mockup usa o mesmo protocolo do Inertia, então
-as páginas aprovadas recebem depois as props do controller sem reescrita:
+As páginas seguem o `sourceCodeDir` declarado em `config/vite.json`: no
+gerador atual ficam em `app/javascript/pages/` e os componentes em
+`app/javascript/components/` (ou `app/frontend/` quando o projeto configurar
+esse diretório). O mockup usa o mesmo protocolo do Inertia, então as páginas
+aprovadas recebem depois as props do controller sem reescrita:
 
 ```bash
 specsfy mockup init --project .
 npm install
 ```
 
-No servidor, a página é o caminho do arquivo dentro de `app/frontend/pages/`:
-`render inertia: 'customers/index', props: { customers: ... }`.
+No servidor, a página é o caminho do arquivo dentro da pasta de páginas
+(`app/javascript/pages/`):
+`render inertia: 'customers/index', props: { customers: ... }`. Quando criar ou
+alterar componente em `app/javascript/components/`, gere e aprove a story
+(`specsfy storybook scaffold` e `specsfy storybook approve`) antes de
+`specsfy mockup approve`.
 
 ## Banco de teste
 

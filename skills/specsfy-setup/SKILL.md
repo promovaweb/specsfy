@@ -58,6 +58,7 @@ sinalizam o campo pendente para a etapa conversacional responsável.
 | conferir o tema e as seções do `DESIGNSYSTEM.MD` | `setup` | ainda sem command | ainda sem tool | `check_design_system.mjs` |
 | monitorar pendências | todos | `specsfy context monitor --project <raiz> --check` | `context_monitor` | `monitor_context.mjs` |
 | conferir o banco de testes | `setup` | `specsfy gate database --project <raiz>` | `gate_database` | `check_database_safety.mjs` |
+| detectar especialistas da stack | `setup` | `specsfy skills detect --project <raiz>` | `skills_detect` | nenhum |
 | estimar o contexto de uma spec | `setup` | `specsfy context usage <spec> --json` | `context_usage` | `analyze_context.mjs` |
 | atualizar o stack | `stack` | `specsfy context stack --project <raiz>` | `context_stack` | `update_stack.mjs` |
 | registrar uma regra | `rules` | `specsfy context rule --project <raiz> --section "<tema>" --rule "<regra>"` | `context_rule` | `add_rule.mjs` |
@@ -95,10 +96,12 @@ GitHub Spec Kit (`sync_speckit_context.mjs`) roda dentro do
   `specsfy context interface`). Caminhos e comandos citados nas referências
   são do Laravel quando não houver aviso; use os de `stack.paths` e
   `stack.commands`.
-- Em projeto com Vite, confira `public/build/manifest.json`. Se estiver ausente,
-  rode `npm install` quando faltarem dependências e `npm run build` na raiz
-  confirmada antes do primeiro `specsfy test`. Corrija falhas do build antes
-  de continuar. Manifest ausente não comprova RED de uma funcionalidade.
+- Em projeto Laravel com Vite, confira `public/build/manifest.json`. Se estiver
+  ausente, rode `npm install` quando faltarem dependências e `npm run build` na
+  raiz confirmada antes do primeiro `specsfy test`. Em outras stacks com
+  frontend separado, confira o build na pasta do frontend quando os testes
+  dependerem dos assets. Corrija falhas do build antes de continuar. Build ou
+  manifest ausente não comprova RED de uma funcionalidade.
 - Feche cada modo com `specsfy context monitor --project <raiz> --check` e
   resolva todo `PENDING` antes de devolver o controle. Em cópia sem Git,
   siga a recuperação de `BASELINE` descrita em

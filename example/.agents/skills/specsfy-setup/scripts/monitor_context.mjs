@@ -1,9 +1,29 @@
 #!/usr/bin/env node
 /** Aponta documentos de contexto necessários para os arquivos alterados. */
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-const STACK = ".specsfy/STACK.md", RULES = ".specsfy/RULES.md", DATABASE = ".specsfy/DATABASE.md", PACKAGES = ".specsfy/PACKAGES.md", USER_PROFILE = ".specsfy/USER-PROFILE.md", PROJECT = "PROJECT.md"; const context = new Set([STACK, RULES, DATABASE, PACKAGES, USER_PROFILE, PROJECT]);
+const STACK = ".specsfy/STACK.md", RULES = ".specsfy/RULES.md", DATABASE = ".specsfy/DATABASE.md", PACKAGES = ".specsfy/PACKAGES.md", USER_PROFILE = ".specsfy/USER-PROFILE.md", PROJECT = "PROJECT.md";
+const ACK_FILE = ".specsfy/monitor-ack.json";
+const context = new Set([STACK, RULES, DATABASE, PACKAGES, USER_PROFILE, PROJECT, ACK_FILE]);
+const IGNORED_PREFIXES = [".agents/skills/", ".claude/skills/", ".codex/skills/", ".opencode/skills/", ".specsfy/run/"];
+const isIgnoredPath = (path) => context.has(path) || IGNORED_PREFIXES.some((prefix) => path.startsWith(prefix));
+const fingerprint = (items) => createHash("sha256").update([...items].sort().join("\n")).digest("hex");
+
+function readAckStore() {
+  try {
+    const raw = JSON.parse(readFileSync(join(project, ACK_FILE), "utf8"));
+    return raw && typeof raw === "object" ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeAckStore(store) {
+  mkdirSync(join(project, ".specsfy"), { recursive: true });
+  writeFileSync(join(project, ACK_FILE), `${JSON.stringify(store, null, 2)}\n`, "utf8");
+}
 const args = process.argv.slice(2);
 const projectIndex = args.indexOf("--project");
 const project = resolve(projectIndex >= 0 ? args[projectIndex + 1] : process.cwd());
@@ -11,7 +31,7 @@ const pathsIndex = args.indexOf("--paths");
 const nextOption = args.findIndex((arg, index) => index > pathsIndex && arg.startsWith("--"));
 const provided = pathsIndex < 0 ? null : args.slice(pathsIndex + 1, nextOption < 0 ? undefined : nextOption);
 const check = args.includes("--check"), json = args.includes("--json");
-const ackProject = args.includes("--acknowledge-project-no-change"), ackRules = args.includes("--acknowledge-rules-no-change");
+const ackProject = args.includes("--acknowledge-project-no-change"), ackRules = args.includes("--acknowledge-rules-no-change"), ackDocs = args.includes("--acknowledge-docs-no-change");
 
 /** Consulta o projeto confirmado ou seus repositórios filhos diretos. */
 function gitPaths() {
@@ -49,14 +69,26 @@ const recovery = baseline ? "Execute novamente com --paths e os caminhos efetiva
 const paths = [...new Set((changed ?? [])
   .filter((path) => path && !(provided?.length === 1 && path === "[]"))
   .map((path) => path.replaceAll("\\", "/").replace(/^\.\//, "")))].sort();
-const inspected = paths.filter((path) => !context.has(path)); const name = (path) => path.split("/").at(-1).toLowerCase(); const parts = (path) => new Set(path.toLowerCase().split("/"));
-const stack = inspected.filter((path) => new Set(["composer.json", "composer.lock", "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb", "pyproject.toml", "uv.lock", "requirements.txt", "go.mod", "go.sum", "cargo.toml", "cargo.lock", "dockerfile", "compose.yaml", "compose.yml", "docker-compose.yml"]).has(name(path)) || /^(next|astro|vite)\.config\./.test(name(path))); const packages = inspected.filter((path) => new Set(["composer.json", "composer.lock", "package.json", "package-lock.json"]).has(name(path))); const database = inspected.filter((path) => { const set = parts(path); return ["db", "database", "databases", "migration", "migrations", "prisma"].some((item) => set.has(item)) || name(path) === "schema.prisma" || name(path).startsWith("drizzle.config.") || path.toLowerCase().endsWith(".sql") || ((set.has("models") || set.has("entities")) && ["app", "src", "server"].includes(path.split("/")[0].toLowerCase())); }); const app = inspected.filter((path) => { const set = parts(path), suffix = `.${name(path).split(".").slice(1).join(".")}`; return !["test", "tests", "spec", "specs", "fixtures"].some((item) => set.has(item)) && ["api", "app", "components", "lib", "pages", "resources", "routes", "server", "src"].some((item) => set.has(item)) && new Set([".php", ".py", ".js", ".jsx", ".ts", ".tsx", ".vue", ".astro", ".rb", ".go", ".rs"]).has(suffix); }); const rules = inspected.filter((path) => ["agents.md", "claude.md", ".editorconfig"].includes(name(path)) || /^(eslint\.config\.|biome\.json|phpstan\.|pint\.json)/.test(name(path))); const docs = paths.filter((path) => path.startsWith("docs/")); const pending = []; const add = (document, skill, reason, evidence, mode) => pending.push({ document, skill, ...(mode ? { mode } : {}), reason, evidence }); if (stack.length && !paths.includes(STACK)) add(STACK, "specsfy-setup", "stack estrutural alterado", stack, "stack"); if (packages.length && !paths.includes(PACKAGES)) add(PACKAGES, "specsfy-documentator", "dependências alteradas exigem reconstrução do inventário", packages); if (database.length && !paths.includes(DATABASE)) add(DATABASE, "specsfy-setup", "persistência alterada", database, "database"); if (app.length && !paths.includes(PROJECT) && !ackProject) add(PROJECT, "specsfy-setup", "mudança de aplicação exige revisão narrativa", app); if (rules.length && !paths.includes(RULES) && !ackRules) add(RULES, "specsfy-setup", "instrução ou convenção alterada exige revisão", rules, "rules"); if ((app.length || database.length || packages.length) && !docs.length) add("docs/", "specsfy-documentator", "aplicação, persistência ou dependências alteradas exigem reconstrução documental", [...new Set([...app, ...database, ...packages])].sort());
+const inspected = paths.filter((path) => !isIgnoredPath(path)); const name = (path) => path.split("/").at(-1).toLowerCase(); const parts = (path) => new Set(path.toLowerCase().split("/"));
+const stack = inspected.filter((path) => new Set(["composer.json", "composer.lock", "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb", "pyproject.toml", "uv.lock", "requirements.txt", "go.mod", "go.sum", "cargo.toml", "cargo.lock", "dockerfile", "compose.yaml", "compose.yml", "docker-compose.yml"]).has(name(path)) || /^(next|astro|vite)\.config\./.test(name(path))); const packages = inspected.filter((path) => new Set(["composer.json", "composer.lock", "package.json", "package-lock.json"]).has(name(path))); const database = inspected.filter((path) => { const set = parts(path); return ["db", "database", "databases", "migration", "migrations", "prisma"].some((item) => set.has(item)) || name(path) === "schema.prisma" || name(path).startsWith("drizzle.config.") || path.toLowerCase().endsWith(".sql") || ((set.has("models") || set.has("entities")) && ["app", "src", "server"].includes(path.split("/")[0].toLowerCase())); }); const app = inspected.filter((path) => { const set = parts(path), suffix = `.${name(path).split(".").slice(1).join(".")}`; return !["test", "tests", "spec", "specs", "fixtures"].some((item) => set.has(item)) && ["api", "app", "components", "lib", "pages", "resources", "routes", "server", "src"].some((item) => set.has(item)) && new Set([".php", ".py", ".js", ".jsx", ".ts", ".tsx", ".vue", ".astro", ".rb", ".go", ".rs"]).has(suffix); }); const rules = inspected.filter((path) => ["agents.md", "claude.md", ".editorconfig"].includes(name(path)) || /^(eslint\.config\.|biome\.json|phpstan\.|pint\.json)/.test(name(path))); const docs = paths.filter((path) => path.startsWith("docs/"));
+const docsTrigger = [...new Set([...app, ...database, ...packages])].sort();
+const ackStore = readAckStore();
+let ackDirty = false;
+if (ackProject && app.length) { ackStore.project = fingerprint(app); ackDirty = true; }
+if (ackRules && rules.length) { ackStore.rules = fingerprint(rules); ackDirty = true; }
+if (ackDocs && docsTrigger.length) { ackStore.docs = fingerprint(docsTrigger); ackDirty = true; }
+if (ackDirty) writeAckStore(ackStore);
+const effectiveAckProject = ackProject || (Boolean(app.length) && ackStore.project === fingerprint(app));
+const effectiveAckRules = ackRules || (Boolean(rules.length) && ackStore.rules === fingerprint(rules));
+const effectiveAckDocs = ackDocs || (Boolean(docsTrigger.length) && ackStore.docs === fingerprint(docsTrigger));
+const pending = []; const add = (document, skill, reason, evidence, mode) => pending.push({ document, skill, ...(mode ? { mode } : {}), reason, evidence }); if (stack.length && !paths.includes(STACK)) add(STACK, "specsfy-setup", "stack estrutural alterado", stack, "stack"); if (packages.length && !paths.includes(PACKAGES)) add(PACKAGES, "specsfy-documentator", "dependências alteradas exigem reconstrução do inventário", packages); if (database.length && !paths.includes(DATABASE)) add(DATABASE, "specsfy-setup", "persistência alterada", database, "database"); if (app.length && !paths.includes(PROJECT) && !effectiveAckProject) add(PROJECT, "specsfy-setup", "mudança de aplicação exige revisão narrativa", app); if (rules.length && !paths.includes(RULES) && !effectiveAckRules) add(RULES, "specsfy-setup", "instrução ou convenção alterada exige revisão", rules, "rules"); if (docsTrigger.length && !docs.length && !effectiveAckDocs) add("docs/", "specsfy-documentator", "aplicação, persistência ou dependências alteradas exigem reconstrução documental (use --acknowledge-docs-no-change se o documentator confirmou que nada mudou)", docsTrigger);
 const report = {
   source, diagnostic, recovery, changed_paths: paths, stack_changes: stack,
   package_changes: packages, database_changes: database, application_changes: app,
   rules_changes: rules, documentation_changes: docs, project_review_required: Boolean(app.length),
-  project_review_acknowledged: ackProject, rules_review_required: Boolean(rules.length),
-  rules_review_acknowledged: ackRules, documentation_review_required: Boolean(app.length || database.length || packages.length),
+  project_review_acknowledged: effectiveAckProject, rules_review_required: Boolean(rules.length),
+  rules_review_acknowledged: effectiveAckRules, documentation_review_required: Boolean(docsTrigger.length),
+  documentation_review_acknowledged: effectiveAckDocs,
   pending, status: baseline ? "baseline" : pending.length ? "pending" : "current",
 };
 

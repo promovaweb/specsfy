@@ -95,7 +95,7 @@ Links entre módulos usam caminhos relativos; links públicos usam
 `https://github.com/promovaweb/specsfy`. Commits transversais podem incluir os
 módulos necessários para manter o monorepo coerente.
 
-## Três atos
+## Quatro atos
 
 Antes do Ato I, `specsfy-01-inbox` captura sem perguntas em `specs/inbox/` e
 `specsfy-02-backlog` pode transformar uma captura em item refinável em
@@ -110,29 +110,35 @@ com `Definition Gate: Passed`.
 
 Skills: `specsfy-02-backlog`, `specsfy-03-specify` e `specsfy-04-validate`.
 
-### Ato II — Projetar e provar
+### Ato II — Mockup
+
+Validar telas reais em React com dados falsos, tema e stories aprovadas antes
+do código de servidor. Specs sem interface marcam `Mockup Gate: Skipped`.
+
+Skills: `specsfy-05-tasks` (`[DESIGN]`), `specsfy-06-implement` (modo `mockup`),
+`specsfy-design` e `specsfy-mockup-review`.
+
+### Ato III — Planejar
 
 Definir plano técnico, persistência, contratos, falhas, rollback e tarefas. Usar
-o BDD
-da spec para escrever TDD e observar RED antes de alterar a implementação. O ato
-termina com
-`Plan Gate: Passed`.
+o BDD da spec para escrever TDD e observar RED antes de alterar a implementação.
+O ato termina com `Plan Gate: Passed`.
 
 Skills: `specsfy-05-tasks` e `specsfy-06-implement` no modo `tests`, passo
 `prepare`.
 
-### Ato III — Entregar e validar
+### Ato IV — Entregar e validar
 
 Executar cada tarefa no ciclo `RED → GREEN → REFACTOR`, rodar aceite, regressão
 e rastreabilidade e registrar evidência. O ato termina com
 `Delivery Gate: Passed` e `Status: Complete`.
 
-Skills: `specsfy-06-implement` nos modos `implement` e `tests`,
+Skills: `specsfy-06-implement` nos modos `implement`, `server` e `tests`,
 `specsfy-update-spec` e `specsfy-documentator`. O progresso sai do command
 `specsfy progress` e da tool MCP `project_status`.
 
-Mudança de comportamento reabre os Atos I–III. Mudança de plano reabre os Atos
-II–III.
+Mudança de comportamento reabre os Atos I–IV. Mudança de plano reabre os Atos
+III–IV.
 
 O estado canônico é:
 

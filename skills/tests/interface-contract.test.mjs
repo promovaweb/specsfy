@@ -159,7 +159,7 @@ test('setup descobre CRUDs, menus e recompõe documentação do sistema', () => 
   includes(normalized.toLowerCase(), ['em toda execução completa do setup']);
 });
 test('contrato Laravel exige Octane com Open Swoole', () => {
-  for (const text of [read('skills/Spec.md'), read('skills/templates/Spec.md'), setupText(), readSpecialist('laravel')]) includes(text, ['Laravel Octane', 'obrigatório', 'laravel/octane', 'Open Swoole']);
+  for (const text of [read('skills/Spec.md'), read('skills/specsfy-03-specify/references/stack-examples.md'), setupText(), readSpecialist('laravel')]) includes(text, ['Laravel Octane', 'obrigatório', 'laravel/octane', 'Open Swoole']);
 });
 test('setup registra runtime e UI ausentes como pendência de stack anterior ao deploy', () => {
   const setup = setupText().split(/\s+/).join(' ');
@@ -167,7 +167,7 @@ test('setup registra runtime e UI ausentes como pendência de stack anterior ao 
     'laravel/octane', 'openswoole', '--server=swoole', 'shadcn/ui e ReUI',
     'tarefa de instalação', 'pré-condição do deploy']);
   for (const text of [
-    read('skills/Spec.md'), read('skills/templates/Spec.md'),
+    read('skills/Spec.md'), read('skills/specsfy-03-specify/references/stack-examples.md'),
     read('specialists/specsfy-specialist-laravel/SKILL.md'),
   ]) includes(text.split(/\s+/).join(' '), ['pendência de stack', 'pré-condição do deploy']);
   assert.ok(!setup.includes('antes de aprovar o setup'));

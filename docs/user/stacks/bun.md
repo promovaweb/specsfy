@@ -40,6 +40,10 @@ specsfy mockup init --project .
 bun install
 ```
 
+Quando criar ou alterar componente em `src/components/`, gere e aprove a story
+(`specsfy storybook scaffold` e `specsfy storybook approve`) antes de
+`specsfy mockup approve`.
+
 ## Banco de teste
 
 Com `bun:sqlite`, use `:memory:` nos testes. Com PostgreSQL ou outro banco,

@@ -19,10 +19,12 @@ const CHECKLIST_OPEN = [
   '  - [ ] **IMPROVE**: Revisar processo.',
 ].join('\n');
 
-function crudSpec({ operations, controls, tasks = [], decisions = '' }) {
+function crudSpec({ status = 'Defined', planGate = 'Pending', operations, controls, tasks = [], rawTasks = null, decisions = '' }) {
+  const renderedTasks = rawTasks ?? tasks.map((description, index) =>
+    `- [ ] T00${index + 1} [CODE] ${description} em resources/js/pages/Books.tsx — Refs: FR-001 — Depends: none`);
   return [
-    '| Status | Defined |',
-    '| Plan Gate | Pending |',
+    `| Status | ${status} |`,
+    `| Plan Gate | ${planGate} |`,
     '| Interface para pessoas | Sim |',
     '',
     '### 10. Interfaces e contratos',
@@ -42,8 +44,7 @@ function crudSpec({ operations, controls, tasks = [], decisions = '' }) {
     '',
     '#### Fase de interface',
     '',
-    ...tasks.map((description, index) =>
-      `- [ ] T00${index + 1} [CODE] ${description} em resources/js/pages/Books.tsx — Refs: FR-001 — Depends: none`),
+    ...renderedTasks,
     '',
     '### 17. Decisões',
     '',
@@ -58,56 +59,86 @@ function crudErrors(root, options) {
   return JSON.parse(result.stdout).errors.filter((error) => error.includes('Contrato CRUD'));
 }
 
-test('Contrato CRUD informa termos esperados e aceita componente alternativo autorizado por DEC com coluna ID', (t) => {
+test('Contrato CRUD aceita listagem adequada ao produto, exige DataGrid com coluna ID quando adotado e cobra tarefa [CODE] correspondente no Ato III', (t) => {
   const root = temporary(t);
 
-  const missingGrid = crudErrors(root, {
+  const vagueListing = crudErrors(root, {
     operations: 'listar, editar',
     controls: [
       'PageHeader.',
-      '- **listar**: Tabela simples com coluna ID — Tarefa: T001',
+      '- **listar**: Exibição simples de livros — Tarefa: T001',
       '- **editar**: Tela de alteração — Tarefa: T002',
     ].join('\n'),
     tasks: [
-      'Implementar lista de livros',
+      'Implementar exibição de livros',
       'Implementar alteração de livros',
     ],
   });
-  const listError = missingGrid.find((error) => error.includes('listar'));
-  const editError = missingGrid.find((error) => error.includes('editar'));
-  assert.ok(listError && listError.includes('DataGrid') && listError.includes('coluna ID'), missingGrid.join('\n'));
-  assert.ok(editError && editError.includes('edição'), missingGrid.join('\n'));
+  const listError = vagueListing.find((error) => error.includes('listar'));
+  const editError = vagueListing.find((error) => error.includes('editar'));
+  assert.ok(listError && listError.includes('DataGrid') && listError.includes('quadro'), vagueListing.join('\n'));
+  assert.ok(editError && editError.includes('edição'), vagueListing.join('\n'));
 
+  // DataGrid continua exigindo coluna ID.
+  const gridWithoutId = crudErrors(root, {
+    operations: 'listar',
+    controls: 'PageHeader.\n- **listar**: DataGrid de livros — Tarefa: T001',
+    tasks: ['Implementar DataGrid de livros'],
+  });
+  assert.ok(gridWithoutId.some((error) => error.includes('coluna ID')), gridWithoutId.join('\n'));
+
+  // Formatos adequados ao produto (tabela, cartões, lista, quadro) passam quando a tarefa [CODE] no Ato III corresponde.
+  for (const [listing, taskDesc] of [
+    ['Tabela de livros', 'Implementar tabela de livros'],
+    ['Cartões de recados', 'Implementar cartões de recados'],
+    ['Lista de tarefas', 'Implementar lista de tarefas'],
+    ['Quadro de recados', 'Implementar quadro de recados'],
+  ]) {
+    assert.deepEqual(crudErrors(root, {
+      operations: 'listar',
+      controls: `PageHeader.\n- **listar**: ${listing} — Tarefa: T001`,
+      tasks: [taskDesc],
+    }), [], listing);
+  }
+
+  // Proteção mantida: a tarefa [CODE] precisa implementar a listagem declarada na spec.
+  const mismatchedTask = crudErrors(root, {
+    operations: 'listar',
+    controls: 'PageHeader.\n- **listar**: Quadro de recados — Tarefa: T001',
+    tasks: ['Implementar endpoint GET /api/notes'],
+  });
+  assert.ok(mismatchedTask.some((error) => error.includes('T001') && error.includes('quadro')), mismatchedTask.join('\n'));
+
+  // Componente alternativo via DEC continua aceito quando a tarefa o implementa.
   const withDec = crudErrors(root, {
     operations: 'listar, editar',
     controls: [
       'PageHeader.',
-      '- **listar**: Table do shadcn/ui com coluna ID visível — Tarefa: T001',
+      '- **listar**: TimelineFeed de eventos — Tarefa: T001',
       '- **editar**: Formulário de edição — Tarefa: T002',
     ].join('\n'),
     tasks: [
-      'Implementar componente Table com lista de livros',
-      'Implementar formulário de edição de livro',
+      'Implementar componente TimelineFeed de eventos',
+      'Implementar formulário de edição de evento',
     ],
-    decisions: '- **DEC-002**: No Contrato CRUD, substituir `DataGrid` por `Table` do shadcn/ui para manter a listagem enxuta.',
+    decisions: '- **DEC-002**: No Contrato CRUD, substituir `DataGrid` por `TimelineFeed` para manter a linha do tempo.',
   });
   assert.deepEqual(withDec, []);
 
-  const withDecWithoutId = crudErrors(root, {
-    operations: 'listar',
-    controls: 'PageHeader.\n- **listar**: Table do shadcn/ui de livros — Tarefa: T001',
-    tasks: ['Implementar componente Table de livros'],
-    decisions: '- **DEC-002**: No Contrato CRUD, usar `Table` no lugar de DataGrid.',
+  // Ato I (Draft com --allow-draft) não exige tarefa [CODE] nem referência Tarefa: TNNN, mesmo com tarefa [DESIGN].
+  const actOneDraft = crudErrors(root, {
+    status: 'Draft',
+    operations: 'listar, criar',
+    controls: [
+      'PageHeader.',
+      '- **listar**: Quadro de recados',
+      '- **criar**: Formulário para criar recado',
+    ].join('\n'),
+    rawTasks: [
+      '- [ ] T001 [DESIGN] [US-001] Criar mockup do quadro de recados em web/src/pages/NotesBoardPage.tsx — Refs: FR-001 — Depends: none',
+    ],
   });
-  assert.ok(withDecWithoutId.some((error) => error.includes('coluna ID')), withDecWithoutId.join('\n'));
-
-  const decWithoutContractRef = crudErrors(root, {
-    operations: 'listar',
-    controls: 'PageHeader.\n- **listar**: Table do shadcn/ui com coluna ID — Tarefa: T001',
-    tasks: ['Implementar componente Table de livros'],
-    decisions: '- **DEC-002**: Usar `Table` do shadcn/ui para renderizar os livros.',
-  });
-  assert.ok(decWithoutContractRef.some((error) => error.includes('DataGrid')), decWithoutContractRef.join('\n'));
+  assert.deepEqual(actOneDraft, []);
 });
 
 test('validate_tasks não aciona regra de [MIGRATION] para coluna ID em componente de interface, mas aciona para contexto de banco', (t) => {

@@ -1,14 +1,16 @@
 ---
 name: specsfy-specialist-testing
-description: Escrever e executar testes nas três ferramentas da stack com isolamento, determinismo e falha diagnosticável. Use no modo pest para PHP com Pest ou PHPUnit, com ou sem Laravel, teste de feature e unit, dataset, factory, banco de teste, fake e parallel; no modo playwright para E2E automatizado previsto no plano, com runner compatível confirmado ou instalação decidida na spec; no modo vitest para unit e componente em TypeScript e React com Testing Library, mock, fake timer e cobertura. Implemente o teste designado pela skill specsfy-06-implement no modo tests, no nível informado e com o runner instalado; não use para revisar acessibilidade (`specsfy-specialist-interface`), para a lógica do framework (`specsfy-specialist-laravel`, `specsfy-specialist-react`) nem para montar o pipeline de entrega (`specsfy-specialist-delivery`).
+description: Escrever e executar testes em todas as stacks suportadas com isolamento, determinismo e falha diagnosticável. Cobre os modos pest (PHP/Laravel), playwright (E2E de navegador) e vitest (TypeScript/React com Testing Library), além dos runners nativos de cada stack (go test, cargo test/nextest, bun test, pytest/manage.py test, RSpec/Minitest, dotnet test/xUnit e Maven/Gradle com JUnit 5). Implemente o teste designado pela skill specsfy-06-implement no modo tests, no nível informado e com o runner instalado; não use para revisar acessibilidade (`specsfy-specialist-interface`), para a lógica do framework (`specsfy-specialist-laravel`, `specsfy-specialist-react`) nem para montar o pipeline de entrega (`specsfy-specialist-delivery`).
 ---
 
 # Testes
 
-Cobre a ferramenta que executa o teste. O modo pest atende PHP e Laravel, o modo
-playwright atende navegador de ponta a ponta e o modo vitest atende TypeScript e
-componente React. O que testar, em que nível e com qual evidência de RED continua
-sendo decisão do método.
+Cobre a ferramenta que executa o teste em qualquer stack do Specsfy. Os modos
+dedicados atendem Pest/PHPUnit (`pest`), navegador de ponta a ponta
+(`playwright`) e TypeScript/React (`vitest`), e o guia de runners abaixo cobre
+as demais stacks (`go test`, `cargo test`, `bun test`, `pytest`, RSpec/Minitest,
+`dotnet test` e JUnit 5). O que testar, em que nível e com qual evidência de RED
+continua sendo decisão do método.
 
 ## Quando usar
 
@@ -17,6 +19,22 @@ sendo decisão do método.
 | Escrever teste PHP com Pest ou PHPUnit, incluindo testes Laravel com factories, banco de teste e fakes, ou executar suíte em paralelo | pest | [Pest e Laravel](references/pest.md) |
 | Escrever E2E automatizado previsto no plano, com Playwright confirmado na stack ou decisão explícita de instalar o runner em stack compatível | playwright | [Playwright e E2E](references/playwright.md) |
 | Escrever unit ou teste de componente em TypeScript e React, simular rede, controlar timer, medir cobertura ou organizar projeto com Vitest | vitest | [Vitest e componente React](references/vitest.md) |
+| Escrever testes de servidor nas demais stacks (`go test`, `cargo test` / `cargo nextest`, `bun test`, `pytest` / `manage.py test`, RSpec / Minitest, `dotnet test` / xUnit, Maven / Gradle com JUnit 5) | runner nativo da stack | [Runners por stack](#runners-por-stack) e especialista da stack |
+
+## Runners por stack
+
+| Stack | Runner | Marcador `SPECSFY:` | Banco de teste |
+| --- | --- | --- | --- |
+| Laravel (PHP) | Pest / PHPUnit (`php artisan test`) | `// SPECSFY: ...` | `.env.testing` + SQLite `:memory:` ou transações |
+| Rails | RSpec (`bundle exec rspec`) ou Minitest (`bin/rails test`) | `# SPECSFY: ...` | bloco `test` do `config/database.yml` |
+| Go / Laravel for Go | `go test -race ./...` (ou `go test ./...`) | `// SPECSFY: ...` | `.env.test` com `DATABASE_URL` de teste ou SQLite `:memory:` |
+| Rust / Laravel for Rust | `cargo test` / `cargo nextest` | `// SPECSFY: ...` | `#[sqlx::test]` ou `DATABASE_URL` de teste |
+| Bun / Hono | `bun test` | `// SPECSFY: ...` | `bun:sqlite` `:memory:` ou `.env.test` |
+| Next.js, TanStack Start, React Router, Vite, NestJS | Vitest (`vitest run`) ou Jest | `// SPECSFY: ...` | `.env.test` com `DATABASE_URL` de teste |
+| Cloudflare Workers | Vitest (`@cloudflare/vitest-plugin`) | `// SPECSFY: ...` | D1/KV/R2 locais isolados (nunca `--remote`) |
+| FastAPI / Django | `pytest` (`pytest-django`) ou `manage.py test` | `# SPECSFY: ...` | banco `test_` do Django ou `.env.test` |
+| ASP.NET Core (.NET) | `dotnet test` (xUnit + `WebApplicationFactory`) | `// SPECSFY: ...` | banco isolado de teste (nunca `EnsureDeleted` em dev) |
+| Spring Boot | `./mvnw test` ou `./gradlew test` (JUnit 5 + Testcontainers) | `// SPECSFY: ...` | datasource de teste / Testcontainers (nunca Flyway `clean` em dev) |
 
 Não use para:
 
@@ -26,12 +44,9 @@ Não use para:
   escolhida.
 - Revisar semântica, foco, contraste e leitor de tela ou verificar teclado
   manualmente. Use a skill `specsfy-specialist-interface` no modo `accessibility`.
-- Corrigir a lógica de Eloquent, React, Next.js ou TypeScript. Use o especialista
-  do framework; o teste apenas revela o comportamento.
-- Testar aplicação Laravel for Go ou Laravel for Rust. O runner é `go test`
-  ou `cargo test`, com o cliente de teste do próprio framework. Use
-  `specsfy-specialist-laravel-go` ou `specsfy-specialist-laravel-rust`; os
-  modos deste especialista cobrem Pest, Playwright e Vitest.
+- Corrigir a lógica de framework, ORM ou domínio (Eloquent, React, Next.js, Go,
+  Rust, Rails, FastAPI, Django, .NET ou Spring Boot). Use o especialista da
+  stack; o teste apenas revela o comportamento.
 - Montar pipeline, promoção e rollback de entrega. Use
   `specsfy-specialist-delivery` e traga só o comando de teste que o pipeline
   executa.

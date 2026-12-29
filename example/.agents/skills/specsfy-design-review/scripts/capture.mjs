@@ -94,6 +94,11 @@ async function main() {
         const response = await page.goto(options.url, { waitUntil: "load", timeout: 30_000 });
         if (response && response.status() >= 400) throw new Error(`HTTP ${response.status()}`);
       } catch (error) { console.error(`error: ${options.url}: ${error.message.split("\n")[0]}`); return 5; }
+      await page.evaluate((mode) => {
+        document.documentElement.classList.toggle("dark", mode === "dark");
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode;
+      }, theme);
       // Walks the page once so lazy images and scroll reveals are in place.
       if (!options.fold) await page.evaluate(async () => {
         for (let y = 0, steps = 0; y < document.documentElement.scrollHeight && steps < 60; y += innerHeight, steps += 1) {

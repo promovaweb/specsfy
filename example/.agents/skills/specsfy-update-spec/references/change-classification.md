@@ -7,8 +7,9 @@ Leia esta referência quando um pedido chegar depois de a spec já ter obtido
 | --- | --- | --- | --- |
 | Correção interna | não muda saída, contrato, dado, risco ou aceite | não editar a spec; registrar na evidência | `implement` |
 | Esclarecimento editorial | mesma decisão e mesmos testes continuam suficientes | ajustar redação sem invalidar gates | origem |
-| Mudança de comportamento | muda resultado, ator, escopo, AC, FR, NFR, dados, segurança ou interface | atualizar a spec e reabrir Ato I | `validate` |
-| Mudança de plano | mantém o comportamento aprovado, mas muda solução, tarefa ou estratégia TDD | atualizar a spec e reabrir Ato II | `tasks` |
+| Mudança de comportamento | muda resultado, ator, escopo, AC, FR, NFR, BR, dados ou segurança | atualizar a spec e reabrir Ato I (`Definition`, `Mockup`, `Plan` e `Delivery Gate`) | `validate` |
+| Mudança de interface ou contrato | muda seção 10 (telas, campos, fluxos ou APIs) sem mudar regras de negócio | atualizar a spec e reabrir Ato II (`Mockup`, `Plan` e `Delivery Gate`) | `mockup` |
+| Mudança de plano | mantém o comportamento aprovado, mas muda solução, tarefa ou estratégia TDD | atualizar a spec e reabrir Ato III (`Plan` e `Delivery Gate`) | `tasks` |
 | Nova fatia | possui finalidade, atores ou entrega demonstrável independentes | não ampliar a spec atual; encaminhar a backlog ou nova spec | `backlog` ou `specify` |
 | Decisão ausente | duas respostas plausíveis mudam comportamento, risco ou teste | perguntar uma decisão por vez | `backlog`, depois `update-spec` |
 
@@ -17,7 +18,7 @@ Leia esta referência quando um pedido chegar depois de a spec já ter obtido
 - Classifique pelo efeito, não pelas palavras “pequeno”, “rápido” ou “só”.
 - Trate remoção de comportamento aprovado como mudança de comportamento.
 - Trate compatibilidade, privacidade, autorização e persistência como Ato I.
-- Trate mudança de biblioteca sem efeito normativo como Ato II.
+- Trate mudança de biblioteca sem efeito normativo como Ato III.
 - Quando uma mudança tocar áreas de classes diferentes, use a reabertura mais
   anterior.
 - Em dúvida entre esclarecimento editorial e comportamento, reabra o Ato I.

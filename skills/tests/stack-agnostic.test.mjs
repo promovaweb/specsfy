@@ -360,3 +360,53 @@ test('driver de banco sem DATABASE_URL de teste fica pendente em Go, Python e Ru
     assert.equal(gate(project(t, { ...files, '.env.test': 'DATABASE_URL=postgres://localhost/loja_test\n' }), command).status, 'safe', command);
   }
 });
+
+test('Problema 10: resíduos de Laravel/PHP removidos em setup, installation.md, templates/Spec.md e specsfy-specialist-testing', () => {
+  const setupSkill = read('skills/specsfy-setup/SKILL.md');
+  assert.match(setupSkill, /Laravel com Vite, confira `public\/build\/manifest\.json`/u);
+  assert.doesNotMatch(setupSkill, /Em projeto com Vite, confira `public\/build\/manifest\.json`/u);
+
+  const installDoc = read('docs/user/installation.md');
+  assert.match(installDoc, /specsfy skills list --catalog/u);
+  assert.match(installDoc, /skills instaladas/iu);
+
+  const specTemplate = read('skills/templates/Spec.md');
+  assert.doesNotMatch(specTemplate, /tests\/Feature\/RecursoTest\.php|app\/Services\/RecursoService\.php|um caso Pest falhando/u);
+
+  const testingSkill = read('specialists/specsfy-specialist-testing/SKILL.md');
+  for (const runner of ['go test', 'cargo test', 'bun test', 'pytest', 'RSpec', 'dotnet test', 'JUnit 5']) {
+    assert.ok(testingSkill.includes(runner), `specsfy-specialist-testing/SKILL.md deve cobrir ${runner}`);
+  }
+  const catalog = JSON.parse(read('specialists/catalog.json')).skills;
+  const testingEntry = catalog.find((item) => item.name === 'specsfy-specialist-testing');
+  assert.ok(testingEntry);
+  for (const runner of ['go test', 'cargo test', 'pytest', 'bun test']) {
+    assert.ok(testingEntry.description.includes(runner), `catalog.json description de testing deve citar ${runner}`);
+  }
+});
+
+test('Acréscimo Rails (P1 e P8): guia Rails usa app/javascript e avisa Ruby; Tasks.md sem PHP; 4 atos em skills e guia', () => {
+  const railsDoc = read('docs/user/stacks/rails.md');
+  assert.ok(railsDoc.includes('app/javascript'), 'rails.md deve citar app/javascript');
+  assert.ok(railsDoc.includes('config/vite.json') && railsDoc.includes('sourceCodeDir'), 'rails.md deve citar sourceCodeDir de config/vite.json');
+  assert.match(railsDoc, /Ruby 3\.2 ou mais novo/u, 'rails.md deve dizer a versão mínima do Ruby');
+  assert.match(railsDoc, /3\.3\.0\*\* falha/u, 'rails.md deve avisar sobre a falha do Ruby 3.3.0');
+
+  const tasksTemplate = read('skills/templates/Tasks.md');
+  assert.doesNotMatch(tasksTemplate, /tests\/Feature\/RecursoTest\.php|app\/Services\/RecursoService\.php|um caso Pest falhando/u);
+
+  const updateSkill = read('skills/specsfy-update-spec/SKILL.md');
+  assert.match(updateSkill, /Ato II \(Mockup\)/u);
+  assert.match(updateSkill, /somente Ato III \(Planejar\)/u);
+  assert.doesNotMatch(updateSkill, /\| somente Ato II \|/u);
+  assert.doesNotMatch(updateSkill, /solução, tarefas ou estratégia de testes \| reabra desde o Ato II\b/u);
+
+  const specDoc = read('skills/Spec.md');
+  assert.match(specDoc, /## Quatro atos e estado/u);
+  assert.doesNotMatch(specDoc, /## Três atos e estado/u);
+
+  for (const docPath of ['docs/user/update-spec.md', 'docs/user/advanced-usage.md', 'docs/user/examples.md', 'docs/user/panel.md']) {
+    const doc = read(docPath);
+    assert.doesNotMatch(doc, /reabre o Ato II e o Ato III|O Ato II registra as tarefas|Ato II · Projetar e\s+provar|solução, tarefas ou testes \| atualiza a spec e reabre o Ato II\b/u, docPath);
+  }
+});

@@ -9,7 +9,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { parseEnv as parseDotenv } from "node:util";
 import { readLaravelManifests } from "./inspect_interface.mjs";
-import { inspectOtherStack } from "./database_stacks.mjs";
+import { d1CommandProblems, inspectOtherStack, packageScriptBodies } from "./database_stacks.mjs";
 
 const arguments_ = process.argv.slice(2);
 const value = (flag) => {
@@ -109,6 +109,13 @@ if (!existsSync(project)) {
   }
 
   await inspectCommandAlias();
+
+  // D1 (cf e wrangler): todo comando que escreve exige --local explícito, também dentro dos scripts chamados.
+  if (command) {
+    for (const source of [command, ...(await packageScriptBodies(project, command))]) {
+      for (const problem of d1CommandProblems(source)) if (!ignored.includes(problem)) ignored.push(problem);
+    }
+  }
 
   if (existsSync(join(project, "artisan"))) {
     await inspectLaravelEnvironment();

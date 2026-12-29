@@ -36,6 +36,29 @@ export const STACK_PATHS = {
   react: { pages: "src/pages", components: "src/components", css: "src/index.css", entry: "src/main.tsx", alias: "src" },
 };
 
+/**
+ * Pastas de um projeto Rails com vite_rails, lidas de `config/vite.json`: o
+ * `sourceCodeDir` (de `all`, senão de `development`) guarda páginas,
+ * componentes e alias; o `entrypointsDir` (padrão `entrypoints`) guarda a
+ * entrada do Inertia e o CSS que o gerador do inertia_rails cria. Sem o
+ * arquivo ou sem `sourceCodeDir`, fica o `app/frontend` padrão do vite_rails.
+ */
+export async function railsVitePaths(root) {
+  const config = await json(join(root, "config", "vite.json"));
+  const value = (key) => [config.all?.[key], config.development?.[key]].find((item) => typeof item === "string" && item.trim());
+  const source = value("sourceCodeDir")?.trim().replace(/^\.\//u, "").replace(/\/+$/u, "");
+  if (!source || isAbsolute(source) || relative(root, resolve(root, source)).split(/[\\/]/u).includes("..")) return null;
+  const entrypoints = `${source}/${value("entrypointsDir")?.trim().replace(/\/+$/u, "") || "entrypoints"}`;
+  const first = (names) => names.map((name) => `${entrypoints}/${name}`).find((path) => existsSync(join(root, path))) ?? `${entrypoints}/${names[0]}`;
+  return {
+    pages: `${source}/pages`,
+    components: `${source}/components`,
+    css: first(["application.css", "application.scss"]),
+    entry: first(["inertia.tsx", "inertia.jsx", "inertia.ts", "inertia.js"]),
+    alias: source,
+  };
+}
+
 /** Pastas que a varredura de manifests não percorre. */
 const IGNORED = new Set([".git", "node_modules", "vendor", "dist", "build", "target", ".venv", "venv", "bin", "obj"]);
 
@@ -171,7 +194,7 @@ export async function resolveStack(project) {
   const backend = declaredBackend ?? detected[0] ?? null;
   const frontend = pick("frontend") ?? await detectFrontend(root, backend);
   const defaults = STACK_PATHS[backend] ?? (frontend === "react" ? STACK_PATHS.react : STACK_PATHS[frontend]) ?? {};
-  const paths = { ...defaults };
+  const paths = { ...defaults, ...(backend === "rails" ? await railsVitePaths(root) ?? {} : {}) };
   if (declared.paths !== undefined) {
     if (!declared.paths || typeof declared.paths !== "object" || Array.isArray(declared.paths)) warnings.push("stack.paths precisa ser um objeto");
     else for (const [key, value] of Object.entries(declared.paths)) {

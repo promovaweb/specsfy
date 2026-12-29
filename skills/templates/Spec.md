@@ -285,14 +285,8 @@ tests/
   responsividade e componentes existentes.]
 - [Registre o runtime da stack declarada em `stack.backend` (processo do
   servidor, healthcheck, worker e agendador quando existem) e o destino de
-  deploy (VPS com Docker Swarm ou Cloudflare Workers).]
-- [Em aplicação Laravel for Go ou Laravel for Rust, registre o binário
-  compilado, o healthcheck e os processos `queue:work` e `schedule:run`.
-  Octane não se aplica.]
-- [Em aplicação Laravel em PHP, Laravel Octane com Open Swoole e `laravel/octane` são
-  obrigatórios. Registre `--server=swoole`, o healthcheck e o reload dos
-  workers persistentes. Se houver pendência de stack no setup, planeje
-  instalação e configuração como pré-condição do deploy.]
+  deploy. Consulte `specsfy-03-specify/references/stack-examples.md` para os
+  detalhes e pré-condições de deploy da stack do projeto.]
 
 #### Blocos React e componentes selecionados
 
@@ -300,11 +294,10 @@ tests/
 | --- | --- | --- | --- | --- | --- |
 | [Tela] | [Bloco] | [O que concentra] | [Caminho] | [Nome] | [shadcn/ui, ReUI ou próprio] | [Bloco existente ou novo, com motivo] |
 
-- [Para Laravel com React, shadcn/ui e ReUI são obrigatórios: escolha as
-  primitives shadcn/ui e as composições ReUI gratuitas `@reui/c-*` desta
-  entrega. Registre cada bloco próprio que compõe a tela. Se o setup registrou
-  pendência de stack para a dupla, planeje a instalação como pré-condição do
-  deploy.]
+- [Selecione primitives e composições gratuitas compatíveis com React e Tailwind
+  (como shadcn/ui, ReUI e Kokonut UI), conforme `specsfy-03-specify/references/stack-examples.md`,
+  e registre cada bloco próprio que compõe a tela. Se o setup registrou pendência
+  de stack para a interface, planeje a instalação como pré-condição do deploy.]
 - [A lista deve corresponder a `INTERFACE.md`; não usar somente nomes de
   bibliotecas sem informar os componentes selecionados.]
 
@@ -332,10 +325,12 @@ tests/
   gerenciamento de registros, escreva `- **Contrato CRUD**: Não aplicável — <motivo>`.]
 - [As telas incluídas compartilham o mesmo `PageHeader` reutilizável.]
 - [Escreva uma entrada em uma única linha para cada operação declarada,
-  com o controle de interface e o ID da tarefa `[CODE]` da seção 14.
-  O Definition Gate confere a reserva dos IDs. No planejamento, resolva
-  cada ID em uma tarefa que implemente a operação e seu controle.]
-- [Formato da entrada: `- **listar**: DataGrid com a coluna ID visível — Tarefa: T005`.]
+  com o controle ou listagem adequada ao produto (`DataGrid` com coluna `ID`
+  como padrão administrativo, ou `tabela`, `cartões`, `lista`, `quadro`). No
+  Ato I (`Draft`), a tarefa `[CODE]` ainda não existe; no Ato III (planejamento
+  após o mockup), vincule cada entrada à tarefa `[CODE]` da seção 14 que
+  implementa a operação e a listagem declarada.]
+- [Formato da entrada: `- **listar**: DataGrid com a coluna ID visível — Tarefa: T005` (ou `- **listar**: Quadro de recados — Tarefa: T005`).]
 - [Para consulta, descreva o acesso ao detalhe. Quando também houver
   listagem, a linha abre o detalhe por mouse e teclado.]
 - [Para criar ou editar, descreva o formulário ou a ação que o abre. Para
@@ -387,9 +382,9 @@ tests/
 
 | IDs | BDD de referência | Teste TDD informado pelo BDD | RED observado | GREEN observado | Refactor/regressão |
 | --- | --- | --- | --- | --- | --- |
-| US-001, FR-001, NFR-001, AC-001 | [AC-001 na seção 6] | [caso 1 em tests/Feature/RecursoTest.php com marcador próprio `SPECSFY:`] | Pending | Pending | Pending |
-| US-001, FR-001, NFR-001, AC-002 | [AC-002 na seção 6] | [caso 2 em tests/Feature/RecursoTest.php com marcador próprio `SPECSFY:`] | Pending | Pending | Pending |
-| US-001, FR-001, NFR-001, AC-003 | [AC-003 na seção 6] | [caso 3 em tests/Feature/RecursoTest.php com marcador próprio `SPECSFY:`] | Pending | Pending | Pending |
+| US-001, FR-001, NFR-001, AC-001 | [AC-001 na seção 6] | [caso 1 em tests/recurso.test.ts com marcador próprio `SPECSFY:`] | Pending | Pending | Pending |
+| US-001, FR-001, NFR-001, AC-002 | [AC-002 na seção 6] | [caso 2 em tests/recurso.test.ts com marcador próprio `SPECSFY:`] | Pending | Pending | Pending |
+| US-001, FR-001, NFR-001, AC-003 | [AC-003 na seção 6] | [caso 3 em tests/recurso.test.ts com marcador próprio `SPECSFY:`] | Pending | Pending | Pending |
 
 ### 12. Plano de testes e rastreabilidade
 
@@ -401,6 +396,10 @@ tests/
 | NFR-001 | AC-001 | [nível] | [comando] | Pending |
 | NFR-001 | AC-002 | [nível] | [comando] | Pending |
 | NFR-001 | AC-003 | [nível] | [comando] | Pending |
+
+- [Ao concluir o cenário, substitua `Pending` na coluna Evidência começando por
+  `Passed`, `Passou` ou `Aprovado` seguido do comando e do resultado real
+  (exigido por `specsfy gate acceptance`).]
 
 ### 13. Validações
 
@@ -451,7 +450,7 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
 
 #### Fase 1 — RED TDD informado pelo BDD
 
-- [ ] T001 [TEST] [TDD] [US-001] Derivar do AC-001 um caso Pest falhando em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-001 — Depends: none
+- [ ] T001 [TEST] [TDD] [US-001] Derivar do AC-001 um caso TDD falhando em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-001 — Depends: none
   - [ ] **PREP**: Ler o Gherkin da spec e confirmar regra, IDs e nível de teste.
   - [ ] **EXECUTE**: Escrever o caso TDD com marcador próprio `SPECSFY:`, sem criar ou executar `.feature`.
   - [ ] **VERIFY**: Observar RED válido.
@@ -459,7 +458,7 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
   - [ ] **EVIDENCE**: Registrar comando e causa do RED.
   - [ ] **IMPROVE**: Revisar a cobertura e registrar aprendizado.
 
-- [ ] T002 [TEST] [TDD] [US-001] Derivar do AC-002 um caso Pest falhando em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-002 — Depends: none
+- [ ] T002 [TEST] [TDD] [US-001] Derivar do AC-002 um caso TDD falhando em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-002 — Depends: none
   - [ ] **PREP**: Ler o Gherkin da spec e confirmar regra, IDs e nível de teste.
   - [ ] **EXECUTE**: Escrever o caso TDD com marcador próprio `SPECSFY:`, sem criar ou executar `.feature`.
   - [ ] **VERIFY**: Observar RED válido.
@@ -467,7 +466,7 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
   - [ ] **EVIDENCE**: Registrar comando e causa do RED.
   - [ ] **IMPROVE**: Revisar a cobertura e registrar aprendizado.
 
-- [ ] T003 [TEST] [TDD] [US-001] Derivar do AC-003 um caso Pest falhando em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-003 — Depends: none
+- [ ] T003 [TEST] [TDD] [US-001] Derivar do AC-003 um caso TDD falhando em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-003 — Depends: none
   - [ ] **PREP**: Ler o Gherkin da spec e confirmar regra, IDs e nível de teste.
   - [ ] **EXECUTE**: Escrever o caso TDD com marcador próprio `SPECSFY:`, sem criar ou executar `.feature`.
   - [ ] **VERIFY**: Observar RED válido.
@@ -480,14 +479,14 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
 **Objetivo**: [valor entregue].
 **Teste independente**: [comando e resultado].
 
-- [ ] T004 [CODE] [US-001] Implementar comportamento em app/Services/RecursoService.php — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
+- [ ] T004 [CODE] [US-001] Implementar comportamento em src/recurso/service.ts — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
   - [ ] **PREP**: Confirmar RED TDD e dependências.
   - [ ] **EXECUTE**: Implementar a menor mudança.
   - [ ] **VERIFY**: Executar testes focais e regressão.
   - [ ] **VISUAL**: Conferir bordas, espaçamentos, margens, padding e tipografia do sistema na interface afetada; registrar `Não aplicável` com motivo quando não houver superfície visual.
   - [ ] **EVIDENCE**: Registrar GREEN e arquivos alterados.
   - [ ] **IMPROVE**: Aplicar melhoria de processo ou justificar nenhuma.
-  <!-- specsfy:evidence {"task":"T004","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["app/Services/RecursoService.php"],"commands":[{"run":"comando focal","exit":0}]} -->
+  <!-- specsfy:evidence {"task":"T004","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["src/recurso/service.ts"],"commands":[{"run":"comando focal","exit":0}]} -->
 
 **Checkpoint**: [como demonstrar a história isoladamente].
 
@@ -505,7 +504,7 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
 
 #### Fase final — Qualidade
 
-- [ ] T006 [TEST] Executar regressão e rastreabilidade em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T004, T005
+- [ ] T006 [TEST] Executar regressão e rastreabilidade em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T004, T005
   - [ ] **PREP**: Identificar suites, checks e gates.
   - [ ] **EXECUTE**: Executar regressão e rastreabilidade.
   - [ ] **VERIFY**: Confirmar ausência de gaps.

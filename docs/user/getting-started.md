@@ -212,23 +212,19 @@ npm install
 specsfy project phase mockup --project .
 specsfy mockup check --project .
 specsfy gate mockup 0001 --project .
+# Quando a spec cria ou altera componente na pasta de componentes:
+specsfy storybook scaffold <componente> --project .
+specsfy storybook approve <componente> --spec 0001 --project .
 specsfy mockup approve --spec 0001 --project .
 ```
 
-`mockup init` acrescenta dependências ao `package.json`, mas não as instala.
-O `npm install` disponibiliza esses pacotes, inclusive o Faker usado pelos dados
-falsos. `mockup init` cria o servidor de mockup e a pasta `mockup/`, `project phase mockup`
-coloca o projeto na fase de mockup, `mockup check` valida `mockup/routes.json`,
-`gate mockup 0001` confere as variações (`default`, `empty` e `error`) da tela e
-`mockup approve` registra a sua aprovação:
-
-```text
-Mockup Gate: Passed
-```
-
-Se a sua entrega não tiver interface de usuário (por exemplo, um job de fundo
-ou uma rota interna de API), o Ato II é pulado e o `Mockup Gate` fica marcado
-como `Skipped` (`specsfy specs gate 0001 mockup Skipped`).
+`mockup init` prepara o servidor de mockup e a pasta `mockup/`; o `npm install`
+instala os pacotes faltantes (inclusive o Faker). `mockup check` valida
+`mockup/routes.json`, `gate mockup 0001` confere as variações (`default`,
+`empty` e `error`), `storybook scaffold` e `storybook approve` geram e aprovam
+as stories de cada componente novo ou alterado, e `mockup approve` registra a
+aprovação (`Mockup Gate: Passed`). Sem interface de usuário, o Ato II é pulado
+com `specsfy specs gate 0001 mockup Skipped`.
 
 ## Organize as tarefas (Ato III)
 

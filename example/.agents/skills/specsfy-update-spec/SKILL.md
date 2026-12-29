@@ -102,7 +102,8 @@ pedido puder alterar comportamento, plano ou fronteira entre specs.
 | correção interna reversível sem efeito observável | não altere a spec; registre a avaliação na evidência da tarefa e retome a skill `specsfy-06-implement` no modo `implement` |
 | esclarecimento editorial sem mudança de significado | preserve os gates e altere somente a redação necessária |
 | mudança de comportamento, aceite, escopo, dados, segurança ou interface | reabra desde o Ato I |
-| mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato II |
+| mudança somente de tela, interação ou revisão visual do mockup | reabra desde o Ato II (Mockup) |
+| mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato III (Planejar) |
 
 Quando a mudança tocar dados guardados, atualize na mesma edição a Identidade
 das Entidades e o bloco `#### Banco de dados` da seção 9, com a Ação medida
@@ -140,7 +141,7 @@ spec e localize a tarefa correspondente.
   anotação sem checkbox, preservando o texto e citando o ID da tarefa que o
   substituiu. Preserve status e gates somente se nenhum trabalho ou
   significado mudar. Não apague o registro automaticamente.
-- Se o trecho representar trabalho necessário, reconcilie o plano pelo Ato II.
+- Se o trecho representar trabalho necessário, reconcilie o plano pelo Ato III.
   Ao promover um rascunho para tarefa, converta o bloco de origem em anotação
   com a referência à tarefa criada.
 
@@ -195,8 +196,9 @@ depender dela, seguindo o protocolo da referência.
 
 | Alcance | Status e gates |
 | --- | --- |
-| Ato I | `Status: Draft`, `Definition Gate: Pending`, `Plan Gate: Pending` e `Delivery Gate: Pending` |
-| somente Ato II | `Status: Defined`, preserve `Definition Gate: Passed` e retorne `Plan Gate` e `Delivery Gate` para `Pending` |
+| Ato I (Definir) | `Status: Draft`, `Definition Gate: Pending`, `Mockup Gate: Pending` (quando há interface), `Plan Gate: Pending` e `Delivery Gate: Pending` |
+| Ato II (Mockup) | `Status: Defined`, preserve `Definition Gate: Passed` e retorne `Mockup Gate`, `Plan Gate` e `Delivery Gate` para `Pending` |
+| somente Ato III (Planejar) | `Status: Defined`, preserve `Definition Gate: Passed` e `Mockup Gate` (`Passed` ou `Skipped`) e retorne `Plan Gate` e `Delivery Gate` para `Pending` |
 | esclarecimento editorial comprovadamente sem mudança semântica | preserve status e gates |
 
 Um gate posterior não permanece aprovado sobre uma entrada invalidada.
@@ -220,11 +222,14 @@ node .agents/skills/specsfy-04-validate/scripts/validate_spec.mjs \
 ## Retomar o fluxo
 
 - Mudança desde o Ato I: carregue a skill `specsfy-04-validate` e depois percorra
-  tarefas, o modo `tests` da skill `specsfy-06-implement` e a etapa que originou a
+  mockup (quando houver interface), tarefas, o modo `tests` da skill `specsfy-06-implement` e a etapa que originou a
   mudança. Se o refinamento do backlog terminou por `avançar`, não faça esse
   handoff na mesma retomada: relate as lacunas e encerre com os gates
   pendentes.
-- Mudança somente do Ato II: carregue a skill `specsfy-05-tasks`, que reconcilia o
+- Mudança no Ato II (Mockup): carregue a skill `specsfy-mockup-review` (ou
+  `specsfy-06-implement` no modo `mockup`), reaprove o mockup e depois reconcilie
+  os Atos III e IV quando já planejados.
+- Mudança somente do Ato III (Planejar): carregue a skill `specsfy-05-tasks`, que reconcilia o
   plano, chama a skill `specsfy-06-implement` no modo `tests` e retoma a origem.
 - Mudança detectada durante a implementação: retome a skill `specsfy-06-implement`
   no modo `implement` somente depois de Definition e Plan Gate voltarem a `Passed` e existir RED

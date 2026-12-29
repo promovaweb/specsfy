@@ -9,11 +9,11 @@ function acceptance(id,covers){return `#### ${id} — Contexto ${id}\n\n**Cobre*
 function errors(t,text){const root=temporary(t),spec=put(root,'spec.md',text);return JSON.parse(node(validate,[spec,'--allow-draft','--json']).stdout).errors;}
 test('história exige três cenários BDD distintos',t=>{
  const text='#### US-001 — História\n'+acceptance('AC-001','US-001, FR-001')+acceptance('AC-002','US-001, FR-001')+acceptance('AC-003','US-002, FR-001')+'- **FR-001**: Requisito.\n';
- assert.ok(errors(t,text).includes('US-001 possui 2 cenários BDD; mínimo exigido: 3.'));
+ assert.ok(errors(t,text).some((e)=>e.startsWith('US-001 possui 2 cenários BDD; mínimo exigido: 3.')));
 });
 test('cada requisito funcional e não funcional exige três cenários',t=>{
  const text='#### US-001 — História\n'+acceptance('AC-001','US-001, FR-001, NFR-001')+acceptance('AC-002','US-001, FR-001, NFR-001')+acceptance('AC-003','US-001, FR-002, NFR-002')+'- **FR-001**: Requisito.\n- **FR-002**: Requisito.\n- **NFR-001**: Qualidade. **Verificação**: teste.\n- **NFR-002**: Qualidade. **Verificação**: teste.\n';
- const result=errors(t,text);for(const id of ['FR-001','NFR-001'])assert.ok(result.includes(`${id} possui 2 cenários BDD; mínimo exigido: 3.`));
+ const result=errors(t,text);for(const id of ['FR-001','NFR-001'])assert.ok(result.some((e)=>e.startsWith(`${id} possui 2 cenários BDD; mínimo exigido: 3.`)));
 });
 test('três cenários satisfazem cobertura BDD da história e requisitos',t=>{
  const covers='US-001, FR-001, NFR-001';

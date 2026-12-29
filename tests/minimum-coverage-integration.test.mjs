@@ -10,7 +10,8 @@ test('Definition Gate distingue três ACs de dois ACs por item',t=>{
  const valid='#### US-001 — História\n'+['AC-001','AC-002','AC-003'].map(id=>`#### ${id} — Exemplo\n\n**Cobre**: ${covers}\n`).join('')+'- **FR-001**: Requisito.\n- **NFR-001**: Qualidade. **Verificação**: teste.\n';
  const errors=text=>JSON.parse(node(validate,[put(root,'spec.md',text),'--allow-draft','--json']).stdout).errors;
  const diagnostic='US-001 possui 2 cenários BDD; mínimo exigido: 3.';
- assert.ok(!errors(valid).includes(diagnostic));assert.ok(errors(valid.replace(covers,'US-002, FR-002')).includes(diagnostic));
+ const has=text=>errors(text).some(e=>e.startsWith(diagnostic));
+ assert.ok(!has(valid));assert.ok(has(valid.replace(covers,'US-002, FR-002')));
 });
 test('terceiro marcador transforma rastreabilidade de GAPS em OK',t=>{
  const root=temporary(t),spec=put(root,'specs/specs/0001-example/spec.md','#### US-001 — Example\n#### AC-001 — Example\n#### AC-002 — Example\n#### AC-003 — Example\n- **FR-001**: Example.\n- **NFR-001**: Example. **Verificação**: teste.\n');

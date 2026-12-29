@@ -157,19 +157,22 @@ Windows nativo depende do teste no computador que apresentou a falha.
 
 ## Confira os arquivos instalados
 
-Na mesma raiz, liste o catálogo e consulte o progresso. O primeiro comando
-mostra o catálogo de especialistas do framework, enquanto o segundo confirma
-que consegue ler o diretório de specs:
+Na mesma raiz, confira as skills instaladas, o catálogo de especialistas e o
+progresso do projeto:
 
 ```bash
-specsfy skills list
-specsfy progress --project .
+specsfy skills list --project .           # skills instaladas no projeto
+specsfy skills list --catalog             # catálogo de especialistas do Specsfy
+specsfy skills available --project .      # framework + especialistas (recomendados primeiro)
+specsfy progress --project .              # leitura do diretório de specs
 ```
 
-O catálogo deve mostrar os especialistas do Specsfy. Em um projeto novo, o comando de
-progresso pode retornar zero specs. Esse resultado confirma que o CLI leu o
-repositório e ainda não encontrou arquivos em
-`specs/<estado>/<NNNN>-<slug>/spec.md`.
+`specsfy skills list` lista as skills instaladas no projeto (status, agentes e
+origem); `specsfy skills list --catalog` lista o catálogo de especialistas do
+Specsfy; `specsfy skills available` combina framework e especialistas com os
+recomendados para a stack primeiro. Em um projeto novo, `specsfy progress` pode
+retornar zero specs, confirmando que o CLI leu o repositório e ainda não
+encontrou arquivos em `specs/<estado>/<NNNN>-<slug>/spec.md`.
 
 O comando sem subcomando abre a interface visual no diretório atual. O nome do
 projeto aparece no topo e as abas devem carregar mesmo quando ainda não houver

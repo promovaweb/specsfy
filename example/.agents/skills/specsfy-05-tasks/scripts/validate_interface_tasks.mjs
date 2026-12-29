@@ -67,9 +67,24 @@ if (!input || !existsSync(input)) {
     const taskTail = taskStart < 0 ? "" : text.slice(taskStart);
     const taskEnd = taskTail.search(/^###\s+15\.\s+/im);
     const tasks = taskTail.slice(0, taskEnd < 0 ? undefined : taskEnd);
-    const screens = text.match(/^####\s+Telas e responsabilidades[ \t]*$([\s\S]*?)(?=^####\s|^###\s|(?![\s\S]))/im)?.[1] ?? "";
+    const NEXT_SECTION = /^####\s+(?:Interface para pessoas|Stack e convenções de interface|Fluxo de informação e navegação|Menus e navegação principal|Formulários e ações|Composição e disposição|Blocos React e componentes selecionados|Componentes e referências de interface|Estados e acessibilidade|Contrato CRUD|Revisão visual durante o desenvolvimento|APIs expostas)\s*$|^###\s+/im;
+    const screensMatch = text.match(/^####\s+Telas e responsabilidades[ \t]*$/im);
+    let screens = "";
+    if (screensMatch && screensMatch.index !== undefined) {
+      const tail = text.slice(screensMatch.index + screensMatch[0].length);
+      const next = tail.search(NEXT_SECTION);
+      screens = next < 0 ? tail : tail.slice(0, next);
+    }
     const blocks = text.match(/^####\s+Blocos React e componentes selecionados[ \t]*$([\s\S]*?)(?=^####\s|^###\s|(?![\s\S]))/im)?.[1] ?? "";
-    const screenCount = [...screens.matchAll(/^\s*-\s+.+$/gm)].length;
+    const screenHeadings = [...screens.matchAll(/^\s*#{4,5}\s+.+$/gm)];
+    const tableRows = [...screens.matchAll(/^\s*\|(?!\s*[-:]+\s*\|).+\|\s*$/gm)].filter((m, idx) => idx > 0);
+    const screenFieldBullet = /^\s*-\s+\*\*(?:Rota|Página|Pagina|Dados|Variações|Variacoes|Componentes|Ações|Acoes|Estados|Permissões|Permissoes)\b/i;
+    const screenBullets = [...screens.matchAll(/^\s*-\s+.+$/gm)].filter((m) => !screenFieldBullet.test(m[0]));
+    const screenCount = screenHeadings.length > 0
+      ? screenHeadings.length
+      : tableRows.length > 0
+        ? tableRows.length
+        : screenBullets.length;
     const phase = tasks.match(/^####\s+Fase de interface[ \t]*$([\s\S]*?)(?=^####\s|^###\s|(?![\s\S]))/im)?.[1];
     const phaseTaskMatches = phase ? [...phase.matchAll(/^\s*-\s+\[[ xX~!]\]\s+(T\d{3,})\b/gm)] : [];
     const phaseTaskIds = new Set(phaseTaskMatches.map((match) => match[1]));

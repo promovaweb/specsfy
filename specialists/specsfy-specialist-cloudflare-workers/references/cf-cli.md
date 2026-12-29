@@ -20,7 +20,9 @@ sem pedido explícito da pessoa.** Durante desenvolvimento e validação, pare e
 - Flags globais úteis em `cf`:
   - `--profile <nome>`: escolhe perfil de autenticação.
   - `-m, --mode <modo>`: seleciona o modo para avaliar `cloudflare.config.ts`.
-  - `--local`: força simulação local de recursos.
+  - `--local`: força simulação local de recursos. Vem desligado (`false`):
+    sem ele, todo comando de D1 age no banco publicado. Escreva `--local` em
+    toda migration e consulta de desenvolvimento e de teste.
   - `--persist-to <dir>`: pasta de estado local (padrão `.cloudflare/state` ao
     lado de `cloudflare.config.ts`).
 

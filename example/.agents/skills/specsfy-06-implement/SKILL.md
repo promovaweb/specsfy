@@ -107,7 +107,7 @@ Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test`
 | Save pause flag | `specsfy tasks flag <spec> TNNN --text "<text>"` | `tasks_flag` |
 | Record task evidence | `specsfy tasks evidence <spec> TNNN --refs ... --files ... --command "<run>=<exit>"` | `tasks_evidence` |
 | Verify evidence | `specsfy gate evidence <spec> --task TNNN` | `gate_evidence` |
-| Audit traceability / acceptance | `specsfy gate trace <spec>`, `specsfy gate acceptance <spec>` | `gate_trace`, `gate_acceptance` |
+| Audit traceability / acceptance | `specsfy gate trace <spec>`, `specsfy gate acceptance <spec>` (section 12 `Evidência` must start with `Passed`, `Passou` or `Aprovado` + command/result) | `gate_trace`, `gate_acceptance` |
 | Check mockup & Storybook | `specsfy gate mockup <spec>`, `specsfy gate storybook <spec>` | `gate_mockup`, `gate_storybook` |
 | Run project test suites | `specsfy testing run --suite <suite>` / `specsfy test` | `testing_run`, `project_test` |
 | Inspect test execution queue | `specsfy testing queue` | `testing_queue` |

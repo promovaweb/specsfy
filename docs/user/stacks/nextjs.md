@@ -49,7 +49,10 @@ npm install
 
 Sem Inertia, a página recebe os dados falsos como props e o kit não instala
 `@inertiajs/react`. Quando o servidor chegar, o Server Component (Next.js) ou
-o loader (TanStack Start e React Router) entrega as mesmas props.
+o loader (TanStack Start e React Router) entrega as mesmas props. Quando criar
+ou alterar componente na pasta de componentes, gere e aprove a story
+(`specsfy storybook scaffold` e `specsfy storybook approve`) antes de
+`specsfy mockup approve`.
 
 ## Banco de teste
 
@@ -69,7 +72,22 @@ quando encontra divergência; use `prisma migrate deploy` no banco de teste.
 ## Testar
 
 O `specsfy test` usa o `scripts.test` do `package.json` (Vitest, Jest ou
-Playwright). Uma tarefa `[MIGRATION]` registra aplicação e consulta:
+Playwright). No ESLint do `create-next-app` (`eslint.config.mjs`), inclua as
+pastas das skills e do runtime do mockup em `globalIgnores` para que
+`npm run lint` não tente validar arquivos do framework:
+
+```js
+globalIgnores([
+  ".next/**",
+  ".agents/skills/**",
+  ".claude/skills/**",
+  ".codex/skills/**",
+  ".opencode/skills/**",
+  ".specsfy/run/**",
+])
+```
+
+Uma tarefa `[MIGRATION]` registra aplicação e consulta:
 
 ```bash
 npx prisma migrate deploy

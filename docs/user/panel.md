@@ -118,26 +118,28 @@ quadro já apresentando.
 
 ### As abas da spec
 
-A spec tem as abas **Tarefas**, **Ato I · Definir**, **Ato II · Projetar e
-provar**, **Ato III · Entregar e validar**, **Histórico e tempo**, **Editar** e
-**Banco de dados**. Cada aba de ato mostra no rótulo o portão daquele ato
-(Definition, Plan e Delivery Gate), com símbolo, cor e palavra, e quantos
-comentários abertos ele tem.
+A spec tem as abas **Tarefas**, **Ato I · Definir**, **Ato II · Mockup**,
+**Ato III · Planejar**, **Ato IV · Entregar**, **Histórico e tempo**,
+**Editar** e **Banco de dados**. Cada aba de ato mostra no rótulo o portão
+daquele ato (Definition, Mockup, Plan e Delivery Gate), com símbolo, cor e
+palavra, e quantos comentários abertos ele tem.
 
 - **Ato I** mostra problema e resultado em destaque, as histórias em
   cartões, os cenários BDD com o Gherkin realçado e os requisitos com os
   cenários que os cobrem.
-- **Ato II** mostra plano e contratos, as tabelas de TDD e de
+- **Ato II** mostra as telas do mockup, os estados de interface e a aprovação
+  visual (ou `Skipped` em specs sem interface).
+- **Ato III** mostra plano e contratos, as tabelas de TDD e de
   rastreabilidade com o estado de cada comprovação e um resumo das tarefas
   com o botão **Ver as tarefas**.
-- **Ato III** mostra dependências, riscos com a mitigação, suposições, a
+- **Ato IV** mostra dependências, riscos com a mitigação, suposições, a
   Definition of Done como checklist e o Delivery Gate.
 
-O painel corta o `spec.md` pelos títulos `## Ato I`, `## Ato II` e
-`## Ato III`. Uma spec sem esses títulos abre numa aba **Documento**, com o
+O painel corta o `spec.md` pelos títulos `## Ato I`, `## Ato II`, `## Ato III`
+e `## Ato IV`. Uma spec sem esses títulos abre numa aba **Documento**, com o
 texto inteiro. Cada ato tem **Comentar o documento**, o ícone de comentar em
 cada seção e o comentário de um trecho selecionado. A aba fica no endereço
-(`?tab=act-1`, `act-2`, `act-3`, `tasks`, `history` ou `edit`).
+(`?tab=act-1`, `act-2`, `act-3`, `act-4`, `tasks`, `history` ou `edit`).
 
 A aba **Banco de dados** mostra o diagrama pequeno das tabelas que a spec
 toca e a lista do que ela cria ou muda, lida do bloco `#### Banco de dados`

@@ -83,13 +83,17 @@ A identidade visual da marca (logo SVG, paleta, tipografia e manual) pertence à
 ## Fluxo
 
 1. Abra o tempo da etapa: `specsfy time start --scope mvp --project <raiz>`
-   (tool `time_start`).
+   (tool `time_start`). Ao iniciar a entrevista, marque
+   `specsfy mvp set interview_status in_progress --project <raiz>` (tool
+   `mvp_set`). Os valores aceitos de `interview_status` são `not_started`,
+   `in_progress`, `finalization` e `completed`.
 2. Se a pessoa pedir progresso ("mostrar progresso", "o que falta?"), delegue
    para `specsfy-mvp-progress` e não faça nova pergunta nesse turno.
 3. Execute o modo escolhido orquestrando as skills `specsfy-mvp-*` até
    `.specsfy/mvp.json` cobrir os campos essenciais da versão 1.0.
 4. Mostre à pessoa a seção `Padrões adotados` e pergunte se ela quer trocar
-   algum. Cada troca atualiza `.specsfy/mvp.json`.
+   algum. Cada troca atualiza `.specsfy/mvp.json`. Ao entrar nessa revisão
+   final, marque `specsfy mvp set interview_status finalization --project <raiz>`.
 5. Monte os mapas e numere as funcionalidades conforme
    [references/mapas.md](references/mapas.md). Cada funcionalidade leva um
    título curto em negrito depois do número
@@ -98,9 +102,12 @@ A identidade visual da marca (logo SVG, paleta, tipografia e manual) pertence à
    sistemas gratuitos de React + Tailwind (**shadcn/ui**, **ReUI**, **Kokonut
    UI** e similares com licença permissiva e origem registrada) adaptados ao
    tema do projeto.
-6. Consolide o documento com `specsfy-mvp-document` para gerar e validar
-   `MVP.md` na raiz a partir de `.specsfy/mvp.json` (com todas as 37 seções
-   `<!-- specsfy:mvp:<id> -->` no idioma do projeto).
+6. Depois de confirmar os mapas e fechar a conversa do MVP, marque
+   `specsfy mvp set interview_status completed --project <raiz>` (valor exato
+   `completed`, não `complete`) e consolide o documento com
+   `specsfy-mvp-document` para gerar e validar `MVP.md` na raiz a partir de
+   `.specsfy/mvp.json` (com todas as 37 seções `<!-- specsfy:mvp:<id> -->` no
+   idioma do projeto).
 7. Importe: `specsfy milestones import-mvp --project <raiz>` (tool
    `milestones_import_mvp`). Confira os vínculos `mvp_links`: cada
    funcionalidade de desenvolvimento precisa de um item de backlog e de uma

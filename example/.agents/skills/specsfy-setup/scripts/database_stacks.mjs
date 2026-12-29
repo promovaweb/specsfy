@@ -15,6 +15,94 @@ export const OTHER_TEST_COMMAND = /\b(?:(?:bin\/)?rails\s+test|rake\s+test|rspec
 /** Comandos de migration das stacks atendidas por este módulo. */
 export const OTHER_MIGRATION_COMMAND = /\b(?:(?:bin\/)?(?:rails|rake)\s+db:migrate\b(?!:status)|manage\.py\s+migrate\b|alembic\b[^;&|]*\supgrade\b|prisma\s+migrate\s+(?:deploy|dev)\b|drizzle-kit\s+migrate\b|sqlx\s+migrate\s+run\b|dotnet\s+ef\s+database\s+update\b|flyway\b[^;&|]*\bmigrate\b|(?:wrangler|cf)\b[^;&|]*\bd1\s+migrations\s+apply\b|goose\b[^;&|]*\sup\b|dbmate\s+(?:up|migrate)\b)/iu;
 
+/**
+ * Subcomandos de D1 que só leem ou só criam arquivo local. Todo o resto
+ * (migrations apply, query, raw, execute, delete, edit, create, undelete,
+ * time-travel, insights settings e o que a ajuda trouxer depois) escreve.
+ */
+const D1_READ_ONLY = [["list"], ["get"], ["info"], ["export"], ["migrations", "list"], ["migrations", "create"], ["insights", "databases"], ["insights", "queries"], ["insights", "recommendations"]];
+/** Subcomandos que agem na conta, sem banco local: recusados mesmo com --local. */
+const D1_ACCOUNT_ONLY = new Set(["create", "delete", "edit", "undelete", "time-travel", "insights"]);
+/** Opções cujo valor é texto livre: um `--local` logo depois é o valor, não a opção. */
+const D1_VALUE_OPTIONS = new Set(["--sql", "--command", "--file", "--params", "--batch", "--body", "--message", "--bookmark", "--timestamp"]);
+
+/** Valor entre aspas de uma opção de texto livre: `--local` ou `;` dentro do SQL não contam como opção nem como fim do comando. */
+const D1_QUOTED_VALUE = /(--(?:sql|command|file|params|batch|body|message|bookmark|timestamp)(?:\s+|=))(?:\\"(?:(?!\\")[\s\S])*\\"|"(?:\\.|[^"\\])*"|'[^']*')/giu;
+
+/** Separa uma linha de shell em trechos (`&&`, `||`, `;`, `|`, quebra de linha) e palavras, sem aspas. */
+function shellSegments(command) {
+  return String(command).replace(D1_QUOTED_VALUE, "$1valor").split(/&&|\|\||[;|\n]/u).map((part) => part.replace(/["'`]/gu, " ").split(/\s+/u).filter(Boolean)).filter((words) => words.length);
+}
+
+/**
+ * Motivos de recusa de um comando de D1 (`cf` ou `wrangler`) que escreve sem
+ * `--local` explícito. No `cf`, `--local` é `false` por padrão e o comando vai
+ * para o banco publicado; no Wrangler o padrão muda por comando e por versão,
+ * então o gate exige a mesma opção explícita. Vale para toda forma de chamada:
+ * `npx`, `pnpm dlx`, `bunx`, caminho do binário, variável, `sh -c` e comandos
+ * encadeados. `--local=false`, `--no-local`, `--local false`, `--remote` e
+ * `--preview` contam como banco publicado. Na dúvida, recusa.
+ */
+export function d1CommandProblems(command) {
+  const problems = [];
+  for (const words of shellSegments(command)) {
+    const at = words.indexOf("d1");
+    if (at < 0) continue;
+    const sub = words.slice(at + 1).filter((word) => !word.startsWith("-"));
+    if (!sub.length) continue;
+    const readOnly = D1_READ_ONLY.some((path) => path.every((part, index) => sub[index] === part));
+    let local = false;
+    let published = false;
+    words.forEach((word, index) => {
+      const flag = word.toLowerCase();
+      if (flag === "--local") {
+        if (D1_VALUE_OPTIONS.has(words[index - 1]?.toLowerCase())) return;
+        if (/^(?:false|0|no)$/iu.test(words[index + 1] ?? "")) published = true;
+        else local = true;
+      } else if (/^--local=/u.test(flag)) {
+        if (/^--local=(?:true|1|yes)$/u.test(flag)) local = true;
+        else published = true;
+      } else if (flag === "--no-local" || flag === "--remote" || /^--remote=/u.test(flag) || flag === "--preview" || /^--preview=(?!false)/u.test(flag)) {
+        published = true;
+      }
+    });
+    if (readOnly) continue;
+    if (D1_ACCOUNT_ONLY.has(sub[0])) {
+      problems.push(`comando de D1 "${sub.slice(0, 2).join(" ")}" age no banco publicado da conta e não tem versão local; o gate só aceita o banco local`);
+    } else if (published) {
+      problems.push(`migration ou comando de D1 "${sub.slice(0, 2).join(" ")}" com --remote, --preview ou --local desligado altera o banco publicado; o gate só aceita o banco local`);
+    } else if (!local) {
+      problems.push(`comando de D1 "${sub.slice(0, 2).join(" ")}" sem --local explícito: no cf, --local é false por padrão e o comando vai para o banco publicado; repita com --local`);
+    }
+  }
+  return [...new Set(problems)];
+}
+
+/**
+ * Corpo dos scripts do `package.json` chamados pelo comando (`npm run x`,
+ * `pnpm x`, `bun run x`, `yarn x`, `node --run x`), seguindo scripts que
+ * chamam outros scripts até cinco níveis.
+ */
+export async function packageScriptBodies(project, command) {
+  const parsed = await readFile(join(project, "package.json"), "utf8").then(JSON.parse).catch(() => null);
+  const scripts = parsed?.scripts && typeof parsed.scripts === "object" ? parsed.scripts : {};
+  const skip = new Set(["exec", "dlx", "x", "install", "add", "i", "ci", "create", "init", "remove", "update", "run"]);
+  const bodies = [];
+  const seen = new Set();
+  const visit = (text, depth) => {
+    if (depth > 5) return;
+    for (const match of String(text).matchAll(/\b(?:(?:npm|pnpm|yarn|bun)(?:\s+run(?:-script)?)?|node\s+--run)\s+([\w:.-]+)/giu)) {
+      const name = match[1];
+      if (skip.has(name) || seen.has(name) || typeof scripts[name] !== "string") continue;
+      seen.add(name);
+      bodies.push(scripts[name]);
+      visit(scripts[name], depth + 1);
+    }
+  };
+  visit(command, 0);
+  return bodies;
+}
+
 const IGNORED_DIRECTORIES = new Set([".git", "node_modules", "vendor", "dist", "build", "target", ".venv", "venv", "bin", "obj", ".next", ".wrangler", "coverage"]);
 const ENV_TEST_FILES = [".env.test.local", ".env.test", ".env.testing"];
 const NODE_DATABASE_PACKAGES = ["prisma", "@prisma/client", "drizzle-orm", "drizzle-kit", "knex", "typeorm", "sequelize", "pg", "postgres", "mysql2", "better-sqlite3", "@libsql/client", "mongoose", "kysely"];
@@ -107,7 +195,7 @@ export async function inspectOtherStack({ project, command, errors, ignored }) {
 
   if (migrating) {
     if (/\b(?:wrangler|cf)\b[^;&|]*\bd1\b/iu.test(command)) {
-      if (/--remote\b/iu.test(command)) ignored.push("migration de D1 com --remote altera o banco publicado; o gate só aceita o banco local");
+      // A recusa de D1 sem --local explícito vale para qualquer stack e fica em d1CommandProblems.
       return true;
     }
     if (/\b(?:rails|rake)\s+db:migrate\b/iu.test(command) && !/\bRAILS_ENV=test\b/u.test(command)) {

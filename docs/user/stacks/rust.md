@@ -42,6 +42,10 @@ página recebe os dados falsos como props:
 specsfy mockup init --project .
 ```
 
+Quando criar ou alterar componente em `web/src/components/`, gere e aprove a
+story (`specsfy storybook scaffold` e `specsfy storybook approve`) antes de
+`specsfy mockup approve`.
+
 ## Banco de teste
 
 Use `#[sqlx::test]` nos testes que tocam o banco: o atributo cria um banco

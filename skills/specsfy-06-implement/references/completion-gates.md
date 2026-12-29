@@ -23,8 +23,15 @@
   Liquibase, os do Laravel for Go (`go run . migrate`, `laravel migrate` e
   `migrate:status`) e os do Laravel for Rust (`cargo run -- migrate` e
   `migrate:status`), Rails (`rails db:migrate` e `db:migrate:status`) e Alembic
-  (`alembic upgrade` e `alembic current`); outro runner (`apply` e `status`) ou
-  outra pasta de migrations (`paths`) vai em `.specsfy/migrations.json`. Quando
+  (`alembic upgrade` e `alembic current`), D1 com `--local` escrito
+  (`cf d1 migrations apply <id> --local` e `list`, `wrangler d1 migrations
+  apply <banco> --local` e `list`; sem `--local`, ou com `--remote`, não conta)
+  e os scripts de migration do `package.json` chamados pelo gerenciador de
+  pacotes (`npm run db:migrate`, `pnpm migrate`, `node --run db:status`):
+  `migrate`, `db:migrate` ou `migrate:up|apply|run|latest|deploy` aplicam, e
+  `db:status`, `migrate:status` ou `migrations:list` conferem; script que
+  apaga, recria ou zera o banco nunca conta. Outro runner (`apply` e `status`)
+  ou outra pasta de migrations (`paths`) vai em `.specsfy/migrations.json`. Quando
   o `.env.testing` usa SQLite em memória (`DB_CONNECTION=sqlite` e
   `DB_DATABASE=:memory:`), `migrate` e `migrate:status` rodam em processos
   separados sobre bancos descartados; só nesse caso o validador aceita um

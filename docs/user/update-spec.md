@@ -40,7 +40,8 @@ ou etapa reabrir.
 | correção interna sem efeito observável | mantém a spec |
 | esclarecimento sem novo significado | ajusta o texto e preserva os gates |
 | mudança de comportamento ou aceite | atualiza a spec e reabre o Ato I |
-| mudança de solução, tarefas ou testes | atualiza a spec e reabre o Ato II |
+| mudança de tela ou interação no mockup | atualiza a spec e reabre desde o Ato II (Mockup) |
+| mudança de solução, tarefas ou testes | atualiza a spec e reabre o Ato III (Planejar) |
 | capacidade independente | encaminha para backlog ou nova spec |
 | definição material ausente | pergunta e retoma depois da resposta |
 

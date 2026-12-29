@@ -16,6 +16,8 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Adicionado
 
+- Ação `Manter` na tabela de dados da spec, para colunas que não mudam.
+- Exemplos de spec por stack em `specsfy-03-specify/references/stack-examples.md`.
 - **Specsfy em qualquer stack:** o método, o guia e os validadores deixam de
   supor Laravel. A stack é detectada pelos manifests ou declarada em
   `.specsfy/project.json`, com `stack.paths` e `stack.commands` para pastas e
@@ -113,6 +115,11 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Alterado
 
+- **Contrato CRUD adequado ao produto:** a listagem pode ser tabela, cartões, lista ou quadro, declarada na
+  spec e cobrada na tarefa do Ato III. DataGrid com coluna ID segue como padrão administrativo.
+- **Ato I sem tarefa de código:** a validação da definição e do mockup não exige mais tarefa `[CODE]`.
+- **Mudança tardia nos quatro atos:** mudança de tela reabre o Mockup Gate, e o impacto lista todo ID alterado.
+- `Spec.md` e `Tasks.md` sem exemplos presos ao Laravel.
 - `specsfy-mvp-technology` apresenta opções de stack conforme o produto, com a
   recomendada justificada, no lugar de uma stack padrão fixa.
 - O modo `workers` de `specsfy-specialist-cloudflare` virou o especialista
@@ -152,6 +159,9 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Corrigido
 
+- **D1 sem `--local`:** a proteção do banco recusa comando do `cf` e do Wrangler que grava sem `--local` explícito.
+- **Documentação do banco:** `docs/database.md` e o contexto leem o SQL real, com renomeação, remoção e relações.
+- **Monitor de contexto:** o reconhecimento sem mudança passa a valer nas próximas conferências.
 - O `vault.mjs` do especialista de entrega remove do ambiente as fontes
   herdadas do Vault; o Ansible não avisa mais que a senha é um diretório (#65,
   correção proposta no PR #66).

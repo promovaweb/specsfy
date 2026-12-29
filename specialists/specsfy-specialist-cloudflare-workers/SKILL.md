@@ -113,7 +113,9 @@ Combine com `specsfy-specialist-typescript` para gerar e validar `Env` tipado, c
 - Aplicar migrations D1 de forma versionada: em `cf`,
   `cf d1 migrations apply <database-id> --local` exige o **ID do banco D1**
   (UUID), não o nome nem o binding; em `wrangler`,
-  `wrangler d1 migrations apply <nome-ou-binding> --local`. Manter
+  `wrangler d1 migrations apply <nome-ou-binding> --local`. No `cf`,
+  `--local` vem desligado e o comando sem ele vai para o banco publicado:
+  escreva sempre `--local`. Manter
   compatibilidade retroativa durante rollouts de código.
 - Mover trabalho pesado de CPU, chamadas em lote ou fluxos multi-etapa para
   Queues, Workflows ou Durable Objects em vez de estourar o limite de CPU da

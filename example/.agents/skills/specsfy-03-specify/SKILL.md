@@ -44,8 +44,7 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 1. Resolve the project root from the user's path or current directory; never promote to a parent Git root.
 2. Check active milestone and phase via `specsfy project show --project <root>` (MCP `project_show`). Confirm whether this spec belongs to the active milestone (must be in `definition` phase), the next milestone (if the active milestone already passed `definition`), or a standalone hotfix.
-3. Open stage time tracking when the binary is installed: resolve ownership via `specsfy agents roles resolve <spec>` (`agents_resolve`), then `specsfy time start <spec> --stage specify` (`time_start`), closing with `specsfy time stop <spec> --stage specify` (`time_stop`) when reporting.
-4. When creating a new spec, run before writing:
+3. When creating a new spec, run before writing:
 
    ```bash
    specsfy specs new \
@@ -53,6 +52,7 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
    ```
 
    Via MCP, use `spec_create`. Without the binary, fall back to `node <skill-dir>/scripts/iniciar_spec.mjs --title "<title>" [--slug <slug>] [--root <root>]`. When updating an existing Draft spec, reuse its path without re-running `specs new`.
+4. After the spec exists, open stage time tracking when the binary is installed: resolve ownership via `specsfy agents roles resolve <spec>` (`agents_resolve`), then `specsfy time start <spec> --stage specify` (`time_start`), closing with `specsfy time stop <spec> --stage specify` (`time_stop`) when reporting.
 5. Read in parallel: origin inbox capture, backlog item/brief, linked project task (`specsfy todo show <id>` if promoted from `.specsfy/tasks/`), `.specsfy/mvp.json`, `.specsfy/brand.json`, `.specsfy/theme.json`, `.specsfy/DATABASE.md`, `.specsfy/STACK.md`, `.specsfy/PACKAGES.md`, and relevant repository files.
 6. If problem, actor, or outcome is still unclear, transition automatically to `specsfy-02-backlog` and resume with the resulting brief. If the user chose `Advance` there, keep `Status: Draft` and `Definition Gate: Pending` and do not reopen the same loop on resume.
 7. Read the declared stack with `specsfy project show --json` (`stack.backend`, `stack.frontend`, `stack.paths`, `stack.commands`) and check `.specsfy/PACKAGES.md` and the matching `docs/packages/` notes. In Laravel projects, if the request brings a GitHub package URL or depends on a Composer library, load `specsfy-specialist-laravel` (`packages` mode); on other stacks, load the specialist that `specsfy skills detect` recommends. Record the need without duplicating dependencies.

@@ -24,7 +24,7 @@ function minimumBddErrors(body, declarations, ids) {
   const errors = [];
   for (const kind of ["US", "FR", "NFR"]) for (const id of ids[kind]) {
     const count = covered.get(id)?.size ?? 0;
-    if (count < 3) errors.push(`${id} possui ${count} cenários BDD; mínimo exigido: 3.`);
+    if (count < 3) errors.push(`${id} possui ${count} cenários BDD; mínimo exigido: 3. Como atender: liste ${id} em \`Cobre:\` de pelo menos 3 cenários AC distintos (caminho feliz, regra/variação e falha/limite) ou agrupe FRs pequenos e coesos sob um único requisito.`);
   }
   return errors;
 }
@@ -219,7 +219,15 @@ function detectCrudManagementConflict(body, tasks) {
   return null;
 }
 
-function crudErrors(content, body, status, tasks) {
+const LISTING_FAMILIES = [
+  { key: "datagrid", pattern: /\bDataGrid\b/i, requireId: true, label: "DataGrid com coluna ID", terms: "`DataGrid` e `coluna ID`", example: "DataGrid com coluna ID visível" },
+  { key: "tabela", pattern: /(?<![\p{L}\p{N}_])(?:tabelas?|tables?)(?![\p{L}\p{N}_])/iu, requireId: false, label: "tabela", terms: "`tabela`/`Table`", example: "Tabela de registros" },
+  { key: "cartoes", pattern: /(?<![\p{L}\p{N}_])(?:cart(?:ão|ões|ao|oes)|cards?)(?![\p{L}\p{N}_])/iu, requireId: false, label: "cartões", terms: "`cartões`/`cards`", example: "Cartões de registros" },
+  { key: "lista", pattern: /(?<![\p{L}\p{N}_])(?:listas?|listagem|listagens)(?![\p{L}\p{N}_])/iu, requireId: false, label: "lista", terms: "`lista`/`list`", example: "Lista de registros" },
+  { key: "quadro", pattern: /(?<![\p{L}\p{N}_])(?:quadros?|boards?|kanban)(?![\p{L}\p{N}_])/iu, requireId: false, label: "quadro", terms: "`quadro`/`board`", example: "Quadro de registros" },
+];
+
+function crudErrors(content, body, status, tasks, allowDraft = false) {
   const prefix = "Interface para pessoas: Contrato CRUD";
   const notApplicable = parseCrudNotApplicable(content);
   if (notApplicable) {
@@ -234,15 +242,29 @@ function crudErrors(content, body, status, tasks) {
   }
 
   const alternatives = crudListingAlternatives(body);
-  const listingControl = alternatives.length
-    ? new RegExp(`(?<![\\p{L}\\p{N}_])(?:${["DataGrid", ...alternatives].map(escape).join("|")})(?![\\p{L}\\p{N}_])`, "iu")
-    : crudOperations.get("listar").control;
-  const listingTerms = alternatives.length
-    ? `${["DataGrid", ...alternatives].map((name) => `\`${name}\``).join(" ou ")} e \`coluna ID\``
-    : crudOperations.get("listar").terms;
-  const listingLabel = alternatives.length
-    ? `${["DataGrid", ...alternatives].join(" ou ")} com coluna ID`
-    : crudOperations.get("listar").label;
+  const listingFamilies = [
+    ...LISTING_FAMILIES,
+    ...alternatives.map((name) => ({
+      key: name.toLowerCase(),
+      pattern: new RegExp(`(?<![\\p{L}\\p{N}_])${escape(name)}(?![\\p{L}\\p{N}_])`, "iu"),
+      requireId: false,
+      label: name,
+      terms: `\`${name}\``,
+      example: `${name} de registros`,
+    })),
+  ];
+  const listingControl = new RegExp(
+    `(?<![\\p{L}\\p{N}_])(?:${["DataGrid", ...alternatives].map(escape).join("|")})(?![\\p{L}\\p{N}_])`,
+    "iu",
+  );
+  const allListingTerms = [
+    "`DataGrid` (com `coluna ID`)",
+    "`tabela`",
+    "`cartões`",
+    "`lista`",
+    "`quadro`",
+    ...alternatives.map((name) => `\`${name}\``),
+  ].join(", ");
 
   const declaration = /^[ \t]*(?:[-*][ \t]+)?(?:\*\*Operações\*\*:|\*\*Operações:\*\*|Operações:)[ \t]*(.*)$/gim;
   const declarations = [...content.matchAll(declaration)];
@@ -260,7 +282,10 @@ function crudErrors(content, body, status, tasks) {
 
   const controls = content.replace(declaration, "");
   const errors = [];
-  if (!affirmativeControl(controls, /\bPageHeader\b/i)) {
+  const isPublicEntryScreen = /\b(?:tela\s+p[úu]blica|p[áa]gina\s+p[úu]blica|tela\s+de\s+entrada|criar\s+conta|login|sign[- ]?in|sign[- ]?up|autentica[çc][ãa]o|recupera[çc][ãa]o\s+de\s+senha)\b/iu.test(
+    `${controls}\n${headingBlock(body, "####", "Telas e responsabilidades")}\n${headingBlock(body, "####", "Interface para pessoas")}`,
+  );
+  if (!isPublicEntryScreen && !affirmativeControl(controls, /\bPageHeader\b/i)) {
     errors.push(`${prefix} precisa declarar PageHeader. Exemplo: "As telas compartilham o PageHeader reutilizável."`);
   }
 
@@ -278,28 +303,53 @@ function crudErrors(content, body, status, tasks) {
     entries.get(operation).push(entry[3]);
   }
 
-  const resolveTasks = tasks.length > 0 || !["Draft", "Defined"].includes(status) ||
-    field(body, "Plan Gate") === "Passed";
+  const isActOneDraft = allowDraft && status === "Draft" && field(body, "Plan Gate") !== "Passed";
+  const hasCodeTasks = tasks.some((task) => task.tags.has("CODE"));
+  const beforeServerPlan = (status === "Draft" || status === "Defined") && field(body, "Plan Gate") !== "Passed" && !hasCodeTasks;
+  const resolveTasks = !isActOneDraft && (hasCodeTasks || !["Draft", "Defined"].includes(status) ||
+    field(body, "Plan Gate") === "Passed");
+
   for (const operation of operations) {
     const base = crudOperations.get(operation);
-    const control = operation === "listar" ? listingControl : base.control;
-    const action = base.action;
-    const label = operation === "listar" ? listingLabel : base.label;
-    const terms = operation === "listar" ? listingTerms : base.terms;
-    const example = operation === "listar" && alternatives.length ? `${alternatives[0]} com coluna ID visível` : base.example;
     const rows = entries.get(operation) ?? [];
     if (rows.length !== 1) {
-      errors.push(`${prefix}: ${operation} exige uma entrada com ${label} e a tarefa da seção 14 (termos esperados: ${terms}). Exemplo: "- **${operation}**: ${example} — Tarefa: T005".`);
+      const expectedTerms = operation === "listar" ? allListingTerms : base.terms;
+      const expectedLabel = operation === "listar" ? "a listagem declarada (DataGrid com coluna ID, tabela, cartões, lista ou quadro)" : base.label;
+      errors.push(`${prefix}: ${operation} exige uma entrada com ${expectedLabel} e a tarefa da seção 14 (termos esperados: ${expectedTerms}). Exemplo: "- **${operation}**: ${base.example} — Tarefa: T005".`);
       continue;
     }
     const entry = rows[0].match(/^(.+?)[ \t]+[—-][ \t]+Tarefa:[ \t]+(`?)(T\d{3,})\2\.?[ \t]*$/i);
     const description = entry?.[1] ?? rows[0];
     const id = entry?.[3].toUpperCase();
-    if (!affirmativeControl(description, control, operation === "listar" ? /\bID\b/ : undefined)) {
+
+    let control = base.control;
+    let action = base.action;
+    let label = base.label;
+    let terms = base.terms;
+    let example = base.example;
+
+    if (operation === "listar") {
+      const matchedFamily = listingFamilies.find((family) => affirmativeControl(description, family.pattern));
+      if (!matchedFamily) {
+        errors.push(`${prefix}: listar exige uma listagem declarada (${allListingTerms}; padrão administrativo: DataGrid com coluna ID). Exemplo: "- **listar**: ${base.example} — Tarefa: ${id ?? "T005"}".`);
+      } else {
+        control = matchedFamily.pattern;
+        action = undefined;
+        label = matchedFamily.label;
+        terms = matchedFamily.terms;
+        example = matchedFamily.example;
+        if (matchedFamily.requireId && !affirmativeControl(description, matchedFamily.pattern, /\bID\b/)) {
+          errors.push(`${prefix}: listar com DataGrid exige coluna ID (termos esperados: ${matchedFamily.terms}). Exemplo: "- **listar**: ${matchedFamily.example} — Tarefa: ${id ?? "T005"}".`);
+        }
+      }
+    } else if (!affirmativeControl(description, control, undefined)) {
       errors.push(`${prefix}: ${operation} exige ${label} (termos esperados: ${terms}). Exemplo: "- **${operation}**: ${example} — Tarefa: ${id ?? "T005"}".`);
     }
+
     if (!id) {
-      errors.push(`${prefix}: ${operation} exige a referência Tarefa: TNNN. Exemplo: "- **${operation}**: ${example} — Tarefa: T005".`);
+      if (!isActOneDraft && !beforeServerPlan) {
+        errors.push(`${prefix}: ${operation} exige a referência Tarefa: TNNN. Exemplo: "- **${operation}**: ${example} — Tarefa: T005".`);
+      }
     } else if (resolveTasks) {
       const matching = tasks.filter(task => task.id === id);
       const task = matching[0];
@@ -325,7 +375,7 @@ function hasMenuMapping(content) {
 }
 
 /** Exige o contrato de interface e, quando aplicável, o contrato CRUD. */
-function interfaceErrors(body, status, tasks) {
+function interfaceErrors(body, status, tasks, allowDraft = false) {
   const value = field(body, "Interface para pessoas");
   if (!value) return status === "Draft" ? [] : ["O cabeçalho deve informar se há Interface para pessoas."];
   if (status === "Draft" && /^(?:A definir|Pendente)\b/i.test(value)) return [];
@@ -347,6 +397,7 @@ function interfaceErrors(body, status, tasks) {
     "Revisão visual durante o desenvolvimento",
   ];
   if (/\b(?:CRUD|DataGrid|DetailLists|PageHeader)\b/i.test(body)) required.push("Contrato CRUD");
+  const requiredHeadingPattern = new RegExp(`^####\\s+(?:${required.map(escape).join("|")})\\s*$|^###\\s+`, "im");
   const errors = [];
   for (const title of required) {
     const match = body.match(new RegExp(`^####\\s+${escape(title)}\\s*$`, "im"));
@@ -354,7 +405,10 @@ function interfaceErrors(body, status, tasks) {
       errors.push(`Interface para pessoas: heading obrigatório ausente: ${title}.`);
       continue;
     }
-    const next = body.slice(match.index + match[0].length).search(/^####\s+|^###\s+/m);
+    const tail = body.slice(match.index + match[0].length);
+    const next = title === "Telas e responsabilidades"
+      ? tail.search(requiredHeadingPattern)
+      : tail.search(/^####\s+|^###\s+/m);
     const content = body.slice(match.index + match[0].length, next < 0 ? undefined : match.index + match[0].length + next);
     if (/\[(?:Tela|Como|Menu|Campos|Hierarquia|Loading|Sim ou Não)/i.test(content) || !content.trim()) {
       errors.push(`Interface para pessoas: ${title} precisa descrever o comportamento real.`);
@@ -368,13 +422,25 @@ function interfaceErrors(body, status, tasks) {
         errors.push(`Interface para pessoas: Revisão visual durante o desenvolvimento precisa conferir bordas, espaçamentos, margens, padding e tipografia. Faltam: ${missingVisual.join(", ")}. Exemplo: "A revisão visual confere bordas, espaçamentos, margens, padding e tipografia nos estados e viewports relevantes."`);
       }
     }
-    if (title === "Contrato CRUD") errors.push(...crudErrors(content, body, status, tasks));
+    if (title === "Contrato CRUD") errors.push(...crudErrors(content, body, status, tasks, allowDraft));
   }
   return errors;
 }
 
-const DB_TYPES = new Set(["id", "bigincrements", "increments", "foreignid", "biginteger", "unsignedbiginteger", "bigint", "int", "integer", "unsignedinteger", "varchar", "string", "char", "text", "longtext", "bool", "boolean", "datetime", "timestamp", "timestamptz", "date", "time", "json", "jsonb", "uuid", "foreignuuid", "ulid", "decimal", "numeric", "float", "double", "enum"]);
-const DB_ACTIONS = ["Criar", "Adicionar", "Alterar", "Remover", "Renomear"];
+const DB_TYPES = new Set([
+  // Logical / Laravel / ORM
+  "id", "bigincrements", "increments", "foreignid", "biginteger", "unsignedbiginteger", "bigint", "int", "integer", "unsignedinteger",
+  "varchar", "string", "char", "character", "character varying", "text", "tinytext", "mediumtext", "longtext",
+  "bool", "boolean", "datetime", "timestamp", "timestamptz", "timestamp with time zone", "timestamp without time zone",
+  "date", "time", "timetz", "time with time zone", "time without time zone", "interval", "year",
+  "json", "jsonb", "uuid", "foreignuuid", "ulid", "decimal", "numeric", "float", "float4", "float8", "double", "double precision", "real", "money",
+  "enum", "set", "bit",
+  // SQLite, PostgreSQL and MySQL native types
+  "smallint", "tinyint", "mediumint", "int2", "int4", "int8", "serial", "bigserial", "smallserial",
+  "blob", "tinyblob", "mediumblob", "longblob", "bytea", "binary", "varbinary",
+  "inet", "cidr", "macaddr", "citext", "tsvector", "xml", "point",
+]);
+const DB_ACTIONS = ["Criar", "Adicionar", "Alterar", "Remover", "Renomear", "Manter"];
 const DB_EMPTY = /^(—|–|-|)$/u;
 /** Chaves aceitas pelo binário: forma curta e forma longa equivalente. */
 const DB_KEYS = new Set(["pk", "primary", "uq", "unique", "ix", "index"]);
@@ -468,8 +534,8 @@ function databaseBlockErrors(body, { cache = null, root = null, spec = null, all
     if (rename && ![rename.from, rename.to].every((name) => DB_NAME.test(name))) errors.push(`${where}: antigo → novo deve trazer dois nomes de campo.`);
     const column = rename?.to ?? columnCell;
     const typed = !["Remover", "Renomear"].includes(action) || !DB_EMPTY.test(type ?? "");
-    const typeName = /^([A-Za-z_]\w*)\s*(?:\([^)]*\))?$/u.exec(type ?? "")?.[1]?.toLowerCase();
-    if (typed && !DB_TYPES.has(typeName)) errors.push(`${where}: Tipo "${type ?? ""}" fora do vocabulário (id, string(20), decimal(8,2), enum(a,b), foreignId, timestamp, text, json, date...).`);
+    const typeName = /^([A-Za-z_][\w ]*?)\s*(?:\([^)]*\))?(?:\s+unsigned)?$/u.exec((type ?? "").trim())?.[1]?.replace(/\s+/gu, " ").toLowerCase();
+    if (typed && !DB_TYPES.has(typeName)) errors.push(`${where}: Tipo "${type ?? ""}" fora do vocabulário (SQLite, PostgreSQL, MySQL ou lógico: integer, text, real, blob, serial, bytea, tinyint, varchar, decimal(8,2), timestamp, jsonb, uuid, enum...).`);
     if (!(["sim", "nao"].includes(plain(nullable)) || (!typed && DB_EMPTY.test(nullable ?? "")))) errors.push(`${where}: Nulo deve ser sim ou não.`);
     const keys = DB_EMPTY.test(key ?? "") ? [] : (key ?? "").toLowerCase().split(/\s*,\s*/u);
     for (const keyValue of keys) {
@@ -485,10 +551,10 @@ function databaseBlockErrors(body, { cache = null, root = null, spec = null, all
       continue;
     }
     const cachedColumn = cached?.columns?.find((item) => item.name === column);
-    if (action === "Criar" && preexisting(cached)) errors.push(`${where}: Ação Criar, mas a tabela ${table} já está aplicada no cache; use Adicionar ou Alterar.`);
-    if (action === "Adicionar" && preexisting(cachedColumn)) errors.push(`${where}: Ação Adicionar, mas o campo já está aplicado no cache; use Alterar.`);
-    if (["Adicionar", "Alterar", "Remover"].includes(action) && !cached) errors.push(`${where}: Ação ${action}, mas a tabela ${table} não existe no cache; use Criar ou rode \`specsfy database sync\`.`);
-    if (["Alterar", "Remover"].includes(action) && cached && !cachedColumn) errors.push(`${where}: Ação ${action}, mas o campo não existe no cache; use Adicionar.`);
+    if (action === "Criar" && preexisting(cached)) errors.push(`${where}: Ação Criar, mas a tabela ${table} já está aplicada no cache; use Adicionar, Alterar ou Manter.`);
+    if (action === "Adicionar" && preexisting(cachedColumn)) errors.push(`${where}: Ação Adicionar, mas o campo já está aplicado no cache; use Alterar ou Manter.`);
+    if (["Adicionar", "Alterar", "Remover", "Manter"].includes(action) && !cached) errors.push(`${where}: Ação ${action}, mas a tabela ${table} não existe no cache; use Criar ou rode \`specsfy database sync\`.`);
+    if (["Alterar", "Remover", "Manter"].includes(action) && cached && !cachedColumn) errors.push(`${where}: Ação ${action}, mas o campo não existe no cache; use Adicionar.`);
   }
   for (const row of indexes?.rows ?? []) {
     const [table, name, columns, kind, action] = row;
@@ -546,7 +612,7 @@ if (!input || !existsSync(input)) {
   errors.push(...minimumBddErrors(body, declarations, ids));
   if (status === "Complete" && tasks.some(task => !task.complete)) errors.push("Status Complete não permite tarefas abertas na seção 14.");
   if ((/(?<![\p{L}\p{N}_])(?:TODO|TBD|FIXME)(?![\p{L}\p{N}_])/u.test(body) || /\[NEEDS CLARIFICATION/i.test(body)) && !(status === "Draft" && draft)) errors.push("Marcadores não resolvidos.");
-  errors.push(...interfaceErrors(body, status, tasks));
+  errors.push(...interfaceErrors(body, status, tasks, draft));
   warnings.push(...scheduleWarnings(body));
   const root = projectRoot(path);
   errors.push(...databaseBlockErrors(body, { cache: readDatabaseCache(root), root, spec: slug?.match(/^\d{4}/u)?.[0] ?? null, allowPending: status === "Draft" && draft, warnings }));

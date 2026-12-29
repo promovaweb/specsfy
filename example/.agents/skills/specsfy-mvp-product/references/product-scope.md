@@ -12,7 +12,8 @@ Origin: Adapted from MVPfy `mvpfy-product/references/product-scope.md` and
 | `later` | Can wait until real usage validates the core | `out-of-mvp` with revisit trigger |
 | `out` | Does not serve the priority problem | `out-of-mvp` with exclusion reason |
 
-For each v1.0 feature, capture:
+For each v1.0 feature in `.specsfy/mvp.json` (`features[]`), capture the exact
+schema fields:
 
 - `id`: `MVP-NNN` (three digits, stable after import);
 - `title`: short subject noun phrase (2–4 words, no verb or number);
@@ -20,8 +21,17 @@ For each v1.0 feature, capture:
 - `status`: `planned`, `partial`, or `existing`;
 - `kind`: `software` or `business` (`[business]` / `[negócio]`);
 - `class`: `essential` or `operational`;
-- `authorized_roles`: roles allowed to perform it;
-- `key_rule`: primary business rule or constraint.
+- `roles`: string array of roles allowed to perform it (e.g. `["owner"]`);
+- `sources`: string array of inspected code paths (`[]` on new projects);
+- `provenance`: `confirmed`, `recommended`, `hypothesis`, or `pending`.
+
+Related arrays in `.specsfy/mvp.json` (see `specsfy-mvp-document/references/mvp-json.md`
+for the full contract):
+
+- `screens[]`: `{ name, route, roles, features, states, ui_components }`;
+- `entities[]`: `{ name, fields, relations, states }`;
+- `adopted_defaults[]`: `{ topic, default_value, reason, status }` (`adopted`,
+  `swapped`, or `found_in_code`).
 
 ## Identity in Words (Section 10 Handoff)
 

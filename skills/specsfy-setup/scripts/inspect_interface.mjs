@@ -90,16 +90,22 @@ async function files(project, path, listed = []) {
   return listed;
 }
 
-/** Combina as superfícies existentes sem repetir caminhos. */
-async function filesFrom(project, roots) {
+/** Arquivos de tela: componentes React, Vue, Svelte, Astro e MDX, sem teste nem story. */
+const screenFile = (path) => /\.(?:[cm]?[jt]sx?|vue|svelte|astro|mdx)$/u.test(path) && !/\.(?:test|spec|stories)\.[a-z]+$/u.test(path) && !/(?:^|\/)(?:__tests__|__mocks__)\//u.test(path);
+
+/** Combina as superfícies existentes sem repetir caminhos, com o filtro opcional. */
+async function filesFrom(project, roots, keep = () => true) {
   const listed = [];
   for (const candidateRoot of roots) {
     for (const file of await files(project, join(project, candidateRoot))) {
-      if (!listed.includes(file)) listed.push(file);
+      if (keep(file) && !listed.includes(file)) listed.push(file);
     }
   }
   return listed;
 }
+
+/** Arquivos que declaram as rotas do servidor, por stack. */
+const ROUTE_FILES = ["config/routes.rb", "routes/web.php", "routes/api.php", "routes/web.go", "routes/api.go", "src/routes/web.rs", "app/routes.ts", "urls.py"];
 
 /** Reúne manifests e arquivos de interface para a saída do script. */
 async function inspectInterface(project) {
@@ -113,9 +119,18 @@ async function inspectInterface(project) {
   /** Confere se a superfície existe na raiz informada. */
   const has = (path) => existsSync(join(project, path));
   const stack = await resolveStack(project);
-  // A pasta declarada ou padrão da stack vem primeiro; as demais cobrem projetos mistos.
-  const routeRoots = [stack.paths.pages, "src/app", "src/pages", "src/routes", "app/routes", "app/frontend/pages", "app", "pages", "resources/js/Pages", "resources/js/pages", "routes"].filter(Boolean);
-  const componentRoots = [stack.paths.components, "src/components", "components", "app/frontend/components", "resources/js/Components", "resources/js/components", "app/components"].filter(Boolean);
+  // A pasta de páginas da stack (declarada ou padrão) prevalece quando existe;
+  // sem ela, as pastas de páginas conhecidas cobrem projetos sem stack. `app/`
+  // só conta como páginas quando é a pasta da stack (Next.js), nunca em Rails.
+  const pageRoots = stack.paths.pages && has(stack.paths.pages)
+    ? [stack.paths.pages]
+    : ["src/app", "src/pages", "src/routes", "app/routes", "app/frontend/pages", "app/javascript/pages", "pages", "resources/js/Pages", "resources/js/pages"];
+  const componentRoots = stack.paths.components && has(stack.paths.components)
+    ? [stack.paths.components]
+    : ["src/components", "components", "app/frontend/components", "app/javascript/components", "resources/js/Components", "resources/js/components", "app/components"];
+  const nextApp = stack.paths.pages === "app" || stack.paths.pages === "src/app";
+  // No App Router, só page, layout, route, loading, error e not-found são rotas.
+  const pageFile = (path) => screenFile(path) && (!nextApp || /(?:^|\/)(?:page|layout|route|loading|error|not-found|template|default)\.[cm]?[jt]sx?$/u.test(path));
   const frameworks = selected(["laravel/framework", "next", "@tanstack/react-start", "@react-router/dev", "@nestjs/core", "hono", "astro", "react", "vue", "svelte", "@inertiajs/react", "@inertiajs/vue3"]);
   if (go.laravel) frameworks.push("go.laravel.com");
   if (rust.laravel) frameworks.push("laravel-rust");
@@ -131,8 +146,8 @@ async function inspectInterface(project) {
     components: selected(["@radix-ui/react-dialog", "@base-ui-components/react", "class-variance-authority", "@headlessui/react"]).concat(has("components.json") ? ["shadcn/ui"] : []),
     forms: selected(["react-hook-form", "@tanstack/react-form", "formik", "zod", "yup"]),
     tests: selected(["vitest", "@playwright/test", "cypress", "@testing-library/react", "pestphp/pest", "@cloudflare/vitest-plugin", "@cloudflare/vitest-pool-workers"]),
-    current_routes: await filesFrom(project, routeRoots),
-    current_components: await filesFrom(project, componentRoots),
+    current_routes: ROUTE_FILES.filter(has).concat(await filesFrom(project, pageRoots, pageFile)),
+    current_components: await filesFrom(project, componentRoots, screenFile),
   };
 }
 

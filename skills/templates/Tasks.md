@@ -37,7 +37,7 @@ Exemplo com a migration T004 aplicada no banco de teste:
 - Ausência de gravação após o `403` → T007 / `VERIFY`, com comparação da tabela
   antes e depois do POST. A asserção HTTP pode rodar antes de T004.
 
-- [ ] T001 [TEST] [TDD] [US-001] Derivar do AC-001 um caso Pest falhando em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-001 — Depends: none
+- [ ] T001 [TEST] [TDD] [US-001] Derivar do AC-001 um caso TDD falhando em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-001 — Depends: none
   - [ ] **PREP**: Ler o Gherkin da spec e confirmar regra, IDs e nível.
   - [ ] **EXECUTE**: Escrever o caso TDD com marcador próprio `SPECSFY:`, sem criar ou executar `.feature`.
   - [ ] **VERIFY**: Observar RED válido.
@@ -45,7 +45,7 @@ Exemplo com a migration T004 aplicada no banco de teste:
   - [ ] **EVIDENCE**: Registrar comando e causa do RED.
   - [ ] **IMPROVE**: Revisar cobertura e registrar aprendizado.
 
-- [ ] T002 [TEST] [TDD] [US-001] Derivar do AC-002 um caso Pest falhando em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-002 — Depends: none
+- [ ] T002 [TEST] [TDD] [US-001] Derivar do AC-002 um caso TDD falhando em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-002 — Depends: none
   - [ ] **PREP**: Ler o Gherkin da spec e confirmar regra, IDs e nível.
   - [ ] **EXECUTE**: Escrever o caso TDD com marcador próprio `SPECSFY:`, sem criar ou executar `.feature`.
   - [ ] **VERIFY**: Observar RED válido.
@@ -53,7 +53,7 @@ Exemplo com a migration T004 aplicada no banco de teste:
   - [ ] **EVIDENCE**: Registrar comando e causa do RED.
   - [ ] **IMPROVE**: Revisar cobertura e registrar aprendizado.
 
-- [ ] T003 [TEST] [TDD] [US-001] Derivar do AC-003 um caso Pest falhando em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-003 — Depends: none
+- [ ] T003 [TEST] [TDD] [US-001] Derivar do AC-003 um caso TDD falhando em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-003 — Depends: none
   - [ ] **PREP**: Ler o Gherkin da spec e confirmar regra, IDs e nível.
   - [ ] **EXECUTE**: Escrever o caso TDD com marcador próprio `SPECSFY:`, sem criar ou executar `.feature`.
   - [ ] **VERIFY**: Observar RED válido.
@@ -66,16 +66,16 @@ Exemplo com a migration T004 aplicada no banco de teste:
 **Objetivo**: [valor entregue].
 **Teste independente**: [comando e resultado].
 
-- [ ] T004 [CODE] [MIGRATION] [US-001] Criar estrutura persistente em database/migrations/AAAA_MM_DD_HHMMSS_create_recursos_table.php — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
+- [ ] T004 [CODE] [MIGRATION] [US-001] Criar estrutura persistente em migrations/0001_create_recursos.sql — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
   - [ ] **PREP**: Confirmar RED TDD, banco de teste separado e caminho versionado.
   - [ ] **EXECUTE**: Criar e aplicar a migration no banco de teste.
-  - [ ] **VERIFY**: Executar `php artisan migrate:status --env=testing` e confirmar a migration aplicada.
+  - [ ] **VERIFY**: Executar o comando de status da migration no banco de teste e confirmar a migration aplicada.
   - [ ] **VISUAL**: Registrar `Não aplicável` porque a tarefa altera somente a estrutura persistente.
   - [ ] **EVIDENCE**: Registrar arquivo, comando de aplicação, consulta de estado e resultados.
   - [ ] **IMPROVE**: Revisar compatibilidade e registrar melhoria ou ausência justificada.
-  <!-- specsfy:evidence {"task":"T004","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["database/migrations/AAAA_MM_DD_HHMMSS_create_recursos_table.php"],"commands":[{"run":"php artisan migrate --env=testing","exit":0},{"run":"php artisan migrate:status --env=testing","exit":0}]} -->
+  <!-- specsfy:evidence {"task":"T004","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["migrations/0001_create_recursos.sql"],"commands":[{"run":"comando de migration no banco de teste","exit":0},{"run":"comando de status da migration","exit":0}]} -->
 
-- [ ] T005 [CODE] [US-001] Implementar comportamento em app/Services/RecursoService.php — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T004
+- [ ] T005 [CODE] [US-001] Implementar comportamento em src/recurso/service.ts — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T004
   - [ ] **PREP**: Confirmar RED TDD e dependências.
   - [ ] **EXECUTE**: Implementar a menor mudança.
   - [ ] **VERIFY**: Executar testes focais e regressão. Quando indicado nos
@@ -84,7 +84,7 @@ Exemplo com a migration T004 aplicada no banco de teste:
   - [ ] **EVIDENCE**: Registrar GREEN e arquivos alterados. Atualizar os ACs
     com os resultados das asserções pendentes verificadas nesta tarefa.
   - [ ] **IMPROVE**: Aplicar melhoria ou justificar nenhuma.
-  <!-- specsfy:evidence {"task":"T005","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["app/Services/RecursoService.php"],"commands":[{"run":"comando focal","exit":0}]} -->
+  <!-- specsfy:evidence {"task":"T005","refs":["US-001","FR-001","NFR-001","AC-001","AC-002","AC-003"],"files":["src/recurso/service.ts"],"commands":[{"run":"comando focal","exit":0}]} -->
 
 O comentário é obrigatório para tarefa `[CODE]` concluída quando a spec declara
 `Evidence Contract: 1`; ele permanece dentro da fonte única.
@@ -105,7 +105,7 @@ O comentário é obrigatório para tarefa `[CODE]` concluída quando a spec decl
 
 #### Fase final — Qualidade
 
-- [ ] T007 [TEST] Executar regressão e rastreabilidade em tests/Feature/RecursoTest.php — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T005, T006
+- [ ] T007 [TEST] Executar regressão e rastreabilidade em tests/recurso.test.ts — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T005, T006
   - [ ] **PREP**: Identificar suites, checks e gates.
   - [ ] **EXECUTE**: Executar regressão e rastreabilidade.
   - [ ] **VERIFY**: Confirmar ausência de gaps e, para o AC aplicável, conferir

@@ -43,7 +43,14 @@ pasta). Cada página recebe os dados falsos como props:
 specsfy mockup init --project .
 ```
 
-Rode o `npm install` na pasta que tem o `package.json` do React.
+Rode o `npm install` na pasta que tem o `package.json` do React. Quando criar
+ou alterar componente em `web/src/components/`, gere e aprove a story antes de
+`specsfy mockup approve`:
+
+```bash
+specsfy storybook scaffold web/src/components/<Componente>.tsx --project .
+specsfy storybook approve web/src/components/<Componente>.tsx --spec 0001 --project .
+```
 
 ## Banco de teste
 

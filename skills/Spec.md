@@ -370,14 +370,18 @@ entre `listar, consultar, criar, editar, apagar`. Specs anteriores sem a linha
 seguem o contrato completo. Use um único `PageHeader` reutilizável nas telas
 incluídas, com variações por props ou configuração.
 
-- Ao listar, use um `DataGrid` que ocupe toda a largura e mostre a coluna `ID`.
+- Ao listar, declare o formato de listagem adequado ao produto (`DataGrid`,
+  `tabela`, `cartões`, `lista` ou `quadro`). `DataGrid` em largura total com a
+  coluna `ID` visível continua como padrão para telas administrativas; nos
+  demais casos, declare na spec a listagem escolhida.
 - Ao consultar, descreva o acesso ao detalhe. Se também houver listagem, a
-  linha inteira funciona como link por mouse e teclado.
+  linha ou item inteiro funciona como link por mouse e teclado.
 - Ao criar ou editar, descreva o formulário e como abrir a ação de cada operação.
 - Ao apagar, use uma ação independente que respeite a permissão e confirme a
   consequência antes de executar.
-- Reserve os IDs das tarefas de interface no Definition Gate. No planejamento,
-  resolva esses IDs nas tarefas `[CODE]` da seção 14.
+- No Ato I (`Draft` com `--allow-draft`), `gate spec` não exige tarefa `[CODE]`
+  na seção 14; a tarefa `[CODE]` nasce no Ato III (depois do mockup aprovado) e
+  precisa implementar a listagem e os controles declarados no Contrato CRUD.
 - Componentes recorrentes de cabeçalho, tabela, linha, ações, formulário,
   estados e feedback são registrados em `INTERFACE.md` e reaproveitados antes
   de uma nova implementação.
@@ -652,14 +656,16 @@ memória. Migration conferida pelo gate roda no banco de teste:
 `RAILS_ENV=test` no Rails e `prisma migrate deploy` no lugar de
 `prisma migrate dev`.
 
-## Três atos e estado
+## Quatro atos e estado
 
 - **Ato I — Definir:** intenção, requisitos e Gherkin; termina em
   `Definition Gate: Passed`.
-- **Ato II — Projetar e provar:** tarefas, testes TDD informados pelo BDD e RED;
-  termina em
-  `Plan Gate: Passed`.
-- **Ato III — Entregar e validar:** GREEN, regressão e evidência; termina em
+- **Ato II — Mockup:** telas reais em React com dados falsos e stories
+  aprovadas (pulado quando não há interface); termina em `Mockup Gate: Passed`
+  ou `Skipped`.
+- **Ato III — Planejar:** plano técnico, tarefas, testes TDD informados pelo
+  BDD e RED; termina em `Plan Gate: Passed`.
+- **Ato IV — Entregar e validar:** GREEN, regressão e evidência; termina em
   `Delivery Gate: Passed`.
 
 Estado canônico:
@@ -668,8 +674,8 @@ Estado canônico:
 Draft → Defined → Planned → Implementing → Reviewing → Complete
 ```
 
-Mudança de comportamento reabre os Atos I–III. Mudança apenas de plano reabre
-os Atos II–III. Gate posterior não permanece aprovado sobre entrada invalidada.
+Mudança de comportamento reabre os Atos I–IV. Mudança apenas de plano reabre
+os Atos III–IV. Gate posterior não permanece aprovado sobre entrada invalidada.
 
 ## Disciplina de execução
 

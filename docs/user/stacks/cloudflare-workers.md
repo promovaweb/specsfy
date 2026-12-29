@@ -16,12 +16,35 @@ bindings, limites e segredos.
 
 ## Criar o projeto
 
+O caminho abaixo foi conferido do zero com o `cf` 1.4.0 e o Vite 8, até o
+`cf build` local passar. Nenhum passo usa a conta da Cloudflare.
+
 ```bash
-npm create cloudflare@latest
+npm create vite@latest meu-app -- --template react-ts
+cd meu-app
+npm install
+npm install -D cf @cloudflare/vite-plugin
+specsfy deploy cloudflare init --project .
+npx cf build
 ```
 
-O assistente oficial (C3) cria o Worker com React e o plugin Vite oficial.
-Para começar pela API, `npm create hono@latest` oferece o modelo de Workers.
+O `init` do Specsfy grava `cloudflare.config.ts` com o `entrypoint`,
+cria `worker/index.ts` (responde `/api/health`; o resto é o React), põe o
+plugin no `vite.config.ts`, acrescenta `.cloudflare/` ao `.gitignore` e
+avisa só os pacotes que faltam. O `cf build` monta tudo em
+`.cloudflare/output/`.
+
+Para começar de uma pasta vazia, `npx cf init meu-app` cria um Worker de
+exemplo com Vite e testes. Num projeto que já existe, `cf init .` pode
+deixar o `cloudflare.config.ts` só com `assets`; nesse caso o
+`specsfy deploy cloudflare init` acrescenta o `entrypoint` sem apagar o
+resto. Para começar pela API, `npm create hono@latest` oferece o modelo de
+Workers.
+
+Next.js no Workers segue o vinext ou o OpenNext, nunca o Worker de SPA: o
+`init` reconhece o Next.js, não cria arquivos e mostra o comando do vinext.
+App que usa SQLite em arquivo, `node:sqlite` ou `better-sqlite3` recebe
+um aviso: no Workers o banco é o D1.
 
 ## Declarar a stack
 
@@ -47,13 +70,30 @@ specsfy mockup init --project .
 npm install
 ```
 
+Quando criar ou alterar componente em `src/components/`, gere e aprove a story
+(`specsfy storybook scaffold` e `specsfy storybook approve`) antes de
+`specsfy mockup approve`.
+
 ## Banco de teste
 
-Os testes rodam na integração oficial do Vitest com o Workers
-(`@cloudflare/vitest-plugin`; projetos antigos usam
-`@cloudflare/vitest-pool-workers`), com D1, KV e R2 locais e isolados. O gate
-aceita esse arranjo e recusa qualquer comando de D1 com `--remote` e
-`d1 delete`.
+Os testes rodam na integração oficial do Vitest com o Workers, o pacote
+`@cloudflare/vitest-plugin` com o plugin `cloudflareTest` no
+`vitest.config.ts` (projetos antigos usam `@cloudflare/vitest-pool-workers`),
+com D1, KV e R2 locais e isolados:
+
+```ts
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({ plugins: [cloudflareTest({ config: true })] });
+```
+
+No `cf`, `--local` vem desligado: sem ele, o comando de D1 vai para o banco
+publicado. Por isso o gate recusa todo comando de D1 que escreve sem
+`--local` explícito, em qualquer forma de chamada (`npx`, `bunx`, caminho
+do binário, `sh -c`, script do `package.json`, comandos encadeados), e
+recusa sempre `--remote`, `--no-local`, `d1 create`, `d1 delete` e
+`time-travel`. No Wrangler a regra é a mesma: `--local` escrito.
 
 ```bash
 specsfy gate database --project .
@@ -63,12 +103,17 @@ specsfy gate database --project .
 
 ```bash
 specsfy test --project .
-npx wrangler d1 migrations apply <banco> --local
-npx wrangler d1 migrations list <banco> --local
+npx cf d1 migrations apply <id-do-banco> --local
+npx cf d1 migrations list <id-do-banco> --local
 ```
 
-Os dois comandos de D1 registram a aplicação e a consulta de uma tarefa
-`[MIGRATION]`. `--local` é o padrão do Wrangler e o único aceito pelo gate.
+O `cf` identifica o banco pelo `id` do binding `d1` no
+`cloudflare.config.ts`. No Wrangler, use o nome do banco:
+`npx wrangler d1 migrations apply <banco> --local`. Os dois comandos
+registram a aplicação e a consulta de uma tarefa `[MIGRATION]`, e o
+Evidence Contract só os aceita com `--local`. Migration em SQL puro com um
+runner próprio vale pelos scripts `db:migrate` e `db:status` do
+`package.json` (`npm run db:migrate`).
 
 ## Entregar
 

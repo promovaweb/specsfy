@@ -275,7 +275,7 @@ node .agents/skills/specsfy-06-implement/scripts/check_traceability.mjs specs/<e
 - Em specs com `Evidence Contract: 1`, acrescente `--full-chain` para exigir
   `US/FR/NFR/AC → teste → tarefa → evidência`.
 - Durante a execução, mantenha `Delivery Gate: In Progress` e atualize o
-  `Gate do Ato III — Entrega` da seção 13. Use `Passed` somente sem gap
+  `Gate do Ato IV — Entrega` da seção 13. Use `Passed` somente sem gap
   obrigatório, com todas as tarefas concluídas e a Definition of Done
   comprovada.
 - `Delivery Gate: In Progress` é estado local. Com `ClickUp Task` e

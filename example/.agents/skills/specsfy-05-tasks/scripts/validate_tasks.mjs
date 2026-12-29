@@ -196,8 +196,9 @@ for (const task of tddRequiringTasks) {
   const matching = tdd.filter((candidate) =>
     dependencies.get(task.id).has(candidate.id) && sharesRefs(candidate, task));
   const count = representedAcs(matching).size;
+  const requiredMin = task.tags.has("MIGRATION") ? 1 : MIN;
   if (!count) errors.push(`${task.id} é ${task.tags.has("CODE") ? "CODE" : "DESIGN com caminho de servidor"} sem predecessor TDD cobrindo os mesmos IDs.`);
-  else if (count < MIN) errors.push(`${task.id} possui ${count} predecessor(es) TDD rastreáveis; mínimo exigido: ${MIN}.`);
+  else if (count < requiredMin) errors.push(`${task.id} possui ${count} predecessor(es) TDD rastreáveis; mínimo exigido: ${requiredMin}.`);
   if (plan === "Passed") {
     for (const candidate of matching.filter((item) => !item.complete)) {
       errors.push(`Plan Gate exige predecessor TDD ${candidate.id} concluído antes de ${task.id}.`);

@@ -44,8 +44,8 @@ test('analisador reabre somente os atos afetados pela alteração', t => {
   git('init', '--quiet'); git('add', 'spec.md');
   git('-c', 'user.email=test@specsfy.local', '-c', 'user.name=Specsfy Test', 'commit', '--quiet', '-m', 'base');
   for (const [before, after, act, gates] of [
-    ['Original', 'Com novo comportamento', 'Ato I', ['Definition Gate', 'Plan Gate', 'Delivery Gate']],
-    ['Plano original', 'Plano revisado', 'Ato II', ['Plan Gate', 'Delivery Gate']],
+    ['Original', 'Com novo comportamento', 'Ato I', ['Definition Gate', 'Mockup Gate', 'Plan Gate', 'Delivery Gate']],
+    ['Plano original', 'Plano revisado', 'Ato III', ['Plan Gate', 'Delivery Gate']],
     ['Teste original', 'Teste reexecutado', 'Nenhum', []],
   ]) {
     put(root, 'spec.md', original.replace(before, after));

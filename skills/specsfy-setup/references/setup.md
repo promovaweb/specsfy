@@ -112,19 +112,28 @@ em paralelo; as etapas dependem do resultado da anterior.
 9. **Instalar especialistas e diagnosticar stack.** Siga a seção `Stack e
    especialistas instalados pelo setup` e, em Laravel em PHP, registre as
    ausências conforme `Diagnóstico de stack para Laravel`.
-10. **Completar stack, regras e dados.** Anuncie o handoff e carregue
-    o modo `stack`, `rules` ou `database` desta skill, conforme a lacuna,
-    lendo a referência do modo antes de continuar.
-11. **Documentar.** Em toda execução completa do setup, carregue
+10. **Completar `PROJECT.md`, stack, regras e dados.** Preencha `PROJECT.md`
+    com objetivo, público e limites confirmados na conversa ou nas fontes (não
+    deixe o modelo em branco para a entrega) e anuncie o handoff para carregar
+    os modos `stack`, `rules` (para registrar as convenções reais em
+    `.specsfy/RULES.md`) e `database` desta skill, conforme a lacuna, lendo a
+    referência de cada modo antes de continuar.
+11. **Linter e pastas de skills.** Se o projeto usar ESLint, Biome ou outro
+    linter que varre pastas ocultas, confira se `.agents/skills/**`,
+    `.claude/skills/**`, `.codex/skills/**`, `.opencode/skills/**` e
+    `.specsfy/run/**` estão ignorados. Não edite a configuração do linter em
+    silêncio: mostre o plano do ajuste (por exemplo, `globalIgnores` no
+    `eslint.config.mjs`) e aplique somente com o aceite da pessoa.
+12. **Documentar.** Em toda execução completa do setup, carregue
     `specsfy-documentator` depois dos modos de contexto (seção `Cobertura funcional
     obrigatória no setup`).
-12. **Gitflow, somente sob pedido.** Quando a pessoa pedir ou indicar
+13. **Gitflow, somente sob pedido.** Quando a pessoa pedir ou indicar
     explicitamente Gitflow (ver [references/gitflow.md](gitflow.md)),
     anuncie o handoff, carregue a skill `specsfy-specialist-git` e registre a
     convenção de branches confirmada em `RULES.md` pelo modo `rules`.
     Uma branch `develop` ou outro sinal implícito no repositório não é pedido.
-13. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
-14. **Encaminhar.** Em projeto no fluxo `mockup-first` com a fase `mvp`,
+14. **Fechar.** Execute o monitor novamente e resolva todo `PENDING`.
+15. **Encaminhar.** Em projeto no fluxo `mockup-first` com a fase `mvp`,
     anuncie a transição automática e carregue a skill `specsfy-00-mvp`.
     Nos demais casos, devolva o controle à skill chamadora ou indique a
     próxima skill pelo estado observado.
@@ -193,8 +202,10 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
 - `specsfy context monitor --check` não retorna `PENDING`.
 - Em qualquer stack com banco, `specsfy gate database` retornou `SAFE`. As ausências de
   runtime ou de composição da UI foram registradas no diagnóstico de stack.
-- Os arquivos de contexto existem, nenhum arquivo existente foi substituído e
-  os blocos reservados estão atualizados sem duplicação.
+- Os arquivos de contexto existem, `PROJECT.md` e `.specsfy/RULES.md` estão
+  preenchidos com o contexto e as convenções confirmadas (sem ficar só no
+  modelo), nenhum arquivo existente foi substituído e os blocos reservados
+  estão atualizados sem duplicação.
 - Os especialistas sugeridos para a stack e aceitos pela pessoa foram
   instalados, ou a falha ou dispensa foi registrada.
 - `check_design_system.mjs` retornou `PASS`, sem `RECONCILE` pendente.
@@ -419,11 +430,13 @@ stack no guia do usuário (`docs/user/stacks/`):
   chave, os testes que já vêm com o Laravel falham.
 - `RefreshDatabase` e `DatabaseMigrations` passam somente com SQLite em memória.
   Se o script informar outra fonte apontando para outro banco, corrija a fonte.
-- Em projeto com Vite, confira `public/build/manifest.json`. Se não existir,
-  rode `npm install` quando faltarem dependências e `npm run build` na raiz
-  confirmada antes do primeiro `specsfy test`. Confirme que o build terminou
-  com saída zero e criou o manifest. Uma falha de preparação não serve como
-  RED. O gate do banco continua obrigatório antes de executar o teste.
+- Em projeto Laravel com Vite, confira `public/build/manifest.json`. Se não
+  existir, rode `npm install` quando faltarem dependências e `npm run build` na
+  raiz confirmada antes do primeiro `specsfy test`. Em outras stacks com
+  frontend separado, confira o build na pasta do frontend quando os testes
+  dependerem dos assets. Confirme que o build terminou com saída zero. Uma
+  falha de preparação não serve como RED. O gate do banco continua obrigatório
+  antes de executar o teste.
 - `PENDING` impede qualquer teste focal, suíte ou regressão. Corrija o
   ambiente, repita a conferência e continue só após `SAFE`. Nenhum teste roda
   no banco de desenvolvimento, nem para diagnóstico.
@@ -480,7 +493,8 @@ apresente estimativa como uso real.
 
 Depois de ler a stack:
 
-1. Execute `specsfy skills detect --project <raiz>`.
+1. Execute `specsfy skills detect --project <raiz>` (use `skills detect` no
+   setup; `skills suggest <spec>` vale só depois, para uma spec específica).
 2. Mostre a tabela de correspondência com os especialistas detectados e os do
    núcleo aplicáveis à stack observada (por exemplo, `ui-components` apenas
    quando houver interface React/Tailwind). Sugira a instalação e instale

@@ -53,6 +53,10 @@ cada página recebe os dados falsos como props:
 specsfy mockup init --project .
 ```
 
+Quando criar ou alterar componente em `frontend/src/components/`, gere e aprove
+a story (`specsfy storybook scaffold` e `specsfy storybook approve`) antes de
+`specsfy mockup approve`.
+
 ## Banco de teste
 
 - **Django** cria o próprio banco de teste, com o prefixo `test_` (no SQLite,

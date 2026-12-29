@@ -37,8 +37,11 @@ function gitFiles(folder) {
 }
 /** Prefere o Git, que respeita o .gitignore do projeto; a lista fixa vale nos dois caminhos. */
 async function sourceFiles(folder) { return (gitFiles(folder) ?? await walk(folder)).sort(); }
+function cleanCell(value) {
+  return String(value ?? "—").replaceAll("|", "\\|").replace(/\r?\n/gu, " ").trim();
+}
 function table(headers, rows) {
-  return `| ${headers.join(" | ")} |\n| ${headers.map(() => "---").join(" | ")} |\n${rows.map((row) => `| ${row.map((value) => String(value ?? "—").replaceAll("|", "\\|").replaceAll("\n", " ")).join(" | ")} |`).join("\n")}`;
+  return `| ${headers.join(" | ")} |\n| ${headers.map(() => "---").join(" | ")} |\n${rows.map((row) => `| ${row.map(cleanCell).join(" | ")} |`).join("\n")}`;
 }
 function hasTitleOutside(existing, title) {
   const escaped = title.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
@@ -61,7 +64,81 @@ function merge(existing, title, generated) {
 }
 function repo(value) {
   const raw = typeof value === "string" ? value : value?.url ?? "";
-  return raw.replace(/^git\+/, "").replace(/\.git$/, "");
+  return raw.replace(/^git\+/, "").replace(/\.git$/, "").trim();
+}
+/** Extrai tabelas, colunas e relações de arquivos SQL reais em ordem de declaração (CREATE TABLE / REFERENCES / ALTER TABLE / DROP TABLE). */
+function parseSqlSchema(sqlEntries) {
+  const tables = new Map();
+  const relations = [];
+  const normIdent = (raw) => raw.replace(/^["'`[]|["'`\]]$/gu, "").trim();
+  const normType = (raw) => raw.replace(/\s+/gu, " ").replace(/\(.*?\)/gu, "").trim().toLowerCase() || "text";
+  for (const { source, content } of sqlEntries) {
+    const cleaned = content.replace(/--[^\n]*/gu, "").replace(/\/\*[\s\S]*?\*\//gu, "");
+    for (const rawStmt of cleaned.split(";")) {
+      const stmt = rawStmt.trim();
+      if (!stmt) continue;
+      const drop = /^\bDROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?([A-Za-z_"`[\]][\w."`[\]]*)/iu.exec(stmt);
+      if (drop) {
+        const dropped = normIdent(drop[1].split(".").at(-1));
+        tables.delete(dropped);
+        for (let i = relations.length - 1; i >= 0; i -= 1) {
+          if (relations[i].from === dropped || relations[i].to === dropped) relations.splice(i, 1);
+        }
+        continue;
+      }
+      const rename = /^\bALTER\s+TABLE\s+([A-Za-z_"`[\]][\w."`[\]]*)\s+RENAME\s+TO\s+([A-Za-z_"`[\]][\w."`[\]]*)/iu.exec(stmt);
+      if (rename) {
+        const from = normIdent(rename[1].split(".").at(-1));
+        const to = normIdent(rename[2].split(".").at(-1));
+        if (tables.has(from)) {
+          const entry = tables.get(from);
+          tables.delete(from);
+          tables.set(to, { ...entry, name: to, source });
+        }
+        for (const rel of relations) {
+          if (rel.from === from) rel.from = to;
+          if (rel.to === from) rel.to = to;
+        }
+        for (const entry of tables.values()) {
+          entry.relations = entry.relations.map((r) => r.replace(new RegExp(`->\\s*${from}$`, "u"), `-> ${to}`));
+        }
+        continue;
+      }
+      const create = /^\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_"`[\]][\w."`[\]]*)\s*\(([\s\S]*)\)$/iu.exec(stmt);
+      if (create) {
+        const tableName = normIdent(create[1].split(".").at(-1));
+        const columns = [];
+        const tableRelations = [];
+        for (const rawLine of create[2].split(/,(?![^()]*\))/gu)) {
+          const line = rawLine.trim();
+          if (!line) continue;
+          const fkConstraint = /\bFOREIGN\s+KEY\s*\(([^)]+)\)\s*REFERENCES\s+([A-Za-z_"`[\]][\w."`[\]]*)/iu.exec(line);
+          if (fkConstraint) {
+            const target = normIdent(fkConstraint[2].split(".").at(-1));
+            tableRelations.push(`-> ${target}`);
+            relations.push({ from: target, to: tableName, label: normIdent(fkConstraint[1]) });
+            continue;
+          }
+          if (/^(?:PRIMARY\s+KEY|UNIQUE|CHECK|CONSTRAINT)\b/iu.test(line)) continue;
+          const colMatch = /^([A-Za-z_"`[\]][\w"`[\]]*)\s+([A-Za-z]+(?:\s*\([^)]*\))?)/u.exec(line);
+          if (!colMatch) continue;
+          const colName = normIdent(colMatch[1]);
+          const colType = normType(colMatch[2]);
+          columns.push({ name: colName, type: colType });
+          const inlineRef = /\bREFERENCES\s+([A-Za-z_"`[\]][\w."`[\]]*)/iu.exec(line);
+          if (inlineRef) {
+            const target = normIdent(inlineRef[1].split(".").at(-1));
+            tableRelations.push(`${colName} -> ${target}`);
+            relations.push({ from: target, to: tableName, label: colName });
+          }
+        }
+        tables.set(tableName, { name: tableName, columns, relations: tableRelations, source });
+      }
+    }
+  }
+  const activeNames = new Set(tables.keys());
+  const activeRelations = relations.filter((rel) => activeNames.has(rel.from) && activeNames.has(rel.to));
+  return { tables: [...tables.values()], relations: activeRelations };
 }
 /** Lê finalidade e fonte dos pacotes npm já registrados no arquivo de pacotes. */
 function documentedPackages(content) {
@@ -125,7 +202,8 @@ if (!existsSync(project)) {
     for (const root of check ? [] : metadataRoots) {
       const metadata = await json(join(root, "node_modules", row[2], "package.json"));
       if (Object.keys(metadata).length) {
-        if (metadata.description) row[4] = metadata.description;
+        const desc = String(metadata.description ?? "").replace(/\r?\n/gu, " ").trim();
+        if (desc) row[4] = desc;
         if (repo(metadata.repository)) row[5] = repo(metadata.repository);
         break;
       }
@@ -148,11 +226,31 @@ if (!existsSync(project)) {
   const frontendContent = await Promise.all(frontendFiles.map(text));
   const tailwind = declared.includes("tailwindcss") || frontendFiles.some((path) => /tailwind\.config/.test(path)) || frontendContent.some((item) => item.includes("tailwindcss"));
   const tokens = [...new Set(frontendContent.flatMap((item) => [...item.matchAll(/--[\w-]+/g)].map((match) => match[0])))];
+  const persistenceFiles = files.filter((path) => /migration|prisma|\.sql$|(?:^|\/)(?:db\/migrate|alembic\/versions)\//i.test(path));
+  const sqlEntries = await Promise.all(
+    persistenceFiles
+      .filter((path) => path.toLowerCase().endsWith(".sql"))
+      .map(async (path) => ({ source: relative(project, path).replaceAll("\\", "/"), content: await text(path) })),
+  );
+  const parsedSql = parseSqlSchema(sqlEntries);
+  const erDiagramLines = parsedSql.tables.length
+    ? [
+        ...parsedSql.tables.flatMap((tbl) => [
+          `  ${tbl.name} {`,
+          ...(tbl.columns.length ? tbl.columns.map((col) => `    ${col.type} ${col.name}`) : ["    string id"]),
+          "  }",
+        ]),
+        ...parsedSql.relations.map((rel) => `  ${rel.from} ||--o{ ${rel.to} : ${rel.label}`),
+      ]
+    : ["  ENTITY { string id }"];
+  const databaseSection = parsedSql.tables.length
+    ? `## Fontes de persistência\n\n${table(["Arquivo"], persistenceFiles.map((path) => [relative(project, path).replaceAll("\\", "/")]))}\n\n## Estruturas confirmadas\n\n${table(["Tabela", "Colunas", "Relações", "Fonte"], parsedSql.tables.map((tbl) => [tbl.name, tbl.columns.map((col) => `${col.name}:${col.type}`).join(", ") || "—", tbl.relations.join(", ") || "—", tbl.source]))}\n\n\`\`\`mermaid\nerDiagram\n${erDiagramLines.join("\n")}\n\`\`\``
+    : `## Fontes de persistência\n\n${table(["Arquivo"], persistenceFiles.map((path) => [relative(project, path).replaceAll("\\", "/")]).concat([["Nenhuma estrutura confirmada além das fontes listadas."]]))}\n\n\`\`\`mermaid\nerDiagram\n  ENTITY { string id }\n\`\`\``;
   const docData = {
     "README.md": ["Documentação técnica", `## Visão geral\n\n- Frameworks detectados: ${frameworks.join(", ") || "não identificados"}.\n- Arquivos de código: ${code.length}.\n- Arquivos de teste: ${testFiles.length}.\n\n## Roteiro\n\n- [Arquitetura](architecture.md)\n- [Aplicação](application.md)\n- [Banco de dados](database.md)\n- [Testes](testing.md)\n- [Pacotes](packages.md)`],
     "architecture.md": ["Arquitetura", `## Componentes\n\n${table(["Tipo", "Quantidade"], [["Código", code.length], ["Testes", testFiles.length]])}\n\n## Diagramas\n\n\`\`\`mermaid\nflowchart TD\n  Application[Aplicação]\n\`\`\`\n\n\`\`\`mermaid\nclassDiagram\n  class Application\n\`\`\``],
     "application.md": ["Aplicação e implementações", `## Superfícies\n\nCategorias: Serviços, Rotas e APIs, Páginas, Componentes, Testes e Outras fontes.\n\nRelação: relaciona cada arquivo observado à sua superfície.\n\n${table(["Categoria", "Arquivo", "Símbolos"], applicationRows.length ? applicationRows : [["Outras fontes", "—", "Nenhum arquivo de código encontrado"]])}`],
-    "database.md": ["Banco de dados", `## Fontes de persistência\n\n${table(["Arquivo"], files.filter((path) => /migration|prisma|\.sql$|(?:^|\/)(?:db\/migrate|alembic\/versions)\//i.test(path)).map((path) => [relative(project, path)]).concat([["Nenhuma estrutura confirmada além das fontes listadas."]]))}\n\n\`\`\`mermaid\nerDiagram\n  ENTITY { string id }\n\`\`\``],
+    "database.md": ["Banco de dados", databaseSection],
     "flows.md": ["Fluxos", "## Fluxo principal\n\n```mermaid\nflowchart LR\n  Entrada --> Aplicação --> Saída\n```\n\n```mermaid\nsequenceDiagram\n  participant Cliente\n  participant Aplicação\n  Cliente->>Aplicação: requisição\n```"],
     "testing.md": ["Testes", `## Resumo\n\n- Arquivos de teste: ${testFiles.length}.\n- Runner: ${runner}.\n- Scripts: ${scripts.join("; ") || "não declarados"}.\n\n${table(["Arquivo"], testFiles.map((path) => [relative(project, path)]).concat(testFiles.length ? [] : [["Nenhum teste identificado"]]))}`],
     "frontend.md": ["Frontend e design system", `## Superfícies observadas\n\n- Componentes, páginas ou views: ${frontendFiles.length}.\n- Tailwind: ${tailwind ? "detectado" : "não identificado"}.\n- Tokens CSS: ${tokens.join(", ") || "não identificados"}.\n\n${table(["Arquivo"], frontendFiles.map((path) => [relative(project, path)]).concat(frontendFiles.length ? [] : [["Nenhuma superfície frontend identificada"]]))}`],
@@ -160,7 +258,7 @@ if (!existsSync(project)) {
     "integrations.md": ["Integrações", "## Configuração\n\nValores de ambiente e integrações são documentados apenas pelos nomes declarados localmente, sem segredos."],
     "decisions.md": ["Decisões técnicas", "## Política\n\nDecisões explícitas em `PROJECT.md` e `.specsfy/` prevalecem sobre inferências deste documento."],
   };
-  for (const name of ["architecture.md", "database.md", "flows.md"]) {
+  for (const name of parsedSql.tables.length ? ["architecture.md", "flows.md"] : ["architecture.md", "database.md", "flows.md"]) {
     docData[name][1] = "Os diagramas são exemplos de formato. Eles não representam relações confirmadas da aplicação.\n\n" + docData[name][1];
   }
   const targets = {...Object.fromEntries(Object.entries(docData).map(([name, [title]]) => [join(project, "docs", name), [title, docData[name][1]]])), [join(project, ".specsfy", "PACKAGES.md")]: ["Pacotes e bibliotecas", `# Pacotes e bibliotecas\n\n${table(["Gerenciador", "Escopo", "Pacote", "Versão", "Finalidade", "Fonte"], packages)}`]};

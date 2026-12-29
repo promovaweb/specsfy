@@ -22,7 +22,8 @@ Não use para:
 
 - Aplicações full-stack e APIs em Cloudflare Workers, `@cloudflare/vite-plugin`,
   bindings da aplicação (D1, KV, Queues, Durable Objects, Workflows), CLI `cf`,
-  `wrangler` ou testes com `@cloudflare/vitest-pool-workers`. Use
+  `wrangler` ou testes com `@cloudflare/vitest-plugin` (`cloudflareTest`;
+  `@cloudflare/vitest-pool-workers` em legados). Use
   `specsfy-specialist-cloudflare-workers` (veja o encaminhamento em
   [references/workers.md](references/workers.md)).
 - Framework Next.js, rota, cache de framework e fronteira server/client. Use

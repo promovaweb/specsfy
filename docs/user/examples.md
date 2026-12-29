@@ -244,7 +244,8 @@ que falha por erro de sintaxe ou banco indisponível não vale como RED.
 
 ## 8. Uma tarefa com checklist
 
-O Ato II registra as tarefas dentro da própria spec. Cada tarefa traz os seis
+O Ato III registra as tarefas de servidor e TDD dentro da própria spec (e o Ato
+II registra as tarefas `[DESIGN]` quando há interface). Cada tarefa traz os seis
 itens obrigatórios, nesta ordem:
 
 ```text

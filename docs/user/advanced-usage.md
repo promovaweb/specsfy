@@ -111,8 +111,8 @@ quero adicionar, remover, corrigir ou mudar esta especificação.
 ```
 
 Quando um requisito observável muda, a skill reabre a definição. O Definition,
-o Plan e o Delivery Gate precisam de evidência nova. Quando apenas o plano
-técnico muda, ela reabre o Ato II e o Ato III. A spec alterada invalida as
+o Mockup (quando há interface), o Plan e o Delivery Gate precisam de evidência
+nova. Quando apenas o plano técnico muda, ela reabre o Ato III e o Ato IV. A spec alterada invalida as
 provas que dependiam da versão anterior e preserva tarefas e evidências ainda
 compatíveis.
 

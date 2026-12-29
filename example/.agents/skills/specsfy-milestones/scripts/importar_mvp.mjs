@@ -547,23 +547,34 @@ function screenLine(screen) {
 }
 
 /** Bloco das duas fases da spec no fluxo mockup-first. */
-function phasesBlock(screens) {
+function phasesBlock(screens, stack) {
   const routes = screens.map((screen) => `\`${screen.route}\``).filter((route) => route !== "``");
+  const usesInertia = stack?.frontend ? /inertia/iu.test(stack.frontend) : (!stack?.backend || /^laravel/iu.test(stack.backend));
+  const pagesLabel = usesInertia ? "páginas Inertia" : stack?.frontend ? `páginas React (${stack.frontend})` : "páginas React";
   return [
     "#### Fases do fluxo mockup-first",
     "",
-    `- **Fase de interface (\`mockup\`)**: páginas Inertia, componentes, stories e dados falsos${routes.length ? ` das telas ${routes.join(", ")}` : ""}. As tarefas desta fase não criam código de servidor.`,
+    `- **Fase de interface (\`mockup\`)**: ${pagesLabel}, componentes, stories e dados falsos${routes.length ? ` das telas ${routes.join(", ")}` : ""}. As tarefas desta fase não criam código de servidor.`,
     "- **Fase de servidor (`backend`)**: liberada só depois da aprovação do mockup (`mockup.approvedAt`). O contrato vem de `specsfy backend contract` e cobre persistência, regras, rotas de escrita, validação e testes de servidor.",
   ];
 }
 
 /** Item 3: preenche só o que o MVP responde; os placeholders do modelo ficam para o refinamento. */
-function renderImportedSpec(content, { feature, mvp, screens, entities, phases }) {
+function renderImportedSpec(content, { feature, mvp, screens, entities, phases, stack }) {
   let rendered = content
     .replaceAll("| Milestones | |", "| Milestones | M01 |")
     .replaceAll("[Dor observável e contexto.]", () => mvp.problem ?? "Pendente: o MVP não declara o problema.")
     .replaceAll("[Mudança percebida pelo usuário ou negócio.]", () => feature.text)
     .replaceAll("[Capacidade incluída.]", () => `${feature.id}: ${feature.text}`);
+  if (stack?.backend && stack.backend !== "laravel-php") {
+    rendered = rendered
+      .replaceAll("tests/Feature/RecursoTest.php", "tests/recurso.test.ts")
+      .replaceAll("app/Services/RecursoService.php", stack.backend === "nextjs" ? "lib/recurso.ts" : "src/recurso/service.ts")
+      .replaceAll("caso Pest falhando", "caso TDD falhando")
+      .split(/\r?\n/u)
+      .filter((line) => !/Laravel Octane|laravel\/octane|--server=swoole/iu.test(line))
+      .join("\n");
+  }
   rendered = insertAfterHeading(rendered, "#### Telas e responsabilidades", screens.map(screenLine));
   rendered = insertAfterHeading(rendered, "#### Entidades", entities.map((entity) => `- **${entity.name}** (Mapa de entidades do \`MVP.md\`): campos ${entity.fields.join(", ") || "a definir"}; relações: ${entity.relations || "a definir"}; estados: ${entity.states.join(", ") || "a definir"}.`));
   rendered = insertAfterHeading(rendered, "### 4. Princípios e restrições do projeto", mvp.patterns.length
@@ -572,7 +583,7 @@ function renderImportedSpec(content, { feature, mvp, screens, entities, phases }
   if (feature.situation === "parcial") {
     rendered = insertAfterHeading(rendered, "#### Contexto existente", [`- A funcionalidade ${feature.id} está \`parcial\` no \`MVP.md\`: a spec termina o que falta.${feature.sources.length ? ` Fontes: ${feature.sources.map((item) => `\`${item}\``).join(", ")}.` : ""}`]);
   }
-  if (phases) rendered = insertAfterHeading(rendered, "### 14. Tarefas", phasesBlock(screens));
+  if (phases) rendered = insertAfterHeading(rendered, "### 14. Tarefas", phasesBlock(screens, stack));
   return rendered;
 }
 
@@ -598,13 +609,16 @@ function setBacklogMvp(content, id) {
   return `${content.slice(0, end)}\n| MVP | ${id} |${content.slice(end)}`;
 }
 
-/** Item 4: fluxo do projeto em `.specsfy/project.json` (`classic` sem o arquivo). */
-async function projectFlow(root) {
+/** Item 4: fluxo e stack do projeto em `.specsfy/project.json` (`classic` sem o arquivo). */
+async function projectMeta(root) {
   try {
     const data = JSON.parse(await readFile(join(root, ".specsfy", "project.json"), "utf8"));
-    return data.flow === "mockup-first" ? "mockup-first" : "classic";
+    return {
+      flow: data.flow === "mockup-first" ? "mockup-first" : "classic",
+      stack: data.stack && typeof data.stack === "object" ? data.stack : undefined,
+    };
   } catch {
-    return "classic";
+    return { flow: "classic", stack: undefined };
   }
 }
 
@@ -668,7 +682,7 @@ async function createStructuredMilestone(root, source, content, mvp, items, skip
 /** Importação do formato estruturado, com a mesma saída do binário. */
 async function importStructured(root, source, content) {
   const mvp = parseStructuredMvp(content);
-  const flow = await projectFlow(root);
+  const { flow, stack } = await projectMeta(root);
   const phases = flow === "mockup-first";
   const business = mvp.features.filter((feature) => feature.business).map((feature) => feature.text);
   const skipped = mvp.features
@@ -706,7 +720,7 @@ async function importStructured(root, source, content) {
       "--root", root,
     ]));
     const spec = resolve(root, await run(specScript, ["--title", title, "--slug", slug, "--root", root]));
-    await writeFile(spec, renderImportedSpec(await readFile(spec, "utf8"), { feature, mvp, screens, entities, phases }), "utf8");
+    await writeFile(spec, renderImportedSpec(await readFile(spec, "utf8"), { feature, mvp, screens, entities, phases, stack }), "utf8");
     const specRelative = relative(root, spec);
     let backlogContent = await readFile(backlog, "utf8");
     backlogContent = backlogContent
