@@ -1,116 +1,89 @@
 # Padrões e referências Next.js
 
-Revisado em 2026-11-20 contra: Next.js 16.4 (blog de 16, 16.3 e 16.4 e docs de caching, use cache, revalidateTag e proxy).
+Revisado em 2026-12-29 contra a documentação oficial do Next.js App Router
+(Cache Components, `"use cache"`, `cacheLife`, `cacheTag`, `updateTag`,
+`revalidateTag`, `proxy.ts`, Server Actions e opções de deploy). Confirme
+sempre a versão instalada no `package.json` e lockfile do projeto.
 
 ## Fronteiras Server/Client
 
 - Toda página e layout no App Router é Server Component por padrão: pode ler
-  banco, arquivo, segredo e não envia JS ao navegador por si só.
-- `"use client"` marca a raiz de uma subárvore Client — coloque-o no
-  componente folha mais específico possível (um botão interativo, um
-  formulário), nunca em `layout.tsx` ou `page.tsx` inteiros.
+  banco, arquivo e segredos sem enviar JavaScript ao navegador.
+- `"use client"` marca a raiz de uma subárvore Client; coloque-o no
+  componente folha mais específico possível (botão interativo, formulário),
+  nunca em `layout.tsx` ou `page.tsx` inteiros.
 - Um Server Component pode importar e renderizar um Client Component
-  passando props serializáveis; o inverso (Client importando Server
-  diretamente) não é permitido — passe o Server Component como `children`.
-- Nenhum módulo que toque segredo, driver de banco ou SDK server-only pode
+  passando props serializáveis; o inverso não é permitido diretamente (passe
+  o Server Component como `children`).
+- Nenhum módulo que toque segredo, driver de banco ou SDK `server-only` pode
   ser importado, direta ou transitivamente, por um arquivo `"use client"`.
-- No Next.js 16, `params`, `searchParams`, `cookies()`, `headers()` e
-  `draftMode()` são assíncronos: use `await` e mantenha o acesso dentro de
-  `<Suspense>` quando ele bloquear a pré-renderização.
+- `params`, `searchParams`, `cookies()`, `headers()` e `draftMode()` são
+  assíncronos no App Router atual: use `await` e envolva acessos dinâmicos em
+  `<Suspense>` quando não devem bloquear o shell estático.
 
-## Data fetching e cache
+## Data fetching e cache (Cache Components)
 
-- No modelo Cache Components (`cacheComponents: true`, recomendado desde o
-  Next.js 16.4 e padrão em projeto novo), código e UI estáticos podem entrar
-  no HTML pré-renderizado sem `"use cache"`. Dados dinâmicos sem cache e APIs
-  de requisição são processados em tempo de requisição. Para cache explícito,
-  declare `"use cache"` na função ou no componente, configure a duração com
-  `cacheLife("hours"|"days"|"max")` e a tag com `cacheTag("posts")`.
-- `"use cache"` só vale em função assíncrona. Argumentos e variáveis capturadas
-  do escopo entram no cache key; para dado por usuário, inclua o identificador
-  como argumento. Quando a função precisa ler `cookies`, `headers` ou
-  `searchParams` diretamente, use `"use cache: private"`; para cache durável
-  entre instâncias, `"use cache: remote"`.
-- Após qualquer mutation que afete dado exibido em outra rota, invalide antes
-  de considerar a mutation concluída: `revalidateTag(tag, "max")` para
-  stale-while-revalidate, `updateTag(tag)` em Server Action para
-  read-your-writes, `refresh()` para dado não cacheado e `revalidatePath` para
-  um path específico. O formato `revalidateTag(tag)` com um argumento está
-  depreciado e se comporta como `{ expire: 0 }`.
-- Prefira colocar o fetch próximo do componente que consome o dado (paralelo,
-  não em cascata); um componente pai não deve esperar seu próprio fetch
-  terminar antes de disparar o fetch do filho quando os dois são
-  independentes.
-- Cada `use cache` deve ter `cacheLife` explícito. Sem ele, vale o perfil
-  `default` (stale de 5 minutos no cliente, revalidate de 15 minutos no
-  servidor), e cache curto aninhado em cache sem vida explícita falha no
-  build.
+- No modelo Cache Components (`cacheComponents: true`), código e UI estáticos
+  entram no HTML pré-renderizado sem `"use cache"`. Dados dinâmicos sem cache
+  e APIs de requisição executam por pedido.
+- Para cache explícito, declare `"use cache"` na função assíncrona ou
+  componente, configure a duração com `cacheLife("hours"|"days"|"max")` e a
+  tag com `cacheTag("posts")`.
+- Argumentos e variáveis capturadas do escopo entram na chave de cache; para
+  dados por usuário ou tenant, inclua o identificador como argumento. Quando
+  a função lê `cookies`, `headers` ou `searchParams`, use `"use cache:
+  private"`; para cache compartilhado entre instâncias, `"use cache: remote"`.
+- Após qualquer mutation que afete dado cacheado, invalide antes de retornar:
+  - `updateTag(tag)` em Server Action para read-your-writes imediato;
+  - `revalidateTag(tag, "max")` para stale-while-revalidate;
+  - `refresh()` para atualizar apenas dado não cacheado;
+  - `revalidatePath(path)` para invalidar um caminho específico.
+  Evite `revalidateTag(tag)` com um único argumento (formato depreciado).
+- Busque dados próximos do componente consumidor em paralelo (`Promise.all`
+  ou boundaries `<Suspense>` independentes) para evitar waterfalls.
 
-## Server Actions e Route Handlers
+## Server Actions, Route Handlers e Autorização
 
-- Trate toda Server Action como uma rota HTTP pública: ela pode ser invocada
-  diretamente por qualquer cliente que conheça seu endpoint gerado, não só
-  pela UI que a declarou.
-- Autentique, autorize por objeto (não só "usuário logado") e valide o
-  payload no início de cada Server Action/Route Handler, antes de qualquer
-  efeito colateral.
-- Retorne erros estruturados e não vaze detalhe interno (stack trace, query
-  SQL) no corpo da resposta ao cliente.
-- Argumentos e retorno de Server Action precisam ser serializáveis. Uma ação
-  que muda dado cacheado deve chamar `updateTag` (read-your-writes) ou
-  `revalidateTag(tag, "max")` antes de retornar.
+- Trate toda Server Action (`"use server"`) e Route Handler como endpoint
+  HTTP público: qualquer cliente pode invocá-los diretamente.
+- Autentique, verifique autorização por objeto e tenant (nunca só "usuário
+  logado") e valide o payload (por exemplo, com Zod/Valibot) no servidor
+  antes de qualquer consulta ou escrita.
+- Retorne erros estruturados e serializáveis sem vazar stack trace ou SQL.
 
 ## Streaming e recuperação de erro
 
-- Use `loading.js`/`<Suspense>` para segmentos que dependem de dado lento,
-  permitindo que o resto da página renderize primeiro (streaming SSR) e que o
-  shell estático chegue antes do dado dinâmico (Partial Prerendering).
-- `error.js` captura erro do segmento e deve oferecer caminho de
-  recuperação (retry, voltar); não deve derrubar a aplicação inteira.
-  Para criar uma boundary no nível do componente, use o export estável
-  `catchError` de `next/error` a partir do Next.js 16.3. Na versão 16.2,
-  o export experimental era `unstable_catchError`, importado como `catchError`
-  em exemplos da documentação da época.
-- `not-found.js` cobre tanto rota inexistente quanto `notFound()` chamado
-  explicitamente por um Server Component que não achou o recurso.
+- Use `loading.js` e `<Suspense>` para segmentos lentos entregando o shell
+  estático primeiro (Partial Prerendering / streaming SSR).
+- Use `error.js` para erro de segmento, `not-found.js` com `notFound()` para
+  recurso ausente e `catchError` (`next/error`) quando precisar de boundary
+  no nível de componente.
 
-## Proxy e runtime
+## `proxy.ts` e runtime
 
-- No Next.js 16, `middleware.ts` foi renomeado para `proxy.ts`, executado no
-  runtime Node.js, com função exportada `proxy` (default ou nomeada) e o mesmo
-  `config.matcher`. O nome antigo continua disponível só para Edge e está
-  depreciado.
-- `proxy.ts` serve para redirect, rewrite, header, cookie e feature flag. Ele
-  não é solução de sessão ou autorização, e `use cache`, `use server` e as
-  opções de cache de `fetch` não têm efeito ali; regra pesada pertence ao route
-  handler ou à camada de aplicação.
-- Runtime Edge e Node têm limites diferentes de tempo de execução e de APIs;
-  confirme qual runtime a rota usa antes de assumir compatibilidade com uma
-  biblioteca.
+- `proxy.ts` (função `proxy`, runtime Node.js) substitui `middleware.ts` para
+  redirect, rewrite, header, cookie e feature flag curtos.
+- `proxy.ts` não substitui autenticação/autorização no servidor nem aplica
+  `"use cache"` ou `"use server"`. Lógica de domínio pertence a Server
+  Components, Server Actions e Route Handlers.
 
-## Metadata e SEO
+## Destinos de deploy
 
-- Prefira a Metadata API (`generateMetadata`, `metadata` estático) a tags
-  manuais no `<head>`; ela lida com merge entre layout e página e com
-  Open Graph/Twitter automaticamente.
-- Dado dinâmico usado em `generateMetadata` deve vir da mesma fonte
-  cacheada/revalidada que o conteúdo da página, para não divergir dela.
+| Destino | Como configurar | Pontos de atenção |
+| --- | --- | --- |
+| Deploy próprio (Node / Docker) | `output: "standalone"` no `next.config.*`, imagem multi-stage enxuta | Em múltiplas réplicas, configure `cacheHandler` compartilhado (ex.: Redis) e mantenha `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` consistente entre instâncias |
+| Vercel | Build e runtime gerenciados diretamente pela plataforma | Confirme limites de duração de função, regiões e variáveis por ambiente (Preview vs Production) |
+| Cloudflare Workers | `vinext` (caminho padrão recomendado pela Cloudflare, em beta; valide com `npx vinext check`) ou `@opennextjs/cloudflare` (mantido para quem já usa OpenNext) | Respeite limites de CPU/memória de Workers e bindings (R2/KV/D1 para cache e dados); combine com `specsfy-specialist-cloudflare-workers` |
 
 ## Checklist de produção
 
-- Rodar build de produção e revisar o relatório de rotas contra a intenção
-  declarada no passo 4 do Fluxo: `○` estático, `●` SSG, `ƒ` dinâmico, `◐`
-  Partial Prerender, com `Revalidate`/`Expire` quando houver cache.
-- Rodar lint fora do build (ESLint ou Biome), já que `next lint` foi removido
-  no Next.js 16 e `next build` não lint mais. Usar `next typegen` quando a
-  rota depender de tipos gerados.
-- Confirmar Node.js 20.9+ e TypeScript 5.1+, exigidos pelo Next.js 16, e
-  revisar os novos defaults de `next/image` (qualities `[75]`,
-  `minimumCacheTTL` de 4 horas e no máximo 3 redirects).
-- Validar variáveis de ambiente exigidas em runtime, imagens/fontes
-  otimizadas e headers de segurança (CSP, HSTS) configurados no host.
-- Confirmar que o adapter/host alvo suporta os recursos usados (streaming,
-  Partial Prerendering, cache handler) antes do deploy.
+- Rodar `next build` e conferir o relatório de rotas (`○`, `●`, `ƒ`, `◐`)
+  contra o contrato de cache definido.
+- Rodar lint fora do build (ESLint ou Biome), `next typegen` e `tsc --noEmit`.
+- Conferir variáveis de ambiente exigidas em runtime, otimização de imagens e
+  fontes, e cabeçalhos de segurança (CSP, HSTS) no host ou borda.
+- Testar no destino real de deploy (streaming, cache handler, Server Actions
+  e limites de tempo).
 
 ## Fontes oficiais
 
@@ -125,14 +98,9 @@ Revisado em 2026-11-20 contra: Next.js 16.4 (blog de 16, 16.3 e 16.4 e docs de c
 - `updateTag`: https://nextjs.org/docs/app/api-reference/functions/updateTag
 - Server Functions (`"use server"`): https://nextjs.org/docs/app/api-reference/directives/use-server
 - Error handling: https://nextjs.org/docs/app/getting-started/error-handling
-- `catchError` e histórico de versões: https://nextjs.org/docs/app/api-reference/functions/catchError#version-history
+- `catchError`: https://nextjs.org/docs/app/api-reference/functions/catchError
 - Metadata API: https://nextjs.org/docs/app/api-reference/functions/generate-metadata
 - Proxy: https://nextjs.org/docs/app/getting-started/proxy
-- Build output: https://nextjs.org/docs/app/guides/building
+- Self-Hosting: https://nextjs.org/docs/app/guides/self-hosting
 - Authentication: https://nextjs.org/docs/app/guides/authentication
 - Production checklist: https://nextjs.org/docs/app/guides/production-checklist
-- Next.js 16: https://nextjs.org/blog/next-16
-- Next.js 16.4: https://nextjs.org/blog/next-16-4
-
-Leia a documentação correspondente à versão travada no lockfile do projeto;
-cache e defaults mudam entre versões majors do Next.js.

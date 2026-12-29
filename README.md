@@ -48,8 +48,16 @@ O Specsfy 2.0 é um framework executável que reúne o ciclo inteiro de um
 projeto de software dentro do próprio repositório do usuário: planejamento de
 MVP, estratégia e identidade de marca, especificações em quatro atos (Definir,
 Mockup, Planejar e Entregar), tema OKLCH e componentes React + Tailwind 4,
-sistema em Laravel (PHP, Go ou Rust), testes automatizados, documentação em
+o sistema na stack que o projeto usa, testes automatizados, documentação em
 PDF, tarefas do dia a dia, colaboração e uma equipe de 12 agentes de IA.
+
+O Specsfy é agnóstico de stack. Ele detecta ou pergunta a stack e usa os
+caminhos, os comandos e o especialista dela: Laravel (PHP, Go ou Rust), Ruby
+on Rails, Next.js, TanStack Start, React Router, React com Hono no Cloudflare
+Workers, Bun, Go, Rust, NestJS, FastAPI, Django, ASP.NET Core e Spring Boot,
+sempre com React na interface. O
+[primeiro projeto](docs/user/getting-started.md) aponta a página de cada
+stack, e o deploy vai para Docker Swarm ou para o Cloudflare Workers.
 
 Cada spec guarda os blocos estruturados do contrato em `spec.json` e o texto
 legível em `spec.md` com marcadores estáveis. Cada milestone avança por quatro
@@ -157,21 +165,25 @@ repositórios externos:
 - **Áreas do 2.0 (6 skills):** `specsfy-tasks`, `specsfy-git`, `specsfy-docs`,
   `specsfy-system`, `specsfy-testing` e `specsfy-collab`.
 
-### Especialistas por stack (32 no catálogo)
+### Especialistas por stack
 
 Instale especialistas sob demanda conforme a tecnologia do projeto:
 
 ```bash
 specsfy install --project . --detected
-specsfy skills install specsfy-specialist-laravel --project .
+specsfy skills install specsfy-specialist-rails --project .
 ```
 
-O catálogo reúne 32 especialistas com paridade entre **Laravel PHP**,
-**Laravel for Go** e **Laravel for Rust**, além de React, Inertia, Tailwind
+O catálogo tem um especialista para cada stack de servidor (Laravel PHP,
+Laravel for Go, Laravel for Rust, Rails, Next.js, TanStack Start, React
+Router, Cloudflare Workers, Bun, Hono, Go, Rust, NestJS, FastAPI, Django,
+ASP.NET Core e Spring Boot), além de Vite, Drizzle, React, Inertia, Tailwind
 CSS, Storybook, Dados do mockup, Componentes de UI, Interface, TypeScript,
 MCP, bancos de dados, Docker, Servidor, Cloudflare, Entrega, Observabilidade,
 Testes, Segurança de Aplicações, Code Review, Debugging, Git e Pesquisa. O
-guia completo está em [docs/user/specialists.md](docs/user/specialists.md).
+guia completo está em [docs/user/specialists.md](docs/user/specialists.md),
+e o [gerenciador de skills](docs/user/skills-manager.md) instala e administra
+as skills pelo painel.
 
 ### Comandos do dia a dia
 

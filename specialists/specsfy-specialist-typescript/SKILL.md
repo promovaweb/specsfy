@@ -164,6 +164,19 @@ description: Modelar e revisar TypeScript seguro com strictness, narrowing, gene
   props compartilhadas.
 - `specsfy-specialist-mockup-data` gera dados falsos que respeitam os mesmos
   tipos de `resources/js/types/`.
+- `specsfy-specialist-go` para manter os contratos JSON da API Go alinhados aos tipos TypeScript da SPA em `web/`.
+- `specsfy-specialist-rust` para alinhar DTOs `serde` da API Rust aos tipos TypeScript da SPA em `web/`.
+- `specsfy-specialist-bun` para runtime Bun, `bunfig.toml`, `Bun.serve`, `bun:sqlite`, `Bun.sql` e `bun build --compile`.
+- `specsfy-specialist-hono` para inferência de tipos de rotas encadeadas e cliente RPC `hc<AppType>`.
+- `specsfy-specialist-cloudflare-workers` para tipagem de `Env`, bindings e handlers de Cloudflare Workers.
+- `specsfy-specialist-tanstack-start` para rotas tipadas, `validateSearch` e `createServerFn` em TanStack Start.
+- `specsfy-specialist-react-router` para tipos gerados (`+types`), `Route.LoaderArgs` e `Route.ActionArgs` em React Router.
+- `specsfy-specialist-vite` para alinhar `tsconfig.json`, aliases e `ImportMetaEnv` em SPAs React.
+- `specsfy-specialist-drizzle` para tipos inferidos de schema (`$inferSelect`, `$inferInsert`) e queries tipadas.
+- `specsfy-specialist-nestjs` para decorators, DTOs, `tsconfig.json` com `emitDecoratorMetadata` e contratos OpenAPI no NestJS.
+- `specsfy-specialist-fastapi` para gerar e consumir tipos TypeScript a partir do `/openapi.json` do FastAPI.
+- `specsfy-specialist-dotnet` para alinhar tipos TypeScript da SPA ao OpenAPI gerado pelo ASP.NET Core.
+- `specsfy-specialist-spring-boot` para gerar e consumir tipos TypeScript a partir do OpenAPI (`springdoc-openapi`).
 
 Leia [references/standards.md](references/standards.md) para modelagem de
 estado com tipos, configuração strict, módulos, bibliotecas e validação

@@ -3,6 +3,7 @@
 import { existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { DRIVER_LABELS, STACK_PACKAGES, goDatabaseDrivers, readLaravelManifests } from "./inspect_interface.mjs";
+import { addStackRows } from "./stacks.mjs";
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 
@@ -16,7 +17,7 @@ const add = (kind, name, source) => { if (!rows.some((row) => row.join("|") === 
 async function manifestRoots(directory, found = []) {
   const ignored = new Set([".git", ".agents", ".claude", ".specify", ".venv", "venv", "node_modules", "vendor", "dist", "build", "coverage", "__pycache__", "target"]);
   const entries = await readdir(directory, { withFileTypes: true });
-  if (directory === project || entries.some((entry) => entry.isFile() && ["package.json", "composer.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml", "Gemfile"].includes(entry.name))) found.push(directory);
+  if (directory === project || entries.some((entry) => entry.isFile() && ["package.json", "composer.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml", "Gemfile", "pom.xml", "build.gradle", "build.gradle.kts", "wrangler.toml", "wrangler.json", "wrangler.jsonc"].includes(entry.name))) found.push(directory);
   for (const entry of entries) {
     if (!entry.isDirectory() || ignored.has(entry.name) || entry.name.startsWith("venv_")) continue;
     const child = join(directory, entry.name);
@@ -60,6 +61,7 @@ if (existsSync(join(directory, "docker-compose.yml")) || existsSync(join(directo
     add("Framework", "Laravel for Rust", source);
     add("Testes", "cargo test", source);
   }
+  await addStackRows(directory, prefix, add, rows);
 }
 // Registra a declaração; a validade dos padrões pertence ao verify_evidence.
 if (existsSync(join(project, ".specsfy", "migrations.json"))) add("Migrations", "Runner próprio declarado", "`.specsfy/migrations.json`");

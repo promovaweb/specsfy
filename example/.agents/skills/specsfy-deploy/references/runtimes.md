@@ -1,59 +1,86 @@
 # Runtimes, Dockerfile e serviços
 
-Referência da skill `specsfy-deploy` para empacotar a aplicação por runtime detectado em `deploy/deploy.json` e separar corretamente os processos no Docker Swarm.
+Referência da skill `specsfy-deploy` para o destino `swarm`: empacotar a
+aplicação pelo runtime detectado em `deploy/deploy.json` e separar os
+processos no Docker Swarm. Para Cloudflare Workers, leia
+[cloudflare.md](cloudflare.md).
 
 ## Detecção de runtime
 
-`specsfy deploy detect` identifica o runtime por arquivos presentes no projeto, sem supor stack:
+`specsfy deploy detect` identifica o runtime pelos arquivos do projeto, sem
+supor stack. A versão da linguagem sai do manifest; o `Dockerfile` traz um
+`ARG` com essa versão e um padrão quando o manifest não diz.
 
-| Runtime em `deploy.json` | Arquivos que comprovam | Imagem final recomendada | Processos no stack |
-| --- | --- | --- | --- |
-| `laravel-php` | `artisan`, `composer.json` (`laravel/framework`) | PHP + extensões + Open Swoole (`laravel/octane`) | `app` (Octane Swoole), `worker` (`queue:work`), `scheduler` (`schedule:run` ou `schedule:work`) |
-| `laravel-go` | `go.mod` (`go.laravel.com`) | Distroless ou Alpine enxuta com binário estático | `app` (HTTP), `worker` (`queue:work`), `scheduler` (`schedule:run` ou `schedule:work`) |
-| `laravel-rust` | `Cargo.toml` (`laravel-rust`) | Debian slim enxuta com binário `release` | `app` (HTTP), `worker` (`queue:work`), `scheduler` (`schedule:run` ou `schedule:work`) |
-| `node` | `package.json` + lockfile | Node slim/alpine com apenas produção e build compilado | `app` (HTTP) e workers opcionais conforme manifest |
-| `other` | Manifest próprio do projeto | Multi-stage mínimo conforme linguagem | Definidos explicitamente em `deploy.json` |
+| Runtime | Arquivos que comprovam | Versão lida de | Imagem final | Porta padrão |
+| --- | --- | --- | --- | --- |
+| `laravel-php` | `artisan` + `laravel/framework` no `composer.json` | `composer.json` | PHP com Octane e Open Swoole | 8000 |
+| `laravel-go` | `go.mod` com `go.laravel.com` | `go.mod` | binário estático | 8080 |
+| `laravel-rust` | `Cargo.toml` com `laravel-rust` | `Cargo.toml` | binário `release` | 8080 |
+| `rails` | `Gemfile` com `rails` | `.ruby-version` ou `Gemfile` | Ruby slim com o bundle | 3000 |
+| `go` | `go.mod` | `go.mod` | binário estático | 8080 |
+| `rust` | `Cargo.toml` | `rust-toolchain` ou `rust-version` | Debian slim com o binário | 8080 |
+| `bun` | `package.json` com `bun.lock` ou `packageManager: bun` | `packageManager` | Bun slim | 3000 |
+| `node` | `package.json` | `.nvmrc` ou `engines.node` | Node slim | 3000 |
+| `python` | `pyproject.toml`, `requirements.txt` ou `manage.py` | `.python-version` ou `requires-python` | Python slim com virtualenv | 8000 |
+| `dotnet` | `*.csproj` | `TargetFramework` | ASP.NET runtime | 8080 |
+| `java` | `pom.xml` ou `build.gradle(.kts)` | `java.version`, `maven.compiler.release` ou toolchain | JRE Temurin | 8080 |
+| `other` | nenhum dos anteriores | não se aplica | não gerada | não se aplica |
 
-## Laravel em PHP (Octane + Open Swoole)
+Todo `Dockerfile` gerado é multi-stage, roda com usuário sem privilégio, tem
+`HEALTHCHECK` no caminho de saúde do runtime e usa `CMD` em forma exec para o
+processo receber `SIGTERM` no shutdown do Swarm.
 
-1. Use build multi-stage: um estágio para compilar assets (`vite build`), outro para `composer install --no-dev --optimize-autoloader` e o estágio final apenas com PHP, extensões necessárias e `openswoole`.
-2. Execute o servidor HTTP com `php artisan octane:start --server=swoole --host=0.0.0.0 --port=8000`.
-3. Separe os três processos em serviços distintos usando a mesma imagem:
-   - `app`: servidor HTTP Octane com Open Swoole;
-   - `worker`: `php artisan queue:work --sleep=3 --tries=3 --max-time=3600`;
-   - `scheduler`: `php artisan schedule:work` (ou loop controlado com `schedule:run`).
-4. Gere caches de configuração e rotas no entrypoint em runtime, nunca no build, pois segredos e variáveis vêm de `/run/secrets/` e do ambiente do Swarm.
-5. Configure o `HEALTHCHECK` apontando para o endpoint real de saúde (por exemplo `/up` ou `/health`).
+## Processos no stack
 
-## Laravel for Go
+O serviço `app` sempre existe. `worker` e `scheduler` só entram quando a
+stack tem esses processos:
 
-1. Compile o binário em estágio builder com `CGO_ENABLED=0` (quando o driver permitir) e `go build -trimpath -ldflags="-s -w" -o /out/app .`, aproveitando `--mount=type=cache` para o cache de módulos e build do Go.
-2. Compile os assets do frontend em estágio Node separado quando houver Inertia/Vite e copie o resultado para a imagem final.
-3. Copie apenas o binário, certificados CA e assets públicos para uma imagem final `gcr.io/distroless/static` ou `alpine` com usuário não root.
-4. Use a mesma imagem para os três serviços do stack:
-   - `app`: executa o binário no modo HTTP;
-   - `worker`: executa o binário com subcomando `queue:work`;
-   - `scheduler`: executa o binário com subcomando `schedule:run` ou `schedule:work`.
-5. Rode migrations em container descartável ou réplica dedicada com `migrate --force` antes de promover o rollout.
+| Runtime | `worker` | `scheduler` |
+| --- | --- | --- |
+| Laravel (PHP, Go, Rust) | `queue:work` | `schedule:work` ou `schedule:run` |
+| Rails | `bin/jobs` com `solid_queue`, ou `bundle exec sidekiq` | linha `scheduler` ou `clock` do `Procfile` |
+| Demais | linha `worker` do `Procfile` | linha `scheduler` ou `clock` do `Procfile` |
 
-## Laravel for Rust
+Sem processo declarado, o stack sai só com `app`. Quando a pessoa tiver fila
+ou agenda fora do `Procfile`, registre o comando no `Procfile` e rode
+`specsfy deploy init --force` com a confirmação dela.
 
-1. Compile o binário em estágio builder com `cargo build --release --locked`, separando o cache de dependências (`Cargo.toml` e `Cargo.lock` copiados antes de `src/`).
-2. Copie o binário compilado e os assets do frontend para uma imagem final `debian:bookworm-slim` (compatível com a glibc do builder) com usuário não root e `ca-certificates`.
-3. Use a mesma imagem para os três serviços do stack:
-   - `app`: servidor HTTP;
-   - `worker`: `queue:work`;
-   - `scheduler`: `schedule:run` ou `schedule:work`.
-4. Confira as features ativas no `Cargo.toml` (`database-postgres`, `redis`, etc.) para incluir apenas as bibliotecas de runtime realmente necessárias na imagem final.
+## Caminho de saúde
 
-## Node e outras stacks
+O healthcheck usa `/up` em Laravel e Rails, `/actuator/health` em Java
+(Spring Boot Actuator) e `/health` nos demais. Confirme que a rota existe no
+código antes do primeiro deploy; ajuste `app.healthcheck` pelo
+`specsfy deploy init` ou crie a rota na aplicação.
 
-1. Instale dependências a partir do lockfile (`npm ci`, `pnpm install --frozen-lockfile` ou `bun install --frozen-lockfile`) em estágio de build.
-2. Copie apenas o bundle compilado e dependências de produção para o estágio final.
-3. Use `ENTRYPOINT`/`CMD` em forma exec (`["node", "dist/server.js"]`) para que o processo receba `SIGTERM` corretamente no shutdown do Swarm.
+## Notas por stack
+
+- **Laravel em PHP:** o contrato de runtime de `.specsfy/Spec.md` vale:
+  Octane com Open Swoole (`--server=swoole`). Gere caches de configuração no
+  entrypoint, nunca no build, porque os segredos chegam por `/run/secrets/`.
+- **Laravel for Go e Laravel for Rust:** o runtime é o binário compilado, sem
+  Octane nem Composer; o mesmo binário atende HTTP, `queue:work` e
+  `schedule:run`.
+- **Rails:** `bundle install` sem grupos de desenvolvimento e
+  `assets:precompile` no estágio de build; `SECRET_KEY_BASE` entra como
+  Docker Secret.
+- **Go e Rust:** compile com cache de módulos (`--mount=type=cache`) e copie
+  só o binário e os certificados para a imagem final.
+- **Bun e Node:** instale pelo lockfile (`bun install --frozen-lockfile`,
+  `npm ci`, `pnpm install --frozen-lockfile`) e leve só o build e as
+  dependências de produção.
+- **Python:** Django sobe com `gunicorn <projeto>.wsgi:application`; FastAPI
+  com `uvicorn main:app`. Sem entrada reconhecida, o `CMD` gerado encerra com
+  erro até a pessoa definir o comando.
+- **.NET e Java:** publique no estágio SDK e rode no runtime enxuto; no Java,
+  confira se o Actuator está no projeto para o healthcheck.
+- **other:** o `Dockerfile` sai com aviso de atenção no topo e um `CMD` que
+  encerra com erro. Defina a imagem e o comando com a pessoa antes do build.
 
 ## Conferência obrigatória com o binário
 
-- Rode `specsfy deploy dockerfile explain` após criar ou editar o `Dockerfile` e corrija cada alerta de segurança ou cache.
-- Rode `specsfy deploy build --tag <versao>` e, em caso de falha, inspecione `specsfy deploy builds log <id>` focando na primeira linha de erro marcada.
-- Rode `specsfy deploy image layers <tag>` para conferir o tamanho por camada e garantir que compiladores, `.git`, `.env` e caches temporários não entraram na imagem final.
+- Rode `specsfy deploy dockerfile explain` após criar ou editar o
+  `Dockerfile` e corrija cada alerta de segurança ou cache.
+- Rode `specsfy deploy build --tag <versao>` e, em caso de falha, inspecione
+  `specsfy deploy builds log <id>` a partir da primeira linha de erro.
+- Rode `specsfy deploy image layers <tag>` para garantir que compiladores,
+  `.git`, `.env` e caches temporários não entraram na imagem final.

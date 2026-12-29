@@ -57,13 +57,13 @@ In `docs/` (technical collection):
 - application and delivered implementation registry;
 - database and entities (`erDiagram`);
 - test guide and summary;
-- frontend, views, Inertia React, and Tailwind 4;
+- frontend, views, React (with Inertia or the framework's own routes), and Tailwind 4;
 - native, framework, integrated, and third-party libraries/packages with version, source, and repository reference;
 - integrations and configuration keys (never secret values);
 - explicit decisions and their sources.
 
 In `.specsfy/PACKAGES.md`:
-- every npm, Composer, Go, or Cargo package found in manifests and lockfiles (including transitive local lockfile entries);
+- every npm, Composer, Bundler, pip, Go, Cargo, NuGet, Maven, or Gradle package found in manifests and lockfiles (including transitive local lockfile entries);
 - package manager, scope, name, version, short purpose, and source;
 - explicit notice when local metadata does not prove purpose.
 
@@ -74,6 +74,12 @@ Stack mapping:
 | `laravel-php` | routes, controllers, models, services, jobs, policies, Blade/Inertia, migrations, Pest/PHPUnit |
 | `laravel-go` | `routes/`, `handlers/`, `models/`, `actions/`, `jobs/`, `workflows/`, `listeners/`, `commands/`, `database/migrations/`, `tests/feature/` |
 | `laravel-rust` | `src/routes/`, `src/http/handlers/`, `src/models/`, `src/actions/`, `src/jobs/`, `src/workflows/`, `src/listeners/`, `src/console/`, `database/migrations/`, `tests/` |
+| `rails` | `config/routes.rb`, `app/controllers/`, `app/models/`, `app/jobs/`, `app/frontend/`, `db/migrate/`, `db/schema.rb`, `spec/` or `test/` |
+| `nextjs`, `tanstack-start`, `react-router` | file routes (`app/`, `src/routes/`, `app/routes/`), loaders, actions, route handlers, components, ORM schema and migrations, Vitest/Playwright |
+| `cloudflare-workers`, `bun`, `nestjs` | entry, routes or modules, bindings (D1, KV, R2, Queues), ORM schema and migrations, tests |
+| `go`, `rust` | `cmd/`, `internal/` or `src/`, handlers, SQL migrations, `*_test.go` or `tests/` |
+| `fastapi`, `django` | routers or apps, models, schemas, `urls.py`, Alembic or Django migrations, pytest |
+| `dotnet`, `spring-boot` | controllers, services, entities, EF Core or Flyway migrations, test projects |
 | Node / React / Inertia | pages, API routes, components, modules, scripts, Vitest/Jest/Playwright |
 
 ## Boundaries

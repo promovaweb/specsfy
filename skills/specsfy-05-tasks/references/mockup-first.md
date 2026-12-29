@@ -10,6 +10,14 @@ o servidor, construído pelo contrato que o mockup fixou.
 
 ## Rodada de interface
 
+Os caminhos desta referência usam o padrão do Laravel (`resources/js/`).
+Use as pastas de `stack.paths` que `specsfy project show --json` e
+`specsfy context interface` devolvem: `app/frontend/pages/` no Rails com
+Inertia, `app/` e `components/` no Next.js, `app/routes/` no React Router,
+`src/routes/` no TanStack Start e `src/pages/` e `src/components/` no Vite
+com React. Com `stack.frontend` diferente de `inertia-react`, a página
+recebe os dados falsos como props e não importa `@inertiajs/react`.
+
 Vale nas fases `specification` e `mockup`. A subseção
 `#### Fase de interface` da seção 14 recebe, para cada tela descrita na
 seção 10:
@@ -19,7 +27,7 @@ seção 10:
 | dados falsos | a função da rota em `mockup/data/<módulo>.ts` e a rota em `mockup/routes.json` | props da tela gerados com Faker e semente fixa, com as variações `default`, `empty` e `error` e as demais da spec |
 | componente | `resources/js/components/<nome>.tsx` | cada componente novo da tela, com a origem em shadcn, ReUI ou Kokonut UI |
 | story | `resources/js/components/<nome>.stories.tsx` | uma story por variação e estado do componente |
-| página | `resources/js/pages/<recurso>/<tela>.tsx` | a página Inertia que compõe os componentes e recebe as props |
+| página | `resources/js/pages/<recurso>/<tela>.tsx` | a página (Inertia quando `stack.frontend` é `inertia-react`) que compõe os componentes e recebe as props |
 
 - Use a tag `[DESIGN]` nas tarefas da rodada de interface (Ato II). Elas podem
   ser concluídas e aprovadas via `specsfy mockup approve` sem depender dos
@@ -36,7 +44,8 @@ seção 10:
 - Nenhuma tarefa desta rodada cria migration, model, controller, rota de
   servidor ou fila. Na fase `mockup`, o `specsfy gate tasks` reprova essas
   tarefas; elas ficam para a rodada de servidor.
-- Use os especialistas `specsfy-specialist-inertia`,
+- Use os especialistas `specsfy-specialist-inertia` (só com Inertia; nas
+  demais stacks, o especialista do framework, como `specsfy-specialist-nextjs`),
   `specsfy-specialist-mockup-data`, `specsfy-specialist-storybook` e
   `specsfy-specialist-ui-components` nas linhas `Especialista:` das
   tarefas.
@@ -68,16 +77,20 @@ validados. As tarefas saem desse contrato, não da memória do mockup:
 
 - uma tarefa `[CODE] [MIGRATION]` para cada estrutura nova, pelas regras de
   `Migrations` do `SKILL.md`;
-- models, Form Requests, controllers e rotas de cada tela, com o controller
-  devolvendo a mesma página Inertia e props com os mesmos nomes e tipos dos
-  dados falsos;
+- models, validação, controllers ou handlers e rotas de cada tela, com o
+  servidor entregando à mesma página props com os mesmos nomes e tipos dos
+  dados falsos (pelo Inertia, por loader, por Server Component ou por um
+  endpoint que a SPA consome, conforme a stack);
 - as ações do `mockup/routes.json` viram rotas de servidor com o mesmo
   método, o mesmo redirecionamento e a mesma mensagem;
-- um teste de página Inertia por tela, que confere o componente e o formato
-  das props do contrato, como predecessor TDD do controller;
+- um teste por tela, que confere a página e o formato das props do
+  contrato (teste de página Inertia quando há Inertia; teste do loader, da
+  rota ou do endpoint nas demais stacks), como predecessor TDD do servidor;
 - o `VERIFY` de cada tarefa de controller registra
   `specsfy compare --spec <spec>` (tool `compare_routes`) sem diferença: é
-  a mesma conferência que o Delivery Gate cobra na fase `backend`.
+  a mesma conferência que o Delivery Gate cobra na fase `backend`. Sem
+  Inertia, o `compare` é pulado com motivo e o `VERIFY` registra a revisão
+  visual da tela contra o mockup aprovado.
 
 As páginas e os componentes aprovados não são reescritos nesta rodada. Uma
 diferença necessária entre as props do mockup e as do servidor volta à spec

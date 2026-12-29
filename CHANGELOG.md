@@ -16,6 +16,19 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Adicionado
 
+- **Specsfy em qualquer stack:** o método, o guia e os validadores deixam de
+  supor Laravel. A stack é detectada pelos manifests ou declarada em
+  `.specsfy/project.json`, com `stack.paths` e `stack.commands` para pastas e
+  comandos próprios. Todas as stacks oferecidas usam React na interface.
+- **15 especialistas novos:** Rails, Go, Rust, Bun, Hono, Cloudflare Workers,
+  TanStack Start, React Router, Vite, Drizzle, NestJS, FastAPI, Django,
+  ASP.NET Core e Spring Boot, cada um com página no guia.
+- **Proteção do banco de teste por stack:** Rails, Django, Prisma, Drizzle,
+  sqlx, EF Core, Spring Boot, Workers, Go e Python têm regra própria. O nome do
+  banco precisa trazer a palavra `test` separada, e binding remoto do Workers
+  interrompe os testes.
+- Páginas `docs/user/stacks/` com o começo de cada stack, além de
+  `skills-manager.md` e `deploy-cloudflare.md`.
 - Banner da StayCloud, patrocinadora do projeto, no README.
 - Logo do Specsfy na versão vertical e só com o nome, em SVG e PNG, e a arte
   `brand/logos.png` com todas as variações no README da marca.
@@ -100,6 +113,10 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ### Alterado
 
+- `specsfy-mvp-technology` apresenta opções de stack conforme o produto, com a
+  recomendada justificada, no lugar de uma stack padrão fixa.
+- O modo `workers` de `specsfy-specialist-cloudflare` virou o especialista
+  `specsfy-specialist-cloudflare-workers`; o primeiro fica com DNS e segurança.
 - **Novo logo do Specsfy (Encaixe):** o símbolo agora é um S formado por duas peças iguais, a especificação e o código provado, em verde-floresta e lima. O nome aparece em minúsculas e em curvas, sem depender de fonte instalada, e há versões em uma cor. As cores da interface não mudaram.
 - **Ícone nas skills:** as 53 skills base e os 33 especialistas levam o ícone e a cor da marca no `agents/openai.yaml`.
 - **Skills do método atualizadas para o Specsfy 2.0:** `specsfy-01-inbox` a `specsfy-06-implement`, `specsfy-milestones`, `specsfy-mockup-review` e `specsfy-documentator` reescritas em inglês com saída no idioma configurado em `.specsfy/project.json`, alinhadas aos quatro atos (`I Definir`, `II Mockup`, `III Planejar`, `IV Entregar`), aos 10 blocos de `spec.json#contract` com marcadores estáveis no `spec.md`, às fases da milestone (`definition`, `mockup`, `construction`, `launch`), ao protocolo MCP de perguntas (`questions_ask`) e à paridade entre Laravel PHP, Laravel for Go e Laravel for Rust.

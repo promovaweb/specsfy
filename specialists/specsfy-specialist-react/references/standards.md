@@ -1,6 +1,23 @@
 # Padrões e referências React
 
-Revisado em 2026-11-20 contra: React 19.3 (react.dev, blog de 19.2 e 19.3) e React Compiler 1.0.
+Revisado em 2026-12-29 contra a documentação oficial do React 19 (Actions,
+`<Activity>`, `useEffectEvent`, `<ViewTransition>`, Fragment refs) e React
+Compiler. Confirme sempre a versão exata no `package.json` e lockfile do
+projeto antes de usar APIs recentes.
+
+## Como o React se liga a cada servidor
+
+Os componentes reutilizáveis ficam desacoplados do transporte (recebem dados
+e callbacks por props). Apenas a camada de página/rota conhece o servidor:
+
+| Modelo de servidor | Como a tela recebe dados | Como envia mutações | Especialista parceiro |
+| --- | --- | --- | --- |
+| SPA com Vite + API (Go, Rust, FastAPI, Workers, Node) | `fetch` tipado ou TanStack Query com cache e invalidação | `fetch` / `useMutation` / `useActionState` com validação | `specsfy-specialist-vite` + especialista da API |
+| Inertia (Laravel PHP/Go/Rust, Rails, Django) | Props enviadas pelo servidor via `usePage()` / props da página | `useForm()` ou `<Form>` do Inertia com redirect e flash | `specsfy-specialist-inertia` + especialista do backend |
+| Next.js App Router | Server Components (async) passando props serializáveis a Client Components folha | Server Actions (`"use server"`) com `useActionState` e `updateTag` | `specsfy-specialist-nextjs` |
+| TanStack Start | `loader` + `Route.useLoaderData()` com `createServerFn` | `createServerFn({ method: 'POST' })` + `router.invalidate()` | `specsfy-specialist-tanstack-start` |
+| React Router (modo framework) | `loader` + `loaderData` tipado por `+types` | `<Form method="post">` ou `useFetcher()` + `action` com revalidação automática | `specsfy-specialist-react-router` |
+| Cloudflare Workers + React | `@cloudflare/vite-plugin` servindo SPA + `/api/*` na mesma origem (ou SSR via framework) | `fetch('/api/...')` ou mutação do framework | `specsfy-specialist-cloudflare-workers` |
 
 ## Onde o estado deve morar
 
@@ -9,133 +26,87 @@ Revisado em 2026-11-20 contra: React 19.3 (react.dev, blog de 19.2 e 19.3) e Rea
 | Só um componente lê e escreve | `useState` local nesse componente |
 | Dois componentes irmãos precisam do mesmo valor | Elevar ao ancestral comum mais próximo, não ao topo da árvore |
 | Muitos componentes distantes leem, poucos escrevem | `useReducer` + `Context` isolado por responsabilidade |
-| Dado pertence ao servidor (lista, registro, sessão) | Biblioteca de data fetching (cache, revalidação) — não duplicar em `useState` |
-| Transição com múltiplos eventos relacionados | `useReducer`, uma máquina de estados explícita em vez de vários booleanos |
+| Dado pertence ao servidor (lista, registro, sessão) | Loader do framework, Inertia ou biblioteca de data fetching (não duplicar em `useState`) |
+| Transição com múltiplos eventos relacionados | `useReducer` como máquina de estados explícita |
 
-Regra geral: comece pelo estado mais local possível e suba apenas quando dois
-consumidores realmente divergem sem ele. Descer estado depois é sempre mais
-barato que desacoplar um god-context depois.
+## Actions e formulários (React 19)
 
-## Effects: quando usar e quando não
+- `useActionState(action, initialState)` gerencia estado retornado, erros por
+  campo e booleano `isPending` para ações assíncronas ligadas a `<form action={...}>`.
+- `useFormStatus()` (de `react-dom`) lê o estado `pending` do formulário pai
+  a partir de um componente filho de botão, sem precisar repassar props.
+- `useOptimistic(state, updateFn)` mostra o estado otimista imediato durante
+  uma Transition/Action e reverte automaticamente se a ação falhar.
+- `use(promise | context)` lê promessas em conjunto com `<Suspense>` e
+  permite ler Context condicionalmente.
+
+## Effects e Effect Events
 
 `useEffect` sincroniza um componente com um sistema **fora** do React (DOM,
-subscription de terceiros, WebSocket, `localStorage`, timers, medição de
-layout). Não é para:
+subscription, WebSocket, `localStorage`, timers). Não use para:
 
-- Computar um valor a partir de props/state já disponíveis — calcule direto
-  no corpo do componente, ou use `useMemo` se o cálculo for caro.
-- Resetar estado quando uma prop muda — troque a `key` do componente para
-  remontá-lo, em vez de um effect que chama `setState`.
-- Encadear um `setState` que dispara outro effect — geralmente é um evento de
-  usuário, não uma sincronização; mova a lógica para o handler.
-- Buscar dados sem cancelamento: todo fetch em effect precisa checar se o
-  componente ainda está montado ou usar `AbortController`, senão uma resposta
-  atrasada de uma requisição obsoleta sobrescreve o estado mais recente
-  ("race condition" clássica de fetch-in-effect). A documentação do React
-  recomenda buscar dados fora de effects quando houver framework, cache ou
-  biblioteca de data fetching; o effect é o recurso de última instância.
+- Computar valor a partir de props/state já disponíveis: calcule no render.
+- Resetar estado quando uma prop muda: troque a `key` do componente.
+- Encadear `setState` que dispara outro effect: mova para o handler ou Action.
+- Buscar dados sem cancelamento: todo fetch em effect precisa de
+  `AbortController` para evitar race condition; prefira loader do framework
+  ou biblioteca de data fetching.
 
-## Effect Events
+`useEffectEvent` cria uma função que lê os valores mais recentes de props e
+state sem entrar no array de dependências do effect. Use apenas para lógica
+que não deve reconectar a subscription; nunca para omitir dependência real.
 
-`useEffectEvent` (React 19.2+) cria uma função que sempre lê os valores mais
-recentes de props e state sem entrar no array de dependências.
-
-- Use para lógica que pertence ao effect mas não deve reexecutá-lo, como uma
-  notificação disparada por conexão ou um callback de `setInterval` que precisa
-  do contador atual.
-- Não use para esconder dependência: se o valor deve reexecutar o effect, ele
-  continua no array.
-- A função só pode ser chamada de dentro de effects ou de outro Effect Event,
-  não durante o render, em handler de evento ou passada como prop. A identidade
-  dela muda a cada render de propósito, e o lint recusa incluí-la em
-  dependências.
-
-## Listas e identidade
+## Listas, Context e Concorrência
 
 - `key` vem do dado (id estável), nunca do índice do array quando itens podem
-  ser inseridos, removidos ou reordenados — índice como key faz o React
-  reconciliar o elemento errado e vaza estado local entre itens diferentes.
-- Evite gerar a key no render (`key={Math.random()}` ou `key={crypto.randomUUID()}`
-  a cada render) — isso força remount total a cada atualização.
+  ser inseridos, removidos ou reordenados, e nunca gerada no render
+  (`Math.random()`, `crypto.randomUUID()`).
+- Um `Context.Provider` cobre a menor árvore necessária e separa valores de
+  alta frequência (texto digitado) de valores estáveis (tema).
+- `useTransition`/`startTransition` e `useDeferredValue` mantêm digitação e
+  cliques responsivos durante atualizações pesadas.
+- `<Activity mode="hidden">` preserva estado e DOM enquanto destrói effects
+  de abas e painéis ocultos (garanta cleanup em `<video>`, `<audio>`,
+  `<iframe>`).
+- `<ViewTransition>` anima entrada, saída e transição dentro de uma
+  Transition (`startTransition`, `useDeferredValue` ou revelação de
+  `Suspense`).
 
-## Context
+## React Compiler e Memoização
 
-- Um `Context.Provider` deve cobrir a menor árvore que realmente precisa do
-  valor. Um único context "global" com todo o estado da aplicação
-  rerenderiza qualquer consumidor a cada mudança de qualquer campo.
-- Separe contexts por frequência de mudança: um valor que muda a cada tecla
-  (ex.: texto de busca) não deve estar no mesmo provider que preferências
-  raramente alteradas (ex.: tema).
-- Para estado compartilhado com atualizações de alta frequência e muitos
-  consumidores, considere uma biblioteca de estado externa com seletor
-  granular em vez de `Context` puro.
-
-## Concorrência e Suspense
-
-- `useTransition`/`startTransition` marca uma atualização como não urgente
-  (ex.: filtrar uma lista grande) sem bloquear a interação em andamento
-  (digitação, clique).
-- `useDeferredValue` adia a parte não urgente da UI que depende de um valor,
-  mantendo a entrada responsiva enquanto a lista antiga continua visível.
-- `Suspense` e error boundaries devem envolver apenas o boundary que sabe se
-  recuperar (mostrar fallback, tentar de novo) — não a aplicação inteira, ou
-  qualquer suspensão profunda derruba toda a UI.
-- `<Activity mode="hidden">` (React 19.2+) oculta com `display: none`, preserva
-  estado e DOM e destrói os effects. Use para abas, painéis e formulários que
-  serão reabertos; adicione cleanup a efeitos de `<video>`, `<audio>` e
-  `<iframe>`, que continuam ativos com o DOM preservado.
-- Formulários com Server Action ou action assíncrona usam `useActionState`
-  para estado pendente e erro, `useFormStatus` para o botão de envio e
-  `useOptimistic` para refletir a mudança antes da confirmação do servidor.
-- `<ViewTransition>` (React 19.3+) anima entrada, saída, atualização e
-  compartilhamento dentro de uma Transition; fora de `startTransition`,
-  `useDeferredValue` ou revelação de Suspense a atualização é urgente e não
-  anima.
-
-## Memoização
-
-- `memo`, `useMemo` e `useCallback` têm custo de comparação e de memória; cada
-  um só compensa quando: (a) o cálculo/render evitado é comprovadamente caro,
-  ou (b) a referência estável evita um re-render em cascata medido, ou (c) é
-  exigido por uma dependência de outro hook. Meça (profiler, contagem de
-  renders) antes de aplicar — memoização especulativa piora legibilidade sem
-  ganho.
-- Com React Compiler 1.0 habilitado no build, a documentação oficial diz que o
-  compilador cuida da memoização e elimina a necessidade de `useMemo`,
-  `useCallback` e `React.memo`. Não duplique a otimização; mantenha memo manual
-  apenas em código fora do escopo do compilador ou com medição que a
-  justifique.
+- Com React Compiler habilitado no build (plugin Babel/Vite ou opção nativa
+  do framework), o compilador memoiza automaticamente componentes e valores
+  que seguem as Rules of React.
+- Não adicione `React.memo`, `useMemo` ou `useCallback` por hábito: mantenha
+  memoização manual apenas com medição de profiler ou em código fora do
+  escopo do compilador.
+- Mantenha componentes puros durante o render (sem mutar props, objetos
+  recebidos ou variáveis externas) para que o React Compiler otimize sem
+  bailout.
 
 ## Testes
 
-- Teste pela experiência de quem usa: texto visível, papel ARIA, valor de
-  input, foco — nunca por nome de hook interno ou estrutura de componente.
+- Teste pela experiência observável: texto visível, papel ARIA, valor de
+  input, foco e transições, nunca por detalhes internos de hooks.
 - Cubra todos os estados modelados (nominal, loading, empty, error, stale,
-  optimistic) e o caminho de recuperação de erro, não só o caminho feliz.
-- Trate warnings do React no console como falha de teste, não ruído — eles
-  geralmente indicam key ausente, hook fora de ordem ou `setState` após
-  unmount.
+  optimistic) e a recuperação de erro.
+- Trate warnings do React no console (keys, ordem de hooks, hydration) como
+  falha de teste.
 
 ## Fontes oficiais
 
 - React: https://react.dev/
+- React 19: https://react.dev/blog/2024/12/05/react-19
 - React 19.2 (Activity e useEffectEvent): https://react.dev/blog/2025/10/01/react-19-2
-- React 19.3 (View Transitions, Fragment refs e browser): https://react.dev/blog/2026/09/09/react-19-3
-- Pensando em React: https://react.dev/learn/thinking-in-react
+- React 19.3 (ViewTransition e Fragment refs): https://react.dev/blog/2026/09/09/react-19-3
+- React Compiler: https://react.dev/learn/react-compiler
 - Managing State: https://react.dev/learn/managing-state
 - You Might Not Need an Effect: https://react.dev/learn/you-might-not-need-an-effect
-- Synchronizing with Effects: https://react.dev/learn/synchronizing-with-effects
-- Separating Events from Effects: https://react.dev/learn/separating-events-from-effects
+- useActionState: https://react.dev/reference/react/useActionState
+- useFormStatus: https://react.dev/reference/react-dom/hooks/useFormStatus
+- useOptimistic: https://react.dev/reference/react/useOptimistic
 - useEffectEvent: https://react.dev/reference/react/useEffectEvent
 - Activity: https://react.dev/reference/react/Activity
 - ViewTransition: https://react.dev/reference/react/ViewTransition
-- useActionState: https://react.dev/reference/react/useActionState
-- useOptimistic: https://react.dev/reference/react/useOptimistic
-- useDeferredValue: https://react.dev/reference/react/useDeferredValue
-- Escape Hatches: https://react.dev/learn/escape-hatches
-- startTransition: https://react.dev/reference/react/startTransition
-- React Compiler 1.0: https://react.dev/blog/2025/10/07/react-compiler-1
-- React Compiler: https://react.dev/learn/react-compiler
-- Profiler: https://react.dev/reference/react/Profiler
 - Testing Library guiding principles: https://testing-library.com/docs/guiding-principles/
 - WAI-ARIA APG: https://www.w3.org/WAI/ARIA/apg/

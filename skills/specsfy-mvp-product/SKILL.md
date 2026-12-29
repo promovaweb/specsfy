@@ -62,7 +62,7 @@ context has not been verified in this session. Reuse the confirmed project root.
    `[business]` / `[negócio]` so `specsfy milestones import-mvp` keeps them in
    `MVP.md` only.
 5. Keep SaaS modules stack-agnostic at the feature level so `M01` specs work
-   identically across Laravel PHP, Laravel for Go, and Laravel for Rust.
+   identically on any server stack recorded in `stack.backend`.
 6. Record roles, permissions, critical business rules, and explicit exclusions
    (with reason to defer and trigger to revisit) in `.specsfy/mvp.json`.
 7. When scope grows, ask one focused question about which end-to-end outcome

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Especialista - React Router"
+  short_description: "React Router em modo framework com loaders, actions, typegen e SSR"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-specialist-react-router para orientar esta tarefa com padrões e validação especializados."

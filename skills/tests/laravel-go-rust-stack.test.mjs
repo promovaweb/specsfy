@@ -29,6 +29,9 @@ test('setup e atualização registram a mesma stack para cada raiz de manifest',
     '| Testes | cargo test | `services/api/Cargo.toml` (`laravel-rust`) |',
     '| Linguagem | Go | tools/go.mod |',
     '| Linguagem | Rust | tools/Cargo.toml |',
+    // Go e Rust sem Laravel também registram o runner de teste da linguagem.
+    '| Testes | go test | `tools/go.mod` |',
+    '| Testes | cargo test | `tools/Cargo.toml` |',
   ].sort();
   const stack = join(root, '.specsfy', 'STACK.md');
   /** Lê apenas as linhas de tecnologias geradas na fixture. */

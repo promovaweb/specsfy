@@ -1,6 +1,6 @@
 ---
 name: specsfy-06-implement
-description: "Executes a specification across Act II (Mockup) and Act IV (Deliver) in four modes: `tests` (derive executable TDD tests from spec Gherkin, prove RED, run RED-GREEN-REFACTOR, audit traceability without executing `.feature` files), `mockup` (Act II interactive Inertia React + Tailwind 4 mockup with Faker data from `model`, simulated `BR-NNN` rules, role switcher, theme, and Storybook stories), `server` (Act IV backend implementation from the frozen contract in PHP, Go, or Rust), and `implement` (execute ordered tasks with evidence and close the Delivery Gate). Never hand-edits `spec.json`; uses the binary for status, flags, evidence, questions, and chat. Also runs on automatic handoff. Do not use to decompose tasks (specsfy-05-tasks) or change agreed behavior (specsfy-update-spec)."
+description: "Executes a specification across Act II (Mockup) and Act IV (Deliver) in four modes: `tests` (derive executable TDD tests from spec Gherkin, prove RED, run RED-GREEN-REFACTOR, audit traceability without executing `.feature` files), `mockup` (Act II interactive React + Tailwind 4 mockup, with Inertia when the stack uses it, with Faker data from `model`, simulated `BR-NNN` rules, role switcher, theme, and Storybook stories), `server` (Act IV backend implementation from the frozen contract on the declared stack), and `implement` (execute ordered tasks with evidence and close the Delivery Gate). Never hand-edits `spec.json`; uses the binary for status, flags, evidence, questions, and chat. Also runs on automatic handoff. Do not use to decompose tasks (specsfy-05-tasks) or change agreed behavior (specsfy-update-spec)."
 ---
 
 # Execute and Deliver the Specification (Act II Mockup & Act IV Deliver)
@@ -23,8 +23,8 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 | Mode | When to use | Read and follow |
 | --- | --- | --- |
 | `tests` | TDD, BDD-derived tests, RED proof, RED-GREEN-REFACTOR, traceability or acceptance audit; `specsfy-05-tasks` requested a RED predecessor | [references/tests.md](references/tests.md) |
-| `mockup` | Milestone phase is `mockup` (Act II) and the spec has a user interface: Inertia React + Tailwind 4 pages, free catalog components (shadcn/ui, ReUI, Kokonut UI, etc.), Faker data from section 9 (`Modelo de dados`) of `spec.md`, simulated `BR-NNN` rules, role switcher, theme tokens, Storybook stories, and `mockup/routes.json` | [references/implement.md](references/implement.md) and [references/mockup.md](references/mockup.md) |
-| `server` | Milestone phase is `construction` (Act IV) after `specsfy mockup approve --spec <specs of the milestone>`: migrations, API/jobs/policies from `specsfy backend contract <spec>` across `laravel-php`, `laravel-go`, or `laravel-rust` | [references/implement.md](references/implement.md) and [references/servidor.md](references/servidor.md) |
+| `mockup` | Milestone phase is `mockup` (Act II) and the spec has a user interface: React + Tailwind 4 pages in the folders of `stack.paths`, free catalog components (shadcn/ui, ReUI, Kokonut UI, etc.), Faker data from section 9 (`Modelo de dados`) of `spec.md`, simulated `BR-NNN` rules, role switcher, theme tokens, Storybook stories, and `mockup/routes.json` | [references/implement.md](references/implement.md) and [references/mockup.md](references/mockup.md) |
+| `server` | Milestone phase is `construction` (Act IV) after `specsfy mockup approve --spec <specs of the milestone>`: migrations, API/jobs/policies from `specsfy backend contract <spec>` on the declared `stack.backend` (Laravel, Rails, Next.js, Go, FastAPI, and others) | [references/implement.md](references/implement.md) and [references/servidor.md](references/servidor.md) |
 | `implement` | General Act IV delivery with `Plan Gate: Passed` (`Status: Planned` or `Implementing`) | [references/implement.md](references/implement.md) |
 
 1. Inspect `spec.md`, `spec.json` (read-only when present), and `specsfy project show` (`project_show`) when the mode is not explicit:
@@ -38,7 +38,7 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 Before every task, inspect the spec's specialists table and the task's `Specialist:` items. Follow [references/specialists-implement.md](references/specialists-implement.md) in implementation modes and [references/specialists-tests.md](references/specialists-tests.md) in `tests` mode.
 
 For every UI task (Act II `mockup` or Act IV frontend):
-- Stack is **Inertia React + Tailwind 4**.
+- Stack is **React + Tailwind 4** on the declared `stack.frontend`; pages and components live in the folders of `stack.paths` (Inertia pages only when the frontend is `inertia-react`).
 - Reuse and adapt components from free React + Tailwind systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, Magic UI, Aceternity UI free, Origin UI — recording origin & license) before building from scratch.
 - Apply the project's theme via `specsfy theme show` / `theme.css` (`specsfy-design-system`) and review every screen with `specsfy-design-review` and `specsfy-design-viewspec` before `EVIDENCE`, recording the mobile and desktop captures in the spec.
 
@@ -73,7 +73,7 @@ Tests never run against the development database. Before running any test, suite
 specsfy gate database --project <root> --command "<intended-command>"
 ```
 
-Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root> --command "<intended-command>"`). Proceed only on `SAFE`. On `PENDING`, fix `.env.testing` first; on `IGNORED`, discard the command.
+Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root> --command "<intended-command>"`). Proceed only on `SAFE`. On `PENDING`, fix the test database of the stack first (`.env.testing` in Laravel PHP, the `test` block of `config/database.yml` in Rails, `.env.test` with a test `DATABASE_URL` in Node, Bun, Go and FastAPI, and the rules of `.specsfy/Spec.md` for the others); on `IGNORED`, discard the command.
 
 Every migration includes a `SPEC-NNNN` comment linking it to the spec. After applying a migration on the test DB, run `specsfy database sync` (`database_sync`) and `specsfy database check` (`database_check`), confirming in `specsfy database show` that planned lines became applied. Any `type-mismatch`, `nullable-mismatch`, or `pending-drop` warning must be resolved in the migration or via `specsfy-update-spec` before closing the task.
 
@@ -94,7 +94,7 @@ do campo `Status` na spec.
 
 ## Mandatory Test Execution Queue
 
-Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test` (`project_test`)—**never** invoke the stack test runner directly (`php artisan test`, `go test`, `cargo test`, `bun test`, `npm test`, `vitest`, `playwright`). Specsfy coordinates a machine-wide FIFO test queue (default `1` concurrent run across all projects, plus one lock per project) so parallel agents do not overload the machine. If another run is active, wait in the queue—Specsfy starts your run automatically when a slot opens and removes stale locks from dead processes automatically (`specsfy testing queue` inspects who is running and waiting).
+Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test` (`project_test`)—**never** invoke the stack test runner directly (`php artisan test`, `bin/rails test`, `rspec`, `pytest`, `go test`, `cargo test`, `bun test`, `dotnet test`, `npm test`, `vitest`, `playwright`). Specsfy coordinates a machine-wide FIFO test queue (default `1` concurrent run across all projects, plus one lock per project) so parallel agents do not overload the machine. If another run is active, wait in the queue—Specsfy starts your run automatically when a slot opens and removes stale locks from dead processes automatically (`specsfy testing queue` inspects who is running and waiting).
 
 ## Commands & MCP Tools
 

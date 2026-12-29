@@ -10,7 +10,9 @@ function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => ignored.has(entry.name) ? [] : entry.isDirectory() ? files(join(directory, entry.name)) : entry.isFile() ? [join(directory, entry.name)] : []);
 }
 test('fontes do workspace não incluem scripts Python', () => {
-  assert.deepEqual(files(ROOT).filter(path => path.endsWith('.py')).map(path => relative(ROOT, path)), []);
+  assert.deepEqual(files(ROOT).filter(path => path.endsWith('.py')).map(path => relative(ROOT, path))
+    // Exemplos de leitura das stacks em Python: material do especialista, nunca executado pelo workspace.
+    .filter(path => !/^specialists\/specsfy-specialist-(?:django|fastapi)\/examples\//.test(path)), []);
 });
 test('workflows e wrappers Shell executam ferramentas nativas sem Python', () => {
   for (const path of files(join(ROOT, '.github/workflows')).filter(path => /\.ya?ml$/.test(path))) {

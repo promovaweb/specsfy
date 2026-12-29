@@ -223,6 +223,14 @@ Não use para:
   `specsfy-specialist-n8n` e `specsfy-specialist-cloudflare` entregam os
   sinais de dados, execução e borda que este especialista transforma em SLO,
   alerta e dashboard.
+- `specsfy-specialist-go` para logs estruturados com `log/slog` e propagação de contexto em serviços Go.
+- `specsfy-specialist-rust` para instrumentação `tracing` e `tower_http::trace::TraceLayer` em serviços Rust.
+- `specsfy-specialist-cloudflare-workers` para logs estruturados, `cf observability tail` e limites de CPU/memória na borda.
+- `specsfy-specialist-nestjs` para logs JSON (`nestjs-pino`), healthcheck `/healthz` e métricas de filas BullMQ.
+- `specsfy-specialist-fastapi` para telemetria ASGI, `/healthz` e diagnóstico de bloqueio de event loop no FastAPI.
+- `specsfy-specialist-django` para instrumentação de requests, queries ORM e workers de tarefas no Django.
+- `specsfy-specialist-dotnet` para OpenTelemetry, logs estruturados e probes `/healthz` no ASP.NET Core.
+- `specsfy-specialist-spring-boot` para Actuator (`/actuator/health`), Micrometer, MDC e OpenTelemetry no Spring Boot.
 
 Leia [references/standards.md](references/standards.md) para os pilares de
 observabilidade, frameworks de dashboard (RED/USE), SLIs/SLOs, sinais por tipo

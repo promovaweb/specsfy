@@ -34,13 +34,13 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 ## Mandatory Database Protection
 
-Before planning or releasing any `[TEST]` task in Laravel (PHP, Go, or Rust), run:
+Before planning or releasing any `[TEST]` task, on any stack, run:
 
 ```bash
 specsfy gate database --project <root>
 ```
 
-Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root>`). Keep `.env.testing`, `APP_ENV=testing`, and a dedicated test database distinct from `.env`. Never include destructive commands (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`, `DROP DATABASE/SCHEMA/TABLE`, `TRUNCATE`). `RefreshDatabase` and `DatabaseMigrations` are accepted only with in-memory SQLite (`DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`), as confirmed by the gate; on any other database plan `DatabaseTransactions`. On `PENDING`, halt test planning; on `IGNORED`, discard the command.
+Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root>`). In Laravel PHP keep `.env.testing`, `APP_ENV=testing`, and a dedicated test database distinct from `.env`; on the other stacks the gate applies the equivalent rule listed in `.specsfy/Spec.md` (Rails `test` block, Django `test_` database, `.env.test` with a test `DATABASE_URL`, `#[sqlx::test]`, EF Core in-memory or Testcontainers, Spring test datasource). Never include destructive commands (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`, `DROP DATABASE/SCHEMA/TABLE`, `TRUNCATE`). `RefreshDatabase` and `DatabaseMigrations` are accepted only with in-memory SQLite (`DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`), as confirmed by the gate; on any other database plan `DatabaseTransactions`. On `PENDING`, halt test planning; on `IGNORED`, discard the command.
 
 ## Preconditions
 
@@ -58,7 +58,7 @@ Read [references/mockup-first.md](references/mockup-first.md) and [references/sp
 
 During milestone phase `mockup` (before `specsfy mockup approve --spec <specs of the milestone>`):
 - Group interface tasks under `#### Fase de interface` (or `#### Interface phase`) in section 14 of `spec.md`, with at least one dedicated `[DESIGN]` task per screen described in section 10 of `spec.md`.
-- Cover: fake data generated from the data model in section 9 of `spec.md`, simulated `BR-NNN` rules, role switcher driven by permissions in `spec.md`, Inertia React + Tailwind 4 pages, primary navigation/menus from `navigation`, forms and actions in section 10, Storybook stories, and theme tokens (`specsfy theme show` / `theme.css`).
+- Cover: fake data generated from the data model in section 9 of `spec.md`, simulated `BR-NNN` rules, role switcher driven by permissions in `spec.md`, React + Tailwind 4 pages in the folders of `stack.paths` (Inertia pages when `stack.frontend` is `inertia-react`), primary navigation/menus from `navigation`, forms and actions in section 10, Storybook stories, and theme tokens (`specsfy theme show` / `theme.css`).
 - Reference components from free React + Tailwind 4 visual systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, Magic UI, Aceternity UI free, Origin UI, recording origin & license) and `specsfy-design*` skills. Cite the linked `viewspec/<id>-<slug>/VIEWSPEC.md` and the checklist IDs each task executes.
 - Include `Specialist: specsfy-specialist-ui-components (components)` on React screen tasks and a task to update `INTERFACE.md`.
 - Do **not** schedule server implementation (`Act IV`) while the milestone is in `mockup`.
@@ -71,7 +71,7 @@ Once the milestone mockup is approved (`specsfy mockup approve --spec <specs of 
 - **Tests & TDD:**
   - Headless slices may group ACs of the same requirement (`US`/`FR`/`NFR`) into one `[TEST] [TDD]` task when the test file declares a dedicated `SPECSFY:` marker per `AC`. UI slices keep one `[TEST] [TDD]` task per `AC`.
   - Never create tasks for `.feature` files or Gherkin step definitions.
-  - Use Pest for PHP, `go test` for Laravel for Go, `cargo test` for Laravel for Rust, and Vitest/declared `scripts.test` for Node/React.
+  - Use the runner of `stack.commands.test` first. Without it: Pest for PHP, `go test` for Go, `cargo test` for Rust, RSpec or `bin/rails test` for Rails, pytest for FastAPI and Django (or `manage.py test`), `bun test` for Bun, `dotnet test` for .NET, Maven or Gradle for Spring Boot, and Vitest/declared `scripts.test` for Node/React.
   - Every `[CODE]` task must depend on its slice's `[TEST] [TDD]` predecessor with observed RED.
   - Every `[CODE]` task requires independent documentation sync (`specsfy-documentator` / `specsfy-docs`) before closing `EXECUTE`.
   - When an `AC` depends on a new table, mark in `VERIFY` which assertions are `pendente de schema` (schema-pending), such as pagination, validity, and no-write after a `403`. For each one, name the `[MIGRATION]` task that unblocks it and the later task and step that verify it, and repeat those links in `EVIDENCE`.
@@ -111,6 +111,10 @@ Nas transições pelo CLI, use `specsfy specs transition <id> in-progress`
 Este exemplo cobre somente a criação de um empréstimo sobre uma tabela já
 existente. `AC-001` cobre cadastro válido, `AC-002` cobre campos inválidos e
 `AC-003` cobre acesso negado. Os três cobrem `US-001` e `FR-001`.
+O exemplo usa Laravel em PHP. Em outra stack, troque os caminhos pelos de
+`stack.paths` (`app/frontend/pages/` no Rails, `app/` no Next.js,
+`src/pages/` no Vite com React) e os testes e o servidor pelos da stack
+(`spec/requests/` com RSpec, `tests/` com pytest, `*_test.go`).
 Na seção 14, planeje primeiro a tela do Ato II:
 
 ```markdown

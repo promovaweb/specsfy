@@ -62,7 +62,7 @@ context has not been verified in this session. Reuse the confirmed project root.
    changes, direct support) whenever they cut build time without hiding product
    learning; record the responsible owner and SLA in `manual-processes`.
 6. Keep SaaS operational modules stack-agnostic so they import cleanly as `M01`
-   specs across Laravel PHP, Laravel for Go, and Laravel for Rust.
+   specs on any server stack recorded in `stack.backend`.
 7. Return covered fields, the updated `tenancy` block, and remaining gaps to
    `specsfy-00-mvp`.
 

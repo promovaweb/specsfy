@@ -18,28 +18,33 @@ entrega exatamente as props que os dados falsos entregavam.
    `backend_contract`): página, props com os tipos JSON de cada chave,
    props compartilhadas e ações com método, redirecionamento e campos
    validados. Ele vem da função de dados de `mockup/data/` e dos tipos da
-   página em `resources/js/pages/`, e é o formato que o controller entrega.
+   página na pasta de páginas de `stack.paths` (`resources/js/pages/` no
+   Laravel), e é o formato que o servidor entrega.
 3. Siga o `Registro de trabalho` de `.specsfy/Spec.md`: `agents roles resolve`
    (as tarefas de servidor resolvem para o papel `code`) e
    `tasks status <spec> TNNN in_progress`.
 
 ## Regras
 
-- O controller devolve a mesma página Inertia da rota do mockup
-  (`Inertia::render('Customers/Index', [...])` no Laravel em PHP, e o
-  equivalente em Laravel for Go e Laravel for Rust), com props de mesmos
-  nomes e tipos.
+- O servidor entrega à mesma página da rota do mockup props de mesmos nomes
+  e tipos. Com Inertia: `Inertia::render('Customers/Index', [...])` no Laravel
+  em PHP, `render inertia: 'customers/index', props: {...}` no Rails (o nome é o caminho do arquivo em `app/frontend/pages/`) e o
+  equivalente em Laravel for Go, Laravel for Rust e Django. Sem Inertia: o
+  loader no React Router e no TanStack Start, o Server Component no Next.js
+  ou o endpoint JSON que a página da SPA consome.
 - Cada ação de `mockup/routes.json` vira rota de servidor com o mesmo
   método, o mesmo redirecionamento e a mesma mensagem de flash. A validação
-  fica num Form Request.
-- O predecessor TDD de cada controller é um teste de página Inertia que
-  confere o componente e o formato das props.
+  fica no mecanismo da stack (Form Request no Laravel, strong parameters e
+  validações do model no Rails, schema no FastAPI, Zod no Node).
+- O predecessor TDD de cada controller ou handler é um teste que confere a
+  página e o formato das props (teste de página Inertia quando há Inertia).
 - Não reescreva página nem componente aprovado. Diferença necessária nas
   props volta à spec pela skill `specsfy-update-spec`; componente alterado
   perde a aprovação do Storybook e precisa de nova aprovação da pessoa.
-- Use o especialista da stack de servidor (`specsfy-specialist-laravel`,
-  `specsfy-specialist-laravel-go` ou `specsfy-specialist-laravel-rust`) e
-  `specsfy-specialist-inertia`.
+- Use o especialista da stack de servidor que `specsfy skills detect`
+  recomenda (por exemplo `specsfy-specialist-laravel`,
+  `specsfy-specialist-rails` ou `specsfy-specialist-nextjs`) e
+  `specsfy-specialist-inertia` quando a stack usa Inertia.
 
 ## Comparar
 
@@ -55,6 +60,7 @@ resultado em `.specsfy/compare.json`.
 | `match` | siga para o fechamento |
 | `different` (saída 10) | corrija o controller pelas chaves listadas (`missing`, `extra`, `type`, `page`) e rode de novo; diferença que precisa ficar volta à spec pela `specsfy-update-spec` |
 | `skipped` | a rota pede sessão: configure `servers.app.login` (rota de login de desenvolvimento) ou `.specsfy/run/app-cookie` e rode de novo |
+| `skipped` sem Inertia | o frontend não é `inertia-react`: o `compare` não lê as props da resposta; registre a revisão visual da tela contra o mockup aprovado no item `VISUAL` |
 | sem endereço (saída 11) | suba a aplicação ou passe `--url` |
 
 O Delivery Gate do `mockup-first`, nas fases `backend` e `delivered`,

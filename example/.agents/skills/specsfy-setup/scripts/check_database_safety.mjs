@@ -9,6 +9,7 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { parseEnv as parseDotenv } from "node:util";
 import { readLaravelManifests } from "./inspect_interface.mjs";
+import { inspectOtherStack } from "./database_stacks.mjs";
 
 const arguments_ = process.argv.slice(2);
 const value = (flag) => {
@@ -36,6 +37,20 @@ const destructiveCommands = [
   /\bDROP\s+(?:DATABASE|SCHEMA|TABLE)\b/iu,
   /\bTRUNCATE(?:\s+TABLE)?\b/iu,
   /--force-reset\b/iu,
+  // Equivalentes nas demais stacks: Flyway, Liquibase, EF Core, sqlx, Alembic, Django, Prisma, Drizzle, Go, TypeORM, Sequelize e D1.
+  /\bflyway\b[^\n]*\bclean\b|\bflywayClean\b|\bflyway:clean\b/iu,
+  /\bliquibase\b[^\n]*\b(?:drop-?all|dropAll|rollback)\b/iu,
+  /\bdotnet\s+ef\s+(?:database\s+drop|migrations\s+remove)\b/iu,
+  /\bsqlx\s+(?:database\s+(?:drop|reset)|migrate\s+revert)\b/iu,
+  /\balembic\b[^\n]*\bdowngrade\b/iu,
+  /\bmanage\.py\s+(?:reset_db|sqlflush|migrate\s+\S+\s+zero)\b|\bdjango-admin\s+flush\b/iu,
+  /\bprisma\s+db\s+push\b[^\n]*--accept-data-loss\b/iu,
+  /\bdrizzle-kit\s+push\b[^\n]*--force\b/iu,
+  /\b(?:goose|dbmate)\b[^\n]*\s(?:reset|drop|down|down-to|rollback)\b/iu,
+  /\bmigrate\b(?:\s+-{1,2}\S+(?:[=\s]+(?!-)\S+)?)*\s+(?:drop|down)\b/iu,
+  /\btypeorm(?:-ts-node-\w+)?\s+migration:revert\b|\bsequelize\s+db:migrate:undo\b/iu,
+  /\b(?:wrangler|cf)\b[^\n]*\bd1\s+(?:delete|execute\b[^\n]*--remote)\b/iu,
+  /\bEnsureDeleted(?:Async)?\s*\(/u,
 ];
 const destructiveMigrationSource = [
   /->drop(?:IfExists|Column|ConstrainedForeignId|Foreign|Index|Primary|Unique)?\s*\(/u,
@@ -115,6 +130,8 @@ if (!existsSync(project)) {
         if (!selectRunner || matches(runner)) await inspectLaravelIsolation(directory, runner, cargo);
       }
     }
+    // Fora do Laravel, cada stack tem sua regra equivalente (database_stacks.mjs).
+    await inspectOtherStack({ project, command, errors, ignored });
   }
 }
 

@@ -156,8 +156,8 @@ obrigatório após cada tarefa de implementação. Em toda execução, ele reava
 código existente e reconstrói arquitetura, aplicação, banco, fluxos, testes,
 frontend, pacotes, integrações e decisões dentro dos blocos gerenciados de
 `docs/`. A mesma execução preenche `.specsfy/PACKAGES.md` com todos os pacotes
-npm e Composer observados, diretos ou transitivos, e suas finalidades locais,
-preservando texto humano externo.
+npm e Composer (e dos demais gerenciadores da stack) observados, diretos ou
+transitivos, e suas finalidades locais, preservando texto humano externo.
 
 ## Capacidades nativas
 
@@ -201,11 +201,14 @@ npx skills add https://github.com/promovaweb/specsfy \
   --skill specsfy-specialist-<nome> --agent claude-code --agent codex --agent antigravity-cli --agent opencode --copy --full-depth
 ```
 
-O catálogo reúne 32 especialistas: Laravel, Laravel for Go, Laravel for Rust,
-MCP, Supabase, PostgreSQL, MySQL, MongoDB, Redis, Modelagem, Arquitetura,
-Interface, Componentes de UI, React, Tailwind CSS, Inertia, Storybook, Dados do mockup, Next.js, TypeScript, Docker,
-Servidor, Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de
-Aplicações, Code Review, Debugging e Pesquisa. O guia de cada um está em
+O catálogo reúne especialistas de cada stack de servidor (Laravel, Laravel for
+Go, Laravel for Rust, Rails, Next.js, TanStack Start, React Router, Cloudflare
+Workers, Bun, Hono, Go, Rust, NestJS, FastAPI, Django, ASP.NET Core e Spring
+Boot) e os de apoio: Vite, Drizzle, MCP, Supabase, PostgreSQL, MySQL, MongoDB,
+Redis, Modelagem, Arquitetura, Interface, Componentes de UI, React, Tailwind
+CSS, Inertia, Storybook, Dados do mockup, Next.js, TypeScript, Docker, Servidor,
+Cloudflare, Entrega, n8n, Git, Observabilidade, Testes, Segurança de Aplicações,
+Code Review, Debugging e Pesquisa. O guia de cada um está em
 [docs/user/specialists.md](../docs/user/specialists.md).
 
 As bases informam o nome, a finalidade e as dependências do especialista. Se
@@ -278,9 +281,11 @@ Testes e fixtures das skills permanecem neste módulo e criam specs somente
 em diretórios temporários.
 
 Nos projetos consumidores, o runner dos testes derivados do BDD é selecionado
-pela stack. Projetos PHP, inclusive Laravel com frontend Node, usam Pest.
-Projetos Laravel for Go usam `go test` e projetos Laravel for Rust usam
-`cargo test`. Em
+pela stack: o comando de `stack.commands.test` vem primeiro. Projetos PHP,
+inclusive Laravel com frontend Node, usam Pest. Projetos Laravel for Go e Go
+usam `go test`, Laravel for Rust e Rust usam `cargo test`, Rails usa RSpec ou
+`bin/rails test`, FastAPI e Django usam pytest, Bun usa `bun test`, .NET usa
+`dotnet test` e Spring Boot usa Maven ou Gradle. Em
 projetos exclusivamente Node, o agente pergunta qual runner adotar antes de
 criar ou executar testes e sugere Vitest como padrão. O Gherkin permanece
 somente na `spec.md` como referência: agentes derivam testes executáveis dele,

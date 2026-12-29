@@ -18,8 +18,9 @@
 ## Wiring in React + Vite / Inertia
 
 1. Configure `@tailwindcss/vite` in `vite.config.ts`.
-2. Import `theme.css` once in the app entry (`resources/js/app.tsx` or
-   `src/main.tsx`).
+2. Import `theme.css` once in the app entry of `stack.paths` (for example
+   `resources/js/app.tsx` in Laravel, `app/frontend/entrypoints/` in Rails,
+   `src/main.tsx` in Vite, or the root layout `app/layout.tsx` in Next.js).
 3. Apply `.dark` on `<html>` before first paint using an inline script in the
    HTML shell to prevent theme flash.
 

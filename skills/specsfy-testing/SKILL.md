@@ -1,11 +1,11 @@
 ---
 name: specsfy-testing
-description: "Operates the Specsfy 2.0 Testing area across `laravel-php`, `laravel-go`, and `laravel-rust` plus Storybook/Playwright using `specsfy testing *` and `specsfy test` (MCP `testing_*`, `project_test`). Manages `unit`, `feature`, `contract` (OpenAPI route coverage), and `visual` (Storybook + mockup baseline/diff) suites, inspects persisted `.specsfy/test-runs/` history and coverage, and enforces database safety via `specsfy gate database`. Do not use to write production features (use specsfy-06-implement) or run destructive database commands."
+description: "Operates the Specsfy 2.0 Testing area on any declared stack (`stack.backend`: Laravel, Rails, Next.js, Go, Rust, FastAPI, Django, .NET, Spring Boot, and others) plus Storybook/Playwright using `specsfy testing *` and `specsfy test` (MCP `testing_*`, `project_test`). Manages `unit`, `feature`, `contract` (OpenAPI route coverage), and `visual` (Storybook + mockup baseline/diff) suites, inspects persisted `.specsfy/test-runs/` history and coverage, and enforces database safety via `specsfy gate database`. Do not use to write production features (use specsfy-06-implement) or run destructive database commands."
 ---
 
 # Operate Project Testing (Testing Area)
 
-Run, inspect, and diagnose the project's test suites across all three supported server stacks (`laravel-php`, `laravel-go`, `laravel-rust`) and React/Storybook UI through `specsfy testing *` and `specsfy test`. Every run is persisted as `specsfy.test-run/1` in `.specsfy/test-runs/<id>.json` with normalized file/line diagnostics and coverage summaries.
+Run, inspect, and diagnose the project's test suites on the declared server stack and the React/Storybook UI. The runner comes from `stack.commands.test` first, then from the detected stack (Pest, RSpec or `bin/rails test`, pytest, `go test`, `cargo test`, `bun test`, `dotnet test`, Maven or Gradle, Vitest). through `specsfy testing *` and `specsfy test`. Every run is persisted as `specsfy.test-run/1` in `.specsfy/test-runs/<id>.json` with normalized file/line diagnostics and coverage summaries.
 
 ## Mandatory Preparation
 
@@ -26,11 +26,11 @@ Before running any `unit`, `feature`, `all`, or `specsfy test` suite, verify dat
 specsfy gate database --project <root>
 ```
 
-Via MCP, use `gate_database`. Proceed only when `SAFE`. Tests must always target the isolated test database in `.env.testing` (`APP_ENV=testing`) and never run destructive commands against development data.
+Via MCP, use `gate_database`. Proceed only when `SAFE`. Tests must always target the isolated test database of the stack (`.env.testing` with `APP_ENV=testing` in Laravel PHP; the `test` block of `config/database.yml` in Rails; the `test_` database of Django; a test `DATABASE_URL` in `.env.test` for Node, Bun, Go and FastAPI; `#[sqlx::test]`, EF Core in-memory or Testcontainers, the Spring test datasource; the Workers test pool) and never run destructive commands against development data.
 
 ## Mandatory Test Execution Queue
 
-Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test` (`project_test`)—**never** invoke the underlying runner directly (`php artisan test`, `go test`, `cargo test`, `bun test`, `npm test`, `vitest`, or `playwright`).
+Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test` (`project_test`)—**never** invoke the underlying runner directly (`php artisan test`, `bin/rails test`, `rspec`, `pytest`, `go test`, `cargo test`, `bun test`, `dotnet test`, `npm test`, `vitest`, or `playwright`).
 
 - **Machine-wide & per-project serialization:** Specsfy coordinates a global slot pool (`tests.maxConcurrent`, default `1` across all projects on the machine) and a per-project lock (`.specsfy/run/test.lock`), so concurrent agents never overload the machine.
 - **Fair FIFO wait:** When another run is active, your command registers in the FIFO queue, prints its position, and waits automatically until a slot frees up—do not abort or bypass it.
@@ -40,8 +40,8 @@ Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test`
 
 | Suite | Scope | How it runs |
 | --- | --- | --- |
-| `unit` | Unit tests (`tests/Unit`, `*_test.go`, `src/*_test.rs`) | Stack runner filtered to unit tests |
-| `feature` | Feature/integration tests (`tests/Feature`, `tests/integration`, `tests/*.rs`) | Stack runner filtered to feature tests |
+| `unit` | Unit tests (`tests/Unit`, `test/models`, `spec/models`, `tests/unit`, `*_test.go`, `src/*_test.rs`, `*.test.ts`) | Stack runner filtered to unit tests |
+| `feature` | Feature/integration tests (`tests/Feature`, `spec/requests`, `test/integration`, `tests/integration`, `tests/*.rs`) | Stack runner filtered to feature tests |
 | `contract` | OpenAPI contract coverage vs. test files | Static analyzer (`specsfy testing contract`) |
 | `visual` | Storybook stories, `mockup/routes.json` screens, and `.specsfy/visual/{baseline,current,diff}` captures | Visual regression inspector (`specsfy testing visual`) |
 
@@ -80,7 +80,7 @@ Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test`
 ## Boundaries
 
 - Never run tests against the development database or bypass `specsfy gate database`.
-- Never invoke stack test runners (`php artisan test`, `go test`, `cargo test`, `bun test`, `npm test`, `vitest`, `playwright`) directly; always run tests through `specsfy testing run` or `specsfy test`.
+- Never invoke stack test runners (`php artisan test`, `bin/rails test`, `rspec`, `pytest`, `go test`, `cargo test`, `bun test`, `dotnet test`, `npm test`, `vitest`, `playwright`) directly; always run tests through `specsfy testing run` or `specsfy test`.
 - Never execute `.feature` files directly.
 - Never fake passing test output or hand-edit `.specsfy/test-runs/*.json`.
 - Never silently weaken assertions to make a failing test pass; if expected behavior changed, route through `specsfy-update-spec`.

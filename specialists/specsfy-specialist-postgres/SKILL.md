@@ -158,6 +158,16 @@ description: Modelar, consultar, migrar e operar PostgreSQL com integridade, ín
   credencial da instância n8n: o schema, o índice e a poda continuam aqui.
 - `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` quando o
   ponto de entrada for um model de Laravel for Go ou de Laravel for Rust.
+- `specsfy-specialist-rails` para aplicar migrations reversíveis, índices concorrentes e consultas Active Record em projetos Rails.
+- `specsfy-specialist-go` para queries `sqlc`, pool `pgx` e migrations `goose` em serviços Go.
+- `specsfy-specialist-rust` para queries checadas em compilação e migrations `sqlx` em serviços Rust.
+- `specsfy-specialist-bun` para acesso ao PostgreSQL via `Bun.sql` com tagged templates parametrizados.
+- `specsfy-specialist-drizzle` para schemas `pgTable`, queries tipadas e migrations geradas sobre PostgreSQL.
+- `specsfy-specialist-nestjs` para aplicar migrations Prisma/Drizzle e queries de serviços em backends NestJS sobre PostgreSQL.
+- `specsfy-specialist-fastapi` para sessões SQLAlchemy 2 (`asyncpg`/`psycopg`), queries e migrations Alembic sobre PostgreSQL.
+- `specsfy-specialist-django` para otimizar QuerySets, constraints e migrations Django sobre PostgreSQL.
+- `specsfy-specialist-dotnet` para `DbContext` EF Core com Npgsql, projeções `AsNoTracking` e migrations sobre PostgreSQL.
+- `specsfy-specialist-spring-boot` para Spring Data JPA (`open-in-view=false`), queries e migrations Flyway sobre PostgreSQL.
 
 Leia [references/standards.md](references/standards.md) para tipos, índices,
 concorrência, segurança, migrations, operação e fontes oficiais.

@@ -31,5 +31,20 @@
   "specsfy-specialist-mcp",
   "specsfy-specialist-inertia",
   "specsfy-specialist-storybook",
-  "specsfy-specialist-mockup-data"
+  "specsfy-specialist-mockup-data",
+  "specsfy-specialist-rails",
+  "specsfy-specialist-go",
+  "specsfy-specialist-rust",
+  "specsfy-specialist-bun",
+  "specsfy-specialist-hono",
+  "specsfy-specialist-cloudflare-workers",
+  "specsfy-specialist-tanstack-start",
+  "specsfy-specialist-react-router",
+  "specsfy-specialist-vite",
+  "specsfy-specialist-drizzle",
+  "specsfy-specialist-nestjs",
+  "specsfy-specialist-fastapi",
+  "specsfy-specialist-django",
+  "specsfy-specialist-dotnet",
+  "specsfy-specialist-spring-boot"
 ]

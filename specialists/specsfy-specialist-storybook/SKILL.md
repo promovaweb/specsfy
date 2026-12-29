@@ -172,6 +172,7 @@ Combine com `specsfy-specialist-react` ao definir os estados do componente e com
   `.storybook/preview.tsx`.
 - `specsfy-specialist-testing` cobre testes unitários com Vitest e E2E com
   Playwright fora do catálogo visual do Storybook.
+- `specsfy-specialist-vite` para configuração de build, aliases e plugins compartilhados com `@storybook/react-vite`.
 
 Leia [references/standards.md](references/standards.md) como índice das
 referências por assunto, convenções de arquivo e fontes oficiais do Storybook.

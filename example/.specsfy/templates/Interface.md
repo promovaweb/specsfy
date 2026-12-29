@@ -82,8 +82,9 @@ vazio, upload ou ação em lote.
 8. Formulários de criar e editar usam seções com coluna de contexto e painel
    em duas colunas nos breakpoints largos, refluindo para uma no mobile.
 9. Toda tela renderiza `Breadcrumb` com o nome da equipe ativa, o módulo e o
-   título atual. Em Laravel, reaproveite o `Breadcrumb` ou `Breadcrumbs` do
-   layout existente e registre o componente real em vez de criar outro.
+   título atual. Reaproveite o `Breadcrumb` ou `Breadcrumbs` do layout
+   existente (em Laravel, o do starter kit; nas demais stacks, o do layout
+   raiz da pasta de páginas) e registre o componente real em vez de criar outro.
 10. Ao criar um bloco, registre-o nesta tabela na mesma tarefa. Ao alterar ou
   remover um bloco, atualize seus consumidores e a orientação de reuso.
 

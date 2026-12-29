@@ -163,6 +163,7 @@ description: Implementar e revisar Tailwind CSS com tokens, variantes, responsiv
   aplicação.
 - `specsfy-specialist-inertia` compõe as páginas Inertia onde estas classes
   são aplicadas, nas mesmas telas servidas pelo mockup.
+- `specsfy-specialist-vite` para integração de Tailwind CSS com `@tailwindcss/vite` em SPAs.
 
 Leia [references/standards.md](references/standards.md) para camadas de
 tokens, variantes, `@container`, detecção de classes e migração entre

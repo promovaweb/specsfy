@@ -200,8 +200,8 @@ Sales model, value metric, plans, ticket, and billing method: Pending.
 <!-- specsfy:mvp:technology -->
 ## 24. Technology and Architecture
 
-- **Server stack:** Pending (`Laravel PHP`, `Laravel for Go`, or `Laravel for Rust`)
-- **Frontend:** Inertia React + Tailwind 4
+- **Server stack:** Pending (`stack.backend` id chosen with `specsfy-mvp-technology`)
+- **Frontend:** React + Tailwind 4 (`stack.frontend`: `inertia-react`, `react`, `nextjs`, `tanstack-start` or `react-router`)
 - **UI component systems:** shadcn/ui (primitives), ReUI, Kokonut UI (and other
   free permissive React + Tailwind libraries)
 - **Tenancy, auth, integrations, and data model:** Pending

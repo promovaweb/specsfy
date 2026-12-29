@@ -213,7 +213,10 @@ Os pedidos precisam guardar o código de rastreio e a transportadora.
 **Proteções permanentes:**
 
 - nenhum teste roda no banco de desenvolvimento; em Laravel, o projeto precisa
-  de `.env.testing` com `APP_ENV=testing` e um banco diferente do `.env`;
+  de `.env.testing` com `APP_ENV=testing` e um banco diferente do `.env`; nas
+  demais stacks, o gate aplica a regra da stack (bloco `test` no Rails,
+  `.env.test` com banco de teste no Node, Go e FastAPI, `#[sqlx::test]` no
+  Rust e as demais da página de cada stack);
 - comandos que apagam ou recriam banco são recusados em qualquer situação, como
   `migrate:fresh`, `db:wipe`, `DROP TABLE` e `TRUNCATE`, mesmo com autorização;
 - testes Laravel usam `RefreshDatabase` só com SQLite em memória; nos demais

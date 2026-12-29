@@ -270,7 +270,8 @@ registrada abaixo.
 - A hierarquia sempre inclui a equipe ativa antes do módulo e da tela, com o
   nome da equipe visível e um link para o contexto inicial dela. Nenhuma tela
   autenticada pode ocultar a equipe por reduzir a trilha.
-- Em Laravel, procure primeiro o `Breadcrumb` ou `Breadcrumbs` existente, o
+- Procure primeiro o `Breadcrumb` ou `Breadcrumbs` existente (em Laravel, o
+  do starter kit; nas demais stacks, o do layout raiz), o
   layout que já o renderiza e o tipo de seus itens. Reaproveite essa estrutura,
   suas rotas e seus tokens; não crie uma segunda implementação paralela.
 - Preserve a equipe e a tela atual em viewport estreito. Se os itens do meio

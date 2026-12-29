@@ -10,9 +10,13 @@
 
 ## O que você vai construir
 
-Este tutorial acompanha uma página de boas-vindas em um projeto Laravel que já
-usa Pest. A rota recebe um nome e mostra uma saudação, com `visitante` no lugar
-do nome quando ele não é informado.
+Este tutorial acompanha uma página de boas-vindas. A rota recebe um nome e
+mostra uma saudação, com `visitante` no lugar do nome quando ele não é
+informado. O roteiro vale para qualquer stack com React na interface: Laravel,
+Rails, Next.js, TanStack Start, React Router, Cloudflare Workers, Bun, Go,
+Rust, FastAPI, Django, NestJS, ASP.NET Core ou Spring Boot. Os comandos que
+mudam de uma stack para outra (criar o projeto, preparar o banco de teste e
+subir o servidor) ficam na página da sua stack, citada em cada passo.
 
 Você verá como uma ideia percorre os quatro atos do Specsfy 2.0 (Definir,
 Mockup, Planejar e Entregar) sem dividir a fonte normativa entre `plan.md`,
@@ -22,13 +26,33 @@ pequena para observar o ciclo completo. O exemplo mostra cada skill
 separadamente para facilitar a consulta, embora o agente consiga fazer as
 transições na mesma conversa.
 
-O tutorial depende de três condições verificáveis. Confirme a instalação e abra
-o agente na raiz do projeto consumidor:
+O tutorial depende de três condições verificáveis:
 
 - o CLI e o framework foram instalados conforme o
   [guia de instalação](installation.md).
 - o agente está aberto na raiz do projeto consumidor.
-- o repositório possui um runner Pest funcional.
+- o projeto tem um runner de testes funcional para a stack.
+
+## Escolha a página da sua stack
+
+Cada página traz, em poucos passos, como criar o projeto, declarar a stack,
+montar o mockup, separar o banco de teste, testar e entregar:
+
+| Stack | Página |
+| --- | --- |
+| Laravel em PHP (Laravel for Go e Rust têm especialistas próprios) | [Laravel](laravel.md) |
+| Ruby on Rails com Inertia | [Rails](stacks/rails.md) |
+| Next.js, TanStack Start e React Router | [Next.js e frameworks React](stacks/nextjs.md) |
+| React com Hono no Cloudflare Workers | [Cloudflare Workers](stacks/cloudflare-workers.md) |
+| Go com React | [Go](stacks/go.md) |
+| Rust com React | [Rust](stacks/rust.md) |
+| Bun com React | [Bun](stacks/bun.md) |
+| FastAPI ou Django com React | [Python](stacks/python.md) |
+
+NestJS, ASP.NET Core e Spring Boot seguem o mesmo roteiro, com os comandos do
+[especialista](specialists.md) de cada uma. Ainda sem stack? A skill
+`specsfy-mvp-technology` apresenta as opções que cabem no produto, com a
+recomendada justificada.
 
 ## Escolha o diretório do projeto
 
@@ -42,44 +66,50 @@ specsfy doctor --project apps/portal
 ```
 
 Depois, informe `apps/portal` à skill `specsfy-setup`. O agente cria contexto,
-specs, testes e código apenas nesse diretório. Ele não usa a raiz Git do Hub
-como destino por dedução. Antes de cada skill seguinte, o framework executa o
-setup novamente para verificar essa consistência, reutilizando o caminho já
-confirmado na conversa.
+specs, testes e código apenas nesse diretório e repete o setup antes de cada
+skill seguinte, com o mesmo caminho.
 
 O comando `project init --mvp skipped` registra a escolha de começar sem MVP
 e leva este projeto à fase de especificação. Use-o após a instalação inicial,
 antes de criar as specs. Preserve a fase de projetos que já têm trabalho em curso.
 Nos exemplos seguintes, `.` representa a raiz do aplicativo. Se continuar no
 Hub, substitua `--project .` por `--project apps/portal` e rode os comandos
-de PHP e npm nessa pasta por um subshell.
+da stack nessa pasta por um subshell.
+
+## Declare a stack
+
+O `project init` detecta a stack pelos manifests (`artisan`, `Gemfile`,
+`package.json`, `go.mod`, `Cargo.toml`, `pyproject.toml` e os demais). Sem
+marcador, ele grava `backend: null` e diz como declarar. Para declarar ou
+corrigir:
+
+```bash
+specsfy project init --mvp skipped --backend rails --frontend inertia-react --project .
+specsfy project show --project .
+```
+
+Troque `rails` e `inertia-react` pelos ids da sua stack, listados na página
+dela. `project show` mostra o backend, o frontend e as pastas de páginas e
+componentes que o mockup vai usar. Pastas e comandos diferentes do padrão vão
+em `stack.paths` e `stack.commands` do `.specsfy/project.json`, pelo CLI.
 
 ## Prepare o primeiro teste
 
-Crie `.env.testing` na raiz do aplicativo com estas linhas, preservando qualquer
-configuração de testes já existente:
-
-```dotenv
-APP_ENV=testing
-APP_KEY=
-DB_CONNECTION=sqlite
-DB_DATABASE=:memory:
-```
-
-Gere a chave de teste. Em Laravel com Vite, instale as dependências e gere
-`public/build/manifest.json` quando ele ainda não existir:
+Separe o banco de teste como a página da sua stack ensina e confira antes de
+rodar qualquer teste:
 
 ```bash
-php artisan key:generate --env=testing
-npm install
-npm run build
 specsfy gate database --project .
 specsfy test --project .
 ```
 
-Execute o teste somente após a saída `SAFE` do gate. A suíte existente deve
-passar antes de iniciar a nova página. Falta de chave ou de manifest é um erro
-de preparação, não uma prova RED do comportamento solicitado.
+Execute o teste somente após a saída `SAFE` do gate. O gate aplica a regra da
+stack: `.env.testing` no Laravel, bloco `test` do `config/database.yml` no
+Rails, `DATABASE_URL` de teste em `.env.test` no Node, Bun, Go e FastAPI, e as
+demais regras da [proteção do banco](method-reference.md). Um banco que não se
+prova de teste fica `PENDING`. A suíte existente deve passar antes de iniciar
+a nova página. Falta de dependência ou de build é um erro de preparação, não
+uma prova RED do comportamento solicitado.
 
 ## Capture uma entrada
 
@@ -98,8 +128,7 @@ deve apontar um caminho semelhante a este:
 specs/inbox/2026-07-28-143205-pagina-boas-vindas.md
 ```
 
-Essa captura preserva o texto recebido e registra inferências separadamente,
-sem criar backlog, spec, tarefas ou código.
+A captura preserva o texto e não cria backlog, spec, tarefas ou código.
 
 ## Refine a proposta no backlog
 
@@ -112,36 +141,17 @@ Use a skill specsfy-02-backlog para refinar
 specs/inbox/2026-07-28-143205-pagina-boas-vindas.md
 ```
 
-Você também pode fornecer o texto diretamente. A skill procura material
-relacionado, esclarece somente o necessário para o backlog e grava um item
-numerado:
-
-```text
-specs/backlog/0001-pagina-boas-vindas.md
-```
-
-O backlog registra uma possibilidade de entrega, mas não autoriza alteração no
-código. Essa separação permite comparar e priorizar ideias antes de criar uma
-especificação normativa.
-
-Use a skill `specsfy-02-backlog` para aprofundar o item. A conversa pergunta uma
-lacuna aplicável por vez e retorna um brief:
-
-```text
-Use a skill specsfy-02-backlog em
-specs/backlog/0001-pagina-boas-vindas.md
-```
-
-O agente reaproveita o conteúdo existente e pergunta uma lacuna relevante por
-vez. Neste exemplo, a resposta padrão muda o comportamento visível da página:
+O item numerado fica em `specs/backlog/0001-pagina-boas-vindas.md`. O backlog
+registra uma possibilidade de entrega, mas não autoriza alteração no código.
+Para aprofundá-lo, use a mesma skill no item: o agente reaproveita o conteúdo
+existente e pergunta uma lacuna relevante por vez. Neste exemplo, a resposta padrão muda o comportamento visível da página:
 
 ```text
 Agente: O que deve aparecer quando nenhum nome for informado?
 Você: Olá, visitante!
 ```
 
-O refinamento do backlog produz um brief na conversa. Por padrão, ele não cria
-uma segunda fonte normativa nem modifica o backlog.
+O refinamento produz um brief na conversa, sem segunda fonte normativa.
 
 ## Crie a especificação única
 
@@ -164,9 +174,8 @@ specs/<estado>/0001-pagina-boas-vindas/spec.md
 specs/<estado>/0001-pagina-boas-vindas/spec.json
 ```
 
-Abra esse arquivo e confira se o problema, os usuários afetados, os requisitos,
-os limites e os cenários BDD representam a conversa. O Gherkin permanece na
-spec como referência legível, sem uma suíte `.feature` separada.
+Confira se o problema, os requisitos, os limites e os cenários BDD representam
+a conversa. O Gherkin fica na spec como referência, sem suíte `.feature`.
 
 ## Comprove a definição
 
@@ -186,10 +195,8 @@ READY
 Definition Gate: Passed
 ```
 
-`READY` confirma que a spec possui as informações necessárias para avançar. O
-estado ainda não afirma que a página existe. Se houver contradição ou uma
-escolha importante em aberto, a validação retorna à skill responsável antes de
-aprovar o gate.
+`READY` confirma que a spec tem o necessário para avançar, não que a página
+existe. Contradição ou escolha em aberto volta à skill responsável.
 
 ## Valide a tela no mockup (Ato II)
 
@@ -247,8 +254,9 @@ Use a skill specsfy-06-implement no modo tests em
 specs/<estado>/0001-pagina-boas-vindas/spec.md para preparar o TDD.
 ```
 
-Como o projeto do exemplo usa PHP, a skill cria testes Pest derivados dos
-cenários BDD. Cada caso executável recebe seu marcador `SPECSFY:` junto à
+A skill cria os testes no runner da stack (Pest no Laravel, RSpec ou
+Minitest no Rails, Vitest no Next.js, `go test` no Go, pytest no FastAPI e
+os demais da página da stack), derivados dos cenários BDD. Cada caso executável recebe seu marcador `SPECSFY:` junto à
 definição. A feature inteira e cada história ou requisito aplicável precisam
 ter, no mínimo, três casos distintos: caminho feliz, variação importante e
 falha ou limite material.
@@ -279,21 +287,19 @@ skill reconstrói a documentação técnica em `docs/` a partir do sistema
 existente e executa o modo `--check`. O fluxo só retoma a implementação quando
 a documentação representar o código atual.
 
-Antes do Delivery Gate, inicie o aplicativo em um terminal na raiz do projeto:
-
-```bash
-php artisan serve --host=127.0.0.1 --port=8000
-```
-
-Em outro terminal, compare a rota com o contrato do mockup aprovado:
+Antes do Delivery Gate, inicie o aplicativo pelo comando de servidor da
+stack, mostrado na página dela (`specsfy serve` também sobe a aplicação na
+fase `backend` pelo comando declarado). Em outro terminal, compare a rota com
+o contrato do mockup aprovado, trocando a porta pela do seu servidor:
 
 ```bash
 specsfy compare --route /boas-vindas --url http://127.0.0.1:8000 --project .
 ```
 
-A comparação precisa terminar sem diferenças de página Inertia, nomes ou tipos
-das props. Confira também a tela no navegador e corrija as diferenças antes
-de aprovar a entrega. Depois, encerre o servidor que você iniciou com `Ctrl+C`.
+Com Inertia, a comparação precisa terminar sem diferenças de página, nomes ou
+tipos das props. Sem Inertia, o `compare` é pulado com motivo e não reprova a
+entrega: a conferência segue pela revisão visual. Confira também a tela no
+navegador, corrija as diferenças e encerre o servidor com `Ctrl+C`.
 
 No fechamento, a implementação verifica aceite, regressão, rastreabilidade,
 documentação e Definition of Done. Uma entrega comprovada termina com:
@@ -321,9 +327,8 @@ spec e percorre validação, mockup (se a interface mudar), tarefas e o modo
 `tests` antes de retomar o modo `implement` da skill `specsfy-06-implement`. A
 skill de atualização não altera código de produção automaticamente.
 
-Uma alteração restrita ao plano técnico reabre os Atos III e IV. Uma correção
-editorial comprovadamente sem mudança de significado preserva os gates. Em
-todos os casos, o histórico continua na mesma spec.
+Uma alteração restrita ao plano técnico reabre os Atos III e IV; uma correção
+editorial sem mudança de significado preserva os gates.
 
 ## Consulte o estado final
 
@@ -333,8 +338,7 @@ Peça ao agente o progresso para projetar o estado sem editar arquivos:
 Rode specsfy progress e mostre o resultado final.
 ```
 
-O relatório mostra specs, gates, tarefas, checklists, pendências e o próximo
-trabalho disponível. Você também pode consultar o mesmo estado pelo CLI:
+O mesmo estado aparece pelo CLI:
 
 ```bash
 specsfy progress --project .
@@ -343,13 +347,9 @@ specsfy
 specsfy serve
 ```
 
-`specsfy` abre a TUI na pasta atual, e `specsfy serve` abre o painel web com as
-[11 áreas do projeto](./areas.md).
+`specsfy` abre a TUI e `specsfy serve` abre o [painel web](./areas.md).
 
-Depois do aceite final, a entrega pronta aparece como `Complete` em
-`completed/`, com todos os gates aplicáveis aprovados e sem pendência
-documental. Capturas em `specs/inbox/` e itens em `specs/backlog/` não entram
-nesse cálculo.
+Depois do aceite final, a entrega aparece como `Complete` em `completed/`.
 
 ## Feche a versão
 
@@ -388,8 +388,8 @@ Agora conheça as [áreas do painel](./areas.md), configure os
 
 ## Justificativa de tamanho
 
-O tutorial acompanha uma entrega desde a captura até o estado `Complete`,
-mostrando como cada arquivo e gate resulta da etapa anterior.
+O tutorial acompanha uma entrega da captura ao estado `Complete`, em qualquer
+stack.
 
 ## Manutenção deste guia
 

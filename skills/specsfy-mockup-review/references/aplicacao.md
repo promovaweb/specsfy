@@ -18,8 +18,8 @@ binário.
    | Mudança | Onde |
    | --- | --- |
    | regra, texto de aceite, cenário | `spec.md`, pela skill `specsfy-update-spec` quando a spec já passou do gate de definição |
-   | tela | página em `resources/js/pages/` |
-   | componente | `resources/js/components/`, com a story atualizada |
+   | tela | página na pasta de páginas de `stack.paths` (`resources/js/pages/` no Laravel, `app/frontend/pages/` no Rails, `src/pages/` no Vite com React) |
+   | componente | pasta de componentes de `stack.paths` (`resources/js/components/` no Laravel), com a story atualizada |
    | dados e variações | `mockup/data/` e `mockup/routes.json` |
    | texto compartilhado, menu, usuário | `mockup/shared.ts` |
 

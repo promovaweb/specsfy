@@ -24,7 +24,7 @@ Quando o escopo e os mapas de telas e entidades estão definidos, você importa 
 specsfy milestones import-mvp
 ```
 
-Os módulos prontos de SaaS (como cadastro, organização, cobrança e permissões) são descritos de forma agnóstica de stack, prontos para rodar em Laravel PHP, Laravel for Go ou Laravel for Rust com interface Inertia React e Tailwind 4.
+Os módulos prontos de SaaS (como cadastro, organização, cobrança e permissões) são descritos de forma agnóstica de stack, prontos para rodar na stack escolhida (Laravel, Rails, Next.js, Go, FastAPI e as demais), sempre com interface React e Tailwind 4. A skill `specsfy-mvp-technology` apresenta as stacks que cabem no produto, com a recomendada justificada.
 
 ## Trabalhando com as skills de MVP
 

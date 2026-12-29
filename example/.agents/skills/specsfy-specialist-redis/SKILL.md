@@ -155,6 +155,7 @@ description: Projetar e operar Redis para cache, filas, sessões, rate limiting,
   de verdade que o cache e a fila nunca substituem.
 - `specsfy-specialist-n8n` quando o Redis for o broker do queue mode: aqui se
   define chave, TTL e eviction; lá se decide a topologia da fila.
+- `specsfy-specialist-nestjs` para filas `@nestjs/bullmq` e workers dedicados sobre Redis.
 
 Leia [references/standards.md](references/standards.md) para estruturas de
 dado, persistência, cluster, segurança e padrões de cache.

@@ -86,8 +86,15 @@ GitHub Spec Kit (`sync_speckit_context.mjs`) roda dentro do
   e sugestão ficam na conversa.
 - Não registre segredo, token, string de conexão, valor de `.env`, dado de
   produção nem dado pessoal sensível.
-- Em Laravel (PHP, Go ou Rust), nenhum teste roda antes de `specsfy gate database` retornar
-  `SAFE`, e comandos que apagam banco ou schema são sempre ignorados.
+- Em qualquer stack, nenhum teste roda antes de `specsfy gate database` retornar
+  `SAFE`, e comandos que apagam banco ou schema são sempre ignorados. A regra
+  de cada stack está em `Proteção do banco de desenvolvimento`, em
+  `.specsfy/Spec.md`.
+- A stack vem de `stack.backend` e `stack.frontend` de `.specsfy/project.json`
+  e, sem declaração, da detecção pelos manifests (campo `stack` de
+  `specsfy context interface`). Caminhos e comandos citados nas referências
+  são do Laravel quando não houver aviso; use os de `stack.paths` e
+  `stack.commands`.
 - Em projeto com Vite, confira `public/build/manifest.json`. Se estiver ausente,
   rode `npm install` quando faltarem dependências e `npm run build` na raiz
   confirmada antes do primeiro `specsfy test`. Corrija falhas do build antes

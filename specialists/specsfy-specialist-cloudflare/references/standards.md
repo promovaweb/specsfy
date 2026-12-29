@@ -1,72 +1,73 @@
-# Padrões e referências Cloudflare
+# Padrões e referências Cloudflare (zona, DNS, cache, R2 e segurança)
 
-Reúne as regras que valem para DNS, Workers e segurança de borda, o índice das
-referências por modo e as fontes oficiais.
+Reúne as regras comuns de DNS, cache de zona, R2 e segurança de borda, o
+índice das referências por modo e as fontes oficiais. Para desenvolvimento de
+aplicações em Workers, bindings e CLI `cf`, use
+`specsfy-specialist-cloudflare-workers`.
 
-Revisado em 2026-11-20 contra: documentação oficial em
-`developers.cloudflare.com` (página de Workers com `dateModified` de
-2026-10-08), referência do `wrangler`, limites de Workers, KV, D1 e R2, e
-documentação de WAF, Zero Trust e Tunnel.
+Revisado em 2026-12-29 contra a documentação oficial em
+`developers.cloudflare.com` (DNS, SSL/TLS, Cache Rules, R2, WAF, Zero Trust,
+Access e Tunnel).
 
 ## Estado antes de mudança
 
 ```bash
-npm exec --no -- wrangler whoami
-npm exec --no -- wrangler deployments list --env staging
+cf auth whoami
 dig +short app.example.com
 curl -sI https://app.example.com
 ```
 
 - Conta e zona são parte da decisão. O mesmo nome pode existir em zonas
   diferentes com dono diferente.
-- `wrangler whoami` mostra a conta autenticada. Token de CI de outra conta
-  publica no lugar errado sem erro visível.
+- `cf auth whoami` (ou `wrangler whoami` em ambientes legados) mostra a conta
+  autenticada. Token de CI de outra conta altera a zona errada sem aviso.
 - Plano contratado muda limite, recurso e suporte. Não presuma recurso de plano
   superior.
-- Domínio raiz, subdomínio e ambiente (produção, staging, preview) precisam estar
-  nomeados na spec antes da primeira alteração.
+- Domínio raiz, subdomínio e ambiente (produção, staging, preview) precisam
+  estar nomeados na spec antes da primeira alteração.
 
 ## Índice dos modos
 
 | Modo | Abre | Conteúdo |
 | --- | --- | --- |
-| dns | [dns.md](dns.md) | zona, registro, proxy, SSL/TLS, certificado de origem, redirecionamento, CAA e DNSSEC |
-| workers | [workers.md](workers.md) | `wrangler`, binding, ambiente, rota, Pages, D1, KV, R2, deploy e log |
+| dns | [dns.md](dns.md) | zona, registro, proxy, SSL/TLS, certificado de origem, cache de borda, R2, redirecionamento, CAA e DNSSEC |
 | security | [security.md](security.md) | WAF, rate limiting, bot, Access, Zero Trust, Tunnel e token |
+
+Aplicações em Workers, `@cloudflare/vite-plugin`, D1, KV, Queues, Durable
+Objects, Workflows e CLI `cf` estão em `specsfy-specialist-cloudflare-workers`
+(resumo de transição em [workers.md](workers.md)).
 
 ## Regras comuns
 
 - Toda mudança tem ambiente declarado e caminho de reversão. Regra publicada sem
   forma de desfazer é incidente esperando hora.
-- Segredo nunca entra em arquivo versionado, em `vars`, em `NEXT_PUBLIC_*` ou em
-  `console.log`. Segredo vive em secret do Worker, secret do repositório ou
-  cofre.
-- Token de API tem escopo mínimo, conta correta, validade e rotação. Token global
-  em pipeline é acesso administrativo à conta inteira.
+- Segredo nunca entra em arquivo versionado, em `NEXT_PUBLIC_*`, em `VITE_*`
+  ou em `console.log`. Segredo vive em cofre, Docker Secret ou segredo do
+  serviço.
+- Token de API tem escopo mínimo, conta correta, validade e rotação. Token
+  global em pipeline é acesso administrativo à conta inteira.
 - Alteração de DNS e de proxy é feita na ordem que mantém o serviço no ar: nome
-  antes de proxy, TLS antes de HSTS e regra validada em staging antes de bloqueio.
+  antes de proxy, TLS antes de HSTS e regra validada em staging antes de
+  bloqueio.
 - Toda métrica de borda informa a janela e a origem do dado. Painel sem janela
   declarada não serve como prova.
-- Recurso de borda tem limite publicado. Confirme o limite vigente na página
-  oficial antes de dimensionar, porque plano e limite mudam.
-- Mudança em recurso de dados (D1, KV, R2) tem plano de migração e de reversão
-  próprio, independente do código do Worker.
 
-## Limites que entram na decisão
+## Cache de zona e R2
 
-| Recurso | Limite que muda desenho | Consequência |
-| --- | --- | --- |
-| Worker CPU | Tempo de CPU por invocação, conforme plano | Cálculo pesado precisa sair para fila ou serviço |
-| Worker memória | 128 MB por isolate | Processamento de arquivo grande não cabe |
-| Subrequisição | Quantidade por invocação | Laço de `fetch` estoura e falha em produção |
-| KV | Consistência eventual e valor com limite de tamanho | Leitura recém-escrita pode não aparecer |
-| D1 | Tamanho por banco e concorrência de escrita | Escrita intensa pede fila ou outro banco |
-| R2 | Sem cobrança de egress, com limite de operação | Ótimo para objeto grande e leitura pública |
-| Pages | Build e função com limite de execução | Build longo precisa sair do fluxo do Pages |
-
-Consulte o número atual em
-[limites de Workers](https://developers.cloudflare.com/workers/platform/limits/),
-na página de cada produto. Número copiado de tutorial envelhece.
+- **Cache de borda**: configure Cache Rules apenas para rotas públicas ou
+  assets imutáveis. Nunca aplique "Eligible for cache" em rotas autenticadas
+  sem excluir cookies de sessão; confira `cf-cache-status` (`HIT`, `MISS`,
+  `BYPASS`, `DYNAMIC`) em `curl -sI`.
+- **Tiered Cache e Cache Reserve**: úteis para reduzir carga na origem em
+  conteúdo estático ou mídia grande; confirme plano e política de purge.
+- **R2 (Object Storage compatível com S3)**:
+  - Sem cobrança de egress; indicado para mídia pública, backups, exports e
+    uploads grandes.
+  - Em produção, exponha buckets públicos via **Custom Domain** na zona (com
+    cache de borda e WAF), evitando a URL `.r2.dev` (que tem rate limit e não
+    oferece controles completos de zona).
+  - Para buckets privados, use URLs pré-assinadas com validade curta ou acesso
+    mediado por Worker autenticado.
 
 ## Proxy e TLS
 
@@ -116,22 +117,11 @@ na página de cada produto. Número copiado de tutorial envelhece.
 - CA de origem privada: https://developers.cloudflare.com/ssl/origin-configuration/custom-origin-trust-store/
 - Cobertura Universal SSL: https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/
 - Certificados de borda: https://developers.cloudflare.com/ssl/edge-certificates/
-- Regras: https://developers.cloudflare.com/rules/
-- Workers: https://developers.cloudflare.com/workers/
-- Wrangler: https://developers.cloudflare.com/workers/wrangler/
-- Configuração do Wrangler: https://developers.cloudflare.com/workers/wrangler/configuration/
-- Bindings: https://developers.cloudflare.com/workers/runtime-apis/bindings/
-- Limites de Workers: https://developers.cloudflare.com/workers/platform/limits/
-- Logs de Workers: https://developers.cloudflare.com/workers/observability/logs/
-- Teste de Workers: https://developers.cloudflare.com/workers/testing/
-- KV: https://developers.cloudflare.com/kv/
-- Como o KV funciona: https://developers.cloudflare.com/kv/concepts/how-kv-works/
-- D1: https://developers.cloudflare.com/d1/
-- Limites do D1: https://developers.cloudflare.com/d1/platform/limits/
+- Cache e Cache Rules: https://developers.cloudflare.com/cache/
+- Regras (Redirect / Transform): https://developers.cloudflare.com/rules/
 - R2: https://developers.cloudflare.com/r2/
+- Domínios públicos em R2: https://developers.cloudflare.com/r2/buckets/public-buckets/
 - Limites do R2: https://developers.cloudflare.com/r2/platform/limits/
-- Pages: https://developers.cloudflare.com/pages/
-- Pages Functions: https://developers.cloudflare.com/pages/functions/
 - WAF: https://developers.cloudflare.com/waf/
 - Regras personalizadas: https://developers.cloudflare.com/waf/custom-rules/
 - Rate limiting: https://developers.cloudflare.com/waf/rate-limiting-rules/

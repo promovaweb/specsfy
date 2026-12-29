@@ -197,7 +197,7 @@ Os próximos guias são opcionais. Consulte-os quando a entrega exigir uma
 integração ou tecnologia específica:
 
 - [Especialistas](specialists.md), para conhecimento técnico adicional, com
-  um guia para cada um dos 33 especialistas do catálogo:
+  um guia para cada especialista do catálogo:
   - [Ansible](specialists/ansible.md)
   - [Arquitetura](specialists/architecture.md)
   - [Cloudflare](specialists/cloudflare.md)
@@ -213,6 +213,21 @@ integração ou tecnologia específica:
   - [Laravel](specialists/laravel.md)
   - [Laravel for Go](specialists/laravel-go.md)
   - [Laravel for Rust](specialists/laravel-rust.md)
+  - [ASP.NET Core](specialists/dotnet.md)
+  - [Bun](specialists/bun.md)
+  - [Cloudflare Workers](specialists/cloudflare-workers.md)
+  - [Django](specialists/django.md)
+  - [Drizzle](specialists/drizzle.md)
+  - [FastAPI](specialists/fastapi.md)
+  - [Go](specialists/go.md)
+  - [Hono](specialists/hono.md)
+  - [NestJS](specialists/nestjs.md)
+  - [Rails](specialists/rails.md)
+  - [React Router](specialists/react-router.md)
+  - [Rust](specialists/rust.md)
+  - [Spring Boot](specialists/spring-boot.md)
+  - [TanStack Start](specialists/tanstack-start.md)
+  - [Vite](specialists/vite.md)
   - [MCP](specialists/mcp.md)
   - [Modelagem](specialists/modeling.md)
   - [MongoDB](specialists/mongodb.md)
@@ -236,10 +251,19 @@ integração ou tecnologia específica:
 - [Servidores e comandos de deploy](deploy-operations.md), para cadastrar
   servidores, conferir conexões, sincronizar chaves públicas e usar os comandos
   curtos no Herdr.
+- [Deploy no Cloudflare Workers](deploy-cloudflare.md), para publicar pelo
+  `cf` com confirmação, versões, segredos e migrations do D1.
 - [Senha do Vault e deploy pela IA](deploy-vault.md), para configurar a senha
   fora do Git e alternar entre execução manual e automatizada.
 - [Uso avançado](advanced-usage.md), para automação e integrações.
-- aplicação em projetos [Laravel](laravel.md) ou [Next.js](nextjs.md).
+- aplicação em projetos [Laravel](laravel.md) ou [Next.js](nextjs.md), e as
+  páginas curtas de cada stack: [Rails](stacks/rails.md),
+  [Next.js, TanStack Start e React Router](stacks/nextjs.md),
+  [Cloudflare Workers](stacks/cloudflare-workers.md), [Go](stacks/go.md),
+  [Rust](stacks/rust.md), [Bun](stacks/bun.md) e
+  [FastAPI ou Django](stacks/python.md).
+- [Gerenciador de skills](skills-manager.md), para instalar e administrar as
+  skills pelo painel, pelo CLI e pelo MCP.
 - [Quadro técnico](../develop/modules.md), para conhecer os módulos do monorepo.
 - [Referência rápida](reference.md), para consultar arquivos, estados, gates,
   IDs, skills, comandos, glossário e fontes externas em uma página.

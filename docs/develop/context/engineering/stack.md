@@ -54,6 +54,15 @@ Node.js, com dependências em `package.json` e `package-lock.json`. O binário
 cliente Inertia React. Ela exercita a metodologia em uma superfície real, mas
 não transforma PHP, JavaScript ou seu runtime em dependências do Specsfy.
 
+O método é agnóstico de stack desde 29/12/2026. O exemplo segue em Laravel,
+mas as skills leem a stack de `stack.backend`, `stack.frontend`,
+`stack.paths` e `stack.commands` (`skills/specsfy-setup/scripts/stacks.mjs`)
+e a proteção do banco de cada stack vive em
+`skills/specsfy-setup/scripts/database_stacks.mjs`. O teste
+`skills/tests/stack-agnostic.test.mjs` falha quando o texto do método volta
+a supor Laravel (stack padrão fixa, Inertia obrigatório ou `resources/js/`
+sem `stack.paths`) e cobre a detecção e o gate de banco por stack.
+
 <!-- markdownlint-disable MD013 -->
 | Área do exemplo | Responsabilidade | Fonte executável |
 | --- | --- | --- |

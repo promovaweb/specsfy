@@ -165,6 +165,20 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
 - `specsfy-specialist-laravel-go` e `specsfy-specialist-laravel-rust` aplicam os
   controles nas abilities, policies e structs de entrada de Laravel for Go e
   Laravel for Rust.
+- `specsfy-specialist-rails` para strong params (`params.expect`), autenticação gerada, proteção CSRF e auditoria Brakeman em Rails.
+- `specsfy-specialist-go` para timeouts de `http.Server`, `MaxBytesReader`, autenticação e isolamento de tenant em Go puro.
+- `specsfy-specialist-rust` para extractors, `DefaultBodyLimit`, erros tipados sem vazamento interno e isolamento de tenant em `axum`.
+- `specsfy-specialist-bun` para `maxRequestBodySize`, cookies, SQL parametrizado em `bun:sqlite`/`Bun.sql` e isolamento de tenant no Bun.
+- `specsfy-specialist-hono` para `secureHeaders`, `hono/csrf`, `cors` restrito, validação de entrada e `app.onError`.
+- `specsfy-specialist-cloudflare-workers` para segredos, sessões e autorização em aplicações executadas em Workers.
+- `specsfy-specialist-tanstack-start` para middlewares de servidor, sessões e autorização em `createServerFn`.
+- `specsfy-specialist-react-router` para sessões com `createCookieSessionStorage` e autorização em `loader` e `action`.
+- `specsfy-specialist-drizzle` para prevenção de SQL injection, projeção de colunas e isolamento multi-tenant nas queries.
+- `specsfy-specialist-nestjs` para `ValidationPipe` com `whitelist`, `APP_GUARD`, cookies/CORS e rate limiting com `@nestjs/throttler`.
+- `specsfy-specialist-fastapi` para dependências de autenticação, cookies/CSRF, CORS restrito e isolamento de tenant no FastAPI.
+- `specsfy-specialist-django` para permissões por objeto, CSRF, sessão segura e auditoria `manage.py check --deploy`.
+- `specsfy-specialist-dotnet` para políticas de autorização, Identity/cookies, antiforgery, CORS e `ProblemDetails` no ASP.NET Core.
+- `specsfy-specialist-spring-boot` para `SecurityFilterChain`, CSRF em SPA, OAuth2 Resource Server e isolamento de tenant.
 
 Leia [references/standards.md](references/standards.md) para checklist de
 threat modeling por boundary, ASVS, segurança de API e supply chain, com

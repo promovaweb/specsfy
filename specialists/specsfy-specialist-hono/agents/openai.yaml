@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Especialista - Hono"
+  short_description: "Framework Hono: rotas, validação, middleware, RPC tipado e OpenAPI"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-specialist-hono para orientar esta tarefa com padrões e validação especializados."

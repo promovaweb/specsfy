@@ -263,6 +263,7 @@ Para levar a aplicação Laravel for Rust ao Docker Swarm, use a skill `specsfy-
   handler entrega às páginas Inertia.
 - `specsfy-specialist-mockup-data` para o contrato de props fixado pelos dados
   falsos do mockup, que o servidor passa a entregar na fase `backend`.
+- `specsfy-specialist-rust` para serviços em Rust puro (`axum`, `tokio`, `tower`, `sqlx`) sem `laravel-rust` no `Cargo.toml`.
 
 Leia [references/standards.md](references/standards.md) para a estrutura do
 projeto, os comandos, o banco de testes, o checklist por superfície e as

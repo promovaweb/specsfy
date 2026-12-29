@@ -19,7 +19,7 @@ da pessoa.
 | telas | estados vazio, carregando e erro em toda tela | o mockup precisa das três variações |
 | exclusão | confirmação antes de excluir e exclusão reversível nos cadastros principais | erro de clique não vira perda |
 | datas e valores | fuso da conta, moeda em centavos | evita diferença de arredondamento |
-| interface | Inertia React + Tailwind 4, responsiva do celular ao Full HD, temas claro e escuro, navegação por teclado | padrão único do Specsfy 2.0 |
+| interface | React + Tailwind 4 na stack escolhida (Inertia em Laravel e Rails), responsiva do celular ao Full HD, temas claro e escuro, navegação por teclado | toda stack oferecida pelo Specsfy 2.0 usa React |
 | componentes | shadcn/ui como base, ReUI e Kokonut UI (e outros sistemas gratuitos de React + Tailwind com licença permissiva e origem registrada), todos com story | evita recriar primitivos do zero |
 | visual | tema do projeto em `theme.css` (Tailwind 4) alimentado pela área Marca / Tema | o mockup nasce com a identidade visual do sistema final |
 | auditoria | quem criou e quem alterou cada registro, com data | ajuda no suporte |

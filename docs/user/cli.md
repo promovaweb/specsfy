@@ -249,6 +249,14 @@ Se o projeto tem banco (`DATABASE_URL`, migrations ou feature `database-*`),
 Sem a proteção exigida, retorna `PENDING`. O Specsfy recusa comandos
 destrutivos como `migrate:fresh` e `db:wipe` em qualquer stack.
 
+Nas demais stacks, o `specsfy test` usa primeiro o `stack.commands.test` do
+`.specsfy/project.json` e, sem ele, o runner da stack: RSpec ou
+`bin/rails test` no Rails, pytest no FastAPI e no Django, `go test` no Go,
+`cargo test` no Rust, `bun test` no Bun, `dotnet test` no .NET, Maven ou
+Gradle no Spring Boot e o `scripts.test` do `package.json` no Node. O gate do
+banco aplica a regra de cada stack, descrita na página dela em
+[stacks/](stacks/rails.md) e no [primeiro projeto](getting-started.md).
+
 ## TUI
 
 Execute sem argumentos dentro do projeto consumidor para abrir a TUI:

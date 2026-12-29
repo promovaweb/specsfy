@@ -52,13 +52,17 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
 Em Laravel em PHP, exija `.env.testing`, `APP_ENV=testing` e um banco
 explicitamente diferente do banco de desenvolvimento definido no `.env`. Em
 Laravel for Go e Laravel for Rust, exija `laraveltest.RefreshDatabase` em
-`tests/tests.go` ou `.refresh_database()` em `src/testing.rs`.
+`tests/tests.go` ou `.refresh_database()` em `src/testing.rs`. Nas demais
+stacks, o gate aplica a regra equivalente da seção `Proteção do banco de
+desenvolvimento` de `.specsfy/Spec.md`; banco que não se prova de teste fica
+`PENDING`.
 
 Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados,
 mesmo com autorização: `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
 `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
-`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes,
-inclusive por scripts indiretos. Testes com `RefreshDatabase` ou
+`rails db:drop`, `manage.py flush`, `alembic downgrade`, `sqlx database drop`,
+`dotnet ef database drop`, `flyway clean`, `DROP DATABASE`, `DROP SCHEMA`,
+`DROP TABLE`, `TRUNCATE` e equivalentes, inclusive por scripts indiretos. Testes com `RefreshDatabase` ou
 `DatabaseMigrations` rodam somente com SQLite em memória, confirmado pelo gate
 de banco. Nos demais bancos, use isolamento transacional e fixtures mínimas.
 
@@ -116,11 +120,12 @@ são sequenciais.
    carregue a skill responsável pelo gate.
 4. Se `Interface para pessoas` for `Sim`, confira a interface antes de
    programar (seção abaixo).
-5. Para Laravel, consulte `.specsfy/PACKAGES.md`, `docs/packages/README.md` e
-   as fichas existentes antes de adicionar ou trocar uma dependência. Se a
-   tarefa trouxer uma URL do GitHub ou mudar o Composer, carregue
-   `specsfy-specialist-laravel` e reutilize pacotes já
-   instalados que atendam ao requisito.
+5. Consulte `.specsfy/PACKAGES.md`, `docs/packages/README.md` e as fichas
+   existentes antes de adicionar ou trocar uma dependência, e reutilize
+   pacotes já instalados que atendam ao requisito. Em Laravel, se a tarefa
+   trouxer uma URL do GitHub ou mudar o Composer, carregue
+   `specsfy-specialist-laravel`; nas demais stacks, o especialista que
+   `specsfy skills detect` recomenda.
 6. Confira o comando da suíte base com `specsfy gate database` e execute-a
    somente após `SAFE`. Registre falhas preexistentes para não atribuí-las à
    nova mudança.
@@ -185,8 +190,10 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
 2. **Teste (`[TEST]`).** Troque para o modo `tests`, leia
    [tests.md](tests.md) e siga o passo `cycle`: use o Gherkin da spec
    como referência para desenhar o teste TDD, adicione os marcadores
-   `SPECSFY:` e observe RED válido. Não crie nem execute `.feature`. Em PHP,
-   use Pest; em Node, somente o runner confirmado pelo usuário.
+   `SPECSFY:` e observe RED válido. Não crie nem execute `.feature`. Use o
+   runner de `stack.commands.test` ou o da stack detectada (Pest em PHP; em
+   Node, somente o runner confirmado pelo usuário; os demais em
+   [tests.md](tests.md)).
 3. **Pré-condição de código (`[CODE]`).** Confirme que o predecessor TDD está
    concluído para os mesmos IDs, com RED registrado na seção 11. Sem isso, não
    altere produção: anuncie a pendência e retorne automaticamente para

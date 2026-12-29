@@ -8,7 +8,15 @@ GREEN.
 
 As páginas e os componentes do mockup são os arquivos definitivos da
 aplicação. Quando o servidor chegar, as mesmas páginas recebem as props do
-Laravel, sem reescrita.
+servidor da stack (Laravel, Rails, Next.js, Go e as demais), sem reescrita.
+
+Os caminhos desta referência usam o padrão do Laravel (`resources/js/`).
+Use as pastas de `stack.paths` que `specsfy project show --json` e
+`specsfy context interface` devolvem: `app/frontend/pages/` no Rails com
+Inertia, `app/` e `components/` no Next.js, `app/routes/` no React Router,
+`src/routes/` no TanStack Start e `src/pages/` e `src/components/` no Vite
+com React. Com `stack.frontend` diferente de `inertia-react`, a página
+recebe os dados falsos como props e não importa `@inertiajs/react`.
 
 ## Antes de começar
 
@@ -32,9 +40,9 @@ Laravel, sem reescrita.
 | --- | --- | --- |
 | dados falsos | exporte de `mockup/data/<módulo>.ts` uma função por rota, chamada com `(variant, { params, query, seed, variant })`, que gera as props com `@faker-js/faker` e a semente recebida, e devolve cada variação da spec; props compartilhadas ficam em `mockup/shared.ts` | mesma semente, mesmos dados |
 | rota | acrescente a rota em `mockup/routes.json` com `path`, `page`, `data`, `variants` (sempre com `default`, `empty` e `error`), `spec` e as `actions` dos formulários | `specsfy mockup check` (tool `mockup_check`) |
-| componente | crie em `resources/js/components/`, a partir de shadcn, ReUI ou Kokonut UI, recebendo os dados por props tipadas | `specsfy storybook scan` (tool `storybook_scan`) |
+| componente | crie na pasta de componentes da stack (`resources/js/components/` no Laravel), a partir de shadcn, ReUI ou Kokonut UI, recebendo os dados por props tipadas | `specsfy storybook scan` (tool `storybook_scan`) |
 | story | crie `<nome>.stories.tsx` ao lado do componente, com `Default` e uma story por estado que o componente mostra (`Empty`, `Loading`, `Error`); `specsfy storybook scaffold <componente>` gera a inicial | `specsfy storybook scan` |
-| página | crie a página Inertia em `resources/js/pages/`, que só compõe componentes e recebe as props da rota | navegação no mockup |
+| página | crie a página na pasta de páginas da stack (`resources/js/pages/` no Laravel), que só compõe componentes e recebe as props da rota | navegação no mockup |
 
 - Nenhuma tarefa deste modo cria migration, model, controller, rota de
   servidor ou fila. Se a tela pedir dado que só o servidor tem, registre na
@@ -47,7 +55,7 @@ Laravel, sem reescrita.
   as variações da rota iguais a esses estados. Cor, fonte ou raio que o tema
   não tem vira pergunta à pessoa ou exceção com alcance, nunca valor solto no
   componente.
-- Use os especialistas `specsfy-specialist-inertia`,
+- Use os especialistas `specsfy-specialist-inertia` (só com Inertia),
   `specsfy-specialist-mockup-data`, `specsfy-specialist-storybook` e
   `specsfy-specialist-ui-components`.
 

@@ -1,87 +1,73 @@
 # React
 
-O especialista React orienta o agente em componentes, hooks, Context API,
-formulários e estado em React. Ele modela os estados visíveis da tela, mantém
-cada estado no dono mais próximo e testa o comportamento que o usuário observa.
+O especialista React orienta interfaces React com React 19, React Compiler,
+Actions (`useActionState`, `useFormStatus`, `useOptimistic`), composição,
+estado, efeitos, acessibilidade e testes, funcionando de forma agnóstica ao
+servidor (SPA Vite, Inertia, Next.js, TanStack Start, React Router ou
+Cloudflare Workers).
 
 ## Quando usar
 
-- A tarefa envolve componentes, hooks, Context API, formulários, listas,
-  efeitos ou estado em React.
-- Um componente renderiza vezes demais, um efeito roda em loop ou você não
-  sabe onde um estado deve ficar.
-- O componente expõe props públicas ou usa unions discriminadas. Nesse caso,
-  combine com o especialista TypeScript.
+- A tarefa envolve componentes, hooks, Context API, formulários com Actions,
+  listas, efeitos ou estado em React.
+- Um componente renderiza vezes demais, um efeito roda em loop ou você
+  precisa decidir onde um estado deve morar.
+- Você precisa integrar componentes React puros ao modelo de dados do
+  servidor escolhido na stack.
 
-Server e Client Components, cache e roteamento ficam com o especialista
-Next.js. A escolha de uma biblioteca visual fica com os especialistas
-Componentes React e UI Design.
+Fronteiras server/client, cache e roteamento ficam com o especialista do
+framework ou servidor ([Next.js](nextjs.md),
+[TanStack Start](tanstack-start.md), [React Router](react-router.md),
+[Vite](vite.md), [Inertia](inertia.md) ou
+[Cloudflare Workers](cloudflare-workers.md)).
 
 ## Como ele trabalha
 
-1. Para uma tela ou um formulário, lê o `INTERFACE.md` e a seção de interface
-   da spec, voltando ao especialista Interface quando esse material falta.
-2. Confirma a versão do React, o framework, as convenções e a estratégia de
-   testes. Com shadcn/ui, identifica a base de primitives instalada pelo
-   especialista Componentes de UI.
-3. Interrompe o trabalho quando o `.specsfy/STACK.md` não declara React e
-   encaminha a tarefa ao especialista da stack observada.
-4. Modela os estados visíveis (nominal, carregando, vazio, erro, desatualizado
-   e otimista) e os eventos que os produzem.
-5. Desenha a árvore de componentes com responsabilidades e props pequenas,
-   preferindo composição a componentes cheios de flags.
-6. Deriva valores durante o render e usa efeitos apenas para sincronizar com
-   sistemas externos, como DOM, rede ou storage. Para ler o valor mais recente
-   dentro de um efeito sem reiniciar a conexão, usa `useEffectEvent` no React
-   19.2 ou superior.
-7. Implementa semântica HTML e teclado antes do acabamento visual e cobre o
-   comportamento com testes.
-8. Mede performance apenas diante de um sintoma, com profiler ou métrica de
-   produção.
-9. Registra no `INTERFACE.md` cada bloco criado, alterado ou reaproveitado.
+1. Lê `INTERFACE.md` e a seção de interface da spec, retornando ao
+   especialista [Interface](interface.md) se esse material faltar.
+2. Confirma no manifesto a versão do React, se o React Compiler está ativo, o
+   servidor da stack e, quando houver shadcn/ui, a base de primitives via
+   [Componentes de UI](ui-components.md).
+3. Modela os estados visíveis (nominal, loading, empty, error, stale e
+   optimistic) e quem é dono de cada dado.
+4. Desenha componentes pequenos com composição (`children`, slots) e mantém
+   componentes reutilizáveis desacoplados do servidor.
+5. Usa Actions (`useActionState`, `useFormStatus`, `useOptimistic`) para
+   formulários assíncronos e reserva `useEffect` apenas para sincronização
+   externa (com `useEffectEvent` quando suportado).
+6. Implementa semântica HTML, teclado e testes pelo comportamento observável.
+7. Mede performance apenas diante de sintoma real, evitando memoização manual
+   especulativa quando o React Compiler está ativo.
 
 ## Padrões aplicados
 
-- Composição com `children` e slots no lugar de um componente genérico com
-  muitas props de configuração.
-- Em Laravel com React, shadcn/ui fornece os primitives e o ReUI fornece as
-  composições gratuitas, enquanto grade, formulário, filtros e overlays viram
-  componentes próprios.
-- Uma prop não é copiada para o estado. O componente lê a prop ou deriva o
-  valor no render.
-- Carregamento, vazio, erro e sucesso são estados explícitos, além de um único
-  booleano `loading`.
-- Listas usam `key` estável vinda do registro, como o id.
-- Cada `Context.Provider` é separado pela frequência de mudança.
-- `memo`, `useMemo` e `useCallback` entram depois de uma medição. Com o React
-  Compiler ligado no build, o compilador cuida dessa otimização e a
-  memoização manual deixa de ser necessária na maioria dos casos.
-- Abas, painéis e formulários que serão reabertos usam `<Activity>` para
-  preservar estado e DOM em vez de serem desmontados, com cleanup nos efeitos
-  de mídia.
-- Os testes verificam texto, papel e estado visíveis, em vez de detalhes
-  internos dos hooks.
+- Componentes reutilizáveis recebem dados e callbacks por props, sem presumir
+  Inertia nem Laravel.
+- Estados de formulário e mutação modelados com Actions do React 19
+  (`useActionState`, `useFormStatus`, `useOptimistic`).
+- Prop nunca é copiada para `state`; valores derivados são calculados no
+  render.
+- Listas usam `key` estável vinda dos dados, nunca índice mutável.
+- Com React Compiler ativo, `memo`, `useMemo` e `useCallback` manuais só
+  entram com medição de profiler.
+- `<Activity mode="hidden">` preserva estado e DOM de abas e painéis
+  reabertos (com cleanup em mídia e `<iframe>`).
 
 ## Erros que ele evita
 
-- `useEffect(() => setX(prop), [prop])`, que duplica o estado.
-- Cadeias de efeitos que disparam outros efeitos.
-- Dependências incompletas silenciadas com `eslint-disable`.
-- `useEffectEvent` usado para esconder uma dependência que deveria reexecutar
-  o efeito.
-- Um único `Context.Provider` com todo o estado global da aplicação.
-- `"use client"` em cascata para contornar um erro de hook no Next.js.
+- Acoplar componentes visuais a `usePage()` ou APIs de um único framework.
+- `useEffect(() => setX(prop), [prop])` e cadeias de effects.
+- Dependências omitidas em `useEffect` ou uso indevido de `useEffectEvent`.
+- God-context contendo todo o estado da aplicação.
+- Memoização manual por hábito com React Compiler habilitado.
 
 ## Como conferir o resultado
 
-- A superfície alterada foi percorrida por teclado e testada com leitor de
-  tela quando há papel, foco ou anúncio novo.
-- Cada estado modelado tem teste, incluindo a recuperação de erro.
-- O console não mostra warnings de chaves, ordem de hooks ou hydration.
-- Profiling e análise de bundle aparecem com medição de antes e depois quando
-  existe uma suposição de performance.
-- O build confirma a versão do React usada: `useEffectEvent` e `<Activity>`
-  exigem 19.2, e `<ViewTransition>` exige 19.3.
+- Navegação por teclado e leitor de tela verificados na superfície alterada.
+- Todos os estados modelados têm teste cobrindo recuperação de erro.
+- Console limpo de warnings de keys, hooks e hydration.
+- Build confirma ausência de violações das Rules of React quando o React
+  Compiler está ativo.
 
 ## Como instalar
 
@@ -92,17 +78,17 @@ npx skills add https://github.com/promovaweb/specsfy \
 
 ## Especialistas relacionados
 
-- [Componentes de UI](ui-components.md) fornece as composições gratuitas do
-  ReUI, as primitives shadcn/ui e a biblioteca visual.
-- [Interface](interface.md) define a composição da página e aprofunda a
-  acessibilidade.
+- [Componentes de UI](ui-components.md) e [Interface](interface.md) cuidam
+  da galeria visual, base de primitives e acessibilidade aprofundada.
 - [Tailwind CSS](tailwind-css.md) estiliza os componentes.
-- [Next.js](nextjs.md) cuida do limite entre servidor e cliente.
-- [TypeScript](typescript.md) tipa props e estado.
+- [Vite](vite.md), [Next.js](nextjs.md), [TanStack Start](tanstack-start.md),
+  [React Router](react-router.md), [Inertia](inertia.md) e
+  [Cloudflare Workers](cloudflare-workers.md) cuidam da ligação com cada
+  servidor.
+- [TypeScript](typescript.md) tipa props e estados.
 
 ## Referência técnica
 
-As instruções completas que o agente segue estão no
-[SKILL.md do especialista](../../../specialists/specsfy-specialist-react/SKILL.md),
-com modelagem de estado, efeitos, composição e testes no arquivo de referência
-da mesma pasta.
+As instruções completas ficam em
+[SKILL.md](../../../specialists/specsfy-specialist-react/SKILL.md) e
+[standards.md](../../../specialists/specsfy-specialist-react/references/standards.md).

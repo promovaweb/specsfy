@@ -40,11 +40,11 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Composições ou registry ReUI | `ui-components` | `reui` |
 | Primitives ou registry shadcn/ui | `ui-components` | `shadcn` |
 | Peças animadas ou registry Kokonut UI | `ui-components` | `kokonut` |
-| React em Laravel ou SPA, composição, hooks ou estado em React | `react` | `padrão` |
+| Componentes React 19, React Compiler, Actions, composição, hooks ou estado em qualquer stack | `react` | `padrão` |
 | Página Inertia, layout persistente, useForm, props compartilhadas, recarga parcial ou protocolo X-Inertia | `inertia` | `padrão` |
 | Storybook, story de componente, variações e estados visuais, função play ou gate storybook | `storybook` | `padrão` |
 | Dados falsos de mockup com Faker, semente fixa, variações de tela, mockup/data ou mockup/shared | `mockup-data` | `padrão` |
-| Rota, cache, runtime ou fronteira server/client no Next.js | `nextjs` | `padrão` |
+| Rota, Cache Components, proxy.ts, Server Action, fronteira server/client ou deploy no Next.js | `nextjs` | `padrão` |
 | Contrato de tipos, erro do compilador ou configuração TypeScript | `typescript` | `padrão` |
 | Tailwind CSS, utilitários, variantes ou tema | `tailwind-css` | `padrão` |
 | Domínio, HTTP, Eloquent, filas ou testes Laravel | `laravel` | `app` |
@@ -77,8 +77,7 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Coleção, documento ou schema validation em MongoDB | `mongodb` | `modeling` |
 | Aggregation pipeline, índice ou explain em MongoDB | `mongodb` | `queries` |
 | Replica set, backup ou transação em MongoDB | `mongodb` | `operation` |
-| DNS, proxy, certificado ou regra na Cloudflare | `cloudflare` | `dns` |
-| Worker, wrangler, KV, D1, R2 ou Pages | `cloudflare` | `workers` |
+| DNS, proxy, certificado, cache de zona ou bucket R2 na Cloudflare | `cloudflare` | `dns` |
 | WAF, rate limiting, Access, Zero Trust ou Tunnel | `cloudflare` | `security` |
 | Workflow, nó, expressão ou credencial do n8n | `n8n` | `workflows` |
 | Instalar ou operar n8n em Docker, queue mode ou variáveis de ambiente | `n8n` | `self-hosting` |
@@ -91,6 +90,21 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Descoberta OAuth do servidor MCP (RFC 9728) | `mcp` | `protocol` |
 | Servidor MCP em Laravel com laravel/mcp ou Mcp::web | `mcp` | `laravel` |
 | Rota MCP no App Router do Next.js | `mcp` | `nextjs` |
+| Controller, model Active Record, migration, Solid Queue, Solid Cache ou rota em Ruby on Rails | `rails` | `padrão` |
+| Servidor ou API em Go puro (net/http, chi, log/slog, pgx, sqlc, goose, embed) sem go.laravel.com | `go` | `padrão` |
+| Serviço web ou API em Rust puro (axum, tokio, tower, sqlx, tracing) sem laravel-rust | `rust` | `padrão` |
+| Runtime Bun, Bun.serve, bun:sqlite, Bun.sql, bun test ou executável único bun build --compile | `bun` | `padrão` |
+| API ou backend Hono: rotas encadeadas, middleware, validação, cliente RPC hc ou OpenAPI | `hono` | `padrão` |
+| Aplicação em Cloudflare Workers, cf CLI, bindings D1/KV/R2/Queues/DO/Workflows ou @cloudflare/vite-plugin | `cloudflare-workers` | `padrão` |
+| Rota, loader, beforeLoad, createServerFn ou SSR em TanStack Start | `tanstack-start` | `padrão` |
+| Rota, loader, action, typegen (+types) ou SSR em React Router modo framework | `react-router` | `padrão` |
+| Configuração Vite, SPA React, variáveis VITE_*, server.proxy ou build | `vite` | `padrão` |
+| Schema TypeScript, drizzle-kit generate/migrate ou queries Drizzle em Postgres, SQLite ou D1 | `drizzle` | `padrão` |
+| Módulo, controller, provider, DTO, ValidationPipe, guard, fila BullMQ ou OpenAPI em NestJS | `nestjs` | `padrão` |
+| Router, schema Pydantic, Depends, AsyncSession SQLAlchemy 2, migration Alembic ou OpenAPI em FastAPI | `fastapi` | `padrão` |
+| App Django, model, ORM, migration, permissão, DRF, Django Ninja, inertia-django ou django-vite | `django` | `padrão` |
+| Minimal API, controller, DbContext EF Core, migration, OpenAPI ou WebApplicationFactory em ASP.NET Core | `dotnet` | `padrão` |
+| Controller Spring MVC, SecurityFilterChain, Spring Data JPA, Flyway ou Testcontainers em Spring Boot | `spring-boot` | `padrão` |
 <!-- specsfy:signals:end -->
 
 Compare os nomes do cabeçalho com os da seção 8 e confronte a seleção com

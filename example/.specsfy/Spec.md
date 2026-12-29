@@ -94,7 +94,8 @@ para próxima etapa com comentário do ponto onde parou. Na entrega, use
   vez de depender de pacote externo.
   `.agents/skills/specsfy-setup/scripts/check_design_system.mjs` confere o
   arquivo, e o exemplo preenchido fica em `.specsfy/examples/DESIGNSYSTEM.MD`.
-- `.specsfy/PACKAGES.md` mantém o inventário npm e Composer derivado dos
+- `.specsfy/PACKAGES.md` mantém o inventário npm e Composer (e Bundler, pip,
+  Go, Cargo, NuGet, Maven ou Gradle, conforme a stack) derivado dos
   manifests, lockfiles e metadados locais, com uma finalidade curta por pacote.
 - `.specsfy/USER-PROFILE.md` mantém o nível de conhecimento confirmado, as
   respostas já dadas durante o setup e as fontes dessas respostas. O setup lê
@@ -281,6 +282,37 @@ linha: agendar, mudar e cancelar passam por `specsfy schedule add`,
 `schedule_cancel`). Quando o binário não
 estiver instalado, os passos acima ficam de fora e a skill avisa isso na
 entrega.
+
+## Stack do projeto
+
+O Specsfy não supõe uma stack. O backend e o frontend ficam em
+`stack.backend` e `stack.frontend` de `.specsfy/project.json`, lidos por
+`specsfy project show --json` (tool `project_show`). Sem declaração, o
+binário detecta a stack pelos marcadores dos manifests, da mais específica
+para a mais genérica; o script `inspect_interface.mjs` devolve a mesma
+leitura no campo `stack`. Ids conhecidos de backend: `laravel-php`,
+`laravel-go`, `laravel-rust`, `rails`, `nextjs`, `tanstack-start`,
+`react-router`, `cloudflare-workers`, `bun`, `nestjs`, `go`, `rust`,
+`fastapi`, `django`, `dotnet` e `spring-boot`; outro slug também vale.
+Frontend: `inertia-react`, `react`, `nextjs`, `tanstack-start`,
+`react-router` ou slug livre. Toda stack oferecida usa React na interface.
+
+- **Caminhos.** Páginas, componentes, CSS, entrada e alias vêm de
+  `stack.paths` (com o padrão da stack quando o campo falta). Os exemplos das
+  skills usam `resources/js/` do Laravel; em outra stack, troque pelo caminho
+  declarado, como `src/pages/` no Vite com React, `app/` no Next.js,
+  `app/routes/` no React Router, `src/routes/` no TanStack Start e
+  `app/frontend/pages/` no Rails com Inertia.
+- **Comandos.** Servidor, teste, migrations, build e healthcheck vêm de
+  `stack.commands`, depois do padrão da stack. Nenhuma skill inventa um
+  comando que a stack não declara: o campo ausente vira pendência de stack.
+- **Mockup.** Com `inertia-react`, a página recebe as props pelo protocolo do
+  Inertia e o `specsfy compare` confere o contrato. Sem Inertia, a página
+  recebe os dados falsos como props, o `compare` é pulado com motivo e a
+  conferência da tela segue pela revisão visual.
+- **Especialista.** O especialista da stack detectada orienta a
+  implementação (`specsfy skills detect`). A ausência dele não autoriza supor
+  as convenções de outra stack.
 
 ## Contrato de runtime Laravel
 
@@ -565,7 +597,9 @@ sem mudança observável, pare o ciclo e relate o impasse.
 
 ### Proteção do banco de desenvolvimento
 
-Nenhuma etapa executa testes usando o banco de desenvolvimento. Em Laravel em
+Nenhuma etapa executa testes usando o banco de desenvolvimento, em nenhuma
+stack. O `specsfy gate database` (tool `gate_database`) confere a regra da
+stack detectada e, na dúvida, devolve `PENDING`. Em Laravel em
 PHP, o
 setup e cada skill que roda testes exigem `.env.testing`, `APP_ENV=testing` e
 um destino de banco explicitamente diferente do `.env`. Enquanto essa
@@ -575,7 +609,10 @@ ser executado.
 Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados. A
 recusa inclui `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
 `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
-`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes.
+`rails db:drop`, `rails db:reset`, `manage.py flush`, `alembic downgrade`,
+`sqlx database drop`, `dotnet ef database drop`, `flyway clean`,
+`drizzle-kit drop`, `wrangler d1 execute --remote`, `DROP DATABASE`,
+`DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes.
 Autorização da pessoa não remove essa proteção.
 
 Em Laravel em PHP, `RefreshDatabase` e `DatabaseMigrations` são aceitos somente
@@ -595,6 +632,25 @@ migrations em `database/migrations/` ou feature `database-*` do
 `laravel-rust`), e
 `specsfy gate database` devolve `PENDING` quando ela falta. `migrate:fresh`
 e `db:wipe` continuam recusados.
+
+Nas demais stacks, a regra é a mesma com o mecanismo de cada uma:
+
+<!-- markdownlint-disable MD013 -->
+| Stack | O teste só roda quando |
+| --- | --- |
+| Rails | `config/database.yml` tem o bloco `test` com banco próprio, que se prova de teste e difere do `development`; `DATABASE_URL` do terminal ou do `.env` também se prova de teste, porque o Rails o mescla no ambiente atual |
+| Django | o banco de teste é o `test_<NAME>` criado pelo próprio Django; um `TEST` `NAME` declarado precisa se provar de teste |
+| Prisma, Drizzle, Node, Bun, Go, FastAPI e outras | `DATABASE_URL` do terminal ou de `.env.test` (ou `.env.testing`) aponta para um banco que se prova de teste e difere do `.env` |
+| Rust com sqlx | os testes que tocam o banco usam `#[sqlx::test]`, que cria um banco por teste; conexão direta ao `DATABASE_URL` é recusada |
+| ASP.NET Core com EF Core | o teste usa banco em memória, Testcontainers ou `appsettings.Testing.json` com um banco de teste; `EnsureDeleted` só com banco isolado |
+| Spring Boot com Flyway | o teste usa Testcontainers, `@AutoConfigureTestDatabase` ou `spring.datasource.url` de teste em `src/test/resources`; `clean-disabled: false` é recusado |
+| Cloudflare Workers | os testes rodam na integração oficial do Vitest (`@cloudflare/vitest-plugin`, antes `@cloudflare/vitest-pool-workers`), com armazenamento local isolado; migration de D1 só no banco local |
+<!-- markdownlint-enable MD013 -->
+
+Um banco se prova de teste quando o nome traz a palavra `test` separada (`loja_test`; `latest` não serve) ou quando é SQLite em
+memória. Migration conferida pelo gate roda no banco de teste:
+`RAILS_ENV=test` no Rails e `prisma migrate deploy` no lugar de
+`prisma migrate dev`.
 
 ## Três atos e estado
 
@@ -635,8 +691,12 @@ os Atos II–III. Gate posterior não permanece aprovado sobre entrada invalidad
   `EVIDENCE` e `IMPROVE`, nessa ordem. O item `VISUAL` registra a conferência
   de bordas, espaçamentos, margens, padding e tipografia ou a justificativa
   concreta para uma tarefa sem interface.
-- Em projeto PHP, execute os testes derivados com Pest. Em projeto Node sem PHP,
-  o runner declarado no pedido, no backlog ou já presente em `scripts.test` do
+- O runner dos testes derivados vem de `stack.commands.test` e, sem ele, da
+  stack detectada: Pest em PHP, RSpec ou `bin/rails test` em Rails, pytest em
+  FastAPI e Django (ou `manage.py test`), `go test` em Go, `cargo test` em Rust,
+  `bun test` em Bun, `dotnet test` em .NET e Maven ou Gradle em Spring Boot. Em
+  projeto PHP, execute os testes derivados com Pest. Em projeto Node sem PHP, o
+  runner declarado no pedido, no backlog ou já presente em `scripts.test` do
   `package.json` vale como escolha confirmada, sem exigir script `test:tdd`
   separado; pergunte qual runner adotar e recomende Vitest apenas quando não
   houver runner declarado, sem instalar nem escolher silenciosamente. Em projeto

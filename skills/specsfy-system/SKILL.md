@@ -1,11 +1,13 @@
 ---
 name: specsfy-system
-description: "Inspects and exercises the Specsfy 2.0 System area across Laravel PHP, Laravel for Go, and Laravel for Rust using `specsfy system *` (MCP `system_*`): OpenAPI and API route catalog, HTTP endpoint testing against `app` or `mockup` with masked history, queues and scheduled jobs, external integrations and webhooks, environment key presence (strictly without reading or exposing secret values), and access/policies/gates/roles. Never reads `.env` values or logs sensitive headers; do not use to modify database schemas or write application code."
+description: "Inspects and exercises the Specsfy 2.0 System area on the declared stack using `specsfy system *` (MCP `system_*`): OpenAPI and API route catalog, HTTP endpoint testing against `app` or `mockup` with masked history, queues and scheduled jobs, external integrations and webhooks, environment key presence (strictly without reading or exposing secret values), and access/policies/gates/roles. Never reads `.env` values or logs sensitive headers; do not use to modify database schemas or write application code."
 ---
 
 # Inspect and Exercise the System (System Area)
 
-Operate the **System** area across all three Specsfy 2.0 server stacks (`laravel-php`, `laravel-go`, `laravel-rust`) through `specsfy system *` commands and their matching MCP tools.
+Operate the **System** area through `specsfy system *` commands and their matching MCP tools, on the stack declared in `stack.backend`.
+
+Coverage depends on the stack. Laravel (PHP, Go and Rust) has explicit readers for routes, queues and access. Rails, Next.js, Hono and FastAPI have route readers where the binary can read them reliably. For any other stack, a reader the binary does not have answers with the state "not supported for this stack" instead of an error: report it as such, use `openapiPath` (`--openapi <path>`) when the project exports OpenAPI, and read the framework's own sources (for example `config/routes.rb`, `app/` route handlers, `urls.py`, controllers) to complete the audit. Never present an empty list from an unsupported reader as "no routes" or "no queues".
 
 ## Mandatory Preparation
 

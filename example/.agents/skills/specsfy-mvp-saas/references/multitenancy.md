@@ -1,8 +1,7 @@
 # Multitenancy Track
 
 Origin: Adapted from MVPfy `mvpfy-saas/references/multitenancy.md` (2026-12-10)
-for Specsfy 2.0 (stack-agnostic across Laravel PHP, Laravel for Go, and Laravel
-for Rust).
+for Specsfy 2.0 (stack-agnostic: any server stack recorded in `stack.backend`).
 
 ## Mandatory Confirmation (`saas.tenancy-model`)
 
@@ -36,10 +35,11 @@ database strategy, and provisioning as `recommended` entries in
 
 - Record the data isolation boundary (tenant key on every scoped table,
   authorized queries, invitation flow) in stack-agnostic terms so the resulting
-  `M01` specs apply equally to **Laravel PHP**, **Laravel for Go**, and
-  **Laravel for Rust**.
-- When Laravel PHP is selected in `specsfy-mvp-technology`, note whether Teams
-  support is used, adapted, or replaced; Teams organizes membership, but never
+  `M01` specs apply equally to any server stack (Rails, Laravel, Next.js,
+  Django, ASP.NET Core, and the others).
+- Note the native membership mechanism of the chosen stack and whether it is
+  used, adapted, or replaced (for example Laravel Teams, Rails accounts,
+  Django groups, ASP.NET Core Identity); it organizes membership, but never
   replaces explicit tenant isolation rules.
 
 ## Persisted Block (`.specsfy/mvp.json -> tenancy`)

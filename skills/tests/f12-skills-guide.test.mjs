@@ -29,12 +29,19 @@ function run(script, args, env = {}) {
 }
 
 test('B-1/B-2/B-6: guia prepara MVP, chave, build e pacotes antes de testar e comparar', () => {
+  // Desde 29/12/2026 o primeiro projeto vale para qualquer stack: os passos do
+  // Laravel (chave, build, servidor) ficam na página da stack, que o guia cita.
   const guide = read('docs/user/getting-started.md');
+  const laravel = read('docs/user/laravel.md');
   assert.match(guide, /specsfy project init --mvp skipped/);
-  assert.match(guide, /APP_ENV=testing[\s\S]*APP_KEY=[\s\S]*DB_CONNECTION=sqlite[\s\S]*DB_DATABASE=:memory:/);
-  assert.match(guide, /php artisan key:generate --env=testing[\s\S]*npm run build[\s\S]*specsfy test --project/);
+  assert.match(guide, /\]\(laravel\.md\)/);
+  assert.match(guide, /specsfy gate database --project \.[\s\S]*specsfy test --project/);
   assert.match(guide, /specsfy mockup init --project \.\n npm install|specsfy mockup init --project \.\nnpm install/);
-  assert.match(guide, /php artisan serve[\s\S]*specsfy compare --route \/boas-vindas[\s\S]*Delivery Gate: Passed/);
+  assert.match(guide, /specsfy compare --route \/boas-vindas[\s\S]*Delivery Gate: Passed/);
+  assert.match(laravel, /APP_ENV=testing[\s\S]*APP_KEY=[\s\S]*DB_CONNECTION=sqlite[\s\S]*DB_DATABASE=:memory:/);
+  assert.match(laravel, /php artisan key:generate --env=testing[\s\S]*npm run build[\s\S]*specsfy test --project/);
+  assert.match(laravel, /specsfy mockup init --project \.\n *npm install/);
+  assert.match(laravel, /php artisan serve[\s\S]*specsfy compare --route \/boas-vindas[\s\S]*Delivery Gate: Passed/);
   assert.ok(guide.split('\n').length <= 401);
   assert.match(read('docs/user/laravel.md'), /public\/build\/manifest\.json[\s\S]*npm run build[\s\S]*specsfy test --project/);
   assert.match(read('docs/user/method.md'), /specsfy project init --mvp skipped/);

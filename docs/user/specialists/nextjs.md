@@ -1,93 +1,80 @@
 # Next.js
 
-O especialista Next.js orienta o agente em aplicações Next.js, com o App
-Router, Server Components por padrão e cache declarado por rota. Desde a
-versão 16.4, o modelo recomendado é Cache Components, com `"use cache"`,
-`cacheLife` e `cacheTag`, e `proxy.ts` no lugar do middleware. Ele define o
-limite entre servidor e cliente e trata cada Server Action como um endpoint
-público.
+O especialista Next.js orienta aplicações Next.js com App Router, Server
+Components por padrão, Server Actions, Cache Components (`"use cache"`,
+`cacheLife`, `cacheTag`), `proxy.ts`, autorização no servidor e deploy
+próprio (Node/Docker), na Vercel ou em Cloudflare Workers.
 
 ## Quando usar
 
-- O projeto depende de `next` ou tem `next.config`.
+- O projeto depende de `next` ou tem `next.config.*`.
 - A tarefa altera uma rota, um layout ou um Server ou Client Component.
 - A tarefa cria ou altera uma Server Action, um route handler, o cache, o
-  proxy ou o deploy.
+  `proxy.ts` ou o deploy (Node/Docker, Vercel ou Cloudflare Workers).
 - Você precisa investigar requisições em cascata, hydration mismatch ou um
   cache que mostra conteúdo antigo ou de outro usuário.
 
 Hooks, estado e composição que não dependem do framework ficam com o
-especialista React. Este especialista volta à cena quando a dúvida envolve o
-limite entre servidor e cliente.
+especialista [React](react.md). Bindings e CLI da Cloudflare ficam com
+[Cloudflare Workers](cloudflare-workers.md).
 
 ## Como ele trabalha
 
-1. Confirma a versão do Next.js, o router, o runtime (Node ou Edge), o destino
-   do deploy e as flags experimentais. No Next.js 16, Turbopack é o bundler
-   padrão; a partir do 16.4, `cacheComponents` com `partialPrefetching` é o
-   modelo recomendado.
-2. Descreve a rota alterada com `loading`, `error` e `not-found`. Em seguida,
-   define onde termina o servidor e começa a interação no cliente.
-3. Mantém os componentes no servidor e marca `"use client"` só no componente
-   folha que usa hooks, eventos ou APIs do navegador. `params`, `searchParams`,
-   `cookies()` e `headers()` são assíncronos e precisam de `await`.
-4. Declara cache, revalidação e tags de cada fonte de conteúdo. Com Cache
-   Components, código e interface estáticos podem entrar no HTML pré-renderizado
-   sem `"use cache"`. Dados dinâmicos sem cache e APIs que dependem da requisição
-   são processados quando ela chega. Para configurar o cache, usa `"use cache"`
-   na função ou no componente, `cacheLife` para a duração e `cacheTag` para a
-   invalidação. [Documentação de cache do Next.js](https://nextjs.org/docs/app/getting-started/caching)
-5. Valida a entrada e confere a autorização dentro de cada Server Action e
-   route handler. Uma ação que muda dado cacheado chama `updateTag` ou
-   `revalidateTag(tag, "max")` antes de retornar.
+1. Confirma a versão instalada no manifesto, o router (App Router), o
+   runtime, o destino de deploy (Node standalone/Docker, Vercel ou Workers) e
+   as flags em `next.config.*`.
+2. Descreve a rota alterada com `loading`, `error` e `not-found` e define a
+   fronteira entre servidor e cliente. `params`, `searchParams`, `cookies()`
+   e `headers()` são assíncronos e usam `await`.
+3. Mantém componentes no servidor e marca `"use client"` apenas no componente
+   folha que usa hooks, eventos ou APIs do navegador.
+4. Declara cache, revalidação e tags de cada fonte de dado com `"use cache"`,
+   `cacheLife` e `cacheTag`.
+5. Valida entrada e confere autenticação e autorização por objeto dentro de
+   cada Server Action e route handler, invalidando cache com `updateTag` ou
+   `revalidateTag(tag, "max")`.
 6. Planeja metadata, streaming com `loading.js` e `Suspense`, imagens, fontes
    e recuperação de erros.
-7. Executa typecheck, lint separado (ESLint ou Biome), testes e build de
-   produção e confere o resultado no host de destino, além do `next dev`.
+7. Executa typecheck, lint separado (ESLint ou Biome), testes e `next build`
+   e confere no runtime real do host alvo.
 
 ## Padrões aplicados
 
-- A interatividade fica isolada no componente folha, sem levar a árvore
-  inteira para o cliente.
-- Segredos, clientes de banco e módulos server-only não entram em Client
-  Components, porque o bundler pode enviá-los ao navegador.
-- A busca de conteúdo fica perto do componente que o usa, sem requisições
-  sequenciais desnecessárias.
-- Cada fonte de conteúdo é declarada como estática, cacheada com `"use cache"`
-  e `cacheLife`, revalidada por tag ou dinâmica em tempo de requisição.
-- Toda mutation invalida o conteúdo afetado com `updateTag` ou
-  `revalidateTag(tag, "max")`, e `refresh()` atualiza só o dado não cacheado.
-- Cada Server Action autentica, autoriza por objeto e valida o payload, porque
-  o cliente pode chamá-la diretamente.
-- O `proxy.ts` guarda apenas lógica curta e compatível com o runtime Node,
-  como redirect, header e cookie.
-- Dependências de comportamento do host, como headers e limites de tempo,
-  ficam documentadas.
+- Interatividade isolada no componente folha, sem arrastar a árvore inteira
+  para `"use client"`.
+- Segredos, clientes de banco e módulos `server-only` nunca entram em Client
+  Components.
+- Cada fonte de dado tem contrato explícito de cache (`"use cache"`,
+  `cacheLife`, `cacheTag`) ou execução dinâmica.
+- Toda mutation invalida o cache afetado com `updateTag` ou
+  `revalidateTag(tag, "max")`.
+- Toda Server Action autentica, autoriza por objeto e valida payload no
+  servidor.
+- `proxy.ts` guarda apenas lógica curta de rede (redirect, header, cookie).
+- Deploy próprio usa `output: "standalone"` e cache handler compartilhado em
+  múltiplas réplicas; deploy em Workers usa `vinext` (padrão recomendado pela
+  Cloudflare, em beta; validar com `npx vinext check`) ou
+  `@opennextjs/cloudflare` para quem já usa OpenNext.
 
 ## Erros que ele evita
 
-- `"use client"` no topo de `layout.tsx` ou `page.tsx` por causa de um único
-  filho interativo.
-- O mesmo conteúdo buscado em vários componentes aninhados, em cascata.
-- Mutation sem revalidação, com a tela exibindo o cache antigo.
-- `middleware.ts` em projeto Next.js 16, quando o arquivo correto é
-  `proxy.ts`.
-- `revalidateTag("tag")` com um argumento, formato depreciado no Next.js 16.
-- Variável de ambiente sem o prefixo `NEXT_PUBLIC_` usada em Client
-  Component.
-- Server Action sem autorização por ser considerada acessível só pela tela.
+- `"use client"` no topo de `layout.tsx` ou `page.tsx`.
+- Cascata de requisições aninhadas sem paralelismo.
+- Mutation sem revalidação ou `revalidateTag("tag")` com um único argumento.
+- `middleware.ts` novo quando a versão instalada usa `proxy.ts`.
+- Segredo em `NEXT_PUBLIC_*` ou variável sem prefixo usada no cliente.
+- Server Action sem autorização no servidor.
 
 ## Como conferir o resultado
 
-- `next build`, lint separado e typecheck passam. O relatório de rotas do
-  build usa `○` para estático, `●` para SSG, `ƒ` para dinâmico e `◐` para
-  Partial Prerender, e corresponde ao cache declarado.
-- `loading`, `error`, `not-found`, redirects e autorização foram exercitados
-  com acesso direto pela URL.
-- Cache hit, cache miss e invalidação foram provados, sem vazamento entre
-  usuários ou sessões.
-- O bundle do cliente e os Web Vitals (LCP, INP, CLS) foram medidos nas rotas
-  sensíveis a performance.
+- `next build`, lint separado e `tsc --noEmit` passam, com o relatório de
+  rotas (`○`, `●`, `ƒ`, `◐`) alinhado ao cache declarado.
+- `loading`, `error`, `not-found`, redirects e autorização foram testados por
+  acesso direto e chamada direta à Server Action.
+- Cache hit, cache miss e invalidação foram comprovados sem vazamento entre
+  usuários.
+- Bundle do cliente e Web Vitals (LCP, INP, CLS) foram medidos em rotas
+  sensíveis.
 
 ## Como instalar
 
@@ -99,20 +86,21 @@ npx skills add https://github.com/promovaweb/specsfy \
 ## Especialistas relacionados
 
 - [React](react.md) cuida de hooks, estado e composição.
+- [Cloudflare Workers](cloudflare-workers.md) cuida do deploy em Workers via
+  `vinext` (padrão recomendado, em beta) ou `@opennextjs/cloudflare` e dos
+  bindings.
+- [Cloudflare](cloudflare.md) cuida de DNS, cache de zona, WAF e Tunnel.
+- [Drizzle](drizzle.md) modela schemas SQL e migrations.
 - [Componentes de UI](ui-components.md) e [Interface](interface.md) cuidam da
-  biblioteca visual e da composição das páginas, inclusive da acessibilidade.
+  biblioteca visual e da composição das páginas.
 - [Segurança de Aplicações](application-security.md) revisa Server Actions e
   route handlers.
 - [Observabilidade](observability.md) investiga Web Vitals e TTFB.
-- [TypeScript](typescript.md) tipa parâmetros de rota e payloads.
-- [Tailwind CSS](tailwind-css.md) cuida do estilo dos componentes.
-
-Astro e Next.js têm modelos de cache diferentes. O capítulo
-[Next.js](../nextjs.md) mostra como o Specsfy se aplica a um projeto Next.js.
+- [TypeScript](typescript.md) e [Tailwind CSS](tailwind-css.md) completam
+  tipagem e estilo.
 
 ## Referência técnica
 
-As instruções completas que o agente segue estão no
-[SKILL.md do especialista](../../../specialists/specsfy-specialist-nextjs/SKILL.md),
-com cache, Server Actions, streaming e checklist de produção no arquivo de
-referência da mesma pasta.
+As instruções completas ficam em
+[SKILL.md](../../../specialists/specsfy-specialist-nextjs/SKILL.md) e
+[standards.md](../../../specialists/specsfy-specialist-nextjs/references/standards.md).

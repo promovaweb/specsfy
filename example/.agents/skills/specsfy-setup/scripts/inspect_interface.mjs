@@ -4,11 +4,12 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { resolveStack } from "./stacks.mjs";
 
 const ignored = new Set([".git", "node_modules", "dist", "build", ".next", ".astro", "coverage"]);
 
 /** Dependências de package.json que entram no STACK.md: pacote, camada e tecnologia. */
-export const STACK_PACKAGES = [["next", "Framework", "Next.js"], ["astro", "Framework", "Astro"], ["react", "Biblioteca", "React"], ["@inertiajs/react", "Front-end", "Inertia"], ["@inertiajs/vue3", "Front-end", "Inertia"], ["tailwindcss", "Estilo", "Tailwind CSS"], ["vite-plus", "Build", "Vite Plus"], ["vite", "Build", "Vite"], ["storybook", "Componentes", "Storybook"], ["@faker-js/faker", "Dados falsos", "Faker"], ["typescript", "Linguagem", "TypeScript"], ["vitest", "Testes", "Vitest"], ["prisma", "Persistência", "Prisma"], ["@prisma/client", "Persistência", "Prisma Client"], ["drizzle-orm", "Persistência", "Drizzle ORM"]];
+export const STACK_PACKAGES = [["next", "Framework", "Next.js"], ["astro", "Framework", "Astro"], ["react", "Biblioteca", "React"], ["@inertiajs/react", "Front-end", "Inertia"], ["@inertiajs/vue3", "Front-end", "Inertia"], ["@tanstack/react-start", "Framework", "TanStack Start"], ["@react-router/dev", "Framework", "React Router"], ["@nestjs/core", "Framework", "NestJS"], ["hono", "Framework", "Hono"], ["wrangler", "Runtime", "Cloudflare Workers"], ["@cloudflare/vite-plugin", "Build", "Cloudflare Vite plugin"], ["tailwindcss", "Estilo", "Tailwind CSS"], ["vite-plus", "Build", "Vite Plus"], ["vite", "Build", "Vite"], ["storybook", "Componentes", "Storybook"], ["@faker-js/faker", "Dados falsos", "Faker"], ["typescript", "Linguagem", "TypeScript"], ["vitest", "Testes", "Vitest"], ["prisma", "Persistência", "Prisma"], ["@prisma/client", "Persistência", "Prisma Client"], ["drizzle-orm", "Persistência", "Drizzle ORM"]];
 export const DRIVER_LABELS = { sqlite: "SQLite", postgres: "PostgreSQL", pgsql: "PostgreSQL", mysql: "MySQL", mariadb: "MariaDB", sqlsrv: "SQL Server" };
 /** Drivers de banco do Laravel for Go importados nos arquivos Go da raiz, de bootstrap/ e de config/. */
 export async function goDatabaseDrivers(directory) {
@@ -111,22 +112,25 @@ async function inspectInterface(project) {
   const selected = (names) => names.filter((name) => name in packages || name in composerPackages);
   /** Confere se a superfície existe na raiz informada. */
   const has = (path) => existsSync(join(project, path));
-  const routeRoots = ["src/app", "src/pages", "app", "pages", "resources/js/Pages", "resources/js/pages", "routes"];
-  const componentRoots = ["src/components", "components", "resources/js/Components", "resources/js/components", "app/components"];
-  const frameworks = selected(["laravel/framework", "next", "astro", "react", "vue", "svelte", "@inertiajs/react", "@inertiajs/vue3"]);
+  const stack = await resolveStack(project);
+  // A pasta declarada ou padrão da stack vem primeiro; as demais cobrem projetos mistos.
+  const routeRoots = [stack.paths.pages, "src/app", "src/pages", "src/routes", "app/routes", "app/frontend/pages", "app", "pages", "resources/js/Pages", "resources/js/pages", "routes"].filter(Boolean);
+  const componentRoots = [stack.paths.components, "src/components", "components", "app/frontend/components", "resources/js/Components", "resources/js/components", "app/components"].filter(Boolean);
+  const frameworks = selected(["laravel/framework", "next", "@tanstack/react-start", "@react-router/dev", "@nestjs/core", "hono", "astro", "react", "vue", "svelte", "@inertiajs/react", "@inertiajs/vue3"]);
   if (go.laravel) frameworks.push("go.laravel.com");
   if (rust.laravel) frameworks.push("laravel-rust");
 
   return {
     project,
+    stack,
     frameworks,
-    routing: selected(["next", "react-router-dom", "@inertiajs/react", "@inertiajs/vue3"]).concat(
-      ["routes/web.php", "routes/web.go", "src/routes/web.rs"].filter(has),
+    routing: selected(["next", "@tanstack/react-router", "@tanstack/react-start", "react-router", "react-router-dom", "@react-router/dev", "@inertiajs/react", "@inertiajs/vue3"]).concat(
+      ["routes/web.php", "routes/web.go", "src/routes/web.rs", "config/routes.rb", "app/routes.ts"].filter(has),
     ),
     styling: selected(["tailwindcss", "@tailwindcss/vite", "styled-components", "@emotion/react", "sass"]).concat(["tailwind.config.js", "tailwind.config.ts", "components.json"].filter(has)),
     components: selected(["@radix-ui/react-dialog", "@base-ui-components/react", "class-variance-authority", "@headlessui/react"]).concat(has("components.json") ? ["shadcn/ui"] : []),
     forms: selected(["react-hook-form", "@tanstack/react-form", "formik", "zod", "yup"]),
-    tests: selected(["vitest", "@playwright/test", "cypress", "@testing-library/react", "pestphp/pest"]),
+    tests: selected(["vitest", "@playwright/test", "cypress", "@testing-library/react", "pestphp/pest", "@cloudflare/vitest-plugin", "@cloudflare/vitest-pool-workers"]),
     current_routes: await filesFrom(project, routeRoots),
     current_components: await filesFrom(project, componentRoots),
   };

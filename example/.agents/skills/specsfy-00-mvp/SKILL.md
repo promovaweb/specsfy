@@ -71,7 +71,7 @@ seus dados estruturados em `.specsfy/mvp.json`:
 | SaaS | `specsfy-mvp-saas` | multitenancy, isolamento, onboarding, ativação, assinatura, suporte e processos manuais |
 | Mercado | `specsfy-mvp-market` | concorrentes diretos, indiretos e alternativas manuais com fontes |
 | Preço e Números | `specsfy-mvp-pricing` | planos, custo mensal, clientes que cobrem os custos (Números) e cenários |
-| Tecnologia | `specsfy-mvp-technology` | stack Laravel PHP / Laravel for Go / Laravel for Rust, Inertia React + Tailwind 4, componentes gratuitos, infra e IA |
+| Tecnologia | `specsfy-mvp-technology` | stack que cabe no produto (Rails, Laravel, Next.js, TanStack Start, React + Hono no Workers, Go, Rust, FastAPI, Django e outras), interface React + Tailwind 4, componentes gratuitos, infra e IA |
 | Marketing | `specsfy-mvp-marketing` | website, canais iniciais, lançamento assistido, métricas e plano de validação |
 | Progresso | `specsfy-mvp-progress` | relatório somente leitura por área e próxima lacuna, sem abrir nova pergunta |
 | Documento | `specsfy-mvp-document` | validação de `.specsfy/mvp.json` e geração de `MVP.md` com as 37 seções `<!-- specsfy:mvp:<id> -->` |

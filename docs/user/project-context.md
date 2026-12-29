@@ -14,8 +14,10 @@ Execute a skill `specsfy-setup` depois de instalar o framework. Depois disso, o
 framework a executa obrigatoriamente antes de iniciar cada skill, inclusive em
 transições automáticas, para verificar e reconciliar os contextos iniciais e os
 blocos reservados de agentes. Na mesma conversa, a raiz confirmada é
-reaproveitada sem perguntar de novo. A skill detecta Laravel, Next.js e Astro
-pelos manifests e sugere o modelo correspondente.
+reaproveitada sem perguntar de novo. A skill detecta a stack pelos manifests
+(Laravel, Rails, Next.js, TanStack Start, React Router, Workers, Bun, Go,
+Rust, FastAPI, Django, NestJS, ASP.NET Core, Spring Boot e Astro) e sugere o
+modelo correspondente.
 `specsfy-documentator` acrescenta e atualiza `PACKAGES.md`. Juntas, as skills
 mantêm esta estrutura:
 

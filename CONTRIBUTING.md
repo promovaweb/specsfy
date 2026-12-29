@@ -116,6 +116,15 @@ Exemplos de mudança transversal:
   `https://github.com/promovaweb/specsfy`.
 - Não copie fonte normativa para facilitar a navegação. Publique um link.
 
+### Stacks
+
+O Specsfy não supõe uma stack. Texto de skill que cita um caminho ou comando
+do Laravel traz a alternativa de `stack.paths` ou `stack.commands`, e a regra
+de banco de uma stack nova entra em
+`skills/specsfy-setup/scripts/database_stacks.mjs` com teste em
+`skills/tests/stack-agnostic.test.mjs`. A proteção nunca afrouxa: na dúvida,
+o gate devolve `PENDING`.
+
 ## Validar
 
 Na raiz:

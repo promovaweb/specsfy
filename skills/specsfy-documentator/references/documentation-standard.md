@@ -2,8 +2,9 @@
 
 - Fonte: objetivo de documentação do framework Specsfy.
 - Observado em: 2026-07-27.
-- Adaptação: topologia determinística para projetos Laravel e Node, sem
-  substituir fontes executáveis ou conteúdo humano.
+- Adaptação: topologia determinística para qualquer stack (Laravel, Rails,
+  Node, Go, Rust, Python, .NET e Java), sem substituir fontes executáveis ou
+  conteúdo humano.
 
 ## Topologia
 
@@ -19,7 +20,7 @@
 | `docs/packages.md` | runtime, frameworks e dependências |
 | `docs/integrations.md` | serviços externos e configuração segura |
 | `docs/decisions.md` | decisões explícitas e proveniência |
-| `.specsfy/PACKAGES.md` | inventário npm e Composer com versão, finalidade e fonte |
+| `.specsfy/PACKAGES.md` | inventário npm e Composer (e dos demais gerenciadores da stack) com versão, finalidade e fonte |
 
 ## Regras
 
@@ -30,7 +31,9 @@
 - Não publicar valores de ambiente, credenciais ou conteúdo de produção.
 - Inventariar dependências diretas e transitivas observadas em todos os
   `package.json`, `package-lock.json`, `composer.json` e `composer.lock` do
-  projeto, exceto árvores geradas como `node_modules/` e `vendor/`.
+  projeto, e nos manifests das demais stacks quando existirem (`Gemfile.lock`,
+  `pyproject.toml`, `go.mod`, `Cargo.lock`, `*.csproj`, `pom.xml`), exceto
+  árvores geradas como `node_modules/` e `vendor/`.
 - Usar descrições locais; quando ausentes, registrar a lacuna sem inventar a
   finalidade.
 - Gerar a mesma saída para a mesma entrada.

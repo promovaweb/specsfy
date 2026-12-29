@@ -66,9 +66,10 @@ test('referências entre especialistas possuem correspondência recíproca', () 
 });
 test('metadados permitem descobrir e instalar as dependências', () => {
   const stackNames = [
-    'cloudflare', 'docker', 'inertia', 'laravel', 'laravel-go', 'laravel-rust', 'mcp', 'mockup-data', 'mongodb', 'mysql', 'n8n', 'nextjs',
-    'postgres', 'react', 'redis', 'storybook', 'supabase', 'tailwind-css', 'testing', 'typescript',
-    'ui-components',
+    'bun', 'cloudflare', 'cloudflare-workers', 'django', 'docker', 'dotnet', 'drizzle', 'fastapi', 'go', 'hono', 'inertia',
+    'laravel', 'laravel-go', 'laravel-rust', 'mcp', 'mockup-data', 'mongodb', 'mysql', 'n8n', 'nestjs', 'nextjs',
+    'postgres', 'rails', 'react', 'react-router', 'redis', 'rust', 'spring-boot', 'storybook', 'supabase', 'tailwind-css',
+    'tanstack-start', 'testing', 'typescript', 'ui-components', 'vite',
   ].map(name => `specsfy-specialist-${name}`);
   assert.deepEqual(catalog.filter(item => item.stack).map(item => item.name).sort(), stackNames);
   for (const item of catalog) {
@@ -153,7 +154,7 @@ test('as três stacks Laravel publicam o campo v2 da fase de servidor (spec 0035
     'specsfy-specialist-laravel-go': ['laravel-go', 'go run .', 'go test ./...'],
     'specsfy-specialist-laravel-rust': ['laravel-rust', 'cargo run', 'cargo test'],
   };
-  assert.deepEqual(catalog.filter(item => item.v2).map(item => item.name).sort(), Object.keys(stacks).sort());
+  for (const name of Object.keys(stacks)) assert.ok(entry(name).v2, name);
   for (const [name, [backend, server, testCommand]] of Object.entries(stacks)) {
     const { v2 } = entry(name);
     assert.deepEqual(Object.keys(v2).sort(), ['adapter', 'adapterProps', 'backend', 'pages', 'server', 'test']);
@@ -164,4 +165,28 @@ test('as três stacks Laravel publicam o campo v2 da fase de servidor (spec 0035
     assert.equal(v2.test, testCommand);
     includes(content(name), ['resources/js/pages']);
   }
+});
+test('todo backend do catálogo publica uma stack completa, com comandos que rodam sem shell', () => {
+  const backends = {
+    bun: 'bun', 'cloudflare-workers': 'cloudflare-workers', django: 'django', dotnet: 'dotnet', fastapi: 'fastapi', go: 'go', hono: 'hono',
+    laravel: 'laravel-php', 'laravel-go': 'laravel-go', 'laravel-rust': 'laravel-rust', nestjs: 'nestjs', nextjs: 'nextjs', rails: 'rails',
+    'react-router': 'react-router', rust: 'rust', 'spring-boot': 'spring-boot', 'tanstack-start': 'tanstack-start',
+  };
+  assert.deepEqual(catalog.filter(item => item.v2).map(item => item.name).sort(), Object.keys(backends).map(name => `specsfy-specialist-${name}`).sort());
+  for (const [suffix, backend] of Object.entries(backends)) {
+    const { v2 } = entry(`specsfy-specialist-${suffix}`);
+    assert.equal(v2.backend, backend);
+    for (const field of ['server', 'pages', 'test']) assert.ok(v2[field]?.trim(), `${suffix}: ${field}`);
+    for (const [field, value] of Object.entries(v2)) {
+      if (typeof value === 'string') assert.doesNotMatch(value, /[$|;<>&]|^[A-Z_]+=/, `${suffix}: ${field}`);
+    }
+    if (v2.testReport?.includes('junit')) assert.ok(v2.testReport.includes('{report}'), suffix);
+  }
+});
+test('Go e Rust puros não são sugeridos em projeto Laravel', () => {
+  assert.deepEqual(entry('specsfy-specialist-go').detect.absent, ['go.laravel.com']);
+  assert.deepEqual(entry('specsfy-specialist-rust').detect.absent, ['laravel-rust']);
+});
+test('todo especialista tem a página dele no guia', () => {
+  for (const name of expected) assert.ok(existsSync(join(ROOT, 'docs/user/specialists', `${name.replace('specsfy-specialist-', '')}.md`)), name);
 });

@@ -347,6 +347,15 @@ No modo pipeline:
 - `specsfy-specialist-cloudflare` e `specsfy-specialist-n8n` recebem a
   promoção coordenada aqui, e `specsfy-specialist-testing` prova a versão
   promovida antes da tag.
+- `specsfy-specialist-rails` para build de imagem, healthcheck `/up`, Solid Queue e deploy de aplicações Rails (Kamal ou Docker Swarm).
+- `specsfy-specialist-go` para build multi-stage do binário estático com `embed.FS` e deploy de serviços Go.
+- `specsfy-specialist-rust` para build multi-stage release e deploy de serviços `axum`.
+- `specsfy-specialist-bun` para empacotamento em container `oven/bun` ou executável único com `bun build --compile`.
+- `specsfy-specialist-nestjs` para build multi-stage, processos de API e worker BullMQ e `enableShutdownHooks()` em produção.
+- `specsfy-specialist-fastapi` para container multi-stage com `uv sync --frozen`, `uvicorn` e `lifespan` em produção.
+- `specsfy-specialist-django` para build de assets `django-vite`/`collectstatic`, Gunicorn/Uvicorn e workers assíncronos.
+- `specsfy-specialist-dotnet` para imagem multi-stage .NET, `dotnet ef migrations bundle` e healthchecks em produção.
+- `specsfy-specialist-spring-boot` para empacotamento `bootJar`/container JVM, Flyway no deploy e `server.shutdown=graceful`.
 
 Leia [references/standards.md](references/standards.md) para os padrões comuns,
 o índice dos modos e as fontes oficiais, [references/deploy.md](references/deploy.md)

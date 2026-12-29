@@ -283,6 +283,9 @@ tests/
 
 - [Hierarquia, navegação, `Breadcrumb` no shell, regiões da tela, densidade,
   responsividade e componentes existentes.]
+- [Registre o runtime da stack declarada em `stack.backend` (processo do
+  servidor, healthcheck, worker e agendador quando existem) e o destino de
+  deploy (VPS com Docker Swarm ou Cloudflare Workers).]
 - [Em aplicação Laravel for Go ou Laravel for Rust, registre o binário
   compilado, o healthcheck e os processos `queue:work` e `schedule:run`.
   Octane não se aplica.]
@@ -371,9 +374,12 @@ tests/
 - **Unidade**: [regras e componentes].
 - **Integração/contrato**: [fronteiras].
 - **BDD/aceite**: [Gherkin de referência que orienta o entendimento e o desenho dos testes TDD].
-- **Runner TDD**: [PHP = Pest; Node = runner declarado no pedido, no backlog ou
-  em `scripts.test` do `package.json`, ou decisão confirmada com o usuário
-  quando ausente; outra stack = runner existente ou decisão explícita].
+- **Runner TDD**: [`stack.commands.test` quando declarado; senão PHP = Pest;
+  Rails = RSpec ou `bin/rails test`; Python = pytest; Go = `go test`; Rust =
+  `cargo test`; Bun = `bun test`; .NET = `dotnet test`; Spring = Maven ou
+  Gradle; Node = runner declarado no pedido, no backlog ou em `scripts.test`
+  do `package.json`, ou decisão confirmada com o usuário quando ausente;
+  outra stack = runner existente ou decisão explícita].
 - **E2E**: [jornadas essenciais ou “Não aplicável”.]
 - **Verificação manual**: [somente o inevitável, com motivo].
 

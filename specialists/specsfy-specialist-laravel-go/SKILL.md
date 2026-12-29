@@ -255,6 +255,7 @@ Para levar a aplicação Laravel for Go ao Docker Swarm, use a skill `specsfy-de
   handler entrega às páginas Inertia.
 - `specsfy-specialist-mockup-data` para o contrato de props fixado pelos dados
   falsos do mockup, que o servidor passa a entregar na fase `backend`.
+- `specsfy-specialist-go` para projetos em Go puro (`net/http`, `chi`, `sqlc`, `goose`) sem `go.laravel.com` no `go.mod`.
 
 Leia [references/standards.md](references/standards.md) para a estrutura do
 projeto, os comandos, o banco de testes, o checklist por superfície e as

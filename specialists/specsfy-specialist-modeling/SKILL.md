@@ -207,6 +207,16 @@ precisa guardar quando o sistema atual não responder.
   modelo já definido aqui.
 - `specsfy-specialist-mockup-data` gera os registros falsos do mockup a partir
   das entidades, invariantes e estados definidos aqui.
+- `specsfy-specialist-rails` para traduzir entidades e invariantes em models Active Record e migrations reversíveis.
+- `specsfy-specialist-go` para traduzir entidades e regras de domínio em pacotes `internal/`, queries `sqlc` e migrations `goose`.
+- `specsfy-specialist-rust` para traduzir entidades e invariantes em tipos fortes Rust e migrations `sqlx`.
+- `specsfy-specialist-bun` para persistir o domínio em `bun:sqlite` ou `Bun.sql` no runtime Bun.
+- `specsfy-specialist-drizzle` para traduzir entidades e relações modeladas em schemas TypeScript e migrations SQL.
+- `specsfy-specialist-nestjs` para traduzir entidades e limites de domínio em módulos NestJS, DTOs e schemas Prisma/Drizzle.
+- `specsfy-specialist-fastapi` para traduzir entidades e invariantes em models SQLAlchemy 2, schemas Pydantic e migrations Alembic.
+- `specsfy-specialist-django` para traduzir entidades e invariantes em models Django, constraints e migrations.
+- `specsfy-specialist-dotnet` para traduzir entidades e invariantes em modelos EF Core, Fluent API e migrations.
+- `specsfy-specialist-spring-boot` para traduzir entidades e invariantes em entidades JPA, DTOs e migrations Flyway.
 
 Leia [references/standards.md](references/standards.md) para o padrão comum, o
 índice dos modos e as fontes primárias. Leia

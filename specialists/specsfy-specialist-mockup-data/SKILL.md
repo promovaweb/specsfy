@@ -175,6 +175,8 @@ Combine com `specsfy-specialist-inertia` ao ligar novas páginas em `mockup/rout
   negócio refletidos nos registros falsos do mockup.
 - `specsfy-specialist-react` define os componentes que recebem estas props e
   os estados vazio, carregando e erro que as variações exercitam.
+- `specsfy-specialist-rails` para entregar no controller Rails as mesmas props fixadas pelo mockup via `inertia_rails`.
+- `specsfy-specialist-django` para entregar nas views `inertia-django` as mesmas props fixadas pelo mockup.
 
 Leia [references/standards.md](references/standards.md) como índice das
 referências por assunto, estrutura da pasta `mockup/` e fontes oficiais do

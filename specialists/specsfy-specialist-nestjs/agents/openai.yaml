@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Especialista - NestJS"
+  short_description: "NestJS com módulos, DTOs, guards, filas e OpenAPI"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-specialist-nestjs para orientar esta tarefa com padrões e validação especializados."

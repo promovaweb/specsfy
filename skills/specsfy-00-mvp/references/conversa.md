@@ -45,7 +45,9 @@ famílias:
 4. **O que entra e o que fica fora da primeira versão.** Lista curta do que é
    indispensável e do que pode esperar.
 5. **Números e stack.** Faixa de preço, custo mensal, stack de servidor
-   (Laravel PHP, Laravel for Go ou Laravel for Rust) e o que já existe.
+   (detectada no código ou escolhida entre as opções da
+   `specsfy-mvp-technology`, como Rails, Laravel, Next.js, Go ou FastAPI) e o
+   que já existe.
 
 Antes de perguntar, procure a resposta em `.specsfy/mvp.json`, `PROJECT.md`,
 `.specsfy/USER-PROFILE.md` e na conversa. Resposta já dada não se repete.

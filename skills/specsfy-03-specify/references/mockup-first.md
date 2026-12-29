@@ -10,14 +10,24 @@ bastante para o mockup ser montado sem perguntar de novo.
 
 ## Interface e servidor separados
 
+Os caminhos desta referência usam o padrão do Laravel (`resources/js/`).
+Use as pastas de `stack.paths` que `specsfy project show --json` e
+`specsfy context interface` devolvem: `app/frontend/pages/` no Rails com
+Inertia, `app/` e `components/` no Next.js, `app/routes/` no React Router,
+`src/routes/` no TanStack Start e `src/pages/` e `src/components/` no Vite
+com React. Com `stack.frontend` diferente de `inertia-react`, a página
+recebe os dados falsos como props e não importa `@inertiajs/react`.
+
 - Na seção 8, `Arquitetura e módulos` abre com duas subpartes: `Interface
   (fase mockup)` e `Servidor (fase backend)`.
-- A interface lista páginas Inertia em `resources/js/pages/`, componentes
+- A interface lista as páginas (Inertia quando a stack usa) em
+  `resources/js/pages/` ou na pasta de páginas da stack, componentes
   em `resources/js/components/`, stories e os dados falsos em
   `mockup/data/`. Nada de migration, model, controller, rota de servidor
   ou fila nessa parte.
-- O servidor lista migrations, models, controllers, Form Requests, rotas e
-  filas. Ele entrega às páginas as mesmas props que os dados falsos
+- O servidor lista migrations, models, controllers ou handlers, validação,
+  rotas e filas, com os nomes da stack (Form Requests no Laravel, strong
+  parameters no Rails, schemas no FastAPI). Ele entrega às páginas as mesmas props que os dados falsos
   entregam: o contrato do servidor são as props de cada tela.
 - `Migrations`, `Models`, `Controllers e casos de uso`, `Queries e
   repositórios` e `Jobs e processamento assíncrono` ficam marcados como
@@ -32,7 +42,7 @@ estes campos:
 | --- | --- |
 | Tela | nome e tarefa principal que a pessoa conclui nela |
 | Rota | caminho e método, como `/customers` (`GET`) |
-| Página | componente Inertia, como `Customers/Index` em `resources/js/pages/customers/index.tsx` |
+| Página | componente da página, como `Customers/Index` em `resources/js/pages/customers/index.tsx` no Laravel ou `app/frontend/pages/customers/index.tsx` no Rails |
 | Dados | props com nome e tipo, e a função de dados falsos, como `customers.index`, exportada por `mockup/data/customers.ts` |
 | Variações | sempre `default`, `empty` e `error`; acrescente `many`, `loading` ou outra que a tela pedir |
 | Componentes | um por linha, com arquivo, origem (shadcn, ReUI ou Kokonut UI) e story |
@@ -64,7 +74,8 @@ Exemplo:
 
 ## Especialistas
 
-Carregue `specsfy-specialist-inertia` para páginas e props,
+Carregue `specsfy-specialist-inertia` para páginas e props quando a stack
+usa Inertia (nas demais, o especialista do framework),
 `specsfy-specialist-mockup-data` para os dados falsos e as variações,
 `specsfy-specialist-storybook` para as stories e
 `specsfy-specialist-ui-components` para a escolha entre shadcn, ReUI e

@@ -18,6 +18,10 @@ qual fluxo você prefere. Com a resposta, ela grava o fluxo:
 specsfy project init --flow mockup-first --origin new --backend laravel-php
 ```
 
+O `--backend` é o id da stack (`laravel-php`, `rails`, `nextjs`,
+`cloudflare-workers`, `go`, `fastapi` e outros); sem ele, o binário detecta a
+stack pelos manifests ou grava `backend: null` até você declarar.
+
 Para conferir a qualquer momento:
 
 ```bash

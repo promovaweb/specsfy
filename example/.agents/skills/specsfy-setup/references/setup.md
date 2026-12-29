@@ -51,7 +51,7 @@ Use quando outra skill carrega o setup ou quando há handoff automático.
    No script, use `--paths <caminho1> <caminho2>`. Use `--paths '[]'` no CLI
    ou no script quando souber que nenhum caminho mudou.
 
-3. Em Laravel (PHP, Go ou Rust), execute também `specsfy gate database --project <raiz>`
+3. Em qualquer stack com banco, execute também `specsfy gate database --project <raiz>`
    (seção `Proteção do banco durante o setup`).
 4. Se tudo estiver atual, devolva o controle à skill chamadora. Se houver
    `PENDING`, resolva pela tabela de handoffs da seção `Monitorar e resolver
@@ -94,7 +94,7 @@ em paralelo; as etapas dependem do resultado da anterior.
    `context_setup`. Sem o binário instalado, rode
    `node .agents/skills/specsfy-setup/scripts/setup_context.mjs --project <raiz>`.
    Detalhes na seção `Arquivos de contexto`.
-6. **Proteger o banco.** Em Laravel (PHP, Go ou Rust), rode a conferência da seção
+6. **Proteger o banco.** Em qualquer stack, rode a conferência da seção
    `Proteção do banco durante o setup`.
 7. **Inspecionar o resultado.** Abra os arquivos gerados, incluindo
    `.specsfy/USER-PROFILE.md` e `.specsfy/PACKAGES.md` quando existir, e a
@@ -169,9 +169,12 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
    specsfy project init --flow classic --project <raiz>
    ```
 
-   Pelo MCP, use a tool `project_init`. Acrescente
-   `--backend laravel-php|laravel-go|laravel-rust` quando o stack
-   detectado for Laravel. A pessoa que dispensa a conversa do MVP recebe
+   Pelo MCP, use a tool `project_init`. O binário detecta a stack pelos
+   manifests; sem marcador, grava `backend: null` e diz como declarar.
+   Acrescente `--backend <id>` e `--frontend <id>` quando a pessoa escolher
+   ou confirmar a stack (por exemplo `--backend rails --frontend
+   inertia-react` ou `--backend nextjs --frontend nextjs`); qualquer slug vale
+   e a lista de ids conhecidos está em `Stack do projeto`, no `.specsfy/Spec.md`. A pessoa que dispensa a conversa do MVP recebe
    `--mvp skipped`, e o projeto começa na fase `specification`.
 5. Rode `specsfy agents roles show --project <raiz>` (tool `agents_show`). Sem
    `.specsfy/agents.json`, crie o arquivo com todos os papéis no agente em
@@ -188,7 +191,7 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
 
 - A raiz está confirmada e todos os comandos usaram essa raiz.
 - `specsfy context monitor --check` não retorna `PENDING`.
-- Em Laravel (PHP, Go ou Rust), `specsfy gate database` retornou `SAFE`. As ausências de
+- Em qualquer stack com banco, `specsfy gate database` retornou `SAFE`. As ausências de
   runtime ou de composição da UI foram registradas no diagnóstico de stack.
 - Os arquivos de contexto existem, nenhum arquivo existente foi substituído e
   os blocos reservados estão atualizados sem duplicação.
@@ -387,7 +390,7 @@ documentador roda de novo ao fim da implementação.
 
 ## Proteção do banco durante o setup
 
-Quando o projeto tiver `artisan`, execute:
+Em qualquer stack que tenha banco, execute:
 
 ```bash
 specsfy gate database --project <raiz>
@@ -401,7 +404,10 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
   --project <raiz>
 ```
 
-Esta regra é inegociável, porque um teste no banco errado apaga dados reais:
+Esta regra é inegociável, porque um teste no banco errado apaga dados reais.
+Os itens abaixo são do Laravel em PHP; as demais stacks seguem a tabela de
+`Proteção do banco de desenvolvimento`, em `.specsfy/Spec.md`, e a página da
+stack no guia do usuário (`docs/user/stacks/`):
 
 - Exija `.env.testing` com `APP_ENV=testing` e destino de banco declarado de
   forma explícita, diferente do banco de desenvolvimento indicado no `.env`.
@@ -495,6 +501,16 @@ Depois de ler a stack:
 | Laravel em PHP, inclusive pacote recebido por URL GitHub | `specsfy-specialist-laravel` |
 | Laravel for Go (`go.laravel.com` no `go.mod`) | `specsfy-specialist-laravel-go` |
 | Laravel for Rust (`laravel-rust` no `Cargo.toml`) | `specsfy-specialist-laravel-rust` |
+| Ruby on Rails (`rails` no `Gemfile`) | `specsfy-specialist-rails` |
+| Go sem Laravel (`go.mod`) | `specsfy-specialist-go` |
+| Rust sem Laravel (`Cargo.toml`) | `specsfy-specialist-rust` |
+| Bun (`bun.lock`) e Hono | `specsfy-specialist-bun` e `specsfy-specialist-hono` |
+| Cloudflare Workers (`wrangler.*` ou `cloudflare.config.ts`) | `specsfy-specialist-cloudflare-workers` |
+| TanStack Start e React Router | `specsfy-specialist-tanstack-start` e `specsfy-specialist-react-router` |
+| Vite com React, sem framework de servidor | `specsfy-specialist-vite` |
+| Drizzle ORM | `specsfy-specialist-drizzle` |
+| NestJS, FastAPI e Django | `specsfy-specialist-nestjs`, `specsfy-specialist-fastapi` e `specsfy-specialist-django` |
+| ASP.NET Core e Spring Boot | `specsfy-specialist-dotnet` e `specsfy-specialist-spring-boot` |
 | Supabase | `specsfy-specialist-supabase` |
 | PostgreSQL | `specsfy-specialist-postgres` |
 | Redis | `specsfy-specialist-redis` |

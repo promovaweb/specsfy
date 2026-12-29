@@ -51,6 +51,13 @@ em `tests/tests.go` ou `.refresh_database()` em `src/testing.rs` sempre que
 o projeto tem banco: `DATABASE_URL` definido, migrations em
 `database/migrations/` ou feature `database-*` do `laravel-rust`. Com essa opção, o framework roda
 cada teste numa cópia numerada do banco.
+Nas demais stacks, o gate aplica a regra equivalente de `.specsfy/Spec.md`
+(`Proteção do banco de desenvolvimento`): bloco `test` próprio no
+`config/database.yml` do Rails, banco `test_` criado pelo Django,
+`DATABASE_URL` de teste em `.env.test` no Node, Bun, Go e FastAPI,
+`#[sqlx::test]` no Rust com sqlx, banco em memória ou Testcontainers no
+EF Core e datasource de teste no Spring Boot. Banco que não se prova de teste
+devolve `PENDING`.
 
 - `PENDING`: não execute teste algum. Corrija o ambiente de testes, repita a
   conferência e prossiga somente depois de `SAFE`.
@@ -97,7 +104,9 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
    Derive o teste do `AC`
    Gherkin e dos `FR/NFR` referenciados. Em `cycle`, selecione a fatia ativa
    pelo `AC` e seus `FR/NFR`.
-3. Resolva o runner de testes pela stack antes de escrever testes:
+3. Resolva o runner de testes pela stack antes de escrever testes. O comando
+   de `stack.commands.test` (`specsfy project show --json`) vem primeiro;
+   sem ele, siga a stack detectada:
    - projeto PHP (`composer.json` ou `artisan`), inclusive PHP + Node: use
      Pest. Em Laravel, aplique `testing/pest + laravel/app`;
    - projeto Laravel for Go (`go.laravel.com` no `go.mod`): use `go test`
@@ -109,6 +118,15 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
      sem exigir script `test:tdd` separado; pergunte ao usuário qual runner
      adotar e recomende Vitest apenas quando não houver runner declarado, sem
      escolher nem instalar dependência silenciosamente;
+   - Rails: RSpec quando `rspec-rails` está no `Gemfile`, senão
+     `bin/rails test` (Minitest), com o marcador num comentário `#`;
+   - FastAPI e Django: pytest (com `pytest-django` no Django, ou
+     `manage.py test` quando é o que o projeto usa);
+   - Go e Rust sem Laravel: `go test ./...` e `cargo test`;
+   - Bun: `bun test`; Cloudflare Workers: Vitest com
+     a integração oficial `@cloudflare/vitest-plugin`;
+   - .NET: `dotnet test` (xUnit, NUnit ou MSTest do projeto); Spring Boot:
+     `./mvnw test` ou `./gradlew test`;
    - outra stack: preserve o runner existente ou pergunte quando não houver
      decisão reproduzível;
    - Playwright exige um plano automatizado de navegador com stack
@@ -136,6 +154,11 @@ a configuração do projeto e [test-levels.md](test-levels.md). Depois:
 
 - Em Node, depois da resposta do usuário, escreva o teste TDD no runner
   escolhido e use `SPECSFY: US-001 FR-001 AC-001`.
+- Nas demais stacks, escreva o teste na pasta e no runner da stack
+  (`spec/` ou `test/` no Rails, `tests/` no pytest, `*_test.go` no Go,
+  `tests/` ou módulo `#[cfg(test)]` no Rust) e marque cada caso com o
+  comentário da linguagem: `# SPECSFY: US-001 FR-001 AC-001` em Ruby e Python,
+  `// SPECSFY: US-001 FR-001 AC-001` em Go, Rust, C#, Java e TypeScript.
 - Materialize no mínimo três casos TDD distintos para a feature inteira e para
   cada `US`, `FR` e `NFR`: caminho feliz, regra ou variação crítica, e falha ou
   limite material. Um único marcador `SPECSFY:` compartilhado pelo arquivo

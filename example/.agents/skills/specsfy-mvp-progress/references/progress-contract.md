@@ -44,7 +44,7 @@ MVP Progress: 58%
 Completed: Problem, Audience, Product
 In progress: SaaS (multitenant_shared), Market & Pricing (Numbers estimated)
 Pending: Technology, Marketing & Launch
-Next gap: Confirm server stack (Laravel PHP, Go, or Rust) and initial hosting cost.
+Next gap: Confirm the server stack (for example Rails, Next.js, or FastAPI) and initial hosting cost.
 ```
 
 Example (`pt-BR`):
@@ -55,5 +55,5 @@ Progresso do MVP: 58%
 Concluído: Problema, Público, Produto
 Em andamento: SaaS (multitenante compartilhado), Mercado e Preço (Números estimados)
 Pendente: Tecnologia, Marketing e Lançamento
-Próximo ponto: Confirmar a stack de servidor (Laravel PHP, Go ou Rust) e o custo mensal inicial.
+Próximo ponto: Confirmar a stack de servidor (por exemplo Rails, Next.js ou FastAPI) e o custo mensal inicial.
 ```

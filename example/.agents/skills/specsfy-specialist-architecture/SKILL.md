@@ -224,6 +224,7 @@ Problem Details ficam fora desse contrato, que segue o protocolo Inertia.
   fica lá.
 - `specsfy-specialist-mongodb` quando o contrato público for servido por
   documento: a forma de armazenar não muda o contrato decidido aqui.
+- `specsfy-specialist-hono` para implementar APIs HTTP e contratos OpenAPI com o framework Hono.
 
 Leia [references/standards.md](references/standards.md) para o padrão comum, o
 índice dos modos e as fontes primárias. Leia

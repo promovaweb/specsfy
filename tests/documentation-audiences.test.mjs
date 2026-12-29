@@ -32,7 +32,7 @@ test('cada comando público do CLI tem rota documental',()=>{
 const cliDir=resolve(ROOT,process.env.SPECSFY_CLI_DIR?.trim()||'../specsfy-cli');
 const launcher=[join(cliDir,'bin/specsfy')].find(path=>existsSync(path));
 test('commands documentados existem no registry do binário',{skip:launcher?false:'specsfy-cli ausente; defina SPECSFY_CLI_DIR'},()=>{
- const tree=JSON.parse(execFileSync(process.execPath,[launcher,'--opencli'],{encoding:'utf8'}));
+ const tree=JSON.parse(execFileSync(process.execPath,[launcher,'--opencli'],{encoding:'utf8',maxBuffer:16*1024*1024}));
  const paths=new Set();const walk=(node,prefix)=>{for(const child of node.commands??[]){const path=[...prefix,child.name].join(' ');paths.add(path);walk(child,[...prefix,child.name]);}};walk(tree.command,[]);
  for(const command of Object.keys(routes))assert.ok(paths.has(command),command);
 });

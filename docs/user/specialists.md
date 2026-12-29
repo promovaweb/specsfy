@@ -185,8 +185,10 @@ orientações de todo o catálogo.
 
 ## Guia de cada especialista
 
-Esta é a referência de entrada para os 33 especialistas distribuídos pelo
-Specsfy, com um guia do usuário para cada um. Use o nome de comando na
+Esta é a referência de entrada para os especialistas distribuídos pelo
+Specsfy, com um guia do usuário para cada um. O Specsfy não supõe uma stack:
+há um especialista para cada stack de servidor oferecida, e o setup instala o
+da stack detectada. Use o nome de comando na
 instalação. O setup instala o núcleo e os especialistas detectados; os demais
 permanecem disponíveis para instalação manual quando a entrega pedir aquele
 domínio.
@@ -196,6 +198,21 @@ domínio.
 | [Laravel](specialists/laravel.md) | Modos `app`, `packages` e `mcp`: domínio PHP, HTTP, filas, autorização, persistência, testes, pacotes Composer recebidos por URL GitHub e servidor MCP com `laravel/mcp`. |
 | [Laravel for Go](specialists/laravel-go.md) | Sem modos: rotas, handlers, autorização, models, migrations, filas, workflows, agendamento, Inertia e testes com `go test`. |
 | [Laravel for Rust](specialists/laravel-rust.md) | Sem modos: rotas, handlers tipados, policies, models, migrations, filas, workflows, agendamento, Inertia e testes com `cargo test`. |
+| [Rails](specialists/rails.md) | Rails com React pelo Inertia (`inertia_rails` e `vite_rails`), Active Record, migrations, Solid Queue, Minitest e RSpec. |
+| [Go](specialists/go.md) | Go puro, sem Laravel: `net/http`, `log/slog`, `database/sql` ou pgx, goose, `go test -race` e React embutido. |
+| [Rust](specialists/rust.md) | Rust puro com axum, tokio, sqlx com migrations e `#[sqlx::test]`, `tracing`, `cargo test` e nextest. |
+| [Bun](specialists/bun.md) | Bun como runtime, gerenciador, bundler e teste: `Bun.serve` com React, `bun:sqlite` e `bun test`. |
+| [Hono](specialists/hono.md) | API em Hono no Bun, Node ou Workers, com validação, middleware, cliente RPC tipado e testes com `app.request`. |
+| [Cloudflare Workers](specialists/cloudflare-workers.md) | Aplicação full-stack em Workers com React e o plugin Vite oficial, bindings, D1 com migrations e testes no Vitest. |
+| [TanStack Start](specialists/tanstack-start.md) | Rotas por arquivo em `src/routes/`, loaders e funções de servidor com React. |
+| [React Router](specialists/react-router.md) | Modo framework, rotas em `app/routes/`, loaders e actions. |
+| [Vite](specialists/vite.md) | SPA React com Vite: ambientes, proxy de desenvolvimento e build. |
+| [Drizzle](specialists/drizzle.md) | Schema, migrations e consultas com Postgres, SQLite e D1. |
+| [NestJS](specialists/nestjs.md) | Módulos, injeção, DTO e validação, guards, Prisma ou Drizzle, filas e OpenAPI. |
+| [FastAPI](specialists/fastapi.md) | Pydantic, dependências, SQLAlchemy 2 com Alembic, `uv`, pytest e cliente TypeScript gerado do OpenAPI. |
+| [Django](specialists/django.md) | Django com SPA React ou Inertia, ORM, migrations, permissões e pytest-django ou `manage.py test`. |
+| [ASP.NET Core](specialists/dotnet.md) | Minimal APIs e controllers, EF Core com migrations, OpenAPI, xUnit e `WebApplicationFactory`. |
+| [Spring Boot](specialists/spring-boot.md) | Java ou Kotlin, Spring MVC, Security, Data JPA, Flyway, Testcontainers e JUnit. |
 | [MCP](specialists/mcp.md) | Modos `protocol`, `laravel` e `nextjs`: Streamable HTTP, capacidades, descoberta OAuth, servidores com `laravel/mcp` e Route Handlers do Next.js com o SDK oficial. |
 | [Supabase](specialists/supabase.md) | Sem modos: Postgres gerenciado, Auth, RLS, Storage, Realtime e Edge Functions. |
 | [PostgreSQL](specialists/postgres.md) | Sem modos: modelagem relacional, SQL, índices, concorrência, migrations e operação do banco. |

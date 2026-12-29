@@ -223,6 +223,20 @@ especialista da engine observada, como PostgreSQL ou MySQL.
   componente nas stories; aqui ficam os testes unitários e E2E.
 - `specsfy-specialist-inertia` define a página e as props; aqui se escreve o
   teste de página Inertia que confere componente e props.
+- `specsfy-specialist-rails` para testes Minitest e RSpec de controllers, models e integração no servidor Rails.
+- `specsfy-specialist-go` para testes de servidor em Go com `go test -race` e `httptest`.
+- `specsfy-specialist-rust` para testes de rotas `axum` com `cargo test`, `cargo nextest` e `#[sqlx::test]`.
+- `specsfy-specialist-bun` para testes no runtime Bun com `bun test` e saída JUnit XML.
+- `specsfy-specialist-hono` para testes de API em memória com `app.request(...)` e `testClient(app)`.
+- `specsfy-specialist-cloudflare-workers` para testes no runtime Workers com `@cloudflare/vitest-pool-workers` e D1 isolado.
+- `specsfy-specialist-tanstack-start` para testes de `createServerFn`, loaders e rotas com Vitest.
+- `specsfy-specialist-react-router` para testes de rotas, loaders e actions com Vitest e `createRoutesStub`.
+- `specsfy-specialist-vite` para Vitest integrado ao `vite.config.ts` e validação de SPAs com `vite preview`.
+- `specsfy-specialist-nestjs` para testes de módulos e endpoints com `@nestjs/testing`, Vitest/Jest e JUnit XML.
+- `specsfy-specialist-fastapi` para testes ASGI com `pytest`, `httpx.AsyncClient`, `dependency_overrides` e JUnit XML.
+- `specsfy-specialist-django` para testes no servidor com `pytest-django` (JUnit XML), `manage.py test` e `assertNumQueries`.
+- `specsfy-specialist-dotnet` para testes de integração com xUnit, `WebApplicationFactory<Program>` e logger JUnit XML.
+- `specsfy-specialist-spring-boot` para testes JUnit 5, `MockMvc`, Testcontainers (`@ServiceConnection`) e relatórios JUnit XML.
 
 O método que decide o que testar é `specsfy-06-implement` no modo `tests`, com o
 Gherkin da spec e a tabela de níveis. Este especialista não substitui essa

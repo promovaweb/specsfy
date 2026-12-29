@@ -30,7 +30,8 @@ UI gratuitos de React + Tailwind.
 
 - Toda funcionalidade de desenvolvimento aparece em pelo menos uma tela, ou
   está marcada `sem tela` (rotina, integração, e-mail).
-- Toda interface usa **Inertia React + Tailwind 4** com componentes gratuitos
+- Toda interface usa **React + Tailwind 4** (com Inertia quando a stack
+  renderiza páginas no servidor, como Laravel e Rails) e componentes gratuitos
   de **shadcn/ui** (primitivos), **ReUI**, **Kokonut UI** e outros sistemas
   gratuitos de React + Tailwind com licença permissiva e origem registrada,
   adaptados ao `theme.css` do projeto.

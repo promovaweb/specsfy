@@ -98,7 +98,7 @@ Read `references/backlog-quality.md` when structuring, prioritizing, or evaluati
 
 When the slice has a user interface (`hasInterface: true` — any screen, dashboard, list, form, visual flow, or CRUD), treat **Interface** as a dedicated discovery area:
 
-1. Inspect `.specsfy/STACK.md`, `.specsfy/theme.json`, `.specsfy/brand.json`, and existing screens. Specsfy 2.0 interfaces use **Inertia React + Tailwind 4** with free visual component systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, and other free React + Tailwind libraries with license & origin recorded).
+1. Inspect `.specsfy/STACK.md`, `.specsfy/theme.json`, `.specsfy/brand.json`, and existing screens. Specsfy 2.0 interfaces use **React + Tailwind 4** on the declared stack (Inertia when `stack.frontend` is `inertia-react`; the framework's own routes in Next.js, TanStack Start and React Router; a Vite SPA with props otherwise), with free visual component systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, and other free React + Tailwind libraries with license & origin recorded).
 2. Ask about screens, information flow, primary navigation/menus, forms, action patterns (modal vs. sheet vs. page), roles/permissions (for Act II role switcher), and states.
 3. Load `specsfy-specialist-interface` (and `specsfy-specialist-ui-components` for CRUD/catalog composition) before closing this area. Record component choices as documentary decisions; install components only during authorized execution.
 4. If the slice has no user interface (`hasInterface: false`), record why so Act II (`mockup`) is cleanly marked `skipped`.

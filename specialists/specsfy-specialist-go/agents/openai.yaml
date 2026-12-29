@@ -1,0 +1,7 @@
+interface:
+  display_name: "Specsfy - Especialista - Go"
+  short_description: "Go puro com net/http, slog, sqlc, goose e SPA embutida"
+  icon_small: "./assets/specsfy-icon.svg"
+  icon_large: "./assets/specsfy-icon.svg"
+  brand_color: "#10261B"
+  default_prompt: "Use $specsfy-specialist-go para orientar esta tarefa com padrões e validação especializados."

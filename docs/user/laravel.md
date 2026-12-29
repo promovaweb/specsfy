@@ -141,6 +141,56 @@ o contrato usando `specsfy compare --route /boas-vindas --project .`, substituin
 a rota pela rota da sua spec. O [primeiro projeto](getting-started.md) mostra
 a sequência com dois terminais e o endereço explícito do servidor.
 
+## Primeiro projeto em Laravel
+
+Este roteiro completa o [primeiro projeto](getting-started.md) com os
+comandos do Laravel em PHP.
+
+1. **Criar o projeto.** Use o instalador oficial (`laravel new`) com o
+   starter kit de React, que traz Inertia, Vite e Tailwind.
+2. **Declarar a stack.** O `artisan` basta para a detecção. Para declarar:
+
+   ```bash
+   specsfy project init --mvp skipped --backend laravel-php --frontend inertia-react --project .
+   ```
+
+3. **Separar o banco de teste.** Crie o `.env.testing` com estas linhas e gere
+   a chave:
+
+   ```dotenv
+   APP_ENV=testing
+   APP_KEY=
+   DB_CONNECTION=sqlite
+   DB_DATABASE=:memory:
+   ```
+
+   ```bash
+   php artisan key:generate --env=testing
+   npm install
+   npm run build
+   specsfy gate database --project .
+   specsfy test --project .
+   ```
+
+4. **Montar o mockup.** As páginas ficam em `resources/js/pages/` e os
+   componentes em `resources/js/components/`:
+
+   ```bash
+   specsfy mockup init --project .
+   npm install
+   ```
+
+5. **Entregar.** Com o servidor no ar, compare a rota com o mockup aprovado
+   antes do Delivery Gate:
+
+   ```bash
+   php artisan serve --host=127.0.0.1 --port=8000
+   specsfy compare --route /boas-vindas --url http://127.0.0.1:8000 --project .
+   ```
+
+   A comparação sem diferenças de página Inertia, nomes e tipos das props é a
+   condição para `Delivery Gate: Passed`.
+
 ## O que o especialista acrescenta
 
 - contratos HTTP, Form Requests, policies, resources e bindings.

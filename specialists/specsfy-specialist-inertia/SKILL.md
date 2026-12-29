@@ -179,6 +179,8 @@ Combine com `specsfy-specialist-mockup-data` ao criar rotas no modo `mockup-firs
   composição visual, o design system e os tokens aplicados nas páginas.
 - `specsfy-specialist-testing` escreve o teste de página Inertia que confere o
   componente e o formato das props.
+- `specsfy-specialist-rails` para controllers, props, sessão, CSRF e entrega de páginas Inertia em projetos Ruby on Rails com `inertia_rails`.
+- `specsfy-specialist-django` para views, sessão, CSRF e entrega de props Inertia em projetos Django com `inertia-django`.
 
 Leia [references/standards.md](references/standards.md) como índice das
 referências por assunto, regras comuns e fontes oficiais do protocolo Inertia.

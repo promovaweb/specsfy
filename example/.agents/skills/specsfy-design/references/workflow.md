@@ -24,7 +24,8 @@
   a role switcher, and the project `theme.css`. Tasks tagged `[DESIGN]` track UI
   work inside the spec.
 - **Act III (Plan) & Act IV (Deliver):** Approved mockup screens and components
-  are wired to real endpoints (Inertia React + Laravel PHP / Go / Rust) without
+  are wired to the real server of the declared stack (Inertia props in Laravel,
+  Rails or Django; loaders, Server Components or JSON endpoints elsewhere) without
   altering approved visual contracts unless reopened via `specsfy-update-spec`.
 
 ## CLI & MCP Command Mapping

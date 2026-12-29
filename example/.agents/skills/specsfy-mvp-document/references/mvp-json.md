@@ -141,8 +141,12 @@ and sections 22–23 of `MVP.md`:
 
 ### `technology_stack`
 
-- `server`: `"laravel-php"`, `"laravel-go"`, `"laravel-rust"`, or `"other"`.
-- `frontend`: `"inertia-react-tailwind4"` (or detected existing frontend).
+- `server`: the `stack.backend` id (`"rails"`, `"laravel-php"`, `"nextjs"`,
+  `"cloudflare-workers"`, `"go"`, `"fastapi"`, and others) or any slug; `null`
+  while pending. Older files may carry `"other"`.
+- `frontend`: the `stack.frontend` id (`"inertia-react"`, `"react"`,
+  `"nextjs"`, `"tanstack-start"`, `"react-router"`). Older files carry
+  `"inertia-react-tailwind4"`, read as `inertia-react` with Tailwind 4.
 - `ui_libraries`: free React + Tailwind libraries with recorded provenance
   (default `["shadcn-ui", "reui", "kokonut-ui"]`).
 
