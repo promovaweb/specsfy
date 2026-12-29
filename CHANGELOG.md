@@ -95,6 +95,8 @@ continua no `CHANGELOG.md` daquele repositório.
 - Atualização de projetos existentes: `specsfy mockup init` reescreve o kit
   do mockup com a barra nova, citado no guia do painel, na migração para a
   v2 e na referência de mockup da `specsfy-06-implement`.
+- `Mockup Gate` no modelo da spec, com `Skipped` para spec sem interface.
+- Receita do `.env.testing` para projeto Laravel novo, com a chave de teste.
 
 ### Alterado
 
@@ -114,6 +116,14 @@ continua no `CHANGELOG.md` daquele repositório.
 - Guia, `README.md`, `CONTRIBUTING.md`, `AGENTS.md` e `docs/develop/` citam o
   repositório do binário por link; a página de referência do CLI continua no
   guia.
+- O `spec.md` é a fonte de todas as seções da spec. O `spec.json` guarda só o
+  que o binário grava: tarefas, tempos, revisões, histórico e aprovações.
+- O modelo da spec tem quatro atos: Definir, Mockup, Planejar, Entregar e validar.
+- `RefreshDatabase` e `DatabaseMigrations` são aceitos com SQLite em memória. O
+  gate lê `.env.testing`, `phpunit.xml`, terminal, configuração em cache e
+  código, e recusa se algum apontar para outro banco.
+- Tela sem cadastro declara `Contrato CRUD: Não aplicável` com o motivo. O gate
+  recusa quando a spec grava, edita ou apaga registros.
 
 ### Removido
 
@@ -147,3 +157,10 @@ continua no `CHANGELOG.md` daquele repositório.
 - **Regras perdidas na tradução das skills para o inglês** voltaram: preparação
   pelo `specsfy-setup`, transição entre skills na mesma conversa, retomada,
   reserva sem MCP e registro de tempo por etapa.
+- Skills citavam comandos inexistentes, o Designfy externo e caminhos antigos.
+- A revisão visual aceita os cinco assuntos no singular, sem acento e em
+  qualquer ordem, e só é cobrada em tarefa de teste que confere aparência.
+- As mensagens dos validadores dizem o que escrever, com um exemplo.
+- Guia: 22 agentes, 17 abas da TUI, códigos de saída 11 a 15, os dois
+  `migrate --check` e os comandos do mockup no primeiro projeto.
+

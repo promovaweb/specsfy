@@ -33,7 +33,7 @@ Run this audit before finalizing any newly created or evolved Specsfy 2.0 agent.
 ## 5. Skills and Communication
 
 - [ ] Shared skills (`specsfy-agent-autonomy`, `specsfy-agent-findings`, `specsfy-agent-memory`) are referenced.
-- [ ] Enabled skills in `profile.json` (`skills.enabled`) reference real skills installed in `.agents/skills/` (`specsfy-*`, specialists, `designfy*`) relevant to the role, with no newly created per-agent `skills/` folder.
+- [ ] Enabled skills in `profile.json` (`skills.enabled`) reference real skills installed in `.agents/skills/` (`specsfy-*`, `specsfy-design-*`, specialists) relevant to the role, with no newly created per-agent `skills/` folder.
 - [ ] `communication.whereToReply` specifies `agents_reply`.
 - [ ] `communication.whenToAsk` specifies the Specsfy questions MCP tool (`.specsfy/questions/`).
 - [ ] `memory` specifies `memory/project.md`, `memory/user.md`, and `memory/log/YYYY-MM-DD.md` via `agents_memory_write`.

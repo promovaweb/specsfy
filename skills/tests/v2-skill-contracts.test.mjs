@@ -63,3 +63,48 @@ test('specsfy-setup leva projeto da v1 para o migrador, com o plano antes de apl
   assert.ok(reference.indexOf('specsfy migrate v2 --check') < reference.indexOf('specsfy migrate v2 --yes'), 'o plano vem antes de aplicar');
   assert.ok(reference.indexOf('specsfy migrate v2 --yes') < reference.indexOf('specsfy project init --flow'), 'a migração vem antes do project init');
 });
+
+test('specsfy-setup usa specsfy agents roles show para papéis de projeto (P05)', () => {
+  const setupRef = read('skills/specsfy-setup/references/setup.md');
+  assert.ok(setupRef.includes('specsfy agents roles show --project <raiz>'), 'setup.md deve citar specsfy agents roles show --project <raiz>');
+  assert.ok(setupRef.includes('tool `agents_show`'), 'setup.md deve manter a tool MCP agents_show');
+  assert.ok(!setupRef.includes('specsfy agents show --project'), 'setup.md não deve citar specsfy agents show --project');
+});
+
+test('skills de marca usam specsfy brand manual build --pdf e caminho instalado de fonts.json (P08)', () => {
+  const brandSkills = ['specsfy-brand', 'specsfy-brand-manual', 'specsfy-brand-identity', 'specsfy-brand-audit'];
+  for (const name of brandSkills) {
+    const text = skillText(name);
+    assert.ok(!text.includes('specsfy brand manual --pdf'), `${name}: não deve usar specsfy brand manual --pdf sem subcomando build`);
+    assert.ok(!text.includes('specsfy/skills/specsfy-design-system/data/fonts.json'), `${name}: não deve usar caminho de monorepo para fonts.json`);
+  }
+  includes('specsfy-brand', ['specsfy brand manual build --pdf', '.agents/skills/specsfy-design-system/data/fonts.json']);
+  includes('specsfy-brand-manual', ['specsfy brand manual build --pdf', '.agents/skills/specsfy-design-system/data/fonts.json']);
+  includes('specsfy-brand-identity', ['.agents/skills/specsfy-design-system/data/fonts.json']);
+  includes('specsfy-brand-audit', ['.agents/skills/specsfy-design-system/data/fonts.json']);
+  assert.ok(!read('skills/specsfy-brand-manual/agents/openai.yaml').includes('specsfy brand manual --pdf'));
+  assert.ok(!read('skills/specsfy-brand-identity/agents/openai.yaml').includes('specsfy/skills/specsfy-design-system/data/fonts.json'));
+});
+
+const CANONICAL_MVP_SECTIONS = new Set([
+  'executive-summary', 'company-context', 'saas-business', 'problem', 'proof-and-hypotheses',
+  'audience', 'buying-roles', 'personas', 'value-and-positioning', 'brand', 'main-journey',
+  'account-model', 'onboarding', 'scope', 'modules', 'permissions', 'subscription',
+  'support-retention', 'manual-processes', 'out-of-mvp', 'market', 'commercial', 'economics',
+  'technology', 'infrastructure', 'ai', 'website', 'marketing', 'sales', 'metrics',
+  'threats-and-validation', 'execution', 'confirmed-choices', 'hypotheses-and-gaps',
+  'sources', 'requirements-analysis', 'requirements-specification',
+]);
+
+test('skills specsfy-mvp-* usam apenas IDs canônicos com hífen e brand em .specsfy/mvp.json (P09)', () => {
+  const mvpSkills = readdirSync(join(ROOT, 'skills')).filter(name => name.startsWith('specsfy-mvp-') || name === 'specsfy-00-mvp').sort();
+  for (const name of mvpSkills) {
+    const text = skillText(name);
+    assert.ok(!text.includes('identity_in_words'), `${name}: não deve citar identity_in_words`);
+    assert.ok(!text.includes('out_of_mvp'), `${name}: não deve citar out_of_mvp`);
+    for (const [, id] of text.matchAll(/sections\.([a-z0-9_-]+)/gu)) {
+      assert.ok(CANONICAL_MVP_SECTIONS.has(id), `${name}: sections.${id} não é um ID canônico de specsfy mvp set`);
+    }
+  }
+  includes('specsfy-mvp-product', ['sections.value-and-positioning', 'sections.brand', 'sections.main-journey', 'sections.out-of-mvp']);
+});

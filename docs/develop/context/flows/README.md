@@ -56,7 +56,7 @@ O fluxo canônico do método permanece na
 [visão arquitetural](../architecture/README.md) porque é uma invariante do
 projeto, não uma feature independente.
 
-Antes dos três atos, o fluxo de entrada é:
+Antes dos quatro atos, o fluxo de entrada é:
 
 ```text
 input → inbox → backlog → spec
@@ -68,7 +68,7 @@ fica em `specs/inbox/` até que specs com Definition Gate aprovado cubram o
 pedido inteiro; então `validate` a move para `specs/inbox/processed/` com
 `specsfy inbox process`, sem apagar texto nem vínculos.
 
-Durante os três atos, as etapas são bidirecionais:
+Durante os quatro atos, as etapas são bidirecionais:
 
 <!-- markdownlint-disable MD013 -->
 ```text

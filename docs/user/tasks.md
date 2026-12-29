@@ -7,7 +7,7 @@ Cada tarefa do projeto é salva como um arquivo próprio em `.specsfy/tasks/TASK
 ## O que uma tarefa guarda
 
 - **Título e descrição** em Markdown;
-- **Responsável**, que pode ser uma pessoa da equipe ou um dos 12 agentes do kit;
+- **Responsável**, que pode ser uma pessoa da equipe ou um dos agentes do kit;
 - **Status:** `todo` (a fazer), `doing` (em andamento), `review` (em revisão), `done` (concluída) ou `blocked` (bloqueada);
 - **Prioridade:** `low` (baixa), `medium` (média), `high` (alta) ou `urgent` (urgente);
 - **Prazo** (`YYYY-MM-DD`), com destaque automático quando estiver atrasada;

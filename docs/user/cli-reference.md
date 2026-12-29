@@ -2,10 +2,10 @@
 
 Esta referência descreve a interface pública do `specsfy` gerado a partir do
 framework. O caminho informado por `--project` aponta para a raiz do projeto
-consumidor. Sem a opção, o CLI usa o diretório atual e sobe até a raiz mais
-próxima que contenha `specs/`, `.specsfy/` ou `skills-lock.json`. Os comandos que consultam catálogo
-ou releases usam a credencial `github.token`, `GH_TOKEN`, `GITHUB_TOKEN` ou a
-sessão de `gh auth token`, nesta ordem.
+consumidor; sem a opção, o CLI sobe até a raiz mais próxima com `specs/`,
+`.specsfy/` ou `skills-lock.json`. Comandos que consultam catálogo ou releases
+usam `github.token`, `GH_TOKEN`, `GITHUB_TOKEN` ou `gh auth token`, nesta ordem.
+Opções e exemplos completos saem em `specsfy <comando> --help`.
 
 Para aprender o percurso pela interface visual, consulte o
 [guia do CLI e da TUI](cli.md). Para preparar o primeiro projeto, comece pela
@@ -13,8 +13,11 @@ Para aprender o percurso pela interface visual, consulte o
 
 ## `specsfy`
 
-Abre a TUI no diretório atual, sem argumentos. A TUI reúne as abas Overview,
-Specs, Backlog, Milestones, Context, Gates, Tests, Skills e About.
+Abre a TUI no diretório atual, sem argumentos. A TUI reúne 17 abas (`overview`,
+`specs`, `backlog`, `milestones`, `context`, `gates`, `tests`, `skills`,
+`about`, `time`, `agents`, `servers`, `tasks`, `chat`, `agents-v2`, `git` e
+`home`). Fora de um terminal interativo (TTY), `specsfy` sem argumentos mostra a
+ajuda e sai com `2`.
 
 ```bash
 specsfy
@@ -68,8 +71,6 @@ specsfy install --project . --detected --force --json
 | `specsfy skills remove` | Remove somente as skills nomeadas e preserva skills externas. Conteúdo local divergente impede a remoção, a menos que `--force` seja informado. |
 | `specsfy skills update` | Igual a `specsfy update`, com as mesmas opções. |
 
-Opções e exemplos completos saem em `specsfy <comando> --help`.
-
 ## `specsfy specialists suggest`
 
 `specialists suggest <spec>` e seu alias `skills suggest <spec>` buscam
@@ -119,7 +120,8 @@ specsfy progress --watch
 | `specsfy specs research` | Carrega e confere a pesquisa indexada da spec. O identificador é obrigatório e aceita número, nome da pasta, slug ou caminho. |
 | `specsfy specs change` | Projeta o impacto de uma mudança tardia sem editar a spec. `--base <ref>` escolhe a referência de comparação e `--mode impact\|changelog` escolhe a leitura. `changelog` lista IDs adicionados, removidos e alterados. |
 | `specsfy specs migrate` | Converte os layouts anteriores `specs/<slug>/` e `specs/specs/<slug>/` e alinha o campo `Status`. Quando não há fonte legada, a execução não altera arquivos. |
-| `specsfy migrate v2` | Leva um projeto da versão 1 para a versão 2: mostra o plano arquivo por arquivo e aplica depois da confirmação. `--check` só mostra o plano (sai com 10 enquanto falta migrar), `--yes` confirma sem perguntar, `--time-from-git` sugere o tempo pelos commits e `--flow mockup-first` já liga esse fluxo. Detalhes em [Migração para a versão 2](migration-v2.md). |
+| `specsfy migrate` | Migra um projeto para o Specsfy 2.0 em seis etapas (fluxo unificado, specs, MVPfy, design, skills e Hermes). Roda em simulação por padrão (`--dry-run` implícito). `--check` é um alias de `--dry-run`: apenas mostra o plano e sai com `0`. Use `--apply` para gravar com cópia de segurança. Detalhes em [Migrar para o 2.0](migration-v2.md). |
+| `specsfy migrate v2` | Migrador legado da versão 1 para a versão 2: cria `project.json`, `agents.json`, `spec.json`, changelog e MCPs. Diferente de `specsfy migrate --check`, `specsfy migrate v2 --check` sai com `10` enquanto falta migrar e `0` quando já está migrado. `--yes` aplica sem perguntar, `--time-from-git` sugere o tempo pelos commits e `--flow mockup-first` liga esse fluxo. |
 | `specsfy tasks next` | Mostra a próxima tarefa pronta da spec. `--all` lista todas as prontas no modo padrão. `--phase red` seleciona a próxima tarefa de teste TDD antes da aprovação do Plan Gate. |
 | `specsfy tasks check` | Marca ou desmarca o checkbox da tarefa ou de um item do checklist. `--undo` desfaz a marcação. |
 | `specsfy tasks delivery` | Projeta o resumo de entrega sem criar arquivo. Escreve somente em `stdout`. `--format markdown\|json` escolhe o formato. Sem `--preview`, exige Delivery Gate aprovado e nenhuma tarefa aberta. |
@@ -158,8 +160,6 @@ specsfy specs transition 0001 completed --project .
 | `specsfy backlog list` | Lista itens de `specs/backlog/` com identificador, status e título. |
 | `specsfy backlog start` | Cria um item de backlog a partir de uma ideia, formulação original, problema, pessoa, resultado e contexto. Aceita `--slug` e `--project`. |
 
-Opções e exemplos completos saem em `specsfy <comando> --help`.
-
 ## `specsfy inbox capture`
 
 Cria uma captura timestampada com o texto integral e a análise silenciosa. Os
@@ -170,16 +170,11 @@ existentes. Use `--slug` para definir um identificador em kebab-case ASCII.
 Por padrão, o slug deriva do título.
 
 ```bash
-specsfy inbox capture \
-  --input "Clientes ficam sem contexto quando a entrega atrasa." \
-  --title "Avisar clientes sobre atrasos" \
-  --summary "Notificar clientes afetados." \
-  --problem "Falta de contexto durante atrasos." \
-  --people "Clientes com entrega em andamento." \
-  --value "Reduzir incerteza." \
-  --signals "Canal sugerido: e-mail." \
-  --review "Definir gatilho e conteúdo." \
-  --project .
+specsfy inbox capture --input "Clientes ficam sem contexto quando a entrega atrasa." \
+  --title "Avisar clientes sobre atrasos" --summary "Notificar clientes afetados." \
+  --problem "Falta de contexto durante atrasos." --people "Clientes com entrega em andamento." \
+  --value "Reduzir incerteza." --signals "Canal sugerido: e-mail." \
+  --review "Definir gatilho e conteúdo." --project .
 ```
 
 ## `specsfy inbox process`
@@ -270,17 +265,14 @@ specsfy verify --self-test --json
 | `specsfy context data` | Registra informações confirmadas na seção `Informações a guardar confirmadas`. Exige `--name`, `--purpose`, `--store`, `--format`, `--links`, `--access`, `--lifecycle` e `--sources`. |
 | `specsfy context usage` | Estima o custo de leitura de uma spec por seção. `--usage-json <arquivo>` ingere `input_tokens` e `output_tokens` medidos e `--compare <arquivo>` compara com outra spec ou medição. |
 
-Opções e exemplos completos saem em `specsfy <comando> --help`.
-
 ## Documentação e milestones
 
 | Comando | O que faz |
 | --- | --- |
-| `specsfy docs build` | Reconstrói `docs/` e `.specsfy/PACKAGES.md` a partir do código e das specs. `--check` sai com `10` quando a documentação está desatualizada. |
+| `specsfy docs generate` | Reconstrói `docs/` e `.specsfy/PACKAGES.md` a partir do código e das specs. `--check` não escreve nada e sai com `10` quando a documentação está desatualizada. |
+| `specsfy docs build` | Gera o PDF temático do guia do usuário ou do ebook em `docs/dist/` com o tema e a marca do projeto. Aceita `--collection user\|ebook`, `--language`, `--version` e `--list`. |
 | `specsfy milestones sync` | Recalcula e grava os blocos gerados em `specs.md` e nos painéis em `specs/milestones/`, inclusive com `--json`. Cria um esqueleto para milestones citados que ainda não existem. |
 | `specsfy milestones import-mvp` | Converte `MVP.md` em `M01`, backlog e specs Draft. Lê `MVP.md` do projeto ou do superprojeto Git; aceita só `--project`. |
-
-Opções e exemplos completos saem em `specsfy <comando> --help`.
 
 ## `specsfy test`
 
@@ -288,7 +280,7 @@ Detecta o runner da stack, executa os testes e preserva o código de saída.
 Para Laravel em PHP com Pest, chama `php artisan test`. O comando não aceita
 uma string arbitrária de shell. Antes de iniciar o processo PHP, exige
 `.env.testing`, `APP_ENV=testing` e um banco de teste separado do banco de
-desenvolvimento. Em PHP, o Specsfy recusa o trait `RefreshDatabase`.
+desenvolvimento. Em PHP, `RefreshDatabase` só passa com SQLite em memória.
 
 Para Laravel for Go, chama `go test ./...`. Para Laravel for Rust, chama
 `cargo test`. O gate entende que o projeto tem banco quando acha `DATABASE_URL` no
@@ -322,12 +314,15 @@ NO_COLOR=1 specsfy test --project .
 
 ## `specsfy tui`
 
-Rodar `specsfy` sem argumentos já abre a TUI; `specsfy tui` serve para escolher
-outro projeto com `--project` ou a aba inicial com `--tab`. `--tab` aceita
-`overview`, `specs`, `backlog`, `milestones`, `context`, `gates`, `tests`,
-`skills` e `about`. A TUI roda gates e testes só com `Enter` e instala, remove
-ou atualiza skills só depois da confirmação com `y`. Fora de um TTY sai com
-`8`. `q`, `Esc` ou `Ctrl+C` encerram a interface.
+Rodar `specsfy` sem argumentos abre a TUI no diretório atual; `specsfy tui`
+permite escolher outro projeto com `--project` ou a aba inicial com `--tab`.
+`--tab` aceita as 17 abas: `overview`, `specs`, `backlog`, `milestones`,
+`context`, `gates`, `tests`, `skills`, `about`, `time`, `agents`, `servers`,
+`tasks`, `chat`, `agents-v2`, `git` e `home`. A TUI roda gates e testes só com
+`Enter` e instala, remove ou atualiza skills só depois da confirmação com `y`.
+Fora de um terminal interativo (TTY), `specsfy tui` sai com `8` (`NO_TTY`),
+enquanto `specsfy` sem argumentos mostra a ajuda e sai com `2`. `q`, `Esc` ou
+`Ctrl+C` encerram a interface.
 
 ```bash
 specsfy
@@ -345,8 +340,6 @@ specsfy tui --project ./api --tab about
 | `specsfy credentials` | Guarda segredos cifrados em `~/.specsfy/credentials.json`. Os subcomandos são `set`, `get`, `list`, `remove`, `status`, `clear` e `rotate-key`. `set --stdin` lê o valor da entrada padrão e `get --reveal` mostra o valor sem máscara. A credencial `github.token` alimenta o catálogo, as releases e o diagnóstico do projeto. |
 | `specsfy doctor` | Confere o runtime embutido, o terminal, as configurações, a origem da chave e a leitura do cofre. `--project <dir>` acrescenta as checagens do projeto (Git, CLI de skills, `skills-lock.json`, token do GitHub e checagem diária de release). Qualquer checagem reprovada produz código de saída `3`. |
 | `specsfy scripts run` | Executa um script embutido pelo nome impresso em `specsfy scripts list`. É a saída de emergência para um script sem command dedicado. Os argumentos depois de `--` chegam ao script sem alteração. |
-
-Opções e exemplos completos saem em `specsfy <comando> --help`.
 
 ## `specsfy mcp`
 
@@ -380,6 +373,11 @@ specsfy mcp --list
 | `8` | `NO_TTY` | a TUI exige um terminal interativo (TTY) |
 | `9` | `MCP` | o servidor MCP falhou ao iniciar ou perdeu o transporte stdio |
 | `10` | `GATE_FAILED` | gate ou validação do Specsfy reprovada |
+| `11` | `SERVER_UNAVAILABLE` | porta ou servidor do projeto indisponível |
+| `12` | `SERVICE_UNSUPPORTED` | gerenciador de serviço (systemd ou launchd) indisponível |
+| `13` | `TEST_QUEUE_TIMEOUT` | tempo esgotado aguardando vaga na fila de testes |
+| `14` | `DOCKER_UNAVAILABLE` | Docker CLI ou daemon indisponível |
+| `15` | `ANSIBLE_UNAVAILABLE` | Ansible (`ansible-vault` ou `ansible-playbook`) indisponível |
 | `130` | `INTERRUPTED` | entrada cancelada ou processo interrompido (Ctrl+C) |
 
 A tabela segue `src/app/exit-codes.ts` do `specsfy-cli`, a mesma fonte de

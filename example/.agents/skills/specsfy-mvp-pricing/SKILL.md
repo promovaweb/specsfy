@@ -22,7 +22,7 @@ context has not been verified in this session. Reuse the confirmed project root.
   `pt-BR`). Write all questions, explanations, and currency labels in the
   project language.
 - Read `.specsfy/mvp.json` (especially `sections.audience`, `sections.market`,
-  `sections.saas_business`, and `sections.technology`) before asking questions.
+  `sections.saas-business`, and `sections.technology`) before asking questions.
 - Persist updates to `.specsfy/mvp.json` under `sections.commercial`,
   `sections.economics`, and the top-level `numbers` summary block (plan prices,
   monthly cost breakdown, break-even customer count, currency, and scenarios).

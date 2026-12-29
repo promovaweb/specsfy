@@ -39,13 +39,14 @@ Laravel, sem reescrita.
 - Nenhuma tarefa deste modo cria migration, model, controller, rota de
   servidor ou fila. Se a tela pedir dado que só o servidor tem, registre na
   spec, na parte de servidor, pela skill `specsfy-update-spec`.
-- Toda tela parte dos exemplos do Designfy citados na tarefa
-  (`designfy components show <nome>`, tool `components_show`), com a skill
-  `designfy-components`, e usa o `Tema do projeto` do `DESIGNSYSTEM.MD`:
-  papéis do tema no lugar de cor literal, os estados de cada item do catálogo
-  (`designfy catalog show <id>`) e as variações da rota iguais a esses
-  estados. Cor, fonte ou raio que o tema não tem vira pergunta à pessoa ou
-  exceção com alcance, nunca valor solto no componente.
+- Toda tela parte das referências de interface citadas na tarefa (shadcn/ui,
+  ReUI, Kokonut UI ou componente próprio), com a skill
+  `specsfy-design-components`, e usa o `Tema do projeto` de `.specsfy/theme.json`
+  (`specsfy theme show`, tool `theme_show`) e `DESIGNSYSTEM.MD`: papéis
+  semânticos do tema no lugar de cor literal, os estados definidos no ViewSpec e
+  as variações da rota iguais a esses estados. Cor, fonte ou raio que o tema
+  não tem vira pergunta à pessoa ou exceção com alcance, nunca valor solto no
+  componente.
 - Use os especialistas `specsfy-specialist-inertia`,
   `specsfy-specialist-mockup-data`, `specsfy-specialist-storybook` e
   `specsfy-specialist-ui-components`.
@@ -55,8 +56,8 @@ Laravel, sem reescrita.
 Suba o mockup com `specsfy serve` (ou `specsfy servers start mockup`) e
 percorra cada rota da tarefa nas variações declaradas e em pelo menos três
 resoluções do menu da prévia, na tela Mockup do painel: Full HD, Tablet e
-Celular. Revise cada tela com a skill `designfy-review` contra o tema do
-`DESIGNSYSTEM.MD` e os estados do catálogo, e registre no item `VISUAL` as rotas, as variações,
+Celular. Revise cada tela com a skill `specsfy-design-review` contra o tema do
+`DESIGNSYSTEM.MD` e `.specsfy/theme.json`, e registre no item `VISUAL` as rotas, as variações,
 as resoluções vistas e o que foi ajustado contra o design system.
 
 ## Fechar a fase de interface

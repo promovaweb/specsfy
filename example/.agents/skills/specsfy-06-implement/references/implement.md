@@ -58,8 +58,9 @@ Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados,
 mesmo com autorização: `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
 `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
 `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes,
-inclusive por scripts indiretos e testes com `RefreshDatabase` ou
-`DatabaseMigrations`. Use isolamento transacional e fixtures mínimas.
+inclusive por scripts indiretos. Testes com `RefreshDatabase` ou
+`DatabaseMigrations` rodam somente com SQLite em memória, confirmado pelo gate
+de banco. Nos demais bancos, use isolamento transacional e fixtures mínimas.
 
 ## Revisão visual obrigatória
 
@@ -71,10 +72,10 @@ vem depois de `VERIFY` e precisa estar concluído antes de `EVIDENCE`.
   afetados. Inspecione a renderização ou o DOM nos viewports e estados
   relevantes. Confira bordas, espaçamentos, margens, padding e tipografia do
   sistema, além de alinhamento, largura, overflow, foco, zoom e quebra de
-  texto. Confira também os papéis do `Tema do projeto` (nenhuma cor, fonte ou
-  raio literal no componente) e os estados e a acessibilidade de cada item do
-  catálogo citado (`designfy catalog show <id>`, tool `catalog_show`), com a
-  skill `designfy-review` quando o Designfy estiver instalado. Registre
+  texto. Confira também os papéis semânticos do `Tema do projeto`
+  (`.specsfy/theme.json` validado com `specsfy theme check`; nenhuma cor, fonte
+  ou raio literal no componente) e os estados e a acessibilidade definidos no
+  ViewSpec, revisando a tela com a skill `specsfy-design-review`. Registre
   método, viewport, estados, ajustes e resultado na tarefa.
 - Sem interface: conclua `VISUAL` com `Não aplicável` e um motivo concreto.
 
@@ -347,11 +348,11 @@ Com tudo comprovado, altere `Delivery Gate` para `Passed`, defina
 não declare conclusão.
 
 Depois da transição para `review`, registre a entrega no changelog: no
-fluxo `mockup-first`, e no `classic` quando `.specsfy/changelog.json`
-existir, anuncie `Transição automática: specsfy-06-implement →
-specsfy-changelog — motivo: spec entregue — resultado esperado: itens em
-Não lançado` e carregue a skill `specsfy-changelog` no modo `registrar`,
-que grava os itens sem perguntar. Retome para o relato.
+fluxo único (`mockup-first`), e em projeto legado (`classic`, sem
+`.specsfy/project.json`) quando `.specsfy/changelog.json` existir, anuncie
+`Transição automática: specsfy-06-implement → specsfy-changelog — motivo: spec entregue — resultado esperado: itens em Não lançado`
+e carregue a skill `specsfy-changelog` no modo `registrar`, que grava os itens
+sem perguntar. Retome para o relato.
 
 Com `ClickUp Task` e ClickUpfy presentes, mova a tarefa remota para `revisar`
 (`In Review`) na entrega. `pronto` e `concluido` só mediante ordem humana.

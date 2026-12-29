@@ -23,8 +23,8 @@ context has not been verified in this session. Reuse the confirmed project root.
 - Read `.specsfy/mvp.json`, `.specsfy/USER-PROFILE.md`, `PROJECT.md`, and any
   existing conversation context first. Never ask again for facts already
   confirmed in those files.
-- Persist updates to `.specsfy/mvp.json` under `sections.company_context`,
-  `sections.problem`, and `sections.proof_and_hypotheses`, tagging every claim
+- Persist updates to `.specsfy/mvp.json` under `sections.company-context`,
+  `sections.problem`, and `sections.proof-and-hypotheses`, tagging every claim
   with its provenance (`confirmed`, `recommended`, `hypothesis`, or `pending`).
   Delegate Markdown rendering to `specsfy-mvp-document`.
 

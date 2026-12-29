@@ -1,11 +1,11 @@
 ---
 name: specsfy-05-tasks
-description: "Decomposes an approved spec into small, ordered, traceable tasks inside `spec.json` / generated `spec.md` for Act II (Mockup `[DESIGN]` tasks) and Act III (Plan — migrations, server contract plan, and RED TDD tests), and closes the Plan Gate. Use when breaking a spec into tasks, ordering dependencies, planning vertical slices, or preparing execution, including on automatic handoff. Edits only through the binary (`specsfy specs ...` / `specsfy tasks ...`): never creates `tasks.md`, never writes production code, and never marks work done. Day-to-day project tasks belong to specsfy-tasks (`specsfy todo`); test/code execution belongs to specsfy-06-implement."
+description: "Decomposes an approved spec into small, ordered, traceable tasks in section 14 of `spec.md` for Act II (Mockup `[DESIGN]` tasks) and Act III (Plan: migrations, server contract plan, and RED TDD tests), and closes the Plan Gate. Use when breaking a spec into tasks, ordering dependencies, planning vertical slices, or preparing execution, including on automatic handoff. Edits tasks in section 14 of `spec.md` and updates status, flags, evidence, and gates only through the binary (`specsfy tasks ...` / `specsfy specs gate`): never edits `spec.json` by hand, never creates `tasks.md`, never writes production code, and never marks work done. Day-to-day project tasks belong to specsfy-tasks (`specsfy todo`); test/code execution belongs to specsfy-06-implement."
 ---
 
 # Plan Tasks (Act II Mockup & Act III Plan Gate)
 
-Decompose an approved spec into small, verifiable, dependency-ordered tasks linked to `spec.json#contract` IDs (`US`, `FR`, `NFR`, `AC`, `BR`, `API`, `JOB`). Every task lives in `spec.json` and renders into `spec.md`—never create a parallel `tasks.md` file.
+Decompose an approved spec into small, verifiable, dependency-ordered tasks linked to `spec.md` IDs (`US`, `FR`, `NFR`, `AC`, `BR`, `API`, `JOB`). Write tasks directly in section 14 of `spec.md` (keeping the numbered `### 14. Tarefas` heading intact) and update task status, flags, evidence, and gates only through the binary (`specsfy tasks status`, `specsfy tasks flag`, `specsfy tasks evidence`, `specsfy specs gate`). Never hand-edit `spec.json` and never create a parallel `tasks.md` file.
 
 ## Mandatory Preparation
 
@@ -20,10 +20,10 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 ## Done When
 
-- `specsfy gate tasks <spec>` passes (with and without `--allow-draft`) and, when `hasInterface: true`, `specsfy gate interface <spec>` passes.
+- `specsfy gate tasks <spec>` passes (with and without `--allow-draft`) and, when the slice has a user interface, `specsfy gate interface <spec>` passes.
 - Every applicable `FR`, `NFR`, `AC`, `BR`, `API`, and `JOB` is covered, and every `[CODE]` task depends on a `[TEST] [TDD]` predecessor with observed RED.
-- In Act II (`mockup` milestone phase): `[DESIGN]` tasks for pages, fake data from `model`, simulated `BR-NNN` rules, role switcher, theme, and Storybook stories are planned; headless specs (`hasInterface: false`) plan Act III **as a plan only** (no server code delivery until `construction`).
-- In Act III (`construction` milestone phase): migrations (`[MIGRATION]`), server plan derived from the frozen contract (`specsfy backend contract <spec>`), and RED TDD predecessors are complete, `Plan Gate: Passed` is recorded, and `specsfy specs transition <id> planned` (`spec_transition`) has run.
+- In Act II (`mockup` milestone phase): `[DESIGN]` tasks for pages, fake data from section 9 (`Modelo de dados`), simulated `BR-NNN` rules, role switcher, theme, and Storybook stories are planned; headless specs without UI plan Act III **as a plan only** (no server code delivery until `construction`) and mark `Mockup Gate` as `Skipped` (`specsfy specs gate <id> mockup Skipped`).
+- In Act III (`construction` milestone phase): migrations (`[MIGRATION]`), server plan derived from `specsfy backend contract <spec>` and `spec.md`, and RED TDD predecessors are complete, `specsfy specs gate <spec> plan Passed` has succeeded, and `specsfy specs transition <id> planned` (`spec_transition`) has run.
 - Automatic handoff to `specsfy-06-implement` has been announced.
 
 ## Conversation Orchestration
@@ -40,7 +40,7 @@ Before planning or releasing any `[TEST]` task in Laravel (PHP, Go, or Rust), ru
 specsfy gate database --project <root>
 ```
 
-Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root>`). Keep `.env.testing`, `APP_ENV=testing`, and a dedicated test database distinct from `.env`. Never include destructive commands (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`, `DROP DATABASE/SCHEMA/TABLE`, `TRUNCATE`, `RefreshDatabase`, `DatabaseMigrations`). On `PENDING`, halt test planning; on `IGNORED`, discard the command.
+Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs --project <root>`). Keep `.env.testing`, `APP_ENV=testing`, and a dedicated test database distinct from `.env`. Never include destructive commands (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`, `DROP DATABASE/SCHEMA/TABLE`, `TRUNCATE`). `RefreshDatabase` and `DatabaseMigrations` are accepted only with in-memory SQLite (`DB_CONNECTION=sqlite`, `DB_DATABASE=:memory:`), as confirmed by the gate; on any other database plan `DatabaseTransactions`. On `PENDING`, halt test planning; on `IGNORED`, discard the command.
 
 ## Preconditions
 
@@ -54,15 +54,15 @@ Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scrip
 
 Read [references/mockup-first.md](references/mockup-first.md) and [references/specialists.md](references/specialists.md).
 
-### Act II — Mockup Phase (`hasInterface: true`)
+### Act II — Mockup Phase (specs with user interface)
 
 During milestone phase `mockup` (before `specsfy mockup approve --spec <specs of the milestone>`):
-- Group interface tasks under `#### Interface phase`, with at least one dedicated `[DESIGN]` task per screen in `spec.json#contract.viewspec`.
-- Cover: fake data generated from `spec.json#contract.model`, simulated `BR-NNN` rules, role switcher driven by `permissions`, Inertia React + Tailwind 4 pages, primary navigation/menus from `navigation`, forms and actions, Storybook stories, and theme tokens (`specsfy theme show` / `theme.css`).
-- Reference components from free React + Tailwind 4 visual systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, Magic UI, Aceternity UI free, Origin UI — recording origin & license) and `specsfy-design*` skills. Cite the linked `viewspec/<id>-<slug>/VIEWSPEC.md` and the checklist IDs each task executes.
+- Group interface tasks under `#### Fase de interface` (or `#### Interface phase`) in section 14 of `spec.md`, with at least one dedicated `[DESIGN]` task per screen described in section 10 of `spec.md`.
+- Cover: fake data generated from the data model in section 9 of `spec.md`, simulated `BR-NNN` rules, role switcher driven by permissions in `spec.md`, Inertia React + Tailwind 4 pages, primary navigation/menus from `navigation`, forms and actions in section 10, Storybook stories, and theme tokens (`specsfy theme show` / `theme.css`).
+- Reference components from free React + Tailwind 4 visual systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, Magic UI, Aceternity UI free, Origin UI, recording origin & license) and `specsfy-design*` skills. Cite the linked `viewspec/<id>-<slug>/VIEWSPEC.md` and the checklist IDs each task executes.
 - Include `Specialist: specsfy-specialist-ui-components (components)` on React screen tasks and a task to update `INTERFACE.md`.
 - Do **not** schedule server implementation (`Act IV`) while the milestone is in `mockup`.
-- For headless specs (`hasInterface: false`) during `mockup`: you may plan Act III (`[TEST] [TDD]`, `[MIGRATION]`, `[CODE]` server plan) **as a plan only**; Act IV code execution waits for milestone phase `construction`.
+- For headless specs (no UI) during `mockup`: you may plan Act III (`[TEST] [TDD]`, `[MIGRATION]`, `[CODE]` server plan) **as a plan only**; Act IV code execution waits for milestone phase `construction`.
 
 ### Act III — Plan Phase (`construction`)
 
@@ -95,7 +95,7 @@ To close **Act III — Plan Gate**:
 1. Select the next RED predecessor with `specsfy tasks next <spec> --phase red` (`task_next` with `phase: red`).
 2. Transition automatically to `specsfy-06-implement` in `tests` mode (`prepare` step) to observe and record RED.
 3. Repeat until every required RED predecessor is recorded.
-4. Set `Plan Gate: Passed`, run `specsfy gate tasks <spec>` without `--allow-draft`, record `Act III Gate — Plan`, and run `specsfy specs transition <id> planned` (`spec_transition`).
+4. Run `specsfy specs gate <spec> plan Passed`, re-run `specsfy gate tasks <spec>` without `--allow-draft`, and run `specsfy specs transition <id> planned` (`spec_transition`).
 5. Announce summary (counts by type, critical path, `[P]` opportunities, ID coverage) and transition automatically to `specsfy-06-implement` (`implement` mode).
 
 ## Checking Progress

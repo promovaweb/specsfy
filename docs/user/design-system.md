@@ -4,27 +4,28 @@
 gerais de interface. Ele orienta cada tela nova junto das regras de domínio,
 das permissões, dos estados e das telas relacionadas.
 
-## O Designfy sabe, o Specsfy conduz
+## Motor visual integrado do Specsfy 2.0
 
-O conhecimento de design vem do
-[Designfy](https://github.com/promovaweb/designfy), o framework visual da
-Promovaweb. Ele tem skills para cores, tipografia, componentes, telas de
-aplicação, sites, movimento, responsivo, texto, acessibilidade e revisão, e
-um catálogo com vários exemplos de componentes prontos em React e Astro.
+No Specsfy 2.0, o tema e o fluxo de design vêm integrados ao próprio framework,
+sem pacote externo: o motor [`specsfy theme`](./theme.md) calcula escalas
+OKLCH, valida contraste WCAG 2.2 e APCA nos modos claro e escuro e grava o CSS
+do Tailwind 4, enquanto a família de skills `specsfy-design-*` cobre ViewSpec,
+design system, componentes (shadcn/ui, ReUI, Kokonut UI e registries gratuitos
+de React + Tailwind 4), telas de sistema, conteúdo, movimento, responsivo,
+acessibilidade e revisão visual.
 
-O Specsfy usa esse conhecimento em cada etapa:
+O Specsfy usa esse fluxo em cada etapa:
 
-- **no setup**, confere se as skills do Designfy estão instaladas e, com a sua
-  autorização, instala com
-  `npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode`;
-- **na spec**, recomenda para cada tela os componentes e exemplos do catálogo
-  (por exemplo, a tabela de dados `data-table`, com o exemplo em
-  `registry/react/data-table`) e explica por que servem;
-- **nas tarefas e no mockup**, a tela parte desses exemplos;
-- **na revisão**, a tela é conferida com a skill de revisão do Designfy.
-
-Sem o Designfy, o Specsfy continua funcionando com o `DESIGNSYSTEM.MD` e avisa
-o que ficou de fora.
+- **no setup**, confere `.specsfy/theme.json` (`specsfy theme show` /
+  `specsfy theme check`), preenche o `Tema do projeto` em `DESIGNSYSTEM.MD` e
+  deriva o tema com `specsfy theme propose --save`;
+- **na spec**, registra o ViewSpec (`specsfy-design` / `specsfy-design-viewspec`)
+  e recomenda para cada tela os componentes de shadcn/ui, ReUI, Kokonut UI ou
+  registries gratuitos com licença e origem registradas;
+- **nas tarefas e no mockup**, a tela parte desses componentes adaptados aos
+  papéis semânticos do tema em `.specsfy/theme.json`;
+- **na revisão**, a tela é conferida com a skill `specsfy-design-review` e
+  capturas do Playwright.
 
 ## O que fica no seu DESIGNSYSTEM.MD
 
@@ -35,9 +36,12 @@ não cria CSS, tokens nem biblioteca de componentes.
   densidade e modo claro ou escuro. No setup, o agente faz perguntas simples,
   como "a marca já tem uma cor?" ou "os cantos devem ser mais retos ou
   arredondados?", e preenche o bloco. O que você não souber responder recebe
-  um valor padrão do Designfy, marcado como `default` para você trocar depois.
-- **Componentes e exemplos adotados**: os itens do catálogo do Designfy que o
-  produto usa, com o exemplo de partida e onde aparecem.
+  um valor padrão do `specsfy theme propose` (e dos contratos em
+  `.agents/skills/specsfy-design-system/data/`), marcado como `default` para
+  você trocar depois.
+- **Componentes e exemplos adotados**: os padrões e componentes de interface
+  que o produto usa (shadcn/ui, ReUI, Kokonut UI ou próprio), com a referência
+  de partida e onde aparecem.
 - **Regras do produto**: listas, detalhes, formulários, painéis, estados,
   mensagens e exceções combinadas com você.
 
@@ -53,9 +57,7 @@ node .agents/skills/specsfy-setup/scripts/check_design_system.mjs --project .
 `PASS` quer dizer que o tema está preenchido e as seções obrigatórias
 existem. `RECONCILE` avisa que o Specsfy trouxe um template novo: peça ao
 agente para rodar o setup, que acrescenta o que falta sem mexer no seu tema,
-nos seus componentes adotados, nas suas exceções e no seu histórico. Quando o
-Designfy muda de versão, o setup também confere se os componentes adotados
-ainda existem no catálogo.
+nos seus componentes adotados, nas suas exceções e no seu histórico.
 
 ## Onde fica
 
@@ -178,9 +180,9 @@ exceções ao default.
 Antes de concluir uma tela, confira:
 
 - `DESIGNSYSTEM.MD` existe, foi lido e o validador retorna `PASS`.
-- A tela parte dos componentes e exemplos do Designfy citados na spec, usa só
-  as cores do tema e mostra os estados que o catálogo pede para cada
-  componente.
+- A tela parte dos componentes e referências citados na spec, usa só
+  os papéis semânticos do tema (`.specsfy/theme.json` validado com
+  `specsfy theme check`) e cobre os estados definidos no design system.
 - A tela exibe `Breadcrumb` com team, módulo e tela atual. Em Laravel, o
   componente existente foi reaproveitado.
 - A composição corresponde à superfície CRUD.

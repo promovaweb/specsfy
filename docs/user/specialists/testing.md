@@ -68,9 +68,10 @@ encaminhe à skill da engine em uso.
 
 Em Laravel, use `.env.testing` com `APP_ENV=testing` e banco separado do
 desenvolvimento. Confirme que a configuração efetiva aponta para esse banco.
-O método veda `RefreshDatabase`, `DatabaseMigrations`, `migrate:fresh` e
-equivalentes destrutivos no fluxo de testes. Use `DatabaseTransactions` com
-schema já migrado e factories que criem só os dados do caso.
+Com SQLite em memória, `RefreshDatabase` e `DatabaseMigrations` são aceitos. Nos
+demais bancos, o método veda os dois: use `DatabaseTransactions` com schema já
+migrado e factories que criem só os dados do caso. `migrate:fresh` e
+equivalentes são recusados sempre.
 
 - `tests/Unit` roda sem subir a aplicação Laravel. Em `tests/Feature`, a
   configuração do Pest vincula os casos à base `Tests\TestCase`.

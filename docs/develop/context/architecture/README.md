@@ -78,7 +78,7 @@ repositório e baixa `skills/` e `specialists/` do mesmo checkout.
 - Cada fatia possui uma única `spec.md` normativa.
 - Captura e backlog são entradas não normativas e preservam proveniência.
 - Backlog não autoriza implementação.
-- Gates comprovados controlam os três atos.
+- Gates comprovados controlam os quatro atos.
 - BDD e TDD precedem mudança de produção.
 - Pedido tardio entra por `update-spec`.
 - Tarefas e evidências permanecem na spec.

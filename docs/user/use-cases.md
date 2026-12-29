@@ -216,7 +216,8 @@ Os pedidos precisam guardar o código de rastreio e a transportadora.
   de `.env.testing` com `APP_ENV=testing` e um banco diferente do `.env`;
 - comandos que apagam ou recriam banco são recusados em qualquer situação, como
   `migrate:fresh`, `db:wipe`, `DROP TABLE` e `TRUNCATE`, mesmo com autorização;
-- testes Laravel usam `DatabaseTransactions` no lugar de `RefreshDatabase`.
+- testes Laravel usam `RefreshDatabase` só com SQLite em memória; nos demais
+  bancos, usam `DatabaseTransactions`.
 
 **O que fica registrado:** a migration versionada, `DATABASE.md` atualizado e
 a evidência da migration aplicada no banco de teste.
@@ -279,8 +280,7 @@ specsfy verify --boundary ci --json
 specsfy
 ```
 
-O último comando abre a TUI, com as abas Overview, Specs, Backlog, Milestones,
-Context, Gates, Tests, Skills e About. O formato `--json` serve para scripts e dashboards.
+O último comando abre a TUI com as 17 abas do projeto. O formato `--json` serve para scripts e dashboards.
 `specsfy verify` roda todos os gates como etapa da integração contínua. Quando houver
 skills `clickupfy-*` instaladas, a transição de estado e o Effort também podem
 ser sincronizados com uma tarefa do ClickUp; o estado local continua sendo a

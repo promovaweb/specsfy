@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
-import { parseGateTasks, parseSpecIds } from "../../specsfy-05-tasks/scripts/parse_tasks.mjs";
+import { missingVisualTopics, parseGateTasks, parseSpecIds } from "../../specsfy-05-tasks/scripts/parse_tasks.mjs";
 
 const args = process.argv.slice(2);
 const input = args.find((arg) => !arg.startsWith("--"));
@@ -35,28 +35,33 @@ const crudOperations = new Map([
     control: /\bDataGrid\b/i,
     label: "DataGrid com coluna ID",
     terms: "`DataGrid` e `coluna ID`",
+    example: "DataGrid com coluna ID visível",
   }],
   ["consultar", {
     control: /\b(?:link|tela|DetailLists|aç(?:ão|ões)|bot(?:ão|ões))\b/i,
     action: /\b(?:consultar|consulta|detalhar|detalhe|DetailLists)\b/i,
     label: "acesso ao detalhe",
     terms: "`link`/`tela`/`DetailLists`/`ação`/`botão` e `consultar`/`detalhar`/`detalhe`",
+    example: "link para a tela de detalhe",
   }],
   ["criar", {
     control: formOrAction, action: /\b(?:criar|criação|cadastrar|cadastro|incluir|inclusão)\b/i,
     label: "formulário ou ação de criação",
     terms: "`formulário`/`ação`/`botão` e `criar`/`criação`/`cadastrar`/`incluir`",
+    example: "formulário para criar registro",
   }],
   ["editar", {
     control: formOrAction, action: /\b(?:editar|edição|alterar|alteração|atualizar|atualização)\b/i,
     label: "controle de edição",
     terms: "`formulário`/`ação`/`botão` e `editar`/`edição`/`alterar`/`atualizar`",
+    example: "formulário ou ação de edição",
   }],
   ["apagar", {
     control: /\b(?:aç(?:ão|ões)|bot(?:ão|ões))\b/i,
     action: /\b(?:apagar|excluir|exclusão|remover|remoção)\b/i,
     label: "ação de exclusão",
     terms: "`ação`/`botão` e `apagar`/`excluir`/`exclusão`/`remover`",
+    example: "botão de exclusão com confirmação",
   }],
 ]);
 
@@ -115,8 +120,119 @@ function affirmativeControl(text, pattern, extra = /.*/) {
     pattern.test(clause) && extra.test(clause) && !/\b(?:n(?:ã|a)o|nem|sem)\b/i.test(clause));
 }
 
+function headingBlock(body, levelRegex, title) {
+  const match = body.match(new RegExp(`^${levelRegex}\\s+${title}\\s*$`, "imu"));
+  if (!match) return "";
+  const rest = body.slice(match.index + match[0].length);
+  const level = match[0].match(/^#+/u)[0].length;
+  const end = rest.search(new RegExp(`^#{1,${level}}\\s+`, "mu"));
+  return end < 0 ? rest : rest.slice(0, end);
+}
+
+/** Detecta declaração de `Contrato CRUD: Não aplicável` e extrai o motivo informado. */
+function parseCrudNotApplicable(content) {
+  // Bloco que declara operações reais segue o contrato completo, mesmo citando "Não aplicável".
+  const declared = content.match(/^\s*[-*]\s+(?:\*\*Operações\*\*\s*:|\*\*Operações:\*\*|Operações\s*:)([^\n]*)/imu)?.[1] ?? "";
+  if ([...crudOperations.keys()].some((operation) => new RegExp(`(?<![\\p{L}])${operation}(?![\\p{L}])`, "iu").test(declared.replace(/\[[^\]]*\]?/gu, "")))) return null;
+  const match = content.match(
+    /(?:^|\n)[ \t]*(?:[-*][ \t]+)?(?:\*\*(?:Contrato\s+CRUD|Operações)\*\*[ \t]*:[ \t]*|\*\*(?:Contrato\s+CRUD|Operações):\*\*[ \t]*|(?:Contrato\s+CRUD|Operações)[ \t]*:[ \t]*)?n[ãa]o\s+aplic[áa]vel\b([^\n]*)/iu,
+  );
+  if (!match) return null;
+  const tail = match[1].replace(/^[ \t—–:;,(-]+/u, "").replace(/[)\s.]+$/u, "").trim();
+  const hasPlaceholder = /^\[.*\]$/u.test(tail);
+  const words = tail.split(/\s+/u).filter(Boolean);
+  return { reason: hasPlaceholder ? "" : tail, hasReason: !hasPlaceholder && tail.length >= 8 && words.length >= 2 };
+}
+
+/** Extrai nomes de entidades reais da tabela `#### Entidades` (seção 9). */
+function declaredEntities(body) {
+  const block = headingBlock(body, "####", "Entidades");
+  if (!block) return [];
+  const names = [];
+  for (const table of blockTables(block)) {
+    if (!table.header.startsWith("entidade|")) continue;
+    for (const row of table.rows) {
+      const name = (row[0] ?? "").trim();
+      if (!name || /^(?:n[ãa]o\s+aplic[áa]vel|nenhuma?|—|–|-)$/iu.test(name)) continue;
+      names.push(name);
+    }
+  }
+  return names;
+}
+
+const MUTATING_CRUD_VERBS = /\b(?:criar|cria[çc][ãa]o|cadastrar|cadastro|incluir|inclus[ãa]o|editar|edi[çc][ãa]o|alterar|altera[çc][ãa]o|atualizar|atualiza[çc][ãa]o|apagar|excluir|exclus[ãa]o|remover|remo[çc][ãa]o)\b/iu;
+const RECORD_CRUD_VERBS = /\b(?:cadastrar|cadastro|editar|edi[çc][ãa]o|apagar|excluir|exclus[ãa]o)\b/iu;
+/** Verbos de gravação que também descrevem trabalho técnico; só valem quando o objeto não é parte do código. */
+const STORING_VERBS = /(?<![\p{L}])(?:registrar|salvar|gravar|adicionar|inserir|deletar|persistir)(?![\p{L}])(?!\s+(?:(?:a|o|as|os|um|uma|novo|nova|novos|novas)\s+)*(?:rotas?|p[áa]ginas?|telas?|componentes?|links?|menus?|itens\s+de\s+menu|item\s+de\s+menu|testes?|evid[êe]ncias?|resultados?|decis(?:ão|ões)|logs?|providers?|middlewares?|tokens?|estilos?|fontes?|imports?|depend[êe]ncias?|tradu[çc](?:ão|ões)|textos?|t[íi]tulos?|props?|tipos?|classes?|controllers?|arquivos?|documenta[çc][ãa]o)(?![\p{L}]))/iu;
+/** Registro em documento do projeto, como `registrar em INTERFACE.md`, não grava dado de pessoa. */
+const DOCUMENT_NOISE = /(?<![\p{L}])(?:registrar|salvar|gravar|adicionar|inserir)\s+(?:em|no|na)\s+`?(?:docs\/\S*|\S+\.md)(?![\p{L}\p{N}])/giu;
+const CODE_ARTIFACT_NOISE = /\b(?:atualizar|alterar)\s+(?:INTERFACE\.md|DESIGNSYSTEM\.MD|PROJECT\.md|docs\/|se[çc][ãa]o)\b/giu;
+
+/** Verifica se a spec declara entidade com criar/editar/apagar ou tarefa [CODE] que implementa isso. */
+function detectCrudManagementConflict(body, tasks) {
+  const entities = declaredEntities(body);
+  const functionalScope = [
+    headingBlock(body, "###", "(?:5\\.\\s+)?Histórias de usuário"),
+    headingBlock(body, "####", "Funcionais"),
+    headingBlock(body, "####", "Telas e responsabilidades"),
+    headingBlock(body, "####", "Formulários e ações"),
+  ].join("\n");
+
+  const migration = tasks.find((task) => task.tags.has("MIGRATION"));
+  if (entities.length && migration) {
+    return `entidade declarada (${entities.join(", ")}) e a tarefa de migration ${migration.id}`;
+  }
+  if (entities.length && (affirmativeControl(functionalScope, MUTATING_CRUD_VERBS) || affirmativeControl(functionalScope, STORING_VERBS))) {
+    return `entidade declarada (${entities.join(", ")}) com operação de criar, editar ou apagar`;
+  }
+
+  const uiForms = [
+    headingBlock(body, "####", "Telas e responsabilidades"),
+    headingBlock(body, "####", "Formulários e ações"),
+  ].join("\n");
+  for (const op of ["criar", "editar", "apagar"]) {
+    const specOp = crudOperations.get(op);
+    if (affirmativeControl(uiForms, specOp.control, specOp.action)) {
+      return `tela ou formulário com ação de ${op} na seção 10`;
+    }
+  }
+
+  const entityPattern = entities.length
+    ? new RegExp(`(?<![\\p{L}\\p{N}_])(?:${entities.map(escape).join("|")})s?(?![\\p{L}\\p{N}_])`, "iu")
+    : null;
+  for (const task of tasks) {
+    if (!task.tags.has("CODE")) continue;
+    const cleaned = task.description.replace(CODE_ARTIFACT_NOISE, "").replace(DOCUMENT_NOISE, "");
+    for (const op of ["criar", "editar", "apagar"]) {
+      const specOp = crudOperations.get(op);
+      if (affirmativeControl(cleaned, specOp.control, specOp.action)) {
+        return `a tarefa ${task.id} implementa ${specOp.label} (${op})`;
+      }
+    }
+    if (affirmativeControl(cleaned, RECORD_CRUD_VERBS) || affirmativeControl(cleaned, STORING_VERBS)) {
+      return `a tarefa ${task.id} implementa operação de cadastro, edição ou exclusão`;
+    }
+    if (entityPattern && affirmativeControl(cleaned, MUTATING_CRUD_VERBS, entityPattern)) {
+      return `a tarefa ${task.id} cria, edita ou apaga a entidade declarada`;
+    }
+  }
+  return null;
+}
+
 function crudErrors(content, body, status, tasks) {
   const prefix = "Interface para pessoas: Contrato CRUD";
+  const notApplicable = parseCrudNotApplicable(content);
+  if (notApplicable) {
+    if (!notApplicable.hasReason) {
+      return [`${prefix} marcado como Não aplicável exige o motivo concreto. Exemplo: "- **Contrato CRUD**: Não aplicável — página pública somente leitura, sem gerenciamento de registros."`];
+    }
+    const conflict = detectCrudManagementConflict(body, tasks);
+    if (conflict) {
+      return [`${prefix} não pode ser "Não aplicável" porque a spec possui ${conflict}. Declare "- **Operações**: ..." com as operações reais e suas tarefas [CODE]. Exemplo: "- **Operações**: listar, criar" seguido de "- **listar**: DataGrid com coluna ID — Tarefa: T005".`];
+    }
+    return [];
+  }
+
   const alternatives = crudListingAlternatives(body);
   const listingControl = alternatives.length
     ? new RegExp(`(?<![\\p{L}\\p{N}_])(?:${["DataGrid", ...alternatives].map(escape).join("|")})(?![\\p{L}\\p{N}_])`, "iu")
@@ -133,18 +249,20 @@ function crudErrors(content, body, status, tasks) {
   if (!declarations.length) {
     return [/PageHeader/i, listingControl, /\bID\b/, /editar/i, /apagar/i].every(pattern => pattern.test(content))
       ? []
-      : [`${prefix} precisa declarar PageHeader, DataGrid, ID, editar e apagar.`];
+      : [`${prefix} precisa declarar PageHeader, DataGrid, ID, editar e apagar. Para CRUD parcial, declare "- **Operações**: ..."; para tela sem cadastro, declare "- **Contrato CRUD**: Não aplicável — <motivo>". Exemplo: "- **Contrato CRUD**: Não aplicável — página pública somente leitura, sem gerenciamento de registros."`];
   }
 
   const operations = declarations[0][1].toLowerCase().split(",").map(operation => operation.trim());
   if (declarations.length !== 1 || new Set(operations).size !== operations.length ||
       operations.some(operation => !crudOperations.has(operation))) {
-    return [`${prefix} exige uma linha Operações com itens distintos: listar, consultar, criar, editar, apagar.`];
+    return [`${prefix} exige uma linha Operações com itens distintos: listar, consultar, criar, editar, apagar (ou "- **Contrato CRUD**: Não aplicável — <motivo>" em tela sem cadastro). Exemplo: "- **Operações**: listar, consultar, criar".`];
   }
 
   const controls = content.replace(declaration, "");
   const errors = [];
-  if (!affirmativeControl(controls, /\bPageHeader\b/i)) errors.push(`${prefix} precisa declarar PageHeader.`);
+  if (!affirmativeControl(controls, /\bPageHeader\b/i)) {
+    errors.push(`${prefix} precisa declarar PageHeader. Exemplo: "As telas compartilham o PageHeader reutilizável."`);
+  }
 
   const entries = new Map();
   for (const line of controls.split(/\r?\n/)) {
@@ -153,7 +271,7 @@ function crudErrors(content, body, status, tasks) {
     const operation = (entry[1] ?? entry[2]).toLowerCase();
     if (!crudOperations.has(operation) && !/\bTarefa:/i.test(entry[3])) continue;
     if (!operations.includes(operation)) {
-      errors.push(`${prefix}: entrada para operação não declarada: ${operation}.`);
+      errors.push(`${prefix}: entrada para operação não declarada: ${operation}. Inclua "${operation}" na linha "- **Operações**: ..." ou remova a entrada. Exemplo: "- **Operações**: ${[...operations, operation].join(", ")}".`);
       continue;
     }
     if (!entries.has(operation)) entries.set(operation, []);
@@ -168,25 +286,26 @@ function crudErrors(content, body, status, tasks) {
     const action = base.action;
     const label = operation === "listar" ? listingLabel : base.label;
     const terms = operation === "listar" ? listingTerms : base.terms;
+    const example = operation === "listar" && alternatives.length ? `${alternatives[0]} com coluna ID visível` : base.example;
     const rows = entries.get(operation) ?? [];
     if (rows.length !== 1) {
-      errors.push(`${prefix}: ${operation} exige uma entrada com ${label} e a tarefa da seção 14 (termos esperados: ${terms}).`);
+      errors.push(`${prefix}: ${operation} exige uma entrada com ${label} e a tarefa da seção 14 (termos esperados: ${terms}). Exemplo: "- **${operation}**: ${example} — Tarefa: T005".`);
       continue;
     }
     const entry = rows[0].match(/^(.+?)[ \t]+[—-][ \t]+Tarefa:[ \t]+(`?)(T\d{3,})\2\.?[ \t]*$/i);
     const description = entry?.[1] ?? rows[0];
     const id = entry?.[3].toUpperCase();
     if (!affirmativeControl(description, control, operation === "listar" ? /\bID\b/ : undefined)) {
-      errors.push(`${prefix}: ${operation} exige ${label} (termos esperados: ${terms}).`);
+      errors.push(`${prefix}: ${operation} exige ${label} (termos esperados: ${terms}). Exemplo: "- **${operation}**: ${example} — Tarefa: ${id ?? "T005"}".`);
     }
     if (!id) {
-      errors.push(`${prefix}: ${operation} exige a referência Tarefa: TNNN.`);
+      errors.push(`${prefix}: ${operation} exige a referência Tarefa: TNNN. Exemplo: "- **${operation}**: ${example} — Tarefa: T005".`);
     } else if (resolveTasks) {
       const matching = tasks.filter(task => task.id === id);
       const task = matching[0];
       if (matching.length !== 1 || !task.tags.has("CODE") || !task.refs.size ||
           !affirmativeControl(task.description, control, action)) {
-        errors.push(`${prefix}: ${operation} exige que ${id} seja uma tarefa [CODE] da seção 14 que implemente ${label} (termos esperados: ${terms}).`);
+        errors.push(`${prefix}: ${operation} exige que ${id} seja uma tarefa [CODE] da seção 14 que implemente ${label} (termos esperados: ${terms}). Exemplo: "- [ ] ${id} [CODE] Implementar ${example} em src/pages/Recurso.tsx — Refs: FR-001 — Depends: T001".`);
       }
     }
   }
@@ -243,9 +362,11 @@ function interfaceErrors(body, status, tasks) {
     if (title === "Menus e navegação principal" && !hasMenuMapping(content)) {
       errors.push("Interface para pessoas: Menus e navegação principal precisa mapear menus, itens e destinos, ou declarar por que não há menu.");
     }
-    const visualChecks = [[/bordas/i, "bordas"], [/espaçamentos/i, "espaçamentos"], [/margens/i, "margens"], [/padding/i, "padding"], [/tipografia/i, "tipografia"]];
-    if (title === "Revisão visual durante o desenvolvimento" && visualChecks.some(([pattern]) => !pattern.test(content))) {
-      errors.push("Interface para pessoas: Revisão visual durante o desenvolvimento precisa conferir bordas, espaçamentos, margens, padding e tipografia.");
+    if (title === "Revisão visual durante o desenvolvimento") {
+      const missingVisual = missingVisualTopics(content);
+      if (missingVisual.length) {
+        errors.push(`Interface para pessoas: Revisão visual durante o desenvolvimento precisa conferir bordas, espaçamentos, margens, padding e tipografia. Faltam: ${missingVisual.join(", ")}. Exemplo: "A revisão visual confere bordas, espaçamentos, margens, padding e tipografia nos estados e viewports relevantes."`);
+      }
     }
     if (title === "Contrato CRUD") errors.push(...crudErrors(content, body, status, tasks));
   }

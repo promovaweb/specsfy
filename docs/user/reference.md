@@ -152,7 +152,7 @@ Aprofunde no índice de [Skills base](skills/README.md).
 
 | Comando | Faz |
 | --- | --- |
-| `specsfy` | abre a TUI, com as abas Overview, Specs, Backlog, Milestones, Context, Gates, Tests, Skills e About |
+| `specsfy` | abre a TUI com as 17 abas do projeto |
 | `specsfy --skill` | imprime a documentação embutida do framework |
 | `specsfy install --project .` | instala skills, templates e blocos gerenciados |
 | `specsfy doctor --project .` | confere runtime, terminal, configuração, Git e token do GitHub |
@@ -174,7 +174,8 @@ Aprofunde no índice de [Skills base](skills/README.md).
 | `specsfy gate <gate> <id>` | roda um gate: `spec`, `tasks`, `interface`, `trace`, `acceptance`, `evidence`, `findings` ou `database` |
 | `specsfy verify` | roda a política inteira, para o CI |
 | `specsfy context setup` | cria os arquivos de contexto que ainda não existem |
-| `specsfy docs build` | reconstrói `docs/` e `.specsfy/PACKAGES.md` |
+| `specsfy docs generate` | reconstrói `docs/` e `.specsfy/PACKAGES.md` (`--check` confere) |
+| `specsfy docs build` | gera o PDF temático do guia do usuário ou do ebook em `docs/dist/` |
 | `specsfy milestones sync` | atualiza `specs.md` e os milestones |
 | `specsfy test` | roda a suíte com o runner da stack e a proteção do banco |
 | `specsfy mcp` | inicia o servidor MCP para o agente |

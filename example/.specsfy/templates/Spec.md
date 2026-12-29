@@ -13,6 +13,7 @@
 | Milestones | |
 | Especialistas | |
 | Definition Gate | Pending |
+| Mockup Gate | Pending |
 | Plan Gate | Pending |
 | Delivery Gate | Pending |
 | Evidence Contract | 1 |
@@ -153,8 +154,6 @@ Feature: [capacidade observável]
 
 - [Condição] → [comportamento observável].
 
-## Ato II — Projetar e provar
-
 ### 8. Plano técnico
 
 #### Especialistas
@@ -246,6 +245,10 @@ tests/
 
 - [Estratégia ou “Não aplicável”.]
 
+## Ato II — Mockup
+
+> Specs sem interface para pessoas pulam este ato: registre `Mockup Gate | Skipped` no cabeçalho (`specsfy specs gate {{SPEC_NUMBER}}-{{SPEC_SLUG}} mockup Skipped`) e siga para o Ato III.
+
 ### 10. Interfaces e contratos
 
 #### Interface para pessoas
@@ -302,17 +305,16 @@ tests/
 - [A lista deve corresponder a `INTERFACE.md`; não usar somente nomes de
   bibliotecas sem informar os componentes selecionados.]
 
-#### Componentes e exemplos do Designfy
+#### Componentes e referências de interface
 
-| Tela | Item do catálogo | Exemplo no Designfy | Por que serve |
+| Tela | Componente ou padrão | Referência (shadcn/ui, ReUI, Kokonut UI ou próprio) | Por que serve |
 | --- | --- | --- | --- |
-| [Tela] | [id, como `data-table`] | [caminho, como `registry/react/data-table`, ou “sem exemplo”] | [tarefa da tela que o item resolve] |
+| [Tela] | [id, como `data-table`] | [origem e licença, como `ReUI / shadcn/ui table` (MIT)] | [tarefa da tela que o item resolve] |
 
-- [Consulte o catálogo do Designfy com `designfy catalog search <termo>` e
-  `designfy components list` (tools `catalog_search` e `components_list`).
-  Cada item novo também entra em `Componentes e exemplos adotados` do
-  `DESIGNSYSTEM.MD`. Sem o Designfy instalado, escreva “Designfy ausente” e
-  siga com o `DESIGNSYSTEM.MD`.]
+- [Selecione componentes com as skills `specsfy-design-components` e
+  `specsfy-design-screens` e confira os papéis do tema com `specsfy theme show`
+  (tool `theme_show`). Cada item novo também entra em `Componentes e exemplos
+  adotados` do `DESIGNSYSTEM.MD`.]
 
 #### Estados e acessibilidade
 
@@ -323,7 +325,8 @@ tests/
 #### Contrato CRUD
 
 - **Operações**: [Escolha entre listar, consultar, criar, editar, apagar e
-  escreva os itens incluídos em uma única linha.]
+  escreva os itens incluídos em uma única linha; em tela somente leitura sem
+  gerenciamento de registros, escreva `- **Contrato CRUD**: Não aplicável — <motivo>`.]
 - [As telas incluídas compartilham o mesmo `PageHeader` reutilizável.]
 - [Escreva uma entrada em uma única linha para cada operação declarada,
   com o controle de interface e o ID da tarefa `[CODE]` da seção 14.
@@ -361,6 +364,8 @@ tests/
 
 - [Schema, produtor, consumidor, compatibilidade ou “Não aplicável”.]
 
+## Ato III — Planejar
+
 ### 11. Estratégia TDD
 
 - **Unidade**: [regras e componentes].
@@ -396,21 +401,27 @@ tests/
 #### Gate do Ato I — Definição
 
 - **Resultado**: Pending
-- **Comando**: `node .agents/skills/specsfy-04-validate/scripts/validate_spec.mjs specs/draft/{{SPEC_NUMBER}}-{{SPEC_SLUG}}/spec.md`
+- **Comando**: `specsfy gate spec {{SPEC_NUMBER}}-{{SPEC_SLUG}}`
 - **Achados**: [Pending.]
 - Findings especializados, quando aplicáveis, seguem `FIND-PROD|ARCH|SEC-NNN`,
   severidade `P1|P2|P3`, estado `Open|Resolved|Accepted`, refs e evidência.
 
-#### Gate do Ato II — Plano
+#### Gate do Ato II — Mockup
 
-- **Resultado**: Pending
-- **Comando**: `node .agents/skills/specsfy-05-tasks/scripts/validate_tasks.mjs specs/draft/{{SPEC_NUMBER}}-{{SPEC_SLUG}}/spec.md`
+- **Resultado**: Pending (use `Skipped` quando a spec não tiver interface para pessoas)
+- **Comando**: `specsfy gate mockup {{SPEC_NUMBER}}-{{SPEC_SLUG}}` e `specsfy mockup approve --spec {{SPEC_NUMBER}}-{{SPEC_SLUG}}`
 - **Achados**: [Pending.]
 
-#### Gate do Ato III — Entrega
+#### Gate do Ato III — Plano
 
 - **Resultado**: Pending
-- **Comando**: `node .agents/skills/specsfy-06-implement/scripts/check_traceability.mjs specs/draft/{{SPEC_NUMBER}}-{{SPEC_SLUG}}/spec.md .`
+- **Comando**: `specsfy gate tasks {{SPEC_NUMBER}}-{{SPEC_SLUG}}`
+- **Achados**: [Pending.]
+
+#### Gate do Ato IV — Entrega
+
+- **Resultado**: Pending
+- **Comando**: `specsfy gate trace {{SPEC_NUMBER}}-{{SPEC_SLUG}} --full-chain`
 - **Achados**: [Pending.]
 
 ### 14. Tarefas
@@ -502,7 +513,7 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
 - Tarefas paralelas: [IDs e motivo, ou “Nenhuma”.]
 - Estratégia de MVP: [menor conjunto de histórias entregável].
 
-## Ato III — Entregar e validar
+## Ato IV — Entregar e validar
 
 ### 16. Dependências, riscos e suposições
 
@@ -525,6 +536,7 @@ Cada tarefa possui exatamente este checklist, atualizado durante a execução:
 ### 18. Definition of Done
 
 - [ ] `Definition Gate` está `Passed`.
+- [ ] `Mockup Gate` está `Passed` (ou `Skipped` quando não há interface para pessoas).
 - [ ] `Plan Gate` está `Passed`.
 - [ ] `Delivery Gate` está `Passed`.
 - [ ] Todos os cenários `AC` aplicáveis passam.

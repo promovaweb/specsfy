@@ -116,7 +116,7 @@ instalar dependências externas separadas para usar essas áreas.
 
 O setup do Specsfy 2.0 também prepara o **herdr-core**, usado para executar os
 agentes do projeto, as suítes de teste e o chat em abas dedicadas (veja
-[Agentes no painel com o Herdr](./herdr.md)). Para instalar o kit padrão de 12
+[Agentes no painel com o Herdr](./herdr.md)). Para instalar o kit padrão de
 agentes no projeto, rode:
 
 ```bash

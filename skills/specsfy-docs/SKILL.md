@@ -46,9 +46,9 @@ Verify the project root via `specsfy-setup` when not already confirmed in the se
 ### 1. Audit Coverage & Close Gaps
 
 1. Run `specsfy docs coverage` (`docs_coverage`) to cross-check existing pages against:
-   - completed specs (`specs/done/` or status `complete`/`done`);
+   - completed specs (`specs/completed/`, legacy `specs/done/`, or status `complete`/`done`);
    - discovered CLI/stack commands (`docs/opencli.json`, `src/cli/commands/`, `app/Console/Commands/`, `commands/`, `src/console/`);
-   - UI screens (`mockup/routes.json` and `spec.json#contract.viewspec.screens`);
+   - UI screens registered in `mockup/routes.json` (note: the command does not yet parse screens from section 10 of `spec.md`, so screens not listed in `mockup/routes.json` are not discovered automatically);
    - missing translations across all configured `productLanguages`.
 2. Present the coverage percentage and structured list of `missing` and `untranslated` items.
 3. Fill gaps using `specsfy docs new` and `specsfy docs write`, deriving facts strictly from delivered specs, code, and brand/theme files.

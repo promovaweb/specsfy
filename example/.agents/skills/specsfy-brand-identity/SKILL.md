@@ -22,7 +22,7 @@ that bridges **Brand** and **Interface** in Specsfy 2.0:
    Specsfy's OKLCH 50–950 Theme scale (light and dark modes, WCAG 2.2 AA).
 3. **Curated typography:** choose typography **strictly** from Specsfy's 12
    curated Google Fonts pairings stored in
-   `specsfy/skills/specsfy-design-system/data/fonts.json`.
+   `.agents/skills/specsfy-design-system/data/fonts.json`.
 
 ## Language & Interaction Mode
 
@@ -41,7 +41,7 @@ Read before proposing routes:
 - `.specsfy/project.json` — project language.
 - `.specsfy/brand.json` — `strategy` (`personality`, `positioning`,
   `audiences`), `naming`, `voice`, and any existing `identity`.
-- `specsfy/skills/specsfy-design-system/data/fonts.json` — the authoritative
+- `.agents/skills/specsfy-design-system/data/fonts.json` — the authoritative
   catalog of Specsfy's 12 curated Google Fonts sets. Read this file whenever it
   is present in the installation; if not yet present in the local workspace,
   reference its path and record the pending catalog validation in `unknowns`.
@@ -81,13 +81,13 @@ Read before proposing routes:
 
 ### 3. Select Typography (Strictly from Specsfy's 12 Google Fonts Sets)
 
-- Read `specsfy/skills/specsfy-design-system/data/fonts.json`.
+- Read `.agents/skills/specsfy-design-system/data/fonts.json`.
 - Evaluate candidate pairings against real product tasks: long-form reading,
   dense UI tables/numbers, headings, code/monospace needs, target language
   diacritics (e.g., Portuguese accents), and brand personality.
 - Recommend 2–3 matching sets from the 12 curated pairings and confirm the
   choice with the user.
-- Record `catalogPath` (`specsfy/skills/specsfy-design-system/data/fonts.json`),
+- Record `catalogPath` (`.agents/skills/specsfy-design-system/data/fonts.json`),
   `pairingId`, `displayFont`, `bodyFont`, `monoFont`, `rationale`, and
   `license` in `.specsfy/brand.json` under `identity.typography`.
 - **Never** invent or pick a font outside Specsfy's 12 Google Fonts sets.
@@ -111,6 +111,6 @@ Read before proposing routes:
 
 - Never pick a base color arbitrarily without recording `origin.source`
   (`research`, `user-preference`, or `existing-brand`) and rationale.
-- Never bypass `specsfy/skills/specsfy-design-system/data/fonts.json`.
+- Never bypass `.agents/skills/specsfy-design-system/data/fonts.json`.
 - Do not write `theme.css` directly here; output the structured seeds in
   `.specsfy/brand.json` so the Theme area generates `theme.css` cleanly.

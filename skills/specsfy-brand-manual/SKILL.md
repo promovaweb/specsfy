@@ -1,6 +1,6 @@
 ---
 name: specsfy-brand-manual
-description: Compiles and structures the canonical editable brand manual (BRAND.md), operational index (brand/README.md), and PDF manual content in Specsfy 2.0, then invokes the Specsfy binary PDF engine (specsfy brand manual --pdf) to build brand/manual/brand-manual.pdf. Use after strategy, voice, identity, logo, and applications are approved, or whenever brand definitions change. Do not use to invent missing brand strategy or logo assets.
+description: Compiles and structures the canonical editable brand manual (BRAND.md), operational index (brand/README.md), and PDF manual content in Specsfy 2.0, then invokes the Specsfy binary PDF engine (specsfy brand manual build --pdf) to build brand/manual/brand-manual.pdf. Use after strategy, voice, identity, logo, and applications are approved, or whenever brand definitions change. Do not use to invent missing brand strategy or logo assets.
 ---
 
 # Brand Manual & PDF Generation
@@ -82,7 +82,7 @@ print-ready A4 PDF under `brand/manual/brand-manual.pdf`.
 - **CLI command:**
 
   ```bash
-  specsfy brand manual --pdf --project <project-root>
+  specsfy brand manual build --pdf --project <project-root>
   ```
 
 - **MCP tool (when available):** `brand_manual_build` with `{ "project": "<project-root>" }`.
@@ -101,7 +101,7 @@ print-ready A4 PDF under `brand/manual/brand-manual.pdf`.
   headers/footers, and metadata.
 - If anything looks wrong in the PDF, fix `BRAND.md`, `.specsfy/brand.json`, or
   the linked SVG—never edit the PDF directly—and re-run
-  `specsfy brand manual --pdf`.
+  `specsfy brand manual build --pdf`.
 - Update `manual` in `.specsfy/brand.json` (`markdownPath`, `indexPath`,
   `pdfPath`, `lastBuiltAt`, `status`).
 - Hand off to `specsfy-brand-audit`.

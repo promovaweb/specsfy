@@ -35,7 +35,9 @@ test('descrição completa satisfaz os contratos de interface', t => {
 });
 test('DataGrid exige revisão visual completa e contrato CRUD', t => {
   const errors = validate(temporary(t), interfaceSpec(fixtures.crud));
-  for (const message of ['Revisão visual durante o desenvolvimento precisa conferir bordas, espaçamentos, margens, padding e tipografia.', 'Contrato CRUD precisa declarar PageHeader, DataGrid, ID, editar e apagar.']) assert.ok(errors.includes('Interface para pessoas: ' + message), errors.join('\n'));
+  for (const message of ['Revisão visual durante o desenvolvimento precisa conferir bordas, espaçamentos, margens, padding e tipografia.', 'Contrato CRUD precisa declarar PageHeader, DataGrid, ID, editar e apagar.']) {
+    assert.ok(errors.some(error => error.startsWith('Interface para pessoas: ' + message) && error.includes('Exemplo:')), errors.join('\n'));
+  }
 });
 test('interface exige o mapeamento de menus', t => {
   assert.ok(validate(temporary(t), interfaceSpec(fixtures.withoutMenu)).includes('Interface para pessoas: heading obrigatório ausente: Menus e navegação principal.'));

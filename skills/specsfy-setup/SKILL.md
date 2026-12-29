@@ -97,11 +97,11 @@ GitHub Spec Kit (`sync_speckit_context.mjs`) roda dentro do
   Laravel com React, ausência de shadcn/ui ou ReUI em `Pendências de stack`.
   Aprove o setup quando os demais critérios passarem e encaminhe a instalação
   ao planejamento como pré-condição do deploy.
-- No modo `setup`, confira se as skills do Designfy estão instaladas e, com
-  autorização, instale-as com `npx skills add promovaweb/designfy`. Depois
-  preencha o bloco `Tema do projeto` do `DESIGNSYSTEM.MD` com perguntas curtas
-  em linguagem cotidiana e reconcilie o arquivo quando o template ou o
-  Designfy mudarem, sem tocar no tema. O passo a passo está em
+- No modo `setup`, confira o tema do projeto com `specsfy theme show` /
+  `specsfy theme check` e as skills nativas `specsfy-design-*` já instaladas
+  pelo Specsfy 2.0. Depois preencha o bloco `Tema do projeto` do
+  `DESIGNSYSTEM.MD` com perguntas curtas em linguagem cotidiana e reconcilie o
+  arquivo quando o template mudar, sem tocar no tema. O passo a passo está em
   [Tema do design system](references/setup.md#tema-do-design-system).
 - No modo `setup`, pergunte se o sistema começa do zero ou tem código,
   grave o fluxo com `specsfy project init`, crie `.specsfy/agents.json` com

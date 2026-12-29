@@ -40,7 +40,7 @@ Read and cross-check:
 - `brand/logo/*.svg` and `brand/logo/manifest.json` — vector logo sources.
 - `brand/templates/` and `brand/applications/` — channel templates and samples.
 - `brand/manual/brand-manual.pdf` — compiled PDF (when built).
-- `specsfy/skills/specsfy-design-system/data/fonts.json` — Specsfy's 12 curated
+- `.agents/skills/specsfy-design-system/data/fonts.json` — Specsfy's 12 curated
   Google Fonts pairings (when present).
 - [references/audit-rubric.md](references/audit-rubric.md).
 
@@ -73,7 +73,7 @@ Read and cross-check:
   contrast (`4.5:1` normal text, `3:1` large text/UI) in both light and dark
   modes.
 - Confirm `identity.typography.pairingId` matches one of the 12 curated sets in
-  `specsfy/skills/specsfy-design-system/data/fonts.json` (or flag as `Fix` if
+  `.agents/skills/specsfy-design-system/data/fonts.json` (or flag as `Fix` if
   outside the catalog, or `Note` if the catalog file is not yet installed).
 
 ### 4. Editable SVG Logo Quality (`brand/logo/*.svg`)

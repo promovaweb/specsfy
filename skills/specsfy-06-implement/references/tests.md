@@ -61,8 +61,9 @@ A lista de comandos destrutivos está em `Proteção do banco de desenvolvimento
 de `.specsfy/Spec.md` e inclui `migrate:fresh`, `migrate:refresh`,
 `migrate:reset`, `migrate:rollback`, `db:wipe`, `schema:drop`,
 `prisma migrate reset`, `DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE` e
-`TRUNCATE`. Em Laravel em PHP, não use `RefreshDatabase` nem
-`DatabaseMigrations`; prefira `DatabaseTransactions` e factories que criem
+`TRUNCATE`. Em Laravel em PHP, use `RefreshDatabase` ou
+`DatabaseMigrations` somente com SQLite em memória, confirmado pelo gate de
+banco. Nos demais bancos, use `DatabaseTransactions` e factories que criem
 somente os registros usados pelo caso. Em Laravel for Go e Laravel for Rust,
 mantenha a opção de mesmo nome do framework, que isola o teste, e crie os
 registros com factories dentro do caso.

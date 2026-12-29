@@ -57,7 +57,7 @@ Skip any topic already answered by the user. Cover only missing decisions, one n
 3. **Sources of truth:** exact project files, specs, directories, or MCP tools the agent must read and cite.
 4. **Autonomy and write mode:** read-only advisory (`writes: false`, recommended default) or write-after-approval (`writes: true`), plus any blocked paths or allowed MCP tools.
 5. **Proactive routine:** whether it needs a scheduled cron checklist (frequency and items) and which project events should trigger it.
-6. **Enabled skills:** which skills already installed in the project (`.agents/skills/`, such as `specsfy-*`, `specsfy-specialist-*`, and `designfy*`) this agent should enable in `profile.json` (`skills.enabled`), in addition to the three shared skills (`specsfy-agent-autonomy`, `specsfy-agent-findings`, `specsfy-agent-memory`). Do not create new per-agent `skills/` folders.
+6. **Enabled skills:** which skills already installed in the project (`.agents/skills/`, such as `specsfy-*`, `specsfy-design-*`, and `specsfy-specialist-*`) this agent should enable in `profile.json` (`skills.enabled`), in addition to the three shared skills (`specsfy-agent-autonomy`, `specsfy-agent-findings`, `specsfy-agent-memory`). Do not create new per-agent `skills/` folders.
 7. **Custom schema fields (optional):** whether this project needs extra structured fields in `_schema.json` (using `text`, `markdown`, `list`, `number`, `boolean`, `select`, or `table`).
 8. **Runtime preferences (optional):** coding agent (`claude-code`, `codex`, `antigravity-cli`, `opencode`), model, effort, and whether `memory.git` or `conversations.git` should be tracked.
 

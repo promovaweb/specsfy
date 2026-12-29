@@ -90,7 +90,7 @@ if (!input || !existsSync(input)) {
       // Older specs prefixed the name with the Codex mention sign or wrapped it in backticks.
       const annotations = task.annotations.map((annotation) => annotation.replace(/^[`$]+|`/gu, ""));
       if (materializesReact(task, reactStack, phaseTaskIds.has(task.id)) && !annotations.includes(components)) {
-        errors.push(`${task.id} exige 'Especialista: ${components}' no próprio bloco da tarefa.`);
+        errors.push(`${task.id} exige 'Especialista: ${components}' no próprio bloco da tarefa: toda tela React passa pela escolha entre reaproveitar e criar componente. Exemplo: adicione logo abaixo da linha de ${task.id}: "  - Especialista: ${components}".`);
       }
       for (const annotation of annotations) {
         const skillName = annotation.match(/^([a-z0-9][a-z0-9-]*)/i)?.[1];

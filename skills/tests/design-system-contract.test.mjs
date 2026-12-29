@@ -14,28 +14,23 @@ const includes = (text, terms) => { for (const term of terms) assert.ok(text.inc
 test('template traz as seções obrigatórias, o sumário e o bloco de tema por preencher', () => {
   const { sections } = parseDesignSystem(template);
   for (const name of REQUIRED_SECTIONS) assert.ok(sections.has(name), name);
-  includes(template, ['## Sumário', 'Designfy', 'https://github.com/promovaweb/designfy', 'Base do Specsfy', 'Designfy de referência']);
+  includes(template, ['## Sumário', 'Base do Specsfy', 'specsfy theme', 'specsfy-design-system']);
   const result = checkDesignSystem(template);
   assert.equal(result.status, 'FAIL');
   assert.deepEqual(result.errors, THEME_FIELDS.map((field) => `tema: campo sem valor: ${field}`));
 });
 
-test('template cita as skills e o catálogo do Designfy em vez de copiá-los', () => {
-  includes(template, ['## Conhecimento no Designfy', 'npx skills add promovaweb/designfy']);
-  for (const skill of ['designfy-design-system', 'designfy-components', 'designfy-webapps', 'designfy-websites', 'designfy-motion', 'designfy-responsive', 'designfy-content', 'designfy-accessibility', 'designfy-review', 'designfy-viewspec']) includes(template, [`\`${skill}\``]);
-  for (const pair of [['designfy catalog search', 'catalog_search'], ['designfy catalog show', 'catalog_show'], ['designfy components list', 'components_list'], ['designfy palette generate', 'palette_generate'], ['designfy theme check', 'theme_check']]) includes(template, pair);
+test('template cita as skills nativas specsfy-design-* e specsfy theme em vez do Designfy externo', () => {
+  includes(template, ['## Skills e motor visual do Specsfy']);
+  assert.ok(!template.includes('npx skills add promovaweb/designfy'), 'não deve mandar instalar Designfy externo');
+  assert.ok(!template.includes('designfy palette'), 'não deve citar designfy palette');
+  assert.ok(!template.includes('designfy theme'), 'não deve citar designfy theme');
+  for (const skill of ['specsfy-design', 'specsfy-design-viewspec', 'specsfy-design-system', 'specsfy-design-components', 'specsfy-design-screens', 'specsfy-design-content', 'specsfy-design-motion', 'specsfy-design-responsive', 'specsfy-design-accessibility', 'specsfy-design-review']) includes(template, [`\`${skill}\``]);
+  for (const pair of [['specsfy theme propose', 'theme_propose'], ['specsfy theme options', 'theme_options'], ['specsfy theme set', 'theme_set'], ['specsfy theme check', 'theme_check'], ['specsfy theme write', 'theme_write']]) includes(template, pair);
   const adopted = parseDesignSystem(template).sections.get('Componentes e exemplos adotados').join('\n');
   for (const id of ['page-header', 'data-table', 'description-list', 'form-layout', 'confirm-dialog', 'empty-state', 'stat-card']) includes(adopted, [`\`${id}\``]);
   for (const copied of ['## Fundamentos', '## Componentes base', '## Padrões de tela de aplicação', '## Responsivo', '## Acessibilidade', '### Lista com filtro']) assert.ok(!template.includes(copied), `conteúdo copiado do Designfy: ${copied}`);
   assert.ok(!/—/u.test(template.replace(/^#+ .*$/gmu, '')), 'sem travessão como pontuação');
-});
-
-test('exemplos citados no template e no exemplo existem no registro do Designfy', (t) => {
-  const designfy = join(ROOT, '..', 'designfy', 'registry');
-  if (!existsSync(designfy)) { t.skip('Designfy fora do workspace'); return; }
-  for (const text of [template, example]) {
-    for (const [, path] of text.matchAll(/`(registry\/(?:react|astro)\/[a-z-]+)`/gu)) assert.ok(existsSync(join(designfy, '..', path)), path);
-  }
 });
 
 test('template preserva os blocos lidos por skills e validadores', () => {
@@ -75,19 +70,27 @@ test('validador passa no exemplo instalado e recusa uso inválido', (t) => {
   assert.equal(node(validator, ['--project', join(root, 'ausente')]).status, 1);
 });
 
-test('skills, contrato e guia citam o design system e o validador', () => {
-  includes(read('skills/specsfy-setup/SKILL.md'), ['check_design_system.mjs', 'Tema do projeto', 'npx skills add promovaweb/designfy']);
-  includes(read('skills/specsfy-setup/references/setup.md'), ['## Tema do design system', 'check_design_system.mjs', 'RECONCILE', 'linguagem cotidiana', 'Exceções da entrega', 'designfy doctor', 'npx skills add promovaweb/designfy']);
+test('skills, contrato e guia citam o design system nativo, specsfy theme e o validador', () => {
+  const setupSkill = read('skills/specsfy-setup/SKILL.md');
+  includes(setupSkill, ['check_design_system.mjs', 'Tema do projeto', 'specsfy theme']);
+  assert.ok(!setupSkill.includes('npx skills add promovaweb/designfy'));
+  const setupRef = read('skills/specsfy-setup/references/setup.md');
+  includes(setupRef, ['## Tema do design system', 'check_design_system.mjs', 'RECONCILE', 'linguagem cotidiana', 'Exceções da entrega', 'specsfy theme propose', 'specsfy theme check', 'specsfy-design-system']);
+  for (const legacy of ['npx skills add promovaweb/designfy', 'designfy doctor', 'designfy palette', 'designfy theme']) assert.ok(!setupRef.includes(legacy), `setup.md ainda cita ${legacy}`);
   includes(read('skills/specsfy-00-mvp/SKILL.md'), ['**shadcn/ui**', '**ReUI**', '**Kokonut', 'licença permissiva e origem registrada', 'adaptados ao\n   tema do projeto']);
   // No 2.0 a família `specsfy-design*` substitui o Designfy externo nas skills do ciclo.
   includes(read('skills/specsfy-03-specify/SKILL.md'), ['`specsfy-design` / `specsfy-design-viewspec`', '.specsfy/theme.json', 'look for an existing component in these systems and adapt it to the project theme', 'license and origin recorded']);
   includes(read('skills/specsfy-05-tasks/SKILL.md'), ['`specsfy-design*` skills', 'recording origin & license', 'specsfy theme show']);
   includes(read('skills/specsfy-06-implement/SKILL.md'), ['Reuse and adapt components from free React + Tailwind systems', '`specsfy theme show`', '`specsfy-design-review`']);
-  includes(read('skills/specsfy-update-spec/SKILL.md'), ['Componentes e exemplos do Designfy']);
-  includes(read('skills/specsfy-mockup-review/references/aprovacao.md'), ['## Revisão contra o design system', 'check_design_system.mjs', 'designfy-review']);
-  includes(read('skills/templates/Spec.md'), ['#### Componentes e exemplos do Designfy', '| Tela | Item do catálogo | Exemplo no Designfy | Por que serve |']);
-  includes(read('skills/Spec.md'), ['Tema do projeto', 'check_design_system.mjs', '.specsfy/examples/DESIGNSYSTEM.MD', 'https://github.com/promovaweb/designfy']);
-  includes(read('docs/user/design-system.md'), ['https://github.com/promovaweb/designfy', 'Tema do projeto', 'check_design_system.mjs', 'npx skills add promovaweb/designfy']);
+  includes(read('skills/specsfy-update-spec/SKILL.md'), ['Componentes e referências de interface', 'specsfy-design-components']);
+  includes(read('skills/specsfy-mockup-review/references/aprovacao.md'), ['## Revisão contra o design system', 'check_design_system.mjs', 'specsfy-design-review']);
+  includes(read('skills/templates/Spec.md'), ['#### Componentes e referências de interface', '| Tela | Componente ou padrão | Referência (shadcn/ui, ReUI, Kokonut UI ou próprio) | Por que serve |']);
+  const specContract = read('skills/Spec.md');
+  includes(specContract, ['Tema do projeto', 'check_design_system.mjs', '.specsfy/examples/DESIGNSYSTEM.MD', 'specsfy-design', 'specsfy-design-viewspec']);
+  assert.ok(!specContract.includes('https://github.com/promovaweb/designfy'));
+  const userGuide = read('docs/user/design-system.md');
+  includes(userGuide, ['Tema do projeto', 'check_design_system.mjs', 'specsfy theme', 'specsfy-design']);
+  assert.ok(!userGuide.includes('npx skills add promovaweb/designfy'));
   includes(read('docs/develop/context/design/README.md'), ['## Relação com o Designfy', 'Atualizar quando o Designfy mudar', 'catalog_search']);
   includes(read('scripts/sync-example.mjs'), ['.specsfy/examples/DESIGNSYSTEM.MD']);
 });

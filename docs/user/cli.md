@@ -257,17 +257,10 @@ Execute sem argumentos dentro do projeto consumidor para abrir a TUI:
 specsfy
 ```
 
-Não é preciso escrever `tui`; `specsfy tui --project PATH` abre outro projeto. A TUI tem nove abas:
+Não é preciso escrever `tui`; `specsfy tui --project PATH` abre outro projeto. Fora de um terminal interativo (TTY), `specsfy` sem argumentos imprime a ajuda e sai com `2`, enquanto `specsfy tui` sai com `8`. A TUI tem 17 abas:
 
-- **Overview**, painel das specs, gates, tarefas e checklist; `↑`/`↓` escolhem e `Enter` abre a spec selecionada.
-- **Specs**, specs por estado, com gates, tarefas e o Markdown; `t` muda o estado, `Espaço` marca o próximo item, `u` desfaz a marcação, `e` registra o esforço e `n` cria uma spec.
-- **Backlog**, itens do backlog e capturas do inbox; `c` captura, `p` processa a captura selecionada e `b` cria um item de backlog.
-- **Milestones**, milestones de `specs/milestones/` com progresso e preview.
-- **Context**, documentos de contexto do projeto, com `✓` quando existem.
-- **Gates**, roda os gates da spec selecionada com `Enter`; `v` roda o `specsfy verify` do projeto.
-- **Tests**, roda a suíte do projeto com `Enter`.
-- **Skills**, skills instaladas e do catálogo; instala, remove e atualiza.
-- **About**, identidade do binário, runtime, projeto, licença e créditos.
+- **Principais:** `overview` (painel de specs, gates e tarefas), `specs` (specs por estado, `t` transiciona, `Espaço` marca item, `u` desfaz, `e` esforço, `n` nova), `backlog` (backlog e inbox, `c` captura, `p` processa, `b` backlog), `milestones`, `context`, `gates` (`Enter` roda gates, `v` roda `verify`), `tests`, `skills` e `about`.
+- **Demais áreas:** `time`, `agents`, `servers`, `tasks`, `chat`, `agents-v2`, `git` e `home`.
 
 Cada ação pede confirmação ou texto e mostra o resultado no rodapé. Um clique seleciona o item de lista e abre a aba, e a roda rola listas e prévias.
 

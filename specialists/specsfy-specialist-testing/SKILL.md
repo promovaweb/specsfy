@@ -96,8 +96,9 @@ especialista da engine observada, como PostgreSQL ou MySQL.
    Para Feature, use a base do framework e os helpers de HTTP/autenticação.
 3. Em Laravel, exija `.env.testing` com `APP_ENV=testing` e banco separado.
    Use `DatabaseTransactions` em schema já migrado, com factories restritas
-   ao caso. A proteção do método veda `RefreshDatabase`, `DatabaseMigrations`
-   e equivalentes destrutivos no fluxo de testes.
+   ao caso. `RefreshDatabase` e `DatabaseMigrations` são aceitos somente com
+   SQLite em memória, confirmado pelo gate de banco. Nos demais bancos, o
+   método veda os dois e os equivalentes destrutivos.
 4. Use datasets para variar entradas e fakes para efeitos fora da fronteira
    do teste. Com fake HTTP parcial, habilite `Http::preventStrayRequests()`,
    restrinja o padrão e confira a requisição enviada.

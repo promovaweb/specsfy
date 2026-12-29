@@ -1,8 +1,8 @@
 # Tarefas no fluxo mockup-first
 
-Leia esta referência quando `specsfy project show` informar
-`flow: mockup-first`. No fluxo `classic`, o plano segue o `SKILL.md` sem
-estas regras.
+Leia esta referência para projetos no fluxo único (`flow: mockup-first` em
+`.specsfy/project.json`). O modo `classic` existe apenas como leitura de
+projeto antigo sem `.specsfy/project.json`.
 
 O plano anda em duas rodadas. Antes da aprovação do mockup, ele tem só a
 interface. Depois da aprovação, com o projeto na fase `backend`, ele ganha

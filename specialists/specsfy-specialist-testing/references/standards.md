@@ -109,9 +109,9 @@ specsfy gate database --project "$PWD" --command "./vendor/bin/pest --filter='re
 - Com `PENDING`, mantenha a execução pendente e corrija o ambiente.
   Com `IGNORED`, descarte o comando destrutivo.
 - Em Laravel, use `DatabaseTransactions` com schema migrado e factories
-  restritas aos dados do caso. O método veda `RefreshDatabase`,
-  `DatabaseMigrations` e equivalentes destrutivos no fluxo de testes,
-  incluindo `migrate:fresh` e `db:wipe`.
+  restritas aos dados do caso. `RefreshDatabase` e `DatabaseMigrations` só
+  entram com SQLite em memória, confirmado pelo gate de banco. O método veda
+  os dois nos demais bancos, e `migrate:fresh` e `db:wipe` em todos.
 
 ## Falha e diagnóstico
 

@@ -50,7 +50,7 @@ Specsfy standardizes typography around **12 curated Google Fonts pairings**
 defined in:
 
 ```text
-specsfy/skills/specsfy-design-system/data/fonts.json
+.agents/skills/specsfy-design-system/data/fonts.json
 ```
 
 When selecting a pairing:

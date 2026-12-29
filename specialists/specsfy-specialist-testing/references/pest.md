@@ -16,8 +16,11 @@ comando focal, suíte ou regressão, mesmo para Unit. Siga
 Migre o schema do banco de teste antes dos testes que usam transação. Para o
 preparo em Laravel, confira a conexão efetiva em `testing`, valide o comando
 `php artisan migrate --env=testing` no gate e execute somente com `SAFE`.
-No fluxo Specsfy, use `DatabaseTransactions` e factories do caso. O método
-veda `RefreshDatabase`, `DatabaseMigrations` e equivalentes destrutivos.
+No fluxo Specsfy, use `DatabaseTransactions` e factories do caso quando o banco
+de teste persiste. Com SQLite em memória (`DB_CONNECTION=sqlite` e
+`DB_DATABASE=:memory:`), o banco nasce vazio: use `RefreshDatabase`, que cria o
+schema. Em qualquer outro banco, o método veda `RefreshDatabase`,
+`DatabaseMigrations` e equivalentes destrutivos.
 
 ```php
 <?php

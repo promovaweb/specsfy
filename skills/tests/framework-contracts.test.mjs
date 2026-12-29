@@ -29,7 +29,7 @@ test('arquivos normativos e exemplo mantêm estrutura carregável', () => {
   assert.ok(!example.includes('{{'));
   includes(example, ['| Campo | Valor |']);
   assert.ok(!example.includes('**Formato**:'));
-  assert.equal(example.split('## Ato ').length - 1, 3);
+  assert.equal(example.split('## Ato ').length - 1, 4);
   assert.equal(example.split('\n').filter(line => /^### \d{1,2}[. ]/.test(line)).length, 18);
   includes(source('AGENTS.md'), ['<!-- specsfy:framework:start -->', '{{SPECSFY_SPEC_PATH}}']);
   includes(source('CLAUDE.md'), ['@Spec.md']);

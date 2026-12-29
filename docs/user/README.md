@@ -14,7 +14,7 @@ planejamento de [MVP](./mvp.md), identidade de [Marca](./brand.md), specs,
 mockup com [Tema OKLCH](./theme.md), sistema, testes, documentação em
 [PDF](./pdf.md), [tarefas do dia a dia](./tasks.md),
 [colaboração em equipe](./collaboration.md) e uma equipe de
-[12 agentes](./agents.md). Tudo o que o Specsfy gera e lê permanece dentro do
+[agentes](./agents.md). Tudo o que o Specsfy gera e lê permanece dentro do
 repositório do seu projeto.
 
 Este guia começa pela lógica da metodologia, prepara o ambiente e acompanha
@@ -148,7 +148,7 @@ Depois da primeira entrega, escolha os guias ligados à sua rotina no Specsfy 2.
   comentários e anexos no Git (com Git LFS acima de 5 MB).
 - [Tarefas do projeto](./tasks.md): quadro Kanban, lista, calendário, minhas
   tarefas, conversão em spec e entrega para agentes.
-- [Agentes do Specsfy 2.0](./agents.md): kit padrão de 12 agentes, perfis no
+- [Agentes do Specsfy 2.0](./agents.md): kit padrão de agentes, perfis no
   projeto, execução pelo `herdr-core`, chat, rotinas proativas, propostas e
   exportação para o Hermes.
 - [MVP no Specsfy 2.0](./mvp.md): jornada, entrevista em cartões, produto,

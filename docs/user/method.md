@@ -23,14 +23,14 @@ MVP -> Marca -> specs -> mockup e tema -> sistema
 
 Cada bloco gera artefatos salvos dentro do próprio repositório do projeto. Quando o projeto já tem código, você pode começar pelas specs ou importar o contexto existente antes de planejar novas entregas.
 
-## Uma única especificação: `spec.json` e `spec.md`
+## Uma única especificação: `spec.md` e `spec.json`
 
 Cada entrega escolhida possui uma única pasta normativa. O caminho permite reconhecer a sequência e o assunto ao listar o diretório de specs:
 
 ```text
 specs/<estado>/<NNNN>-<slug>/
-  spec.json
   spec.md
+  spec.json
 ```
 
 `NNNN` é o número da spec (por exemplo, `0001`), e o `slug` identifica o assunto da entrega (como `recuperar-senha`). A pasta mostra o estado operacional:
@@ -41,12 +41,12 @@ draft -> defined -> planned -> in-progress -> review -> completed
 
 O campo `Status` na spec espelha essa pasta. Use `specsfy specs transition` para mover a pasta inteira, em vez de mover arquivos à mão. A pasta `completed/` preserva o histórico das entregas finalizadas.
 
-No Specsfy 2.0, o contrato da spec funciona em dois arquivos complementares dentro da mesma pasta:
+No Specsfy 2.0, cada arquivo tem um papel bem definido dentro da pasta:
 
-- **`spec.json`:** guarda os blocos estruturados do contrato (regras de negócio `BR-NNN`, modelo de dados lógico tipado, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente e viewspec), além do estado dos quatro atos e do progresso das tarefas.
-- **`spec.md`:** apresenta a spec legível para pessoas. Os blocos estruturados são gerados a partir do `spec.json` dentro de marcadores estáveis (`<!-- specsfy:section:<id> -->`), enquanto o texto livre (contexto, decisões e justificativas) permanece editável diretamente no Markdown.
+- **`spec.md`:** é a fonte de todas as seções da spec (contexto, regras de negócio `BR-NNN`, modelo de dados, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente, viewspec e tarefas na seção 14). A pessoa e o agente editam o `spec.md` diretamente, preservando os 18 títulos `###` numerados que os validadores leem.
+- **`spec.json`:** guarda apenas os registros operacionais controlados pelo binário: situação das tarefas, tempos, revisões, comentários, histórico, fases e aprovações dos atos. Só o binário grava nesse arquivo; nunca edite `spec.json` à mão.
 
-Como o Specsfy lê os marcadores e nunca o texto dos títulos, você pode gerar a spec em português ou em inglês sem quebrar gates nem automações (veja [Idiomas](./languages.md)). O Specsfy não cria `plan.md` nem `tasks.md` paralelos.
+O Specsfy não cria `plan.md` nem `tasks.md` paralelos. Todo projeto novo nasce no fluxo único; o modo `classic` existe apenas como leitura de projeto antigo sem `.specsfy/project.json`.
 
 ## Effort e perguntas estruturadas
 
@@ -64,7 +64,7 @@ Nem todo texto precisa virar uma entrega imediatamente. Você escolhe o destino 
 
 - Uma **ideia** preserva seu texto em `specs/inbox/` sem perguntas e sem autorizar implementação.
 - O **backlog** guarda uma proposta que merece organização e refinamento em `specs/backlog/`, ainda sem autorizar código.
-- A **spec** representa uma entrega escolhida, com contrato em `spec.json` e `spec.md`.
+- A **spec** representa uma entrega escolhida, com todas as seções escritas em `spec.md` e os registros operacionais mantidos pelo binário em `spec.json`.
 
 ```text
 inbox -> backlog -> spec (Atos I a IV) -> entrega comprovada
@@ -80,7 +80,7 @@ Os atos dividem cada spec em quatro etapas verificáveis. Cada ato termina com u
 
 **Objetivo:** esclarecer o problema e registrar o contrato completo do que muda.
 
-**O que entra:** contexto, atores, escopo, histórias, requisitos, cenários BDD e os blocos estruturados do contrato em `spec.json` (regras `BR-NNN`, modelo de dados lógico tipado, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente e viewspec).
+**O que entra:** contexto, atores, escopo, histórias, requisitos, cenários BDD e as seções normativas do `spec.md` (regras `BR-NNN`, modelo de dados lógico tipado na seção 9, endpoints `API-NNN`, jobs `JOB-NNN`, permissões, navegação, e-mails, integrações, variáveis de ambiente e viewspec na seção 10).
 
 **Sua participação:** você responde só às dúvidas que mudam a entrega. O agente reaproveita o que já foi informado.
 
@@ -100,7 +100,7 @@ Definition Gate: Passed
 
 **Sua participação:** você navega pelas telas, comenta e aprova o mockup.
 
-**Gate:** o Ato II termina quando as telas, os estados e as sugestões de revisão estão aprovados:
+**Gate:** o Ato II termina quando as telas, os estados e as sugestões de revisão estão aprovados via `specsfy mockup approve --spec <id>` (ou `specsfy specs gate <id> mockup Passed|Skipped|Pending|Failed`):
 
 ```text
 Mockup Gate: Passed
@@ -110,7 +110,7 @@ Mockup Gate: Passed
 
 **Objetivo:** definir como o servidor e a aplicação serão construídos e provar que os testes detectam a ausência do comportamento.
 
-**O que entra:** migrations e plano do servidor derivados do contrato em `spec.json`, lista de tarefas com dependências, testes TDD derivados dos cenários BDD e a comprovação do **RED** (o teste falha exatamente porque o comportamento ainda não existe).
+**O que entra:** migrations e plano do servidor derivados do `spec.md` e de `specsfy backend contract <spec>`, lista de tarefas escrita na seção 14 do `spec.md` com dependências, testes TDD derivados dos cenários BDD e a comprovação do **RED** (o teste falha exatamente porque o comportamento ainda não existe). Situação, marcações e evidências das tarefas mudam pelos comandos do binário.
 
 **Sua participação:** você confirma as escolhas de produto ou de estratégia que alteram o resultado. O que o repositório comprova o agente resolve sozinho.
 

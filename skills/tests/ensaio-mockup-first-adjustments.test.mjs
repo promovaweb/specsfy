@@ -208,7 +208,7 @@ test('check_database_safety leva a PENDING com arquivo e linha quando tests/ em 
     const root = temporary(t);
     put(root, 'artisan', '<?php\n');
     put(root, '.env', 'APP_ENV=local\nDB_CONNECTION=sqlite\nDB_DATABASE=database/database.sqlite\n');
-    put(root, '.env.testing', 'APP_ENV=testing\nDB_CONNECTION=sqlite\nDB_DATABASE=:memory:\n');
+    put(root, '.env.testing', 'APP_ENV=testing\nDB_CONNECTION=sqlite\nDB_DATABASE=database/testing.sqlite\n');
     return root;
   };
 

@@ -1,7 +1,7 @@
 # Brand Manual Outline & PDF Structure
 
 Origin: Adapted from Brandfy `manual-outline.md` and `pdf-build.md` on
-2026-12-10 for Specsfy 2.0's built-in PDF engine (`specsfy brand manual --pdf`).
+2026-12-10 for Specsfy 2.0's built-in PDF engine (`specsfy brand manual build --pdf`).
 
 ## Canonical 11-Section Structure (`BRAND.md`)
 
@@ -24,7 +24,7 @@ Write all section titles and prose in the project's configured language:
    scheme, `primary`/`accent`/`neutral` OKLCH seeds, light/dark behavior, and
    WCAG 2.2 AA contrast rules.
 7. **Typography** — Selected Specsfy Google Fonts pairing (from
-   `specsfy/skills/specsfy-design-system/data/fonts.json`), display/body/mono
+   `.agents/skills/specsfy-design-system/data/fonts.json`), display/body/mono
    roles, hierarchy, fallbacks, and license.
 8. **Visual Language** — Photography, illustration, iconography, layout
    density, and motion principles.
@@ -37,7 +37,7 @@ Write all section titles and prose in the project's configured language:
     references, brand owner/approver, review cadence, exception process, and
     version log.
 
-## PDF Engine Integration (`specsfy brand manual --pdf`)
+## PDF Engine Integration (`specsfy brand manual build --pdf`)
 
 - **Inputs read by the binary:** `BRAND.md`, `.specsfy/brand.json`, and
   referenced relative assets (`brand/logo/*.svg`, `brand/applications/*`).

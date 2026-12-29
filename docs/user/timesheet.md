@@ -47,9 +47,16 @@ specsfy time gaps
 ```
 
 O command sugere um fim para cada uma, a partir do próximo commit ou da
-última alteração nos arquivos. Aceite com `specsfy time fix`. Para lançar
-um período que não foi registrado, use `specsfy time add` com `--start` e
-`--end`.
+última alteração nos arquivos. Aceite ou ajuste com
+`specsfy time fix <spec> <task> <entry>`, informando `--end` e `--source`:
+
+```bash
+specsfy time fix 0007 T003 t-20261206-124000-a1 --end 2026-12-06T13:25:10Z --source suggested
+```
+
+Use `-` em `<spec>` e `<task>` para corrigir uma entrada fora de uma spec
+(salva em `.specsfy/time.json`). Para lançar um período que não foi
+registrado, use `specsfy time add` com `--start` e `--end`.
 
 ## Quando uma tarefa para no meio
 

@@ -63,7 +63,8 @@ como sugestão do mockup.
    cabeçalho `Cookie` em `.specsfy/run/app-cookie`. Sem isso, o
    redirecionamento para o login deixa a rota `skipped`, com o motivo.
 7. Teste com Pest e `assertInertia`: componente, chaves e tipos. Use
-   `DatabaseTransactions`; `RefreshDatabase` é recusado pelo Specsfy.
+   `RefreshDatabase` quando os testes rodam em SQLite em memória e
+   `DatabaseTransactions` em qualquer outro banco.
 8. `specsfy compare --spec <spec>` pede cada rota à aplicação como visita
    Inertia e lista chave faltando, chave sobrando ou tipo diferente. `errors`
    e as props compartilhadas ficam fora da comparação, e os tipos que a

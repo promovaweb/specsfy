@@ -22,10 +22,10 @@ context has not been verified in this session. Reuse the confirmed project root.
   `pt-BR`). Write all questions, channel plans, and metrics in the project
   language.
 - Read `.specsfy/mvp.json` (especially `sections.problem`, `sections.audience`,
-  `sections.value_and_positioning`, and `sections.commercial`) before asking.
+  `sections.value-and-positioning`, and `sections.commercial`) before asking.
 - Persist updates to `.specsfy/mvp.json` under `sections.website`,
   `sections.marketing`, `sections.sales`, `sections.metrics`,
-  `sections.threats_and_validation`, and `sections.execution`. Delegate
+  `sections.threats-and-validation`, and `sections.execution`. Delegate
   Markdown rendering to `specsfy-mvp-document`.
 
 ## Interaction Protocol
@@ -53,7 +53,7 @@ context has not been verified in this session. Reuse the confirmed project root.
    acquisition, conversion, retention) with definition, data source, initial
    target, and review cadence.
 5. Capture top threats, dependencies, and concrete validation actions in
-   `sections.threats_and_validation`, and map the high-level execution stages
+   `sections.threats-and-validation`, and map the high-level execution stages
    (Discovery, Foundation, Core Journey, Operation, Launch) in
    `sections.execution`.
 6. Tag non-software GTM tasks as `[business]` / `[negócio]` if referenced in

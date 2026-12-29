@@ -244,8 +244,8 @@ specsfy-{base-<responsabilidade>|setup|documentator|aux-<responsabilidade>}/
 - O CLI publica os templates e o exemplo sob `.specsfy/`. Somente uma spec
   criada a partir do template se torna normativa para uma feature.
 - `DESIGNSYSTEM.MD` guarda o tema do projeto, os componentes e exemplos
-  adotados e as regras do produto; o conhecimento de design vem das skills e
-  do catálogo do Designfy, que as skills consultam. O exemplo preenchido fica
+  adotados e as regras do produto; o conhecimento de design vem integrado nas
+  skills `specsfy-design-*` e no motor `specsfy theme`. O exemplo preenchido fica
   em `examples/DESIGNSYSTEM.MD`. `INTERFACE.md` mantém o registro local de
   componentes e telas.
 

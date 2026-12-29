@@ -21,11 +21,11 @@ context has not been verified in this session. Reuse the confirmed project root.
 - Read `.specsfy/project.json` and detect `language` (`pt-BR` or `en`; default
   `pt-BR`). Write all questions and recorded summaries in the project language.
 - Read `.specsfy/mvp.json` (especially `tenancy`, `sections.audience`, and
-  `sections.product`) before asking questions.
+  `sections.scope`, and `sections.modules`) before asking questions.
 - Persist updates to `.specsfy/mvp.json` under `tenancy` and
-  `sections.saas_business`, `sections.account_model`, `sections.onboarding`,
-  `sections.subscription`, `sections.support_retention`, and
-  `sections.manual_processes`. Delegate Markdown rendering to
+  `sections.saas-business`, `sections.account-model`, `sections.onboarding`,
+  `sections.subscription`, `sections.support-retention`, and
+  `sections.manual-processes`. Delegate Markdown rendering to
   `specsfy-mvp-document`.
 
 ## Interaction Protocol
@@ -60,7 +60,7 @@ context has not been verified in this session. Reuse the confirmed project root.
    and post-cancellation data access.
 5. Prefer assisted or manual processes in v1.0 (manual onboarding, manual plan
    changes, direct support) whenever they cut build time without hiding product
-   learning; record the responsible owner and SLA in `manual_processes`.
+   learning; record the responsible owner and SLA in `manual-processes`.
 6. Keep SaaS operational modules stack-agnostic so they import cleanly as `M01`
    specs across Laravel PHP, Laravel for Go, and Laravel for Rust.
 7. Return covered fields, the updated `tenancy` block, and remaining gaps to

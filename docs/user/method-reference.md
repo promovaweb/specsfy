@@ -4,28 +4,28 @@
 
 Este capítulo detalha os campos, estados, gates, blocos do contrato e regras de milestone do Specsfy 2.0. Use junto do [guia da metodologia](./method.md) quando quiser interpretar uma spec, a tela de progresso ou uma verificação de gate com precisão.
 
-## A spec como registro único (`spec.json` e `spec.md`)
+## A spec como registro único (`spec.md` e `spec.json`)
 
 Cada entrega escolhida possui uma única pasta normativa:
 
 ```text
 specs/<estado>/<NNNN>-<slug>/
-  spec.json
   spec.md
+  spec.json
 ```
 
 `NNNN` mantém a sequência de criação e o `slug` identifica o assunto. A pasta mostra o estado operacional, espelhado no campo `Status`. Use `specsfy specs transition` para alterar os dois juntos, pois mover a pasta manualmente deixa o registro inconsistente.
 
-Os dois arquivos têm papéis complementares:
+Os dois arquivos têm papéis distintos:
 
-- **`spec.json`:** fonte dos 10 blocos estruturados do contrato, do estado dos quatro atos (`define`, `mockup`, `plan`, `deliver`), do histórico de reabertura e do status e tempo das tarefas.
-- **`spec.md`:** documento legível para pessoas. Os blocos estruturados são renderizados a partir do `spec.json` entre marcadores estáveis (`<!-- specsfy:section:<id> -->` e `<!-- specsfy:section:<id>:end -->`), enquanto o texto livre (contexto, narrativa, decisões e anotações) permanece no Markdown.
+- **`spec.md`:** fonte de todas as seções da spec (contexto, requisitos, regras, modelo de dados, endpoints, jobs, permissões, navegação, e-mails, integrações, variáveis de ambiente, viewspec e tarefas na seção 14). A pessoa e o agente editam o arquivo mantendo os 18 títulos `###` numerados que os validadores leem.
+- **`spec.json`:** arquivo operacional gravado apenas pelo binário. Guarda tarefas, tempos, revisões, comentários, histórico, fases e aprovações dos atos. Nunca edite `spec.json` à mão.
 
-O parser lê sempre os marcadores e nunca os títulos traduzidos. Isso permite alternar o idioma do projeto entre português e inglês sem quebrar a leitura nem os gates.
+Os validadores leem a spec pelos 18 títulos `###` numerados. Marcadores `<!-- specsfy:section:<id> -->` são opcionais.
 
-## Os 10 blocos do contrato estruturado
+## Conteúdo do Ato I no `spec.md`
 
-No Ato I, o contrato da entrega é estruturado em `spec.json` em até 10 blocos (quando um bloco não se aplica à entrega, fica marcado como vazio ou não aplicável):
+No Ato I, a entrega registra no `spec.md` até 10 temas técnicos (quando um tema não se aplica, fica marcado como "Não aplicável" com motivo):
 
 | Bloco | Identificador | O que registra |
 | --- | --- | --- |
@@ -98,17 +98,17 @@ Um gate fica `Pending` enquanto sua etapa não tem a comprovação exigida e fic
 
 ### Ato I e Definition Gate
 
-Exige problema e resultado observável, escopo incluído e fora de escopo, atores, regras de negócio (`BR-NNN`), histórias, requisitos funcionais e não funcionais, três cenários BDD distintos para cada item principal, os blocos aplicáveis do contrato em `spec.json` e nenhuma lacuna crítica em aberto. Quando há interface, exige também telas, navegação, formulários, estados e viewspec.
+Exige problema e resultado observável, escopo incluído e fora de escopo, atores, regras de negócio (`BR-NNN`), histórias, requisitos funcionais e não funcionais, três cenários BDD distintos para cada item principal, os temas aplicáveis preenchidos no `spec.md` (preservando os 18 títulos `###` numerados) e nenhuma lacuna crítica em aberto. Quando há interface, exige também telas, navegação, formulários, estados e viewspec na seção 10.
 
 ### Ato II e Mockup Gate
 
-Aplica-se somente a specs com interface de usuário. **Specs sem interface marcam automaticamente o Ato II como `skipped`** e seguem direto para o Ato III.
+Aplica-se somente a specs com interface de usuário. **Specs sem interface marcam o Ato II como `Skipped`** (`specsfy specs gate <id> mockup Skipped`) e seguem direto para o Ato III.
 
-Quando aplicável, o Mockup Gate exige telas funcionais com dados falsos gerados do modelo, regras simuladas, seletor de papel, tema aplicado, tarefas `[DESIGN]` tratadas e nenhuma sugestão aberta na revisão do mockup.
+Quando aplicável, o Mockup Gate exige telas funcionais com dados falsos gerados do modelo da seção 9, regras simuladas, seletor de papel, tema aplicado, tarefas `[DESIGN]` tratadas e nenhuma sugestão aberta na revisão do mockup. A aprovação é registrada por `specsfy mockup approve --spec <id>` (e o gate pode ser consultado ou ajustado via `specsfy specs gate <id> mockup Passed|Skipped|Pending|Failed`).
 
 ### Ato III e Plan Gate
 
-Exige plano técnico proporcional, migrations e plano do servidor coerentes com o contrato em `spec.json`, tarefas com IDs e dependências, estratégia TDD derivada do BDD, RED válido, plano de testes e ordem de execução.
+Exige plano técnico proporcional, migrations e plano do servidor coerentes com o `spec.md` e com `specsfy backend contract <spec>`, tarefas escritas na seção 14 do `spec.md` com IDs e dependências, estratégia TDD derivada do BDD, RED válido, plano de testes e ordem de execução. Situação, marcações e evidências das tarefas são gravadas pelos comandos do binário.
 
 ### Ato IV e Delivery Gate
 
@@ -172,6 +172,6 @@ Para dúvidas que exigem decisão humana, as skills usam o protocolo de pergunta
 | Posso escrever código de servidor durante a fase de Mockup da milestone? | Não. Durante o Mockup, specs sem tela fazem apenas o plano do Ato III. |
 | Testes verdes permitem mover direto para `completed`? | Não. Falta o aceite final em `review` e a documentação atualizada. |
 | Effort 10 significa dez dias? | Não. Indica a maior faixa de capacidade de raciocínio e coordenação necessária. |
-| Mudar o idioma do projeto quebra as specs existentes? | Não. O parser lê os marcadores `<!-- specsfy:section:<id> -->`, nunca os títulos traduzidos. |
+| Mudar o idioma do projeto quebra as specs existentes? | Não, desde que os 18 títulos `###` numerados do `spec.md` permaneçam no padrão lido pelos validadores. |
 
 Retorne ao [guia da metodologia](./method.md) ou siga para a [Instalação](./installation.md).

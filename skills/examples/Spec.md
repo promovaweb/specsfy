@@ -7,6 +7,7 @@
 | Slug | 0001-painel-progresso |
 | Status | Draft |
 | Definition Gate | Pending |
+| Mockup Gate | Pending |
 | Plan Gate | Pending |
 | Delivery Gate | Pending |
 | Evidence Contract | 1 |
@@ -146,8 +147,6 @@ Feature: Progresso consolidado
 
 - Arquivo ilegível → informar erro sem alterar o arquivo.
 
-## Ato II — Projetar e provar
-
 ### 8. Plano técnico
 
 #### Contexto existente
@@ -230,6 +229,10 @@ migrations/0001_create_progress_readings.sql
 
 - Tabela nova, sem dados a migrar. Cada spec mantém só a última leitura.
 
+## Ato II — Mockup
+
+> Specs sem interface para pessoas pulam este ato: registre `Mockup Gate | Skipped` no cabeçalho (`specsfy specs gate 0001-painel-progresso mockup Skipped`) e siga para o Ato III.
+
 ### 10. Interfaces e contratos
 
 #### APIs expostas
@@ -247,6 +250,8 @@ migrations/0001_create_progress_readings.sql
 #### Eventos e outros contratos
 
 - Mudança do `mtime` invalida a projeção em memória.
+
+## Ato III — Planejar
 
 ### 11. Estratégia TDD
 
@@ -283,13 +288,19 @@ migrations/0001_create_progress_readings.sql
 - **Comando**: `validate_spec.mjs specs/draft/0001-painel-progresso/spec.md`
 - **Achados**: Exemplo mantido em Draft.
 
-#### Gate do Ato II — Plano
+#### Gate do Ato II — Mockup
+
+- **Resultado**: Pending (use `Skipped` quando a spec não tiver interface para pessoas)
+- **Comando**: `specsfy gate mockup 0001-painel-progresso` e `specsfy mockup approve --spec 0001-painel-progresso`
+- **Achados**: Execução ainda não iniciada.
+
+#### Gate do Ato III — Plano
 
 - **Resultado**: Pending
 - **Comando**: `validate_tasks.mjs specs/draft/0001-painel-progresso/spec.md`
 - **Achados**: Execução ainda não iniciada.
 
-#### Gate do Ato III — Entrega
+#### Gate do Ato IV — Entrega
 
 - **Resultado**: Pending
 - **Comando**: `check_traceability.mjs specs/draft/0001-painel-progresso/spec.md .`
@@ -351,7 +362,7 @@ migrations/0001_create_progress_readings.sql
 - Tarefas paralelas: Nenhuma.
 - Estratégia de MVP: calcular e exibir o percentual de uma spec.
 
-## Ato III — Entregar e validar
+## Ato IV — Entregar e validar
 
 ### 16. Dependências, falhas possíveis e suposições
 
@@ -374,6 +385,7 @@ migrations/0001_create_progress_readings.sql
 ### 18. Definition of Done
 
 - [ ] `Definition Gate` está `Passed`.
+- [ ] `Mockup Gate` está `Passed` (ou `Skipped` quando não há interface para pessoas).
 - [ ] `Plan Gate` está `Passed`.
 - [ ] `Delivery Gate` está `Passed`.
 - [ ] Todos os cenários `AC` aplicáveis passam.

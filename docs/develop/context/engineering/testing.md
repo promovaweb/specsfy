@@ -82,9 +82,10 @@ node .agents/skills/specsfy-setup/scripts/check_database_safety.mjs \
 ```
 
 Somente `SAFE` permite executar. `PENDING` encerra a etapa. `IGNORED` descarta
-comandos e aliases destrutivos. O fluxo não usa `RefreshDatabase`,
-`DatabaseMigrations`, resets, rollback amplo ou migrations destrutivas; casos
-Laravel usam `DatabaseTransactions`, factories e limpeza limitada ao que o
+comandos e aliases destrutivos. O fluxo não usa resets, rollback amplo ou
+migrations destrutivas. `RefreshDatabase` e `DatabaseMigrations` só passam com
+SQLite em memória, quando nenhuma fonte de configuração aponta para outro
+banco; nos demais casos, Laravel usa `DatabaseTransactions`, factories e limpeza limitada ao que o
 próprio teste criou.
 
 ## Comandos de verificação

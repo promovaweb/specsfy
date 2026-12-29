@@ -1,6 +1,6 @@
 ---
 name: specsfy-03-specify
-description: "Creates or consolidates a new or Draft specification in Act I (Define) using the Specsfy 2.0 structured contract in `spec.json` and its generated `spec.md` with stable markers. Promotes an inbox capture, backlog brief, project task, or bug round into `specs/draft/NNNN-slug/` and applies MCR-10. Writes structured contract blocks via the binary (`specsfy specs ...`), never editing `spec.json` by hand. Also runs on automatic handoff. For changes to an approved spec use specsfy-update-spec; for zero-question capture use specsfy-01-inbox; for refinement use specsfy-02-backlog; for audit without authoring use specsfy-04-validate."
+description: "Creates or consolidates a new or Draft specification in Act I (Define) with `spec.md` as the single editable source of all spec sections. Promotes an inbox capture, backlog brief, project task, or bug round into `specs/draft/NNNN-slug/` and applies MCR-10. Preserves the 18 numbered `###` headings read by validators and never edits `spec.json` by hand (only the binary writes operational data there). Also runs on automatic handoff. For changes to an approved spec use specsfy-update-spec; for zero-question capture use specsfy-01-inbox; for refinement use specsfy-02-backlog; for audit without authoring use specsfy-04-validate."
 ---
 
 # Build the Single Specification (Act I — Define)
@@ -8,9 +8,8 @@ description: "Creates or consolidates a new or Draft specification in Act I (Def
 Create or consolidate the feature package `specs/draft/<NNNN>-<slug>/` for **Act I — Define** of the Specsfy 2.0 four-act lifecycle (**I Define → II Mockup → III Plan → IV Deliver**).
 
 In Specsfy 2.0:
-- `spec.json` is the canonical structured source of the **contract** (`rules`, `model`, `api`, `jobs`, `permissions`, `navigation`, `emails`, `integrations`, `env`, `viewspec`), four-act gate state (`acts`), tasks, comments, and metadata.
-- `spec.md` is **generated** from `spec.json` with stable HTML comment markers (`<!-- specsfy:section:<id> -->` / `<!-- specsfy:section:<id>:end -->`). The parser reads markers, never translated headings. Free-form narrative (context, rationale, decisions) remains in `spec.md`.
-- Always write structured spec updates through the binary (`specsfy specs ...` and MCP tools), never hand-editing `spec.json` or generated contract blocks.
+- `spec.md` is the source of all specification sections (narrative, business rules `BR-NNN`, data model, API endpoints `API-NNN`, jobs `JOB-NNN`, permissions, navigation, emails, integrations, env keys, viewspec, and tasks). The agent edits `spec.md` directly while keeping the 18 numbered `###` headings that the validators read.
+- `spec.json` stores only operational state controlled by the binary: tasks status, time entries, reviews, comments, history, phases, and act approvals. Only the binary writes `spec.json`. Never edit `spec.json` by hand.
 - External consulted evidence lives in `research/`. Never create `plan.md`, `research.md`, `data-model.md`, `tasks.md`, or parallel normative files.
 
 ## Mandatory Preparation
@@ -26,9 +25,9 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 ## Done When
 
-- `specs/draft/<NNNN>-<slug>/spec.json` and its rendered `spec.md` exist with the four-act structure (`define`, `mockup`, `plan`, `deliver`) and zero template placeholders.
-- Every applicable contract block in `spec.json#contract` is populated via `specsfy specs ...` (`BR-NNN` rules, typed logical `model`, `API-NNN` endpoints, `JOB-NNN` jobs, `permissions`, `navigation`, `emails`, `integrations`, `env`, and `viewspec` when `hasInterface: true`).
-- Specs without user interface explicitly declare `hasInterface: false` with rationale so Act II (`mockup`) is marked `skipped`.
+- `specs/draft/<NNNN>-<slug>/spec.md` exists with the four-act structure (`Define`, `Mockup`, `Plan`, `Deliver`), the 18 numbered `###` headings intact, and zero template placeholders.
+- Every applicable Act I section in `spec.md` is populated (`BR-NNN` rules, typed logical data model in section 9, `API-NNN` endpoints, `JOB-NNN` jobs, permissions, navigation, emails, integrations, env keys, and viewspec/screens in section 10 when the slice has a user interface).
+- Specs without user interface explicitly declare that Act II (`Mockup`) does not apply with a concrete rationale, so `Mockup Gate` can be marked `Skipped` (`specsfy specs gate <id> mockup Skipped`).
 - Each `US`, `FR`, `NFR`, and the feature overall have at least three distinct `AC` scenarios declaring them in `Covers`.
 - `specsfy gate spec <spec> --allow-draft` passes.
 - Material research is indexed and no `critical` claim remains unverified.
@@ -61,24 +60,24 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 9. If the slice stores or mutates data and `.specsfy/DATABASE.md` is missing domain context, transition to `specsfy-setup` (`data-discovery` mode) first, then follow [Database Contract](#database-contract).
 10. If the origin includes bugs (`BUG-NNNN`), inspect them via `specsfy bugs show <bug>` (`bugs_show`), derive ACs and Gherkin from expected/actual and reproduction steps, and link them with `specsfy bugs assign <bug> <spec>` (`bugs_assign`). Never hand-edit `bug.json` or the `Bug round` section.
 
-## Act I Contract (`spec.json#contract` → generated `spec.md`)
+## Act I Sections in `spec.md`
 
-Populate the structured contract through `specsfy specs ...` commands so `spec.json` stays canonical and `spec.md` renders with stable `<!-- specsfy:section:<id> -->` markers:
+Edit `spec.md` directly and keep the 18 numbered `###` headings intact so validators and runtime tools read every section reliably:
 
-| Section ID | Required content |
+| Topic | Where in `spec.md` and required content |
 | --- | --- |
-| `rules` | Business rules `BR-NNN` with severity (`error`, `warning`, `info`), trigger, condition, and observable effect. |
-| `model` | Typed logical data model (`string`, `text`, `integer`, `bigint`, `decimal`, `boolean`, `date`, `datetime`, `uuid`, `json`, `enum`), relations (`belongsTo`, `hasMany`, `hasOne`, `belongsToMany`), delete behaviors, and database actions. |
-| `api` | Endpoints `API-NNN` with HTTP method, path, auth/permissions, typed request/response payloads (`body`, `query`, `path`, `header`), and error cases. |
-| `jobs` | Async jobs & scheduled tasks `JOB-NNN` with queue, trigger, idempotency, retries, and failure behavior. |
-| `permissions` | Roles, abilities, policies, and access matrix (drives Act II role switcher and Act III/IV policies). |
-| `navigation` | Routes, menu entries, visible labels, breadcrumbs, and direct-access rules. |
-| `emails` | Transactional emails and notifications (trigger, recipient, subject, variables, template). |
-| `integrations` | External services and webhooks (direction, contract, retry/timeout, fallback). |
-| `env` | Required environment variable **keys only** (purpose, example format—never secret values). |
-| `viewspec` | Screens, routes, page components, fake-data bindings, variants/states, actions, and catalog components (`hasInterface: true`). |
+| Business rules | Section 7 (`Requisitos` / business rules `BR-NNN`): severity (`error`, `warning`, `info`), trigger, condition, and observable effect. |
+| Data model | Section 9 (`Modelo de dados`): typed logical schema (`string`, `text`, `integer`, `bigint`, `decimal`, `boolean`, `date`, `datetime`, `uuid`, `json`, `enum`), relations (`belongsTo`, `hasMany`, `hasOne`, `belongsToMany`), delete behaviors, and database actions. |
+| API endpoints | Section 10 (`Interfaces e contratos`): `API-NNN` endpoints with HTTP method, path, auth/permissions, typed request/response payloads (`body`, `query`, `path`, `header`), and error cases. |
+| Jobs & queues | Section 8 (`Arquitetura e módulos`): async jobs and scheduled tasks `JOB-NNN` with queue, trigger, idempotency, retries, and failure behavior. |
+| Permissions | Sections 7 and 10: roles, abilities, policies, and access matrix (drives Act II role switcher and Act III/IV policies). |
+| Navigation | Section 10: Routes, menu entries, visible labels, breadcrumbs, and direct-access rules. |
+| Emails | Section 10: transactional emails and notifications (trigger, recipient, subject, variables, template). |
+| Integrations | Section 10: external services and webhooks (direction, contract, retry/timeout, fallback). |
+| Environment keys | Section 10 / 12: required environment variable **keys only** (purpose and example format, never secret values). |
+| ViewSpec & screens | Section 10 (`Interface para pessoas`, `Telas e responsabilidades`, `Contrato CRUD`): screens, routes, page components, fake-data bindings, variants/states, actions, and catalog components when the slice has a user interface. |
 
-Mark non-applicable contract sections explicitly with a concrete reason rather than leaving placeholders.
+Mark non-applicable subsections explicitly with a concrete reason rather than leaving placeholders.
 
 ### Database Contract
 
@@ -98,7 +97,7 @@ When the slice has a user interface:
 
 ### Narrative, Provenance, and Traceability
 
-- Keep narrative sections (context, problem, actors, out-of-scope, assumptions, decisions `DEC-001`) concise in `spec.md` outside the generated contract markers.
+- Keep narrative sections (context, problem, actors, out-of-scope, assumptions, decisions `DEC-001`) concise in `spec.md` within their numbered `###` headings.
 - Number items monotonically without reusing removed IDs: `US-001`, `FR-001`, `NFR-001`, `AC-001`, `BR-001`, `API-001`, `JOB-001`, `DEC-001`.
 - Write at least three distinct Given/When/Then `AC` scenarios per `US`, `FR`, `NFR`, and for the feature overall (happy path, critical rule/variation, material failure/boundary), declaring covered IDs in `Covers`.
 - Never hand-edit the `Agendamento` line, which mirrors `.specsfy/schedule.json`; use `specsfy schedule add <spec>` (tool `schedule_add`), `specsfy schedule update <id>` (tool `schedule_update`), or `specsfy schedule cancel <id>` (tool `schedule_cancel`).
@@ -119,7 +118,7 @@ Consult [references/specialists.md](references/specialists.md) and record requir
 
 Report in the project language:
 - spec package path (`specs/draft/<NNNN>-<slug>/`);
-- contract blocks populated (`rules`, `model`, `api`, `jobs`, `permissions`, `navigation`, `emails`, `integrations`, `env`, `viewspec`) and `hasInterface` status;
+- Act I sections populated in `spec.md` (rules, model, api, jobs, permissions, navigation, emails, integrations, env keys, viewspec) and whether the slice has a user interface;
 - counts of `US`, `FR`, `NFR`, `AC`, `BR`, `API`, `JOB`;
 - research artifacts stored (or `No external artifacts`);
 - key assumptions and automatic transition to `specsfy-04-validate`.

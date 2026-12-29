@@ -44,6 +44,9 @@ const destructiveMigrationSource = [
   /\bTRUNCATE(?:\s+TABLE)?\b/iu,
 ];
 const destructiveTestTraits = /\b(?:RefreshDatabase|DatabaseMigrations)\b/u;
+/** Código que troca a conexão ou o arquivo de ambiente depois que o Laravel sobe. */
+const connectionOverride = /['"]database\.(?:default|connections)\b|\bsetDefaultConnection\s*\(|\bmigrateFreshUsing\b|\b(?:loadEnvironmentFrom|useEnvironmentPath)\s*\(|\bDB_(?:CONNECTION|DATABASE|URL)\b|['"]--database\b/u;
+const otherConnection = /Schema::connection\s*\(|DB::connection\s*\(|\$connection\b|\bfunction\s+getConnection\s*\(/u;
 const testCommands = {
   php: /\b(?:artisan\s+test|pest|phpunit|composer\s+(?:test|ci))\b/iu,
   go: /\bgo\s+test\b/iu,
@@ -343,6 +346,7 @@ async function inspectLaravelTests(mode = "pending") {
   const tests = join(project, "tests");
   if (!existsSync(tests)) return;
   const target = mode === "ignored" ? ignored : errors;
+  const recreating = [];
   for (const path of await regularFiles(tests)) {
     if (!path.endsWith(".php")) continue;
     const source = await readFile(path, "utf8");
@@ -368,12 +372,113 @@ async function inspectLaravelTests(mode = "pending") {
         const trait = match[1] ?? match[0];
         const lineNumber = index + 1;
         findings.push({ file: location, line: lineNumber, trait });
-        target.push(
+        recreating.push(
           `${location}:${lineNumber} usa ${trait}, que pode recriar o banco`,
         );
       }
     }
   }
+  if (!recreating.length) return;
+  const reason = await memoryDatabaseObstacle(findings.some(({ trait }) => trait === "DatabaseMigrations"));
+  if (!reason) return;
+  target.push(...recreating,
+    `RefreshDatabase e DatabaseMigrations só são aceitos com SQLite em memória (DB_CONNECTION=sqlite e DB_DATABASE=:memory:); ${reason}`);
+}
+
+/**
+ * Devolve o motivo que impede afirmar que os testes usam SQLite em memória, ou
+ * `undefined` quando todas as fontes concordam. A variável do processo e o
+ * phpunit.xml prevalecem sobre o .env.testing, por isso nenhuma fonte pode
+ * apontar para outro banco. Na dúvida, a recusa permanece.
+ */
+async function memoryDatabaseObstacle(runsRollback) {
+  // Os scripts do Composer que rodam testes contam como parte do comando.
+  const composer = await readFile(join(project, "composer.json"), "utf8").then(JSON.parse).catch(() => ({}));
+  const invoked = [command, ...Object.values(composer?.scripts ?? {}).flat()
+    .filter((step) => typeof step === "string" && isTestCommand(step, "php"))].join("\n");
+  if (existsSync(join(project, "bootstrap", "cache", "config.php"))) {
+    return "a configuração em cache (bootstrap/cache/config.php) ignora o ambiente de teste: rode php artisan config:clear";
+  }
+  if (/(?:^|\s)(?:-c|--configuration)(?:[=\s]|$)|\bDB_(?:CONNECTION|DATABASE|URL)=|\bDATABASE_URL=/u.test(invoked) ||
+    [...invoked.matchAll(/--env(?:=|\s+)([^\s]+)/gu)].some(([, name]) => name !== "testing")) {
+    return "o comando informado troca a configuração, o ambiente ou o banco dos testes";
+  }
+
+  const testingPath = join(project, ".env.testing");
+  if (!existsSync(testingPath)) return "falta o .env.testing";
+  const sources = [
+    [".env.testing", parseEnv(await readFile(testingPath, "utf8"))],
+    ["o ambiente do terminal", new Map(Object.entries(process.env))],
+  ];
+  for (const name of ["phpunit.xml", "phpunit.xml.dist", "phpunit.dist.xml"]) {
+    const path = join(project, name);
+    if (existsSync(path)) sources.push([name, phpunitEnvironment(await readFile(path, "utf8"))]);
+  }
+  for (const [name, environment] of sources) {
+    const connection = environment.get("DB_CONNECTION");
+    const database = environment.get("DB_DATABASE");
+    if ((connection !== undefined && connection !== "sqlite") || (database !== undefined && database !== ":memory:") ||
+      environment.get("DB_URL") || environment.get("DATABASE_URL")) {
+      return `${name} aponta para outro banco`;
+    }
+  }
+  const testing = sources[0][1];
+  if (testing.get("DB_CONNECTION") !== "sqlite" || testing.get("DB_DATABASE") !== ":memory:") {
+    return "o .env.testing não declara os dois valores";
+  }
+
+  const configuration = join(project, "config", "database.php");
+  if (existsSync(configuration)) {
+    const source = phpCode(await readFile(configuration, "utf8"));
+    const sqlite = /['"]sqlite['"]\s*=>\s*\[([^\]]*)\]/u.exec(source)?.[1] ?? "";
+    if (!/['"]default['"]\s*=>\s*env\(\s*['"]DB_CONNECTION['"]/u.test(source) ||
+      !/['"]database['"]\s*=>\s*env\(\s*['"]DB_DATABASE['"]/u.test(sqlite)) {
+      return "config/database.php não lê a conexão sqlite de DB_CONNECTION e DB_DATABASE";
+    }
+  }
+
+  const bootFiles = [join(project, "bootstrap", "app.php")].filter((path) => existsSync(path));
+  for (const directory of [join(project, "tests"), join(project, "app", "Providers")]) {
+    if (existsSync(directory)) bootFiles.push(...await regularFiles(directory));
+  }
+  for (const path of bootFiles) {
+    if (path.endsWith(".php") && connectionOverride.test(phpCode(await readFile(path, "utf8")))) {
+      return `${relative(project, path).split(sep).join("/")} pode trocar o banco durante os testes`;
+    }
+  }
+
+  const migrations = join(project, "database", "migrations");
+  for (const path of existsSync(migrations) ? await regularFiles(migrations) : []) {
+    const source = phpCode(await readFile(path, "utf8"));
+    if (!otherConnection.test(source)) continue;
+    const executed = runsRollback ? source : migrationMethod(source, "up", "down");
+    if (destructiveMigrationSource.some((pattern) => pattern.test(executed))) {
+      return `a migration ${basename(path)} usa outra conexão e pode apagar registros`;
+    }
+  }
+  return undefined;
+}
+
+/** Lê as variáveis de ambiente declaradas no phpunit.xml, sem os trechos comentados. */
+function phpunitEnvironment(source) {
+  const result = new Map();
+  for (const [, attributes] of source.replace(/<!--[^]*?-->/gu, "").matchAll(/<(?:env|server)\s([^>]*)>/gu)) {
+    const attribute = (name) => new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "u").exec(attributes);
+    const name = attribute("name");
+    const value = attribute("value");
+    if (!name) continue;
+    const key = name[1] ?? name[2];
+    // Valor repetido e diferente fica registrado como o que não é aceito.
+    const next = value?.[1] ?? value?.[2] ?? "";
+    result.set(key, result.has(key) && result.get(key) !== next ? `${result.get(key)}|${next}` : next);
+  }
+  return result;
+}
+
+/** Remove comentários PHP preservando as strings, para não ler código desativado. */
+function phpCode(source) {
+  return source.replace(/'(?:\\[^]|[^'\\])*'|"(?:\\[^]|[^"\\])*"|\/\*[^]*?\*\/|\/\/[^\r\n]*|#(?!\[)[^\r\n]*/gu,
+    (token) => /^['"]/u.test(token) ? token : " ");
 }
 
 /** Confere remoções somente nas migrations que o banco separado ainda não executou. */

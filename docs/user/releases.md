@@ -48,13 +48,14 @@ Sem `--date`, a versão futura fica sem data: o Specsfy não inventa prazo.
 specsfy timeline
 ```
 
-A linha do tempo tem três trechos:
+A linha do tempo exibe os três blocos em inglês (`Done`, `Now` e `Next`), mesmo
+com o projeto em `pt-BR`:
 
 | Trecho | O que mostra |
 | --- | --- |
-| Feito | versões, milestones concluídas, specs entregues, tarefas fechadas e mudanças de fase |
-| Agora | specs em andamento, tarefas abertas e revisões pendentes |
-| Pela frente | milestones e specs planejadas, backlog, itens do MVP e versões futuras |
+| `Done` (feito) | versões, milestones concluídas, specs entregues, tarefas fechadas e mudanças de fase |
+| `Now` (agora) | specs em andamento, tarefas abertas e revisões pendentes |
+| `Next` (pela frente) | milestones e specs planejadas, backlog, itens do MVP e versões futuras |
 
 O topo diz onde você está: fluxo, fase, quanto do MVP já foi entregue, a
 milestone atual e a próxima versão. A mesma visão está nas telas Linha do

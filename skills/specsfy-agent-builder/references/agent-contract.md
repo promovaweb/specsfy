@@ -25,7 +25,7 @@ Complete specification of a project agent under `.specsfy/agents/<name>/` in Spe
       <id>.json                 # Persisted chat sessions (specsfy.agent-conversation/1)
 ```
 
-Note on `skills/`: new agents do not create per-agent `skills/` folders. Instead, each agent enables skills already installed in the project under `.agents/skills/` (such as `specsfy-*`, `specsfy-specialist-*`, and `designfy*`) via `profile.json` (`skills.enabled: string[]`). Legacy kit agents may still contain a `skills/` folder from earlier versions; preserve it without adding new per-agent skills.
+Note on `skills/`: new agents do not create per-agent `skills/` folders. Instead, each agent enables skills already installed in the project under `.agents/skills/` (such as `specsfy-*`, `specsfy-design-*`, and `specsfy-specialist-*`) via `profile.json` (`skills.enabled: string[]`). Legacy kit agents may still contain a `skills/` folder from earlier versions; preserve it without adding new per-agent skills.
 
 Naming rules for `<name>`:
 - Regex: `^[a-z0-9][a-z0-9_-]{0,47}$` (lowercase, no accents, 1 to 48 chars).
@@ -56,7 +56,7 @@ Schema ID: `"specsfy.agent-profile/1"`, `schemaVersion: 1`.
 | `proactiveRoutine.cron` | `AgentProfileCronEntry[]` | No | List of `{ id?, label, schedule, description }` linked to `cron/jobs.json`. |
 | `proactiveRoutine.events` | `string[]` | No | Project events that trigger the agent. |
 | `proactiveRoutine.notes` | `string[]` | No | Optional extra notes under Proactive Routine. |
-| `skills` | `{ enabled: string[] }` (or legacy `AgentProfileSkillEntry[]`) | No | List of project skills installed in `.agents/skills/` (`specsfy-*`, specialists, `designfy*`) enabled for this agent and rendered in `SOUL.md`. Agents do not create new per-agent `skills/` folders. |
+| `skills` | `{ enabled: string[] }` (or legacy `AgentProfileSkillEntry[]`) | No | List of project skills installed in `.agents/skills/` (`specsfy-*`, `specsfy-design-*`, specialists) enabled for this agent and rendered in `SOUL.md`. Agents do not create new per-agent `skills/` folders. |
 | `mcpTools` | `string[]` | No | Optional explicit list of allowed MCP tools. |
 | `notes` | string (Markdown) | No | Extra Markdown notes rendered at the end of `SOUL.md`. |
 | `custom` | `Record<string, value>` | No | Values for custom fields defined in `_schema.json`. |

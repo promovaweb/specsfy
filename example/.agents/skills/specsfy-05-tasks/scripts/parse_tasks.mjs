@@ -1,4 +1,27 @@
 /**
+ * Cinco assuntos obrigatórios da revisão visual, aceitando singular/plural,
+ * com e sem acento, em qualquer ordem.
+ */
+const VISUAL_TOPICS = [
+  { label: "bordas", pattern: /\bbordas?\b|\bborders?\b/u },
+  { label: "espaçamentos", pattern: /\bespacamentos?\b|\bspacing\b/u },
+  { label: "margens", pattern: /\bmarge(?:m|ns)\b|\bmargins?\b/u },
+  { label: "padding", pattern: /\bpaddings?\b/u },
+  { label: "tipografia", pattern: /\btipografias?\b|\btypography\b|\bfontes?\b|\bfonts?\b/u },
+];
+
+/** Devolve os assuntos ausentes na descrição de revisão visual. */
+export function missingVisualTopics(text) {
+  const normalized = (text ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/gu, "")
+    .toLowerCase();
+  return VISUAL_TOPICS
+    .filter(({ pattern }) => !pattern.test(normalized))
+    .map(({ label }) => label);
+}
+
+/**
  * Marcadores de tarefa da v2 (spec 0027): `[ ]` aberta, `[~]` em
  * desenvolvimento, `[x]` fechada e `[!]` com erro. Só `[x]` conta como
  * concluída; os itens de checklist seguem só com `[ ]` e `[x]`.

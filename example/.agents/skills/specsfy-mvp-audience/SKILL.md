@@ -23,7 +23,7 @@ context has not been verified in this session. Reuse the confirmed project root.
 - Read `.specsfy/mvp.json`, `.specsfy/USER-PROFILE.md`, `PROJECT.md`, and the
   problem context first. Reuse confirmed facts without asking again.
 - Persist updates to `.specsfy/mvp.json` under `sections.audience`,
-  `sections.buying_roles`, and `sections.personas` with provenance tags
+  `sections.buying-roles`, and `sections.personas` with provenance tags
   (`confirmed`, `recommended`, `hypothesis`, `pending`). Delegate Markdown
   rendering to `specsfy-mvp-document`.
 

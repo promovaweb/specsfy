@@ -92,7 +92,7 @@ already-approved stage when its source is recorded in `.specsfy/brand.json`.
    - Define visual direction, base color from research or user preference,
      color wheel harmony, and OKLCH palette seed that feeds Specsfy's Theme.
    - Select typography strictly from Specsfy's 12 curated Google Fonts pairings
-     (`specsfy/skills/specsfy-design-system/data/fonts.json`).
+     (`.agents/skills/specsfy-design-system/data/fonts.json`).
 
 6. **Logo System (Editable SVG)** — invoke `specsfy-brand-logo`
    - Design and draw the logo in clean, editable SVG with named `<g id>` layers,
@@ -106,7 +106,7 @@ already-approved stage when its source is recorded in `.specsfy/brand.json`.
 
 8. **Brand Manual & PDF** — invoke `specsfy-brand-manual`
    - Consolidate `BRAND.md` and `brand/README.md` from `.specsfy/brand.json`
-     and approved assets, then compile the PDF via `specsfy brand manual --pdf`.
+     and approved assets, then compile the PDF via `specsfy brand manual build --pdf`.
 
 9. **Audit** — invoke `specsfy-brand-audit`
    - Verify the evidence chain across `.specsfy/brand.json`, SVGs, palette,

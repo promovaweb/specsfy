@@ -92,6 +92,78 @@ test('recusa suíte com RefreshDatabase', t => {
   assert.equal(result.status, 3);
   assert.match(result.stdout, /RefreshDatabase/);
 });
+const memory = 'APP_ENV=testing\nDB_CONNECTION=sqlite\nDB_DATABASE=:memory:\n';
+const databaseConfig = "<?php\nreturn [\n 'default' => env('DB_CONNECTION', 'sqlite'),\n 'connections' => [\n  'sqlite' => ['driver' => 'sqlite', 'url' => env('DB_URL'), 'database' => env('DB_DATABASE', database_path('database.sqlite'))],\n ],\n];\n";
+const phpunit = (...rows) => '<phpunit><php>\n' + rows.join('\n') + '\n</php></phpunit>\n';
+const memoryXml = phpunit('<env name="DB_CONNECTION" value="sqlite"/>', '<env name="DB_DATABASE" value=":memory:"/>', '<env name="DB_URL" value=""/>');
+function memoryFixture(t, trait = 'RefreshDatabase') {
+  const root = fixture(t, memory);
+  put(root, 'phpunit.xml', memoryXml);
+  put(root, 'config/database.php', databaseConfig);
+  put(root, 'tests/Feature/ExampleTest.php', '<?php\nuse Illuminate\\Foundation\\Testing\\' + trait + ';\nclass ExampleTest { use ' + trait + '; }\n');
+  return root;
+}
+for (const trait of ['RefreshDatabase', 'DatabaseMigrations']) {
+  test('aceita ' + trait + ' com SQLite em memória, com e sem comando', t => {
+    const root = memoryFixture(t, trait);
+    for (const command of [undefined, 'php artisan test', './vendor/bin/pest', 'php artisan test --env=testing']) {
+      const result = check(root, command);
+      assert.equal(result.status, 0, command + result.stdout);
+      assert.equal(result.payload.status, 'safe');
+      assert.equal(result.payload.findings[0].trait, trait);
+    }
+  });
+}
+test('SQLite em memória não libera comando destrutivo direto', t => {
+  assert.equal(check(memoryFixture(t), 'php artisan migrate:fresh --env=testing').status, 3);
+});
+for (const [name, change, command] of [
+  ['phpunit.xml aponta para MySQL', root => put(root, 'phpunit.xml', phpunit('<env name="DB_CONNECTION" value="mysql"/>', '<env name="DB_DATABASE" value="produto_dev"/>'))],
+  ['phpunit.xml troca só o banco por <server>', root => put(root, 'phpunit.xml', phpunit("<server value='database/database.sqlite' name='DB_DATABASE'/>"))],
+  ['phpunit.xml repete a variável com outro valor', root => put(root, 'phpunit.xml', phpunit('<env name="DB_DATABASE" value="produto_dev"/>', '<env name="DB_DATABASE" value=":memory:"/>'))],
+  ['phpunit.xml.dist define DB_URL', root => put(root, 'phpunit.xml.dist', phpunit('<env name="DB_URL" value="mysql://root@127.0.0.1/produto_dev"/>'))],
+  ['.env.testing usa arquivo SQLite', root => put(root, '.env.testing', memory.replace(':memory:', 'database/testing.sqlite'))],
+  ['.env.testing não declara a conexão', root => put(root, '.env.testing', 'APP_ENV=testing\nDB_DATABASE=:memory:\n')],
+  ['.env.testing define DB_URL', root => put(root, '.env.testing', memory + 'DB_URL=mysql://root@127.0.0.1/produto_test\n')],
+  ['a configuração está em cache', root => put(root, 'bootstrap/cache/config.php', '<?php return [];\n')],
+  ['config/database.php fixa a conexão', root => put(root, 'config/database.php', databaseConfig.replace("env('DB_CONNECTION', 'sqlite')", "'mysql'"))],
+  ['config/database.php fixa o arquivo', root => put(root, 'config/database.php', databaseConfig.replace("env('DB_DATABASE', database_path('database.sqlite'))", "database_path('database.sqlite')"))],
+  ['um teste troca a conexão', root => put(root, 'tests/TestCase.php', "<?php\nconfig(['database.default' => 'mysql']);\n")],
+  ['um provider troca a conexão', root => put(root, 'app/Providers/AppServiceProvider.php', "<?php\nDB::setDefaultConnection('mysql');\n")],
+  ['uma migration apaga tabela em outra conexão', root => put(root, 'database/migrations/legado.php', "<?php\npublic function up(): void { Schema::connection('legado')->dropIfExists('clientes'); }\npublic function down(): void {}\n")],
+  ['o script do Composer troca o banco', root => put(root, 'composer.json', JSON.stringify({ scripts: { test: ['DB_DATABASE=produto_dev php artisan test'] } }))],
+  ['o comando troca o banco', () => {}, 'DB_CONNECTION=mysql php artisan test'],
+  ['o comando troca o ambiente', () => {}, 'php artisan test --env=local'],
+  ['o comando troca o phpunit.xml', () => {}, './vendor/bin/pest -c phpunit.mysql.xml'],
+]) {
+  test('mantém RefreshDatabase recusado quando ' + name, t => {
+    const root = memoryFixture(t);
+    change(root);
+    const result = check(root, command);
+    assert.equal(result.status, command ? 3 : 1, result.stdout);
+    assert.match(result.stdout, /só são aceitos com SQLite em memória/);
+    assert.ok(!result.stdout.includes('root@'));
+  });
+}
+test('mantém RefreshDatabase recusado quando o terminal aponta para outro banco', t => {
+  const result = check(memoryFixture(t), 'php artisan test', 'mysql://root:segredo@127.0.0.1/produto_dev');
+  assert.equal(result.status, 3);
+  assert.ok(!result.stdout.includes('segredo'));
+});
+test('linhas comentadas não mudam a leitura do banco em memória', t => {
+  const root = memoryFixture(t);
+  put(root, 'phpunit.xml', memoryXml.replace('</php>', '<!-- <env name="DB_CONNECTION" value="mysql"/> --></php>'));
+  put(root, 'tests/TestCase.php', "<?php\n// config(['database.default' => 'mysql']);\n");
+  assert.equal(check(root).status, 0);
+});
+test('DatabaseMigrations recusa migration cujo retorno apaga tabela em outra conexão', t => {
+  const down = "<?php\npublic function up(): void { Schema::connection('legado')->create('clientes'); }\npublic function down(): void { Schema::connection('legado')->dropIfExists('clientes'); }\n";
+  for (const [trait, status] of [['RefreshDatabase', 0], ['DatabaseMigrations', 1]]) {
+    const root = memoryFixture(t, trait);
+    put(root, 'database/migrations/legado.php', down);
+    assert.equal(check(root).status, status, trait);
+  }
+});
 test('recusa alias Composer que executa comando destrutivo', t => {
   const root = fixture(t, 'APP_ENV=testing\nDB_DATABASE=produto_test\n');
   put(root, 'composer.json', JSON.stringify({ scripts: { test: 'php artisan migrate:fresh && php artisan test' } }));

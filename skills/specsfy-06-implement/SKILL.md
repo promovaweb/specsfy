@@ -23,13 +23,13 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 | Mode | When to use | Read and follow |
 | --- | --- | --- |
 | `tests` | TDD, BDD-derived tests, RED proof, RED-GREEN-REFACTOR, traceability or acceptance audit; `specsfy-05-tasks` requested a RED predecessor | [references/tests.md](references/tests.md) |
-| `mockup` | Milestone phase is `mockup` (Act II) and `hasInterface: true`: Inertia React + Tailwind 4 pages, free catalog components (shadcn/ui, ReUI, Kokonut UI, etc.), Faker data from `spec.json#contract.model`, simulated `BR-NNN` rules, role switcher, theme tokens, Storybook stories, and `mockup/routes.json` | [references/implement.md](references/implement.md) and [references/mockup.md](references/mockup.md) |
+| `mockup` | Milestone phase is `mockup` (Act II) and the spec has a user interface: Inertia React + Tailwind 4 pages, free catalog components (shadcn/ui, ReUI, Kokonut UI, etc.), Faker data from section 9 (`Modelo de dados`) of `spec.md`, simulated `BR-NNN` rules, role switcher, theme tokens, Storybook stories, and `mockup/routes.json` | [references/implement.md](references/implement.md) and [references/mockup.md](references/mockup.md) |
 | `server` | Milestone phase is `construction` (Act IV) after `specsfy mockup approve --spec <specs of the milestone>`: migrations, API/jobs/policies from `specsfy backend contract <spec>` across `laravel-php`, `laravel-go`, or `laravel-rust` | [references/implement.md](references/implement.md) and [references/servidor.md](references/servidor.md) |
 | `implement` | General Act IV delivery with `Plan Gate: Passed` (`Status: Planned` or `Implementing`) | [references/implement.md](references/implement.md) |
 
-1. Inspect `spec.json` / `spec.md` and `specsfy project show` (`project_show`) when the mode is not explicit:
+1. Inspect `spec.md`, `spec.json` (read-only when present), and `specsfy project show` (`project_show`) when the mode is not explicit:
    - `Status: Defined` + `Plan Gate: Pending` → `tests` (`prepare` step via `specsfy tasks next <spec> --phase red`).
-   - Milestone phase `mockup` + `hasInterface: true` → `mockup` (never write Act IV server code while the milestone is in `mockup`; headless specs with `hasInterface: false` stop after Act III planning until `construction`).
+   - Milestone phase `mockup` + spec with user interface → `mockup` (never write Act IV server code while the milestone is in `mockup`; headless specs without UI stop after Act III planning until `construction`).
    - Milestone phase `construction` (project phase `backend` in `project show`) + `Plan Gate: Passed` → `server` / `implement`.
 2. Mode switches between `tests` and `implement`/`mockup`/`server` happen inside this skill without loading another skill. Announce the switch, read the target reference without asking for confirmation, and resume cleanly when done.
 
@@ -108,7 +108,7 @@ Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test`
 
 ## Boundaries
 
-- Never execute Gherkin or `.feature` files, and never invent behavior outside `spec.json#contract`.
+- Never execute Gherkin or `.feature` files, and never invent behavior outside `spec.md` and `specsfy backend contract <spec>`.
 - Never invoke stack test runners directly; always run tests through `specsfy testing run` or `specsfy test` so the machine-wide test queue is respected.
 - Never alter production code without a completed TDD predecessor with observed RED.
 - Never write Act IV server code while the active milestone is still in `mockup` phase.

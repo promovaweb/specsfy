@@ -4,7 +4,13 @@ O Specsfy 2.0 é bilíngue em **português do Brasil (`pt-BR`)** e **inglês (`e
 
 ## Idioma do binário (CLI e TUI)
 
-Ao executar qualquer comando no terminal ou abrir a TUI, o Specsfy decide o idioma seguindo esta ordem de prioridade:
+O CLI do Specsfy fala inglês de propósito na maior parte dos textos, com parte
+das mensagens traduzida (como erros do parser, títulos de seções do `--help` e
+algumas saídas de comandos). Por isso, configurar `pt-BR` não traduz todas as
+saídas do terminal para português.
+
+Quando há tradução disponível no CLI ou na TUI, o Specsfy escolhe o idioma
+seguindo esta ordem de prioridade:
 
 1. opção global `--lang <pt-BR|en>` passada no comando;
 2. variável de ambiente `SPECSFY_LANG`;
@@ -26,7 +32,7 @@ No canto superior do painel (`specsfy serve`), o seletor de idioma permite alter
 
 ## Idioma do projeto
 
-Cada projeto guarda seu idioma de trabalho em `.specsfy/project.json` no campo `language` (`pt-BR` ou `en`). Para consultar ou alterar:
+Cada projeto guarda seu idioma de trabalho em `.specsfy/project.json` no campo `language` (`pt-BR` ou `en`). Quando `.specsfy/project.json` ainda não existe, o padrão informado por `specsfy project language` é `pt-BR` (mesmo que o CLI continue falando inglês no terminal). Para consultar ou alterar:
 
 ```bash
 specsfy project language
@@ -37,14 +43,13 @@ specsfy project language en
 Esse idioma define:
 
 - em qual língua os agentes do kit respondem no chat, nos achados e nas propostas;
-- os títulos das seções geradas em `spec.md`, `MVP.md`, `BRAND.md` e relatórios;
-- a saída das skills do Specsfy durante toda a jornada.
+- a saída das skills e dos documentos gerados (`MVP.md`, `BRAND.md` e relatórios), além da narrativa escrita nas specs.
 
 ## Como as skills funcionam nos dois idiomas
 
 As skills novas e os perfis dos agentes do Specsfy 2.0 são escritos em inglês internamente, mas produzem toda a saída no idioma definido em `.specsfy/project.json`.
 
-Os documentos estruturados (`spec.md` e `MVP.md`) usam marcadores estáveis em inglês no Markdown (como `<!-- specsfy:section:rules -->` e `<!-- specsfy:mvp:problem -->`). Como o Specsfy lê o marcador e nunca o título traduzido, você pode gerar títulos em português ou em inglês sem quebrar a leitura nem os gates.
+No `spec.md`, os validadores leem os 18 títulos `###` numerados do modelo canônico; mantenha esses títulos intactos enquanto escreve o conteúdo das seções no idioma do projeto. Já o `MVP.md` usa marcadores estáveis em inglês (`<!-- specsfy:mvp:<id> -->`) gerados a partir de `.specsfy/mvp.json`.
 
 ## Idiomas do produto (à parte)
 

@@ -16,7 +16,7 @@ read and update this file.
 - **Theme bridge:** `identity.palette` provides the exact seed values for
   Specsfy's OKLCH 50–950 Theme generator, and `identity.typography.pairingId`
   references one of the 12 curated pairings in
-  `specsfy/skills/specsfy-design-system/data/fonts.json`.
+  `.agents/skills/specsfy-design-system/data/fonts.json`.
 - **Project-local:** All asset paths are relative to the project root (e.g.,
   `brand/logo/horizontal.svg`, `brand/manual/brand-manual.pdf`).
 
@@ -186,7 +186,7 @@ read and update this file.
       }
     },
     "typography": {
-      "catalogPath": "specsfy/skills/specsfy-design-system/data/fonts.json",
+      "catalogPath": ".agents/skills/specsfy-design-system/data/fonts.json",
       "pairingId": "",
       "displayFont": "",
       "bodyFont": "",
@@ -276,7 +276,7 @@ read and update this file.
 | `status` (top-level & per-section) | One of `draft`, `review`, `approved`, `skipped`. |
 | `identity.palette.harmony.scheme` | One of `monochromatic`, `analogous`, `complementary`, `split-complementary`, `triadic`, `tetradic`. |
 | `identity.palette.origin.source` | One of `research`, `user-preference`, `existing-brand`. Never `agent-choice`. |
-| `identity.typography.pairingId` | Must match an ID from `specsfy/skills/specsfy-design-system/data/fonts.json`. |
+| `identity.typography.pairingId` | Must match an ID from `.agents/skills/specsfy-design-system/data/fonts.json`. |
 | `logo.variants[].id` | Standard set: `horizontal`, `vertical`, `symbol`, `monochrome-dark`, `monochrome-light`, `favicon`. |
 | `unknowns` | Any unanswered critical question remains explicit here with `owner` and `nextStep`. |
 
@@ -300,7 +300,7 @@ read and update this file.
     │   ├── favicon.svg
     │   └── manifest.json
     ├── manual/
-    │   └── brand-manual.pdf     # Built by `specsfy brand manual --pdf`
+    │   └── brand-manual.pdf     # Built by `specsfy brand manual build --pdf`
     ├── templates/               # Editable SVG templates for channels
     ├── applications/            # Exported channel pieces & mockups
     └── archive/                 # Superseded assets kept for traceability

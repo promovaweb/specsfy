@@ -1,8 +1,8 @@
 # Spec no fluxo mockup-first
 
-Leia esta referência quando `specsfy project show` informar
-`flow: mockup-first`. No fluxo `classic`, a spec segue o template sem estas
-regras.
+Leia esta referência para projetos no fluxo único (`flow: mockup-first` em
+`.specsfy/project.json`). O modo `classic` existe apenas como leitura de
+projeto antigo sem `.specsfy/project.json`.
 
 No `mockup-first`, a interface é construída e aprovada antes do servidor.
 Por isso a spec separa as duas partes e descreve cada tela com detalhe

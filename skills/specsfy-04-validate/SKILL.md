@@ -1,11 +1,11 @@
 ---
 name: specsfy-04-validate
-description: "Audits whether a slice's `spec.json` contract and generated `spec.md` follow Specsfy 2.0 and are ready to leave Act I (Define), records the Definition Gate via the binary, and conducts final Act IV acceptance in review. Use when the user asks to validate, review, audit, or check a spec, or on automatic handoff for Definition Gate proof, post-fix revalidation, or delivery acceptance. Never decides requirements or creates parallel checklists/reports: missing decisions go to specsfy-02-backlog, changes to approved specs go to specsfy-update-spec, Act II mockup goes to specsfy-05-tasks/specsfy-06-implement."
+description: "Audits whether a slice's `spec.md` follows Specsfy 2.0 and is ready to leave Act I (Define), records the Definition Gate via the binary (`specsfy specs gate`), and conducts final Act IV acceptance in review. Use when the user asks to validate, review, audit, or check a spec, or on automatic handoff for Definition Gate proof, post-fix revalidation, or delivery acceptance. Never decides requirements, never hand-edits `spec.json`, and never creates parallel checklists or reports: missing decisions go to specsfy-02-backlog, changes to approved specs go to specsfy-update-spec, Act II mockup goes to specsfy-05-tasks/specsfy-06-implement."
 ---
 
 # Validate the Specification (Act I Gate & Final Acceptance)
 
-Prove with automated gates and semantic review that the specification contract (`spec.json` and its generated `spec.md`) is clear, complete, consistent, and testable before leaving **Act I — Define**, and conduct final acceptance in **Act IV — Deliver**. Treat the spec as executable natural-language code: verify rigid structure first, then meaning. Record every gate result via the binary—never hand-edit `spec.json` or create parallel review files.
+Prove with automated gates and semantic review that `spec.md` (the source of all specification sections) is clear, complete, consistent, and testable before leaving **Act I — Define**, and conduct final acceptance in **Act IV — Deliver**. Treat `spec.md` as executable natural-language code: verify rigid structure first, then meaning. Record every gate result via the binary (`specsfy specs gate` / `specsfy mockup approve`). Never hand-edit `spec.json` or create parallel review files.
 
 ## Mandatory Preparation
 
@@ -22,7 +22,7 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 - `specsfy gate spec <spec>` passes without structural errors (with `--allow-draft` during analysis, without it after transition).
 - The verdict is strictly `READY` or `NOT READY`, with counts, minimum `3 ACs` coverage, and the top three findings.
-- Act I `Definition Gate` result, date, and findings are recorded via the binary (`specsfy specs ...` / `specs_gate`).
+- Act I `Definition Gate` result is recorded via the binary (`specsfy specs gate <spec> definition Passed|Failed`). For Act II, `Mockup Gate` is approved via `specsfy mockup approve --spec <id>` or updated via `specsfy specs gate <id> mockup Passed|Skipped|Pending|Failed`.
 - On `READY`, the spec transitions via `specsfy specs transition <id> defined` (MCP `spec_transition`), exhausted inbox captures are processed via `specsfy inbox process`, and the next skill is loaded (`specsfy-05-tasks` for planning Act II mockup or Act III plan).
 
 ## Conversation Orchestration
@@ -33,13 +33,14 @@ Before running this skill, load `specsfy-setup` at the project root. On automati
 
 ## Run Validation
 
-Read in parallel: `spec.json`, `spec.md`, `research/`, [references/quality-gates.md](references/quality-gates.md), and [references/specialists.md](references/specialists.md). Then follow this order:
+Read in parallel: `spec.md`, `spec.json` (when present, read-only), `research/`, [references/quality-gates.md](references/quality-gates.md), and [references/specialists.md](references/specialists.md). Then follow this order:
 
 1. Resolve the spec by number, folder name, slug, or path. If multiple specs exist and none was named, ask via `questions_ask`.
 2. Open stage time tracking when the binary is installed: `specsfy agents roles resolve <spec>` (`agents_resolve`), then `specsfy time start <spec> --stage validate` (`time_start`), closing with `specsfy time stop <spec> --stage validate` (`time_stop`) when recording the gate.
-3. Verify the Specsfy 2.0 four-act contract structure:
-   - `spec.json` is valid and `spec.md` matches its generated `<!-- specsfy:section:<id> -->` markers;
-   - the package contains only `spec.json`, `spec.md`, and optional `research/`;
+3. Verify the Specsfy 2.0 four-act package structure:
+   - `spec.md` preserves the 18 numbered `###` headings read by the validators and has no unresolved template placeholders;
+   - `spec.json` is optional in Draft (created on demand by the binary for tasks, times, reviews, comments, history, phases, and act approvals); never fail validation just because `spec.json` does not exist yet;
+   - the package contains only `spec.md`, optional `spec.json` managed by the binary, and optional `research/`;
    - external API/doc claims are backed by local artifacts in `research/` and indexed (`specsfy specs research <spec>` / `spec_research`).
 4. Check open comments and discussions:
    - Run `specsfy comments list <spec> --status open` (`comments_list`).
@@ -52,11 +53,11 @@ Read in parallel: `spec.json`, `spec.md`, `research/`, [references/quality-gates
 
    Via MCP, use `gate_spec`. Without the binary, fall back to `node .agents/skills/specsfy-04-validate/scripts/validate_spec.mjs <spec.md> --allow-draft`.
 6. Perform semantic review using [references/quality-gates.md](references/quality-gates.md).
-7. Audit the structured Act I contract blocks in `spec.json#contract`:
-   - `rules` (`BR-NNN`), `model` (typed logical schema), `api` (`API-NNN`), `jobs` (`JOB-NNN`), `permissions`, `navigation`, `emails`, `integrations`, `env` (keys only—never secret values), and `viewspec`.
-   - Confirm `hasInterface` matches reality:
-     - When `hasInterface: true`: require `viewspec` screens, routes, data bindings, role variations, states, navigation/menus, forms/actions, and free React + Tailwind 4 component references (shadcn/ui, ReUI, Kokonut UI, etc.) coherent with `.specsfy/theme.json` and `specsfy-design-viewspec`. Missing interface decisions are a `BLOCKER` → return to `specsfy-02-backlog`.
-     - When `hasInterface: false`: confirm explicit rationale so Act II (`mockup`) is cleanly `skipped`.
+7. Audit the Act I sections in `spec.md`:
+   - business rules (`BR-NNN`), data model (section 9), endpoints (`API-NNN`), jobs (`JOB-NNN`), permissions, navigation, emails, integrations, env keys (keys only, never secret values), and viewspec/screens (section 10).
+   - Confirm whether the slice has a user interface:
+     - When it has a user interface: require screens, routes, data bindings, role variations, states, navigation/menus, forms/actions, and free React + Tailwind 4 component references (shadcn/ui, ReUI, Kokonut UI, etc.) coherent with `.specsfy/theme.json` and `specsfy-design-viewspec`. Missing interface decisions are a `BLOCKER` → return to `specsfy-02-backlog`. Act II (`Mockup Gate`) is later approved with `specsfy mockup approve --spec <id>` (or `specsfy specs gate <id> mockup Passed|Skipped|Pending|Failed`).
+     - When it has no user interface: confirm explicit rationale so Act II (`Mockup Gate`) can be marked `Skipped` (`specsfy specs gate <id> mockup Skipped`).
    - Confirm database contract coherence against `.specsfy/database.json` (`specsfy database check` / `database_sync`). Any unmodeled schema change or conflicting action (`Create`/`Add` on an already-applied table/column) is a `BLOCKER`.
 8. Verify traceability minimums: at least three distinct `AC` scenarios for the feature overall and for every `US`, `FR`, and `NFR`, plus clear verification methods for NFRs.
 9. When product, architecture, or security risks are material, read [references/review-lenses.md](references/review-lenses.md), record findings via `specsfy findings add` (`findings_add`), and run `specsfy gate findings <spec>` (`gate_findings`). Any `P1 Open` finding blocks the gate.
@@ -77,8 +78,8 @@ For every finding, cite section/ID, explain impact, and propose a concrete fix.
 
 Return strictly `READY` or `NOT READY` with counts, `US/FR/NFR ↔ 3 ACs` coverage, top three findings, and automatic transition:
 
-- `READY` (Act I) → record `Definition Gate: Passed` via the binary, run `specsfy specs transition <id> defined` (`spec_transition`), re-run `specsfy gate spec <spec>` without `--allow-draft`, process exhausted inbox captures, and load `specsfy-05-tasks`.
-- `NOT READY` (missing decision) → record `Definition Gate: Failed` (keeping `Status: Draft`) and transition to `specsfy-02-backlog`. If the user previously chose `Advance`, record `NOT READY` without reopening the same loop.
+- `READY` (Act I) → record `specsfy specs gate <spec> definition Passed`, run `specsfy specs transition <id> defined` (`spec_transition`), re-run `specsfy gate spec <spec>` without `--allow-draft`, process exhausted inbox captures, and load `specsfy-05-tasks`.
+- `NOT READY` (missing decision) → record `specsfy specs gate <spec> definition Failed` (keeping `Status: Draft`) and transition to `specsfy-02-backlog`. If the user previously chose `Advance`, record `NOT READY` without reopening the same loop.
 - `NOT READY` (decided fix) → transition to `specsfy-update-spec` (previously approved spec) or `specsfy-03-specify` (Draft).
 
 ### Process Exhausted Inbox Captures

@@ -23,9 +23,9 @@ context has not been verified in this session. Reuse the confirmed project root.
   project language.
 - Read `.specsfy/mvp.json`, `.specsfy/USER-PROFILE.md`, and any existing code
   inspection report before asking questions.
-- Persist updates to `.specsfy/mvp.json` under `sections.value_and_positioning`,
-  `sections.identity_in_words`, `sections.main_journey`, `sections.scope`,
-  `sections.modules`, `sections.permissions`, and `sections.out_of_mvp`, plus
+- Persist updates to `.specsfy/mvp.json` under `sections.value-and-positioning`,
+  `sections.brand`, `sections.main-journey`, `sections.scope`,
+  `sections.modules`, `sections.permissions`, and `sections.out-of-mvp`, plus
   the structured `features` array (`MVP-NNN`). Delegate Markdown rendering to
   `specsfy-mvp-document`.
 
@@ -43,7 +43,7 @@ context has not been verified in this session. Reuse the confirmed project root.
 
 1. Anchor on one audience, one problem, one central promise, and one primary
    journey from first entry to first perceived value.
-2. Draft **Identity in words** (`sections.identity_in_words`, mapped to section
+2. Draft **Identity in words** (`sections.brand`, mapped to section
    10 `brand` in `MVP.md`) from the gathered context without spending an
    interview question on it: working name, product category, one-sentence
    positioning, voice/personality cues, and slogan candidates. Always mark them
@@ -54,8 +54,8 @@ context has not been verified in this session. Reuse the confirmed project root.
    feature as:
    - `essential`: delivers the core promise;
    - `operational`: required for accounts, access, safety, or basic support;
-   - `later`: valuable, but deferred to post-MVP (`out_of_mvp`);
-   - `out`: does not serve the priority problem (`out_of_mvp`).
+   - `later`: valuable, but deferred to post-MVP (`out-of-mvp`);
+   - `out`: does not serve the priority problem (`out-of-mvp`).
 4. Write v1.0 features as numbered `MVP-NNN` items with a short bold subject
    title (2–4 words, becomes the spec folder slug) and an observable outcome
    sentence naming the role and result. Mark non-software actions with
@@ -66,7 +66,7 @@ context has not been verified in this session. Reuse the confirmed project root.
 6. Record roles, permissions, critical business rules, and explicit exclusions
    (with reason to defer and trigger to revisit) in `.specsfy/mvp.json`.
 7. When scope grows, ask one focused question about which end-to-end outcome
-   must work first and move the rest to `out_of_mvp`.
+   must work first and move the rest to `out-of-mvp`.
 
 ## Reference
 

@@ -88,10 +88,10 @@ para próxima etapa com comentário do ponto onde parou. Na entrega, use
 - `DESIGNSYSTEM.MD`, na raiz, guarda o `Tema do projeto` (marca, cor,
   fontes, raio, densidade e modo, preenchido no setup), os `Componentes e
   exemplos adotados` e as regras de CRUD, dashboard, estados e exceções com
-  alcance. O conhecimento de design vem do
-  [Designfy](https://github.com/promovaweb/designfy): as skills leem as skills
-  `designfy*` e consultam o catálogo e os exemplos pelo binário `designfy`
-  (`catalog search`, `components list`) em vez de copiá-los.
+  alcance. O conhecimento de design vem integrado no Specsfy 2.0: as skills
+  `specsfy-design-*` e o motor `specsfy theme` (`propose`, `options`, `set`,
+  `check`, `write`) mantêm `.specsfy/theme.json`, tokens e revisão visual em
+  vez de depender de pacote externo.
   `.agents/skills/specsfy-setup/scripts/check_design_system.mjs` confere o
   arquivo, e o exemplo preenchido fica em `.specsfy/examples/DESIGNSYSTEM.MD`.
 - `.specsfy/PACKAGES.md` mantém o inventário npm e Composer derivado dos
@@ -326,7 +326,7 @@ definição, a conversa deve esclarecer, somente nas lacunas reais:
    acessibilidade por teclado.
 
 Para uma tela web criada ou alterada, leia o guia `VIEWSPEC.md` com
-as skills `designfy` e `designfy-viewspec` e vincule o ViewSpec da tela à seção 10.
+as skills `specsfy-design` e `specsfy-design-viewspec` e vincule o ViewSpec da tela à seção 10.
 O `spec.md` mantém o comportamento e o aceite. O ViewSpec detalha as
 decisões visuais que as tarefas de interface executarão depois do Plan Gate.
 Na entrega, registre a revisão visual junto da evidência dos testes.
@@ -575,10 +575,15 @@ ser executado.
 Comandos que apagam, recriam ou zeram banco e schema são sempre ignorados. A
 recusa inclui `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
 `migrate:rollback`, `db:wipe`, `schema:drop`, `prisma migrate reset`,
-`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE`,
-`RefreshDatabase`, `DatabaseMigrations` e equivalentes. Autorização da pessoa
-não remove essa proteção. Em Laravel em PHP, use `DatabaseTransactions` e
-factories restritas aos registros do caso.
+`DROP DATABASE`, `DROP SCHEMA`, `DROP TABLE`, `TRUNCATE` e equivalentes.
+Autorização da pessoa não remove essa proteção.
+
+Em Laravel em PHP, `RefreshDatabase` e `DatabaseMigrations` são aceitos somente
+com SQLite em memória: `DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:` no
+`.env.testing`, sem outra fonte (`phpunit.xml`, terminal, configuração em cache
+ou código) apontando para outro banco. O gate de banco confere e, na dúvida,
+recusa. Em qualquer outro banco, use `DatabaseTransactions` com schema já
+migrado e factories restritas aos registros do caso.
 
 Em Laravel for Go e Laravel for Rust a proteção é do próprio framework e o
 nome engana: `laraveltest.RefreshDatabase` em `tests/tests.go` e

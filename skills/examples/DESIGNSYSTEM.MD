@@ -11,18 +11,20 @@ Ele orienta a composição de todas as telas antes do registro de componentes em
 `INTERFACE.md`. Uma tela nova deve consultar este arquivo, as regras do domínio,
 as permissões e as telas relacionadas.
 
-O conhecimento de design vem do
-[Designfy](https://github.com/promovaweb/designfy): fundamentos, componentes,
-padrões de tela, movimento, responsivo, conteúdo e acessibilidade ficam nas
-skills e no catálogo dele, e este arquivo cita esses itens em vez de repeti-los.
-Aqui ficam só o `Tema do projeto`, os componentes e exemplos adotados e as
-regras do produto. Este arquivo é só texto: não instala tokens, CSS nem
-biblioteca de componentes.
+O conhecimento de design vem integrado ao Specsfy 2.0: o motor `specsfy theme`
+e as skills `specsfy-design-*` cobrem tema OKLCH, contraste WCAG 2.2 e APCA,
+tipografia, componentes (shadcn/ui, ReUI, Kokonut UI e registries gratuitos de
+React + Tailwind 4), telas de sistema, conteúdo, movimento, responsivo,
+acessibilidade e revisão visual. Este arquivo cita essas skills e os contratos
+em `.agents/skills/specsfy-design-system/data/` em vez de repeti-los. Aqui ficam
+só o `Tema do projeto`, os componentes e exemplos adotados e as regras do
+produto. Este arquivo é só texto: não instala tokens, CSS nem biblioteca de
+componentes.
 
 ## Sumário
 
 1. [Classificação](#classificação)
-2. [Conhecimento no Designfy](#conhecimento-no-designfy)
+2. [Skills e motor visual do Specsfy](#skills-e-motor-visual-do-specsfy)
 3. [Política de direção](#política-de-direção)
 4. [Tema do projeto](#tema-do-projeto)
 5. [Componentes e exemplos adotados](#componentes-e-exemplos-adotados)
@@ -48,46 +50,43 @@ biblioteca de componentes.
 | Status | Ativo |
 | Versão | 2.0.0 |
 | Base do Specsfy | 2.0.0 |
-| Designfy de referência | 0.3.1 |
+| Motor visual | Specsfy 2.0 (`specsfy theme` + `specsfy-design-*`) |
 | Atualizado em | 2026-12-09 |
 | Responsável | Administração da clínica |
 
-## Conhecimento no Designfy
+## Skills e motor visual do Specsfy
 
-Para cada assunto, o agente carrega a skill do Designfy e consulta o catálogo
-pelo binário `designfy` (command e tool MCP lado a lado). Sem o binário, lê os
-arquivos das skills instaladas em `.agents/skills/`.
+Para cada assunto, o agente carrega a skill nativa da família `specsfy-design-*`
+instalada em `.agents/skills/` e usa o motor `specsfy theme` (command e tool MCP
+lado a lado). Sem o binário, consulta diretamente os arquivos em
+`.agents/skills/specsfy-design-system/data/`.
 
-| Assunto | Skill do Designfy | Command | Tool MCP |
+| Assunto | Skill do Specsfy | Command | Tool MCP |
 | --- | --- | --- | --- |
-| orquestração e ViewSpec da tela | `designfy`, `designfy-viewspec` | `designfy viewspec guide`, `designfy viewspec validate` | `viewspec_guide`, `viewspec_validate` |
-| cores por papel, tokens, tipografia, raios, claro e escuro | `designfy-design-system` | `designfy palette generate`, `designfy theme check` | `palette_generate`, `theme_check` |
-| componentes, estados e acessibilidade de cada um | `designfy-components` | `designfy catalog search <termo>`, `designfy catalog show <id>` | `catalog_search`, `catalog_show` |
-| exemplos de código dos componentes (React e Astro) | `designfy-components` | `designfy components list`, `designfy components show <nome>` | `components_list`, `components_show` |
-| padrões de tela de aplicação | `designfy-webapps` | `designfy catalog list` | `catalog_list` |
-| padrões de site | `designfy-websites` | `designfy catalog list` | `catalog_list` |
-| movimento | `designfy-motion` | ainda sem command | ainda sem tool |
-| responsivo | `designfy-responsive` | `designfy capture run` | `capture_run` |
-| conteúdo e microcopy | `designfy-content` | ainda sem command | ainda sem tool |
-| acessibilidade | `designfy-accessibility` | ainda sem command | ainda sem tool |
-| revisão da tela pronta | `designfy-review` | `designfy capture run` | `capture_run` |
+| orquestração e ViewSpec da tela | `specsfy-design`, `specsfy-design-viewspec` | `specsfy status --json` | `project_status` |
+| cores por papel, tokens, tipografia, raios, claro e escuro | `specsfy-design-system` | `specsfy theme propose`, `specsfy theme options`, `specsfy theme set`, `specsfy theme check`, `specsfy theme write` | `theme_propose`, `theme_options`, `theme_set`, `theme_check`, `theme_write` |
+| componentes, estados e acessibilidade (shadcn/ui, ReUI, Kokonut UI) | `specsfy-design-components` | `specsfy theme show` | `theme_show` |
+| padrões de tela de aplicação | `specsfy-design-screens` | `specsfy theme show` | `theme_show` |
+| páginas de conteúdo e documentação | `specsfy-design-content` | `specsfy theme show` | `theme_show` |
+| movimento | `specsfy-design-motion` | `specsfy theme set --motion <preset>` | `theme_set` |
+| responsivo | `specsfy-design-responsive` | `node .agents/skills/specsfy-design-review/scripts/capture.mjs` | sem tool |
+| acessibilidade | `specsfy-design-accessibility` | `specsfy theme check` | `theme_check` |
+| revisão visual da tela pronta | `specsfy-design-review` | `node .agents/skills/specsfy-design-review/scripts/capture.mjs` | sem tool |
 
-- Instale o Designfy no projeto com
-  `npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode`.
-  Sem ele, as skills do Specsfy seguem com este arquivo e avisam o que ficou
-  sem consulta: recomendação de componentes, exemplos de código e revisão pela
-  skill `designfy-review`.
+- As skills `specsfy-design-*` e o motor `specsfy theme` vêm integrados ao
+  Specsfy 2.0 (`specsfy install` / `specsfy update`), sem instalar pacote
+  externo.
 - `Base do Specsfy` diz qual versão do template este arquivo segue. Quando o
   template gerenciado em `.specsfy/templates/DESIGNSYSTEM.MD` trouxer uma base
   mais nova, a skill `specsfy-setup` reconcilia: acrescenta as seções que
   faltam e preserva o `Tema do projeto`, os `Componentes e exemplos adotados`,
   as `Exceções da entrega` e o `Histórico`.
-- O tema concreto (arquivo de tokens, CSS, componentes instalados) mora no
-  código e no `INTERFACE.md`. Este arquivo registra o tema escolhido; o código
-  o materializa.
+- O tema concreto (`.specsfy/theme.json`, CSS gravado por `specsfy theme write`
+  e componentes instalados) mora no código e no `INTERFACE.md`. Este arquivo
+  registra o tema escolhido; o código o materializa.
 - O ViewSpec de cada tela (`viewspec/<id>-<slug>/VIEWSPEC.md`) detalha a tela
-  com as skills do Designfy e não pode contrariar este documento sem uma linha
-  em `Exceções da entrega`.
+  com as skills `specsfy-design-*` e não pode contrariar este documento sem uma
+  linha em `Exceções da entrega`.
 
 ## Política de direção
 
@@ -108,10 +107,9 @@ arquivos das skills instaladas em `.agents/skills/`.
 
 A skill `specsfy-setup` preenche este bloco no setup, a partir de perguntas
 curtas em linguagem cotidiana. Cada linha guarda o valor e de onde ele veio
-(resposta da pessoa, marca existente, código ou default do Designfy). Nenhuma
+(resposta da pessoa, marca existente, código ou default do Specsfy). Nenhuma
 linha fica com `A preencher` depois do setup; o que a pessoa não souber
-responder recebe o default da tabela de cores do Designfy e a origem
-`default`.
+responder recebe o default do `specsfy theme propose` e a origem `default`.
 
 | Campo | Valor | Origem |
 | --- | --- | --- |
@@ -119,14 +117,14 @@ responder recebe o default da tabela de cores do Designfy e a origem
 | Tipo de produto | saúde e bem-estar | resposta da pessoa |
 | Clima | acolhedor, limpo e confiável | resposta da pessoa |
 | Cor base | `oklch(0.52 0.11 185)` verde-água | marca existente em `resources/css/app.css` |
-| Harmonia | `analogous` | default do Designfy para saúde e bem-estar |
+| Harmonia | `analogous` | default do `specsfy theme propose` para saúde e bem-estar |
 | Primária no claro | `primary` `oklch(0.52 0.11 185)` sobre `primary-foreground` `oklch(0.985 0.01 180)` | derivada pela roda de cores |
 | Primária no escuro | `primary` `oklch(0.7 0.12 185)` sobre `primary-foreground` `oklch(0.18 0.03 200)` | derivada pela roda de cores |
 | Neutros | matiz de 180 a 230 com croma de 0.004 a 0.02; `background` `oklch(0.985 0.004 180)`, `foreground` `oklch(0.21 0.02 230)` | derivados da cor base |
-| Estados | `success` `oklch(0.6 0.13 150)`, `warning` `oklch(0.75 0.14 75)`, `destructive` `oklch(0.58 0.2 27)`; `info` a criar com par medido | código e default do Designfy |
+| Estados | `success` `oklch(0.6 0.13 150)`, `warning` `oklch(0.75 0.14 75)`, `destructive` `oklch(0.58 0.2 27)`; `info` a criar com par medido | código e default do `specsfy theme` |
 | Fonte de títulos | Inter | código; par “neutro, uma família só” |
 | Fonte de texto | Inter | código; par “neutro, uma família só” |
-| Fonte mono | mono do sistema | default do Designfy |
+| Fonte mono | mono do sistema | default do `specsfy theme` |
 | Raio base | `0.625rem` | resposta da pessoa: cantos médios |
 | Densidade | média: a recepção usa o dia inteiro no computador e o profissional consulta no celular | resposta da pessoa |
 | Modo | claro e escuro, com troca pela pessoa | resposta da pessoa |
@@ -137,51 +135,53 @@ Como cada campo é preenchido:
 | Campo | Pergunta à pessoa | Valores aceitos |
 | --- | --- | --- |
 | Marca | Qual é o nome que aparece no sistema? | nome curto |
-| Tipo de produto | Para que tipo de negócio é o sistema? | uma linha da tabela de cores base do Designfy (`assets/paletas.md` da skill `designfy-design-system`) ou descrição livre |
+| Tipo de produto | Para que tipo de negócio é o sistema? | descrição livre ou segmento do produto (usado para propor semente e harmonia no `specsfy theme propose`) |
 | Clima | Como você quer que o sistema pareça para quem usa? | duas ou três palavras (confiável, acolhedor, técnico) |
 | Cor base | A marca já tem uma cor? Se tiver, qual é o código ou um exemplo? | hex ou `oklch()`; sem marca, a cor base do tipo de produto |
 | Harmonia | Escolhida pelo agente pela roda de cores | `monochromatic`, `analogous`, `complementary`, `split-complementary`, `triadic`, `tetradic` |
 | Primária no claro e no escuro | Derivadas pela roda de cores | `oklch()` com contraste medido nos dois modos |
 | Neutros | Derivados da cor base | croma entre 0.004 e 0.02, com o matiz da base |
 | Estados | Derivados | sucesso, aviso, erro e informação, com par de texto |
-| Fonte de títulos e de texto | O texto deve parecer mais sério, mais amigável ou mais técnico? | um par da tabela de pares tipográficos do Designfy |
+| Fonte de títulos e de texto | O texto deve parecer mais sério, mais amigável ou mais técnico? | um dos 12 pares curados em `.agents/skills/specsfy-design-system/data/fonts.json` |
 | Fonte mono | Derivada | JetBrains Mono ou a mono do sistema |
 | Raio base | Os cantos devem ser mais retos, médios ou arredondados? | `0.25rem`, `0.625rem` (padrão) ou `1rem` |
 | Densidade | O sistema é usado de vez em quando, toda semana ou o dia inteiro? | arejada, média ou compacta |
 | Modo | Prefere o sistema claro, escuro, os dois ou seguir o aparelho da pessoa? | `claro`, `escuro`, `claro e escuro`, `segue o sistema` |
 | Arquivo de tokens | Lido do projeto | caminho do CSS do tema ou `A criar na primeira tarefa de interface` |
 
-Com o binário do Designfy, derive as cores com `designfy palette generate`
-(tool `palette_generate`) e confira o contraste com `designfy theme check`
-(tool `theme_check`). A skill `designfy-design-system` explica os papéis de cor
-e os pares tipográficos.
+Com o binário do Specsfy, derive as cores com `specsfy theme propose --save`
+(tool `theme_propose`), ajuste com `specsfy theme set` (tool `theme_set`) e
+confira o contraste com `specsfy theme check` (tool `theme_check`). A skill
+`specsfy-design-system` explica os papéis de cor, os contratos em
+`.agents/skills/specsfy-design-system/data/` e os 12 pares tipográficos.
 
 ## Componentes e exemplos adotados
 
-Cada linha registra um item do catálogo do Designfy que o produto usa, com o
-exemplo de código que serve de ponto de partida e o motivo. As skills
-`specsfy-03-specify` e `specsfy-05-tasks` acrescentam linhas quando uma tela
-pede um item novo; a spec cita o mesmo id. Estados, acessibilidade e variações
-de cada item ficam no catálogo (`designfy catalog show <id>`, tool
-`catalog_show`) e não são copiados aqui.
+Cada linha registra um padrão ou componente de interface que o produto usa, com
+a referência de partida (shadcn/ui, ReUI, Kokonut UI ou componente próprio) e o
+motivo. As skills `specsfy-03-specify` e `specsfy-05-tasks` acrescentam linhas
+quando uma tela pede um item novo; a spec cita o mesmo id. Estados,
+acessibilidade e composição ficam nas skills `specsfy-design-components` e
+`specsfy-design-screens`, sem copiar documentação para este arquivo.
 
-| Item do catálogo | Exemplo no Designfy | Onde o produto usa | Motivo |
+| Item do catálogo | Referência adotada | Onde o produto usa | Motivo |
 | --- | --- | --- | --- |
-| `app-shell` | `registry/react/app-shell` | todas as telas internas | menu lateral com Agenda, Pacientes e Resumo |
-| `page-header` | `registry/react/page-header` | cabeçalho de todas as telas | `PageHeader` único do CRUD |
-| `filter-bar` | `registry/react/filter-bar` | Pacientes | busca por nome sem acento e filtro por situação |
-| `data-table` | `registry/react/data-table` | Pacientes | `DataGrid` em largura total com coluna `ID` |
-| `description-list` | `registry/react/description-list` | Ficha do paciente | `DetailLists` de contato e alergias |
-| `activity-feed` | `registry/react/activity-feed` | Ficha do paciente | histórico de consultas |
-| `form-layout` | `registry/react/form-layout` | Cadastro de paciente | seções Dados de contato e Observações |
-| `confirm-dialog` | sem exemplo no registro; primitive `alert-dialog` do shadcn/ui | Cancelar consulta | confirmação com motivo obrigatório |
-| `empty-state` | `registry/react/empty-state` | Pacientes e Agenda do dia vazias | botão para cadastrar ou marcar |
-| `stat-card` | `registry/react/stat-card` | Resumo da semana | `KPI` de consultas, faltas e ocupação |
-| `chart-card` | `registry/react/chart-card` | Resumo da semana | consultas por dia |
-| `card` | `registry/react/card` | Minha agenda no celular | um cartão por horário, com atendida e falta ao alcance do polegar |
+| `app-shell` | shadcn/ui `sidebar` + layout próprio | todas as telas internas | menu lateral com Agenda, Pacientes e Resumo |
+| `page-header` | componente próprio sobre shadcn/ui | cabeçalho de todas as telas | `PageHeader` único do CRUD |
+| `filter-bar` | shadcn/ui `input` + `select` | Pacientes | busca por nome sem acento e filtro por situação |
+| `data-table` | ReUI / shadcn/ui `table` | Pacientes | `DataGrid` em largura total com coluna `ID` |
+| `description-list` | componente próprio sobre shadcn/ui | Ficha do paciente | `DetailLists` de contato e alergias |
+| `activity-feed` | componente próprio sobre shadcn/ui | Ficha do paciente | histórico de consultas |
+| `form-layout` | shadcn/ui `field` + grid responsivo | Cadastro de paciente | seções Dados de contato e Observações |
+| `confirm-dialog` | primitive `alert-dialog` do shadcn/ui | Cancelar consulta | confirmação com motivo obrigatório |
+| `empty-state` | ReUI / componente próprio | Pacientes e Agenda do dia vazias | botão para cadastrar ou marcar |
+| `stat-card` | shadcn/ui `card` / ReUI | Resumo da semana | `KPI` de consultas, faltas e ocupação |
+| `chart-card` | shadcn/ui `chart` + `card` | Resumo da semana | consultas por dia |
+| `card` | shadcn/ui `card` | Minha agenda no celular | um cartão por horário, com atendida e falta ao alcance do polegar |
 
-Na clínica, a stack é React com Inertia, por isso os exemplos vêm de `registry/react/`. Troque a coluna `Exemplo no Designfy` quando a stack não for React (por
-exemplo, `registry/astro/...`) e apague as linhas que o produto não usa.
+Na clínica, a stack é React com Inertia e Tailwind 4, com primitives shadcn/ui e
+composições ReUI. Adapte a coluna `Referência adotada` conforme os registries e
+componentes escolhidos no projeto e apague as linhas que o produto não usa.
 
 ## Linguagem visual SaaS
 
@@ -491,10 +491,10 @@ inspecionada com este sistema e com `INTERFACE.md`.
   letras, hierarquia e quebra de texto.
 - Conferir alinhamento, largura, overflow, foco, zoom, conteúdo curto e
   conteúdo longo nos viewports suportados.
-- Conferir que só papéis do tema aparecem nos componentes e que cada item
-  citado na tarefa segue os estados e a acessibilidade do catálogo do Designfy
-  (`designfy catalog show <id>`, tool `catalog_show`). Com o Designfy
-  instalado, revisar a tela com a skill `designfy-review`.
+- Conferir que só papéis semânticos do tema (`.specsfy/theme.json` validado por
+  `specsfy theme check`) aparecem nos componentes e que cada item citado na
+  tarefa cobre os estados e a acessibilidade definidos no ViewSpec. Revisar a
+  tela com a skill `specsfy-design-review` e capturas do Playwright.
 - Registrar método, viewport, estados, ajustes e resultado no item `VISUAL` da
   tarefa. Para uma tarefa sem superfície visual, registrar `Não aplicável` e o
   motivo concreto.

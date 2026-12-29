@@ -4,4 +4,4 @@ interface:
   icon_small: "./assets/specsfy-icon.svg"
   icon_large: "./assets/specsfy-icon.svg"
   brand_color: "#10261B"
-  default_prompt: "Use $specsfy-brand-identity to define the visual direction, color-wheel-grounded brand palette seed for Specsfy's OKLCH Theme scale, and typography pairing strictly from specsfy/skills/specsfy-design-system/data/fonts.json, saving to .specsfy/brand.json."
+  default_prompt: "Use $specsfy-brand-identity to define the visual direction, color-wheel-grounded brand palette seed for Specsfy's OKLCH Theme scale, and typography pairing strictly from .agents/skills/specsfy-design-system/data/fonts.json, saving to .specsfy/brand.json."

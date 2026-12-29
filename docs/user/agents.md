@@ -1,10 +1,10 @@
 # Agentes do Specsfy 2.0
 
-No Specsfy 2.0, cada projeto tem sua própria equipe de agentes salva em `.specsfy/agents/<nome>/`. O framework traz um **kit padrão de 12 agentes** que cobrem código, specs, produto, dados, interface, arquitetura, segurança, revisão, gestão, operações gerais, marca e documentação.
+No Specsfy 2.0, cada projeto tem sua própria equipe de agentes salva em `.specsfy/agents/<nome>/`. O framework traz um **kit padrão de 22 agentes** que cobrem código, specs, produto, dados, interface, arquitetura, segurança, revisão, gestão, operações gerais, marca, documentação, guia, QA, operação, copy, pesquisa, suporte, métricas, release, deploy e Docker.
 
 Você conversa com eles pelo painel ou pelo terminal, escolhe qual agente de código e qual modelo cada perfil usa, configura rotinas proativas com limites claros e aprova cada mudança antes de ela ser aplicada.
 
-## O kit padrão de 12 agentes
+## O kit padrão de agentes
 
 Para instalar o kit no projeto, use o painel em **Agentes** ou rode:
 
@@ -26,6 +26,16 @@ specsfy agents kit install
 | `geral` | Projeto, Tarefas | Sim | Segunda às 10h |
 | `marca` | Marca, Interface | Sim | Segunda às 10h |
 | `docs` | Docs, Projeto | Sim | Segunda às 11h |
+| `guia` | Projeto | Não | Segunda às 9h |
+| `qa` | Testes, Sistema, Interface | Não | Segunda a sexta às 10h |
+| `operacao` | Operação, Sistema | Não | Diária às 8h |
+| `copy` | Marca, Interface, Docs | Não | Terça às 10h |
+| `pesquisa` | MVP, Projeto | Não | Quarta às 10h |
+| `suporte` | Docs, Projeto | Não | Quinta às 11h |
+| `metricas` | MVP, Projeto, Tarefas | Não | Sexta às 9h |
+| `release` | Operação, Docs, Projeto | Não | Sexta às 14h |
+| `deploy` | Deploy, Operação | Sim | Diária às 8h |
+| `docker` | Deploy, Sistema | Sim | Segunda às 9h |
 
 Os agentes marcados com **Não** na coluna de escrita trabalham apenas analisando, revisando e registrando achados ou propostas. Os demais também podem aplicar alterações no projeto, sempre depois da sua aprovação.
 
@@ -141,4 +151,4 @@ A exportação resolve os marcadores do projeto (nome, pasta, idioma e caminho d
 
 ## Agentes por papel nas tarefas de spec
 
-Para quem já configurava qual agente de código executa cada papel durante o fluxo de uma spec (`orchestrator`, `specification`, `code`, `interface`, `documentation`, `tests`, `review`), o arquivo `.specsfy/agents.json` e o comando `specsfy agents roles resolve <spec> <tarefa>` continuam funcionando em conjunto com a [folha de ponto](./timesheet.md).
+Para quem já configurava qual agente de código executa cada papel durante o fluxo de uma spec (`orchestrator`, `specification`, `code`, `interface`, `documentation`, `tests`, `review`, `deploy`, `docker`), o arquivo `.specsfy/agents.json` e os comandos `specsfy agents roles show` e `specsfy agents roles resolve <spec> <tarefa>` continuam funcionando em conjunto com a [folha de ponto](./timesheet.md).

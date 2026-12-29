@@ -69,6 +69,18 @@ são reaproveitados; dependências transitivas continuam relacionadas em
 5. Derive testes para caminho feliz, autorização, validação, efeitos e falhas.
 6. Antes de qualquer teste, crie `.env.testing` com `APP_ENV=testing` e um
    `DB_DATABASE` ou `DB_URL` explícito, diferente do destino usado pelo `.env`.
+   Num projeto novo, estas quatro linhas bastam para rodar os testes que já vêm
+   com o Laravel:
+
+   ```dotenv
+   APP_ENV=testing
+   APP_KEY=
+   DB_CONNECTION=sqlite
+   DB_DATABASE=:memory:
+   ```
+
+   Depois, rode `php artisan key:generate --env=testing`. O comando preenche a
+   linha `APP_KEY` do `.env.testing` e falha se ela não existir.
 7. Implemente controllers finos e mantenha as regras de negócio na camada já
    adotada pelo
    projeto. Inspecione as consultas e o N+1 quando a quantidade de relações
@@ -130,10 +142,13 @@ instalada.
 - não execute migration, deploy ou comando operacional fora da autorização
   registrada na tarefa e do ambiente de teste protegido.
 - não execute teste sem `.env.testing` separado do banco de desenvolvimento.
-- não use `RefreshDatabase`, `DatabaseMigrations`, `migrate:fresh`,
-  `migrate:refresh`, `migrate:reset`, `migrate:rollback` ou `db:wipe`; use
-  `DatabaseTransactions`, factories e limpeza limitada aos registros criados
-  pelo próprio caso.
+- não use `migrate:fresh`, `migrate:refresh`, `migrate:reset`,
+  `migrate:rollback` ou `db:wipe`.
+- use `RefreshDatabase` e `DatabaseMigrations` somente com SQLite em memória
+  (`DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:` no `.env.testing`), como nos
+  testes que já vêm com o Laravel. O Specsfy também lê o `phpunit.xml`, o
+  terminal e a configuração em cache, e recusa se algum apontar para outro
+  banco. Nos demais bancos, use `DatabaseTransactions` e factories.
 - não confie apenas na validação ou autorização da interface.
 
 Não use esse especialista para PHP sem Laravel nem para fixar uma versão que o

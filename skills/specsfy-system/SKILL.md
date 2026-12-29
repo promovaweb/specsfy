@@ -48,10 +48,10 @@ Verify the project root via `specsfy-setup` when not already confirmed in the se
 
 ### 2. Queues, Integrations, Environment, and Access Audit
 
-- **Queues & jobs:** Run `specsfy system queues` (add `--probe` only when verifying live queue connectivity) and compare against `JOB-NNN` entries in `spec.json#contract.jobs`.
-- **Integrations & webhooks:** Run `specsfy system integrations` to review detected external services, webhook routes, and required vs. missing env keys.
-- **Environment:** Run `specsfy system env` to report missing or extra keys in `.env` and `.env.testing` relative to `.env.example` without ever reading values.
-- **Access & permissions:** Run `specsfy system access` to audit policies, gates, roles, and auth middleware against `spec.json#contract.permissions`.
+- **Queues & jobs:** Run `specsfy system queues` (scans queue connections, jobs, and schedules statically in project code; add `--probe` only when verifying live queue connectivity) and compare against `JOB-NNN` entries in section 8 (`Arquitetura e módulos`) of `spec.md`.
+- **Integrations & webhooks:** Run `specsfy system integrations` (scans external service configs and webhook routes statically in project code) to review detected external services, webhook routes, and required vs. missing env keys against section 10 of `spec.md`.
+- **Environment:** Run `specsfy system env` (checks key presence only across `.env.example`, `.env`, and `.env.testing`) to report missing or extra keys without ever reading values.
+- **Access & permissions:** Run `specsfy system access` (scans policies, gates, roles, and auth middleware statically in project code) to audit authorization against the permissions documented in sections 7 and 10 of `spec.md`.
 
 ## Boundaries
 

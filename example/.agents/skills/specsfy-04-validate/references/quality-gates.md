@@ -2,7 +2,7 @@
 
 ## Conteúdo
 
-- O arquivo declara `Formato: Specsfy/2.0` e preserva exatamente os três atos na ordem canônica.
+- O arquivo declara `Formato: Specsfy/2.0`, organiza os quatro atos (Definir, Mockup, Planejar e Entregar) e mantém intactos os 18 títulos `###` numerados lidos pelos validadores.
 - O problema, ator e resultado são explícitos.
 - Escopo e fora de escopo não se contradizem.
 - Métricas de sucesso têm alvo e método de observação.
@@ -54,7 +54,7 @@
 
 ## Fonte única
 
-- O pacote `specs/<estado>/<NNNN>-<slug>/` contém somente o `spec.md` normativo e, quando necessário, `research/` com evidências não normativas.
+- O pacote `specs/<estado>/<NNNN>-<slug>/` contém o `spec.md` normativo (fonte de todas as seções), o `spec.json` opcional controlado apenas pelo binário (tarefas, tempos, revisões, comentários, histórico, fases e aprovações) e, quando necessário, `research/` com evidências não normativas.
 - Não existem `plan.md`, `research.md`, `data-model.md`, `tasks.md` ou checklists paralelos.
 - Gates e evidências vivem na seção 13 de `spec.md`.
 - Tarefas e progresso vivem na seção 14 do mesmo arquivo.

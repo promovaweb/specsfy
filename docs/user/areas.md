@@ -18,7 +18,7 @@ Você navega clicando e escolhendo, sem precisar decorar comandos ou editar arqu
 | **Testes** | Executar e acompanhar todas as verificações automáticas | Suítes de servidor, componentes, stories, Playwright, contrato de API e gates, sempre em uma aba do Herdr com botão para corrigir com agente |
 | **Docs** | Manter a documentação e gerar publicações em PDF | Documentação técnica derivada das specs e do código, guia do usuário final e geração de ebook em PDF |
 | **Deploy** | Gerenciar o caminho da aplicação até o Docker Swarm | Visão geral, Dockerfile com explicação linha a linha, camadas de imagem, builds com log ao vivo, variáveis, secrets e Ansible Vault, stack, topologia de nós, Ansible e agentes `deploy` e `docker` |
-| **Agentes** | Configurar, conversar e controlar a autonomia dos agentes | Kit padrão de 12 agentes, editor visual de perfil, chat, memória, rotinas proativas, achados e propostas pendentes |
+| **Agentes** | Configurar, conversar e controlar a autonomia dos agentes | Kit padrão de agentes, editor visual de perfil, chat, memória, rotinas proativas, achados e propostas pendentes |
 | **Operação** | Acompanhar execução, bugs e rotina operacional | Servidores e deploy, bug reports, agendamentos e arquivos operacionais do projeto |
 
 ## Como as áreas se conectam no fluxo
@@ -56,6 +56,6 @@ Consulte os guias detalhados de cada área:
 - [Tarefas do projeto](./tasks.md), para quadro, calendário e entrega para agentes;
 - [Código](./code.md), para editor e Git no painel;
 - [MVP](./mvp.md), [Marca](./brand.md) e [Tema](./theme.md), para planejamento e visual;
-- [Agentes do Specsfy 2.0](./agents.md), para o kit de 12 agentes e propostas;
+- [Agentes do Specsfy 2.0](./agents.md), para o kit de agentes e propostas;
 - [Motor de PDF](./pdf.md), para manual de marca e ebook;
 - [Idiomas](./languages.md), para alternar entre português e inglês no painel e no projeto.

@@ -83,6 +83,15 @@ criar, clique no × para tirar e clique numa pill da lista para filtrar.
 | anexar print ou log | `specsfy bugs attach 1 --file tela.png` | `bugs_attach` |
 | encerrar | `specsfy bugs close 1 --as wontfix --reason "<motivo>"` | `bugs_close` |
 
+A opção `--file` aceita somente arquivos que estejam dentro do projeto
+(caminhos externos, como `/tmp` ou `~/Downloads`, são recusados). Para anexar
+um arquivo de fora, copie-o primeiro para o projeto ou envie o texto direto
+com `--name` e `--content`:
+
+```bash
+specsfy bugs attach 1 --name erro.log --content "TypeError: x is undefined"
+```
+
 No painel, a tela Bug reports faz as mesmas operações e aceita colar um
 print com Ctrl+V.
 

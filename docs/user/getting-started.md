@@ -118,12 +118,15 @@ Use a skill specsfy-03-specify para promover
 specs/backlog/0001-pagina-boas-vindas.md
 ```
 
-A skill cria o diretório numerado e mantém o contrato estruturado em `spec.json`
-e o documento legível em `spec.md` (com marcadores estáveis):
+A skill cria o diretório numerado com o `spec.md`, que é a fonte de todas as
+seções da especificação (mantendo os 18 títulos `###` numerados lidos pelos
+validadores). O arquivo `spec.json` ao lado nasce sob demanda e guarda apenas
+os dados operacionais gravados pelo binário (tarefas, tempos, revisões,
+comentários, histórico, fases e aprovações):
 
 ```text
-specs/<estado>/0001-pagina-boas-vindas/spec.json
 specs/<estado>/0001-pagina-boas-vindas/spec.md
+specs/<estado>/0001-pagina-boas-vindas/spec.json
 ```
 
 Abra esse arquivo e confira se o problema, os usuários afetados, os requisitos,
@@ -156,17 +159,31 @@ aprovar o gate.
 ## Valide a tela no mockup (Ato II)
 
 Como esta entrega cria uma página visível (`/boas-vindas`), ela passa pelo Ato
-II antes do código de servidor. O agente monta o mockup com dados falsos
-gerados do modelo, aplica o [Tema](./theme.md) do projeto e permite revisar a
-tela no painel (`specsfy serve`):
+II antes do código de servidor. O agente prepara o kit de mockup, registra a
+rota da spec em `mockup/routes.json` (com `"spec": "0001"`), aplica o
+[Tema](./theme.md) do projeto e permite revisar a tela no painel
+(`specsfy serve`). Os comandos deste ato são:
+
+```bash
+specsfy mockup init --project .
+specsfy project phase mockup --project .
+specsfy mockup check --project .
+specsfy gate mockup 0001 --project .
+specsfy mockup approve --spec 0001 --project .
+```
+
+`mockup init` cria o servidor de mockup e a pasta `mockup/`, `project phase mockup`
+coloca o projeto na fase de mockup, `mockup check` valida `mockup/routes.json`,
+`gate mockup 0001` confere as variações (`default`, `empty` e `error`) da tela e
+`mockup approve` registra a sua aprovação:
 
 ```text
 Mockup Gate: Passed
 ```
 
 Se a sua entrega não tiver interface de usuário (por exemplo, um job de fundo
-ou uma rota interna de API), o Specsfy pula automaticamente o Ato II e marca a
-etapa como `skipped`.
+ou uma rota interna de API), o Ato II é pulado e o `Mockup Gate` fica marcado
+como `Skipped` (`specsfy specs gate 0001 mockup Skipped`).
 
 ## Organize as tarefas (Ato III)
 
@@ -243,12 +260,12 @@ specs/<estado>/0001-pagina-boas-vindas/spec.md:
 o nome deve ter no máximo 80 caracteres.
 ```
 
-Essa skill preserva a nova instrução, atualiza `spec.json` e `spec.md` e
-invalida somente as provas afetadas. Como o limite muda comportamento, o fluxo
-reabre desde o Ato I somente nessa spec e percorre validação, mockup (se a
-interface mudar), tarefas e o modo `tests` antes de retomar o modo `implement`
-da skill `specsfy-06-implement`. A skill de atualização não altera código de
-produção automaticamente.
+Essa skill preserva a nova instrução, atualiza o `spec.md` (e os registros
+operacionais via binário no `spec.json`) e invalida somente as provas afetadas.
+Como o limite muda comportamento, o fluxo reabre desde o Ato I somente nessa
+spec e percorre validação, mockup (se a interface mudar), tarefas e o modo
+`tests` antes de retomar o modo `implement` da skill `specsfy-06-implement`. A
+skill de atualização não altera código de produção automaticamente.
 
 Uma alteração restrita ao plano técnico reabre os Atos III e IV. Uma correção
 editorial comprovadamente sem mudança de significado preserva os gates. Em
@@ -279,6 +296,23 @@ Depois do aceite final, a entrega pronta aparece como `Complete` em
 `completed/`, com todos os gates aplicáveis aprovados e sem pendência
 documental. Capturas em `specs/inbox/` e itens em `specs/backlog/` não entram
 nesse cálculo.
+
+## Feche a versão
+
+Com a spec concluída, registre a entrega no changelog, confira a versão
+sugerida e feche a versão quando quiser publicar:
+
+```bash
+specsfy changelog add --type added --text "Página pública /boas-vindas." --spec 0001 --project .
+specsfy release plan --project .
+specsfy release cut --summary "Primeira entrega com página de boas-vindas." --tag --project .
+```
+
+`changelog add` coloca o item no bloco `Não lançado` do `CHANGELOG.md`.
+`release plan` mostra o que entrou e sugere o próximo número SemVer (por
+exemplo, `0.1.0`). `release cut` fecha a versão, atualiza o arquivo de versão
+e, com `--tag`, cria a tag Git local sem fazer push nem deploy. Veja mais em
+[Versões e linha do tempo](./releases.md).
 
 ## Converse sobre a próxima escolha com `specsfy-interviewer`
 

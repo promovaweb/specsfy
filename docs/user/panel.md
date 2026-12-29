@@ -37,7 +37,7 @@ privada como a tailnet.
 | Projeto | Visão geral | números do projeto, horas, specs por estado, quem está trabalhando agora e servidores |
 | Projeto | Inbox | capturas ainda não tratadas, com o botão **Capturar** |
 | Projeto | Backlog | itens escolhidos para refinamento |
-| Projeto | Specs | quadro ou lista das specs; dentro de cada uma, progresso, tarefas, os três atos, histórico, edição e o botão **Implementar** |
+| Projeto | Specs | quadro ou lista das specs; dentro de cada uma, progresso, tarefas, os quatro atos, histórico, edição e o botão **Implementar** |
 | Projeto | Database | tabelas, campos, relações, índices e views do projeto, com o que está aplicado, previsto ou divergente ([seção Database](#database)) |
 | Projeto | Milestones | marcos e as specs de cada um |
 | Projeto | Linha do tempo | o que foi feito, o que está em andamento e o que vem pela frente |

@@ -37,19 +37,17 @@ specsfy gate storybook <spec> --project <raiz>
 
 Antes do passeio, rode
 `node .agents/skills/specsfy-setup/scripts/check_design_system.mjs --project <raiz>`
-(ainda sem command no binário). Em cada rota, revise com a skill
-`designfy-review` e confira:
+(ainda sem command no binário) e `specsfy theme check --project <raiz>` (tool
+`theme_check`). Em cada rota, revise com a skill `specsfy-design-review` e
+confira:
 
 | Item | Como conferir |
 | --- | --- |
-| componentes | os itens da tabela `Componentes e exemplos do Designfy` da spec estão na tela, partindo do exemplo citado |
-| tema | só papéis do tema; cor, fonte e raio iguais ao `Tema do projeto` nos dois modos |
-| estados | as variações da rota cobrem os estados de cada item no catálogo (`designfy catalog show <id>`, tool `catalog_show`) |
-| responsivo | celular, tablet e Full HD sem rolagem horizontal, com a skill `designfy-responsive` e `designfy capture run` (tool `capture_run`) |
-| acessibilidade | foco visível, ordem de teclado, nome nos controles, estado com texto, pela skill `designfy-accessibility` |
-
-Sem o Designfy instalado, confira só o tema e os estados pelo
-`DESIGNSYSTEM.MD` e avise a pessoa que a revisão do Designfy ficou de fora.
+| componentes | os itens da tabela `Componentes e referências de interface` da spec estão na tela, partindo da referência adotada |
+| tema | só papéis semânticos do tema; cor, fonte e raio iguais ao `Tema do projeto` e `.specsfy/theme.json` nos dois modos |
+| estados | as variações da rota cobrem os estados definidos no ViewSpec e no `DESIGNSYSTEM.MD` (`default`, `empty`, `loading`, `error`) |
+| responsivo | celular, tablet e Full HD sem rolagem horizontal, com a skill `specsfy-design-responsive` e `node .agents/skills/specsfy-design-review/scripts/capture.mjs` |
+| acessibilidade | foco visível, ordem de teclado, nome nos controles, estado com texto, pela skill `specsfy-design-accessibility` |
 
 Diferença encontrada vira tarefa `R` pelo modo `triar`, ou exceção com
 alcance quando a pessoa confirmar que a tela fica assim.

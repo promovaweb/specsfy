@@ -9,8 +9,8 @@ Origin: Adapted from MVPfy `mvpfy-product/references/product-scope.md` and
 | --- | --- | --- |
 | `essential` | Delivers the core promise end to end | `modules` + numbered `MVP-NNN` |
 | `operational` | Supports account, access, safety, or basic operation | `modules` + numbered `MVP-NNN` |
-| `later` | Can wait until real usage validates the core | `out_of_mvp` with revisit trigger |
-| `out` | Does not serve the priority problem | `out_of_mvp` with exclusion reason |
+| `later` | Can wait until real usage validates the core | `out-of-mvp` with revisit trigger |
+| `out` | Does not serve the priority problem | `out-of-mvp` with exclusion reason |
 
 For each v1.0 feature, capture:
 
@@ -25,7 +25,7 @@ For each v1.0 feature, capture:
 
 ## Identity in Words (Section 10 Handoff)
 
-Keep section 10 (`identity_in_words` / marker `<!-- specsfy:mvp:brand -->`)
+Keep section 10 (`brand` / marker `<!-- specsfy:mvp:brand -->`)
 strictly verbal and provisional:
 
 - working name (marked provisional until checked);

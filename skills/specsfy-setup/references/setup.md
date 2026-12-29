@@ -173,7 +173,7 @@ fluxo do projeto e os agentes por papel, sempre pelo CLI ou pelo MCP.
    `--backend laravel-php|laravel-go|laravel-rust` quando o stack
    detectado for Laravel. A pessoa que dispensa a conversa do MVP recebe
    `--mvp skipped`, e o projeto começa na fase `specification`.
-5. Rode `specsfy agents show --project <raiz>` (tool `agents_show`). Sem
+5. Rode `specsfy agents roles show --project <raiz>` (tool `agents_show`). Sem
    `.specsfy/agents.json`, crie o arquivo com todos os papéis no agente em
    execução: `specsfy agents roles init --project <raiz>`. Quando a pessoa
    quiser outro agente num papel, use
@@ -211,9 +211,9 @@ detecta GitHub Spec Kit, o mesmo comando lê a constituição e todos os arquivo
 regulares em `specs/` e atualiza o bloco gerenciado de `.specsfy/SPECKIT.md`.
 
 - `PROJECT.md`, `INTERFACE.md` e `DESIGNSYSTEM.MD` ficam na raiz. O
-  `DESIGNSYSTEM.MD` nasce do template, cita as skills e o catálogo do
-  Designfy, e só é criado quando ainda não existe. O bloco `Tema do projeto` é preenchido pela
-  conversa da seção `Tema do design system`.
+  `DESIGNSYSTEM.MD` nasce do template, cita as skills nativas `specsfy-design-*`
+  e o motor `specsfy theme`, e só é criado quando ainda não existe. O bloco
+  `Tema do projeto` é preenchido pela conversa da seção `Tema do design system`.
 - `STACK.md`, `RULES.md`, `DATABASE.md`, `PACKAGES.md`, `USER-PROFILE.md` e a
   projeção opcional `SPECKIT.md` ficam em `.specsfy/`.
 - Esses documentos são contexto derivado do projeto, não spec, gate nem
@@ -288,20 +288,17 @@ pergunta, dentro do limite de oito perguntas por área.
 
 ## Tema do design system
 
-O Designfy é o conhecimento de design; o Specsfy conduz o processo. O
-`DESIGNSYSTEM.MD` guarda só o tema do projeto, os componentes e exemplos
-adotados e as regras do produto, e cita as skills e o catálogo do Designfy em
-vez de repeti-los.
+O Specsfy 2.0 traz o motor de tema nativo (`specsfy theme`) e a família de
+skills `specsfy-design-*` integrados ao framework. O `DESIGNSYSTEM.MD` guarda
+só o tema do projeto, os componentes e exemplos adotados e as regras do
+produto, e aponta para as skills `specsfy-design-*` e os contratos em
+`.agents/skills/specsfy-design-system/data/` em vez de repeti-los.
 
-0. **Designfy no projeto.** Confira se as skills `designfy*` estão em
-   `.agents/skills/` (ou `.claude/skills/`) e se o binário responde
-   (`designfy doctor`, tool `doctor` do MCP `designfy`). Sem as skills,
-   explique para que servem (recomendar componentes e exemplos, derivar o
-   tema, revisar telas), peça autorização e só então rode
-   `npx skills add promovaweb/designfy -a claude-code -a codex -a antigravity-cli -a opencode`.
-   Sem o aceite, siga com o `DESIGNSYSTEM.MD` e registre em
-   `.specsfy/USER-PROFILE.md` que o Designfy ficou de fora e o que as skills
-   deixam de fazer.
+0. **Tema e skills nativas no projeto.** Confira se as skills `specsfy-design-*`
+   estão em `.agents/skills/` (ou `.claude/skills/`) e verifique o estado atual
+   do tema com `specsfy theme show --project <raiz>` (tool `theme_show`). Se
+   faltarem skills da família `specsfy-design-*`, atualize a instalação com
+   `specsfy update --project <raiz>`. Não instale o Designfy externo.
 1. **Conferir.** Rode o validador (o binário ainda não tem command para ele):
 
    ```bash
@@ -310,23 +307,25 @@ vez de repeti-los.
 
    `PASS` sem `RECONCILE` encerra esta seção.
 2. **Ler antes de perguntar.** Procure cor, fonte, raio e modo no arquivo de
-   tokens (`components.json`, CSS com `:root` e `.dark`, `tailwind.config.*`),
-   no logo e no `INTERFACE.md`. Valor encontrado no código entra com a origem
-   `código` e não vira pergunta.
+   tokens (`components.json`, `.specsfy/theme.json`, CSS com `:root` e `.dark`,
+   `tailwind.config.*`), no logo e no `INTERFACE.md`. Valor encontrado no código
+   entra com a origem `código` e não vira pergunta.
 3. **Perguntar o que falta**, pelo `Contrato de perguntas numeradas`, em
    linguagem cotidiana e sem jargão: nada de `oklch`, harmonia, token ou
    densidade na pergunta. As perguntas de cada campo estão na tabela `Como
    cada campo é preenchido` do próprio `DESIGNSYSTEM.MD`. Na cor, ofereça três
-   caminhos da tabela de cores base do Designfy para o tipo de produto, com a
-   recomendada primeiro, e aceite a cor da marca em hex. No máximo oito
-   perguntas; o que ficar sem resposta recebe o default do Designfy com a
-   origem `default`.
+   caminhos coerentes com o tipo de produto, com o recomendado primeiro, e
+   aceite a cor da marca em hex (ou reaproveite `.specsfy/brand.json` quando já
+   existir). No máximo oito perguntas; o que ficar sem resposta recebe o valor
+   padrão do `specsfy theme propose` (e dos contratos em
+   `.agents/skills/specsfy-design-system/data/`) com a origem `default`.
 4. **Derivar.** Harmonia, primária nos dois modos, neutros, estados e mono
-   saem da cor base pela roda de cores do Designfy, com a skill
-   `designfy-design-system`: `designfy palette generate` (tool
-   `palette_generate`) e `designfy theme check` (tool `theme_check`). Sem o
-   Designfy, escolha valores próximos da cor base e registre `contraste a
-   medir` na origem.
+   saem da cor base pelo motor nativo do Specsfy, com a skill
+   `specsfy-design-system`: `specsfy theme propose --save` (tool
+   `theme_propose`), `specsfy theme set` (tool `theme_set`) e
+   `specsfy theme check` (tool `theme_check`). Sem o binário, escolha valores
+   próximos da cor base seguindo `.agents/skills/specsfy-design-system/data/` e
+   registre `contraste a medir` na origem.
 5. **Gravar** só as linhas do bloco `Tema do projeto`, com valor e origem, e
    a data em `Classificação`. Nada fora do bloco muda nesta etapa.
 6. **Reconciliar.** Com `RECONCILE` (base anterior à do template gerenciado
@@ -335,10 +334,7 @@ vez de repeti-los.
    aceite dela, atualize as seções do framework. `Tema do projeto`,
    `Componentes e exemplos adotados`, `Exceções da entrega` e `Histórico`
    nunca são substituídos; acrescente uma linha ao `Histórico` e atualize
-   `Base do Specsfy`. Quando o Designfy mudar de versão, confira com
-   `designfy catalog show <id>` (tool `catalog_show`) se os itens adotados
-   ainda existem, troque os caminhos que mudaram e atualize `Designfy de
-   referência`.
+   `Base do Specsfy`.
 7. **Fechar** com o validador em `PASS`.
 
 O exemplo preenchido fica em `.specsfy/examples/DESIGNSYSTEM.MD`.
@@ -411,6 +407,12 @@ Esta regra é inegociável, porque um teste no banco errado apaga dados reais:
   forma explícita, diferente do banco de desenvolvimento indicado no `.env`.
   Valor ausente faria o Laravel herdar a configuração de desenvolvimento e não
   é aceito. O script não mostra credenciais nem valores de conexão.
+- Em projeto novo, ofereça criar o `.env.testing` com `APP_ENV=testing`,
+  `APP_KEY=`, `DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:`, e rode
+  `php artisan key:generate --env=testing`, que exige a linha `APP_KEY`. Sem a
+  chave, os testes que já vêm com o Laravel falham.
+- `RefreshDatabase` e `DatabaseMigrations` passam somente com SQLite em memória.
+  Se o script informar outra fonte apontando para outro banco, corrija a fonte.
 - `PENDING` impede qualquer teste focal, suíte ou regressão. Corrija o
   ambiente, repita a conferência e continue só após `SAFE`. Nenhum teste roda
   no banco de desenvolvimento, nem para diagnóstico.

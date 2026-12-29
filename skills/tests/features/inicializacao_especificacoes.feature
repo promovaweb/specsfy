@@ -10,7 +10,7 @@ Feature: Inicialização de especificações
     When o agente inicia a spec "Minha Primeira Feature"
     Then o arquivo specs/draft/0001-minha-primeira-feature/spec.md é criado nesse diretório
     And o cabeçalho é uma tabela com ID, título, slug e data preenchidos
-    And o arquivo preserva os três atos e as dezoito seções
+    And o arquivo preserva os quatro atos e as dezoito seções
 
   @US-001 @FR-001 @FR-002 @AC-002
   Scenario: Criar uma spec em uma raiz explicitamente selecionada
