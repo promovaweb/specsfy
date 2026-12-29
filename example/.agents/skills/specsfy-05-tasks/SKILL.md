@@ -75,7 +75,7 @@ Once the milestone mockup is approved (`specsfy mockup approve --spec <specs of 
   - Every `[CODE]` task must depend on its slice's `[TEST] [TDD]` predecessor with observed RED.
   - Every `[CODE]` task requires independent documentation sync (`specsfy-documentator` / `specsfy-docs`) before closing `EXECUTE`.
   - When an `AC` depends on a new table, mark in `VERIFY` which assertions are `pendente de schema` (schema-pending), such as pagination, validity, and no-write after a `403`. For each one, name the `[MIGRATION]` task that unblocks it and the later task and step that verify it, and repeat those links in `EVIDENCE`.
-- **Migrations:** Every schema change (`Create`, `Add`, `Alter`, `Remove`, `Rename`) recorded in the spec's `#### Banco de dados` block gets a dedicated `[CODE] [MIGRATION]` task pointing to the versioned migration file, depending on TDD and preceding dependent code, with two `gate_database`-approved `VERIFY` commands (apply on test DB + check migration status).
+- **Migrations:** Toda alteração de schema (`Create`, `Add`, `Alter`, `Remove`, `Rename`) no bloco `#### Banco de dados` recebe uma tarefa `[CODE] [MIGRATION]` com arquivo versionado, dependência TDD e execução anterior ao código consumidor. Em banco persistente, planeje dois comandos `VERIFY` aprovados pelo `gate_database`: aplicação no banco de teste e consulta do estado da migration. Quando `.env.testing` declarar `DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:`, planeje `specsfy test` com saída zero e teste usando `RefreshDatabase` ou `DatabaseMigrations` como prova da aplicação e conferência no mesmo processo. Registre a migration e o arquivo de teste em `files`. Não use `migrate:status` em outro processo para conferir o banco em memória, pois cada processo abre um banco diferente. A proteção e os dois comandos dos demais bancos permanecem obrigatórios.
 - **Bug Round:** Never hand-edit `RNNN [bug BUG-NNNN]` lines (managed by `specsfy bugs assign|unassign`). Plan the fixing `T` tasks (`Refs: BUG-NNNN`) and a `[TEST] [TDD]` regression test derived from `specsfy bugs show <bug>`.
 - **Persistent Context Tasks:** Include `[DOC]` tasks for `.specsfy/STACK.md`, `.specsfy/DATABASE.md`, `.specsfy/RULES.md`, and `PROJECT.md` review whenever altered.
 - **Task Checklist:** Attach `PREP`, `EXECUTE`, `VERIFY`, `VISUAL`, `EVIDENCE`, and `IMPROVE` in exact order with task-specific outcomes. Under `Evidence Contract: 1`, `EVIDENCE` requires `specsfy tasks evidence <spec> <task> --refs ... --files ... --command "<run>=<exit>"` (`tasks_evidence`).
@@ -101,3 +101,88 @@ To close **Act III — Plan Gate**:
 ## Checking Progress
 
 Check normative spec progress without mutating files via `specsfy progress --project <root> [--spec <spec> --json]` (MCP `project_status`). Never confuse spec tasks (`TNNN`) with day-to-day project tasks (`.specsfy/tasks/TASK-NNNN.json`, managed by `specsfy-tasks` / `specsfy todo`).
+
+Nas transições pelo CLI, use `specsfy specs transition <id> in-progress`
+(tool `spec_transition`). `Status: Implementing` é o valor exibido no campo
+`Status` da spec. O argumento de transição e a pasta usam `in-progress`.
+
+## Exemplo completo de tela, aprovação e servidor
+
+Este exemplo cobre somente a criação de um empréstimo sobre uma tabela já
+existente. `AC-001` cobre cadastro válido, `AC-002` cobre campos inválidos e
+`AC-003` cobre acesso negado. Os três cobrem `US-001` e `FR-001`.
+Na seção 14, planeje primeiro a tela do Ato II:
+
+```markdown
+#### Fase de interface
+
+- [ ] T001 [DESIGN] [US-001] Montar formulário em resources/js/pages/loans/create.tsx, dados falsos em mockup/data/loans.ts e atualizar INTERFACE.md - Refs: US-001, FR-001, AC-001, AC-002, AC-003 - Depends: none
+  - Especialista: specsfy-specialist-ui-components (components)
+  - [ ] **PREP**: Ler seção 10, tema e viewspec da tela.
+  - [ ] **EXECUTE**: Criar a tela com PageHeader, formulário em seções e estados default, empty e error, incluindo stories dos componentes novos.
+  - [ ] **VERIFY**: Conferir specsfy gate mockup 0001 e specsfy gate storybook 0001.
+  - [ ] **VISUAL**: Conferir bordas, espaçamentos, margens, padding e tipografia em mobile e desktop.
+  - [ ] **EVIDENCE**: Registrar capturas e resultados na tarefa pelo binário.
+  - [ ] **IMPROVE**: Aplicar os ajustes encontrados na revisão.
+```
+
+Execute e conclua T001 pelo binário somente após conferir os seis itens.
+Com a aprovação da pessoa, rode `specsfy mockup approve --spec 0001`
+(tool `mockup_approve`). Confirme `Mockup Gate: Passed` e a fase `backend`
+em `specsfy project show` antes de passar ao Ato III.
+
+Acrescente os testes e o código à mesma seção 14. Execute T002, T003 e T004
+no modo `tests` para observar RED por comportamento ausente. Cada caso recebe
+seu marcador `SPECSFY:` e cobre os IDs da própria tarefa. Erro de ambiente
+não serve como RED. Feche o Plan Gate somente após registrar os três REDs:
+
+```markdown
+#### Fase de servidor
+
+- [ ] T002 [TEST] [TDD] [US-001] Testar cadastro válido em tests/Feature/Loans/StoreLoanTest.php - Refs: US-001, FR-001, AC-001 - Depends: none
+  - [ ] **PREP**: Ler AC-001 e conferir o banco de testes.
+  - [ ] **EXECUTE**: Criar o caso de cadastro válido com marcador SPECSFY.
+  - [ ] **VERIFY**: Executar specsfy test e observar RED pela ausência do cadastro.
+  - [ ] **VISUAL**: Não aplicável, teste de resposta HTTP e persistência.
+  - [ ] **EVIDENCE**: Registrar comando, saída RED e IDs cobertos pelo binário.
+  - [ ] **IMPROVE**: Conferir isolamento das fixtures.
+- [ ] T003 [TEST] [TDD] [US-001] Testar campos inválidos em tests/Feature/Loans/StoreLoanTest.php - Refs: US-001, FR-001, AC-002 - Depends: none
+  - [ ] **PREP**: Ler AC-002 e conferir o banco de testes.
+  - [ ] **EXECUTE**: Criar o caso de validação com marcador SPECSFY.
+  - [ ] **VERIFY**: Executar specsfy test e observar RED pela ausência da validação.
+  - [ ] **VISUAL**: Não aplicável, teste de resposta HTTP e ausência de gravação.
+  - [ ] **EVIDENCE**: Registrar comando, saída RED e IDs cobertos pelo binário.
+  - [ ] **IMPROVE**: Conferir as mensagens esperadas.
+- [ ] T004 [TEST] [TDD] [US-001] Testar acesso negado em tests/Feature/Loans/StoreLoanTest.php - Refs: US-001, FR-001, AC-003 - Depends: none
+  - [ ] **PREP**: Ler AC-003 e conferir o banco de testes.
+  - [ ] **EXECUTE**: Criar o caso de autorização com marcador SPECSFY.
+  - [ ] **VERIFY**: Executar specsfy test e observar RED pela ausência da autorização.
+  - [ ] **VISUAL**: Não aplicável, teste de resposta HTTP e ausência de gravação.
+  - [ ] **EVIDENCE**: Registrar comando, saída RED e IDs cobertos pelo binário.
+  - [ ] **IMPROVE**: Conferir que o teste não grava empréstimos sem permissão.
+- [ ] T005 [CODE] [US-001] Implementar criar empréstimo pelo formulário em seções com app/Http/Controllers/LoanController.php e routes/web.php - Refs: US-001, FR-001, AC-001, AC-002, AC-003 - Depends: T002, T003, T004
+  - [ ] **PREP**: Conferir Mockup Gate, Plan Gate e os três REDs registrados.
+  - [ ] **EXECUTE**: Implementar cadastro, validação e autorização preservando a tela aprovada e atualizar a documentação com specsfy-documentator.
+  - [ ] **VERIFY**: Executar specsfy test até GREEN e specsfy compare --route /loans/create com o app em execução.
+  - [ ] **VISUAL**: Conferir formulário, bordas, espaçamentos, margens, padding e tipografia em mobile e desktop.
+  - [ ] **EVIDENCE**: Registrar arquivos, comandos com saída zero e capturas pelo binário.
+  - [ ] **IMPROVE**: Refatorar mantendo a regressão verde.
+```
+
+Na seção 10, o Contrato CRUD aponta para T005, que implementa a operação.
+T001 prepara a tela e termina antes dos testes do servidor:
+
+```markdown
+#### Contrato CRUD
+
+As telas compartilham o PageHeader reutilizável.
+
+- **Operações**: criar
+- **criar**: formulário em seções para cadastrar empréstimo - Tarefa: T005
+```
+
+Confira `specsfy gate tasks 0001 --allow-draft`, `specsfy gate interface 0001`
+e `specsfy gate spec 0001` ao planejar. Após os REDs, rode
+`specsfy specs gate 0001 plan Passed`, `specsfy gate tasks 0001` sem
+`--allow-draft` e `specsfy specs transition 0001 planned`. O modo
+`implement` executa T005 no Ato IV com o ciclo RED, GREEN e REFACTOR.

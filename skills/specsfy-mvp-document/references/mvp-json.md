@@ -175,6 +175,23 @@ Array of numbered features:
 - `screens`: array of `{ name, route, roles, features, states, ui_components }`.
 - `entities`: array of `{ name, fields, relations, states }`.
 
+Os campos `entities[].fields`, `entities[].relations` e `entities[].states`
+são listas de textos (`string[]`). Use `[]` quando não houver itens. Cada
+campo ou relação ocupa um texto próprio, como neste exemplo de entidade:
+
+```json
+{
+  "name": "Empréstimo",
+  "fields": ["id: identificador", "objeto: texto", "devolucao_prevista: data"],
+  "relations": ["pertence a uma pessoa"],
+  "states": ["aberto", "devolvido"]
+}
+```
+
+Preserve essas listas ao gravar pelo comando `specsfy mvp set` (tool
+`mvp_set`) e confira a renderização com `specsfy mvp render` (tool
+`mvp_render`). Uma string única ou uma lista de objetos não atende ao formato.
+
 ### `sections` (all 37 canonical sections)
 
 Map keyed by the 37 canonical section IDs (matching `<!-- specsfy:mvp:<id> -->`

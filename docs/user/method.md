@@ -23,6 +23,11 @@ MVP -> Marca -> specs -> mockup e tema -> sistema
 
 Cada bloco gera artefatos salvos dentro do próprio repositório do projeto. Quando o projeto já tem código, você pode começar pelas specs ou importar o contexto existente antes de planejar novas entregas.
 
+Para começar sem MVP após a instalação inicial, use
+`specsfy project init --mvp skipped --project .`. O projeto começa na fase de
+especificação. O [primeiro projeto](getting-started.md) mostra como preparar
+`.env.testing`, gerar a chave e o build do Vite antes do primeiro teste.
+
 ## Uma única especificação: `spec.md` e `spec.json`
 
 Cada entrega escolhida possui uma única pasta normativa. O caminho permite reconhecer a sequência e o assunto ao listar o diretório de specs:
@@ -100,6 +105,9 @@ Definition Gate: Passed
 
 **Sua participação:** você navega pelas telas, comenta e aprova o mockup.
 
+Após `specsfy mockup init`, rode `npm install` para disponibilizar os pacotes
+de mockup adicionados ao projeto.
+
 **Gate:** o Ato II termina quando as telas, os estados e as sugestões de revisão estão aprovados via `specsfy mockup approve --spec <id>` (ou `specsfy specs gate <id> mockup Passed|Skipped|Pending|Failed`):
 
 ```text
@@ -129,6 +137,11 @@ Erro de sintaxe, dependência ausente ou ambiente quebrado não valem como RED.
 **O que entra:** cada tarefa de código segue o ciclo `RED -> GREEN -> REFACTOR`, com execução das suítes de teste em uma aba do [Herdr](./herdr.md), conferência de aceite, regressão completa, rastreabilidade entre requisitos e testes e atualização da documentação.
 
 **Sua participação:** você acompanha mudanças de escopo e confere o resultado, sem conduzir os ciclos de teste.
+
+Antes do Delivery Gate de uma spec com tela, compare o contrato do mockup com
+o aplicativo em execução. No exemplo Laravel, inicie `php artisan serve` e rode
+`specsfy compare --route /boas-vindas --project .` em outro terminal. Use a rota
+da sua spec e resolva as diferenças de página e props antes de avançar.
 
 **Gate:** o Ato IV termina com:
 

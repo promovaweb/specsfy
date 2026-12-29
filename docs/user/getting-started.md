@@ -22,8 +22,8 @@ pequena para observar o ciclo completo. O exemplo mostra cada skill
 separadamente para facilitar a consulta, embora o agente consiga fazer as
 transições na mesma conversa.
 
-O tutorial depende de três condições verificáveis. Confirme a instalação, abra
-o agente na raiz do projeto consumidor e rode a suíte Pest existente:
+O tutorial depende de três condições verificáveis. Confirme a instalação e abra
+o agente na raiz do projeto consumidor:
 
 - o CLI e o framework foram instalados conforme o
   [guia de instalação](installation.md).
@@ -37,6 +37,7 @@ projeto. Instale e execute o setup com o mesmo caminho:
 
 ```bash
 specsfy install --project apps/portal
+specsfy project init --mvp skipped --project apps/portal
 specsfy doctor --project apps/portal
 ```
 
@@ -45,6 +46,40 @@ specs, testes e código apenas nesse diretório. Ele não usa a raiz Git do Hub
 como destino por dedução. Antes de cada skill seguinte, o framework executa o
 setup novamente para verificar essa consistência, reutilizando o caminho já
 confirmado na conversa.
+
+O comando `project init --mvp skipped` registra a escolha de começar sem MVP
+e leva este projeto à fase de especificação. Use-o após a instalação inicial,
+antes de criar as specs. Preserve a fase de projetos que já têm trabalho em curso.
+Nos exemplos seguintes, `.` representa a raiz do aplicativo. Se continuar no
+Hub, substitua `--project .` por `--project apps/portal` e rode os comandos
+de PHP e npm nessa pasta por um subshell.
+
+## Prepare o primeiro teste
+
+Crie `.env.testing` na raiz do aplicativo com estas linhas, preservando qualquer
+configuração de testes já existente:
+
+```dotenv
+APP_ENV=testing
+APP_KEY=
+DB_CONNECTION=sqlite
+DB_DATABASE=:memory:
+```
+
+Gere a chave de teste. Em Laravel com Vite, instale as dependências e gere
+`public/build/manifest.json` quando ele ainda não existir:
+
+```bash
+php artisan key:generate --env=testing
+npm install
+npm run build
+specsfy gate database --project .
+specsfy test --project .
+```
+
+Execute o teste somente após a saída `SAFE` do gate. A suíte existente deve
+passar antes de iniciar a nova página. Falta de chave ou de manifest é um erro
+de preparação, não uma prova RED do comportamento solicitado.
 
 ## Capture uma entrada
 
@@ -166,13 +201,16 @@ rota da spec em `mockup/routes.json` (com `"spec": "0001"`), aplica o
 
 ```bash
 specsfy mockup init --project .
+npm install
 specsfy project phase mockup --project .
 specsfy mockup check --project .
 specsfy gate mockup 0001 --project .
 specsfy mockup approve --spec 0001 --project .
 ```
 
-`mockup init` cria o servidor de mockup e a pasta `mockup/`, `project phase mockup`
+`mockup init` acrescenta dependências ao `package.json`, mas não as instala.
+O `npm install` disponibiliza esses pacotes, inclusive o Faker usado pelos dados
+falsos. `mockup init` cria o servidor de mockup e a pasta `mockup/`, `project phase mockup`
 coloca o projeto na fase de mockup, `mockup check` valida `mockup/routes.json`,
 `gate mockup 0001` confere as variações (`default`, `empty` e `error`) da tela e
 `mockup approve` registra a sua aprovação:
@@ -240,6 +278,22 @@ Depois de cada tarefa de código, o agente chama a skill `specsfy-documentator`.
 skill reconstrói a documentação técnica em `docs/` a partir do sistema
 existente e executa o modo `--check`. O fluxo só retoma a implementação quando
 a documentação representar o código atual.
+
+Antes do Delivery Gate, inicie o aplicativo em um terminal na raiz do projeto:
+
+```bash
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Em outro terminal, compare a rota com o contrato do mockup aprovado:
+
+```bash
+specsfy compare --route /boas-vindas --url http://127.0.0.1:8000 --project .
+```
+
+A comparação precisa terminar sem diferenças de página Inertia, nomes ou tipos
+das props. Confira também a tela no navegador e corrija as diferenças antes
+de aprovar a entrega. Depois, encerre o servidor que você iniciou com `Ctrl+C`.
 
 No fechamento, a implementação verifica aceite, regressão, rastreabilidade,
 documentação e Definition of Done. Uma entrega comprovada termina com:
@@ -334,9 +388,8 @@ Agora conheça as [áreas do painel](./areas.md), configure os
 
 ## Justificativa de tamanho
 
-O tutorial acompanha uma única entrega desde a captura até o estado `Complete`.
-Manter o exemplo em uma página permite conferir como cada arquivo e gate é
-produzido pelo resultado da etapa anterior.
+O tutorial acompanha uma entrega desde a captura até o estado `Complete`,
+mostrando como cada arquivo e gate resulta da etapa anterior.
 
 ## Manutenção deste guia
 

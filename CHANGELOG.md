@@ -168,3 +168,8 @@ continua no `CHANGELOG.md` daquele repositório.
 - `specs change` encontra a versão anterior de uma spec que mudou de pasta.
 - Migration com SQLite em memória é comprovada pelos testes que recriam o banco.
 - Especialista de Inertia: não repete o layout que o `app.tsx` já aplica.
+- Guia do primeiro projeto: começo sem MVP, banco de teste, build, instalação dos
+  pacotes do mockup e comparação da tela com o app antes da entrega.
+- `specsfy-05-tasks` traz um exemplo completo da tela ao código de servidor.
+- `capture.mjs` aceita um navegador já instalado por `--executable-path`.
+- `mvp-json.md` diz quais campos são listas de textos.

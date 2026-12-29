@@ -29,12 +29,12 @@
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "e3b7397bcfa76bf53ac7b4e5acd2117bf2800e83f5040188aba0d2814c1576ce"
+      "computedHash": "f984d0864a3b9a812b0c13d5f3f1ebd4303fa3126b09162404d7987c935d2597"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "f28086cd547b2f6bd3da29a0cfe6f42cc212ac7cc2cf9c0f2cd914256f6e7709"
+      "computedHash": "d945016b4271b5bc209fcf99aa9ca5288a3a9b07d6af3a575e3242915db1ef89"
     },
     "specsfy-agent-builder": {
       "source": "../skills",
@@ -144,7 +144,7 @@
     "specsfy-design-review": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "3b93f03c72a12a184cbb0daf4cdc3ff7d6bdcf07559ad862db67ed3664f352fc"
+      "computedHash": "728040fb170faf40a1281cb0e88f3af7f8e4b815b163a33e7857af2198395d5f"
     },
     "specsfy-design-screens": {
       "source": "../skills",
@@ -199,7 +199,7 @@
     "specsfy-mvp-document": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "f9e82463d1659c57720824fb27abe63e3a5af91715f71e8d3c0fc98aa05ea1b8"
+      "computedHash": "a86d05e321ae5fdeb813d068045e5de6202a5d6325e3880e8c18775e8e6a5b00"
     },
     "specsfy-mvp-market": {
       "source": "../skills",
@@ -244,7 +244,7 @@
     "specsfy-setup": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "ba57d3bfa5050aeb04c4f020ae92221a41e4bbeb84580b5cc9f52b30738ff88c"
+      "computedHash": "19bb9b1e19fd6daf3079f69d3bbb770400bbed8e4d96b74316afa43521fff956"
     },
     "specsfy-specialist-application-security": {
       "source": "../specialists",

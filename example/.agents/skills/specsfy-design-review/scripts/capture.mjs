@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 /**
- * Captures a page with the project's own Playwright, one PNG per viewport and
- * theme, in `.specsfy/visual/<name>/`. `manifest.json` in the same folder
- * records, per capture, horizontal overflow, console and page errors,
- * unfinished images and the document height.
+ * Captura uma página com o Playwright do projeto, um PNG por viewport e tema
+ * em `.specsfy/visual/<name>/`. O manifesto registra overflow, erros de console
+ * e da página, imagens incompletas e altura do documento por captura.
  *
  *   node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> \
  *     --viewport mobile,tablet,desktop,wide --theme light,dark --name orders-r1
  *
  * Options: --viewport <names or WxH>, --theme light|dark (comma list),
  * --reduced-motion, --fold (only the first screen), --name <folder>,
- * --project <dir>. Exit codes: 0 captured, 2 wrong usage, 3 Playwright or its
+ * --project <dir>, --executable-path <file> (precedência sobre a variável
+ * PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH). Não procura navegadores no sistema.
+ * Exit codes: 0 captured, 2 wrong usage, 3 Playwright or its
  * browser missing, 5 page unreachable, 10 captured with horizontal overflow.
  */
-import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
+import { mkdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,10 +23,10 @@ import { fileURLToPath } from "node:url";
 export const VIEWPORTS = { mobile: [390, 844], tablet: [820, 1180], desktop: [1440, 900], wide: [1920, 1080] };
 const THEMES = ["light", "dark"];
 
-/** Reads the arguments; throws with a message a person can act on. */
+/** Lê argumentos e o navegador explícito. A flag prevalece sobre a variável. */
 export function parseArguments(argv) {
-  const options = { url: undefined, viewports: ["mobile", "desktop"], themes: ["light"], reducedMotion: false, fold: false, name: "capture", project: process.cwd() };
-  const values = { "--viewport": "viewports", "--theme": "themes", "--name": "name", "--project": "project" };
+  const options = { url: undefined, viewports: ["mobile", "desktop"], themes: ["light"], reducedMotion: false, fold: false, name: "capture", project: process.cwd(), executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined };
+  const values = { "--viewport": "viewports", "--theme": "themes", "--name": "name", "--project": "project", "--executable-path": "executablePath" };
   for (let i = 0; i < argv.length; i += 1) {
     const argument = argv[i];
     if (argument === "--reduced-motion") options.reducedMotion = true;
@@ -63,11 +64,21 @@ async function main() {
   let options;
   try { options = parseArguments(process.argv.slice(2)); } catch (error) { console.error(`error: ${error.message}`); return 2; }
   const project = resolve(options.project);
+  if (options.executablePath) {
+    options.executablePath = resolve(options.executablePath);
+    try {
+      if (!statSync(options.executablePath).isFile()) throw new Error("not a file");
+    } catch {
+      console.error(`error: browser executable is not an existing file: ${options.executablePath}`);
+      return 2;
+    }
+  }
   const install = "run in the project: npm install --save-dev playwright && npx playwright install chromium";
+  const browserHelp = `${install}; or point to an existing browser with --executable-path <file> or PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`;
   const chromium = loadPlaywright(project);
   if (!chromium) { console.error(`error: Playwright is not installed; ${install}`); return 3; }
   let browser;
-  try { browser = await chromium.launch(); } catch (error) { console.error(`error: the browser did not start; ${install}\n${error.message.split("\n")[0]}`); return 3; }
+  try { browser = await chromium.launch(options.executablePath ? { executablePath: options.executablePath } : {}); } catch (error) { console.error(`error: the browser did not start; ${browserHelp}\n${error.message.split("\n")[0]}`); return 3; }
   const folder = join(project, ".specsfy", "visual", options.name);
   mkdirSync(folder, { recursive: true });
   const captures = [];

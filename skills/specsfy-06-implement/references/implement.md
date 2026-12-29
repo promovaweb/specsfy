@@ -205,6 +205,12 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
      com saída zero no comentário `specsfy:evidence` da tarefa usando
      `specsfy tasks evidence <spec> <tarefa> --refs ... --files ... --command "<run>=<exit>"`
      (tool MCP `tasks_evidence`).
+     Com `.env.testing` em SQLite (`DB_CONNECTION=sqlite`) e
+     `DB_DATABASE=:memory:`, use `specsfy test` com `RefreshDatabase` ou
+     `DatabaseMigrations` para aplicar e conferir no mesmo processo.
+     Registre saída zero, migration e arquivo de teste em `files`.
+     `migrate:status` em outro processo consulta outro banco em memória.
+     Essa alternativa não altera a regra dos bancos persistentes.
    - `[DOC]` ou `[OPS]`: produza a comprovação específica pedida.
 5. **Contexto.** Depois de alterar produção, rode:
 
@@ -283,7 +289,8 @@ pela metade.
 
 Uma tarefa `[MIGRATION]` não fecha só porque o model, a query ou o teste
 existe. `specsfy gate evidence <spec>` exige o arquivo da migration, o comando
-que a aplicou e a consulta que confirma seu estado; se faltar algum, `EXECUTE`,
+que a aplicou e a consulta que confirma seu estado, ou o teste com trait e
+saída zero no SQLite em memória descrito acima. Se faltar a comprovação, `EXECUTE`,
 `VERIFY` e a tarefa continuam abertos.
 
 Tarefas `[P]` podem ser agrupadas quando não tocam os mesmos arquivos ou

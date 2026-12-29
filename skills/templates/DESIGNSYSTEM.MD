@@ -503,6 +503,6 @@ revisão visual.
 | Versão | Data | Alteração | Alcance |
 | --- | --- | --- | --- |
 | 1.0.0 | A preencher | Criação dos defaults de SaaS e dos cenários CRUD | Produto |
-| 2.0.0 | A preencher | Tema do projeto, componentes e exemplos adotados e consulta ao Designfy 0.3.1 | Produto |
+| 2.0.0 | A preencher | Tema do projeto, componentes e exemplos adotados e consulta às skills nativas specsfy-design-* | Produto |
 
 <!-- markdownlint-enable MD013 -->

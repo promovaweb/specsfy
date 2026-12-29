@@ -78,6 +78,14 @@ node .agents/skills/specsfy-design-review/scripts/capture.mjs <url> --viewport 3
 Also capture loading, empty, error, and open-overlay states. Verify the
 manifest shows no unfinished images. Exit code 10 means horizontal overflow.
 
+Se o Chromium esperado pelo Playwright não estiver instalado, instale-o com
+`npx playwright install chromium` ou indique um navegador existente com
+`--executable-path /caminho/do/chromium`. A variável
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` também aceita esse caminho. A flag
+prevalece sobre a variável. O script confere se o arquivo existe e informa
+o caminho inválido antes de iniciar o navegador. Ele não procura navegadores
+no cache nem escolhe outro executável automaticamente.
+
 ### 3. Read `manifest.json`
 
 Check `overflowX`, `consoleErrors`, `pageErrors`, `documentHeight`, and

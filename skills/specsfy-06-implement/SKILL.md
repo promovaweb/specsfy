@@ -77,6 +77,21 @@ Via MCP, use `gate_database` (fallback: `node .agents/skills/specsfy-setup/scrip
 
 Every migration includes a `SPEC-NNNN` comment linking it to the spec. After applying a migration on the test DB, run `specsfy database sync` (`database_sync`) and `specsfy database check` (`database_check`), confirming in `specsfy database show` that planned lines became applied. Any `type-mismatch`, `nullable-mismatch`, or `pending-drop` warning must be resolved in the migration or via `specsfy-update-spec` before closing the task.
 
+Quando `.env.testing` declarar `DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:`,
+comprove a tarefa `[MIGRATION]` com `specsfy test` e saída zero. O arquivo de
+teste usa `RefreshDatabase` ou `DatabaseMigrations` para aplicar e conferir
+a migration no mesmo processo. Registre a migration e o teste em `files`
+com `specsfy tasks evidence` (tool `tasks_evidence`). Não use `migrate:status`
+em outro processo para conferir esse banco, pois a memória não é compartilhada.
+Nos demais bancos, preserve a aplicação e a consulta de estado separadas,
+com os comandos aprovados pelo gate do banco. `database sync` e `database check`
+continuam obrigatórios para conferir o mapa de dados.
+
+Antes da primeira alteração de produção, use
+`specsfy specs transition <id> in-progress` (tool `spec_transition`).
+O CLI e a pasta usam `in-progress`. `Status: Implementing` é somente o valor
+do campo `Status` na spec.
+
 ## Mandatory Test Execution Queue
 
 Always run tests through `specsfy testing run` (`testing_run`) or `specsfy test` (`project_test`)—**never** invoke the stack test runner directly (`php artisan test`, `go test`, `cargo test`, `bun test`, `npm test`, `vitest`, `playwright`). Specsfy coordinates a machine-wide FIFO test queue (default `1` concurrent run across all projects, plus one lock per project) so parallel agents do not overload the machine. If another run is active, wait in the queue—Specsfy starts your run automatically when a slot opens and removes stale locks from dead processes automatically (`specsfy testing queue` inspects who is running and waiting).

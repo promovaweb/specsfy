@@ -24,6 +24,10 @@ catálogo reconhece Laravel:
 specsfy install --project . --detected
 ```
 
+Se quiser começar direto pelas specs, sem entrevista de MVP, rode
+`specsfy project init --mvp skipped --project .` após a instalação inicial.
+Preserve o fluxo e a fase quando o projeto já tiver trabalho em curso.
+
 Para revisar a recomendação sem instalar arquivos, use `skills detect`. A saída
 deve incluir `specsfy-specialist-laravel` quando `artisan` ou a dependência do
 framework for encontrada:
@@ -97,8 +101,8 @@ a configuração ser corrigida. Já `IGNORED` descarta o comando sem solicitar
 autorização
 para forçá-lo.
 
-Quando houver uma migration planejada, aplique-a no banco de teste protegido e
-confirme o resultado antes de concluir a tarefa:
+Quando houver uma migration planejada e o banco de teste for persistente,
+aplique-a no banco protegido e confirme o resultado antes de concluir a tarefa:
 
 ```bash
 php artisan migrate --env=testing
@@ -115,7 +119,12 @@ aceita um comando de teste com saída zero (`php artisan test`,
 conferência, desde que um arquivo de teste listado em `files` da tarefa ou da
 spec use `RefreshDatabase` ou `DatabaseMigrations`.
 
-1. Em Laravel com Pest, o CLI oferece:
+Em Laravel com Vite, confira `public/build/manifest.json`. Se estiver ausente,
+rode `npm install` e `npm run build` na raiz do aplicativo antes do primeiro
+teste. Sem o manifest, as páginas podem falhar antes de executar o comportamento
+que você pretende testar.
+
+Em Laravel com Pest, o CLI oferece:
 
 ```bash
 specsfy test --project .
@@ -124,6 +133,13 @@ specsfy test --project .
 O CLI detecta `artisan` e `pestphp/pest`, chama `php artisan test` e preserva o
 exit code, sem receber uma string arbitrária de shell. A verificação anterior
 continua obrigatória antes desse comando.
+
+Ao executar `specsfy mockup init`, rode `npm install` em seguida para instalar
+os pacotes acrescentados ao `package.json`. Antes do Delivery Gate de uma
+entrega com tela, mantenha o app em execução com `php artisan serve` e compare
+o contrato usando `specsfy compare --route /boas-vindas --project .`, substituindo
+a rota pela rota da sua spec. O [primeiro projeto](getting-started.md) mostra
+a sequência com dois terminais e o endereço explícito do servidor.
 
 ## O que o especialista acrescenta
 

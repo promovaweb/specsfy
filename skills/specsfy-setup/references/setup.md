@@ -413,6 +413,11 @@ Esta regra é inegociável, porque um teste no banco errado apaga dados reais:
   chave, os testes que já vêm com o Laravel falham.
 - `RefreshDatabase` e `DatabaseMigrations` passam somente com SQLite em memória.
   Se o script informar outra fonte apontando para outro banco, corrija a fonte.
+- Em projeto com Vite, confira `public/build/manifest.json`. Se não existir,
+  rode `npm install` quando faltarem dependências e `npm run build` na raiz
+  confirmada antes do primeiro `specsfy test`. Confirme que o build terminou
+  com saída zero e criou o manifest. Uma falha de preparação não serve como
+  RED. O gate do banco continua obrigatório antes de executar o teste.
 - `PENDING` impede qualquer teste focal, suíte ou regressão. Corrija o
   ambiente, repita a conferência e continue só após `SAFE`. Nenhum teste roda
   no banco de desenvolvimento, nem para diagnóstico.

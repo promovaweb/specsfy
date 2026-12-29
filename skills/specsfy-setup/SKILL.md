@@ -88,6 +88,10 @@ GitHub Spec Kit (`sync_speckit_context.mjs`) roda dentro do
   produção nem dado pessoal sensível.
 - Em Laravel (PHP, Go ou Rust), nenhum teste roda antes de `specsfy gate database` retornar
   `SAFE`, e comandos que apagam banco ou schema são sempre ignorados.
+- Em projeto com Vite, confira `public/build/manifest.json`. Se estiver ausente,
+  rode `npm install` quando faltarem dependências e `npm run build` na raiz
+  confirmada antes do primeiro `specsfy test`. Corrija falhas do build antes
+  de continuar. Manifest ausente não comprova RED de uma funcionalidade.
 - Feche cada modo com `specsfy context monitor --project <raiz> --check` e
   resolva todo `PENDING` antes de devolver o controle. Em cópia sem Git,
   siga a recuperação de `BASELINE` descrita em
