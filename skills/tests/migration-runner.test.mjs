@@ -118,6 +118,72 @@ test('#57: paths declara a pasta das migrations nos dois validadores', t => {
   assert.ok(other.evidence.some(error => error.includes('migration não aparece')));
 });
 
+test('SQLite :memory: no .env.testing aceita comando de teste com RefreshDatabase ou DatabaseMigrations', t => {
+  const runCase = ({ envTesting, commands, testContent, testInOtherTask = false, exit = 0 }) => {
+    const root = mkdtempSync(join(tmpdir(), 'specsfy-migration-memory-'));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    mkdirSync(join(root, 'database/migrations'), { recursive: true });
+    mkdirSync(join(root, 'tests/Feature'), { recursive: true });
+    writeFileSync(join(root, 'database/migrations/2026_12_28_000001_create_visits_table.php'), '<?php return new class {};\n');
+    writeFileSync(join(root, 'tests/Feature/VisitsTest.php'), testContent);
+    if (envTesting !== null) writeFileSync(join(root, '.env.testing'), envTesting);
+    const migFiles = testInOtherTask
+      ? ['database/migrations/2026_12_28_000001_create_visits_table.php']
+      : ['database/migrations/2026_12_28_000001_create_visits_table.php', 'tests/Feature/VisitsTest.php'];
+    const migEvidence = { task: 'T001', refs: ['FR-001'], files: migFiles, commands: commands.map(run => ({ run, exit })) };
+    const extraTask = testInOtherTask
+      ? `- [x] T002 [CODE] Testar comando — Refs: FR-001 — Depends: T001\n<!-- specsfy:evidence ${JSON.stringify({ task: 'T002', refs: ['FR-001'], files: ['tests/Feature/VisitsTest.php'], commands: [{ run: 'php artisan test', exit: 0 }] })} -->\n`
+      : '';
+    const spec = join(root, 'spec.md');
+    writeFileSync(
+      spec,
+      `| Evidence Contract | 1 |\n- **FR-001**: Criar tabela visits.\n- [x] T001 [CODE] [MIGRATION] Criar database/migrations/2026_12_28_000001_create_visits_table.php — Refs: FR-001 — Depends: none\n<!-- specsfy:evidence ${JSON.stringify(migEvidence)} -->\n${extraTask}`,
+    );
+    const result = spawnSync(process.execPath, [verifier, spec, root, '--json'], { encoding: 'utf8', cwd: root });
+    assert.equal(result.stderr, '');
+    return { code: result.status, ...JSON.parse(result.stdout) };
+  };
+
+  const memoryEnv = 'APP_ENV=testing\nDB_CONNECTION=sqlite\nDB_DATABASE=:memory:\n';
+  for (const cmd of ['php artisan test', 'vendor/bin/pest', 'vendor/bin/phpunit', 'specsfy test']) {
+    const ok = runCase({ envTesting: memoryEnv, commands: [cmd], testContent: '<?php use Illuminate\\Foundation\\Testing\\RefreshDatabase;\nuses(RefreshDatabase::class);\n' });
+    assert.equal(ok.code, 0, `${cmd}: ${JSON.stringify(ok)}`);
+  }
+
+  const fromSpecFile = runCase({
+    envTesting: memoryEnv,
+    commands: ['php artisan test --filter=VisitsTest'],
+    testContent: '<?php use Illuminate\\Foundation\\Testing\\DatabaseMigrations;\nclass VisitsTest { use DatabaseMigrations; }\n',
+    testInOtherTask: true,
+  });
+  assert.equal(fromSpecFile.code, 0, JSON.stringify(fromSpecFile));
+
+  const withoutTrait = runCase({ envTesting: memoryEnv, commands: ['php artisan test'], testContent: '<?php test("ok", fn () => expect(true)->toBeTrue());\n' });
+  assert.equal(withoutTrait.code, 1, JSON.stringify(withoutTrait));
+
+  const withFileSqlite = runCase({
+    envTesting: 'APP_ENV=testing\nDB_CONNECTION=sqlite\nDB_DATABASE=database/testing.sqlite\n',
+    commands: ['php artisan test'],
+    testContent: '<?php use Illuminate\\Foundation\\Testing\\RefreshDatabase;\n',
+  });
+  assert.equal(withFileSqlite.code, 1, JSON.stringify(withFileSqlite));
+
+  const withPgsql = runCase({
+    envTesting: 'APP_ENV=testing\nDB_CONNECTION=pgsql\nDB_DATABASE=app_test\n',
+    commands: ['php artisan test'],
+    testContent: '<?php use Illuminate\\Foundation\\Testing\\RefreshDatabase;\n',
+  });
+  assert.equal(withPgsql.code, 1, JSON.stringify(withPgsql));
+
+  const nonZeroExit = runCase({
+    envTesting: memoryEnv,
+    commands: ['php artisan test'],
+    testContent: '<?php use Illuminate\\Foundation\\Testing\\RefreshDatabase;\n',
+    exit: 1,
+  });
+  assert.equal(nonZeroExit.code, 1, JSON.stringify(nonZeroExit));
+});
+
 for (const paths of [[], 'banco', [''], ['/etc'], ['../fora'], ['.'], [42]]) {
   test('#57: paths inválido falha com diagnóstico: ' + JSON.stringify(paths), t => {
     const result = verify(t, { paths, ...custom }, customCommands);

@@ -63,6 +63,38 @@ test('analisador de mudança aceita spec aberta por um link simbólico do reposi
   assert.equal(JSON.parse(result.stdout).reopen_from, 'Ato I');
 });
 
+test('analisador de mudança localiza a spec em outra pasta de estado da base após reabertura', t => {
+  const root = temporary(t);
+  const original = '### 3. Escopo e atores\n\nOriginal\n';
+  put(root, 'specs/completed/0001-boas-vindas/spec.md', original);
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { stdio: 'pipe' });
+  git('init', '--quiet'); git('add', '.');
+  git('-c', 'user.email=test@specsfy.local', '-c', 'user.name=Specsfy Test', 'commit', '--quiet', '-m', 'base');
+  const reopened = put(root, 'specs/draft/0001-boas-vindas/spec.md', original.replace('Original', 'Corte em 40 caracteres'));
+  const result = node(script('specsfy-update-spec', 'analyze_change'), [reopened, '--base', 'HEAD', '--mode', 'impact', '--json'], { cwd: root });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.result, 'passed');
+  assert.equal(payload.reopen_from, 'Ato I');
+});
+
+test('analisador de mudança recusa e lista quando há mais de uma pasta de estado com o mesmo slug na base', t => {
+  const root = temporary(t);
+  const original = '### 3. Escopo e atores\n\nOriginal\n';
+  put(root, 'specs/completed/0001-boas-vindas/spec.md', original);
+  put(root, 'specs/review/0001-boas-vindas/spec.md', original);
+  const git = (...args) => execFileSync('git', ['-C', root, ...args], { stdio: 'pipe' });
+  git('init', '--quiet'); git('add', '.');
+  git('-c', 'user.email=test@specsfy.local', '-c', 'user.name=Specsfy Test', 'commit', '--quiet', '-m', 'base');
+  const reopened = put(root, 'specs/draft/0001-boas-vindas/spec.md', original.replace('Original', 'Corte em 40 caracteres'));
+  const result = node(script('specsfy-update-spec', 'analyze_change'), [reopened, '--base', 'HEAD', '--mode', 'impact', '--json'], { cwd: root });
+  assert.equal(result.status, 2, result.stdout + result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.result, 'error');
+  assert.match(payload.errors.join('\n'), /specs\/review\/0001-boas-vindas\/spec\.md/);
+  assert.match(payload.errors.join('\n'), /specs\/completed\/0001-boas-vindas\/spec\.md/);
+});
+
 test('rastreabilidade ignora cópias do repositório em .claude/worktrees', t => {
   const root = temporary(t);
   const spec = put(root, 'specs/specs/0001-example/spec.md', '#### US-001 — Example\n#### AC-001 — Example\n- **FR-001**: Example.\n');

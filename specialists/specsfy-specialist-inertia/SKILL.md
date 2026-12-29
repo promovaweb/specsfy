@@ -125,9 +125,8 @@ Combine com `specsfy-specialist-mockup-data` ao criar rotas no modo `mockup-firs
 - Chamar `fetch` ou `axios` em `useEffect` para carregar os dados principais de
   uma página Inertia: duplica o ciclo de vida, quebra o histórico do navegador
   e ignora o protocolo `X-Inertia` e o mockup.
-- Embrulhar o layout dentro do `return` da página em vez de usar layout
-  persistente: a cada clique de navegação, o layout inteiro desmonta e perde
-  rolagem, menu aberto e estado de busca.
+- Embrulhar `<AppLayout>` dentro do `return` da página quando `resources/js/app.tsx` já aplica `AppLayout` pelo callback global `layout(name)` (padrão do starter kit Laravel com Inertia v3): o layout é renderizado duas vezes e duplica a barra lateral tanto na aplicação quanto no mockup. Quando `app.tsx` já define o layout global, devolva só o conteúdo da página e passe props do layout (como `breadcrumbs`) via `Page.layout = { breadcrumbs: [...] }`.
+- Embrulhar o layout dentro do `return` da página em projetos Inertia v2 em vez de usar layout persistente: a cada clique de navegação, o layout inteiro desmonta e perde rolagem, menu aberto e estado de busca.
 - Responder `302 Found` a uma requisição `PUT`, `PATCH` ou `DELETE` vinda do
   Inertia: o cliente HTTP segue o redirecionamento mantendo o método original
   e acerta a rota de destino com o verbo errado.

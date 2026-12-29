@@ -54,12 +54,41 @@ createInertiaApp({
 });
 ```
 
+Nesse padrão (usado pelo starter kit atual do Laravel com Inertia v3), o
+`app.tsx` já envolve todas as páginas autenticadas com `AppLayout` tanto na
+aplicação quanto no mockup do Specsfy (que carrega o mesmo `resources/js/app.tsx`).
+Nunca envolva o retorno JSX da página em `<AppLayout>...</AppLayout>`, porque
+isso aplica o shell duas vezes e duplica a barra lateral. Para passar props ao
+layout global (como `breadcrumbs`), atribua o objeto em `Page.layout`:
+
+```tsx
+import { Head } from '@inertiajs/react';
+
+export default function CreateLoan() {
+  return (
+    <>
+      <Head title="Cadastrar empréstimo" />
+      <section>...</section>
+    </>
+  );
+}
+
+CreateLoan.layout = {
+  breadcrumbs: [
+    { title: 'Painel', href: '/dashboard' },
+    { title: 'Cadastrar empréstimo', href: '/loans/create' },
+  ],
+};
+```
+
 Quando usar cada opção:
-- Se o projeto já configura `layout: (name) => ...` em `app.tsx` (Inertia v3),
-  siga a convenção global e use `Page.layout` apenas para exceções pontuais.
-- Se o projeto está na v2 ou usa páginas compartilhadas com o mockup isolado,
-  anexar `Page.layout` na própria página ou configurar um fallback padrão no
-  `resolve` garante persistência nos dois ambientes.
+- Confira sempre `resources/js/app.tsx` antes de criar uma página. Se ele já
+  configura `layout: (name) => ...` (Inertia v3), não importe nem renderize
+  `<AppLayout>` no `return` da página; use `Page.layout = { ... }` para passar
+  props ao layout global ou `Page.layout = null` para telas sem layout.
+- Se o projeto está na v2 (sem `layout(name)` global em `app.tsx`), anexe
+  `Page.layout = (page) => <AppLayout>{page}</AppLayout>` na própria página ou
+  configure um fallback padrão no `resolve`.
 
 ## 3. Navegação com `<Link>` e `<Head>`
 

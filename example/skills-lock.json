@@ -29,12 +29,12 @@
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "8998cd9660331f85014f5c7c6155b17b646f6f56387e7508519cd06aebad74e2"
+      "computedHash": "e3b7397bcfa76bf53ac7b4e5acd2117bf2800e83f5040188aba0d2814c1576ce"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "91e80a872a32a6e30096f2ab4249353fd0b083abd202942239df3f4504370731"
+      "computedHash": "f28086cd547b2f6bd3da29a0cfe6f42cc212ac7cc2cf9c0f2cd914256f6e7709"
     },
     "specsfy-agent-builder": {
       "source": "../skills",
@@ -339,7 +339,7 @@
     "specsfy-update-spec": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "e223cf5e128f10683a25b05e41344dedac2169e3a861c7d2d4b275e5881637ae"
+      "computedHash": "9712307ad4d407e47de6957020bd2c1cbd0eeb05a072385f42e912b98a2a8cc1"
     }
   }
 }

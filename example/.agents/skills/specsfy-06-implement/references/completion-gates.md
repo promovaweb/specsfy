@@ -24,7 +24,14 @@
   `migrate:status`) e os do Laravel for Rust (`cargo run -- migrate` e
   `migrate:status`), Rails (`rails db:migrate` e `db:migrate:status`) e Alembic
   (`alembic upgrade` e `alembic current`); outro runner (`apply` e `status`) ou
-  outra pasta de migrations (`paths`) vai em `.specsfy/migrations.json`.
+  outra pasta de migrations (`paths`) vai em `.specsfy/migrations.json`. Quando
+  o `.env.testing` usa SQLite em memória (`DB_CONNECTION=sqlite` e
+  `DB_DATABASE=:memory:`), `migrate` e `migrate:status` rodam em processos
+  separados sobre bancos descartados; só nesse caso o validador aceita um
+  comando de teste com saída zero (`php artisan test`, `vendor/bin/pest`,
+  `vendor/bin/phpunit` ou `specsfy test`) como aplicação e conferência, desde
+  que um arquivo de teste listado em `files` da tarefa ou da spec use
+  `RefreshDatabase` ou `DatabaseMigrations`.
 - A micro-retrospectiva registrou melhoria aplicada ou ausência justificada.
 
 ## Por história

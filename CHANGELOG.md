@@ -124,6 +124,8 @@ continua no `CHANGELOG.md` daquele repositório.
   código, e recusa se algum apontar para outro banco.
 - Tela sem cadastro declara `Contrato CRUD: Não aplicável` com o motivo. O gate
   recusa quando a spec grava, edita ou apaga registros.
+- Tarefas `[DESIGN]` do mockup são concluídas e aprovadas antes do plano e dos
+  testes. Tarefa `[CODE]` continua exigindo o teste em vermelho antes.
 
 ### Removido
 
@@ -163,4 +165,6 @@ continua no `CHANGELOG.md` daquele repositório.
 - As mensagens dos validadores dizem o que escrever, com um exemplo.
 - Guia: 22 agentes, 17 abas da TUI, códigos de saída 11 a 15, os dois
   `migrate --check` e os comandos do mockup no primeiro projeto.
-
+- `specs change` encontra a versão anterior de uma spec que mudou de pasta.
+- Migration com SQLite em memória é comprovada pelos testes que recriam o banco.
+- Especialista de Inertia: não repete o layout que o `app.tsx` já aplica.

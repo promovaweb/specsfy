@@ -107,7 +107,13 @@ php artisan migrate:status --env=testing
 
 O registro da tarefa precisa conter o caminho exato da migration e a saída com
 exit code zero dos dois comandos. Criar um model, alterar uma consulta ou fazer
-os testes passarem não substitui essa conferência.
+os testes passarem não substitui essa conferência em bancos persistentes. Só
+quando `.env.testing` usa SQLite em memória (`DB_CONNECTION=sqlite` e
+`DB_DATABASE=:memory:`), onde processos separados perdem o banco, o validador
+aceita um comando de teste com saída zero (`php artisan test`,
+`vendor/bin/pest`, `vendor/bin/phpunit` ou `specsfy test`) como aplicação e
+conferência, desde que um arquivo de teste listado em `files` da tarefa ou da
+spec use `RefreshDatabase` ou `DatabaseMigrations`.
 
 1. Em Laravel com Pest, o CLI oferece:
 

@@ -22,8 +22,8 @@
     "specsfy-05-tasks": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.887557+00:00",
-      "content_sha256": "9159fa8d1018d7cb16d52da5418524f072b7f240cefe3dd354b62907ce58f625",
-      "updated_at": "2026-12-29T03:04:03.213Z"
+      "content_sha256": "26855542a0281b3a1e117cc260a7e055a7432e94bb65a328db778ecfcb33a79c",
+      "updated_at": "2026-12-29T03:40:48.673Z"
     },
     "specsfy-specialist-laravel": {
       "source": "specialists",
@@ -82,8 +82,8 @@
     "specsfy-update-spec": {
       "source": "base",
       "installed_at": "2026-07-28T22:38:58.466104+00:00",
-      "content_sha256": "21141762e16082482ae9e85c623c0da583761c63d3e5a26ef9f40cecd34af5af",
-      "updated_at": "2026-12-29T03:04:03.213Z"
+      "content_sha256": "86b4916d72f73fdf356e7cf28995b4aa43bd4289d0a761a76e0f3f5a8bb2a3af",
+      "updated_at": "2026-12-29T03:40:48.673Z"
     },
     "specsfy-interviewer": {
       "source": "base",
@@ -100,8 +100,8 @@
     "specsfy-06-implement": {
       "source": "base",
       "installed_at": "2026-11-20T15:22:56.149Z",
-      "content_sha256": "e6853332e96541ccb902ccb17f9c5bd6d5bdefdd01d272fe3312deac4db631e1",
-      "updated_at": "2026-12-29T03:04:03.213Z"
+      "content_sha256": "de2238b8199a62dd85144e9ff6d8b9473f1f7effcd4910533a8580e339104cb1",
+      "updated_at": "2026-12-29T03:40:48.673Z"
     },
     "specsfy-specialist-ui-components": {
       "source": "specialists",

@@ -16,7 +16,7 @@ const components = "specsfy-specialist-ui-components (components)";
  * anotação de `ui-components`.
  */
 function materializesReact(task, reactStack, inInterfacePhase) {
-  if (!task.tags.has("CODE") || task.tags.has("TEST") || task.tags.has("MIGRATION")) return false;
+  if (!(task.tags.has("CODE") || task.tags.has("DESIGN")) || task.tags.has("TEST") || task.tags.has("MIGRATION")) return false;
   const execute = task.checklist.find(({ key }) => key === "EXECUTE")?.text ?? "";
   const work = `${task.description} ${execute}`;
   if (/\.(?:jsx|tsx)\b|\b(?:telas?|páginas?|componentes?|formulários?) React\b/iu.test(work)) return true;

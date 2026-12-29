@@ -21,9 +21,12 @@ seção 10:
 | story | `resources/js/components/<nome>.stories.tsx` | uma story por variação e estado do componente |
 | página | `resources/js/pages/<recurso>/<tela>.tsx` | a página Inertia que compõe os componentes e recebe as props |
 
-- Mantenha a regra TDD: cada tarefa `[CODE]` de interface depende de um
-  `[TEST] [TDD]` que exercita a tela ou o componente com os dados falsos,
-  por teste de componente no runner do projeto ou por interação da story.
+- Use a tag `[DESIGN]` nas tarefas da rodada de interface (Ato II). Elas podem
+  ser concluídas e aprovadas via `specsfy mockup approve` sem depender dos
+  testes de servidor do Ato III. Uma tarefa `[DESIGN]` não pode citar caminhos
+  de servidor (`app/`, `routes/`, `database/`); qualquer tarefa `[CODE]`
+  (inclusive com `[UI]`) continua exigindo predecessor `[TEST] [TDD]` com RED
+  observado.
 - Cada tarefa de story leva no `EXECUTE` a geração da story inicial com
   `specsfy storybook scaffold <componente>` (tool `storybook_scaffold`),
   completada com uma story por variação e estado do componente.
@@ -41,11 +44,11 @@ seção 10:
 Exemplo:
 
 ```markdown
-- [ ] T010 [CODE] [US-001] Gerar os dados falsos de /customers na função index de mockup/data/customers.ts com as variações default, empty, many e error — Refs: US-001, FR-001, AC-001 — Depends: T004
+- [ ] T010 [DESIGN] [US-001] Gerar os dados falsos de /customers na função index de mockup/data/customers.ts com as variações default, empty, many e error — Refs: US-001, FR-001, AC-001 — Depends: none
   - Especialista: specsfy-specialist-mockup-data (data)
-- [ ] T011 [CODE] [US-001] Criar o componente CustomerTable e sua story em resources/js/components/customer-table.tsx — Refs: US-001, FR-001, AC-001, AC-002 — Depends: T005, T010
+- [ ] T011 [DESIGN] [US-001] Criar o componente CustomerTable e sua story em resources/js/components/customer-table.tsx — Refs: US-001, FR-001, AC-001, AC-002 — Depends: T010
   - Especialista: specsfy-specialist-ui-components (components)
-- [ ] T012 [CODE] [US-001] Montar a página Customers/Index em resources/js/pages/customers/index.tsx — Refs: US-001, FR-001, AC-001, AC-002, AC-003 — Depends: T006, T011
+- [ ] T012 [DESIGN] [US-001] Montar a página Customers/Index em resources/js/pages/customers/index.tsx — Refs: US-001, FR-001, AC-001, AC-002, AC-003 — Depends: T011
   - Especialista: specsfy-specialist-inertia (pages)
 ```
 
