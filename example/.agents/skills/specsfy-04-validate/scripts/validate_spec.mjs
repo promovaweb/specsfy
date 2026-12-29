@@ -47,7 +47,7 @@ const crudOperations = new Map([
   ["criar", {
     control: formOrAction, action: /\b(?:criar|criação|cadastrar|cadastro|incluir|inclusão)\b/i,
     label: "formulário ou ação de criação",
-    terms: "`formulário`/`ação`/`botão` e `criar`/`criação`/`cadastrar`/`incluir`",
+    terms: "`formulário`/`ação`/`botão` e `criar`/`criação`/`cadastrar`/`cadastro`/`incluir`",
     example: "formulário para criar registro",
   }],
   ["editar", {
@@ -111,6 +111,30 @@ function crudListingAlternatives(body) {
     if (!/\bContrato\s+CRUD\b/iu.test(block)) continue;
     for (const match of block.matchAll(/`([A-Za-z][A-Za-z0-9_./-]*)`/gu)) add(match[1]);
     for (const match of block.matchAll(/\b([A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*)\b/gu)) add(match[1]);
+  }
+  return found;
+}
+
+/** Extrai o componente de cabeçalho de página declarado na spec (ex.: `PageHeader: Heading`). */
+function declaredHeaderComponents(body) {
+  const found = [];
+  const seen = new Set();
+  const add = (candidate) => {
+    const clean = (candidate ?? "").trim().replace(/^[`*]+|[`*,.;:!?]+$/gu, "");
+    const key = clean.toLowerCase();
+    if (!clean || seen.has(key) || nonComponentTerms.has(key)) return;
+    // "PageHeader: Nenhum" or "PageHeader: Não" denies the header; it does not name a component.
+    if (!/^[A-Z][A-Za-z0-9_.-]+$/u.test(clean) || /^(?:nenhum|nenhuma|sem|nada|ausente|pendente|none)$/u.test(key)) return;
+    seen.add(key);
+    found.push(clean);
+  };
+  const patterns = [
+    /(?:\*\*PageHeader\*\*|`?PageHeader`?)[ \t]*[:=][ \t]*`?([A-Z][A-Za-z0-9_.-]*)(?![\p{L}\p{N}_])`?/gu,
+    /(?:\*\*PageHeader\*\*|`?PageHeader`?)[ \t]+(?:do\s+projeto\s+)?(?:é|usa|equivale\s+a|corresponde\s+a|mapeado\s+para)[ \t]+(?:o\s+|a\s+)?`?([A-Z][A-Za-z0-9_.-]*)(?![\p{L}\p{N}_])`?/giu,
+    /(?:\*\*(?:Cabe[çc]alho(?:\s+d[ae]\s+p[áa]gina)?)\*\*|Cabe[çc]alho(?:\s+d[ae]\s+p[áa]gina)?)[ \t]*[:=][ \t]*`?([A-Z][A-Za-z0-9_.-]*)(?![\p{L}\p{N}_])`?/giu,
+  ];
+  for (const pattern of patterns) {
+    for (const match of body.matchAll(pattern)) add(match[1]);
   }
   return found;
 }
@@ -266,10 +290,16 @@ function crudErrors(content, body, status, tasks, allowDraft = false) {
     ...alternatives.map((name) => `\`${name}\``),
   ].join(", ");
 
+  const headerAliases = declaredHeaderComponents(body);
+  const headerControl = new RegExp(
+    `(?<![\\p{L}\\p{N}_])(?:${["PageHeader", ...headerAliases].map(escape).join("|")})(?![\\p{L}\\p{N}_])`,
+    "iu",
+  );
+
   const declaration = /^[ \t]*(?:[-*][ \t]+)?(?:\*\*Operações\*\*:|\*\*Operações:\*\*|Operações:)[ \t]*(.*)$/gim;
   const declarations = [...content.matchAll(declaration)];
   if (!declarations.length) {
-    return [/PageHeader/i, listingControl, /\bID\b/, /editar/i, /apagar/i].every(pattern => pattern.test(content))
+    return [headerControl, listingControl, /\bID\b/, /editar/i, /apagar/i].every(pattern => pattern.test(content))
       ? []
       : [`${prefix} precisa declarar PageHeader, DataGrid, ID, editar e apagar. Para CRUD parcial, declare "- **Operações**: ..."; para tela sem cadastro, declare "- **Contrato CRUD**: Não aplicável — <motivo>". Exemplo: "- **Contrato CRUD**: Não aplicável — página pública somente leitura, sem gerenciamento de registros."`];
   }
@@ -285,8 +315,8 @@ function crudErrors(content, body, status, tasks, allowDraft = false) {
   const isPublicEntryScreen = /\b(?:tela\s+p[úu]blica|p[áa]gina\s+p[úu]blica|tela\s+de\s+entrada|criar\s+conta|login|sign[- ]?in|sign[- ]?up|autentica[çc][ãa]o|recupera[çc][ãa]o\s+de\s+senha)\b/iu.test(
     `${controls}\n${headingBlock(body, "####", "Telas e responsabilidades")}\n${headingBlock(body, "####", "Interface para pessoas")}`,
   );
-  if (!isPublicEntryScreen && !affirmativeControl(controls, /\bPageHeader\b/i)) {
-    errors.push(`${prefix} precisa declarar PageHeader. Exemplo: "As telas compartilham o PageHeader reutilizável."`);
+  if (!isPublicEntryScreen && !affirmativeControl(controls, headerControl)) {
+    errors.push(`${prefix} precisa declarar PageHeader (ou o componente de cabeçalho do projeto declarado na spec, como "PageHeader: Heading"). Exemplo: "As telas compartilham o PageHeader reutilizável."`);
   }
 
   const entries = new Map();
@@ -353,8 +383,9 @@ function crudErrors(content, body, status, tasks, allowDraft = false) {
     } else if (resolveTasks) {
       const matching = tasks.filter(task => task.id === id);
       const task = matching[0];
-      if (matching.length !== 1 || !task.tags.has("CODE") || !task.refs.size ||
-          !affirmativeControl(task.description, control, action)) {
+      const matchesTask = Boolean(task) && (affirmativeControl(task.description, control, action)
+        || (operation === "criar" && affirmativeControl(task.description, /\b(?:cadastrar|cadastro)\b/i)));
+      if (matching.length !== 1 || !task.tags.has("CODE") || !task.refs.size || !matchesTask) {
         errors.push(`${prefix}: ${operation} exige que ${id} seja uma tarefa [CODE] da seção 14 que implemente ${label} (termos esperados: ${terms}). Exemplo: "- [ ] ${id} [CODE] Implementar ${example} em src/pages/Recurso.tsx — Refs: FR-001 — Depends: T001".`);
       }
     }
@@ -551,8 +582,9 @@ function databaseBlockErrors(body, { cache = null, root = null, spec = null, all
       continue;
     }
     const cachedColumn = cached?.columns?.find((item) => item.name === column);
-    if (action === "Criar" && preexisting(cached)) errors.push(`${where}: Ação Criar, mas a tabela ${table} já está aplicada no cache; use Adicionar, Alterar ou Manter.`);
-    if (action === "Adicionar" && preexisting(cachedColumn)) errors.push(`${where}: Ação Adicionar, mas o campo já está aplicado no cache; use Alterar ou Manter.`);
+    const specComment = spec ? `SPEC-${spec}` : "SPEC-NNNN";
+    if (action === "Criar" && preexisting(cached)) errors.push(`${where}: Ação Criar, mas a tabela ${table} já está aplicada no cache; se a migration nasceu desta spec, inclua o comentário ${specComment} na migration e rode \`specsfy database sync\`; caso contrário, use Adicionar, Alterar ou Manter.`);
+    if (action === "Adicionar" && preexisting(cachedColumn)) errors.push(`${where}: Ação Adicionar, mas o campo já está aplicado no cache; se a migration nasceu desta spec, inclua o comentário ${specComment} na migration e rode \`specsfy database sync\`; caso contrário, use Alterar ou Manter.`);
     if (["Adicionar", "Alterar", "Remover", "Manter"].includes(action) && !cached) errors.push(`${where}: Ação ${action}, mas a tabela ${table} não existe no cache; use Criar ou rode \`specsfy database sync\`.`);
     if (["Alterar", "Remover", "Manter"].includes(action) && cached && !cachedColumn) errors.push(`${where}: Ação ${action}, mas o campo não existe no cache; use Adicionar.`);
   }

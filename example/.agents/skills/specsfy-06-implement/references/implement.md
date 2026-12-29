@@ -252,8 +252,14 @@ Atualize cada item no momento em que ele acontece, não em lote no final.
    caminhos declarados.
 8. **VERIFY.** Confira cada comando com `specsfy gate database` e, após
    `SAFE`, execute o teste TDD focal, a suíte relacionada e os checks
-   estáticos. Marque somente com o resultado esperado. Refatore apenas com
-   tudo verde.
+   estáticos. Antes de rodar testes HTTP que renderizam páginas pelo manifesto
+   do bundler (como `public/build/manifest.json` do Vite), gere o build do
+   frontend (`npm run build` ou `stack.commands.build`) para incluir as páginas
+   novas no manifesto. Ao rodar `specsfy compare` em rota protegida sem
+   `servers.app.login`, crie uma pessoa de teste verificada no banco local,
+   faça login na aplicação local e salve o cookie de sessão em
+   `.specsfy/run/app-cookie`. Marque somente com o resultado esperado. Refatore
+   apenas com tudo verde.
 9. **VISUAL.** Aplique a revisão visual descrita acima.
 10. **EVIDENCE.** Registre comando, resultado e IDs nas seções 11 a 13. Com
     `Evidence Contract: 1`, grave também o comentário JSON `specsfy:evidence`

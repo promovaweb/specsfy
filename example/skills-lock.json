@@ -19,22 +19,22 @@
     "specsfy-03-specify": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "4c8b017d037e2b7052685b4c5ac01ccb5e2a082f7019bb92565efd37441070b9"
+      "computedHash": "ca9858670888359cc608dbc59bec65cd1eaa3d6e5afbc07b728254d1d57804bf"
     },
     "specsfy-04-validate": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "49302cb9111c501520334594ef1dead5424e62d1456f396f895e518ad83381b3"
+      "computedHash": "9c7a8276c5c563148af8ae453d7695f776ad794396b0246f8aed908d20dcc104"
     },
     "specsfy-05-tasks": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "d838e1beb9ad5942eccfad59b38f23279e900aa66e00e9b954bc0da7d2cbf1c4"
+      "computedHash": "ee568b15dac772a715a3d495f1960b07957593e71c2ed01176e342732fca7ad8"
     },
     "specsfy-06-implement": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "8e1dfe2f1b6c6e4390b1162cb9a01d16d946a20aa9487bcf10e7da56cdd1fa09"
+      "computedHash": "2c798786f2a1917255b44f2cf3cffabb6a502b76fbbd6b8ce2e27c50dc95b707"
     },
     "specsfy-agent-builder": {
       "source": "../skills",
@@ -144,7 +144,7 @@
     "specsfy-design-review": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "5fb82e2f8686790425fb73e063631f6fdde4a4487c76269e1efaa85cf3bd153f"
+      "computedHash": "d58a9df5bcea3d074bcf2dc714bc73cb74bff8be551546decce43495ba3ad530"
     },
     "specsfy-design-screens": {
       "source": "../skills",
@@ -154,7 +154,7 @@
     "specsfy-design-system": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "cfafec19a960e9fc223758cc989360c53eb895143dfbb1b776905456b7a6079d"
+      "computedHash": "ee71470a6d3b51beef45217867b3cef5e2d57be613b4e77d264ff5f25cc71af8"
     },
     "specsfy-design-viewspec": {
       "source": "../skills",
@@ -199,7 +199,7 @@
     "specsfy-mvp-document": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "34f03703e372de3a2c0041b45e0a2207f69de2bd987c5dfab8bfa32223eed6c7"
+      "computedHash": "17bdb16fe1f24c38f2cbe43631286a976b4dc227bca503589307e14f85902e79"
     },
     "specsfy-mvp-market": {
       "source": "../skills",
@@ -339,7 +339,7 @@
     "specsfy-update-spec": {
       "source": "../skills",
       "sourceType": "local",
-      "computedHash": "55a29eb95dd5d65db372686ef47e810dc5d84dbd01cebbea426470c708d458c2"
+      "computedHash": "e6cf5c71a652e6277dfee91f53be7c25f1985a6df85b1f8c751b761a379edf0c"
     }
   }
 }

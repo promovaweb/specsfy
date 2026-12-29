@@ -64,8 +64,15 @@ context has not been verified in this session. Reuse the confirmed project root.
 ### 1. Prepare and Verify Server
 
 Read the screen viewspec and relevant sections of `VIEWSPEC.md`. Confirm the
-dev/mockup server responds on the target route and list prior runs in `.specsfy/visual/`. The script uses the project's own
-Playwright; when it is missing, it prints the install command and exits with 3.
+dev/mockup server responds on the target route and list prior runs in
+`.specsfy/visual/`. The capture script uses the project's own Playwright and
+exits with code 3 whenever Playwright or its Chromium binary is missing.
+
+Install Playwright only when the script reports it is missing (exit code 3) and
+**always with the user's explicit consent** before running any package manager
+command (`npm install --save-dev playwright && npx playwright install chromium`,
+or passing an existing browser via `--executable-path` /
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`). Do not install Playwright silently.
 
 ### 2. Run Captures
 

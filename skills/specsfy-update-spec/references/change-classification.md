@@ -7,8 +7,8 @@ Leia esta referência quando um pedido chegar depois de a spec já ter obtido
 | --- | --- | --- | --- |
 | Correção interna | não muda saída, contrato, dado, risco ou aceite | não editar a spec; registrar na evidência | `implement` |
 | Esclarecimento editorial | mesma decisão e mesmos testes continuam suficientes | ajustar redação sem invalidar gates | origem |
-| Mudança de comportamento | muda resultado, ator, escopo, AC, FR, NFR, BR, dados ou segurança | atualizar a spec e reabrir Ato I (`Definition`, `Mockup`, `Plan` e `Delivery Gate`) | `validate` |
-| Mudança de interface ou contrato | muda seção 10 (telas, campos, fluxos ou APIs) sem mudar regras de negócio | atualizar a spec e reabrir Ato II (`Mockup`, `Plan` e `Delivery Gate`) | `mockup` |
+| Mudança de comportamento | muda resultado, ator, escopo, AC, FR, NFR, BR, dados, segurança ou registra decisão na seção 17 (`Decisões`) | atualizar a spec e reabrir Ato I (`Definition`, `Mockup`, `Plan` e `Delivery Gate`) | `validate` |
+| Mudança de interface ou contrato | muda somente a seção 10 (`Interfaces e contratos`: telas, props, campos, fluxos ou APIs) sem alterar requisitos, ACs ou `Decisões` | atualizar a spec e reabrir Ato II (`Mockup`, `Plan` e `Delivery Gate`) | `mockup` |
 | Mudança de plano | mantém o comportamento aprovado, mas muda solução, tarefa ou estratégia TDD | atualizar a spec e reabrir Ato III (`Plan` e `Delivery Gate`) | `tasks` |
 | Nova fatia | possui finalidade, atores ou entrega demonstrável independentes | não ampliar a spec atual; encaminhar a backlog ou nova spec | `backlog` ou `specify` |
 | Decisão ausente | duas respostas plausíveis mudam comportamento, risco ou teste | perguntar uma decisão por vez | `backlog`, depois `update-spec` |

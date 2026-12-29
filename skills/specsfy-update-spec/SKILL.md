@@ -101,9 +101,16 @@ pedido puder alterar comportamento, plano ou fronteira entre specs.
 | --- | --- |
 | correção interna reversível sem efeito observável | não altere a spec; registre a avaliação na evidência da tarefa e retome a skill `specsfy-06-implement` no modo `implement` |
 | esclarecimento editorial sem mudança de significado | preserve os gates e altere somente a redação necessária |
-| mudança de comportamento, aceite, escopo, dados, segurança ou interface | reabra desde o Ato I |
-| mudança somente de tela, interação ou revisão visual do mockup | reabra desde o Ato II (Mockup) |
-| mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato III (Planejar) |
+| mudança de comportamento, aceite, escopo, dados, segurança ou decisão (`Decisões`, seção 17) | reabra desde o Ato I (`Definition`, `Mockup`, `Plan` e `Delivery Gate`) |
+| mudança somente na seção 10 (`Interfaces e contratos`: tela, prop de tela, interação ou revisão visual sem alterar requisitos, ACs ou `Decisões`) | reabra desde o Ato II (`Mockup`, `Plan` e `Delivery Gate`) |
+| mudança somente de solução, tarefas ou estratégia de testes | reabra desde o Ato III (`Plan` e `Delivery Gate`) |
+| capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue a skill `specsfy-02-backlog` ou `specsfy-03-specify` conforme a maturidade do pedido |
+
+Alinhe a classificação com a saída real de `specsfy specs change --mode impact`:
+troca de prop restrita à seção 10 (`Interfaces e contratos`) devolve **Ato II**
+(`Mockup`, `Plan` e `Delivery Gate`); se a mesma troca também alterar requisitos,
+ACs, dados compartilhados ou registrar uma `DEC-NNN` na seção 17 (`Decisões`),
+o comando devolve **Ato I** (`Definition`, `Mockup`, `Plan` e `Delivery Gate`).
 
 Quando a mudança tocar dados guardados, atualize na mesma edição a Identidade
 das Entidades e o bloco `#### Banco de dados` da seção 9, com a Ação medida
@@ -118,7 +125,6 @@ afetados e preserve o identificador enquanto a tela for a mesma. Mudança que
 mexe em tela também revisa a tabela `Componentes e referências de interface` da
 seção 10, com a skill `specsfy-design-components` e `specsfy theme show` (tool
 `theme_show`).
-| capacidade independente da finalidade e dos atores da fatia atual | não acrescente em silêncio; carregue a skill `specsfy-02-backlog` ou `specsfy-03-specify` conforme a maturidade do pedido |
 
 Quando opções plausíveis mudarem materialmente o resultado, faça handoff para
 `specsfy-02-backlog`, execute o ciclo adaptativo e retome esta skill ao final

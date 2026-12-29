@@ -41,6 +41,12 @@ entrega exatamente as props que os dados falsos entregavam.
 - Não reescreva página nem componente aprovado. Diferença necessária nas
   props volta à spec pela skill `specsfy-update-spec`; componente alterado
   perde a aprovação do Storybook e precisa de nova aprovação da pessoa.
+- **Build do frontend antes do teste HTTP:** quando o servidor e os testes HTTP
+  dependem do manifesto de assets do bundler (por exemplo, `public/build/manifest.json`
+  do Vite no Laravel ou o build de frontend da stack), gere o build do frontend
+  (`npm run build` ou `stack.commands.build`) depois de criar ou alterar páginas
+  do mockup e **antes** de rodar `specsfy test`. Sem esse build, o teste HTTP
+  falha por página ausente no manifesto.
 - Use o especialista da stack de servidor que `specsfy skills detect`
   recomenda (por exemplo `specsfy-specialist-laravel`,
   `specsfy-specialist-rails` ou `specsfy-specialist-nextjs`) e
@@ -62,6 +68,21 @@ resultado em `.specsfy/compare.json`.
 | `skipped` | a rota pede sessão: configure `servers.app.login` (rota de login de desenvolvimento) ou `.specsfy/run/app-cookie` e rode de novo |
 | `skipped` sem Inertia | o frontend não é `inertia-react`: o `compare` não lê as props da resposta; registre a revisão visual da tela contra o mockup aprovado no item `VISUAL` |
 | sem endereço (saída 11) | suba a aplicação ou passe `--url` |
+
+### Sessão autenticada para `compare` em rota protegida
+
+Quando a rota redireciona para login e não há rota `servers.app.login`
+configurada:
+
+1. Crie uma pessoa de teste verificada no banco local de desenvolvimento
+   (usando o console, seeder ou ferramenta da stack — por exemplo, `php artisan
+   tinker` ou um seeder local no Laravel, `bin/rails runner` no Rails, ou o
+   script de seed do projeto). Nunca use dados reais nem credenciais de produção.
+2. Com a aplicação local no ar, autentique-se pela rota de login (por exemplo,
+   via Playwright ou cliente HTTP) e grave o cabeçalho `Cookie` da sessão em
+   `.specsfy/run/app-cookie`.
+3. Rode `specsfy compare --spec <spec>` novamente e confirme `match` para a rota
+   protegida.
 
 O Delivery Gate do `mockup-first`, nas fases `backend` e `delivered`,
 reprova enquanto a última comparação de uma rota da spec tiver diferença.

@@ -68,8 +68,8 @@ Exemplo com a migration T004 aplicada no banco de teste:
 
 - [ ] T004 [CODE] [MIGRATION] [US-001] Criar estrutura persistente em migrations/0001_create_recursos.sql — Refs: US-001, FR-001, NFR-001, AC-001, AC-002, AC-003 — Depends: T001, T002, T003
   - [ ] **PREP**: Confirmar RED TDD, banco de teste separado e caminho versionado.
-  - [ ] **EXECUTE**: Criar e aplicar a migration no banco de teste.
-  - [ ] **VERIFY**: Executar o comando de status da migration no banco de teste e confirmar a migration aplicada.
+  - [ ] **EXECUTE**: Criar a migration com o comentário `SPEC-NNNN` da spec no arquivo e aplicá-la no banco de teste.
+  - [ ] **VERIFY**: Executar o comando de status da migration no banco de teste (ou, em SQLite `:memory:`, um teste focado que aplique as migrations, como `RefreshDatabase` no Laravel, sem exigir a suíte inteira verde enquanto os REDs seguintes ainda falham) e confirmar a migration aplicada.
   - [ ] **VISUAL**: Registrar `Não aplicável` porque a tarefa altera somente a estrutura persistente.
   - [ ] **EVIDENCE**: Registrar arquivo, comando de aplicação, consulta de estado e resultados.
   - [ ] **IMPROVE**: Revisar compatibilidade e registrar melhoria ou ausência justificada.

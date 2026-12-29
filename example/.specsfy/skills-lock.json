@@ -10,20 +10,20 @@
     "specsfy-03-specify": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886219+00:00",
-      "content_sha256": "f5eb2bb2076beeb747fbfeb2a24bf9ea65b46915f1af1c50896ce6fcb0cc0d70",
-      "updated_at": "2026-12-29T08:15:42.169Z"
+      "content_sha256": "ecf0d029c8a089b3959c1ea0e51432cc326d30d481cab664e25166d9a1f917b3",
+      "updated_at": "2026-12-29T09:14:23.209Z"
     },
     "specsfy-04-validate": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.886960+00:00",
-      "content_sha256": "1f89a857f9c6b43c11235d5bfa0fc6d026ab49d53b0cb435c1aaf9064ef01679",
-      "updated_at": "2026-12-29T08:15:42.169Z"
+      "content_sha256": "3c31860517aeedf8cf0b25c9d8fade853e506673c0d906e4f5455e2ac2a7f88b",
+      "updated_at": "2026-12-29T09:14:23.209Z"
     },
     "specsfy-05-tasks": {
       "source": "base",
       "installed_at": "2026-07-25T14:46:05.887557+00:00",
-      "content_sha256": "8f3c2b40f5f02b6068313e9b13591ca807a8d147eb8e3d815b53c913098627d3",
-      "updated_at": "2026-12-29T08:15:42.169Z"
+      "content_sha256": "ae9a4fd5049b7b9fb58a68854add03e082886362f7f31152a1b20f13db40a845",
+      "updated_at": "2026-12-29T09:14:23.209Z"
     },
     "specsfy-specialist-laravel": {
       "source": "specialists",
@@ -82,8 +82,8 @@
     "specsfy-update-spec": {
       "source": "base",
       "installed_at": "2026-07-28T22:38:58.466104+00:00",
-      "content_sha256": "a369e0e6ffe6f2867c64369ecc1640bb32b12fe2d3447c4fe932a0b0a496e38d",
-      "updated_at": "2026-12-29T08:15:42.169Z"
+      "content_sha256": "b987f2bacf2bab63a9a595e0f352152d0b2bb4d644b98bc44d707a27250dc4f1",
+      "updated_at": "2026-12-29T09:14:23.209Z"
     },
     "specsfy-interviewer": {
       "source": "base",
@@ -100,8 +100,8 @@
     "specsfy-06-implement": {
       "source": "base",
       "installed_at": "2026-11-20T15:22:56.149Z",
-      "content_sha256": "8a3ce3fefa041d958289d2142a3953bd90c6ab5c6646bb6825d75082a5811f1b",
-      "updated_at": "2026-12-29T08:15:42.169Z"
+      "content_sha256": "15393bf7ad5b7b1d172f5fa9a9dfc385829ce385ad9af382657706ace6e581dc",
+      "updated_at": "2026-12-29T09:22:47.029Z"
     },
     "specsfy-specialist-ui-components": {
       "source": "specialists",
@@ -244,8 +244,8 @@
     "specsfy-mvp-document": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "fcb33ef7f02d64ef648455a6ec546bac505b5ee195aa840261e5be0d76a2860f",
-      "updated_at": "2026-12-29T07:06:05.734Z"
+      "content_sha256": "5987da403b84b1cebce4615a58fc788d61df257b4483e709bacb89b6f647a95a",
+      "updated_at": "2026-12-29T09:35:31.306Z"
     },
     "specsfy-brand": {
       "source": "base",
@@ -310,8 +310,8 @@
     "specsfy-design-system": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "1da746ca395ccaff444d17d4d1780502d97719bb05288417560a0fd82d0a991c",
-      "updated_at": "2026-12-29T07:06:05.734Z"
+      "content_sha256": "77a7027a0b96b5147dc74091fb5c5aebad22cc6a131280c93bc70b90093fa9a0",
+      "updated_at": "2026-12-29T09:14:23.209Z"
     },
     "specsfy-design-components": {
       "source": "base",
@@ -346,8 +346,8 @@
     "specsfy-design-review": {
       "source": "base",
       "installed_at": "2026-12-28T10:47:25.970Z",
-      "content_sha256": "ab96df221337d5b04b7254809d6aa4321665d0ac82893059e6d6208e8b928f0a",
-      "updated_at": "2026-12-29T08:15:42.169Z"
+      "content_sha256": "d24aaf44c755354a1053c425a38018ad283a27ac30f40321394d57ed15a82569",
+      "updated_at": "2026-12-29T09:14:23.209Z"
     },
     "specsfy-design-viewspec": {
       "source": "base",
@@ -416,7 +416,7 @@
       "Inbox.md": "a3651a304cafc09c074b556f69f98fa539b0617201d55c6ce81a2128c1c0e89b",
       "Backlog.md": "6579ade9637e1d96fe5c6dd95b8f2e7f47387b3006236aba0f2a97f75ea6005e",
       "Spec.md": "ffe77ca2e62d47640a5e8e00e0c84a060b3efac8f757484105fa6f98108bfe4b",
-      "Tasks.md": "8577da9fcc2b8d7001c867e06714fe7b7b7c3b870807c75ade835e547d1f29ac",
+      "Tasks.md": "6ebbc23df222ed022f40d93c61bea85fb9631fb3fb836a4605c4cb4a351de3b5",
       "Project.md": "13a1d10d8cac322ce2dc26931696e99b4586d6c7265f4beb7adf77d315aeda1c",
       "Stack.md": "15e716554aabd183a18dd1752fcb1b57e931ef285d398e1ac6ee9c33571e476d",
       "Rules.md": "c9bb19ebc5622b99891da62d02fb5237ff281f61b5f1e17879047a65e2e80304",

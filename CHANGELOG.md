@@ -22,6 +22,10 @@ continua no `CHANGELOG.md` daquele repositório.
   supor Laravel. A stack é detectada pelos manifests ou declarada em
   `.specsfy/project.json`, com `stack.paths` e `stack.commands` para pastas e
   comandos próprios. Todas as stacks oferecidas usam React na interface.
+- **Ajustes do ensaio completo em Laravel:** o Contrato CRUD aceita o componente
+  de cabeçalho do projeto; a tarefa `[MIGRATION]` lembra o comentário
+  `SPEC-NNNN`; o guia cobre `flash`, erros e `layout` no Inertia 3, build antes do teste HTTP e
+  sessão para o `compare`.
 - **15 especialistas novos:** Rails, Go, Rust, Bun, Hono, Cloudflare Workers,
   TanStack Start, React Router, Vite, Drizzle, NestJS, FastAPI, Django,
   ASP.NET Core e Spring Boot, cada um com página no guia.

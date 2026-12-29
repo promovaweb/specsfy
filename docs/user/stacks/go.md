@@ -83,4 +83,6 @@ tarefa `[MIGRATION]`. Outra ferramenta de migration vai em
 
 Suba o servidor com `go run .` e confira a tela contra o mockup aprovado. Sem
 Inertia, o `compare` é pulado com motivo. O deploy em Docker Swarm usa o
-runtime `go`, com o binário e um usuário sem privilégios.
+runtime `go`: a imagem compila o React de `web/`, depois o binário, e leva as
+pastas `migrations/` e `web/dist/` para programas que as leem do disco. O
+servidor roda com um usuário sem privilégios.

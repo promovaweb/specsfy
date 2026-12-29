@@ -112,6 +112,19 @@ Run `specsfy theme check` and confirm exit code 0 in both light and dark modes.
 Update `VIEWSPEC.md` sections (`## Colors`, `## Typography`, `## Layout`,
 `## Shapes`, `## Motion`, and `## Learnings`).
 
+When applying tokens with `specsfy theme write`, note two starter-kit behaviors:
+
+- Ready-made starter-kit pages with hardcoded literal colors (e.g., `welcome.tsx`
+  with `bg-[#161615]` or `text-[#f53003]`) and the starter-kit logo do **not**
+  change with `theme write`. Verify the theme on a tokenized route (such as
+  `/login`), replace literal colors on kept starter pages with semantic roles
+  (`bg-background`, `text-foreground`, `bg-primary`, `border-border`), and swap
+  the starter-kit logo component for the brand logo from `brand/`.
+- `specsfy theme write` appends its managed block (`/* specsfy:theme:start */`
+  .. `/* specsfy:theme:end */`) after existing `:root` / `.dark` definitions in
+  the entry stylesheet so Specsfy tokens win by cascade without deleting user
+  CSS; redundant starter-kit blocks outside the markers may be removed manually.
+
 ## Output
 
 Report: `theme.css` path, base color and harmony, measured contrast summary for

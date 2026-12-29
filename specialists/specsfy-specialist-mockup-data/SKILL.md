@@ -109,7 +109,14 @@ Combine com `specsfy-specialist-inertia` ao ligar novas páginas em `mockup/rout
   detalhe com o mesmo `id`, `name`, `email`, `company`, `plan` e valor mensal.
 - `mockup/shared.ts` centraliza `auth`, `team`, `flash` e `navigation` em um
   único arquivo tipado com `SharedProps`, permitindo sobrescrever apenas o
-  campo necessário (como `flash` após uma `action` de formulário).
+  campo necessário (como `flash` após uma `action` de formulário). Para uma
+  variação "salvo", a função de dados devolve `flash`; o da `action` vale por
+  cima dele. Se o starter kit não compartilhar `flash` no servidor,
+  adicione-o no middleware compartilhado. No Inertia 3, `<Form>` lê apenas os
+  erros do próprio envio: para exibir a variação `error` no mockup, a página
+  lê `usePage().props.errors`. Quando `app.tsx` já define `layout`, a página
+  passa `Page.layout = { breadcrumbs }` em vez de envolver `<AppLayout>` de
+  novo (detalhes em [references/variants-routes.md](references/variants-routes.md)).
 - Os módulos em `mockup/data/` importam os tipos de `resources/js/types/` (ou
   declaram contratos idênticos verificados por `satisfies`): nunca importe
   arquivos de `mockup/` dentro de `resources/js/`. (regra da casa)

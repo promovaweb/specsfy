@@ -22,6 +22,24 @@ export function missingVisualTopics(text) {
 }
 
 /**
+ * Reconhece VISUAL que compara a tela real em larguras/viewports explícitos
+ * contra as capturas do mockup, sem exigir repetir os cinco assuntos.
+ */
+export function visualComparesWithMockup(text) {
+  const normalized = (text ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/gu, "")
+    .toLowerCase();
+  const hasCaptures = /\b(?:capturas?|screenshots?|prints?|imagens?)\b/u.test(normalized)
+    && /\b(?:mockup|prototipo)\b/u.test(normalized);
+  if (!hasCaptures) return false;
+  const pixelWidths = [...normalized.matchAll(/\b\d{3,4}\s*(?:px|x\d{3,4})\b/gu)];
+  const hasMobileAndDesktop = /\b(?:mobile|celular)\b/u.test(normalized)
+    && /\b(?:desktop|computador|full\s*hd)\b/u.test(normalized);
+  return pixelWidths.length >= 2 || hasMobileAndDesktop;
+}
+
+/**
  * Marcadores de tarefa da v2 (spec 0027): `[ ]` aberta, `[~]` em
  * desenvolvimento, `[x]` fechada e `[!]` com erro. Só `[x]` conta como
  * concluída; os itens de checklist seguem só com `[ ]` e `[x]`.

@@ -57,6 +57,7 @@ Read [references/mockup-first.md](references/mockup-first.md) and [references/sp
 ### Act II — Mockup Phase (specs with user interface)
 
 During milestone phase `mockup` (before `specsfy mockup approve --spec <specs of the milestone>`):
+
 - Group interface tasks under `#### Fase de interface` (or `#### Interface phase`) in section 14 of `spec.md`, with at least one dedicated `[DESIGN]` task per screen described in section 10 of `spec.md`.
 - Cover: fake data generated from the data model in section 9 of `spec.md`, simulated `BR-NNN` rules, role switcher driven by permissions in `spec.md`, React + Tailwind 4 pages in the folders of `stack.paths` (Inertia pages when `stack.frontend` is `inertia-react`), primary navigation/menus from `navigation`, forms and actions in section 10, Storybook stories, and theme tokens (`specsfy theme show` / `theme.css`).
 - Reference components from free React + Tailwind 4 visual systems (**shadcn/ui** primitives, **ReUI**, **Kokonut UI**, Magic UI, Aceternity UI free, Origin UI, recording origin & license) and `specsfy-design*` skills. Cite the linked `viewspec/<id>-<slug>/VIEWSPEC.md` and the checklist IDs each task executes.
@@ -67,6 +68,7 @@ During milestone phase `mockup` (before `specsfy mockup approve --spec <specs of
 ### Act III — Plan Phase (`construction`)
 
 Once the milestone mockup is approved (`specsfy mockup approve --spec <specs of the milestone>`) and phase is `construction`:
+
 - Derive the server plan from the frozen contract with `specsfy backend contract <spec>` (`backend_contract`) and cross-check routes with `specsfy compare` (`compare_routes`).
 - **Tests & TDD:**
   - Headless slices may group ACs of the same requirement (`US`/`FR`/`NFR`) into one `[TEST] [TDD]` task when the test file declares a dedicated `SPECSFY:` marker per `AC`. UI slices keep one `[TEST] [TDD]` task per `AC`.
@@ -75,7 +77,7 @@ Once the milestone mockup is approved (`specsfy mockup approve --spec <specs of 
   - Every `[CODE]` task must depend on its slice's `[TEST] [TDD]` predecessor with observed RED.
   - Every `[CODE]` task requires independent documentation sync (`specsfy-documentator` / `specsfy-docs`) before closing `EXECUTE`.
   - When an `AC` depends on a new table, mark in `VERIFY` which assertions are `pendente de schema` (schema-pending), such as pagination, validity, and no-write after a `403`. For each one, name the `[MIGRATION]` task that unblocks it and the later task and step that verify it, and repeat those links in `EVIDENCE`.
-- **Migrations:** Toda alteração de schema (`Create`, `Add`, `Alter`, `Remove`, `Rename`) no bloco `#### Banco de dados` recebe uma tarefa `[CODE] [MIGRATION]` com arquivo versionado, dependência TDD e execução anterior ao código consumidor. Em banco persistente, planeje dois comandos `VERIFY` aprovados pelo `gate_database`: aplicação no banco de teste e consulta do estado da migration. Quando `.env.testing` declarar `DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:`, planeje `specsfy test` com saída zero e teste usando `RefreshDatabase` ou `DatabaseMigrations` como prova da aplicação e conferência no mesmo processo. Registre a migration e o arquivo de teste em `files`. Não use `migrate:status` em outro processo para conferir o banco em memória, pois cada processo abre um banco diferente. A proteção e os dois comandos dos demais bancos permanecem obrigatórios.
+- **Migrations:** Toda alteração de schema (`Create`, `Add`, `Alter`, `Remove`, `Rename`) no bloco `#### Banco de dados` recebe uma tarefa `[CODE] [MIGRATION]` com arquivo versionado (incluindo o comentário `SPEC-NNNN` da spec na migration), dependência TDD e execução anterior ao código consumidor. Em banco persistente, planeje dois comandos `VERIFY` aprovados pelo `gate_database`: aplicação no banco de teste e consulta do estado da migration. Quando `.env.testing` declarar `DB_CONNECTION=sqlite` e `DB_DATABASE=:memory:`, o `VERIFY` da `[MIGRATION]` prova a aplicação da migration no mesmo processo com um teste focado já verde (ou `specsfy test` filtrado para esse teste, usando `RefreshDatabase` ou `DatabaseMigrations`, opcionalmente acompanhado de `migrate --env=testing --pretend`), sem exigir a suíte inteira verde enquanto os REDs seguintes ainda falham. Registre a migration e o arquivo de teste em `files`. Não use `migrate:status` em outro processo para conferir o banco em memória, pois cada processo abre um banco diferente. A proteção e os dois comandos dos demais bancos permanecem obrigatórios.
 - **Bug Round:** Never hand-edit `RNNN [bug BUG-NNNN]` lines (managed by `specsfy bugs assign|unassign`). Plan the fixing `T` tasks (`Refs: BUG-NNNN`) and a `[TEST] [TDD]` regression test derived from `specsfy bugs show <bug>`.
 - **Persistent Context Tasks:** Include `[DOC]` tasks for `.specsfy/STACK.md`, `.specsfy/DATABASE.md`, `.specsfy/RULES.md`, and `PROJECT.md` review whenever altered.
 - **Task Checklist:** Attach `PREP`, `EXECUTE`, `VERIFY`, `VISUAL`, `EVIDENCE`, and `IMPROVE` in exact order with task-specific outcomes. Under `Evidence Contract: 1`, `EVIDENCE` requires `specsfy tasks evidence <spec> <task> --refs ... --files ... --command "<run>=<exit>"` (`tasks_evidence`).
@@ -85,6 +87,7 @@ Allowed tags after task ID: `[P]`, `[DESIGN]`, `[TEST]`, `[TDD]`, `[CODE]`, `[DO
 ## Validate & Close Plan Gate
 
 Run:
+
 - `specsfy gate tasks <spec> --allow-draft` (MCP `gate_tasks`)
 - `specsfy gate interface <spec>` (MCP `gate_interface`) when `hasInterface: true`
 - `specsfy gate spec <spec>` (MCP `gate_spec`) when CRUD contract operations exist
@@ -92,6 +95,7 @@ Run:
 Fix structural errors in at most three cycles.
 
 To close **Act III — Plan Gate**:
+
 1. Select the next RED predecessor with `specsfy tasks next <spec> --phase red` (`task_next` with `phase: red`).
 2. Transition automatically to `specsfy-06-implement` in `tests` mode (`prepare` step) to observe and record RED.
 3. Repeat until every required RED predecessor is recorded.

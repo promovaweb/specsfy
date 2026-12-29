@@ -85,6 +85,28 @@ Exemplo (SPA Vite com React e API JSON, como Cloudflare Workers, Go, Rust ou Bun
 - Cada tela cita as funcionalidades `MVP-NNN` que atende, quando a spec
   veio da importação do MVP.
 
+## Contrato de `flash`, erros e layout (Inertia 3)
+
+Quando `stack.frontend` é `inertia-react`, descreva na seção 10 o contrato
+real do protocolo para evitar retrabalho entre mockup e servidor:
+
+- **Mensagem de sucesso (`flash`):** `mockup/shared.ts` compartilha `flash`
+  e as `actions` de `mockup/routes.json` gravam a mensagem de sucesso nele
+  (não crie uma prop avulsa como `status`). Se o starter kit do projeto não
+  compartilhar `flash` por padrão (por exemplo, `HandleInertiaRequests::share`
+  no Laravel), declare na fase de servidor a inclusão de `flash` nas props
+  compartilhadas (ou o uso de `Inertia::flash(...)` / `usePage().flash`).
+- **Erros na variação `error`:** no Inertia 3, `<Form>` e `useForm` mantêm
+  estado local de `errors` preenchido apenas após um envio (`onError`). Para
+  renderizar a variação `error` no GET do mockup, a página lê
+  `usePage().props.errors` (combinando com os erros do próprio envio).
+- **Layout padrão no `app.tsx`:** quando `createInertiaApp({ layout: ... })`
+  em `app.tsx` já define o layout padrão da rota (como `AppLayout`), a página
+  não envolve o JSX novamente em `<AppLayout>` (isso duplica o cabeçalho e o
+  menu). Para passar props como `breadcrumbs` ao layout padrão, declare
+  `Page.layout = { breadcrumbs }` (ou `setLayoutProps(...)`); para remover o
+  layout padrão, use `Page.layout = null`.
+
 ## Especialistas
 
 Carregue `specsfy-specialist-inertia` para páginas e props quando a stack

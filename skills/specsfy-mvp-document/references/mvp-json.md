@@ -192,7 +192,8 @@ campo ou relação ocupa um texto próprio, como neste exemplo de entidade:
 }
 ```
 
-Preserve essas listas ao gravar pelo comando `specsfy mvp set` (tool
+O binário aceita `relations` como lista e a guarda num texto só, separada por ponto e vírgula. Preserve
+essas listas ao gravar pelo comando `specsfy mvp set` (tool
 `mvp_set`) e confira a renderização com `specsfy mvp render` (tool
 `mvp_render`). Uma string única ou uma lista de objetos não atende ao formato.
 

@@ -55,11 +55,31 @@ variações disponíveis na barra flutuante e para as ações de formulário.
 
 No mockup, formulários não gravam em banco, mas o fluxo completo funciona:
 
-1. A página envia `POST /customers` ou `PUT /customers/:id` via `useForm`.
+1. A página envia `POST /customers` ou `PUT /customers/:id` via `useForm` ou `<Form>`.
 2. O middleware encontra a ação correspondente em `actions` na rota.
 3. O servidor responde `303 See Other` para `redirect` com a mensagem `flash`
    injetada em `SharedProps.flash`.
 4. O layout exibe o alerta de sucesso na tela de destino.
+
+### Limites do protocolo no Inertia 3 (`flash`, `errors` e `layout`)
+
+- **Mensagem de sucesso (`flash`):** `props.flash` junta o valor de
+  `mockup/shared.ts`, o `flash` devolvido pela função de dados e o da `action`
+  (`POST` + redirecionamento), nessa ordem; o último vale. Uma variação
+  "salvo" devolve `flash` na função de dados. Se o starter kit do
+  servidor não compartilhar `flash` por padrão (por exemplo,
+  `HandleInertiaRequests::share` no Laravel), adicione o compartilhamento de
+  `flash` na fase de servidor para manter o mesmo contrato.
+- **Erros de validação na variação `error`:** no Inertia 3, `<Form>` e
+  `useForm` mantêm estado local de `errors` alimentado apenas no `onError` do
+  próprio envio. Para que a variação `error` renderize os erros devolvidos
+  pelo mockup no `GET`, a página deve ler `usePage().props.errors` e
+  combiná-los com os erros do formulário.
+- **Layout padrão em `app.tsx`:** quando `createInertiaApp({ layout: ... })`
+  já aplica o layout padrão (como `AppLayout`), a página não deve se envolver
+  em `<AppLayout>` novamente; passe props como `breadcrumbs` por
+  `Page.layout = { breadcrumbs }` (ou `setLayoutProps(...)`) ou use
+  `Page.layout = null` para dispensar o layout.
 
 ## 4. Validação pelo CLI do Specsfy
 

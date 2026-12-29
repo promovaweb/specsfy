@@ -53,6 +53,14 @@ O conteúdo é inserido entre dois marcadores próprios:
 
 Esse bloco inclui os `@import` das fontes selecionadas, `@custom-variant dark`, as variáveis `:root` (modo claro) e `.dark` (modo escuro), `@theme inline` com as escalas `50` a `950` e `@theme` com a escala tipográfica e curvas de movimento. Tudo o que você escrever fora dos marcadores permanece intacto em futuras atualizações.
 
+## Páginas prontas do starter kit e logo
+
+O comando `specsfy theme write` atualiza apenas os tokens CSS dentro dos marcadores:
+
+- **Cores fixas em páginas prontas:** telas iniciais entregues pelo starter kit (como `welcome.tsx` com classes literais do tipo `bg-[#161615]` ou `text-[#f53003]`) não mudam de cor automaticamente com `theme write`; só a tipografia muda. Para conferir se o tema entrou em vigor, abra uma rota que já usa tokens semânticos (como `/login`). Para alinhar as páginas prontas ao tema, troque as cores literais por papéis semânticos (`bg-background`, `text-foreground`, `bg-primary`, `border-border`).
+- **Logo do starter kit:** o `theme write` não substitui o logo padrão do framework. Copie o logo aprovado da marca (gerado em `brand/`) para os ativos públicos ou substitua o componente de logo do starter kit pelo componente da sua marca.
+- **Definições anteriores de `:root` e `.dark`:** o `theme write` preserva o CSS do starter kit fora dos marcadores e insere o bloco gerenciado depois dele, de modo que os tokens do Specsfy prevalecem por cascata. Se quiser limpar variáveis duplicadas do starter kit, remova-as manualmente fora dos marcadores `/* specsfy:theme:start */` e `/* specsfy:theme:end */`.
+
 ## Comandos no terminal
 
 ```bash

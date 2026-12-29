@@ -58,6 +58,22 @@ recebe os dados falsos como props e não importa `@inertiajs/react`.
 - Use os especialistas `specsfy-specialist-inertia` (só com Inertia),
   `specsfy-specialist-mockup-data`, `specsfy-specialist-storybook` e
   `specsfy-specialist-ui-components`.
+- **Inertia 3 (`flash`, erros e layout):**
+  - **Mensagem de sucesso (`flash`):** vem de `flash` em `mockup/shared.ts`,
+    preenchido pelo middleware do mockup após uma `action` (`POST` +
+    redirecionamento). Para uma variação "salvo", a função de dados em
+    `mockup/data/` devolve `flash`; o flash do redirecionamento vale por cima
+    dele. Se o starter kit não compartilhar `flash` no
+    servidor (como `HandleInertiaRequests::share` no Laravel), acrescente
+    `flash` lá na fase de servidor.
+  - **Erros de validação na variação `error`:** no Inertia 3, `<Form>` e
+    `useForm` exibem apenas os `errors` do próprio envio (`onError`). Para a
+    variação `error` aparecer no mockup, leia `usePage().props.errors` na
+    página e combine com os erros do formulário.
+  - **Layout padrão em `app.tsx`:** quando `createInertiaApp({ layout: ... })`
+    já aplica `AppLayout` por padrão, não envolva a página em `<AppLayout>`
+    de novo; passe props ao layout com `Page.layout = { breadcrumbs }` (ou
+    `setLayoutProps(...)`) ou desative com `Page.layout = null`.
 
 ## Conferir na tela
 
