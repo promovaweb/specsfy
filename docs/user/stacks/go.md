@@ -2,7 +2,10 @@
 
 Esta página completa o [primeiro projeto](../getting-started.md) num serviço
 em Go puro, sem Laravel for Go, com React na interface. Para Laravel for Go,
-use o especialista [Laravel for Go](../specialists/laravel-go.md).
+use o especialista [Laravel for Go](../specialists/laravel-go.md). Para
+binários Go com Termfy (`termfy.toml`), veja [Specsfy com Termfy Go](termfy.md);
+para adotar os módulos de `github.com/promovaweb/go-sdk`, combine com o
+especialista [Promovaweb Go SDK](../specialists/go-sdk.md).
 
 ## Sumário
 

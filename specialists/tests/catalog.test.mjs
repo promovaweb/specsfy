@@ -66,10 +66,10 @@ test('referências entre especialistas possuem correspondência recíproca', () 
 });
 test('metadados permitem descobrir e instalar as dependências', () => {
   const stackNames = [
-    'bun', 'cloudflare', 'cloudflare-workers', 'django', 'docker', 'dotnet', 'drizzle', 'fastapi', 'go', 'hono', 'inertia',
+    'bun', 'cloudflare', 'cloudflare-workers', 'django', 'docker', 'dotnet', 'drizzle', 'fastapi', 'go', 'go-sdk', 'hono', 'inertia',
     'laravel', 'laravel-go', 'laravel-rust', 'mcp', 'mockup-data', 'mongodb', 'mysql', 'n8n', 'nestjs', 'nextjs',
     'postgres', 'rails', 'react', 'react-router', 'redis', 'rust', 'spring-boot', 'storybook', 'supabase', 'tailwind-css',
-    'tanstack-start', 'testing', 'typescript', 'ui-components', 'vite',
+    'tanstack-start', 'termfy', 'testing', 'typescript', 'ui-components', 'vite',
   ].map(name => `specsfy-specialist-${name}`);
   assert.deepEqual(catalog.filter(item => item.stack).map(item => item.name).sort(), stackNames);
   for (const item of catalog) {
@@ -170,7 +170,7 @@ test('todo backend do catálogo publica uma stack completa, com comandos que rod
   const backends = {
     bun: 'bun', 'cloudflare-workers': 'cloudflare-workers', django: 'django', dotnet: 'dotnet', fastapi: 'fastapi', go: 'go', hono: 'hono',
     laravel: 'laravel-php', 'laravel-go': 'laravel-go', 'laravel-rust': 'laravel-rust', nestjs: 'nestjs', nextjs: 'nextjs', rails: 'rails',
-    'react-router': 'react-router', rust: 'rust', 'spring-boot': 'spring-boot', 'tanstack-start': 'tanstack-start',
+    'react-router': 'react-router', rust: 'rust', 'spring-boot': 'spring-boot', 'tanstack-start': 'tanstack-start', termfy: 'termfy',
   };
   assert.deepEqual(catalog.filter(item => item.v2).map(item => item.name).sort(), Object.keys(backends).map(name => `specsfy-specialist-${name}`).sort());
   for (const [suffix, backend] of Object.entries(backends)) {
@@ -183,8 +183,8 @@ test('todo backend do catálogo publica uma stack completa, com comandos que rod
     if (v2.testReport?.includes('junit')) assert.ok(v2.testReport.includes('{report}'), suffix);
   }
 });
-test('Go e Rust puros não são sugeridos em projeto Laravel', () => {
-  assert.deepEqual(entry('specsfy-specialist-go').detect.absent, ['go.laravel.com']);
+test('Go e Rust puros não são sugeridos em projeto Laravel ou Termfy', () => {
+  assert.deepEqual(entry('specsfy-specialist-go').detect.absent, ['go.laravel.com', 'termfy.toml']);
   assert.deepEqual(entry('specsfy-specialist-rust').detect.absent, ['laravel-rust']);
 });
 test('todo especialista tem a página dele no guia', () => {

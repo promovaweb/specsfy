@@ -12,7 +12,7 @@ import { readLaravelManifests } from "./inspect_interface.mjs";
 /** Ids conhecidos de `stack.backend`; outro slug também é aceito. */
 export const KNOWN_BACKENDS = [
   "laravel-php", "laravel-go", "laravel-rust", "rails", "nextjs", "tanstack-start", "react-router",
-  "cloudflare-workers", "bun", "nestjs", "go", "rust", "fastapi", "django", "dotnet", "spring-boot",
+  "cloudflare-workers", "bun", "nestjs", "go", "termfy", "rust", "fastapi", "django", "dotnet", "spring-boot",
 ];
 /** Ids conhecidos de `stack.frontend`; todas as stacks oferecidas usam React. */
 export const KNOWN_FRONTENDS = ["inertia-react", "react", "nextjs", "tanstack-start", "react-router"];
@@ -31,6 +31,7 @@ export const STACK_PATHS = {
   "tanstack-start": { pages: "src/routes", components: "src/components", alias: "src" },
   "react-router": { pages: "app/routes", components: "app/components", entry: "app/root.tsx", alias: "app" },
   go: { pages: "web/src/pages", components: "web/src/components", css: "web/src/index.css", entry: "web/src/main.tsx", alias: "web/src" },
+  termfy: { pages: "web/pages", components: "web/components", css: "web/styles/app.css", entry: "web/main.tsx", alias: "web" },
   rust: { pages: "web/src/pages", components: "web/src/components", css: "web/src/index.css", entry: "web/src/main.tsx", alias: "web/src" },
   fastapi: { pages: "frontend/src/pages", components: "frontend/src/components", css: "frontend/src/index.css", entry: "frontend/src/main.tsx", alias: "frontend/src" },
   react: { pages: "src/pages", components: "src/components", css: "src/index.css", entry: "src/main.tsx", alias: "src" },
@@ -104,7 +105,7 @@ export async function stackSignals(directory) {
   const cargo = await text(join(directory, "Cargo.toml")) ?? "";
   const goModule = await text(join(directory, "go.mod")) ?? "";
   // Driver ou ORM declarado: o projeto usa banco mesmo sem pasta de migrations nem DATABASE_URL.
-  const databaseDriver = /(?:github\.com\/(?:lib\/pq|jackc\/pgx|go-sql-driver\/mysql|mattn\/go-sqlite3|jmoiron\/sqlx|uptrace\/bun|tursodatabase\/)|modernc\.org\/sqlite|gorm\.io\/|entgo\.io\/ent|go\.mongodb\.org\/)/u.test(goModule)
+  const databaseDriver = /(?:github\.com\/(?:lib\/pq|jackc\/pgx|go-sql-driver\/mysql|mattn\/go-sqlite3|jmoiron\/sqlx|uptrace\/bun|tursodatabase\/|promovaweb\/go-sdk\/db)|modernc\.org\/sqlite|gorm\.io\/|entgo\.io\/ent|go\.mongodb\.org\/)/u.test(goModule)
     || ["sqlalchemy", "sqlmodel", "psycopg", "psycopg2", "psycopg2-binary", "asyncpg", "aiosqlite", "pymongo", "tortoise-orm", "peewee"].some(pythonPackage)
     || /^\s*(?:\[(?:dev-)?dependencies\.)?(?:tokio-postgres|postgres|diesel|sea-orm|rusqlite|libsql|mongodb|mysql_async)\b/mu.test(cargo);
   const csproj = (await Promise.all((await csprojFiles(directory)).map(text))).join("\n");
@@ -117,6 +118,8 @@ export async function stackSignals(directory) {
     laravelGo: go.laravel,
     laravelRust: rust.laravel,
     go: go.exists,
+    termfy: go.exists && (existsSync(join(directory, "termfy.toml")) || goModule.includes("github.com/promovaweb/termfy-starter-kit-go")),
+    goSdk: goModule.includes("github.com/promovaweb/go-sdk"),
     rust: rust.exists,
     rails: gems.has("rails"),
     inertiaRails: gems.has("inertia_rails"),
@@ -153,7 +156,8 @@ export async function detectBackends(directory) {
   const framework = ids.length > 0;
   push("cloudflare-workers", !framework && signal.workers);
   push("bun", !framework && !signal.workers && signal.bun);
-  push("go", !signal.laravelGo && signal.go);
+  push("termfy", !signal.laravelGo && signal.termfy);
+  push("go", !signal.laravelGo && !signal.termfy && signal.go);
   push("rust", !signal.laravelRust && signal.rust);
   return ids;
 }

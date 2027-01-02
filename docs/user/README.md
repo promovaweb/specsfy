@@ -220,6 +220,8 @@ integração ou tecnologia específica:
   - [Drizzle](specialists/drizzle.md)
   - [FastAPI](specialists/fastapi.md)
   - [Go](specialists/go.md)
+  - [Termfy Go](specialists/termfy.md)
+  - [Promovaweb Go SDK](specialists/go-sdk.md)
   - [Hono](specialists/hono.md)
   - [NestJS](specialists/nestjs.md)
   - [Rails](specialists/rails.md)
@@ -260,6 +262,7 @@ integração ou tecnologia específica:
   páginas curtas de cada stack: [Rails](stacks/rails.md),
   [Next.js, TanStack Start e React Router](stacks/nextjs.md),
   [Cloudflare Workers](stacks/cloudflare-workers.md), [Go](stacks/go.md),
+  [Termfy Go](stacks/termfy.md),
   [Rust](stacks/rust.md), [Bun](stacks/bun.md) e
   [FastAPI ou Django](stacks/python.md).
 - [Gerenciador de skills](skills-manager.md), para instalar e administrar as

@@ -517,6 +517,8 @@ Depois de ler a stack:
 | Laravel for Rust (`laravel-rust` no `Cargo.toml`) | `specsfy-specialist-laravel-rust` |
 | Ruby on Rails (`rails` no `Gemfile`) | `specsfy-specialist-rails` |
 | Go sem Laravel (`go.mod`) | `specsfy-specialist-go` |
+| Termfy Go (`termfy.toml` com `go.mod`) | `specsfy-specialist-termfy` |
+| Promovaweb Go SDK (`github.com/promovaweb/go-sdk` no `go.mod`) | `specsfy-specialist-go-sdk` |
 | Rust sem Laravel (`Cargo.toml`) | `specsfy-specialist-rust` |
 | Bun (`bun.lock`) e Hono | `specsfy-specialist-bun` e `specsfy-specialist-hono` |
 | Cloudflare Workers (`wrangler.*` ou `cloudflare.config.ts`) | `specsfy-specialist-cloudflare-workers` |

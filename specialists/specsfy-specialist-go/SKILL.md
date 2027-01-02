@@ -156,6 +156,10 @@ quando a tarefa alterar contratos JSON consumidos pela SPA em `web/`.
 
 - `specsfy-specialist-laravel-go` para projetos Go que usam o framework
   `go.laravel.com` (não misturar com Go puro).
+- `specsfy-specialist-termfy` para binários Go com `termfy.toml` (CLI, TUI,
+  MCP e modo web embutido).
+- `specsfy-specialist-go-sdk` para adotar os blocos de fundação, superfícies e
+  conectores prontos de `github.com/promovaweb/go-sdk`.
 - `specsfy-specialist-react` para componentes, hooks e estado da SPA em
   `web/src/`.
 - `specsfy-specialist-typescript` para contratos de tipos consumidos pela SPA

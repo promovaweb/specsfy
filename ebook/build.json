@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "version": "0.42.2",
-  "edition": "v0.42.2",
-  "generated_at": "2026-12-29T09:24:18Z",
-  "source_sha256": "f1392d1232abb6dd3363fd37732c26d93f485161cd6910c7b8f2ddeca8c6faaa",
+  "version": "2.0.0-beta.2",
+  "edition": "v2.0.0-beta.2",
+  "generated_at": "2027-01-02T01:11:35Z",
+  "source_sha256": "8973aa5b0bdb548c021e26972503bc3d36ba12a98e31861f0197bc0c54a3c81c",
   "sources": [
     ".ebook/build-ebook.sh",
     ".ebook/epub.css",
@@ -31,10 +31,13 @@
     "docs/user/assets/cli/cli-skills.png",
     "docs/user/assets/cli/cli-specs.png",
     "docs/user/assets/showcase/day-about.png",
+    "docs/user/assets/showcase/day-agents-v2.png",
     "docs/user/assets/showcase/day-agents.png",
     "docs/user/assets/showcase/day-backlog.png",
+    "docs/user/assets/showcase/day-chat.png",
     "docs/user/assets/showcase/day-context.png",
     "docs/user/assets/showcase/day-gates.png",
+    "docs/user/assets/showcase/day-git.png",
     "docs/user/assets/showcase/day-help.png",
     "docs/user/assets/showcase/day-home.png",
     "docs/user/assets/showcase/day-milestones.png",
@@ -42,13 +45,17 @@
     "docs/user/assets/showcase/day-servers.png",
     "docs/user/assets/showcase/day-skills.png",
     "docs/user/assets/showcase/day-specs.png",
+    "docs/user/assets/showcase/day-tasks.png",
     "docs/user/assets/showcase/day-tests.png",
     "docs/user/assets/showcase/day-time.png",
     "docs/user/assets/showcase/night-about.png",
+    "docs/user/assets/showcase/night-agents-v2.png",
     "docs/user/assets/showcase/night-agents.png",
     "docs/user/assets/showcase/night-backlog.png",
+    "docs/user/assets/showcase/night-chat.png",
     "docs/user/assets/showcase/night-context.png",
     "docs/user/assets/showcase/night-gates.png",
+    "docs/user/assets/showcase/night-git.png",
     "docs/user/assets/showcase/night-help.png",
     "docs/user/assets/showcase/night-home.png",
     "docs/user/assets/showcase/night-milestones.png",
@@ -56,6 +63,7 @@
     "docs/user/assets/showcase/night-servers.png",
     "docs/user/assets/showcase/night-skills.png",
     "docs/user/assets/showcase/night-specs.png",
+    "docs/user/assets/showcase/night-tasks.png",
     "docs/user/assets/showcase/night-tests.png",
     "docs/user/assets/showcase/night-time.png",
     "docs/user/backlog.md",
@@ -125,6 +133,7 @@
     "docs/user/specialists/drizzle.md",
     "docs/user/specialists/fastapi.md",
     "docs/user/specialists/git.md",
+    "docs/user/specialists/go-sdk.md",
     "docs/user/specialists/go.md",
     "docs/user/specialists/hono.md",
     "docs/user/specialists/inertia.md",
@@ -154,6 +163,7 @@
     "docs/user/specialists/supabase.md",
     "docs/user/specialists/tailwind-css.md",
     "docs/user/specialists/tanstack-start.md",
+    "docs/user/specialists/termfy.md",
     "docs/user/specialists/testing.md",
     "docs/user/specialists/typescript.md",
     "docs/user/specialists/ui-components.md",
@@ -165,6 +175,7 @@
     "docs/user/stacks/python.md",
     "docs/user/stacks/rails.md",
     "docs/user/stacks/rust.md",
+    "docs/user/stacks/termfy.md",
     "docs/user/system-documentation.md",
     "docs/user/tasks.md",
     "docs/user/theme.md",
@@ -207,12 +218,12 @@
   },
   "artifacts": {
     "pdf": {
-      "file": "Specsfy-Guia-do-Usuario-v0.42.2.pdf",
-      "sha256": "cca48309c3152608006a4ac62bc1c2acc5d36fd6218f2d11456c9e2f811bae75"
+      "file": "Specsfy-Guia-do-Usuario-v2.0.0-beta.2.pdf",
+      "sha256": "e523a0c357d5460d074770a06e3a70755be5096a5ac8c18a57831f61836131c5"
     },
     "epub": {
-      "file": "Specsfy-Guia-do-Usuario-v0.42.2.epub",
-      "sha256": "67382cd4cc4ba40f3ccc5a5675fb2d00571e28dce0d3a26931a34ffd01878965"
+      "file": "Specsfy-Guia-do-Usuario-v2.0.0-beta.2.epub",
+      "sha256": "311d12fadedb37aebc6f2a2a0efeeb2881bdb5b8f61006fed1a085b663e26424"
     }
   }
 }

@@ -62,6 +62,8 @@ docs/user/specialists/django.md
 docs/user/specialists/dotnet.md
 docs/user/specialists/spring-boot.md
 docs/user/specialists/go.md
+docs/user/specialists/termfy.md
+docs/user/specialists/go-sdk.md
 docs/user/specialists/rust.md
 docs/user/specialists/bun.md
 docs/user/specialists/hono.md
@@ -110,6 +112,7 @@ docs/user/stacks/rails.md
 docs/user/stacks/nextjs.md
 docs/user/stacks/cloudflare-workers.md
 docs/user/stacks/go.md
+docs/user/stacks/termfy.md
 docs/user/stacks/rust.md
 docs/user/stacks/bun.md
 docs/user/stacks/python.md

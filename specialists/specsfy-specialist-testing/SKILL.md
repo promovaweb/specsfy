@@ -240,6 +240,8 @@ especialista da engine observada, como PostgreSQL ou MySQL.
   teste de página Inertia que confere componente e props.
 - `specsfy-specialist-rails` para testes Minitest e RSpec de controllers, models e integração no servidor Rails.
 - `specsfy-specialist-go` para testes de servidor em Go com `go test -race` e `httptest`.
+- `specsfy-specialist-termfy` para testes offline com `go test -race ./...`, testes de frame da TUI e `make validate` em binários Termfy Go.
+- `specsfy-specialist-go-sdk` para testes 100% offline com `go test -race ./...`, `httptest` e doubles em memória dos módulos do Promovaweb Go SDK.
 - `specsfy-specialist-rust` para testes de rotas `axum` com `cargo test`, `cargo nextest` e `#[sqlx::test]`.
 - `specsfy-specialist-bun` para testes no runtime Bun com `bun test` e saída JUnit XML.
 - `specsfy-specialist-hono` para testes de API em memória com `app.request(...)` e `testClient(app)`.

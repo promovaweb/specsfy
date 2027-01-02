@@ -132,3 +132,5 @@ Não use para:
 - `specsfy-specialist-application-security` para revisar identidade,
   autorização e exposição de dados.
 - `specsfy-specialist-testing` para cobertura de contrato e integração.
+- `specsfy-specialist-go-sdk` para servidores MCP em Go com `github.com/promovaweb/go-sdk/mcp` (STDIO, Streamable HTTP, OAuth 2.1, permissões em duas camadas e SQLite store).
+- `specsfy-specialist-termfy` para binários Termfy Go que expõem o mesmo conjunto de tools via `mcp` (stdio) e `serve` (`/mcp` e `/api/v1/tools/<nome>`).

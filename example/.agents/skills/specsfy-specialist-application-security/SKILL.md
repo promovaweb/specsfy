@@ -167,6 +167,7 @@ description: "Modelar ameaças e revisar segurança de aplicações, APIs, auten
   Laravel for Rust.
 - `specsfy-specialist-rails` para strong params (`params.expect`), autenticação gerada, proteção CSRF e auditoria Brakeman em Rails.
 - `specsfy-specialist-go` para timeouts de `http.Server`, `MaxBytesReader`, autenticação e isolamento de tenant em Go puro.
+- `specsfy-specialist-go-sdk` para identidade, isolamento multi-tenant *fail-closed*, cofre AES-256-GCM (`vault`), HMAC de webhooks e permissões em duas camadas no `github.com/promovaweb/go-sdk`.
 - `specsfy-specialist-rust` para extractors, `DefaultBodyLimit`, erros tipados sem vazamento interno e isolamento de tenant em `axum`.
 - `specsfy-specialist-bun` para `maxRequestBodySize`, cookies, SQL parametrizado em `bun:sqlite`/`Bun.sql` e isolamento de tenant no Bun.
 - `specsfy-specialist-hono` para `secureHeaders`, `hono/csrf`, `cors` restrito, validação de entrada e `app.onError`.

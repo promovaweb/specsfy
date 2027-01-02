@@ -202,6 +202,7 @@ description: "Projetar, implementar e revisar interfaces React com React 19, Rea
   falsas que os componentes recebem no mockup.
 - `specsfy-specialist-rails` quando as páginas React forem servidas por Rails 8 com `inertia_rails` + `vite_rails` em `app/frontend/` ou por API Rails.
 - `specsfy-specialist-go` para o servidor Go que expõe a API JSON e embute a SPA React de `web/dist/` com `embed.FS`.
+- `specsfy-specialist-termfy` para a interface React em `web/pages/` e `web/components/` embutida no modo web (`serve`) de binários Termfy Go.
 - `specsfy-specialist-rust` para o servidor `axum` que expõe a API JSON e serve a SPA React de `web/dist/` em produção.
 - `specsfy-specialist-bun` para servir React via HTML imports do `Bun.serve` ou build estático Vite no runtime Bun.
 - `specsfy-specialist-hono` para o cliente RPC tipado `hc<AppType>` consumido pela SPA React em `web/`.

@@ -165,6 +165,7 @@ description: Modelar e revisar TypeScript seguro com strictness, narrowing, gene
 - `specsfy-specialist-mockup-data` gera dados falsos que respeitam os mesmos
   tipos de `resources/js/types/`.
 - `specsfy-specialist-go` para manter os contratos JSON da API Go alinhados aos tipos TypeScript da SPA em `web/`.
+- `specsfy-specialist-termfy` para alinhar os contratos `/api/v1` e OpenAPI 3.1 do modo web Termfy aos tipos TypeScript em `web/`.
 - `specsfy-specialist-rust` para alinhar DTOs `serde` da API Rust aos tipos TypeScript da SPA em `web/`.
 - `specsfy-specialist-bun` para runtime Bun, `bunfig.toml`, `Bun.serve`, `bun:sqlite`, `Bun.sql` e `bun build --compile`.
 - `specsfy-specialist-hono` para inferência de tipos de rotas encadeadas e cliente RPC `hc<AppType>`.

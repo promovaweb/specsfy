@@ -58,6 +58,8 @@ instalação.
 | --- | --- |
 | Laravel em PHP (arquivo `artisan`) | Laravel |
 | `go.laravel.com` no `go.mod` | Laravel for Go |
+| `termfy.toml` com `go.mod` | Termfy Go |
+| `github.com/promovaweb/go-sdk` no `go.mod` | Promovaweb Go SDK |
 | `laravel-rust` no `Cargo.toml` | Laravel for Rust |
 | Supabase, PostgreSQL, MySQL, MongoDB ou Redis | banco ou plataforma correspondente |
 | React, Next.js ou TypeScript | especialista correspondente |
@@ -203,6 +205,8 @@ domínio.
 | [Rust](specialists/rust.md) | Rust puro com axum, tokio, sqlx com migrations e `#[sqlx::test]`, `tracing`, `cargo test` e nextest. |
 | [Bun](specialists/bun.md) | Bun como runtime, gerenciador, bundler e teste: `Bun.serve` com React, `bun:sqlite` e `bun test`. |
 | [Hono](specialists/hono.md) | API em Hono no Bun, Node ou Workers, com validação, middleware, cliente RPC tipado e testes com `app.request`. |
+| [Termfy Go](specialists/termfy.md) | Binário Go com CLI (`--json`, OpenCLI, `--skill`), TUI Bubble Tea v2, MCP stdio/HTTP, modo web (`/api/v1`, SPA em `web/`) e ponte `internal/sdkbridge/`. |
+| [Promovaweb Go SDK](specialists/go-sdk.md) | Modos `foundation`, `surfaces` e `connectors`: blocos de fundação em stdlib pura, superfícies (`mcp`, `cli`, `tui`, `server`), conectores prontos e CLI `gosdk`. |
 | [Cloudflare Workers](specialists/cloudflare-workers.md) | Aplicação full-stack em Workers com React e o plugin Vite oficial, bindings, D1 com migrations e testes no Vitest. |
 | [TanStack Start](specialists/tanstack-start.md) | Rotas por arquivo em `src/routes/`, loaders e funções de servidor com React. |
 | [React Router](specialists/react-router.md) | Modo framework, rotas em `app/routes/`, loaders e actions. |

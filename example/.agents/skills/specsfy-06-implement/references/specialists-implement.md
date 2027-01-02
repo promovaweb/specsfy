@@ -92,6 +92,10 @@ Exemplo combinado em Laravel com Inertia: para autorização por equipe × papel
 | Rota MCP no App Router do Next.js | `mcp` | `nextjs` |
 | Controller, model Active Record, migration, Solid Queue, Solid Cache ou rota em Ruby on Rails | `rails` | `padrão` |
 | Servidor ou API em Go puro (net/http, chi, log/slog, pgx, sqlc, goose, embed) sem go.laravel.com | `go` | `padrão` |
+| Binário Termfy Go (termfy.toml, CLI, TUI Bubble Tea v2, MCP stdio/HTTP, modo web /api/v1 ou internal/sdkbridge) | `termfy` | `padrão` |
+| Módulos de fundação do Promovaweb Go SDK (identity, tenant, vault, api, webhooks, mail, notify, db, cache, queue, workflow) | `go-sdk` | `foundation` |
+| Superfícies do Promovaweb Go SDK (mcp, mcp/store/sqlite, cli, tui, server, gosdk) | `go-sdk` | `surfaces` |
+| Conectores prontos do Promovaweb Go SDK (Asaas, Orkesio, Hotmart, ClickUp, Chatwoot, Mautic, n8n, Supabase, Brevo, HubSpot, Todoist, Eduzz, Herdr, Composio) | `go-sdk` | `connectors` |
 | Serviço web ou API em Rust puro (axum, tokio, tower, sqlx, tracing) sem laravel-rust | `rust` | `padrão` |
 | Runtime Bun, Bun.serve, bun:sqlite, Bun.sql, bun test ou executável único bun build --compile | `bun` | `padrão` |
 | API ou backend Hono: rotas encadeadas, middleware, validação, cliente RPC hc ou OpenAPI | `hono` | `padrão` |

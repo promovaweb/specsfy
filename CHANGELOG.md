@@ -14,8 +14,11 @@ continua no `CHANGELOG.md` daquele repositório.
 
 ## [Unreleased]
 
+## [2.0.0-beta.2] - 2027-01-01
+
 ### Adicionado
 
+- **Suporte a Termfy Go e Promovaweb Go SDK:** dois novos especialistas no catálogo (`specsfy-specialist-termfy` com metadados `v2` para `backend: "termfy"` e `specsfy-specialist-go-sdk` nos modos `foundation`, `surfaces` e `connectors`), detecção em `specsfy-setup` (`termfy.toml` + `go.mod`, `github.com/promovaweb/go-sdk` e driver `go-sdk/db`), páginas no guia (`docs/user/specialists/{termfy,go-sdk}.md` e `docs/user/stacks/termfy.md`), tabelas de sinais sincronizadas e referências recíprocas entre especialistas.
 - Ação `Manter` na tabela de dados da spec, para colunas que não mudam.
 - Exemplos de spec por stack em `specsfy-03-specify/references/stack-examples.md`.
 - **Specsfy em qualquer stack:** o método, o guia e os validadores deixam de

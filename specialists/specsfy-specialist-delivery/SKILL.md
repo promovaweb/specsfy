@@ -349,6 +349,7 @@ No modo pipeline:
   promovida antes da tag.
 - `specsfy-specialist-rails` para build de imagem, healthcheck `/up`, Solid Queue e deploy de aplicações Rails (Kamal ou Docker Swarm).
 - `specsfy-specialist-go` para build multi-stage do binário estático com `embed.FS` e deploy de serviços Go.
+- `specsfy-specialist-termfy` para empacotamento estático `CGO_ENABLED=0`, GoReleaser e container de binários Termfy Go com modo web.
 - `specsfy-specialist-rust` para build multi-stage release e deploy de serviços `axum`.
 - `specsfy-specialist-bun` para empacotamento em container `oven/bun` ou executável único com `bun build --compile`.
 - `specsfy-specialist-nestjs` para build multi-stage, processos de API e worker BullMQ e `enableShutdownHooks()` em produção.
